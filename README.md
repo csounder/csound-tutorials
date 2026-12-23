@@ -38,6 +38,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 24 | [Implementing the Gardner Reverbs in Csound](chapter24/) | Hans Mikelson | [PDF](downloads/Csound-Book-Chapter-24.pdf) | [Notes](chapter24/NOTES.md) |
 | 25 | [Csound-based Auditory Localization](chapter25/) | Elijah Breder and David McIntyre | [PDF](downloads/Csound-Book-Chapter-25.pdf) | [Notes](chapter25/NOTES.md) |
 | 26 | [Convolution in Csound: Traditional and Novel Applications](chapter26/) | Erik Spjut | [PDF](downloads/Csound-Book-Chapter-26.pdf) | [Notes](chapter26/NOTES.md) |
+| 27 | [Working with Csound’s ADSYN, LPREAD, and LPRESON Opcodes](chapter27/) | Magdalena Klapper | [PDF](downloads/Csound-Book-Chapter-27.pdf) | [Notes](chapter27/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
