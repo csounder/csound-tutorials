@@ -76,6 +76,8 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 25 | [Terrain-Mapping](cd25/) | Hans Mikelson | [PDF](downloads/Csound-Book-CD-Chapter-25.pdf) | [Notes](cd25/NOTES.md) |
 | 26 | [Three Modeling Approaches to Instrument Design](cd26/) | Eduardo Reck Miranda | [PDF](downloads/Csound-Book-CD-Chapter-26.pdf) | [Notes](cd26/NOTES.md) |
 | 27 | [The Design of Equalizers and Compressors for Studio Use](cd27/) | Erez Webman | [PDF](downloads/Csound-Book-CD-Chapter-27.pdf) | [Notes](cd27/NOTES.md) |
+| 28 | [Composing with Csound: Howl and Macchu Picchu](cd28/) | Riccardo Bianchini | [PDF](downloads/Csound-Book-CD-Chapter-28.pdf) | [Notes](cd28/NOTES.md) |
+| 29 | [Temporal Synthesis](cd29/) | Noel Bush | [PDF](downloads/Csound-Book-CD-Chapter-29.pdf) | [Notes](cd29/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
