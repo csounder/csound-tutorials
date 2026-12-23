@@ -74,7 +74,7 @@ endop
 
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
-  mod:k = oscili:k(0.35, 0.25, 1, 0.75 + iside * 0.05)
+  mod:k = oscili:k(0.35, 0.25, 1, iside * 0.05)
   mod = mod + 0.4
   aca:a = oscili:a(0.1 + mod * 0.5, kcps, 1)
   ax:a = oscili:a(mod + aca, kcps, 1)
@@ -88,7 +88,7 @@ endop
 
 instr 1                              // one note of the keyboard
   icps:i = cpsmidi()
-  amp:i = ampmidi(1.1)
+  amp:i = ampmidi(0.32)
   bend:k = pchbend:k()               // -1 TO 1
   kcps:k = icps * semitone(bend * 2) // two semitones up or down
   env:k = madsr:k(0.05, 0.1, 0.9, 0.5) // attack, decay, sustain, release

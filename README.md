@@ -99,6 +99,8 @@ The review notes list every change to the instruments and the text, and the ques
 
 Every instrument on the pages has a **Save WAV** button. It performs the code in the editor, with your changes, into a 24-bit WAV file, usually much faster than real time.
 
+Every chapter, and the Toots, ends with a **MIDI appendix**: its designs as instruments for a MIDI keyboard or the computer keys, in stereo, with a Moog filter, chorus, delay and reverb on CC 21 to 28. All controllers have MIDI learn, and setups can be saved as presets. The files are in the `midi/` folder of each chapter in three versions: classic, modern and `-cabbage`, which opens in [Cabbage](https://cabbageaudio.com) and exports as VST3, AU or a standalone app.
+
 ## Run it
 
 Open `index.html` in Chrome, or serve this folder with any web server. There is nothing to build or install. The pages load the Csound engine ([@csound/browser](https://www.npmjs.com/package/@csound/browser) 7.0.0) from a CDN, so you need an internet connection.

@@ -85,7 +85,7 @@ kval      portk     kval, .03, isv    ; NO STEPS WHEN YOU TURN IT
 ; THE DESIGN
           opcode    Voice, a, ikii
 iamp, kcps, icps, iside xin
-kmod      oscili    .35, .25, 1, .75+iside*.05
+kmod      oscili    .35, .25, 1, iside*.05
 kmod      =         kmod+.4
 aca       oscili    .1+kmod*.5, kcps, 1
 ax        oscili    kmod+aca, kcps, 1
@@ -99,7 +99,7 @@ aout      =         aout*iamp
 
           instr     1                 ; ONE NOTE OF THE KEYBOARD
 icps      cpsmidi
-iamp      ampmidi   1.1
+iamp      ampmidi   0.32
 kbend     pchbend                     ; -1 TO 1
 kcps      =         icps*semitone(kbend*2) ; TWO SEMITONES UP OR DOWN
 kenv      madsr     .05, .1, .9, .5 ; ATTACK, DECAY, SUSTAIN, RELEASE
