@@ -12,3 +12,11 @@
   for = "/catalog/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+
+# the Donate button is one file that all the web apps load, so a change here changes it everywhere
+[[headers]]
+  for = "/donate.js"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cross-Origin-Resource-Policy = "cross-origin"
+    Cache-Control = "public, max-age=600"
