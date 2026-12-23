@@ -55,6 +55,8 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 4 | [Using Real-time Csound MIDI with Windows](cd4/) | Gabriel Maldonado | [PDF](downloads/Csound-Book-CD-Chapter-4.pdf) | [Notes](cd4/NOTES.md) |
 | 5 | [Implementing MIDI Opcodes in Csound](cd5/) | Gabriel Maldonado | [PDF](downloads/Csound-Book-CD-Chapter-5.pdf) | [Notes](cd5/NOTES.md) |
 | 6 | [An Introduction to Cscore](cd6/) | Archer Endrich | [PDF](downloads/Csound-Book-CD-Chapter-6.pdf) | [Notes](cd6/NOTES.md) |
+| 7 | [Algorithmic Score Generators](cd7/) | Michael Gogins | [PDF](downloads/Csound-Book-CD-Chapter-7.pdf) | [Notes](cd7/NOTES.md) |
+| 8 | [Creating and Using a Platform-Independent GUI for Csound in Java](cd8/) | Michael Gogins | [PDF](downloads/Csound-Book-CD-Chapter-8.pdf) | [Notes](cd8/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
