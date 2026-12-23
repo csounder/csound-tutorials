@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>An Introduction to Cscore</title>
+<meta name="claude:search" content="CD-ROM Chapter 6 of The Csound Book, by Archer Endrich: An Introduction to Cscore, as an interactive page with playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>An Introduction to Cscore</h1>
+<p>CD-ROM Chapter 6 of <i>The Csound Book</i><br>Archer Endrich</p>
+<p>Programs that write scores: from one event to time cues, Fibonacci chords, textures and evolving timbres, each with the score it wrote and the same loop in Csound itself. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="607" id="hero-play">Play the Fibonacci chords</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}figure.gif img{background:#fff;padding:6px;border-radius:4px}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#overview,#working-environment,#key-components,#the-basics,#changing-score-data{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+
+<p>It took me several attempts to work out just how to get started with Cscore. This <em>Introduction to Cscore</em> is no more than that. My relative ignorance has helped me to write down the steps towards using <em>Cscore</em> in a systematic manner. It is written to give you, a musician and perhaps neophyte programmer like me a 'way in' to a very powerful part of <em>Csound</em>.</p>
+<p>Thanks are due to Richard Boulanger for his set of tutorial examples in the <em>Csound Reference Manual</em>. I use some of these as starting points because they are such good examples and also to provide continuity with this source of information. Thanks are also due to Martin Atkins, Richard Orton and Richard Dobson, who helped me with my programming, but responsibility for the code below rests with me.</p>
+<p>This code is really 'own use' code in the sense that there is very little in the way of error-trapping: i.e., messages to the user &amp; tidy exits if calls to functions fail or parameters go out of bounds, etc. I will introduce more of these into my versions of these programs as time goes on, but at this stage I didn't want to fill up the code with too many additional lines of this nature, which might obscure the essentially simple structure of the programs.</p>
+<p>However, let me issue this WARNING in bold print: <b>do not run any score produced by one of these programs without first checking it for amplitude overflow!</b> Amplitudes way above range could be produced, so I do NOT take responsibility for what might happen to your speakers or your ears if you compiled and played back an unchecked score file.</p>
+<p>Finally, I hope that some of the musical ideas here will be of interest, and that you'll be able to take them further for your own purposes.</p>
+<div class="mod"><h4>Csound today</h4><p>Cscore belonged to a time when Csound could not make its own notes. In Csound 7 the orchestra can: <b>while</b> and <b>for</b> loops, arrays, user-defined opcodes and <b>schedule</b> do what the C programs of this chapter do, with no compiler. So the two versions of each CSD are different here. <b>Classic</b> has the score that the Cscore program writes, with every note. <b>Modern</b> has the program itself, translated from C into an instrument, and its score is only the “command line.” They play the same notes.</p></div>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the original chapter. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound. The header sets <code>0dbfs = 1,</code> so an amplitude of 10000 has become 0.3. <a href="../chapter1/">Chapter 1</a> explains why.</p>
+</div></section>
+<section id="overview"><div class="w"><h2>Overview</h2>
+<p><b>Cscore</b> is a facility within <em>Csound</em> which enables you to write a program which writes a <em>Csound</em> scorefile. <em>Cscore</em> is a library of functions which makes it relatively easy to do this; the programming is in the C programming language, but the <em>cscore.lib</em> functions do a great deal of the work, leaving you to concentrate on what the score will do. With Cscore, you have the full power of 'C' available to structure your program and employ mathematical and logical functions to create and alter data values.</p>
+<p><b>The power of <em>Cscore</em> lies in the fact that a <em>Csound</em> score is really a mixing palette</b>. Start times can be adjusted precisely, including overlapping sounds; different sounds can be selected by using different instrument numbers ('i1', 'i2', etc., any of which can be a sound read into <em>Csound</em> with <b>soundin</b>), each event can have its own amplitude, pitch, etc. It's really a very powerful environment. What <em>Cscore</em> makes possible is <b>an algorithmic mix window</b> which uses your own functions. This is a computer programmer/composer's dream-equivalent to a piece of manuscript paper. One is concerned with the high-level business of placing the events on the page, with at least some of the attendant 'expressive' features which bring a score to life. I hope that the potential of this environment becomes clear during the course of this <em>Introduction to Cscore</em>.</p>
+<p>NOTE: The Composers' Desktop Project implementation of <em>Cscore</em> makes it possible to use an indefinite number of command line parameters, which makes it easier to explore the possibilities of a new idea. Most of the specifics about using <em>Cscore</em> on CDP Systems have been removed from this document (e.g., using the CDP makefile mechanism on Ataris), but are contained in the version supplied with CDP Systems.</p>
+</div></section>
+<section id="working-environment"><div class="w"><h2>Working environment for Cscore</h2>
+<p>Your <em>Cscore</em> working environment requires the following:</p>
+<p><b>Text editor.</b> In your text editor, tabs should be 'real' tabs, not just a group of spaces; e.g., <em>MicroEmacs</em> has 'real' tabs, whereas <em>Wordplus</em> uses spaces. This avoids the problem of invisible white space in the makefile: spaces when there should be tabs. On PC's, <em>Notepad</em> or most other text editors should be ok.</p>
+<p><b>Compiler.</b> You need to compile your program <em>.c</em> with an appropriate compiler. The versions of the 'C' which you will need to use must comply with the compiler used to compile the <em>Cscore</em> libraries as supplied with your version of <em>Csound</em>.</p>
+<p><b>Makefile.</b> A suitably modified MAKEFILE with which to compile your program, or whatever other compilation mechanism which your compiler uses.</p>
+<p><b>Essential headers.</b> The header files <em>stdio.h</em> and <em>cscore.h</em> are essential and must be available.</p>
+<p><b>Optional headers.</b> On Atari if you want to enter floating point numbers as extra parameters, note that you will also need to include <em>stdlib.h</em>. Your program will then convert from the string of the command line to an actual number with <em>atof()</em>. For integers, <em>atoi()</em> is used and <em>stdlib.h</em> is not needed. For various other mathematical operations <em>math.h</em> may also be needed.</p>
+<p><b>Ways to specify the various headers.</b> Note that double quotes around a header file indicate that the system will look in the current directory first; those in &lt;...&gt;'s will be elsewhere on your disk in the <b>headers</b> directory. It is safest to put them all in the directory accessed by the compiler, which will have its own path setup.</p>
+<p><b>Link <em>cscore.lib</em>.</b> Note in particular that <em>cscore.lib</em> needs to be linked to your program. Otherwise the compiler will not find the specifically 'cscore' functions used in your program.</p>
+<p><b>Run your application.</b> You then run your application according to its usage. This produces the output <em>Csound</em> scorefile from your program. You may also need to read in a pre-existing <em>Csound</em> scorefile as well. This should be in the current directory.</p>
+<p><b>Csound orchestra file.</b> You will of course need a suitable <em>Csound</em> orchestra file for use with your scorefile. This should be in the current directory.</p>
+<p><b>Run Csound.</b> You then run Csound in the normal way, using your .orc and .sc files: a generic command line to illustrate this would be: csound -omy.out my.orc my.s.</p>
+</div></section>
+<section id="key-components"><div class="w"><h2>Key Components of a Cscore Application Program</h2>
+<p><b>Headers.</b> <em>#include &lt;stdio.h&gt;</em> and<em> &lt;stdlib.h&gt;</em> if (on Atari) reading in floating point numbers from the command line. You may also need <em>&lt;math.h&gt;</em> if using other floating point operations — and then (on Atari) compile with <b>-f8</b> to make use of the floating point coprocessor). And of course <em>"cscore.h"</em> (double quotes if in current directory, otherwise <em>&lt;cscore.h&gt;</em>.</p>
+<p><b>Usage and help.</b> It is useful to provide your own customised help / usage message as a reminder of what to do; the one used here is called <em>phelp()</em>.</p>
+<p><b><code>void main()</code>.</b> <code>void main(argc, argv)</code> etc. for reading and parsing the command line arguments. Note that in CDP's version of <em>Cscore</em>, you can have an indefinite number of command line arguments — presumed by this <em>Introduction</em> . In the original version, only two were possible: <em>infile</em> and <em>outfile</em>.</p>
+<p><b>Code for additional command line parameters (optional).</b> These are flagged parameters, such as <b>-s</b><em>start time</em>. Besides providing flexibility, this also enables you to produce different versions of the output score, if only just to make it easy to experiment with your program.</p>
+<p><b>The CDP <code>initial()</code> function.</b> Call to <em>initial(argc, argv)</em> to initialize and parse the rest of the commandline; this re-checks the flagged parameters and then opens the files you've listed. The source for this CDP-specfic function is included so that you can understand what this part of the examples provided is doing.</p>
+<p><b>Title / comment statement.</b> A <em>putstr(; ... )</em> statement to identify the score and its purpose.</p>
+<p><b>Function statement.</b> Create the function table(s) and provide a tempo statement if needed.</p>
+<p><b>Event list.</b> Create a list of <em>n</em> events depending on how many events you are going to have in your score. Note that this must be <em>a = lcreat(number_of_events)</em> — i.e., the 'a' is mandatory. There may be other copies identified as 'b', but you then use <em>lcat()</em> to join them to a: <em>a = lcat(a, b)</em>. This is only the list of events, not the events themselves.</p>
+<p><b>The events themselves.</b> Now you must create the events themselves: these are always identified as 'e': <em>e = create v(number_of_pfields)</em> etc.</p>
+<p><b>Access to the pfields.</b> You must come to terms with how to point to the list, the events, and the contents of the pfields with the proper syntax. This is explained in the <em>Csound</em> manual, discussed in detail in this document and illustrated in most of the examples below.</p>
+<p><b>Your own operations/functions.</b> You have the full power of C to draw upon to create structures and perform mathematical and logical operations. This will be the operational core of your program, i.e. why you wanted to write it in the first place!</p>
+<p><b>Terminate the sections and mark the end of the score.</b> Finally,<em> putstr("...")</em> is used to place end-of-section marker ("s") and the end-of-score marker ("e").</p>
+<p>It always looks a bit complicated when an explanation is written out like this, but a quick look at <b>Section 6A, The Basics</b> will show that it's all really quite simple. The difficult bit will be how to code your 'operational core'.</p>
+</div></section>
+<section id="the-basics"><div class="w"><h2>Example Programs with Commentary</h2>
+<h3>Section 6A - The Basics</h3>
+<p><em>Section 6A focuses on the basic mechanics of a</em> Cscore<em> program. The code for each of these programs is written out in full. </em></p>
+<h3>CS1WRITE.C: Outline the Core Ingredients of a Cscore Program</h3>
+<p>SYNOPSIS: Illustrates all the basic ingredients of a <em>Cscore</em> application program:</p>
+<ul><li>headers (<em>#include</em>)</li><li><em>phelp()</em> optional function</li><li>declare <em>main()</em> with <em>argc</em> (the argument counter) and <em>argv[]</em> (the argument strings)</li><li>code for reading in extra parameters</li><li>CDP <em>initial()</em> function</li><li>fix Falcon stderr bug — shown once here in case needed</li><li>write out the output score file: text with <em>putstr("...")</em>, event with <em>putev(e)</em> and list of events with <em>lput(a)</em></li></ul>
+
+<pre>/* CS1WRITE.C — program to write out the bare bones of Csound score, using CSCORE */
+/* A fix for a bug re stderr on early Falcon systems is shown below, but commented out; activate it in the (unlikely) event that it is needed. */
+/* HEADERS */
+#include &lt;stdio.h&gt; /* This handles things like printf */
+#include &lt;stdlib.h&gt; /* needed for atof() */
+#include &lt;math.h&gt; /* needed for certain maths functions */
+#include "cscore.h" /* The double quotes mean this .h is in the current directory.*/
+/* Writing &lt;cscore.h&gt; means find it anywhere in the path. */
+/* USAGE / HELP */
+void
+phelp(void) /* Adapt the phelp() function as each program requires */
+{
+    printf("CS1WRITE: writes outline of a Csound .sc\n");
+    printf("\tUsage: cs1write [-ffreq] outscore.sc\n");
+    exit(1);
+}
+/* DECLARING MAIN */
+void
+main(argc,argv)
+int argc;
+char *argv[];
+{
+    /* DECLARATIONS */
+    EVENT *e;
+    EVLIST *a;
+    int freq = 256; /* variable for user input; default is 256 if none entered. */
+    /* illustrates the switch mechanism — not actually used*/
+    /* FIX FOR FALCON STDERR BUG */
+    /*!!!*/
+    /* stderr-&gt;_file = open("con:", 2); */ /* fixup falcon stderr bug */
+    /*!!!*/
+    /* USER-DEFINED FLAGS/PARAMETER INPUT (CDP Systems only) */
+    /* Showing mechanism for entering parameters on a command line. */
+    while(argc &gt; 1 &amp;&amp; argv[1][0] == '-') {
+        switch(argv[1][1]) {
+            case 'f':
+            freq = atoi(&amp;argv[1][2]);
+            break;
+            default:
+            fprintf(stderr, "CS1WRITE: '%s' not an option\n", argv[1]);
+            phelp();
+            exit(1);
+        }
+        argc--, argv++; /* decrement argument counter &amp; move to next arg */
+    }
+    if(argc &gt; 2) { /* the 2 here means program name &amp; output score name */
+        phelp(); /* print usage if too many names here! */
+        exit(1);
+    }
+    /* CDP VERSION OF INITIAL() */
+    initial(argc, argv); /* re-check commd line arguments &amp; open files specified */
+    /* any other variables needed can go here */
+    /* BODY OF PROGRAM */
+    putstr(";What follows is the Csound score written by CS1WRITE\n");
+    putstr("f1 0 256 10 1"); /* i.e., write a function statement into the score */
+    e = defev("t 0 120"); /* define a tempo statement event */
+    putev(e); /* put this tempo statement event into the score */
+    putstr("\n; ...We now omit everything to do with events &amp; pfields.");
+    putstr(" This score won't do anything!\n");
+    putstr("s"); /* write an s to define a section break */
+    putstr("e"); /* write an e to mark the end of the score */
+} /* end of main() */</pre>
+<p>When run, <em>cs1write</em> produces the following output:</p>
+<pre>; What follows is the Csound score written by CS1WRITE
+f1 0 256 10 1
+t 0 120
+; ...We now omit everything to do with events &amp; pfields. This score won't do anything!
+s
+e</pre>
+<p>The extension suffix used with the executable program depends on your computer and compiler; e.g., it will be '.exe' on PC's.</p>
+<h3>CS2ONEEV.C: Create a Score with Only One Event</h3>
+<pre>/* CS2ONEEV — write Csound score comprising only one event with pfields, using Cscore */
+#include &lt;stdio.h&gt; /* This handles things like printf */
+#include &lt;stdlib.h&gt; /* needed for atof() */
+#include &lt;math.h&gt; /* needed for certain maths functions */
+#include "cscore.h" /* the Cscore header */
+void
+phelp(void)
+{
+    printf("CS2ONEEV: writes an outscore.sc with one event, + user flags\n");
+    printf("\tUsage: cs2oneev [-ffreq] [-dduration] outscore.sc\n");
+    printf("\tNB: outscore, but no inscore with this program\n");
+    printf("\t-f and -d are optional because defaults are written into the program\n");
+    exit(1);
+}
+void
+main(argc, argv)
+int argc; /* counter for commandline arguments */
+char *argv[]; /* string array for commandline arguments */
+{
+    EVENT *e; /* declare structure for an event (including pfields) */
+    EVLIST *a; /* declare structure for the list of events */
+    int freq = 440; /* variable for frequency; default is 440Hz */
+    float dur = 2.0; /* variable for duration of event; default is 2 sec. */
+    while(argc &gt; 1 &amp;&amp; argv[1][0] == '-') { /* loop to read flags; identify flag by minus sign */
+        switch(argv[1][1]) { /* switch on the letter */
+            case('f'):
+            freq = atoi(&amp;argv[1][2]); /* convert string to integer number */
+            break;
+            case('d'):
+            dur = atof(&amp;argv[1][2]); /* convert string to float number */
+            break;
+            default:
+            fprintf(stderr, "cs2oneev: the option %s is not recognised\n", argv[1]);
+            phelp();
+            exit(1);
+        }
+        argc--, argv++; /* decrement counter, move to next argument */
+    }
+    if(argc &gt; 2) { /* remaining args should be progname &amp; outfile */
+        phelp(); /* call phelp() for messages */
+        exit(1);
+    }
+    initial(argc, argv); /* re-check arguments &amp; open outfile */
+    putstr(";What follows is the Csound score written by CS2ONEEV.TTP\n");
+    putstr("f1 0 256 10 1 .5 .3"); /* write a function statement */
+    e = defev("t 0 60"); /* define a tempo statement event */
+    putev(e); /* write this event to the score */
+    a = lcreat(1); /* create a space for list of one event */
+    e = createv(5); /* create space for 5 pfields */
+    e-&gt;op = 'i'; /* define instrument op code (note use of single quotes)*/
+    e-&gt;p[1] = 1; /* set this to instrument number 1 */
+    e-&gt;p[2] = 0.0; /* start time set to 0.0 */
+    e-&gt;p[3] = dur; /* duration set to user input */
+    e-&gt;p[4] = 10000; /* amplitude set to 10000 — ca 1/3 max */
+    e-&gt;p[5] = freq; /* pitch set to user input */
+    a = lappev(a, e); /* append these pfield events to master list 'a'*/
+    lput(a); /* write out this one event list */
+    lrelev(a); /* release space for list 'a' */
+    putstr("e"); /* write an 'e' to mark the end of the score */ }
+} /* end of main() */</pre>
+<p>Here the emphasis is on how a single event is created and then written to the score. This may be an unusual case, because normally one is working with several events — <em>Cscore</em> is in its element when creating large scores!</p>
+<p>Here a <b>list</b> of one event is made:</p>
+<p><code><em>a = lcreat(1)</em> </code>; note that this primary list is <b>always</b> identified by 'a' ; only <em>copies</em> of this list can be assigned to other variables.</p>
+<p>Then an <b>event with 5 pfields</b> is made:</p>
+<p><code><em>e = createv(5)</em></code> ; again, 'e' is THE identifier for events.</p>
+<p>There is only one event in the list, so there is no need to indicate to which event in the list you assign data, so filling the pfields is done directly: <em>e-&gt;op = 'f'</em> etc. This one instrument event 'e' is then appended to the master list 'a' comprising the 'f' and 't' statements made above: <em>a = lappev(a, e)</em>; everything is then written to the score with <em>lput(a)</em>. The next example, <em>cs3evlst.c</em> shows the difference in coding when there is more than one event.</p>
+<h3>CS3EVLST.C: Create a List of Events with Command Line Input</h3>
+<pre>/* CS3EVLST.C - write list of events with pfields using CSCORE */
+#include &lt;stdio.h&gt; /* This handles things like printf */
+#include &lt;stdlib.h&gt; /* Needed for atof(), compiled with the -f flag */
+#include &lt;math.h&gt; /* not used here, but could be needed for e.g., a random function */
+#include "cscore.h"
+void
+phelp(void)
+{
+    printf("CS3EVLST: program to write out a list of events\n");
+    printf("Usage: cs3evlst [-ddur] outscore.sc\n");
+    printf("\tThe '-dvalue' enables you to enter an event duration.\n");
+    printf("\t different each time you run the program.\n");
+    exit(1);
+}
+void
+main(argc, argv)
+int argc; /* counter for commandline arguments */
+char *argv[]; /* string array for commandline arguments */
+{
+    EVENT *e; /* declare structure an event (incl pfields) */
+    EVLIST *a; /* declare structure for your list of events */
+    int num = 20; /* specifies number of events in the list */
+    int i; /* for loop iteration counter */
+    int maxamp = 30000; /* max amplitude with safety margin */
+    double st = 0.00; /* start time of first event */
+    float dur = 0.50; /* (default) duration of first event */
+    double amp; /* amplitude — this variable not used here */
+    double pch =440.00; /* pitch of first event */
+    double rise = 0.10; /* initial rise time */
+    double decay = 0.10; /* initial decay time */
+    while(argc &gt; 1 &amp;&amp; argv[1][0] == '-') {
+        switch(argv[1][1]) {
+            case ('d'):
+            dur = atof(&amp;argv[1][2]);
+            break;
+            default:
+            fprintf(stderr, "cs2oneev: unknown option '%s'\n", argv[1]);
+            phelp();
+            exit(1);
+        }
+        argc--, argv++;
+    }
+    if(argc &gt; 2) {
+        phelp();
+        exit(1);
+    }
+    initial(argc, argv); /* Now initialisation of the arguments provided */
+    putstr(";What follows is the Csound score written by CS3EVLST");
+    putstr(";NB — You will need an .orc file with a LINEN generator\n\n");
+    putstr("f1 0 256 10 1 .5 .3"); /* write a function statement */
+    e = defev("t 0 60"); /* define a tempo statement event */
+    putev(e); /* write this tempo event to the score */
+    a = lcreat(num); /* create a space for list of num events */
+    for (i = 0; i &lt; num; i++) { /* use of FOR loop to create num number of events */
+        e = createv(7); /* create space for 7 pfields */
+        e-&gt;op = 'i'; /* define instrument op code */
+        e-&gt;p[1] = 1; /* set this to instrument number 1 */
+        e-&gt;p[2] = st; /* start time begins at Default: 0.0 */
+        e-&gt;p[3] = dur; /* duration of this event set to user input */
+        e-&gt;p[4] = maxamp/3; /* amplitude 1/3 max to handle overlaps */
+        e-&gt;p[5] = pch; /* pitch begins at 440 Hz ( A above middle C) */
+        pch += (pch * 0.010); /* create non-diatonic rising sequence */
+        e-&gt;p[6] = rise; /* start of envelope shape in p6 */
+        rise += 0.010; /* extend rise time slightly with each event */
+        e-&gt;p[7] = decay; /* end of envelope shape in p7 */
+        decay += 0.010; /* extend decay time slightly with each event */
+        st += dur; /* advance start time by dur sec. */
+        a = lappev(a, e); /* append these pfield events to the list */
+    }
+    lput(a); /* write out this num event list */
+    lrelev(a); /* release space for list a */
+    putstr("e"); /* write an e to mark the end of the score */
+} /* end of main() */</pre>
+<p>The salient issue here is what happens when there is a <b>list of events</b>. The number of events in the list is given with a variable, to make it easier to change. This is still 'hard-wired' into the program — it could be a variable on the command line. So a list for<em> num</em> events is created BEFORE entering the <b>for</b> loop, and the events themselves, each with 7 pfields, are created WITHIN the <b>for</b> loop and are also appended to the list of events WITHIN the <b>for</b> loop. Accessing the pfields of each event is the same as in the previous program: e-&gt;op = 'i' etc. A new event is added to the list each time around the loop. This is a way of going about things which avoids the double dereferencing described later.</p>
+<p>This program uses an extra parameter to set the duration from the command line. It is a number with a decimal portion (a 'floating point' number, so it is declared as a double: <em>double dur = 0.50</em>. Because a value is assigned, this declaration also functions as a default, making it optional whether or not you actually provide a value on the command line.</p>
+<p>Let's look at the code for reading this command line parameter in detail:</p>
+<p><code><b>while(argc &gt; 1</b></code> — argument count number 1 is the name of the program; given that this has been supplied, we are now looking at the second parameter. The <em>while</em> loop will continue until it reaches a parameter which doesn't begin with a '-', which in this case will be a filename (<em>infile.sc</em> or <em>outfile.sc</em>).</p>
+<p><code><b>&amp;&amp; argv[1][0] == '-')</b></code> — AND the first character of this argument is a '-',</p>
+<p><code><b>switch (argv[1][1]) {</b></code> — then we switch on the basis of the second character. This is very important, because it means that there can be more than one case, in fact several can be used on the command line: <b>-d</b> could be for duration, <b>-s</b> could be for start time etc., and the switch mechanism would have code to handle each of these cases. If you enter a letter for which no case has been defined, the default case provides the user with an error message and calls the phelp() function to display the program's usage.</p>
+<p><code><b>argc--, argv++</b></code> — there is now one less argument to examine, and move on to the next one.</p>
+<p><code><b>if(argc &gt; 2)</b></code> — activates the phelp() function if the argument count exceeds 2. The flags are now used and <b>argc</b> decremented accordingly. There should now be only two arguments left, the program name itself and, in this case, the <em>outscore</em> name. If there is also an <em>in score</em> (a score to read in), then change the 2 in the above code to 3.</p>
+<p>This program also increases the start times, the pitch, and the rise and decay times each time around the loop. The user could make the program more useful for experimentation by enabling command line input of the initial value of each of these parameters (see CS10ALTR).</p>
+<div class="run" data-t="601"></div><p class="cap"><b>Figure 6.1.</b> <em>cs3evlst</em> with durations of .6 and 1 second.</p>
+<h3>CS4SCALE.C: Make a Rising Quarter-Tone Scale in a FOR Loop</h3>
+<pre>/* CS4SCALE.C: adapted from a Cscore program by R. Orton, Music Technology Group, U/York 1989
+This program produces a Csound score with a rising quarter-tone scale.
+The pitch notation is in octaves/semitones, so use cpspch in the .orc .*/
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt; /* stdlib.h &amp; math.h not really needed here; included so in place if needed */
+#include &lt;math.h&gt; /* for changes to the code which might require them */
+#include "cscore.h"
+void
+phelp(void)
+{
+    printf("\nCS4SCALE: makes a rising quarter-tone scale in a FOR loop\n");
+    printf("Usage: cs4scale outscore.sc\n");
+    exit(1);
+}
+void
+main(argc, argv)
+int argc;
+char *argv[];
+{
+    EVENT *e;
+    EVLIST *a;
+    int i;
+    double st = 0.0; /* start time set to 0.0 */
+    double pch = 8.00; /* pitch set to Middle C */
+    if(argc &lt; 2) {
+        phelp();
+        exit(1);
+    }
+    initial(argc, argv);
+    putstr(";CS4SCALE - make a scale\n\n"); /* write comment title of prg */
+    putstr("f1 0 512 10 1 .5 .3");
+    e = defev("t 0 76"); /* define tempo statement event */
+    putev(e); /* write tempo event */
+    a = lcreat(24); /* create blanks for a 24 item list */
+    for(i = 0; i &lt;= 24; i++) { /* loop to fill pfields of each event */
+        e = createv(5); /* create blanks for 5 pfields */
+        e-&gt;op = 'i'; /* define op code: i for instr */
+        e-&gt;p[1] = 1; /* 1 for instr 1 in pfield 1 */
+        e-&gt;p[2] = st; /* start time is 0.0 as defined above */
+        st += 0.083; /* add .083 to current start time each loop iteration */
+        e-&gt;p[3] = 0.1; /* set duration to .1 sec (0.017 sec overlap) */
+        e-&gt;p[4] = 15000; /* set amplitude to 15000 (out of 32767) */
+        e-&gt;p[5] = pch; /* set pitch to 8.00 as defined above (middle C) */
+        pch += 0.0050; /* add a 1/4-tone to the current pitch on each iteration */
+        a = lappev(a, e); /* append pfield data of this note event to event list */
+    }
+    lput(a); /* write out the list */
+    lrelev(a); /* release space for list a */
+    putstr("e"); /* write an e for end of score */
+}</pre>
+<p>This program is essentially the same as <em>cs3evlst.c</em> except that the starting pitch for the scale is given in <em>Csound's</em> octave-semitone notation (.01 represents one semitone). This means that the orchestra needs to convert from this notation to Hz with <b>cpspch</b>. This start value could also be provided on the command line. As far as the <em>Cscore</em> program is concerned, this is a floating point number and is declared and treated as such (<em>atof()</em>). The sound output will be rather 'wooden' because only the pitch parameter changes. Later programs introduce more flexibility!</p>
+<div class="run" data-t="602"></div><p class="cap"><b>Figure 6.2.</b> The scale of <em>cs4scale.</em></p>
+<h3>CS5READ.C: Read in a Pre-existing Score File</h3>
+<pre>/* CS5READ — this program reads in a pre-existing Csound score file and writes it out again unchanged */
+#include &lt;stdio.h&gt; /* only the very basic headers are needed for this! */
+#include "cscore.h"
+void
+phelp(void) { /* Adapt the phelp() function as each program requires */
+    printf("CS4READ: read a score &amp; writes it out unchanged\n");
+    printf("Usage: cs5read inscore.sc outscore.sc\n");
+    exit(1);
+}
+void
+main(argc, argv)
+int argc;
+char *argv[];
+{
+    EVLIST *a; /* declare structure for the list of events */
+    if(argc &lt; 2) { /* Test that user's commandline is ok */
+        phelp();
+        exit(1);
+    }
+    initial (argc, argv); /* initialise command line arguments */
+    putstr(";score produced by CS5READ");
+    a = lget(); /* read score events in, return the list ptr */
+    lput(a); /* write out unchanged list of score events */
+    putstr("e"); /* add end of score marker */
+}</pre>
+<p>The input score is read with the function <em>lget()</em> -- i.e., get the list of events; the code is <em>a = lget()</em>, and again, note the use of 'a'. <b>This automatically also reads in the pfields of the events, assigning them to e</b> etc. Thus <em>lput(a)</em> writes out the complete score again — identical to the input score, as no processing has been done by this program. Confirm by displaying the files on your screen. (In earlier versions of <em>cscore.lib</em>, <em>lget()</em> could not handle a 'comment' on the line which defines the wavetable function. If your <em>outscore.sc</em> has no events in it, look for a comment on the 'f' line of <em>inscore.sc</em> and remove it. This limitation of <em>lget()</em> should have been fixed in later versions of the library.)</p>
+</div></section>
+<section id="changing-score-data"><div class="w"><h2>Section 6B — Making Changes to Score Data</h2>
+<p><em>The following text only picks out the key lines of code which move us deeper into an understanding of how to handle programming in the</em> Cscore<em> environment. The full sources of the five programs in Section 6C are on this page.</em></p>
+<p>We now move on to the heart of the matter, making our 'algorithmic mix window' work for us in a powerful and flexible way. It is useful to remind ourselves that melody, harmony, amplitude, duration &amp; rhythm, and timbre are among the basic components of music. The <em>Csound</em> orchestra (or our own pre-prepared sounds read in with <b>soundin</b>) gives us a lot of control over the timbral dimension of music. Our series of note events in the score file makes up a melody — or in more general terms, a sequence of sounds unfolding in time. Amplitude and duration (rhythm) are also handled in the score, allowing for the creation of chords (all event start times are the same), discrete events (next start time is some time after the end of the previous event), or overlapping events (next start time is before the end of the previous event).</p>
+<p>We can shape these musical parameters algorithmically by passing the column of figures for a given parameter of a block of events through our own algorithm. The function call mechanism introduced below is designed to provide a way to go from the actual score-writing section to one's own user-defined functions with which to manipulate values; these may at times become quite complex and themselves call other functions. By placing a key initial variable in the command line, we can also 'seed' the algorithm when we call the program, thus creating a useful experimental environment in which to work towards an ideal result without having to recompile the program each time.</p>
+<p>Eventually, the user will build up a repertoire of functions for various purposes, and the overall structure of the environment can be handled in a variety of ways: functions for all parameters handled in one program, or separate programs with a variety of functions for each parameter, or a library of functions to be linked to the main program.</p>
+<p>For the moment, though, we start slowly by making a change to one pfield of one event. This is done here with the overkill of calling a function — so that this mechanism can be introduced in an otherwise simple context. These program examples are based on those in the <em>Csound</em> manual, extending them in various ways, to provide a link with the documentation there. Thus additional commentary on the <em>Csound</em> manual examples is provided, as well as the beginnings of a more extended functionality.</p>
+<h3>CS6CHNGE.C: Call a Function to Change One Parameter in One Event</h3>
+<p>(See CDP <em>Csound</em> Manual, p.86-7.) First of all, this program reads an <em>inscore.sc</em> with several events. It then sets a pointer to point at the 4th event with the code <em>f = &amp;a-&gt;e[4],</em> i.e., the value of <em>f</em> is the address of event 4 in list 'a'; '&amp;' is the address operator. It then goes on to access the 5th parameter of this event with <em>(*f)-&gt;p[5]</em>. Understanding how this works is absolutely vital in order to know how to handle any <em>Cscore</em> application programming task, so I am going to go over the mechanism here from several points of view. If all of this is familiar ground, please skip over this section!</p>
+<p>What is of interest here is how this one parameter is being accessed. Double dereferencing is being used: that is, a pointer to a pointer (in other words, one address which points to another address). The declaration is **f, one asterisk for each address, as it were.</p>
+<p>You will note that the programs so far have not involved ampersands ('&amp;'). This is because either only one event was involved, or each event was formed and added to the list of events one by one (e.g. inside the FOR loop). In <em>cs6chnge.c</em> the situation is a little different because we are working through the mechanism of the list of events. Now we have to make sure our event pointer is connected to the start of this list (i.e. its start address), that we point to the event in that list that we want to access, and finally that we point to the appropriate pfield in that event.</p>
+<h3>Step-by-step Explanation:</h3>
+<pre>a = lget(); /* read inscore, assigning it to the master event list 'a': EVLIST *a */
+f = &amp;a-&gt;e[4]; /* point to event 4 in this list of events */
+(*f)-&gt;p[5] = ... ; /* point to pfield 5 of event 4 and do something with its contents */</pre>
+<p>The first address is the start of the list of all the events, the address where 'a' begins in memory because <em>a = lget()</em>. The address of a variable (which might itself be a pointer) is coded in C with an ampersand, thus: &amp;a gives the address of the variable a — in this case the EVLIST structure.</p>
+<p>Having established where the list of events begins, we then move down the list to the fourth event. The pointers to each of the events are contained in one of the fields of the event list structure, so we ask for the fourth member of this structure: thus, <em>&amp;a-&gt;e[4]</em>; we set our pointer <em>f</em> to this: <em>f = &amp;a-&gt;e[4]</em>.</p>
+<p>We now want to point to one of the fields of this fourth event; this is where the second asterisk comes in, because we want to point <em>beyond the address</em> of the fourth event <em>to the contents</em> of its fifth pfield.</p>
+<p>The code for this is <em>(*f)-&gt;p[5]</em>; the parentheses make sure that the dereferencing to the address we want takes place before anything else.</p>
+<p>The following chart provides a visual outline of the structures containing the list of events and the events themselves, with 'bits of C-code' lined up against the various appropriate parts of this overall picture.</p>
+<pre>EVLIST
+a --------&gt; nslots  (number of events created)
+            nevents (number of events used)
+            e[1] address
+            e[2] address
+            e[3] address           EVENT
+            e[4] address --------&gt; pcnt (number of p-fields)
+            e[5] address           p[0] (used for the op code)
+            etc.                   p[1] (instrument number)
+                                   p[2] (start time)
+                                   p[3] (duration of event)
+                                   p[4] (amplitude)
+                                   p[5] (pitch)
+                                   etc. (whatever...)</pre>
+<h3>Declarations:</h3>
+<pre>EVLIST *a, *b; /* a and b are declared as pointers to EVLIST */
+EVENT *e; /* e is declared as a pointer to EVENT */
+EVENT **f; /* f is declared as a pointer to a pointer to EVENT — this means in practice that it will first point to EVLIST */</pre>
+<h3>Creating the Structures and Assigning Them to the Declared Variable:</h3>
+<pre>a = lcreat(n); /* n is the size, the number of events in the list */
+a = lget(); /* read events from inscore; automatically creates the event list structure, and 'a' points to it */
+e = createv(n); /* create an event with n pfields; 'e' points to it */</pre>
+<h3>Looking Directly at Members of EVLIST:</h3>
+<pre>count = a-&gt;nevents; /* count now equals the number of events in the list */
+f = &amp;a-&gt;e[1]; /* the value of 'f' is now the address of e[1]; f is declared as a pointer */</pre>
+<h3>Looking Directly at Members of EVENT:</h3>
+<pre>e-&gt;op = 'i'; /* access e[0] and set to the letter 'i' */
+e-&gt;p[1] = 1; /* access first pfield and set to 1 (instrument 1) */</pre>
+<h3>Accessing Members of an EVENT via EVLIST List of Events:</h3>
+<p>1) declare a pointer to a pointer: <em>EVENT **f;</em></p>
+<p>2) set <b>f</b> to point to the address in EVLIST where the first event begins: <em>f = &amp;a-&gt;e[1]</em> — note the use of the ampersand here; the reason is that it is the 'address contained in 'a' and not just 'a' itself.</p>
+<p>3) now access the <em>contents</em> of the 5th pfield of event 1: (*f)-&gt;p[5] as in <em>(*f)-&gt;p[5] *= 0.5</em> i.e., multiply the pitch contained in p[5] by 0.5, thereby transposing it down an octave; or, as in <em>temp = (*f)-&gt;p[5]</em> i.e., set <em>temp</em> equal to the pitch value in p[5]; here the <b>*f</b> indicates that we are looking at the <em>contents</em> of p[5], <em>not the address</em> at which this data is located. — Note that the code (<em>f++</em>), when used, moves on <em>not to the next pfield but to the next event</em>, i.e., the address of the next event: <em>&amp;a-&gt;e[2]</em> after carrying out the '+= value' operation.</p>
+<h3>Calling a Function</h3>
+<p>The other key lines of code in <em>cs6chnge.c</em> differ from the <em>Csound</em> Manual version by calling a separate function in which the value is actually changed. The new value is then returned to the calling environment (in this case <em>main()</em>). This procedure is done here in a step-by-step manner, to make the first look at this as clear as possible. A more concise alternative is also shown, and then used in the next program. These lines of code are:</p>
+<pre>pchval = (*f)-&gt;p[5]; this sets the value of pchval equal to the contents of p[5]
+pchval = newpch(pchval, transp_ratio); now we pass the contents of p[5] along with the user's pitch scaling factor transp_ratio to the function newpch(); at the same time, pchval is going to be changed to the value returned from newpch().
+(*f)-&gt;p[5] = pchval; the contents of p[5] is now updated to the new value</pre>
+<p>The one-step code for doing this is:</p>
+<pre>(*f)-&gt;p[5] = newpch((*f)-&gt;p[5], transp_ratio); this can be described in pseudo code as: let the contents of p[5] take on the new value returned from newpch(), to which we pass its current value and the user's scaling factor.</pre>
+<p>The function <em>newpch()</em> is defined below, and could include a couple of diagnostic lines to confirm to the user that it has received the current value for p[5] accurately and to inform the user what the new value will be. In this case the operation is very simple (the pitch value is multiplied by the scaling factor), but the idea is that this function could be arbitrarily complex, call other functions etc. The result is then fed back into p[5] and written to the output scorefile.</p>
+<p>The next program does exactly the same thing, except that it is now working with all the events. Thus the whole column of numbers — which forms a pfield for a block of note events — can be shaped by the action of the function which is called.</p>
+<h3>CS7DELAY.C: Delay the Time Entry of Note Events</h3>
+<p>(Original came with <em>Csound</em> distribution). The structure of the score produced by this program is distinguished by its use of section markers. The following box outlines the structure of the program, which provides a model for a number of basic operations:</p>
+<pre>create an f-statement and write to outscore: e = createv(5); e-&gt;op = 'f'; etc.
+s
+read inscore &amp; write out again to outscore: a = lget(); etc.
+s
+write out (sorted) inscore again to outscore: lsort(a); lput(a); etc.
+s
+make copy b: b = lcopyev(a); etc.
+change copy b
+join copy b to original list (join b to a): a = lcat(a,b)
+sort the whole score: lsort(a);
+write out to outscore: lput(a); etc.
+s
+put f-statement into event 0: e = defev("f 2 0 512 10 5 6 "); etc.
+e</pre>
+<p>First it creates an f-statement event with five pfields. These pfields are then filled one by one, the 'f' designating it to be a function statement. While we have previously seen function statements created with <em>defev("...")</em>, the method used in this program shows that the same mechanism we described for instrument events can also be used to create function statements. The implication is that loops can be used to create several function statements, each with varying data components (see CS14PTLS). A section marker terminates this part of the score.</p>
+<p>Then the program reads in from the <em>in score</em>. An important fact comes to light here, namely that <b>reading the input score stops automatically at a section marker</b>. In this way, the reading of portions of input score can be precisely controlled. But the user must add his or her own section marker in the program. <em>lsort()</em> is used to sort what has been read into time order before writing it to the score. A section marker terminates this part of the score.</p>
+<p>Now a copy (b) of this list is made and the start times altered. Here the <em>Cscore</em> program is being used to introduce a time delay to the start times of each event in the score, simply by adding 2 to each p[2] pfield. Note that the effect is not cumulative as was the diminuendo in previous programs — all events simply start a fixed 2 seconds later than they would have. After concatenating this altered copy with the original list 'a', <em>lsort()</em> is used again to place all the events into time order; this could result in interleaving the two lists in some way. A section marker terminates this part of the score.</p>
+<p>Lastly, a second function statement is created, using <em>defev()</em>. Note how event zero is made: <em>a = lcreat(0)</em>, so that when the new function event is appended to the list, it slots in at the head of the list of events (but after the first function statement). The <em>outscore</em> is concluded with an "e".</p>
+<div class="run" data-t="603"></div><p class="cap"><b>Figure 6.3.</b> A score, and the score with a copy of itself 2 seconds later, as in <em>cs7delay.</em></p>
+<h3>CS8TRANS.C: Copy a Block and Change One P-field in All the Events</h3>
+<p>(See CDP <em>Csound</em> Manual, p.88.). The entire list of events can be considered to be a 'block' of events. The program code therefore includes a FOR loop to access each event in turn, calling <em>newpch()</em> each time to affect the change to the pfield value passed to it.</p>
+<p>Part of the strategy in doing so is <em>first to isolate the note events</em>, i.e., separate out this block of note events from the other lines of code. This is done with the <em>cscore.lib</em> function <em>lsepf()</em>, as achieved by the following lines of code:</p>
+<pre>a = lget(); read in inscore.sc as named on the user's command line
+b = lsepf(a); separate out the f statements, assigning them to the pointer to EVLIST b
+lput(b); write these f statements to the score, and
+lrelev(b); release the memory space they occupied.</pre>
+<p>An existing score file is read in and the <em>f</em> statements are separated out, written to the output score and their space released: this action produces two results: 1) the <em>f</em> statements are now safely in the output score file, and 2) they are no longer in 'EVLIST a': <b>'a' now consists of the note events only</b>. Thus it can be called and handled as a block of note events without having to worry about statements which are not note events. Furthermore, both versions of the block are present in the final score so that the changed block can be compared with the original.</p>
+<p>After creating a tempo statement, 'EVLIST a' (the remaining block of 'i' events) is written to the output score with <em>lput(a)</em>. This is followed by an end-of-section marker so the start times for the next block can begin again at zero. The tempo statement is repeated to provide a tempo for the next section.</p>
+<p>Now a copy of 'EVLIST a' is made with the code: <em>b = lcopyev(a)</em>. The important consideration here is that this copy is going to remain the same, the original event list 'a' altered, and then 'a' (changed) joined to 'b' (unchanged) with the code: <em>a = lcat(b,a);</em> — now both blocks have been concatenated to form the list identified as 'a'. This list is written to the output score, which therefore contains:</p>
+<ul><li>the f statements</li><li>a tempo statement</li><li>the i statements of the original score</li><li>end-of-section marker</li><li>a second tempo statement</li><li>a copy of the i statements of the original score</li><li>the altered block of events</li><li>an end-of-score marker</li></ul>
+<p>Because the form of the list concatenation is <em>a = lcat(destination, source)</em>, one has to remember that everything has to end up as list 'a'. Thus if some of the original material is to stay the same, it needs to be copied and, as it were, put to one side before the original data is altered. Pseudo-code for <em>a = lcat(b,a);</em> would be: the complete list 'a' is made up of the unchanged 'b' list to which the changed 'a' list has been added.</p>
+<p>With <em>f</em> reset to point to the first event (<em>f = a-&gt;e[1]</em>), a FOR loop is now invoked to go through the list of events, calling <em>newpch()</em> each time to change the p[5] values of all the 'a' block events. The user's scaling factor input on the command line was declared as a variable in main(). (See INTRATIO or MUSUNIT for conversions between intervals and ratios). It is passed to <em>newpch()</em> and used in the calculation of the new value:</p>
+<pre>for(i=0; i&lt;=n; i++) {
+    (*f)-&gt;p[5] = newpch((*f)-&gt;p[5], transp_ratio); /* see above for explanation of this line! */
+    f++; /* move (i.e., point) to next event */
+}</pre>
+<p>The processing function <em>newpch()</em> is pretty simple:</p>
+<pre>double
+newpch(pch, tr_val)
+double pch
+double tr_val
+{
+    pch *= tr_val; /* multiply the original pitch value by the transposition ratio, write */
+    return(pch); /* the result back to 'pch' and return this value to main() */
+}</pre>
+<p>CS10ALTR expands these procedures a little further by treating each pfield independently.</p>
+<div class="run" data-t="604"></div><p class="cap"><b>Figure 6.4.</b> A score, and the score with its transposition, as in <em>cs8trans.</em></p>
+<h3>CS9SWITC.C: Switch between Two Sections in Two Different Scores</h3>
+<p>This program introduces the <em>setcurfp()</em> and <em>filopen()</em> functions. The first of these means 'set current file pointer', i.e., set the file pointer to the current file. The second, <em>filopen()</em> enables the user to name another score file which he or she would like to access. Thus:</p>
+<p><code><em>fp1 = getcurfp();</em></code></p>
+<p><code><em>fp2 = filopen("score2.srt");</em></code></p>
+<p>The process of reading up to and not beyond section markers as illustrated in CS7DELAY is used to read in portions of each score, the file pointers being used to switch between files.</p>
+<h3>Section 6C: Some Specific Musical Applications</h3>
+<!--S6C-->
+<h3>CS10ALTR.C: Alter Several P-fields, with Command Line Input</h3>
+<p>(See CDP <em>Csound</em> Manual, p.89). The user inputs four values on the command line, one for each pfield to be affected, and four different functions are called, one for each pfield. Thus each algorithm is tailored to the requirements of each pfield individually. The FOR loop where these four functions are called looks like this:</p>
+<pre>for(i=0; i&lt;=n-1; i++) {
+    (*f)-&gt;p[2] = newstt((*f)-&gt;p[2], start); /* alter start time of event 1*/
+    (*f)-&gt;p[3] = newdur((*f)-&gt;p[3], dur); /* alter duration of event 1*/
+    (*f)-&gt;p[4] = newamp((*f)-&gt;p[4], amp); /* alter amplitude of event 1*/
+    (*f)-&gt;p[5] = newpch((*f)-&gt;p[5], freqf); /* alter pitch of event 1*/
+    f++; /* move on to next event */
+}</pre>
+<p>The FOR loop is set to terminate when <em>i&lt;=n-1</em> because the <em>n</em> count begins at 1 and the FOR loop count begins at 0.</p>
+<p>Now we are beginning to see the power of the <em>Cscore</em> environment. Blocks of events can be copied and treated differently in each section of the score. User inputs can change the results with every run of the program, providing a useful experimental working method. Each pfield can be massaged with an algorithmic function of arbitrary complexity. It's starting to look good!</p>
+<p>If one is going to think about this environment as an 'algorithmic mix window', the start time and duration pfields are of key importance. The blocks of events can all have the same time, thus forming chords; they can overlap by starting before the next event is finished, or can come after silences by beginning after the previous event has finished, thereby controlling the horizontal density of the resulting texture: the pitch pfield controls its vertical density. In the next program we examine a higher-level mechanism for handling blocks of events by means of timing cues.</p>
+<div class="run" data-t="605"></div><p class="cap"><b>Figure 6.5.</b> <em>cs10altr</em> with two different command lines.</p><details><summary style="cursor:pointer;font-weight:600">The C source of cs10altr.c</summary><pre style="max-height:26rem;overflow:auto">/* CS10ALTR.C - use functions to alter several pfields, with cmndline input
+ *          of scaling factors
+ * Developed from Cscore example in Csound manual
+ * CS10ALTR V0.7TT A Endrich 17 August 1995
+ * This program originally transposed a block of score events down an octave
+ *     and effected a gradual diminuendo.
+ * Now it allows user inputs for several pfields and calls separate functions
+ *    to alter each one.
+ * Note that you need a suitable input score.
+ */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include "cscore.h"
+/* DECLARE USER-DEFINED FUNCTIONS */
+double newstt(double, double);
+double newdur(double, double);
+int newamp(int, int);
+double newpch(double, double);
+void
+phelp(void) {
+    printf("\nCS10ALTR - alter 4 pfields, with cmdline inputs,\n");
+    printf("\tscaling by fixed (non-accumulating) factors\n");
+    printf("\nUsage:  cs10altr  -sstartf -ddurf -aampf -ffreqf \
+inscore.sc outscore.sc\n");
+    printf("\t  -sstartf\tstart_time scaling ratio (*: 0.0-&gt;)\n");
+    printf("\t  -ddurf\tdur scaling ratio (double) (*:  &gt; 0.0)\n");
+    printf("\t  -aampf\tamp scaling integer    (+: 0-&gt;x000)\n");
+    printf("\t  -ffreqf\tfrq scaling ratio (double)(*:  &gt; 0.0)\n");
+    printf("\t\tWhen multiplying, vals &lt; 1 compress,  &gt; 1 expand\n");
+    printf("\t\tNB1: vals &lt; 1 * scaling factors &lt; 1 become very small!\n");
+    printf("\t\tNB2: if startf = 0, a simultaneity will result\n");
+    printf("\t  inscore.sc\tassumed to have diff values for \n");
+    printf("\t     each event, but = inscore values will also \n");
+    printf("\t     all be = in the outscore, though rescaled\n");
+    printf("\t  outscore.sc\tCsnd scorefile produced by prg\n");
+        exit(1);
+}
+void
+main(int argc, char *argv[])
+int    argc;
+char    *argv[];
+{
+    EVENT *e, **f;
+    EVLIST *a, *b;
+    int n, i;        /*declare the int counters to be used */
+    int ampf = 1000;    /* user input for amplitude scaling factor */
+    double startf = 0;    /* user input for start time scaling factor */
+    double durf = 1;    /* user input for duration scaling factor */
+    double freqf = 1.01;    /* variable for pitch scaling factor */
+    /* READ USER-DEFINED FLAGS/PARAMETER INPUT FROM COMMAND LINE */
+    while(argc  &gt;  1 &amp;&amp; argv[1][0] == '-' &amp;&amp; argv[1][1] != 0) {
+        switch(argv[1][1]) {
+        case('s'):
+            startf = atof(&amp;argv[1][2]);
+            fprintf(stderr,"\nuser's time factor = %f\n", startf);
+            argc--, argv++;
+            break;
+        case ('d'):
+            durf = atof(&amp;argv[1][2]);
+            printf("user's duration factor = %f\n", durf);
+            argc--, argv++;
+            break;
+        case ('a'):
+            ampf = atoi(&amp;argv[1][2]);
+            printf("user's ampl factor  = %d\n", ampf);
+            argc--, argv++;
+            break;
+        case ('f'):
+            freqf = atof(&amp;argv[1][2]);
+            printf("user's freq factor  = %f\n", freqf);
+            argc--, argv++;
+            break;
+        default:
+            fprintf(stderr, "CS10ALTR: '%s' is not one of the \
+options\n", argv[1]);
+            phelp();
+            exit(1);
+        }
+    }
+    /* OPEN INSCORE &amp; OUTSCORE */
+    initial(argc, argv);    /* check reading the arguments and open files */
+    if(argc &lt; 2) {        /* Test that user's commandline is ok */
+        phelp();
+        exit(1);
+    }
+    /* PROCEED TO CREATE OUTPUT SCORE FILE */
+    putstr(";Csound scorefile output by CS10ALTR:");
+    a = lget();        /* read input score into event list "a"  */
+    b = lsepf(a);        /* separate out the f statements */
+    lput(b);        /* write f statements into the score */
+    lrelev(b);        /* and release the spaces used */
+    e = defev("t0 76");    /* define event for tempo statement */
+    putev(e);        /* write tempo statement to score */
+    lput(a);        /* write the list of events "a" */
+    putstr("s");        /* write section end marker */
+    putev(e);        /* write tempo statement again */
+    b = lcopyev(a);        /* make a copy of events  in list "a" */
+    n = b-&gt;nevents;        /* and count the number copied */
+    f = &amp;a-&gt;e[1];        /* let f = the address of the first event */
+    /* adapt inscore according to user's inputs */
+    /* CALL USER-DEFINED FUNCTIONS TO ALTER EACH PFIELD */
+    for(i=0; i&lt;=n-1; i++) {
+        (*f)-&gt;p[2] = newstt((*f)-&gt;p[2],startf);    /* alter start times */
+        (*f)-&gt;p[3] = newdur((*f)-&gt;p[3],durf);    /* alter durations */
+        (*f)-&gt;p[4] = newamp((*f)-&gt;p[4],ampf);    /* alter amplitudes */
+        (*f)-&gt;p[5] = newpch((*f)-&gt;p[5],freqf);    /* alter pitches */
+        f++;                    /* move -&gt; next event */
+    }
+    a = lcat(b,a);        /* join "a" list events to "b" list events */
+    lput(a);        /* write the complete event list to outscore */
+    putstr("e");        /* write end-of-score marker */
+}                /* end of main */
+/* USER-DEFINED FUNCTIONS */
+double
+newstt(double st, double sf)
+/* double    st;    start time variable as in pfield 2 */
+/* double    sf;    start time factor input on command line */
+{
+    st *= sf;    /* start time increases by user's factor */
+    fprintf(stderr, "\ndiagnostic, newst(): new start time = %.3f\n", st);
+    return (st);
+}
+double
+newdur(double du, double df)
+/* double du;    duration variable as in pfield 3 */
+/* double df;    duration factor input on command line */
+{
+    du *= df;    /* duration scaled by user's factor */
+    fprintf(stderr, "diagnostic, newst(): new duration = %.3f\n", du);
+    return (du);
+}
+int
+newamp(int am, int af)
+/* int am;    amplitude variable as in pfield 4 */
+/* int af;     amplitude factor input on command line */
+{
+    am += af;    /* amplitude increase by user's factor */
+    if(am  &gt;= 30000) {    /* attempt setting amplitude limits */
+        am -= af;    /* dim if reaches upper limit */
+        if(am &lt;= 500) {
+            am += af; /* cresc if reaches lower limit */
+        }
+    }
+    fprintf(stderr, "diagnostic, newst(): new amplitude = %.3d\n", am);
+    return(am);
+}
+double
+newpch(double pch, double ff)
+/* double  pch;    pitch value as in pfield 5 */
+/* double  ff;  scaling factor input on command line */
+{
+    pch *= ff;    /* pitch scaled by user's scaling factor */
+    fprintf(stderr, "diagnostic, newst(): new pitch = %.3f\n", pch);
+    return(pch);
+}</pre></details>
+<h3>CS11CUE.C: Create n Event Blocks at Specified Time Cues</h3>
+<p>(See CDP <em>Csound</em> Manual, p. 90.) The power of <em>Cscore</em> begins to be unveiled in this program supplied in the <em>Csound</em> manual. It builds on the two previous ones, but begins to do something different when the line of code <em>holdn = n</em> stores a counter value and a new counter is initialised with <em>i = 0</em>.</p>
+<p>A look at an outline of the (adapted) score produced by this program will help us to understand how it is coded.</p>
+<pre>original block for comparison (I've commented out the code which does this)
+diagnostic: event block 1, time cue=...
+i1 ... (series of i-statements)
+diagnostic: event block 2, time cue=...
+i1 ... (series of i-statements)
+diagnostic: event block 3, time cue=...
+i1 ... (series of i-statements)</pre>
+<p>A double loop structure is created in which the purpose of the OUTER loop is to cause the processing to go back to the beginning of the list: <em>f = &amp;a-&gt;e[1]</em>. Note that the counter for the INNER loop is reset to the full number of events before processing the second block. This is what the extra copy of n (<em>holdn</em>) is for: it stays the same and is used to reset the counter. Then the inner loop moves through each of the events, altering their amplitude. When this inner loop comes to the end of the list, note that the counter for the outer loop is incremented; the outer loop ceases when this counter reaches 2, i.e., which is the third iteration, because the count began at 0.</p>
+<p>The outer loop counter could be made to repeat the loop any number of times, thus creating n number of blocks, and the inner loop counter is set to the number of events in the list, so that each block contains versions of all the events. The double loop structure does not of course have to be used to create time cues. <em>The re-timed blocks occur with this program only because the cues are used to alter p2.</em> My program allocates memory dynamically as it reads the file of cues; be careful lest this code is machine-specific.</p>
+<div class="run" data-t="606"></div><p class="cap"><b>Figure 6.6.</b> <em>cs11cue</em> with seven time cues. The last three make the blocks overlap.</p><details><summary style="cursor:pointer;font-weight:600">The C source of cs11cue.c</summary><pre style="max-height:26rem;overflow:auto">/* CS11CUE.C - create n event blocks at specified time cues, with cresc/dim */
+/* CS11CUE V0.8TT A Endrich,  17 August 1995 */
+/* Developed from Cscore example in Csound manual */
+/* 24 Dec 1997 - Atari drand48() replaced by rand() for use on PC's */
+/*
+ * Derived from example of applying diminuendo in CDP Csound Manual, p.91
+ * Illustrates the way the 'i' events of a score can be separated out,
+ *    copied, re-shaped, re-copied etc.; in this case the emphasis is on
+ *    start times (p2) and amplitude (p4).
+ * Extended (AE) to allow inputting time cues from a file, to control the
+ *    number of blocks from the command line, and to cresc/dim to/from the
+ *    center of each event block;  also several start time processing
+ *    options, each in a separate function;  cries out for a transposition
+ *    option.
+ * Note that the nature of the inscore.sc greatly affects the results, and
+ *    that the blocks of events can be separated in time or overlap,
+ *    depending on whether the cues are &gt; or &lt; the time interval between
+ *    events in inscore.sc.
+ * I've left the diagnostic messages in for now because it's useful to know
+ *    what the program thinks these values are.
+ */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include "cscore.h"
+/* DECLARE #DEFINES */
+#define    ADD        0
+#define    MULTIPLY    1
+#define    RAND        2
+#define    SAME        0
+#define    DIFFERENT    1
+/* DECLARE USER-DEFINED FUNCTIONS */
+void phelp(void);
+/* name(pval, cueval, process_type, score_type, counter) */
+double stt_up(double, double, int, int, int);    /* fn to shape s_times incr'g */
+double stt_dwn(double, double, int, int, int);    /* fn to shape s_times decr'g */
+/* name(pval, ampfactor, process_type, score_type, counter) */
+int vol_up(int, int, int, int, int);        /* fn to shape amps incr'g */
+int vol_dwn(int, int, int, int, int);        /* fn to shape amps decr'g */
+/* GLOBAL VARIABLES */
+double    *cues;        /* array to hold user's time cues */
+double    mult;        /* amplitude change factor multiplier */
+int    holdamp;    /* to hold high amp for case SAME down */
+int    range;        /* sets range for random function */
+/* USAGE / HELP */
+void
+phelp(void) {
+    printf("\nCS11CUE: create n event-blocks at specified time cues, \
+with cresc/dim\n");
+    printf("\nUsage:\n");
+printf("cs11cue  -nnumcues -aampfactor [-mmultiplier] -tprocesstype \n");
+    printf("\t\t[-rrange] -iscoretype cuefile inscore.sc outscore.sc\n");
+    printf("\t-nnumcues\t(int) number of cues (temp measure!)\n");
+    printf("\t-aampfactor\t(int) amp change factor (+: 0-&gt;x000)\n");
+    printf("\t-mmultiplier\t(double) amp scaling ratio (*: &gt;0\n");
+    printf("\t-tprocesstype\t(int) type is way to process times\n");
+    printf("\t\t0: ADD fixed value\n");
+    printf("\t\t1: MULTIPLY by cueval &amp; multiplier\n");
+    printf("\t\t2: RANDOM (randval(0-1)*timecue*range)\n");
+    printf("\t-rrange\t\t(int) numerical range for rand fn\n");
+    printf("\t\tWARNING: Start times can be excessively high\n");
+    printf("\t\tif both start time &amp; cueval are rather large.\n");
+    printf("\t-iscoretype\ttype of input scorefile:\n");
+    printf("\t\t0: SAME\tvals in event pfields are the same\n");
+    printf("\t\t1: DIFFERENT\tvals in ev pfields are different\n");
+    printf("\tcuefile\t\tinfile of cue times (sec) (double)\n");
+    printf("\tinscore.sc    input Csound score file\n");
+    printf("\toutscore.sc    Csound score file output by program\n");
+    exit(1);
+}
+void
+main(int argc, char *argv[])
+int    argc;
+char    *argv[];
+{
+    EVENT     *e, **f;    /* **f points to event struc in evlist struc */
+    EVLIST     *a, *b;    /* pointers to the event list structures */
+    FILE     *fp1;        /* input file of cue times */
+    int     i, j, k, n, holdn, numcues;
+    int     eof_flag = 0, ptype, stype, ampf, holdamp = 0;
+    char     message[81];    /* storage for diagnostic messages */
+    /* READ USER-DEFINED FLAGS/PARAMETER INPUT FROM COMMAND LINE */
+    while(argc &gt; 1 &amp;&amp; argv[1][0] == '-' &amp;&amp; argv[1][1] != 0) {
+        switch(argv[1][1]) {
+        case ('n'):
+            numcues = atoi(&amp;argv[1][2]);
+            printf("\n file has % time cues\n", numcues);
+            /* this is a fudge:  should be able to read this from */
+            /*   the file itself, but can't program this yet */
+            argc--, argv++;
+            break;
+        case ('a'):
+            ampf = atoi(&amp;argv[1][2]);
+            printf("\n amp factor is: %f \n", ampf);
+            argc--, argv++;
+            break;
+        case ('m'):
+            mult = atof(&amp;argv[1][2]);
+            printf("\n amp multiplier is: %f \n", mult);
+            argc--, argv++;
+            break;
+        case ('r'):
+            range = atoi(&amp;argv[1][2]);
+            printf("\n rand range is: %f \n", range);
+            argc--, argv++;
+            break;
+        case ('t'):
+            ptype = atoi(&amp;argv[1][2]);
+            printf("processing type is: %d\n", ptype);
+            argc--, argv++;
+            break;
+        case ('i'):
+            stype = atoi(&amp;argv[1][2]);
+            printf("input score type is: %d\n", stype);
+            argc--, argv++;
+            break;
+        default:
+            fprintf(stderr, "CS11CUE: '%s' is not one of the \
+options\n", argv[1]);
+            phelp();
+            exit(1);
+        }
+    }
+    /* READ USER'S INPUT FILE OF CUE TIMES;  OPEN INSCORE &amp; OUTSCORE */
+    if((fp1 = fopen(argv[1], "r"))==NULL) {
+        fprintf(stderr, "\nUnable to open your cuefile %s \n", argv[1]);
+        phelp();
+        exit(1);
+    }
+    argc--, argv++;    /* inscore.sc &amp; outscore.sc now remaining on cmdline */
+    if((cues = (double *)malloc(numcues * sizeof(double)))==NULL) {
+        fprintf(stderr,"\n\tcannot allocate memory for cues array\n");
+    }
+    for(i = 0; i &lt; numcues &amp;&amp; eof_flag != EOF; ++i) {
+        eof_flag = fscanf(fp1, "%lf", &amp;cues[i]);
+        if(eof_flag != EOF) {
+            fprintf(stderr,"cue %d read as %lf\n", i, cues[i]);
+        }
+    }
+    initial(argc, argv);    /* re-check args &amp; open inscore &amp; outscore */
+    if(argc &lt; 2) {        /* Usage if not enough filenames */
+        phelp();
+        exit(1);
+    }
+    /* PROCEED TO CREATE THE OUTPUT SCORE FILE */
+    a = lget();        /* read in the inscore */
+    b = lsepf(a);        /* separate out the f statements */
+    lput(b);        /* write f statements to outscore */
+    lrelev(b);        /* release space used */
+    e = defev("t 0 76");    /* define tempo event */
+    putev(e);        /* write this tempo event to outscore */
+/*    lput(a);         put orig events in score for comparison */
+/*    putstr("s\n");        end-of-section;  new times begin at 0 */
+/*    putev(e);        write new tempo event for next section */
+    n = a-&gt;nevents;        /* set n to number of events in list 'a' */
+    printf("diagnostic:  n = a-&gt;nevents = %d\n", n);
+    holdn = n;        /* second variable which won't change */
+    i = 0;            /* counter through cue array set to 0 */
+    j = 0;            /* inner loop counter */
+    k = 0;            /* counter for decrementing values */
+    /* THE NUMBER OF TIME CUES SPECIFIES THE NUMBER OF BLOCKS: */
+    for(i = 0; i &lt; numcues; i++) { /* numcues OUTER loops = event blocks */
+        printf("\ndiagnostic:  Event block %d, time cue=%lf\n",\
+i, cues[i]);
+        f = &amp;a-&gt;e[1];    /* reset pointer to first event of list a */
+                /* i.e. make a new block */
+        n = holdn;    /* reset n to original event count */
+        /* THIS HANDLES THE EVENTS OF EACH BLOCK, CALLING FUNCTIONS: */
+        for(j = 0; j &lt; n; j++) {  /* INNER loop: adjust event pfields */
+           if(i &lt; abs(n/2)) {
+            (*f)-&gt;p[2] = stt_up((*f)-&gt;p[2],cues[i],ptype,stype,j);
+            (*f)-&gt;p[4] = vol_up((*f)-&gt;p[4],ampf,ptype,stype,j);
+            holdamp = (*f)-&gt;p[4];    /* hold amplitude peak */
+            f++;            /* move on to next event */
+           }
+            /* NEXT CODE HANDLES CRESC/DIM, WITH OVERFLOW CONTROL */
+            /* NOTE THAT INCREASE ADDED TO VALS OF PREVIOUS BLOCK */
+           else {
+            (*f)-&gt;p[2] = stt_up((*f)-&gt;p[2],cues[i],ptype,stype, k);
+            (*f)-&gt;p[4] = vol_dwn((*f)-&gt;p[4], ampf, ptype, stype, k);
+            f++;            /* move on to next event */
+            k++;
+           }
+        }
+        sprintf(message, "\n;diagnostic: cue = %f", cues[i]);
+        putstr(message); /*note method of writing diagnostic to .sc */
+        lput(a);    /* write this event-list-block to outscore */
+    }            /* back to OUTER FOR loop &amp; do next block */
+    putstr("e");        /* write end of score marker */
+}
+/* SUBROUTINES TO ADD TIME CUES TO ALL START TIMES &amp; ALTER AMPLITUDES */
+/* NB - The next time cue is added to the start time of the previous block. */
+double
+stt_up(double p2, double cueval, int tflag, int sflag, int counter)
+/* double p2;        current p2 value (start time ) */
+/* double cueval;     current time cue value to use in calculations */
+/* int    tflag;      processing type flag */
+/* int    sflag;        inscore type flag */
+/* int    counter;    loop counter */
+{
+    if(tflag == ADD &amp;&amp; sflag == SAME) {        /* type 0 0 */
+        p2 = p2 + (counter * cueval);
+    }
+    if(tflag == ADD &amp;&amp; sflag == DIFFERENT) {    /* type 0 1 */
+        p2 = p2 + cueval;
+    }
+    if(tflag == MULTIPLY &amp;&amp; sflag == SAME) {    /* type 1 0 */
+        p2 = p2 + (counter * cueval * mult);
+    }
+    if(tflag == MULTIPLY &amp;&amp; sflag == DIFFERENT) {    /* type 1 1 */
+        p2 = p2 + (cueval * mult);
+    }
+    if(tflag == RAND &amp;&amp; sflag == SAME) {        /* type 2 0 */
+        p2 = p2 + (int)(rand()*counter*cueval);
+    }
+    if(tflag == RAND &amp;&amp; sflag == DIFFERENT) {    /* type 2 1 */
+        p2 = p2 + (rand()*cueval);
+    }
+    return(p2);
+}
+/* SUBROUTINES TO INCREMENT AMOUNT BY WHICH THE AMPLITUDE IS CHANGED */
+/* NB - change is added to/subtracted  from the values of the previous block */
+int
+vol_up(int p4, int af, int tflag, int sflag, int counter)
+/* int    p4;        current p4 value (amplitude) */
+/* int    af;        amplitude change factor */
+/* int    tflag;        processing type flag */
+/* int    sflag;        inscore type flag, 0: same vals, 1: diff. vals */
+/* int    counter;    event loop count */
+{
+    if(tflag == ADD &amp;&amp; sflag == SAME) {        /* type 0 0 */
+        p4 = p4 + (counter * af);    /* amplitude change */
+    }
+    if(tflag == ADD &amp;&amp; sflag == DIFFERENT) {    /* type 0 1 */
+        if(counter == 0) af = 0;        /* 1st event zero */
+        p4 = p4 + af;
+    }
+    if(tflag == MULTIPLY &amp;&amp; sflag == SAME) {    /* type 1 0 */
+        p4 = p4 + (counter * af * mult);    /* amplitude change */
+    }
+    if(tflag == MULTIPLY &amp;&amp; sflag == DIFFERENT) {    /* type 1 1 */
+        if(counter == 0) af = 0;        /* 1st event zero */
+        p4 = p4 + (af * mult);
+    }
+    if(tflag == RAND &amp;&amp; sflag == SAME) {        /* type 2 0 */
+        p4 = p4 + (int)(rand()*counter*af); /* ampl change */
+    }
+    if(tflag == RAND &amp;&amp; sflag == DIFFERENT) {    /* type 2 1 */
+        if(counter == 0) af = 0;        /* 1st event zero */
+        p4 = p4 + (rand()*af);        /* amplitude change */
+    }
+    return(p4);
+}
+int
+vol_dwn(int p4, int af, int tflag, int sflag, int counter)
+/* int    p4;        current p4 value (amplitude) */
+/* int    af;        amplitude change factor */
+/* int    tflag;        processing type flag */
+/* int    sflag;        inscore type flag, 0: same vals, 1: diff. vals */
+/* int    counter;    event loop count */
+{
+    if(tflag == ADD &amp;&amp; sflag == SAME) {        /* type 0 0 */
+        p4 = holdamp - (counter * af);        /* amplitude change */
+    }
+    if(tflag == ADD &amp;&amp; sflag == DIFFERENT) {    /* type 0 1 */
+        if(counter == 0) af = 0;        /* 1st ev no change */
+        p4 = p4 - af;
+    }
+    if(tflag == MULTIPLY &amp;&amp; sflag == SAME) {    /* type 1 0 */
+        p4 = holdamp - (counter * af * mult);
+    }
+    if(tflag == MULTIPLY &amp;&amp; sflag == DIFFERENT) {    /* type 1 1 */
+        if(counter == 0) af = 0;        /* 1st ev no change */
+        p4 = p4 - (af * mult);            /* subtract */
+    }
+    if(tflag == RAND &amp;&amp; sflag == SAME) {        /* type 2 0 */
+        p4 = p4 - (int)(rand()*counter*af);
+    }
+    if(tflag == RAND &amp;&amp; sflag == DIFFERENT) {    /* type 2 1 */
+        if(counter == 0) af = 0;        /* 1st ev no change */
+        p4 = p4 - (rand()*af);
+    }
+    return(p4);
+}</pre></details>
+<h3>CS12CHRD.C: Explore the Pitch/Sound Continuum with Fibonacci-based Chords</h3>
+<p>CS12CHRD takes advantage of <em>Csound's</em> ability to specify precise frequencies. The algorithm builds chords of user-definable density in which the frequency relationships are defined by the Fibonacci series. The interesting part of the algorithm concerns enabling the user to specify both the size of the interval to be spanned and the 'density' of the chord, i.e., the number of frequency components.</p>
+<div class="run" data-t="607"></div><p class="cap"><b>Figure 6.7.</b> Five chords of <em>cs12chrd,</em> from four notes in a fifth to twenty-four notes in three octaves.</p><details><summary style="cursor:pointer;font-weight:600">The C source of cs12chrd.c</summary><pre style="max-height:26rem;overflow:auto">/* CS12CHRD.C - explore pitch/sound continuum with Fibonacci-based chords
+ *        CS12CHRD  V0.8TT, A Endrich  17 August 1995"
+ * Program to create microtonal Fibonacci harmonies within user-selected
+ *    user-selected intervals.
+ * This version simplifies the approach as suggested by MCA.
+ */
+/* HEADERS  - delete as appropriate */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;     /* for atof() ... */
+#include &lt;math.h&gt;     /* for the higher maths functions */
+#include &lt;osbind.h&gt;     /* for GEM applications */
+#include "cscore.h"    /* omit if not using Cscore */
+void phelp(void);
+/* USAGE / HELP */
+void
+phelp(void) {    /* Adapt / omit the phelp() function for each program */
+    printf("\nCS12CHRD - create Fibonacci harmonies\n");
+    printf("\nUsage:  cs12chrd -sstartser -vnextval -ffreq -iinterval \
+-nnumterms outscore\n");
+    printf("\t-sstartser    first term of the series ( &gt;  0.0)\n");
+    printf("\t-vnextval    second term of the series ( &gt; startser)\n");
+    printf("\t-ffreq        root or central freq in Hz\n");
+    printf("\t-iinterval    interval span within which to create the \
+harmony\n");
+    printf("\t\t\tharmonic complex;  express as a floating point number\n");
+    printf("\t-nnumterms    number of terms in the Fibonacci series to\n");
+    printf("\t\t\tbe used to generate harmonies (integer)\n");
+    printf("\toutscore = name of Csound .sc created by the program\n");
+    exit(1);
+}
+/* DECLARING MAIN */
+void
+main(int argc, char *argv[])
+int    argc;
+char    *argv[];
+{
+/* DECLARATIONS OF VARIABLES */
+    EVENT    *e;
+    EVLIST    *a;
+    double    startser;  /* fp value of initial term in Fibonacci series    */
+    double    nextval;   /* next (2nd) value in series */
+    double    rootfreq;  /* root or central freq for the harmonic complex   */
+    double    interval;  /* interval span within which the harmonic complex */
+               /*   is to be situated;  express as a ratio        */
+    int    numterms;  /* number of terms in the Fibonnaci series to be   */
+               /*   used to generate harmonies within interval    */
+    int    i;       /* loop counter */
+    double    *fibseries;  /* Array for fibonacci series      */
+    double    *harms;    /* Array for frqs which make up the harm */
+    double  nextharm;  /* second frequency of the harmony */
+    double    fibnvaln;  /* nth value of series */
+    double  afreq;       /* temp variable for 1st two freqs of series */
+    double  finalfrq;  /* frequency at nth term of the series */
+    double  span;       /* interval span from freq to finalfrq */
+    double  scalingf;  /* scaling factor for frequencies      */
+    double  term2temp; /* temp variable for 2nd term of series */
+    double  stime1;       /* start time for 1st event */
+    double  stime2;       /* start time for 3rd event */
+/*    long    _mem;         for a memory check */
+/* DISPLAY AVAILABLE RAM WHILE RUNNING THE PROGRAM (written for Atari TT) */
+/*  _mem = (long)Malloc(-1); */
+/*  printf("\n\nMEMORY CHECK:  _mem is %ld\n\n", _mem); */
+/* READ USER-DEFINED FLAGS/PARAMETER INPUT FROM COMMAND LINE */
+while(argc  &gt;  1 &amp;&amp; argv[1][0] == '-' &amp;&amp; argv[1][1] != 0) {
+    switch(argv[1][1]) {
+    case ('s'):
+        startser = atof(&amp;argv[1][2]);
+        printf("start of series = %f\n", startser);
+        argc--, argv++;
+        break;
+    case ('v'):
+        nextval = atof(&amp;argv[1][2]);
+        printf("2nd term of series = %f\n", nextval);
+        argc--, argv++;
+        break;
+    case ('f'):
+        rootfreq = atof(&amp;argv[1][2]);
+        printf("root frequency = %f\n", rootfreq);
+        argc--, argv++;
+        break;
+    case ('i'):
+        interval = atof(&amp;argv[1][2]);
+        printf("interval ratio = %f\n", interval);
+        argc--, argv++;
+        break;
+    case ('n'):
+        numterms = atoi(&amp;argv[1][2]);
+        printf("number of terms in series is %d\n", numterms);
+        argc--, argv++;
+        break;
+    default:
+        fprintf(stderr, "CS12CHRD: '%s' is not an available \
+option\n", argv[1]);
+        phelp();
+        exit(1);
+    }
+}
+if(argc  &gt;  2) {
+    fprintf(stderr, "\nYou appear to have too many arguments in\
+ the command line.  Check usage below:\n");
+    phelp();
+    exit(1);
+}
+/* CDP VERSION OF INITIAL() NB - initial() handles opening infile &amp; outfile */
+initial(argc, argv); /* when using cscore.lib only */
+/* any other variables to be used need to go here */
+/*  DYNAMIC MEMORY ALLOCATION FOR THE ARRAYS */
+if((fibseries = (double *)malloc(numterms * sizeof(double)))==NULL) {
+    fprintf(stderr,"\n\tcannot allocate memory for fibseries[]\n");
+}
+if((harms = (double *)malloc(numterms * sizeof(double)))==NULL) {
+    fprintf(stderr,"\n\tcannot allocate memory for harms[]\n");
+}
+/* CALCULATE TERMS OF THE FIBONACCI SERIES ACC. TO USER INPUT */
+/* NB - term 1 is input for -sstartser and term 2 is input for -vnextval */
+term2temp = nextval;         /* temp variable for nextval (which gets updated) */
+fprintf(stderr, "\tFibn term 0, value: %f\n", startser);
+fprintf(stderr, "\tFibn term 1, value: %f\n", nextval);
+for(i = 2; i &lt;= numterms-1;  i++) {
+    fibseries[i] = startser + nextval;  /* = the 3rd term of the series */
+    startser = nextval;
+    nextval = fibseries[i];
+       fprintf(stderr, "\tFibn term %d, value: %f\n", i, fibseries[i]);
+}
+/* DO CALCULATIONS NEEDED TO DETERMINE THE EQUIVALENT FREQUENCY VALUES */
+/* FORMULA: freq[i] = rootfreq + (fibseries[i] * scaling_factor) */
+finalfrq = rootfreq * interval;        /* startfrq * interval_ratio */
+span     = finalfrq - rootfreq;        /* calculate interval span in Hz */
+fibnvaln = nextval;           /* nextval now set to last val of fibseries[i] */
+scalingf = (span/fibnvaln);        /* frequency scaling factor */
+nextharm = rootfreq + (term2temp * scalingf); /* 2nd frequency of harmony */
+for(i = 2; i &lt;= numterms-1; i++) {
+    harms[i] = rootfreq + (fibseries[i] * scalingf); /* starts at 3rdval */
+fprintf(stderr, "\ndiagnostic: term %ld, fibnnum %ld", i, fibseries[i]);
+}
+/* WRITE INITIAL PART OF THE CSOUND SCOREFILE */
+putstr(";FIBNHARM.SC\n\n");    /* generic name of outfile */
+putstr("f1 0 256 10 1 0.7 0 0.9 0 0.8 0 0.6 ;sine wave function statement\n");
+e = defev("t 0 60");        /* define a tempo statement event */
+putev(e);                /* write this event to the score */
+a = lcreat(numterms);
+stime1 = 0.0;
+/* WRITE THE FIRST TWO SCOREFILE EVENTS (terms 1 &amp; 2 of the series): */
+afreq = rootfreq;        /* set first freq to user's -ffreq */
+for (i =0; i &lt; 2; i++) {
+    e = createv(7);      /* create space for 7 pfields */
+    e-&gt;op = 'i';        /* define op code for 'instrument' */
+    e-&gt;p[1] = 1;        /* set this to instrument 1 */
+    e-&gt;p[2] = stime1;    /* start at time  */
+    e-&gt;[3] = 3;        /* 1st event lasts 2 sec. */
+    e-&gt;p[4] = 30000/numterms; /* amplitude is scaled */
+    e-&gt;p[5] = afreq;    /* 1st event: user input in Hz */
+    e-&gt;p[6] = 0.5;        /* 1/2 sec attack envelope */
+    e-&gt;p[7] = 0.5;        /* 1/2 sec decay envelope */
+    a = lappev(a,e);    /* append event to list of events */
+    afreq = nextharm;     /* set 2nd freq as calculated above */
+    stime1 += 0.0;        /* change this to produce temporal offsets */
+}
+stime2 = 0.0;
+/* WRITE THE REST OF THE SCOREFILE EVENTS: */
+for(i = 2; i &lt;= numterms-1; i++) {
+    e = createv(7);      /* create space for 7 pfields */
+    e-&gt;op = 'i';        /* define op code for 'instrument' */
+    e-&gt;p[1] = 1;        /* set this to instrument 1 */
+    e-&gt;p[2] = stime2;     /* start at time  */
+    e-&gt;p[3] = 3;        /* 1st event lasts 2 sec. */
+    e-&gt;p[4] = 30000/numterms;  /* amplitude is scaled */
+    e-&gt;p[5] = harms[i];
+    e-&gt;p[6] = 0.5;        /* 1/2 sec attack envelope */
+    e-&gt;p[7] = 0.5;        /* 1/2 sec decay envelope */
+    a = lappev(a,e);    /* append event to list of events */
+    stime2 += 0.0;        /* change this to produce temporal offsets */
+}
+/* COMPLETE THE CSOUND SCORE FILE */
+lput(a);            /* write to outfile */
+lrelev(a);            /* release memory */
+putstr("e");            /* end scorefile marker */
+}  /* end of main */
+/*
+ * Ideas for further development:
+ *    gliss from root freq to filled interval;
+ *    gliss from n notes in interval a to n notes in interval b;
+ *    have rootfreq as central to chord going both up &amp; down.
+ */</pre></details>
+<h3>CS13TEXT.C: Make a Sound Texture</h3>
+<p>This program is used in conjunction with a specially designed <em>Csound</em> orchestra (<em>in13text.orc</em>) in order to create a sound texture which fills an enveloped shape (values increase and decrease), gets louder and softer within each block, becomes temporally denser towards the half-way point, and spreads out again from there to the end.</p>
+<p>The score creates the note events and handles the temporal density/expansion by manipulating the start times.</p>
+<div class="run" data-t="608"></div><p class="cap"><b>Figure 6.8.</b> Two textures of <em>cs13text,</em> with a fixed change and with a linear series.</p><details><summary style="cursor:pointer;font-weight:600">The C source of cs13text.c</summary><pre style="max-height:26rem;overflow:auto">/* 24 Dec 1997 - Atari drand48() replaced by rand() for use on PC's */
+/* CS13TEXT.C - create a sound texture, with user inputs &amp; processing options
+ *         CS13TEXT  V0.7TT, a Cscore program by A Endrich 17 Aug 1995
+ *
+ * Program to build a controlled texture of note events with expand-compress.
+ * This version uses four change factors for four parameters (start time,
+ *    duration, amplitude and pitch), though with appropriately different
+ *    functions for each.
+ * The pitch change factor is a frequency in Hz;  NB - it is NOT a ratio.
+ * Starting point is an inscore.sc.:
+ *    number of events is read from the inscore.sc;  there can be 2 types:
+ *      type 0: an inscore with all = values for each of the 4 key params;
+ *        start times are usually all 0;
+ *          values expand &amp; compress from these starting values;
+ *        note that low values &amp; high change factors may go below
+ *            zero;  the program doesn't prevent this: check the score!
+ *      type 1: an inscore with different values;  same warnings as above
+ * Note how the logic &amp; arithmetic of the functions differs for these two
+ *    types of inscores.
+ * Further development planned:  to combine with the time cues program, and
+ *    implement more functions with which to massage the values.
+ */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include  "cscore.h"
+/* DECLARE #DEFINES */
+#define    SAME       0
+#define    DIFFERENT  1
+#define    FIXED       0
+#define    RAND       1
+#define    LIN_SERIES 2
+#define    LOG_SERIES 3
+#define EXP_SERIES 4
+/* DECLARE USER-DEFINED FUNCTIONS */
+/* name(current_pval,ppval, change_factor, process_type, score_type, counter) */
+void   phelp(void);
+double stt_up(double, double, double, int, int, int);   /* start times incr'g */
+double dur_up(double, double, double, int, int, int);    /* durs increasing */
+int    amp_up(int, int, int, int, int, int);        /* amps increasing */
+double frq_up(double, double, double, int, int, int);    /* freqs increasing */
+double stt_dwn(double, double, double, int, int, int);    /* start times decr'g */
+double dur_dwn(double, double, double, int, int, int);    /* durs decreasing */
+int    amp_dwn(int, int, int, int, int, int);        /* amps decreasing */
+double frq_dwn(double, double, double, int, int, int);    /* freqs decreasing */
+/* DECLARE GLOBAL VARIABLES */
+double    holddur;    /* to hold high dur for case FIXED SAME down */
+int    holdamp;    /* to hold high amp for case FIXED SAME down */
+double    holdfrq;    /* to hold high freq for case FIXED SAME down */
+/* USAGE MESSAGE */
+void
+phelp(void) {
+    printf("CS13TEXT- create an event texture with density controls\n");
+    printf("Usage:  cs13text   -sstartf -ddurf -aampf -ffreqf\n");
+    printf("\t\t-ttype -iscoreflag inscore outscore.sc \n");
+    printf(" -sstartf  (double) start time change per event (Default 0)\n");
+    printf(" -ddurf    (double) duration change per event (Default 1)\n");
+    printf(" -aamplf   (int) amplitude change per event (e.g 1000)\n");
+    printf(" -ffreqf   (double) freq in Hz by which to change frequency\n");
+    printf(" -ttype       (int) texture processing algorithm type:\n");
+    printf("\t\t0 - FIXED change \n");
+    printf("\t\t1 - RAND change \n");
+    printf("\t\t2 - LINEAR series: (count*change)+current_value=newval\n");
+    printf("\t\t3 - LOGARITHMIC series (not implemented)\n");
+    printf("\t\t4 - EXPONENTIAL series (not implemented) \n");
+    printf(" -iscoreflag\ttype of input scorefile: \n");
+    printf("\t\t0 - inscore is template with same values for ea. event\n");
+    printf("\t\t1 - inscore is a 'real' score with varying values\n");
+    printf(" inscore  name of input scorefile\n");
+    printf(" outscore name of output scorefile\n");
+    exit(1);
+}
+/* MAIN() */
+void
+main(int argc, chr *argv[])
+int    argc;        /* counter for commandline arguments */
+char    *argv[];    /* string array for commandline arguments */
+{
+    EVENT    *e, **f;    /* declare structure an event (incl pfields) */
+    EVLIST  *a, *b;        /* declare structure for your list of events */
+    /* any other variables to be used need to go here */
+    int    i = 0, j = 0;    /* loop counters for increase &amp; decrease */
+    int    numev;        /* number of events in inscore  */
+    int    half;        /* counter for two halves of the texture */
+    int    type;        /* texture processing type: 0, 1, 2, 3, 4 ... */
+    int    scoreflag;    /* inscore type: 0 (same vals), 1 (diff vals) */
+    int    amplf;        /* amplitude change per event (0-32767 scale) */
+    double  startf;        /* start time change per event in sec. */
+    double  durf;        /* duration change per event in sec. */
+    double    freqf;        /* frequency change per event in Hz */
+    double    hpp2;        /* to hold previous p2 val: case LINEAR SAME */
+    double    hpp3;        /* to hold previous p3 val: case LINEAR SAME */
+    double    hpp4;        /* to hold previous p4 val: case LINEAR SAME */
+    double    hpp5;        /* to hold previous p5 val: case LINEAR SAME */
+    /* READ INPUTS */
+    while(argc &gt; 1 &amp;&amp; argv[1][0] == '-') {
+        switch(argv[1][1]) {        /* loop to pick up the flags */
+        case ('s'):
+            startf = atof(&amp;argv[1][2]); /* start time change */
+            printf("start time factor: %f\n", startf);
+            break;
+        case ('d'):
+            durf = atof(&amp;argv[1][2]); /* duration change */
+            printf("duration factor: %f\n", durf);
+            break;
+        case ('a'):
+            amplf = atoi(&amp;argv[1][2]); /* amplitude change */
+            printf("amplitude scaling factor: %d\n", amplf);
+            break;
+        case ('f'):
+            freqf = atof(&amp;argv[1][2]); /* frequency change */
+            printf("frequency scaling factor: %f\n", freqf);
+            break;
+        case ('t'):
+            type = atoi(&amp;argv[1][2]);  /* processing type */
+            printf("processing type: %d\n", type);
+            break;
+        case ('i'):
+            scoreflag = atoi(&amp;argv[1][2]);  /* inscore type */
+            printf("inscore type: %d\n", scoreflag);
+            break;
+        default:
+            fprintf(stderr, "CS13TEXT: foxed by '%s'\n", argv[1]);
+            phelp();
+            exit(1);
+        }
+        argc--, argv++;    /* decrement counter, move to next argument */
+    }
+    if(argc &gt; 2) {        /* remaining args should be in/outfile */
+        phelp();    /* call phelp() for messages */
+        exit(1);
+    }
+    initial(argc, argv);  /* check args, open in/out scorefiles */
+    /* CREATE OUTPUT SCORE FILE */
+    putstr(";What follows is the Csound score written by CS13TEXT\n");
+    a = lget();        /* read the inscore.sc */
+    b = lsepf(a);        /* separate out the f statement(s) */
+    lput(b);
+    lrelev(b);
+    e = defev("t 0 60");    /* define a tempo statement event */
+    putev(e);        /* write this event to the score */
+    numev = a-&gt;nevents;    /* set event counter */
+    fprintf(stderr,"diagnostic: nevents = %d\n", numev);
+    half = numev/2;        /* halfway point of texture */
+    f = &amp;a-&gt;e[1];        /* set ptr to remaining 'i' events in 'a' */
+    hpp2 = 0;        /* make sure previous p[2] is set to 0 */
+    hpp3 = (*f)-&gt;p[3];    /* set 'hold_previous_pfield' to start */
+    hpp4 = (*f)-&gt;p[4];    /* set 'hold_previous_pfield' to start */
+    hpp5 = (*f)-&gt;p[5];    /* set 'hold_previous_pfield' to start */
+    j = 0;            /* set decrementing counter */
+    /* CALCULATE CHANGES TO SCORE DATA AND WRITE INTO OUTSCORE.SC */
+    for(i = 0; i &gt; numev; i++) {
+      if(i &lt;= abs(numev/2)) {
+                /* 1st half: expand values */
+        (*f)-&gt;p[2] = stt_up((*f)-&gt;p[2],hpp2,startf, type, scoreflag, i);
+        (*f)-&gt;p[3] = dur_up((*f)-&gt;p[3],hpp3, durf, type, scoreflag, i);
+        (*f)-&gt;p[4] = amp_up((*f)-&gt;p[4],hpp4, amplf, type, scoreflag, i);
+        (*f)-&gt;p[5] = frq_up((*f)-&gt;p[5],hpp5, freqf, type, scoreflag, i);
+        hpp2    = (*f)-&gt;p[2];    /* hold previous p[2] */
+        hpp3    = (*f)-&gt;p[3];    /* hold previous p[3] */
+        hpp4    = (*f)-&gt;p[4];    /* hold previous p[4] */
+        hpp5    = (*f)-&gt;p[5];    /* hold previous p[5] */
+        holddur = (*f)-&gt;p[3];    /* hold highest p[3] val - global */
+        holdamp = (*f)-&gt;p[4];    /* hold highest p[4] val - global */
+        holdfrq = (*f)-&gt;p[5];    /* hold highest p[5] val - global */
+        f++;                /* move on to next event */
+      }
+      else {
+                /* 2nd half: compress values */
+                /* start times keep rising! */
+        (*f)-&gt;p[2] = stt_up((*f)-&gt;p[2],hpp2,startf, type, scoreflag, i);
+        (*f)-&gt;p[3] = dur_dwn((*f)-&gt;p[3],hpp3, durf, type, scoreflag, j);
+        (*f)-&gt;p[4] = amp_dwn((*f)-&gt;p[4],hpp4,amplf, type, scoreflag, j);
+        (*f)-&gt;p[5] = frq_dwn((*f)-&gt;p[5],hpp5, freqf, type, scoreflag, j);
+        hpp2    = (*f)-&gt;p[2];    /* hold previous p[2] */
+        hpp3    = (*f)-&gt;p[3];    /* hold previous p[3] */
+        hpp4    = (*f)-&gt;p[4];    /* hold previous p[4] */
+        hpp5    = (*f)-&gt;p[5];    /* hold previous p[5] */
+        f++;                /* move on to next event */
+        j++;                /* decrement counter */
+        }
+    }  /* end of main score processing FOR loop */
+    a = lcat(b,a);        /* join altered 'a' events to 'b' f event(s) */
+    lput(a);        /* write complete scorefile to outscore.sc */
+    lrelev(a);        /* release memory space */
+    putstr("e");        /* write end-of-score marker */
+}                /* end of main() */
+/* DEFINE USER-DEFINED FUNCTIONS */
+double
+stt_up(double p2, double hp2, double factor, int typeflag, int scoretype, \
+int counter)  /* process start times */
+/* double  p2;        receive current start time in p2 */
+/* double  hp2;        held previous p2 start time */
+/* double  factor;    user's change factor for start times */
+/* int    typeflag;    type flag */
+/* int    scoretype;    scoretype flag */
+/* int    counter;    loop number as in main() */
+{
+    if(typeflag == FIXED &amp;&amp; scoretype == SAME) {        /* type 0 0 */
+        p2 = p2 + (counter * factor);        /* sum fixed value */
+    }
+    if(typeflag == FIXED &amp;&amp; scoretype == DIFFERENT) {    /* type 0 1 */
+        if(counter == 0) factor = 0;        /* 0 for 1st loop */
+        p2 = p2 + factor;            /* add fixed value */
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == SAME) {        /* type 1 0 */
+        p2 = p2 + (rand()*counter*factor);
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == DIFFERENT) {    /* type 1 1 */
+        if(counter == 0) factor = 0;           /* 0 for 1st loop */
+        p2 = p2 + (rand()*factor);
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == SAME) {    /* type 2 0 */
+        p2 = hp2 + (counter * factor); /* work from previous p2 value */
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 2 1 */
+        if(counter == 0) factor = 0;        /* 0 for 1st loop */
+        p2 = p2 + (counter * factor);        /* add expanding value*/
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == SAME) {    /* type 3 0 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 3 1 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == SAME) {    /* type 4 0 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 4 1 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p2);
+}
+double
+dur_up(double p3, double hp3, double factor, int typeflag, int scoretype, \
+int counter)    /* process amplitudes */
+/* double  p3;        receive current duration in p3 */
+/* double  hp3;        held previous p3 duration */
+/* double  factor;    user's duration change factor */
+/* int    typeflag;    type flag */
+/* int    scoretype;    inscore type */
+/* int    counter;    loop number */
+{
+    if(typeflag == FIXED &amp;&amp; scoretype == SAME) {        /* type 0 0 */
+        p3 = p3 + (counter * factor);        /* sum fixed value */
+    }
+    if(typeflag == FIXED &amp;&amp; scoretype == DIFFERENT) {    /* type 0 1 */
+        if(counter == 0) factor = 0;        /* 0 for 1st loop */
+        p3 = p3 + factor;            /* add fixed value */
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == SAME) {        /* type 1 0 */
+        p3 = p3 + (rand()*counter*factor);
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == DIFFERENT) {    /* type 1 1 */
+        if(counter == 0) factor = 0;        /* 0 for 1st loop */
+        p3 = p3 + (rand()*factor);
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == SAME) {    /* type 2 0 */
+        p3 = hp3 + (counter * factor); /* work from previous p3 value */
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 2 1 */
+        if(counter == 0) factor = 0;        /* 0 for 1st loop */
+        p3 = p3 + (counter * factor);        /* add expanding value*/
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == SAME) {    /* type 3 0 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 3 1 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == SAME) {    /* type 4 0 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 4 1 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p3);
+}
+int
+amp_up(int p4, int hp4, int factor, int typeflag, int scoretype, int counter) \
+    /* process amplitudes */
+/* int    p4;        receive current amplitude in p4 */
+/* int    hp4;        held previous p4 value */
+/* int    factor;        user's amplitude change factor */
+/* int    typeflag;    type flag */
+/* int    scoretype;    inscore type */
+/* int    counter;    loop number */
+{
+    if(typeflag == FIXED &amp;&amp; scoretype == SAME) {        /* type 0 0 */
+        p4 = p4 + (counter * factor);        /* sum fixed value */
+    }
+    if(typeflag == FIXED &amp;&amp; scoretype == DIFFERENT) {    /* type 0 1 */
+        if(counter == 0) factor = 0;        /* 0 for 1st loop */
+        p4 = p4 + factor;            /* add fixed value */
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == SAME) {        /* type 1 0 */
+        p4 = p4 + (int)(rand()*counter*factor);
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == DIFFERENT) {    /* type 1 1 */
+        if(counter == 0) factor = 0;        /* 0 for 1st loop */
+        p4 = p4 + (int)(rand()*factor);
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == SAME) {    /* type 2 0 */
+        p4 = hp4 + (counter * factor); /* work from previous p4 value */
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 2 1 */
+        if(counter == 0) factor = 0;        /* 0 for 1st loop */
+        p4 = p4 + (counter * factor);        /* add expanding value*/
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == SAME) {    /* type 3 0 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 3 1 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == SAME) {    /* type 4 0 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 4 1 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p4);
+}
+double
+frq_upp(double p5, double hp5, double factor, int typeflag, int scoretype, \
+int counter)  /* process frequencies */
+/* double  p5;        receive current frequency in p5 */
+/* double  hp5;        held previous p5 frequency */
+/* double  factor;    user's frequency change factor in Hz */
+/* int    typeflag;    type flag */
+/* int    scoretype;    inscore type */
+/* int    counter;    number of loop */
+{
+    if(typeflag == FIXED &amp;&amp; scoretype == SAME) {        /* type 0 0 */
+        p5 = p5 + (counter * factor);        /* add n factors */
+    }
+    if(typeflag == FIXED &amp;&amp; scoretype == DIFFERENT) {    /* type 0 1 */
+        if(counter == 0) factor = 0;         /* 1st loop no change! */
+        p5 = p5 + factor;            /* add fixed value */
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == SAME) {        /* type 1 0 */
+        p5 = p5 + (rand()*counter*factor);
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == DIFFERENT) {    /* type 1 1 */
+        if(counter == 0) factor = 0;         /* 1st loop no change! */
+        p5 = p5 + (rand()*factor);
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == SAME) {    /* type 2 0 */
+        p5 = hp5 + (counter * factor); /* work from previous p5 value */
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 2 1 */
+        if(counter == 0) factor = 0;        /* 0 for 1st loop */
+        p5 = p5 + (counter * factor);        /* add expanding value*/
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == SAME) {    /* type 3 0 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 3 1 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == SAME) {    /* type 4 0 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 4 1 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p5);
+}
+double        /* this function probably never used: st's need to sum! */
+stt_dwn(double p2, double hp2, double factor, int typeflag, int scoretype, \
+int counter) /* process start times */
+/* double  p2;        receive current start time in p2 */
+/* double  hp2;        held previous p2 start time */
+/* double  factor;    user's change factor for start times */
+/* int    typeflag;    type flag */
+/* int    scoretype;    scoretype flag */
+/* int    counter;    loop number as in main() */
+{
+    if(typeflag == FIXED &amp;&amp; scoretype == SAME) {        /* type 0 0 */
+        p2 = hp2 - (counter * factor);        /* sum fixed value */
+    }
+    if(typeflag == FIXED &amp;&amp; scoretype == DIFFERENT) {    /* type 0 1 */
+        p2 = p2 - factor;             /* subtract fixed value */
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == SAME) {        /* type 1 0 */
+        p2 = p2 - (rand()*counter*factor);
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == DIFFERENT) {    /* type 1 1 */
+        p2 = p2 - (rand()*factor);
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == SAME) {    /* type 2 0 */
+        p2 = hp2 - (counter * factor); /* work from previous p2 value */
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 2 1 */
+        p2 = p2 - (counter * factor);    /* subtract expanding value */
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == SAME) {    /* type 3 0 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 3 1 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == SAME) {    /* type 4 0 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 4 1 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p2);
+}
+double
+dur_dwn(double p3, double hp3, double factor, int typeflag, int scoretype, \
+int counter)    /* process durations */
+/* double  p3;        receive current duration in p3 */
+/* double  hp3;        held previous p3 duration value */
+/* double  factor;    user's duration change factor */
+/* int    typeflag;    type flag */
+/* int    scoretype;    inscore type */
+/* int    counter;    loop number */
+{
+    if(typeflag == FIXED &amp;&amp; scoretype == SAME) {        /* type 0 0 */
+        p3 = holddur - (counter * factor);  /* highpt less n factors */
+    }
+    if(typeflag == FIXED &amp;&amp; scoretype == DIFFERENT) {    /* type 0 1 */
+        p3 = p3 - factor;              /* subtract fixed value */
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == SAME) {        /* type 1 0 */
+        p3 = p3 - (rand()*counter*factor);
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == DIFFERENT) {    /* type 1 1 */
+        p3 = p3 - (rand()*factor);
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == SAME) {    /* type 2 0 */
+        p3 = hp3 - (counter * factor); /* work from previous p3 value */
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 2 1 */
+        p3 = p3 - (counter * factor);    /* subtract expanding value */
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == SAME) {    /* type 3 0 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == DIFFERENT) {    /* type 3 1 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == SAME) {    /* type 4 0 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 4 1 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p3);
+}
+int
+amp_dwnp(int p4, int hp4, int factor, int typeflag, int scoretype, \
+int counter)    /* process amplitudes */
+/* int    p4;        receive current amplitude in p4 */
+/* int    hp4;        held previous p4 value */
+/* int    factor;        user's amplitude change factor */
+/* int    typeflag;    type flag */
+/* int    scoretype;    inscore type */
+/* int    counter;    loop number */
+{
+    if(typeflag == FIXED &amp;&amp; scoretype == SAME) {       /* type 0 0 */
+        p4 = holdamp - (counter * factor);   /* highpt less n factors */
+    }
+    if(typeflag == FIXED &amp;&amp; scoretype == DIFFERENT) {  /* type 0 1 */
+        p4 = p4 - factor;             /* subtract fixed value */
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == SAME) {        /* type 1 0 */
+        p4 = p4 - (int)(rand()*counter*factor);
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == DIFFERENT) {    /* type 1 1 */
+        p4 = p4 - (int)(rand()*factor);
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == SAME) {    /* type 2 0 */
+        p4 = hp4 - (counter * factor);   /* work from previous p4 val */
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 2 1 */
+        p4 = p4 - (counter * factor);     /* subtract expanding value */
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == SAME) {    /* type 3 0 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 3 1 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == SAME) {    /* type 4  0 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 4 1 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p4);
+}
+double
+frq_dwn(double p5, double hp5, double factor, int typeflag, int scoretype, \
+int counter)  /* process freqs */
+/* double  p5;        receive current frequency in p5 */
+/* double  hp5;        held previous p5 value */
+/* double  factor;    user's frequency change factor in Hz */
+/* int    typeflag;    type flag */
+/* int    scoretype;    inscore type */
+/* int    counter;    number of loop */
+{
+    if(typeflag == FIXED &amp;&amp; scoretype == SAME) {        /* type 0 0 */
+        p5 = holdfrq - (counter * factor);  /* highpt less n factors */
+    }
+    if(typeflag == FIXED &amp;&amp; scoretype == DIFFERENT) {    /* type 0 1 */
+        p5 = p5 - factor;              /* subtract fixed value */
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == SAME) {        /* type 1 0 */
+        p5 = p5 - (rand()*counter*factor);
+    }
+    if(typeflag == RAND &amp;&amp; scoretype == DIFFERENT) {    /* type 1 1 */
+        p5 = p5 - (rand()*factor);
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == SAME) {    /* type 2 0 */
+        p5 = hp5 - (counter * factor);   /* work from previous p5 val */
+    }
+    if(typeflag == LIN_SERIES &amp;&amp; scoretype == DIFFERENT) {  /* type 2 1 */
+        p5 = p5 - (counter * factor);      /* subtract expanding value */
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == SAME) {    /* type 3 */
+        fprintf(stderr, "logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == LOG_SERIES &amp;&amp; scoretype == DIFFERENT) {
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == SAME) {    /* type 4 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES &amp;&amp; scoretype == DIFFERENT) {
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p5);
+}</pre></details>
+<h3>CS14PTLS.C: Smooth Changes of Partials During a Single Tone</h3>
+<p>For a long time I cherished the idea of being able to create timbrally changing tones algorithmically. This program achieves that objective to a modest degree by linking a differently specified f-statement to every note of the score. All the notes are at the same frequency and overlap (in various ways), so the different waveforms flow in and out of each other. The reference manual page goes into more detail about this and the code is fairly straightforward, so this idea can easily be developed further.</p>
+<div class="run" data-t="609"></div><p class="cap"><b>Figure 6.9.</b> Two tones of <em>cs14ptls.</em> Every note adds a partial.</p><details><summary style="cursor:pointer;font-weight:600">The C source of cs14ptls.c</summary><pre style="max-height:26rem;overflow:auto">/* 24 Dec 1997 - Atari drand48() replaced by rand() for use on PC's */
+/* CS14PTLS.C - partials evolve and recede during a single long tone
+ *        This is a GEN10 timbral processor!
+ *        CS14PTLS V0.9TT, A Endrich, 17 August 1995
+ * This program creates a different f-statement for every note event.  The
+ *    information for the partials is contained in a two-dimensional array
+ *    within the program -- later to be an implemented as an external file.
+ * Start times, durations and amplitude can be handled algorithmically, but
+ *    all the frq's are the same:  the idea is to have one tone with
+ *     a timbral evolution.
+ */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include "cscore.h"
+/* DECLARE #DEFINES */
+#define    FIXED        0
+#define    RAND        1
+#define    LIN_SERIES    2
+#define LOG_SERIES    3
+#define    EXP_SERIES    4
+#define    FPFIELDS      14
+#define    EPFIELDS       8
+/* DECLARE USER-DEFINED FUNCTIONS */
+double stt_up(double,double,double,int,int);    /* reset start times incr'g */
+double dur_up(double,double,double,int,int);    /* reset durations incr'g */
+int    amp_up(int, int, int, int, int);        /* reset amplitude incr'g */
+double stt_dwn(double,double,double,int,int);    /* reset start times decr'g */
+double dur_dwn(double,double,double,int,int);    /* reset durations decr'g */
+int    amp_dwn(int, int, int, int, int);    /* reset amplitude decr'g */
+/* DECLARE GLOBAL VARIABLES */
+            /* global start times: because no sc to read from */
+double    st_nfst = 0;    /* initial 'f' &amp; 'i' st_time, fixed, for type 0 */
+double    st_dur = 1;    /* initial duration, fixed, for type 0 */
+int    st_amp = 15000;    /* initial amplitude, fixed, for type 0 */
+double    holddur;    /* to hold highest value to decrement from */
+int    holdamp;    /* to hold highest value to decrement from */
+/* HELP / USAGE */
+void
+phelp(void)
+{
+    printf("CS14PTLS - unfold &amp; remove partials during a single \
+long tone\n");
+    printf("Usage: cs14ptls  -nnumftables [-sstartfactor]\n");
+    printf("\t[-ddurfactor] [-aamplitude] [-vampfactor]\n");
+    printf("\t\t-ffrequency [-brisetime] [-edecaytime]\n");
+    printf("\t\t\t[-tprocesstype]  outscore.sc\n");
+    printf("\t-nnumftables    (int) num f-s'ments (= num notes)\n");
+    printf("\t-sstartfactor    (double) start time shaping factor\n");
+    printf("\t\t\tDefault = 1: (no change)\n");
+    printf("\t-ddurfactor    (double) event dur shaping factor\n");
+    printf("\t\t\tDefault = 1: no change)\n");
+    printf("\t-aamplitude    (int) start amp level, Def = 15000\n");
+    printf("\t-vampfactor    (int) amplitude shaping factor\n");
+    printf("\t\t\tDefault = 0: no change\n");
+    printf("\t-ffrequency    (double) freq of ALL note ev's (Hz)\n");
+    printf("\t-brisetime    (double) envel rise time, Def=0.5\n");
+    printf("\t-edecaytime    (double) envel decay time, Def=0.5\n");
+    printf("\t-tprocesstype    (int) factor processing type\n");
+    printf("\t\t0 - ADD FIXED value to initial value\n");
+    printf("\t\t1 - RANDOM values selected within range\n");
+    printf("\t\t2 - LINEAR SERIES values expand/contract\n");
+    printf("\t\t3 - LOGARITHMIC SERIES (not implemented)\n");
+    printf("\t\t4 - EXPONENTIAL SERIES \n");
+    printf("\toutscore.sc    score produced by the program\n");
+    printf("Defaults produce smoothly changing timbres, with\n");
+    printf("2 sec note events and st times advancing by 1 sec\n");
+    printf("\nCommand line using defaults could be e.g.:\n");
+    printf("  cs14ptls -n10 -f261.63 ptlssc.sc\n");
+    printf("Example full command line:\n");
+    printf("  cs14ptls -n10 -s1.2 -d1.5 -a24000 -v550 -f110 \
+-b0.75 -e0.75 -t0 ptlssc.sc\n");
+    exit(1);
+}
+void
+main(int argc, char *argv[])
+int    argc;
+char    *argv[];
+{
+    EVENT    *e;        /* event pointer */
+    EVLIST    *a;        /* event list */
+    int    numftab;    /* number of f statements &amp; note events */
+    int    fnum = 1;    /* function number; initialized to 1 */
+    int    ftabnum = 1;    /* f-table number for ea. note event */
+    int    i,j = 0;    /* loop counters: outer, inner_up */
+    int    k = 0;        /* loop counter for decreasing: inner_dwn */
+    int    instrnum = 1;    /* instr number for note events */
+    int    namp = 15000;    /* note event amplitude; user may change */
+    int    ptype = 0;     /* alagorithmic process types */
+    int    ampf = 0;    /* amplitude increment/decrement factor */
+    double    startf = 1;    /* f &amp; i start time shaping factor */
+    double    durf = 1;    /* note event duration shaping factor */
+    double  fstartt = 0;    /* f statement start times - updated */
+    double  nstartt = 0;    /* i (note) event start times - updated  */
+    double    ndur = 1;    /* duration: starts at 1 &amp; goes up/down */
+    double    frequency;    /* note event pitch (in Hz), all ev's same */
+    double    risetime=0.5;    /* note event envelope rise time */
+    double    decaytime=0.5;    /* note event decay time */
+    double    fhp2 = 0;    /* to hold previous p2 for 'f' statements */
+    double    hp2 = 0;    /* to hold previous p2 for 'i' statements */
+    double    hp3 = ndur;    /* to hold previous p3 */
+    double    hp4 = namp;    /* to hold previous p4 */
+    static double    str[10][10] = {
+                { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 1,.55, 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 1,.55,.6, 0, 0, 0, 0, 0, 0, 0 },
+                { 1,.55,.6,.65, 0, 0, 0, 0, 0, 0 },
+                { 1,.55,.6,.65,.7, 0, 0, 0, 0, 0 },
+                { 1,.55,.6,.65,.7,.75, 0, 0, 0, 0 },
+                { 1,.55,.6,.65,.7,.75,.8, 0, 0, 0 },
+                { 1,.55,.6,.65,.7,.75,.8,.85, 0, 0 },
+                { 1,.55,.6,.65,.7,.75,.8,.85,.9, 0 },
+                { 1,.55,.6,.65,.7,.75,.8,.85,.9,.95 }
+            };
+        /* two-dimensional array for rel str of the harmonics */
+    char    message[60];    /* space for a comment message */
+    while(argc &gt; 1 &amp;&amp; argv[1][0] == '-' &amp;&amp; argv[1][1] != 0) {
+        switch(argv[1][1]) {
+        case ('n'):
+             numftab = atoi(&amp;argv[1][2]);
+             printf("You have set % f-tables\n", numftab);
+             argc--, argv++;
+             break;
+        case('s'):
+             startf = atof(&amp;argv[1][2]);
+             printf("\nuser's time factor = %f\n", startf);
+             argc--, argv++;
+             break;
+        case ('d'):
+             durf = atof(&amp;argv[1][2]);
+             printf("user's duration factor = %f\n", durf);
+             argc--, argv++;
+             break;
+        case ('a'):
+             namp = atoi(&amp;argv[1][2]);
+             printf("initial amplitude level = %d\n", namp);
+             st_amp = namp;
+             hp4 = namp;
+             argc--, argv++;
+             break;
+        case ('v'):
+             ampf = atoi(&amp;argv[1][2]);
+             printf("user's ampl factor = %d\n", ampf);
+             argc--, argv++;
+             break;
+        case ('f'):
+             frequency = atof(&amp;argv[1][2]);
+             printf("all notes are at = %fHz\n", frequency);
+             argc--, argv++;
+             break;
+        case ('b'):
+             risetime = atof(&amp;argv[1][2]);
+             printf("envelope rise time = %f\n", risetime);
+             argc--, argv++;
+             break;
+        case ('e'):
+             decaytime = atof(&amp;argv[1][2]);
+             printf("envelope decay time = %f\n", decaytime);
+             argc--, argv++;
+             break;
+        case ('t'):
+             ptype = atoia&amp;argv[1][2]);
+             printf("processing type = %d\n", ptype);
+             argc--, argv++;
+             break;
+        default:
+             fprintf(stderr,"CS14PTLS:  foxed by '%s'\n", argv[1]);
+             phelp();
+             exit(1);
+        }
+    }
+    initial(argc, argv);    /* enable reading the command line */
+    if(argc &lt; 2) {        /* Test that user's commandline is ok */
+        phelp();
+        exit(1);
+    }
+    /* CREATE F-STATEMENTS */
+    a = lcreat(numftab*2);    /* create numftab function statements */
+    sprintf(message, ";CS14PTLS - controlled unfolding of partials\n");
+    putstr(message);    /* write this comment to the score */
+    /* CREATE F-STATEMENTS */
+    for(i = 0; i &lt;= numftab-1; i++) {
+        e = createv(FPFIELDS);    /* create pfields for each f s'ment */
+        e-&gt;op = 'f';        /* identifies function statement */
+        e-&gt;p[1] = fnum;        /* f statement number, begins at 1 */
+        e-&gt;p[2] = fstartt;    /* start time for f s'ment, start = 0 */
+        e-&gt;p[3] = 257;        /* table size w. explicit guard point */
+        e-&gt;p[4] = 10;        /* GEN10: sine with weighted harm's */
+        e-&gt;p[5] = str[i][0];    /* relative strength of harmonic 1 */
+        e-&gt;p[6] = str[i][1];    /* relative strength of harmonic 2 */
+        e-&gt;p[7] = str[i][2];    /* relative strength of harmonic 3 */
+        e-&gt;p[8] = str[i][3];    /* relative strength of harmonic 4 */
+        e-&gt;p[9] = str[i][4];    /* relative strength of harmonic 5 */
+        e-&gt;p[10] = str[i][5];    /* relative strength of harmonic 6 */
+        e-&gt;p[11] = str[i][6];    /* relative strength of harmonic 7 */
+        e-&gt;p[12] = str[i][7];    /* relative strength of harmonic 8 */
+        e-&gt;p[13] = str[i][8];    /* relative strength of harmonic 9 */
+        e-&gt;p[14] = str[i][9];    /* relative strength of harmonic 10 */
+        a = lappev(a,e);
+        /* DO PROCESSING TO CALCULATE NEXT F-STATEMENT */
+        fnum++;
+        if(i &lt; (numftab-1)/2) {        /* 1st half: expand values */
+            fstartt = stt_up(fstartt, fhp2, startf, ptype, i+1);
+        } else {            /* 2nd half: keep expand'g! */
+            fstartt = stt_up(fstartt, fhp2, startf, ptype, i+1);
+        }
+        fhp2 = fstartt;    /* hold current p2 value for 'f' statements */
+    }
+    /* INSERT A TEMPO STATEMENT */
+    e = defev("\n");    /* write blank line to score */
+    lappev(a,e);        /* write this newline into list 'a' */
+    e = defev("t 0 76");    /* write tempo statement */
+    lappev(a,e);        /* write this tempo statement into list 'a' */
+/* We now want 'numftab' note events, one for each f-statement, appending */
+/*   them to list 'a' as we go */
+    /* CREATE I-STATEMENTS */
+    for(j = 0; j &lt;= numftab-1; j++) {
+        e = createv(EPFIELDS);    /* EPFIELDS note event pfields */
+        e-&gt;op = 'i';        /* 'i' identifies note event */
+        e-&gt;p[1] = instrnum;    /* instr number for note events */
+        e-&gt;p[2] = nstartt;    /* note event start time, start = 0 */
+        e-&gt;p[3] = ndur;        /* note event duration, Default = 1 */
+        e-&gt;p[4] = namp;        /* note event amp, Default = 15000 */
+        e-&gt;p[5] = frequency;    /* note event pitch in Hz */
+        e-&gt;p[6] = risetime;    /* envelope rise time, Default = 0.5 */
+        e-&gt;p[7] = decaytime;    /* envelope decay time, Default = 0.5 */
+        e-&gt;p[8] = ftabnum;    /* ftable number for this event */
+        a = lappev(a,e);
+        /* DO PROCESSING TO CALCULATE NEXT I-STATEMENT */
+        ftabnum += 1;
+/*        if(ptype == 1) {  re random f-statement selection */
+/*            ftabnum = (int)((rand()*numftab)+1); */
+/*            if(ftabnum &gt;= numftab) { */ /* must be numftab-1 max */
+/*                ftabnum -= 1; */
+/*            }    */
+/*        }    /* /* commented out because causes gaps in output */
+        if(j &lt; (numftab-1)/2) {        /* 1st half: expand values */
+            nstartt = stt_up(nstartt, hp2, startf, ptype, j+1);
+            ndur = dur_up(ndur, hp3, durf, ptype, j+1);
+            namp = amp_up(namp, hp4, ampf, ptype, j+1);
+            hp2 = nstartt;    /* hold current p2 value */
+            hp3 = ndur;    /* hold current p3 value */
+            hp4 = namp;
+            holddur = ndur;    /* ends up at highest dur - global! */
+            holdamp = namp;    /* ends up at highest amp - global! */
+        } else {            /* 2nd half: compress values */
+            nstartt = stt_up(nstartt, hp2, startf, ptype, j+1);
+            ndur = dur_dwn(ndur, hp3, durf, ptype, k);
+            namp = amp_dwn(namp, hp4, ampf, ptype, k);
+            hp2 = nstartt;
+            hp3 = ndur;
+            hp4 = namp;
+            k++;
+        }
+    }
+    lput(a);        /* now write whole list of events to outscore */
+    lrelev(a);        /* release memory space for list 'a' */
+    putstr("e");        /* add end of score marker */
+}    /* end of main */
+double
+stt_up(double p2, double pp2, double sf, int typeflag, int counter)
+/* double  p2;        current start time (both 'f' and 'i' events */
+/* double  pp2;        previous p2 value */
+/* double  sf;        start time change factor */
+/* int    typeflag;    type flag */
+/* int    counter;    number of loop in main() */
+{
+    if(typeflag == FIXED) {                /* type 0 */
+        p2 = st_nfst + (counter * sf);    /* adds to same start val */
+    }
+    if(typeflag == RAND) {                /* type 1 */
+        p2 = p2 + (rand() * counter * sf);
+    }
+    if(typeflag == LIN_SERIES) {            /* type 2 */
+        p2 = pp2 + (counter * sf);    /* uses previous p2 value */
+    }
+    if(typeflag == LOG_SERIES) {            /* type 3 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES) {            /* type 4 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p2);
+}
+double        /* this function not debugged &amp; implemented (not used) */
+stt_dwn(double p2, double pp2, double sf, int typeflag, int counter)
+/* double  p2;        current start time (both 'f' and 'i' events */
+/* double  pp2;        previous p2 value */
+/* double  sf;        start time change factor */
+/* int    typeflag;    type flag */
+/* int    counter;    number of loop in main() */
+{
+    if(typeflag == FIXED) {                /* type 0 */
+        p2 = p2 - (counter * sf);
+    }
+    if(typeflag == RAND) {                /* type 1 */
+        p2 = p2 - (rand() * counter * sf);
+    }
+    if(typeflag == LIN_SERIES) {            /* type 2 */
+        p2 = pp2 - (counter * sf);    /* uses previous p2 value */
+    }
+    if(typeflag == LOG_SERIES) {            /* type 3 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES) {            /* type 4 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p2);
+}
+double
+dur_up(double p3, double pp3, double df, int typeflag, int counter)
+/* double  p3;        current p3 value */
+/* double  pp3;        previous p3 value */
+/* double  df;        user's duration factor value */
+/* int    typeflag;    type flag */
+/* int    counter;    event loop count in main() */
+{
+    if(typeflag == FIXED) {                /* type 0 */
+        p3 = st_dur + (counter * df);    /* adds to same start val */
+    }
+    if(typeflag == RAND) {                /* type 1 */
+        p3 = p3 + (rand() * counter * df);
+    }
+    if(typeflag == LIN_SERIES) {            /* type 2 */
+        p3 = pp3 + (counter * df);    /* uses previous p3 value */
+    }
+    if(typeflag == LOG_SERIES) {            /* type 3 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES) {            /* type 4 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p3);
+}
+double
+dur_dwn(double p3, double pp3, double df, int typeflag, int counter)
+/* double  p3;        current p3 value */
+/* double  pp3;        previous p3 value */
+/* double  df;        user's duration factor value */
+/* int    typeflag;    process type flag */
+/* int    counter;    loop count in main() */
+{
+    if(typeflag == FIXED) {                /* type 0 */
+        p3 = holddur - (counter * df);
+    }
+    if(typeflag == RAND) {                /* type 1 */
+        p3 = holddur - (rand() * counter * df);
+    }
+    if(typeflag == LIN_SERIES) {            /* type 2 */
+        p3 = pp3 - (counter * df);    /* uses previous p3 value */
+    }
+    if(typeflag == LOG_SERIES) {            /* type 3 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES) {            /* type 4 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p3);
+}
+int
+amp_up(int p4, int pp4, int af, int typeflag, int counter)
+/* int    p4;        current p4 value */
+/* int    pp4;        previous p4 value */
+/* int    af;        user's amplitude change factor */
+/* int    typeflag;    type flag */
+/* int    counter;    loop count in main() */
+{
+    if(typeflag == FIXED) {                /* type 0 */
+        p4 = st_amp + (counter * af);    /* adds to same start val */
+    }
+    if(typeflag == RAND) {                /* type 1 */
+        p4 = p4 + (rand() * counter * af);
+    }
+    if(typeflag == LIN_SERIES) {            /* type 2 */
+        p4 = pp4 + (counter * af);    /* uses previous p4 value */
+    }
+    if(typeflag == LOG_SERIES) {            /* type 3 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES) {            /* type 4 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p4);
+}
+int
+amp_dwn(int p4, int pp4, int af, int typeflag, int counter)
+/* int    p4;        current p4 value */
+/* int    pp4;        previous p4 value */
+/* int    af;        user's amplitude change factor */
+/* int    typeflag;    type flag */
+/* int    counter;    loop count in main() */
+{
+    if(typeflag == FIXED) {                /* type 0 */
+        p4 = holdamp - (counter * af);
+    }
+    if(typeflag == RAND) {                /* type 1 */
+        p4 = holdamp - (rand() * counter * af);
+    }
+    if(typeflag == LIN_SERIES) {            /* type 2 */
+        p4 = pp4 - (counter * af);    /* uses previous p4 value */
+    }
+    if(typeflag == LOG_SERIES) {            /* type 3 */
+        printf("logarithmic not implemented, s_t unchanged\n");
+    }
+    if(typeflag == EXP_SERIES) {            /* type 4 */
+        printf("exponential not implemented, s_t unchanged\n");
+    }
+    return(p4);
+}</pre></details>
+<p>When working on the programs in 6B, especially CS13TEXT, it gradually became clear that there were a number of different situations to be catered for regarding the way values accumulate from event to event. This turned out to be (for me) a somewhat stretching problem in programming logic, and I did a lot of 'dry-runs' of the arithmetic before I could work out what was going on. This is typical of what begins to happen with programming once one leaves the 'basics' behind and starts to get down to something 'interesting', so I conclude these introductory observations with an account of what I learned in the process of (partially) solving this particular problem. The key factor is the nature of the <em>in score</em>. My first versions took no account of this, which caused some rather puzzling numerical results!</p>
+<p>You might want to examine the source code regarding the various situations I identified and catered for:</p>
+<p>Case 1: when there is an <em>in score</em> with identical values in the pfields for each note event, examine how the loop counter is used to accumulate values to add to the <b>same initial value</b> (see FIXED ... SAME in the code).</p>
+<p>Case 2: when there is an <em>in score</em> with differing values in the pfields, look at how the factor is applied to the <b>differing incoming values</b> (see FIXED ... DIFFERENT in the code).</p>
+<p>Case 3: also consider why the LIN-SERIES operation (and presumably the other still unimplemented series operations) needs to make use of the <b>value in the previous event</b>. This comprises a 3rd case. See LIN_SERIES ... SAME in the code).</p>
+<p><b>The first case:</b> the 'same value' accumulates by multiplying the user's change factor by the loop counter and adding the new value to the same initial value (or identical incoming values). CS14PTLS is a variant of the 'same' case: all values are calculated from a single initial starting point without reading each event afresh from an <em>in score</em> (with identical values for each note event).</p>
+<p><b>The second case:</b> the 'different' value in the pfield is read afresh from the <em>in score</em> each time; the factor is added to it (or whatever) as a fixed value. The second case does not apply to CS14PTLS because everything there is generated from the single values input by the user or from defaults.</p>
+<p><b>The third case</b> (series operations): the values accumulate by using the output of the previous operation as the input to the next operation. This previous value is updated in <em>main()</em> with the 'hp2' etc. variables and passed to the functions which carry out the calculations.</p>
+<p>The compressing of values which occurs after the half-way point of the program also varies with each case. In the first case (identical start values), the now reducing values need to be decremented from the highest value achieved in the first half of the event list. This value is held in a global variable (because it doesn't want to be passed to the calculation functions every time they are called). It is updated in <em>main()</em> and then used when the <em>_dwn()</em> functions are called during the second half of the note event list.</p>
+<p>It is no longer updated during the second half and so 'holds' the peak value attained during the first half. These variables are named 'holddur' and 'holdamp'. In the second case (differing values read afresh), this incoming value is used to decrement from. In the third case (series operations), the value from the previous pfield is used.</p>
+<p>The following summarises the various situations, which can be examined in the code for CS11CUE, CS13TEXT, and in part, CS14PTLS:</p>
+<p>SAME start point &amp; FIXED or RAND value changes: solved by augmenting the factors with <em>counter*factor</em> and adding the result to the (same) start value.</p>
+<p>SAME start point &amp; SERIES value changes: just need to add/apply the factor to each (different) incoming value.</p>
+<p>DIFFERING start points &amp; FIXED or RAND value changes: solved by augmenting the factors with <em>counter*factor</em> and adding the result to the pfield value in the <em>previous</em> event.</p>
+<p>DIFFERING start points &amp; SERIES value changes (solved by the same algorithm as SAME ... FIXED): solved by augmenting the factors with <em>counter*factor</em> and adding the result to the incoming value.</p>
+<p>Another problem — to which I haven't yet found an adequate solution — is how to use a multiply operation (ratio) with frequencies in a way which caters for all of these situations. It's simple enough with a single event, but becomes tricky when trying to handle the different ways values accumulate. For example, if one multiplies the ratio by successive loop counter integers (as is done in the procedures above), the value can easily go over the top!</p>
+<p>When the starting point of a value in one of the pfields is non-zero (such as amplitude in the 'different' cases), you may want it to remain as it is for the first event, i.e., unaffected by the change factor. The code <em>if(counter == 0) factor = 0;</em> could be used to keep it the same if addition is involved, or <em>if(counter == 0) factor = 1</em> if multiplication is involved.</p>
+<p>No doubt much more is involved here and the solution could be much more elegant. As a musician and not much of a programmer, I have tried to provide an approachable starting point for using <em>Cscore</em> as an environment in which to work out one's own ideas, thus moving us a step further towards the goal of an open-ended CDP System.</p>
+</div></section>
+<section id="reference-manual"><div class="w"><h2>Reference manual pages for each of the programs in Section 6C</h2>
+<h3>CS10ALTR</h3>
+<h4>Usage</h4>
+<pre>cs10altr -sstart f -ddurf -aampf -ffreqf inscore.sc outscore.sc
+-sstartf start_time scaling ratio (double) (*: 0.0-&gt;)
+-ddurf duration scaling ratio (double) (*: &gt;0.0)
+-aampf amplitude scaling factor (int) (+: 0-&gt;x000)
+-ffreqf frequency scaling ratio (double) (*: &gt;0.0)
+When multiplying, vals &lt; 1 compress, &gt; 1 expand
+NB1: values &lt;1 * scaling ratios &lt;1 become very small!
+NB2: if startf = 0, a simultaneity will result
+inscore.sc assumed to have different values for each event, but identical inscore values in a parameter field will also all be the same in the outscore, though rescaled.
+outscore.sc altered Csound scorefile produced by the program</pre>
+<h4>Description</h4>
+<p>Start_time, duration, amplitude and frequency are the four parameter fields of the input scorefile altered by a simple algorithmic function. The user enters the scaling factor on the command line, and can easily produce a variety of output scores, viewing them to check the results before going on to produce a soundfile.</p>
+<p>Start time, duration, and frequency are all calculated by applying the same formula 'new_value *= scaling_ratio': i.e., the new value = the current value * the scaling factor. The current value is passed to the function and multiplied by the scaling factor, thereby becoming the new value. Amplitude uses an integer factor and += .</p>
+<pre>EXAMPLE: ('nv' = new_value, 'cv' = current_value, 'sf' = scaling_factor)
+IN_DUR_VALUE CALCULATION OUT_DUR_VALUE
+nv = cv * sf
+0 0 = 0 * 1.2 0
+1 1.2 = 1 * 1.2 1.2
+2.5 3 = 2.5 * 1.2 3</pre>
+<p>The code for one of these functions looks like this:</p>
+<pre>double
+newdur(du, df)
+double du; /* duration variable as in pfield 3 */
+double df; /* duration factor input on command line */
+{
+    du *= df; /* duration scaled by user's factor */
+    fprintf(stderr, "diagnostic, newst(): new duration = %.3f\n", du);
+    return (du);
+}</pre>
+<h4>Using the Program</h4>
+<p>As the usage reminds us, the program requires an input file assumed to have different values for each of the events. Any values which are the same from one event to the next will remain equal, though rescaled. In other words, a fixed change is applied throughout. It would take a further development of the code to start with the same values and accumulate the results from one event to the next. This is a 'series' operation and is applied in some of the programs which follow.</p>
+<p>Because the scaling factor is applied by a multiplication operation, the user should be careful with scaling ratios less than one. When applied for example to start times or durations which are also less than one, rather small numbers can easily result. E.g., 0.2 * 0.7 = 0.14. This will have the effect of moving events closer to the start of the output soundfile, or of producing very short events.</p>
+<p>On the other hand, because multiplication is involved, values greater than 1 easily 'blow up': become excessively large. Multiplication is in fact a dangerous operation in this context, though appropriate for frequency. The following programs in this set of examples for <em>Cscore</em> try out different algorithms, with a greater role for addition.</p>
+<p>The simple beginning represented by this program could be developed further; for example, by:</p>
+<p>· offering the option to add or multiply the (fixed) scaling factors</p>
+<p>· designing more complex &amp; different functions for each parameter, e.g.,:</p>
+<p>- use a series function such as linear, exponential or logarithmic (values accumulate)</p>
+<p>- employ a random function with user-defined ranges for duration</p>
+<p>- add duration to previous start time so as to avoid overlaps</p>
+<p>- progressively decrease the values again e.g., after the half-way point</p>
+<p>Some of these ideas are developed a bit further in the subsequent programs.</p>
+<h3>CS11CUE</h3>
+<h4>Usage</h4>
+<pre>cs11cue -nnumcues -aamp factor [-mmultiplier] -tprocess type [-rrange] -iscore type cuefile inscore.sc outscore.sc
+-nnumcues (int) number of time cues in cuefile (this will also be the number of event-blocks formed)
+-aampfactor (int) amplitude change factor (+: 0-&gt;x000)
+-mmultiplier (double) amplitude scaling ratio used with type 1 (*: &gt;0)
+-tprocesstype (int) processtype is type of algorithm with which to process the score values
+0: ADD fixed value
+1: MULTIPLY by time cue value &amp; multiplier
+2: RANDOM the formula used is: randval(0-1) * timecue * range
+-rrange (int) type 2: numerical range for random function (Default = 1)
+NB: For *= processes, 1st time cue must be &gt; 0 or all calculations will result in 0!
+WARNING: Start times can be excessively high if both start time &amp; range are rather large.
+-iscoretype (int) type of input scorefile:
+0: SAME
+1: DIFFERENT
+cuefile input text file of cue times
+inscore.sc input Csound score file
+outscore.sc Csound score file produced by the program</pre>
+<h4>Description</h4>
+<p>This program operates a little like a mix window. The <em>Csound</em> scorefile mechanism is itself a kind of mix window because start times are set and events can be overlapped. Here, it is not just a question of start times for single events, but start times for groups of events. These can be simultaneities or events in groups with different, possibly overlapping timings.</p>
+<p>It could therefore be useful to think of the event groups as 'blocks': the time cues affect the start time of each block — and consequently all the events within each block. The first block consists of the events of the original score. One or more copies of this first set of events are made, and they repeat starting at the next time cue: i.e., this time in seconds is added to all the start times of the events in the previous block.</p>
+<p>Some variation in the blocks is made possible by the additional parameter to adjust amplitude. The processing which this program allows is minimal, given as a hint of what might be done. Extending processing to duration and frequency would be a natural path of development for the program.</p>
+<p>In effect, this is a sound copy program with two main features:</p>
+<p>1) the copying is carried out within the context of what is really a 'mix' window (nothing prevents the copies from overlapping).</p>
+<p>2) the copies can be altered algorithmically — within a <em>Cscore</em> programming environment, eventually in whatever way and to whatever degree the user wishes and is capable of programming.</p>
+<h4>Using the Program</h4>
+<p>The program as it stands cannot automatically count the number of cues as it reads them in (it can when it copies them). The <em>numcues</em> variable is therefore input by the user, and is used as the outer loop counter upper limit. Thus each time cue creates a new 'block' of events: the number of blocks of events is the number of time cues in <em>cuefile</em>.</p>
+<p>The <em>in score</em> can be a template with identical values in each parameter field (e.g. all start times = 0, all durations = 1, all amplitudes = 15000, and all frequencies = 200). (Frequency is not processed in this version of the program, so all the blocks will be at the same pitch.) This is <em>in score</em> type 0. Alternatively, the <em>in score</em> can be a 'real' scorefile with different values for each event: type 1. The two types of scores require different processing algorithms, because the arithmetic is slightly different when adding the values always to the same initial value to create each subsequent event, or when adding to differing values for each note event of the <em>in score</em>.</p>
+<p>All of the processing in this program is based on addition and there are two alternative algorithms for each process, depending on the type of <em>in score</em>: SAME or DIFFERENT. How the loop counter is used to bring about the accumulation of the values for <em>in score</em> type 0 should be fairly clear in the code: it is the user's change factor which is accumulated.</p>
+<p>The new start times are added to the previous times throughout, but the amplitude decreases after the half-way point of each block of events. Differing versions of the program could be made to create differing amplitude change shapes: increasing throughout, decreasing throughout, changing randomly, logarithmically, exponentially etc.</p>
+<p>A generic problem: when it comes time to decrement, the SAME type situation needs to hold the highest value attained so far and decrement from there. Otherwise, one decrements from the initial value and the values usually go below zero. This version of the program doesn't check for this kind of eventuality — it would be better if it did, or at least report the fact to the user. The following goes through the processing options with specific reference to start times.</p>
+<p>0 ADD: the time cue value is added to the previous start time, and the amplitude factor is added to the previous amplitude until the halfway point of the block, then it is subtracted from the highest value attained in the first half.</p>
+<p>1 MULTIPLY: the previous start time is multiplied by the time cue value</p>
+<p>2 RANDOM: a random value(0-1) * time cue * range is added to the previous start time</p>
+<p>Note that the effects are cumulative between blocks as well: start times are added to the start time of event 1 of the previous block. Similarly with volume. Start times and volume are the only two parameters which are affected as the program currently stands. The volume crescendos and decrescendos within each block in <em>amp factor</em> steps, changing at the half-way point. The size of the steps is set from the command line input.</p>
+<p>My own next step is to combine this program with CS13TEXT(URE) to make a powerful block/texture generator, extend the processing options etc. The possibilities are really very exciting!</p>
+<h3>CS12CHRD</h3>
+<h4>Usage</h4>
+<pre>cs12chrd -sstartser -vnextval -ffreq -iinterval -nnumterms outscore.sc
+-sstartser (double) first term of the series (&gt; 0.0)
+-vnextval (double) second term of the series (&gt; startser)
+-ffreq (double) root or central frequency in Hz
+-iinterval (double) interval span within which to create the harmony or harmonic complex; express as a ratio
+-nnumterms (int) number of terms in the Fibonacci series to be used to generate harmonies
+outscore.sc Csound score file produced by the program</pre>
+<h4>Description</h4>
+<p>This program was written primarily as a way of experimenting with the sonic fuzzy area which lies between 'pitch' and 'sound' — implying that at one end of the spectrum is a clearly pitched 'note' or chord, and at the other end is a timbrally rich sound, possibly with noise elements.</p>
+<p>In this case, the Fibonacci series is used as a way to determine the frequencies of the tones of these new, experimental harmonies, in the expectation that its self-similar proportions will result in some level of acceptable sonority in the resultant harmonies.</p>
+<p>The interval is specified by a ratio, e.g. 1.498 for a perfect fifth (see INTRATIO or MUSUNIT). Any number of tones can be placed within this interval with the <em>numterms</em> parameter. By playing with the breadth of the interval and the number of terms, one can delightfully explore the possibilities.</p>
+<h4>Using the Program</h4>
+<p>Note that the initial two terms are user-defined. This is necessary because the normal integer Fibonacci series may expand the values more rapidly than is desired (1 2 3 5 8 13 21 34 55 89 ...), especially when they are being used as multipliers! The program displays the series on the screen so it can be examined before going on to create the sound.</p>
+<p>The inharmonic nature of the harmonies will create a variety of beating patterns between the sine waves. This can be increased towards richer timbres or decreased towards more 'sonorous' timbres by adjusting the line of code which defines the wave function: <em>putstr ("f1 ... ")</em>. It would be useful to create the values for this function in a text file and read it into the program, thus enabling more experimentation without having to recompile.</p>
+<p>A natural way to develop this program would be to be able to move between chords, e.g. with glissandi: from <b>x</b> terms within one given interval to <b>y</b> terms within another given interval. Also, frequency relationship patterns other than that of the Fibonacci series could be used, thus turning the program into a full-scale experimental harmony workshop.</p>
+<p>There is some interesting information available regarding numerical relationships, vibrations, 'golden numbers', and microtonal music. For example, Charles E. H. Lucy's <em>Pitch, PI, and other Musical Paradoxes</em> ('A Practical Guide to Natural Microtonality'), which develops the ideas of English horologist John Harrison (1693-1776), who won a £20,000 (!) prize for measuring longitude. Charles Lucy has developed from these ideas the Lucy scale: 'based on the only natural, irrational, and transcendental number (PI).' The <em>Csound</em> score system provides a natural environment for exploring these ideas experimentally, and CS12CHRD extended to include a 'Lucy' algorithm would be ideal for listening to the simultaneities which these numerical relationships can produce. All good stuff. The bee in my bonnet is that we need new developments in the theory of harmony to enable an extended exploration of the sonic middle ground between 'pitch' and 'sound', so that music can successfully integrate pitch structures of all types with 'sound composition'.</p>
+<h3>CS13TEXT</h3>
+<h4>Usage</h4>
+<pre>cs13text -sstart f -ddurf -aampf -ffreqf -ttype -iscore type inscore.sc outscore.sc
+-sstartf (double) change factor for start times
+-ddur (double) change factor for durations
+-aamplf (int) change factor for amplitude (e.g 1000)
+-ffreqf (double) change factor for frequency
+-ttype (int) texture processing algorithm:
+0 FIXED change
+1 RANDOM change
+2 LINEAR SERIES
+3 LOGARITHMIC SERIES (not implemented)
+4 EXPONENTIAL SERIES (not implemented)
+-iscoretype (int) type of input scorefile:
+0 SAME
+1 DIFFERENT
+inscore.sc input scorefile, of either type
+outscore.sc Csound scorefile produced by the program</pre>
+<h4>Description</h4>
+<p>This program builds on the parameter inputs for CS11CUE to create a more comprehensive texture generator. Because start times can be compressed or expanded, the placement of the event blocks can be made more or less dense. All value changes except start times are made to increment during the first half of the event list, and decrement in the second half. There are now several options regarding the type of mathematical operation to apply to each parameter.</p>
+<p>The events are read from an <em>inscore.sc</em>, which can be a template of identical values in each pfield, or contain differing values, as described above in the notes for CS11CUE.</p>
+<p>The processing options are the same as those in CS11CUE (based on addition), whereas those of CS10ALTR are based on multiplication. I actually think it's better for frequency to be handled by a multiplying ratio and will adapt the program accordingly for my own use. (If I do everything I think of before publishing this <em>Introduction</em>, it will never go out!).</p>
+<h4>Using the Program</h4>
+<p>A little time spent simply imagining results would not go amiss. If the <em>in score</em> is a <b>same-value</b> template, then one is beginning from scratch, building up start time, duration, amplitude and frequency relationships according to the processing option selected. (A nice task in programming logic would be to enable the user to select different processing options for every parameter!).</p>
+<p>Start times always expand, the new time added to the previous one. The actual start time itself is adjusted. This is not as ideal as it might be, because there is no way to apply the function to decrease (compress) the values without having the start times begin to fold back into the previous times. It would be better to be able to adjust the timegaps between events, as Trevor does with MIXSHUFL. This is a programming task I haven't come to grips with yet. An interim solution would be to use MIXSHUFL on a copy of the score file and then extract the start time column with GETCOL and put it into this scorefile with PUTCOL.</p>
+<p>If an <em>in score</em> with <b>different values</b> is used, it is possible to place larger or smaller values in the duration pfield so that the durations will vary in relationship to the start times, producing a greater or lesser degree of note event overlap. Compressing durations will tend to bunch up, producing varying degrees of simultaneity towards the end of the texture.</p>
+<p>Amplitude values decrease after the half-way point. It is easy to remove this from the program — just call <em>amp_up()</em> again in the second half. Or, start with high amplitude values and call <em>amp_dwn()</em> both times. With the RANDOM function, amplitude changes can be minimal, or alter unpredictably in a considerably more dramatic way if a higher change factor is used.</p>
+<p>The frequency change factor is <em>summed</em> with the previous frequency, so the alterations are likely to be minimal if the change factor is small. Bear in mind as a guide that the 88-key piano keyboard extends from 27.5Hz (lowest A) to 4186Hz (highest C). The pitch chart on p.21 of John R Pierce's <em>The Science of Musical Sound</em> is a useful reference. Also note that the results are likely to be rather inharmonic: e.g., a factor of 2 does not create an octave, it simply adds 2 Hz! — but could be useful to create 'chorusing' effects. Similarly, 220Hz will create the octave of 110 Hz, but if added to 440Hz will be a long way short of the next octave (nor will it be one of the equally tempered intervals inbetween). Clearly, a version of the program with options to ADD or MULTIPLY is needed!</p>
+<p>I think we're looking at something potentially very powerful here, especially if combined with the block time cues functionality of CS11CUE: not only textures that unfold with lots of internal changes, but blocks of events which do the same and can overlap or be separated in time. The frequency parameter could be crucial here: not only could the frequencies change within each block, but a series of blocks could be transposed according to plan — and different blocks could also use different sounds.</p>
+<p>Now we are very close to thinking about the resulting music in a way similar to contemplating a written page of score, but of course within an algorithmic context. This 'mix-window' concept provides a more intuitive link to the way (we) composers normally think about things, but the power of the computer is also being employed to create potentially new and intricate sonic results: with the C programming language to construct logical/algorithmic relationships and <em>Cscore</em> to produce fully written out result <em>Csound</em> score files ready for synthesis.</p>
+<h3>CS14PTLS</h3>
+<h4>Usage</h4>
+<pre>cs14ptls -nnumftables [-sstart factor] [-ddurfactor] [-aamplitude] [-vamp factor] -ffrequency [-brise time] [-edecay time] [-tprocess type] outscore.sc
+-nnumftables (int) number of f-statements (will be the same as the number of notes)
+-sstartfactor (double) start time shaping factor; Default = 1: (no change)
+-ddurfactor (double) event duration shaping factor; Default = 1: no change)
+-aamplitude (int) start amplitude level, Default = 15000
+-vampfactor (int) amplitude shaping factor; Default = 0: no change
+-ffrequency (double) frequency of ALL note events (Hz)
+-brisetime (double) envelope rise time, Default = 0.5
+-edecaytime (double) envelope decay time, Default = 0.5
+-tprocesstype (int) processing type
+0 ADD FIXED VALUE to initial value
+1 RAND factors affect the resultant values
+3 LINEAR series (add accumulating result of)
+2 LOGARITHMIC series (not implemented)
+4 EXPONENTIAL (not implemented)
+outscore.sc Csound scorefile produced by the program</pre>
+<p>Defaults produce smoothly changing timbres, with 2 sec note events and start times advancing by 1 sec.</p>
+<p>Command line using defaults could be e.g.:</p>
+<p><b><code>cs14ptls -n</code></b><code><em>10</em> <b>-f</b><em>261.63 ptlssc.sc</em></code></p>
+<p>Example full command line:</p>
+<p><b><code>cs14ptls -n</code></b><code><em>10</em> <b>-s</b><em>1.2</em> <b>-d</b><em>1.5</em> <b>-a</b><em>24000</em> <b>-v</b><em>550</em> <b>-f</b><em>110</em> <b>-b</b><em>0.75</em> <b>-e</b><em>0.75</em> <b>-t</b><em>0 ptlssc.sc</em></code></p>
+<h4>Description</h4>
+<p>This program provides one way to experiment with timbral change over time. The context is additive synthesis, and through the combination of <em>Csound's</em> ability to mix note events if they overlap in time, and <em>Cscore's</em> ability to handle data algorithmically, the results can be manipulated with both flexibility and algorithmic precision.</p>
+<p><em>The key is that the program generates both the f-statements and the note events,</em> providing a number of user inputs with which to guide the result. The f-statements are created from a partials-weighting matrix within the program (the <em>str[]</em> two-dimensional array), which is used with GEN10. The weights assigned to the partials (which could be zero to cancel certain ones) is of course critical to the tonal result. Remember that GEN10 deals with 'harmonic' partials: i.e., the next partial being weighted is the next integer multiple of the fundamental — there is no reason why this program couldn't be adapted to handle other GEN routines. Now that's interesting!</p>
+<p>It is also important that <em>rise</em> and <em>decay</em> parameters are provided. This affects the degree of smoothness with which the partials move in and out of each other, though the degree of difference between adjacent f-statements is also a factor. (Remember to create an orchestra that uses these pfields.)</p>
+<p>The random function could be seeded so that the start times would be identical for both f- and i-statements. This would keep them coordinated! As the program stands, the start times of the f- and i-statements vary marginally. This does not bother <em>Csound</em>, which happily compiles the score without complaining.</p>
+<p>It also compiled the score when the f-statement calls were randomised, but it was a bit bothered when calls to the same f-statement followed each other (and overlapped in time?): it zeroed all the additional (overlapping?) note statements which called the same function, causing gaps in the output sound. This makes the result really very random, and I've removed this feature. But it's easily put back by applying the random function to the f-statement number pfield in the note events: e.g., <em>if(ptype == RAND) {</em> etc. The lines of code for this are still in the program, but commented out.</p>
+<h4>Using the Program</h4>
+<p>The purpose of this program is to provide a way to create tones which flow smoothly (and possibly unpredictably) in and out of varying types of timbral colour and degrees of richness. One could compare it with ADSYN DRAW which can achieve similar results. Somehow, though, it seems to be different, but I haven't used it enough yet to be able to say how.</p>
+<p>Note that the way I've set up the weighting of the GEN10 partials in <em>str[]</em> is only one way to do it. Such a matrix could be conceived in an infinite variety of ways, depending on the results desired. For example, all equal full strength weightings would produce a timbrally rich square wave, all odd or all even partials (with the others set to 0) would produce quite different tones, etc., and of course these can be mixed either to produce gradual or more sharply delineated changes between the types of tones. Thinking about these possibilities opens up the imagination to the potential of this program.</p>
+<p>Further development cries out for placing the f-statement two-dimensional matrix into a text file to be read into the program so that it can be adjusted without having to recompile.</p>
+<p>Archer Endrich</p><p style="color:var(--soft)">Chapter 6 of the CD-ROM of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch106-csds.js"></script>
+<script src="ch106-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#cdrom">All chapters</a>'+[['intro','Introduction'],['overview','Overview'],['working-environment','Working environment'],['key-components','Key components'],['the-basics','The basics'],['changing-score-data','Changing score data'],['reference-manual','Reference manual']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch106-style')==='modern'?'modern':'classic';
+const key=t=>`ch106-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch106-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='607')$('#hero-play').textContent=s==='Play'?'Play the Fibonacci chords':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='607'?stop():play('607');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='607')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
