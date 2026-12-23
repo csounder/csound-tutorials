@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>An Instrument Design TOOTorial</title>
+<meta name="claude:search" content="An interactive Csound tutorial by Dr. Richard Boulanger, known as the Toots. Thirteen instruments, each a complete CSD file in classic and modern Csound 7 style, that a student can play, edit and hear in the browser. Block diagrams, a live oscilloscope and a cobalt blue and yellow look. Also called Csound Toots or CSD tutorial.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>An Instrument Design TOOTorial</h1>
+<p>Dr. Richard Boulanger, Berklee College of Music</p>
+<p>Thirteen Csound instruments, from one sine wave to spectral fusion. Every Toot is a complete CSD file that you can play, change and hear on this page in Chrome, with nothing to install.</p>
+<button class="go" data-play="toot01" id="hero-play">Play Toot 1</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram of Toot 1: an oscil unit with amplitude 0.3 and frequency 440 feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M20 92H124V108A52 52 0 0 1 20 108Z"/><path d="M46 92V66M98 92V66"/><path d="M72 160V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="118" font-size="20">OSCIL</text><text x="72" y="140" font-size="15">sine</text><text x="44" y="56" font-size="17">0.3</text><text x="100" y="56" font-size="17">440</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Toots"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<section id="intro"><div class="w">
+<h2>Introduction</h2>
+<p>Everything Csound needs to make a sound lives in one text file, the Csound Structured Data file, or CSD. You can write it in any text editor, and its name ends in <code>.csd</code>. Inside it are three parts: the options that tell Csound how to run, the instruments that make the sound, and the score that plays them.</p>
+<p>If you learned Csound from an earlier edition of these Toots, you worked with two separate files, an orchestra (<code>.orc</code>) and a score (<code>.sco</code>). They are both still here. The orchestra is now the <code>&lt;CsInstruments&gt;</code> section of the CSD and the score is the <code>&lt;CsScore&gt;</code> section, and we still call them the orchestra and the score.</p>
+<p>When you run a CSD, the orchestra is translated and loaded, the score is sorted and ordered in time, the wavetables are computed and filled, and then the score is performed. The score drives the orchestra by telling the specific instruments when and for how long to play, and what parameters to use during the course of each note event.</p>
+<p>Unlike commercial synthesizers, which have a limited set of oscillators, envelope generators and filters, and a fixed number of ways in which these can be interconnected, Csound's power is not limited. If you want an instrument with hundreds of oscillators, envelope generators, and filters you just type them in. More important is the freedom to interconnect the modules, and to interrelate the parameters which control them. Like acoustic instruments, Csound instruments can exhibit a sensitivity to the musical context, and display a level of "musical intelligence" to which hardware synthesizers can only aspire.</p>
+<p>Because the intent of this tutorial is to familiarize the novice with the syntax of the language, we will design several simple instruments. Modify and extend each of them, and try to make each score more involved and more musical. Well, let's get started!</p>
+
+<h3>The parts of a CSD file</h3>
+<p>The tags in angle brackets mark where each part begins and ends. Anything outside <code>&lt;CsoundSynthesizer&gt;</code> is ignored.</p>
+<div class="parts">
+<pre>&lt;CsoundSynthesizer&gt;</pre><p>The file starts here.</p>
+<pre>&lt;CsOptions&gt;
+-odac
+&lt;/CsOptions&gt;</pre><p><b>Options.</b> <code>-odac</code> sends the sound to your speakers. Change it to <code>-o tone.wav</code> on your own computer and Csound writes a soundfile instead.</p>
+<pre>&lt;CsInstruments&gt;
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1</pre><p><b>The header.</b> Four settings that apply to every instrument in the file.</p>
+<pre>instr 1
+a1  oscil   0.3, 440, 1
+    outall  a1
+endin
+&lt;/CsInstruments&gt;</pre><p><b>The instruments.</b> Each one begins with <code>instr</code> and ends with <code>endin</code>.</p>
+<pre>&lt;CsScore&gt;
+f1 0 4096 10 1
+i1 0 4
+&lt;/CsScore&gt;</pre><p><b>The score.</b> Function tables and notes. This one plays instrument 1 at time 0 for 4 seconds.</p>
+<pre>&lt;/CsoundSynthesizer&gt;</pre><p>And the file ends here.</p>
+</div>
+
+<h3>The header section</h3>
+<p>A Csound orchestra generates signals at two rates, an audio sample rate and a control rate. Each can represent signals with frequencies no higher than half that rate, but the distinction between audio signals and sub-audio control signals is useful since it allows slower moving signals to require less compute time.</p>
+<p>All of the Toots now use the same header, the one you will find throughout the Csound Reference Manual:</p>
+<table><thead><tr><th>Setting</th><th>What it means</th></tr></thead><tbody>
+<tr><td><code>sr = 44100</code></td><td>the audio sample rate, in samples per second</td></tr>
+<tr><td><code>ksmps = 32</code></td><td>the number of audio samples in each control period</td></tr>
+<tr><td><code>nchnls = 2</code></td><td>the number of output channels, here stereo</td></tr>
+<tr><td><code>0dbfs = 1</code></td><td>the amplitude that counts as full scale</td></tr></tbody></table>
+<p>Older orchestras also set the control rate directly, with a line such as <code>kr = 4410</code>. We leave it out now, because Csound works it out for us: <code>kr = sr / ksmps</code>. With this header the control rate is 44100 / 32, or about 1378 times per second. Giving Csound only <code>sr</code> and <code>ksmps</code> means that the three numbers can never disagree.</p>
+
+<h3 id="zerodbfs">What 0dbfs means</h3>
+<p><code>0dbfs</code> stands for "zero decibels, full scale." It is the loudest level your system can play before the sound clips, and the number you give it is the amplitude that reaches that level. With <code>0dbfs = 1</code>, amplitudes run from 0 (silence) to 1 (as loud as it gets), so an amplitude of 0.5 is half of full scale on any computer and at any bit depth.</p>
+<p>The first Toots were written for 16-bit converters, whose largest sample value is 32767. Amplitudes were written on that scale, which is why older Csound code is full of numbers like 10000 and 20000. If an orchestra has no <code>0dbfs</code> line, Csound still assumes 32768. That leads to the two most common surprises when you mix old code with new:</p>
+<ul><li>An old amplitude of 10000 under <code>0dbfs = 1</code> is ten thousand times too loud.</li>
+<li>A new amplitude of 0.3 under <code>0dbfs = 32768</code> is there, but you will never hear it.</li></ul>
+<p>To run an old orchestra without changing it, put <code>0dbfs = 32768</code> in its header. To bring it up to date, set <code>0dbfs = 1</code> and divide every amplitude by 32768.</p>
+<p>We can also write levels in decibels below full scale, or dBFS. The top is 0, and everything softer is a negative number. The converter <code>ampdbfs</code> turns dBFS into an amplitude for us, whatever the <code>0dbfs</code> setting is. We start using it in <a href="#toot4">Toot 4</a>.</p>
+<table class="meter" style="width:100%;max-width:720px"><thead><tr><th>Amplitude</th><th>dBFS</th><th>Old 16-bit value</th></tr></thead><tbody>
+<tr><td><i class="bar" style="width:100%"></i>1</td><td>0</td><td>32768</td></tr>
+<tr><td><i class="bar" style="width:50%"></i>0.5</td><td>-6</td><td>16384</td></tr>
+<tr><td><i class="bar" style="width:25%"></i>0.25</td><td>-12</td><td>8192</td></tr>
+<tr><td><i class="bar" style="width:10%"></i>0.1</td><td>-20</td><td>3277</td></tr>
+<tr><td><i class="bar" style="width:1%"></i>0.01</td><td>-40</td><td>328</td></tr></tbody></table>
+<p>Amplitudes add. Three oscillators at 0.5 can reach 1.5, which is over full scale and will distort. That is why the Toots scale their oscillators before mixing them.</p>
+
+<h3>The instrument section</h3>
+<p>Instruments have a number or a name, and the score refers to them by it. Csound instruments are similar to patches on a hardware synthesizer. Each instrument consists of a set of "unit generators," or software "modules," which are "patched" together with variables. Unlike a hardware module, a software module has a number of "arguments" which the user sets to determine its behavior. Variables are updated at one of these rates:</p>
+<table><tbody><tr><td><b>setup</b></td><td>once, when the orchestra is loaded</td></tr><tr><td><b>i-rate</b></td><td>once per note, when the note begins</td></tr><tr><td><b>k-rate</b></td><td>once every control period</td></tr><tr><td><b>a-rate</b></td><td>once every audio sample</td></tr></tbody></table>
+
+<h3>Two ways to write the same line</h3>
+<p>Every Toot comes in two versions. The classic style is the one that Csound users have written since the beginning, and you will meet it in <i>The Csound Book</i> and in decades of instruments. The modern style arrived with Csound 7. It reads more like other programming languages. Learn to read both.</p>
+<div class="two"><div><h4>Classic</h4><pre>a1  oscil  0.3, 440, 1</pre><p>Result, then opcode, then arguments. The first letter of the result sets its rate, so this one has to begin with "a".</p></div>
+<div><h4>Modern</h4><pre>tone:a = poscil(0.3, 440)</pre><p>Name, type, then an opcode with its arguments in parentheses. Use any name you like, and put its rate after the colon.</p></div></div>
+<p>The classic CSDs also run in Csound 6. The modern ones need Csound 7, which is the version built into this page.</p>
+
+<h3>Comments</h3>
+<p>To include text which will not be interpreted by the program, precede it with a semicolon. The rest of that line is ignored, in the orchestra and in the score. Two slashes, <code>//</code>, do the same job, and you will see them in the modern versions. To comment out several lines at once, put them between <code>/*</code> and <code>*/</code>. Comment your code well.</p>
+
+<h3>Playing the Toots on this page</h3>
+<p>Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again (or Ctrl-Enter, or Cmd-Enter on a Mac). Reset brings back the original. If you make a mistake, Csound's console opens under the code and shows you where it got stuck. The Classic and Modern buttons switch the whole page.</p>
+</div></section>
+
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.toot{break-before:page}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+</style>
+
+<section id="toot1" class="toot"><div class="w"><h2>Toot 1: Play One Note</h2>
+<p>Our first CSD contains a single instrument which uses an <code>oscil</code> unit to play a 440 Hz sine wave at an amplitude of 0.3. The sine wave is stored in a function table, defined by <code>f1</code> in the score.</p>
+<div class="run" data-t="toot01"></div>
+<p>The three arguments of <code>oscil</code> set its amplitude (0.3), its frequency (440 Hz), and its wave shape (function table 1). The result goes into the variable <code>a1</code>. We could have named it anything, <code>asig</code> for example, as long as it began with the letter "a". Then <code>outall</code> sends that one signal to every output channel, so a mono instrument is heard in both speakers.</p>
+<figure data-d="1"><figcaption>Toot 1: oscil</figcaption></figure>
+<h3>The modern version</h3>
+<p>The instrument has a name, <code>Tone</code>, and the score calls it by that name in quotes. The oscillator is <code>poscil</code>, a more precise relative of <code>oscil</code>. It plays a sine wave unless you give it another table, so the score no longer needs an <code>f1</code>.</p>
+<h3>Try it</h3>
+<ul><li>Change 440 to 220, then to 445. Which one sounds like a new note?</li><li>Change the amplitude to 0.1, then to 0.6.</li><li>Make the note last 10 seconds.</li></ul>
+</div></section>
+
+<section id="toot2" class="toot"><div class="w"><h2>Toot 2: P-Fields</h2>
+<p>The first instrument was not interesting because it could play only one note at one amplitude level. We can make things more interesting by allowing the pitch and amplitude to be defined by parameters in the score. Each column in the score constitutes a parameter field, or p-field, numbered from the left. The first three parameter fields of the <code>i</code> statement have a reserved function:</p>
+<table><tbody><tr><td><code>p1</code></td><td>instrument number or name</td></tr><tr><td><code>p2</code></td><td>start time</td></tr><tr><td><code>p3</code></td><td>duration</td></tr></tbody></table>
+<p>All other parameter fields are determined by the way the sound designer defines the instrument. In the instrument below, the oscillator's amplitude argument is replaced by <code>p4</code> and the frequency argument by <code>p5</code>. Now we can change these values at i-time, that is, with each note in the score.</p>
+<div class="run" data-t="toot02"></div>
+<p>Each note is an octave lower than the one before it and has twice the amplitude, a step of about 6 dB. Low notes need the help, since our ears are less sensitive down there. The last one, at 55 Hz, is almost at full scale and may still sound quiet on laptop speakers.</p>
+<figure data-d="2"><figcaption>Toot 2: oscil with p-fields</figcaption></figure>
+<h3>The modern version</h3>
+<p>Each p-field is copied into a variable with a real name: <code>amp:i = p4</code>. The <code>:i</code> says that the value is set once per note. The instrument now explains itself, and you don't need to remember what p5 was.</p>
+<h3>Try it</h3>
+<ul><li>Add three more notes to the score.</li><li>Give two notes the same start time to play an interval.</li><li>Play the first phrase of a tune you know.</li></ul>
+</div></section>
+
+<section id="toot3" class="toot"><div class="w"><h2>Toot 3: Envelopes</h2>
+<p>Although in the second instrument we could control and vary the overall amplitude from note to note, it would be more musical if we could contour the loudness during the course of each note. To do this we'll need an additional unit generator, <code>linen</code>, which the Csound Reference Manual defines as follows:</p>
+<pre>kres  linen  kamp, irise, idur, idec
+ares  linen  xamp, irise, idur, idec</pre>
+<p><code>linen</code> is a signal modifier, capable of computing its output at either control or audio rates. In the classic version we use it at the control rate to shape the amplitude of the oscillator. Three of its arguments expect i-rate values: the rise time, the overall duration and the decay time. Its amplitude comes from <code>p4</code>.</p>
+<p>The output of the <code>linen</code> (<code>k1</code>) is patched into the amplitude argument of an <code>oscil</code>. This applies an envelope to the oscillator.</p>
+<div class="run" data-t="toot03"></div>
+<p>The attack and release together should not be longer than the note. In the third note they fill it exactly: 0.02 and 0.98 of one second.</p>
+<figure data-d="3"><figcaption>Toot 3: linen applied to oscil</figcaption></figure>
+<h3>The modern version</h3>
+<p>Here the envelope runs at the audio rate, <code>env:a</code>. A k-rate envelope moves in small steps, one every 32 samples. An a-rate envelope is smooth at every sample, which matters most with very short attacks.</p>
+<h3>Try it</h3>
+<ul><li>Set every attack to 0.001 and listen for the click.</li><li>Make a note that is all fade-in, then one that is all fade-out.</li><li>Overlap the notes so that one swells as the other fades.</li></ul>
+</div></section>
+
+<section id="toot4" class="toot"><div class="w"><h2>Toot 4: Chorusing</h2>
+<p>Next we'll animate the basic sound by mixing it with two slightly de-tuned copies of itself. We'll employ Csound's <code>cpspch</code> value converter, which will allow us to specify the pitches by octave and pitch-class rather than by frequency, and we'll use the <code>ampdbfs</code> converter to specify loudness in decibels rather than linearly.</p>
+<p>In octave.pitch-class notation, 8.00 is middle C, 8.02 is the D above it, 8.12 is the same as 9.00, and so on, one hundredth per semitone. In dBFS, 0 is full scale and every level below it is negative, as we saw in <a href="#zerodbfs">What 0dbfs means</a>. The earlier edition of this Toot used <code>ampdb</code> with levels such as 75 and 90. Those same levels are now -15 and 0.</p>
+<p>Since we are adding the outputs of three oscillators, each with the same amplitude envelope, we'll scale the amplitude before we mix them. Both <code>iscale</code> and <code>inote</code> are arbitrary names to make the design a bit easier to read. Each is an i-rate variable, evaluated when the instrument is initialized.</p>
+<div class="run" data-t="toot04"></div>
+<figure data-d="4"><figcaption>Toot 4: multiple oscils with value converters</figcaption></figure>
+<h3>The modern version</h3>
+<p>Dividing by 3 says the same thing as multiplying by .333, and says why. The three oscillators are named <code>mid</code>, <code>above</code> and <code>below</code> for where they sit in pitch.</p>
+<h3>Try it</h3>
+<ul><li>Widen the detuning to 1.01 and .99, then to 1.06 and .94.</li><li>Set both to 1. What is missing?</li><li>Remove the scaling, play it, and look at "samples out of range" in the console.</li></ul>
+</div></section>
+
+<section id="toot5" class="toot"><div class="w"><h2>Toot 5: Vibrato</h2>
+<p>To add some delayed vibrato to our chorusing instrument we use another oscillator for the vibrato and a line segment generator, <code>linseg</code>, as a means of controlling the delay. <code>linseg</code> traces a series of straight line segments between any number of specified points, at the control rate or the audio rate. The manual describes it as:</p>
+<pre>kres  linseg  ia, idur1, ib [, idur2] [, ic] [...]
+ares  linseg  ia, idur1, ib [, idur2] [, ic] [...]</pre>
+<p>Since we intend to use this to slowly scale the amount of signal coming from our vibrato oscillator, we'll choose the k-rate version. The values <code>ia</code>, <code>ib</code>, <code>ic</code> and so on are the points. The values <code>idur1</code>, <code>idur2</code> and so on are the times, in seconds, between them.</p>
+<div class="run" data-t="toot05"></div>
+<p>The vibrato grows from nothing, reaches its full depth (<code>p9</code>, in Hz), holds, and drops back to zero in the last hundredth of a second. <code>p10</code> is the portion of the note that has full vibrato. At .4, the vibrato grows during the first 60% of the note and holds for the last 40%.</p>
+<figure data-d="5"><figcaption>Toot 5: vibrato</figcaption></figure>
+<h3>The modern version</h3>
+<p><code>lfo</code> takes the place of the vibrato oscillator. It is an oscillator made for slow control signals, and it takes a depth and a rate.</p>
+<h3>Try it</h3>
+<ul><li>Set the vibrato depth to 60 Hz, then to 300.</li><li>Raise the vibrato rate from 6 to 100. The vibrato turns into frequency modulation.</li><li>Replace the constant vibrato rate with one that speeds up during the note.</li></ul>
+</div></section>
+
+<section id="toot6" class="toot"><div class="w"><h2>Toot 6: GENs</h2>
+<p>The first character in a score statement is an opcode, determining an action request. The remaining data consists of numeric parameter fields to be used by that action. So far we have been dealing with two different opcodes in our score, <code>f</code> and <code>i</code>. <code>i</code> statements, or note statements, invoke the <code>p1</code> instrument at time <code>p2</code> and turn it off after <code>p3</code> seconds. All remaining p-fields are passed to the instrument.</p>
+<p><code>f</code> statements invoke function-drawing subroutines called GENs, which fill wavetables in a variety of ways. For example, GEN01 transfers data from a soundfile, GEN07 allows you to construct functions from segments of straight lines, and GEN10, which we've been using in our scores so far, generates composite waveforms made up of a weighted sum of simple sinusoids. We have named the function "f1," invoked it at time 0, defined it to contain 4096 points, and instructed GEN10 to fill that wavetable with a single sinusoid whose amplitude is 1. GEN10 can in fact be used to approximate a variety of other waveforms:</p>
+<pre>f1  0  2048  10  1                                           ; Sine
+f2  0  2048  10  1  .5  .3  .25  .2  .167  .14  .125  .111   ; Sawtooth
+f3  0  2048  10  1   0  .3   0   .2   0    .14   0    .111   ; Square
+f4  0  2048  10  1   1   1   1   .7  .5    .3   .1           ; Pulse</pre>
+<div id="waves"></div>
+<p>For the opcode <code>f</code>, the p-fields are interpreted as follows:</p>
+<table><tbody><tr><td><code>p1</code></td><td>table number, which you use in the orchestra to refer to this table</td></tr><tr><td><code>p2</code></td><td>creation time</td></tr><tr><td><code>p3</code></td><td>table size, traditionally a power of 2, or a power of 2 plus 1</td></tr><tr><td><code>p4</code></td><td>the GEN routine to use</td></tr><tr><td><code>p5</code> and up</td><td>determined by the particular GEN routine</td></tr></tbody></table>
+<p>In the CSD below, we have added three additional functions to the score, and modified the instrument so that it can call them via <code>p11</code>.</p>
+<div class="run" data-t="toot06"></div>
+<figure data-d="6"><figcaption>Toot 6: GENs</figcaption></figure>
+<h3>The modern version</h3>
+<p>The tables move out of the score and into the orchestra, where the <code>ftgen</code> opcode makes them. Its arguments are the same as those of an <code>f</code> statement. Because the tables are built once, before any note plays, and every instrument may want them, they are marked <code>@global</code>.</p>
+<h3>Try it</h3>
+<ul><li>Design your own waveform by changing the numbers after the 10.</li><li>Make a table with only the 1st, 5th and 9th harmonics.</li><li>Play the same low note with all four waveforms.</li></ul>
+</div></section>
+
+<section id="toot7" class="toot"><div class="w"><h2>Toot 7: Crossfade</h2>
+<p>Now we will add the ability to do a linear crossfade between any two of our four basic waveforms. We will employ our delayed vibrato scheme to regulate the speed of the crossfade.</p>
+<div class="run" data-t="toot07"></div>
+<p>There are six oscillators now, three for each waveform, so the amplitude is scaled by .166. While <code>kfade</code> travels from 1 to 0, the first group fades out and the second, multiplied by <code>1 - kfade</code>, fades in. <code>p13</code> is the portion of the note used to fade back. At .1, the sound travels to the second waveform over 90% of the note and returns in the last 10%.</p>
+<p>The level in the score is 6 dB above full scale, which looks like a mistake. After the scaling, and with two groups that are never both at full strength, the result peaks just under 1.</p>
+<figure data-d="7"><figcaption>Toot 7: crossfade</figcaption></figure>
+<h3>The modern version</h3>
+<p>Writing nearly the same three lines twice is a sign that we need an opcode of our own. Between <code>opcode</code> and <code>endop</code> we define <code>Chorus</code>, with its inputs and its output listed with their types. From then on it works like any other opcode in Csound.</p>
+<h3>Try it</h3>
+<ul><li>Crossfade from pulse to sine.</li><li>Set <code>p13</code> to .5 for an even trip there and back.</li><li>In the modern version, call <code>Chorus</code> a third time, an octave lower.</li></ul>
+</div></section>
+
+<section id="toot8" class="toot"><div class="w"><h2>Toot 8: Soundin</h2>
+<p>Now instead of continuing to enhance the same instrument, let us design a totally different one. We'll read a soundfile into the orchestra, apply an amplitude envelope to it, and add some reverb. To do this we will employ Csound's <code>soundin</code> and <code>reverb</code> generators. The first is described as:</p>
+<pre>ar1  soundin  ifilcod [, iskptim] [, iformat]</pre>
+<p><code>soundin</code> derives its signal from a pre-existing file, whose name we give in double quotes. The file has to be where Csound can find it, and the simplest place is the same folder as the CSD. To start reading from half a second into the file we might say:</p>
+<pre>asig  soundin  "hellorcb.aif", .5</pre>
+<p>The Csound <code>reverb</code> generator is actually composed of four parallel <code>comb</code> filters plus two <code>alpass</code> filters in series. Although we could design a variant of our own using these same primitives, the preset reverb is convenient, and simulates a natural room response via internal parameter values. Only two arguments are required, the input (<code>asig</code>) and the reverb time (<code>krvt</code>).</p>
+<pre>ares  reverb  asig, krvt</pre>
+<div class="run" data-t="toot08"></div>
+<figure data-d="8"><figcaption>Toot 8: soundin</figcaption></figure>
+<h3>The modern version</h3>
+<p><code>diskin</code> replaces <code>soundin</code>. It also reads a soundfile, and its second argument is the playback speed, so it can transpose the sound or play it backwards. It can return one channel or several, so we write <code>diskin:a</code> to ask for a single audio signal. <code>nreverb</code> is an improved <code>reverb</code> that takes the same reverb time.</p>
+<h3>Try it</h3>
+<ul><li>In the modern version, change the speed from 1 to 0.5, then to 1.5.</li><li>Set the speed to -1 and the skip time to 2.2 to hear it backwards.</li><li>Use long attacks to hide the beginning of the words.</li></ul>
+</div></section>
+
+<section id="toot9" class="toot"><div class="w"><h2>Toot 9: Global Stereo Reverb</h2>
+<p>In the previous example you may have noticed the <code>soundin</code> source being "cut off" at ends of notes, because the reverb was inside the instrument itself. It is better to create a companion instrument, a global reverb instrument, to which the source signal can be sent. Let's also make this stereo.</p>
+<p>Variables are named cells which store numbers. In Csound, they can be either local or global, are available continuously, and can be updated at one of four rates: setup, i-rate, k-rate, or a-rate.</p>
+<p><b>Local variables</b> are private to a particular instrument. They cannot be read from, or written to, by any other instrument.</p>
+<p><b>Global variables</b> are cells which are accessible by all instruments. In the classic style their names begin with the letter "g", followed by the letter for their rate: <code>gi</code>, <code>gk</code> or <code>ga</code>. Global variables are used for "broadcasting" general values, for communicating between instruments, and for sending sound from one instrument to another.</p>
+<p>The reverb <code>instr 99</code> below receives input from <code>instr 9</code> via the global a-rate variable <code>garvbsig</code>. Since <code>instr 9</code> adds into this global, several copies of <code>instr 9</code> can do this without losing any data. The addition requires <code>garvbsig</code> to be cleared once in every control period. We start it at zero with an <code>init</code> statement in the header. We give the reverb instrument a higher number than any other, because instruments are performed in numerical order. Then <code>instr 99</code> clears <code>garvbsig</code> after its data has been placed into the reverb.</p>
+<div class="run" data-t="toot09"></div>
+<p>In the score we turn the global reverb on at time 0 and keep it on until the reverb of the last note has died away. This is our first true stereo instrument, so <code>outall</code> gives way to <code>out</code> with two signals, one for each speaker. Older code uses <code>outs</code> for this. Csound 7 still accepts it, with a message suggesting <code>out</code>.</p>
+<figure data-d="9"><figcaption>Toot 9: global stereo reverb</figcaption></figure>
+<h3>The modern version</h3>
+<p>A global is declared with <code>@global</code>, and <code>send += voice * revSend</code> adds to it. <code>pan2</code> places the sound with equal power, so it stays equally loud as it moves. It counts from 0 on the left to 1 on the right, the reverse of the balance in the classic version, so the score values are turned around.</p>
+<p><code>reverbsc</code>, by Sean Costello, is a true stereo reverb: the left and right tails are different. Its size is set by feedback (0 to 1), not by a time in seconds, so this version will not sound identical to the classic one. The named instruments are numbered in the order they appear, so <code>Reverb</code> comes last and runs last.</p>
+<h3>Try it</h3>
+<ul><li>Set every reverb send to 0, then bring them back one at a time.</li><li>Put the voice far away: a low amplitude and a high reverb send.</li><li>Raise the <code>reverbsc</code> feedback to 0.97.</li></ul>
+</div></section>
+
+<section id="toot10" class="toot"><div class="w"><h2>Toot 10: Filtered Noise</h2>
+<p>The following instrument uses the Csound <code>rand</code> unit to produce noise, and a <code>reson</code> unit to filter it. The bandwidth of <code>reson</code> will be set at i-time, but its center frequency will be swept via a <code>line</code> unit through a wide range of frequencies during each note. We add reverb as in Toot 9.</p>
+<div class="run" data-t="toot10"></div>
+<p>A narrow resonant filter can raise the level of its input enormously. The earlier edition dealt with that by using very small amplitudes in the score, such as .01. The last argument of <code>reson</code> now does the work for us: 2 asks the filter to keep the overall level close to that of its input, so the score can use ordinary amplitudes again.</p>
+<p>The score starts the reverb twice, first with a time of 1.1 seconds and then, at 15 seconds, with a time of 5.</p>
+<figure data-d="10"><figcaption>Toot 10: filtered noise</figcaption></figure>
+<h3>The modern version</h3>
+<p>The design is the same, with <code>pan2</code> for the balance and <code>reverbsc</code> for the space, as in Toot 9.</p>
+<h3>Try it</h3>
+<ul><li>Change every bandwidth to 5, then to 500.</li><li>Replace <code>line</code> with <code>expon</code> for a sweep that sounds even to the ear.</li><li>Run the noise through two filters in a row.</li></ul>
+</div></section>
+
+<section id="toot11" class="toot"><div class="w"><h2>Toot 11: Carry, Tempo, and Sort</h2>
+<p>We now use a plucked string instrument to explore some of Csound's score preprocessing capabilities. Since the focus here is on the score, the instrument is presented without explanation.</p>
+<figure data-d="11"><figcaption>Toot 11: the plucked string instrument</figcaption></figure>
+<p>The score can be divided into time-ordered sections by the <code>s</code> statement. Prior to performance, each section is processed by three routines: Carry, Tempo, and Sort. Each feature below has its own short CSD. Where there are two ways to write the same music, you will hear one, a second of silence, and then the other. They should sound the same.</p>
+<h3 id="carry">Carry</h3>
+<p>The carry feature allows a dot (<code>.</code>) in a p-field to indicate that the value is the same as above, provided the instrument is the same.</p>
+<div class="run" data-t="toot11a"></div>
+<p>A special form of the carry feature applies to <code>p2</code> only. A <code>+</code> in <code>p2</code> will be given the value of <code>p2 + p3</code> from the previous <code>i</code> statement, so each note starts when the last one ends. The <code>+</code> can also be carried with a dot.</p>
+<div class="run" data-t="toot11b"></div>
+<p>The carrying dot may be omitted when there are no more explicit p-fields on that line.</p>
+<div class="run" data-t="toot11c"></div>
+<h3 id="ramping">Ramping</h3>
+<p>A variant of the carry feature is ramping, which substitutes a sequence of linearly interpolated values for a ramp symbol (<code>&lt;</code>) spanning any two values of a p-field. Ramps work only on consecutive calls to the same instrument, and they cannot be applied to the first three p-fields.</p>
+<div class="run" data-t="toot11d"></div>
+<h3 id="tempo">Tempo</h3>
+<p>The unit of time in a Csound score is the beat, normally one beat per second. This can be modified by a tempo statement, which enables the score to be arbitrarily time-warped. Beats are converted to their equivalent in seconds during score preprocessing of each section. In the absence of a tempo statement in any section, the following one is assumed:</p>
+<pre>t  0  60</pre>
+<p>It means that at beat 0 the tempo of the Csound beat is 60 (1 beat per second). To hear the section at twice the speed, we have two options: cut all <code>p2</code> and <code>p3</code> values in half and adjust the start times, or insert the statement <code>t 0 120</code> within the section.</p>
+<div class="run" data-t="toot11e"></div>
+<p>The tempo statement can also be used to move between different tempi during the score, thus enabling ritardandi and accelerandi. Changes are linear by beat size. The following statement will cause the score to begin at tempo 120, slow to tempo 80 by beat 4, then accelerate to 220 by beat 7:</p>
+<pre>t  0  120  4  80  7  220</pre>
+<p>The next CSD includes an accelerando and a ritard. The ramping feature is applied after time-warping, and is thus proportional to elapsed chronological time. While this is perfect for amplitude ramps, frequency ramps will not result in harmonically related pitches during tempo changes. The frequencies needed here are thus made explicit.</p>
+<div class="run" data-t="toot11f"></div>
+<h3 id="sections">Score sections and extra time</h3>
+<p>The <code>s</code> statement divides a score into sections for individual preprocessing. Since each <code>s</code> statement establishes a new relative time of 0, and all actions within a section are relative to that, it is convenient to develop the score one section at a time, then link the sections into a whole later.</p>
+<p>The <code>f0</code> statement, which creates an "action time" with no associated action, is useful in extending the duration of a section. Two seconds of silence are added to the first two sections below.</p>
+<div class="run" data-t="toot11g"></div>
+<h3 id="sort">Sort</h3>
+<p>During preprocessing of a score section, all action-time statements are sorted into chronological order by <code>p2</code> value. This means that notes can be entered in any order, or that you can work on instruments as temporarily separate parts, and have them sorted automatically when you run the CSD. Here the plucked string part is written first and a part for the instrument from Toot 6 is written after it. Csound plays them together.</p>
+<div class="run" data-t="toot11h"></div>
+<h3>All of it in one score</h3>
+<p>Suppose we wish to combine all of these examples into one score. One way is to calculate the total duration of the first, add that value to every starting time of the second, and so on. It is much easier to put an <code>s</code> statement between them. That is all we did here.</p>
+<div class="run" data-t="toot11"></div>
+<h3>The modern version</h3>
+<p>The scores are the same, apart from their comments. These two instruments keep their numbers, which keeps the columns short and easy to read.</p>
+<h3>Try it</h3>
+<ul><li>Write a long accelerando on one repeated note.</li><li>Use <code>&lt;</code> to make a twenty-note crescendo with only two amplitudes typed in.</li><li>Shuffle the lines of one of the written-out scores and play it again.</li></ul>
+</div></section>
+
+<section id="toot12" class="toot"><div class="w"><h2>Toot 12: Tables and Labels</h2>
+<p>This is by far our most complex instrument. In it we have designed the ability to store pitches in a table, and then index them in three different ways: directly, via an LFO, and randomly. As a means of switching between these three methods, we will use Csound's program control statements and logical and conditional operations.</p>
+<div class="run" data-t="toot12"></div>
+<p>The table <code>f2</code> holds the eight notes of a C major scale. The -2 in its <code>f</code> statement calls GEN02, which simply copies the numbers it is given, and the minus sign tells Csound to leave them as they are and not rescale them to a maximum of 1.</p>
+<p>Each <code>if</code> line tests <code>p6</code> and jumps to one of three labels: <code>direct</code>, <code>lfo</code> or <code>random</code>. Each of those finds a pitch and then jumps to <code>contin</code>, where the note is played. With the higher rates in the last two sections, the melody becomes a texture, and then a timbre.</p>
+<figure data-d="12"><figcaption>Toot 12: tables and labels</figcaption></figure>
+<h3>The modern version</h3>
+<p>The jumps and labels are gone. <code>if</code>, <code>elseif</code> and <code>endif</code> read from top to bottom, and the choice is made in one place. The scale is an array, <code>Scale@global:i[]</code>, written as a list in square brackets. We take a note from it with an index, counting from 0, and <code>lenarray</code> reports how many notes it has. You can add notes to the scale without changing anything else in the LFO section.</p>
+<h3>Try it</h3>
+<ul><li>Change the scale to a pentatonic, a blues scale or a tone row.</li><li>Play three copies of the random melody at once, with different seeds.</li><li>Replace the sine wave with one of the waveforms from Toot 6.</li></ul>
+</div></section>
+
+<section id="toot13" class="toot"><div class="w"><h2>Toot 13: Spectral Fusion</h2>
+<p>For our final instrument, we will employ three unique synthesis methods: physical modeling, formant-wave synthesis, and non-linear distortion. Three of Csound's most powerful unit generators, <code>pluck</code>, <code>fof</code>, and <code>foscil</code>, make this complex task a fairly simple one. The Reference Manual describes these as follows:</p>
+<pre>ares  pluck  kamp, kcps, icps, ifn, imeth [, iparm1] [, iparm2]</pre>
+<p><code>pluck</code> simulates the sound of naturally decaying plucked strings by filling a cyclic decay buffer with noise and then smoothing it over time according to one of several methods. The unit is based on the Karplus-Strong algorithm.</p>
+<pre>ares  fof  xamp, xfund, xform, koct, kband, kris, kdur, kdec,
+           iolaps, ifna, ifnb, itotdur [, iphs] [, ifmode]</pre>
+<p><code>fof</code> simulates the sound of the male voice by producing a set of harmonically related partials (a formant region) whose spectral envelope can be controlled over time. It is a special form of granular synthesis, based on the CHANT program from IRCAM by Xavier Rodet et al.</p>
+<pre>ares  foscil  xamp, kcps, xcar, xmod, kndx, ifn [, iphs]</pre>
+<p><code>foscil</code> is a composite unit which banks two oscillators in a simple FM configuration, wherein the audio-rate output of one (the "modulator") is used to modulate the frequency input of another (the "carrier").</p>
+<p>The plan for our instrument is to have the plucked string attack dissolve into an FM sustain which transforms into a vocal release.</p>
+<div class="run" data-t="toot13"></div>
+<p>Each method has its own <code>linseg</code>, and the times are portions of <code>p3</code>, so the design stretches with the note. Compare the first note, 5 seconds long, with the last one, 13 seconds long and two octaves lower.</p>
+<figure data-d="13"><figcaption>Toot 13: spectral fusion</figcaption></figure>
+<h3>The modern version</h3>
+<p>With this many parameters, descriptive names and the comments that number the three layers help most. <code>foscili</code> is the interpolating form of <code>foscil</code>, which is cleaner at low frequencies.</p>
+<h3>Try it</h3>
+<ul><li>Listen to one layer at a time by removing the other two from the <code>outall</code> line.</li><li>Move the formant from 650 Hz to 400, then to 1100.</li><li>Make a 30-second note.</li></ul>
+</div></section>
+
+<section id="wrong"><div class="w"><h2>When Things Sound Wrong</h2>
+<p>When you design your own Csound instruments you may occasionally be surprised by the results. There will be times when you press Play and hear only silence, while at other times you may get error messages which prevent the score from running.</p>
+<p>In general, Csound has a comprehensive error-checking facility that reports to your console at various stages of your run: at score sorting, orchestra translation, initializing each call of every instrument, and during performance. However, if your error was syntactically permissible, or it generated only a warning message, Csound could faithfully give you results you don't expect. Here is a list of the things you might check in your CSD:</p>
+<ol><li>You typed the letter "l" instead of the number "1".</li><li>You forgot to precede your comment with a semicolon or two slashes.</li><li>You forgot an opcode or a required parameter.</li><li>Your amplitudes are not loud enough, or they are too loud.</li><li>Your header has no <code>0dbfs</code> line, or it doesn't match the amplitudes in your code.</li><li>Your frequencies are not in the audio range, 20 Hz to 20 kHz.</li><li>You placed the value of one parameter in the p-field of another.</li><li>You left out some crucial information like a function definition.</li><li>You didn't meet the GEN specifications.</li><li>One of the CSD tags is missing or misspelled, or a line of your code sits outside its section.</li><li>The soundfile is not in the same folder as the CSD, or its name is spelled differently.</li></ol>
+</div></section>
+
+<section id="further"><div class="w"><h2>Suggestions for Further Study</h2>
+<p>Csound is such a powerful tool that we have touched on only a few of its many features and uses. You are encouraged to take apart the instruments in the tutorials, rebuild them, modify them, and integrate the features of one into the design of another. To understand their capabilities you should compose short etudes with each. You may be surprised to find yourself merging these little studies into the fabric of your first Csound compositions.</p>
+<p>There are many sources of information on Csound and software synthesis. The ultimate sourcebook for Csound is <i>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</i>, edited by Richard Boulanger, and published by MIT Press. Its <a href="../chapter1/">first chapter</a> is the next step after these Toots, and it plays in the browser the same way. Online, continue with the <a href="https://flossmanual.csound.com/">Csound FLOSS Manual</a>, whose examples also run in the browser, and keep the <a href="https://csound.com/manual/">Csound Reference Manual</a> open while you work. It has a classic and a modern example for most opcodes.</p>
+<p>Nothing will increase your understanding more than actually making music with Csound. The best way to discover the full capability of these tools is to create your own music with them. As you negotiate the new and uncharted terrain you will make many discoveries. It is my hope that through Csound you discover as much about music as I have, and that this experience brings you great personal satisfaction and joy.</p>
+<p>Richard Boulanger<br>Boston, Massachusetts USA<br>March, 1991</p>
+<p style="color:var(--soft)">CSD edition, in classic and modern style, December 2026</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="toots-csds.js"></script>
+<script src="hellorcb.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../">All tutorials</a><a href="#intro">Introduction</a>'+['Play One Note','P-Fields','Envelopes','Chorusing','Vibrato','GENs','Crossfade','Soundin','Reverb','Filtered Noise','Carry, Tempo, Sort','Tables','Spectral Fusion'].map((t,i)=>`<a href="#toot${i+1}">${i+1} ${t}</a>`).join('')+'<a href="#wrong">When Things Sound Wrong</a><a href="#further">Further Study</a>';
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const chorus=(hi,lo,f)=>({v:[430,330],n:{ls:['env',300,18,'LINSEG'],vib:['osc',300,92,'OSCIL',{i:['','p8'],s:'f1'}],cp:['box',124,75,'CPSPCH',{i:['p5']}],le:['env',50,145,'LINEN'],
+ m2:['op',234,150,'×',{r:hi}],m3:['op',364,150,'×',{r:lo}],p1:['op',124,185,'+'],p2:['op',234,185,'+'],p3:['op',364,185,'+'],
+ o1:['osc',110,245,'OSCIL',{s:f}],o2:['osc',220,245,'OSCIL',{s:f}],o3:['osc',350,245,'OSCIL',{s:f}],su:['op',220,290,'+'],out:['io',220,320,'']},
+ w:[['ls','vib',-14,44],['cp','p1',0],['cp','m2',0,112],['cp','m3',0,112],['m2','p2'],['m3','p3'],['vib','p3','L'],['vib','p2','R'],'M225 185H133',['p1','o1',14,205],['p2','o2',14,205],['p3','o3',14,205],['le','o1',-14,214],['le','o2',-14,214],['le','o3',-14,214],['o1','su','L'],['o2','su'],['o3','su','R'],['su','out']]});
+const pan=(x,y)=>({n:{pl:['op',x-30,y,'×',{r:'p8'}],pr:['op',x+45,y,'×',{r:'1−p8'}],sd:['op',x+140,y,'×',{r:'p9'}],ol:['io',x-30,y+38,'',{r:'left'}],or:['io',x+45,y+38,'',{r:'right'}],gb:['io',x+140,y+38,'',{g:1}],rv:['box',x+240,y-60,'REVERB',{i:['','p4']}],o1:['io',x+225,y+38,''],o2:['io',x+255,y+38,'']},
+ w:[['mu','pl',0,y-22],['mu','pr',0,y-22],['mu','sd',0,y-22],['pl','ol'],['pr','or'],['sd','gb'],`M${x+146} ${y+38}H${x+190}V${y-88}H${x+229}V${y-76}`,['rv','o1',0,y],['rv','o2',0,y]],
+ x:`<text x="${x+184}" y="${y+60}" class="in" text-anchor="end">garvbsig</text>`});
+const p9=pan(70,180),p10=pan(70,225);
+const D={
+1:{v:[150,130],n:{o:['osc',75,60,'OSCIL',{i:['0.3','440'],s:'f1'}],u:['io',75,115,'']},w:[['o','u']]},
+2:{v:[150,130],n:{o:['osc',75,60,'OSCIL',{i:['p4','p5'],s:'f1'}],u:['io',75,115,'']},w:[['o','u']]},
+3:{v:[170,185],n:{e:['env',65,28,'LINEN'],o:['osc',75,110,'OSCIL',{i:['','p5'],s:'f1'}],u:['io',75,168,'']},w:[['e','o',-14],['o','u']]},
+4:{v:[420,265],n:{cp:['box',124,40,'CPSPCH',{i:['p5']}],le:['env',50,95,'LINEN'],m2:['op',234,105,'×',{r:'1.004'}],m3:['op',364,105,'×',{r:'.996'}],o1:['osc',110,175,'OSCIL',{s:'f1'}],o2:['osc',220,175,'OSCIL',{s:'f1'}],o3:['osc',350,175,'OSCIL',{s:'f1'}],su:['op',220,222,'+'],u:['io',220,252,'']},
+ w:[['cp','o1',14],['cp','m2',0,72],['cp','m3',0,72],['m2','o2',14,130],['m3','o3',14,130],['le','o1',-14,140],['le','o2',-14,140],['le','o3',-14,140],['o1','su','L'],['o2','su'],['o3','su','R'],['su','u']]},
+5:chorus('1.005','.995','f1'),6:chorus('1.001','.999','p11'),
+7:{v:[470,345],n:{ls:['env',235,18,'LINSEG'],vib:['osc',235,92,'OSCIL',{i:['','p8'],s:'f1'}],cp:['box',125,82,'CPSPCH',{i:['p5']}],pl:['op',180,140,'+'],le:['env',55,120,'LINEN'],a:['osc',120,205,'OSCIL',{s:'p11',st:1,r:'×3'}],b:['osc',350,205,'OSCIL',{s:'p12',st:1,r:'×3'}],kf:['env',235,205,'LINSEG'],ma:['op',120,265,'×',{}],mb:['op',350,265,'×',{}],mi:['box',292,265,'1−',{w:34}],su:['op',235,300,'+'],u:['io',235,330,'']},
+ w:[['ls','vib',-14,44],['cp','pl','L'],['vib','pl','R'],['pl','a',14,160],['pl','b',14,160],['le','a',-14,170],['le','b',-14,170],['a','ma'],['b','mb'],['kf','ma','R'],['kf','mi','L'],'M309 265H340',['ma','su','L'],['mb','su','R'],['su','u']],x:'<text x="248" y="243" class="in" text-anchor="start">kfade</text>'},
+8:{v:[330,260],n:{si:['box',150,50,'SOUNDIN',{i:['"hellorcb.aif"','p5'],w:130}],le:['env',265,85,'LINEN'],mu:['op',150,130,'×'],rv:['box',60,125,'REVERB',{i:['','p8']}],mr:['op',60,175,'×',{r:'p9'}],su:['op',150,210,'+'],u:['io',150,244,'']},
+ w:[['si','mu'],['le','mu','R'],['si','rv',-19,78],['rv','mr'],['mr','su','L'],['mu','su'],['su','u']]},
+9:{v:[380,250],n:{si:['box',85,50,'SOUNDIN',{i:['"hellorcb.aif"','p5'],w:130}],le:['env',200,85,'LINEN'],mu:['op',85,120,'×'],...p9.n},w:[['si','mu'],['le','mu','R'],...p9.w],x:p9.x},
+10:{v:[380,295],n:{ra:['box',60,40,'RAND',{i:['.5']}],li:['env',150,40,'LINE'],re:['box',85,118,'RESON',{i:['','','p7'],w:86}],le:['env',200,125,'LINEN'],mu:['op',85,165,'×'],...p10.n},w:[['ra','re',-28.5,68],['li','re',0,68],['re','mu'],['le','mu','R'],...p10.w],x:p10.x},
+11:{v:[330,245],n:{am:['box',90,40,'AMPDBFS',{i:['p4']}],di:['op',90,85,'÷',{r:'2'}],mm:['op',262,85,'×',{r:'1.003',i:['p5']}],a:['box',90,150,'PLUCK',{i:['','p5'],w:90}],b:['box',240,150,'PLUCK',{w:90}],su:['op',165,195,'+'],u:['io',165,230,'']},w:[['am','di'],['di','a',-22.5,108],['di','b',-22.5,108],['mm','b',22.5,118],['a','su','L'],['b','su','R'],['su','u']]},
+12:{v:[400,390],n:{t1:['box',60,65,'TABLE',{i:['p5','f2']}],ph:['box',190,65,'PHASOR',{i:['p7']}],m8:['op',190,108,'×',{r:'8'}],t2:['box',190,168,'TABLE',{i:['','f2']}],rh:['box',325,65,'RANDH',{i:['7','p7','p8'],w:90}],ab:['box',325,112,'abs'],t3:['box',325,178,'TABLE',{i:['','f2']}],sw:['box',190,228,'p6 chooses one',{w:150}],cp:['box',204,277,'CPSPCH'],ls:['env',90,277,'LINSEG'],o:['osc',190,332,'OSCIL',{s:'f1'}],u:['io',190,378,'']},
+ w:[['t1','sw',-45,204],['ph','m8'],['m8','t2',-16,130],['t2','sw'],['rh','ab'],['ab','t3',-16,138],['t3','sw',45,204],['sw','cp',0],['cp','o',14],['ls','o',-14,302],['o','u']],x:'<text x="60" y="15">direct</text><text x="190" y="15">lfo</text><text x="325" y="15">random</text>'},
+13:{v:[530,360],n:{pk:['box',55,150,'PLUCK',{st:1,r:'×2',i:['iamp','p5'],w:80}],e1:['env',120,215,'LINSEG'],m1:['op',55,250,'×'],e2:['env',255,50,'LINSEG'],mx:['op',255,95,'×',{r:'p11'}],fm:['box',240,175,'FOSCIL',{st:1,r:'×2',w:96,i:['iamp','p5','']}],m2:['op',240,250,'×'],vb:['osc',420,60,'OSCIL',{i:['p12','p13'],s:'f1'}],pv:['op',420,112,'+',{r:'p5'}],ff:['box',410,180,'FOF',{st:1,r:'×2',w:80,i:['iamp','']}],e3:['env',485,228,'LINSEG'],m3:['op',410,262,'×'],su:['op',240,310,'+'],u:['io',240,345,'']},
+ w:[['pk','m1'],['e1','m1','R'],['e2','mx'],['mx','fm',32,120],['fm','m2'],'M255 65V74H335V250H250',['vb','pv'],['pv','ff',20,132],['ff','m3'],['e3','m3','R'],['m1','su','L'],['m2','su'],['m3','su','R'],['su','u']],x:'<text x="55" y="15">attack</text><text x="255" y="15">sustain</text><text x="420" y="12">release</text>'}
+};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* the four GEN10 waveforms, computed from the same numbers */
+$('#waves').innerHTML='<svg viewBox="0 0 800 130" style="width:100%;max-width:800px;height:auto;display:block" role="img" aria-label="One cycle of the sine, sawtooth, square and pulse waveforms">'+[['Sine',[1]],['Sawtooth',[1,.5,.3,.25,.2,.167,.14,.125,.111]],['Square',[1,0,.3,0,.2,0,.14,0,.111]],['Pulse',[1,1,1,1,.7,.5,.3,.1]]].map(([n,a],j)=>{const v=[...Array(181)].map((_,i)=>a.reduce((s,x,k)=>s+x*Math.sin(2*Math.PI*(k+1)*i/180),0)),m=Math.max(...v.map(Math.abs));
+ return`<path d="M${j*205} 52h180" stroke="var(--line)"/><path fill="none" stroke="var(--blue)" stroke-width="3" d="M${v.map((y,i)=>(j*205+i)+' '+(52-46*y/m).toFixed(1)).join('L')}"/><text x="${j*205+90}" y="122" text-anchor="middle" fill="currentColor" font-family="Archivo,Arial" font-size="16">${n}</text>`}).join('')+'</svg>';
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||m[7]==='Chorus'?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('toots-style')==='modern'?'modern':'classic';
+const key=t=>`toots-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==TOOTS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??TOOTS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=TOOTS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('toots-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=()=>Uint8Array.from(atob(HELLORCB.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='toot01')$('#hero-play').textContent=s==='Play'?'Play Toot 1':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  me.ac=new AudioContext({sampleRate:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  if(r.ta.value.includes('hellorcb.aif'))await cs.fs.writeFile('hellorcb.aif',aif());
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=2048;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='toot01'?stop():play('toot01');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-66*Math.sin(i/175*Math.PI*6)).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  if(me.t==='toot01')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.tootsPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(TOOTS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',r.t==='toot11'?'<p class="pr">The complete score is in <code>toot11.csd</code>.</p>':mk('classic')+(/toot11[a-g]/.test(r.t)?'':mk('modern')));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',tootsPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>

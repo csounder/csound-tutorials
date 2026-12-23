@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Csound Tutorials by Dr. Richard Boulanger</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn Csound in your browser: An Instrument Design TOOTorial and Chapter 1 of The Csound Book, with every instrument playable and editable on the page.">
+<meta property="og:title" content="Csound Tutorials by Dr. Richard Boulanger"><meta property="og:description" content="The TOOTs and Chapter 1 of The Csound Book, playable and editable in your browser."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3bd6'/%3E%3Cpath d='M4 16C8 2 12 2 16 16S24 30 28 16' fill='none' stroke='%23ffd21f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--field);color:#fff;padding:60px 0 56px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+h1{font-size:clamp(38px,5.6vw,58px);line-height:1;font-weight:800;margin:0 0 20px}
+.hero p{margin:0 0 14px;max-width:32em}
+.go{display:inline-flex;align-items:center;background:var(--sun);color:#14162a;border-radius:6px;font:600 17px Archivo,Arial,sans-serif;padding:0 22px;min-height:50px;text-decoration:none}
+.hero .go{margin:10px 10px 0 0}.hero .line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.live{background:#14162a;border-radius:10px;overflow:hidden}
+.live .top{display:flex;gap:10px;align-items:center;padding:10px;font:15px Archivo,Arial,sans-serif;color:#c9cff2}
+.live button{background:var(--sun);color:#14162a;border:0;min-width:96px}
+.live canvas{display:block;width:100%;height:84px;background:#0d1022}
+.live textarea{display:block;width:100%;height:290px;border:0;resize:vertical;background:#14162a;color:#e9ebfa;padding:12px 16px;font-size:13.5px;line-height:1.5;white-space:pre;tab-size:8;outline-offset:-3px}
+.live p{margin:0;padding:10px 16px;max-width:none;font:14px/1.45 "IBM Plex Mono",monospace;color:#ffa98f}.live p:empty{display:none}
+.course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 56px}
+.course h2 a{color:inherit;text-decoration:none}.course h2 a:hover{color:var(--blue);text-decoration:underline}
+.course p{margin:0 0 1em}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list a{display:flex;gap:16px;padding:11px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font:600 17px/1.35 Archivo,Arial,sans-serif}
+.list a:hover{color:var(--blue);background:var(--code)}.list b{color:var(--blue);flex:none;width:4.6em;font-weight:600}.nums b{width:1.7em}
+.nums{columns:2;column-gap:32px;border-top:0}.nums li{break-inside:avoid}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 60px;color:var(--soft);font-size:15px}
+@media(max-width:760px){.hero{padding:36px 0}.hero .w,.course{grid-template-columns:minmax(0,1fr)}.hero .w{gap:28px}}@media(max-width:460px){.nums{columns:1}}
+</style></head><body>
+<header class="hero"><div class="w">
+<div><h1>Learn Csound in your browser</h1>
+<p>Two tutorials by Dr. Richard Boulanger, Berklee College of Music. Every instrument is a complete CSD file that you can play, change and hear on the page, with nothing to install.</p>
+<p>Try one here. Press Play, change a number, and press Play again.</p>
+<a class="go" href="toots/">Start with the Toots</a><a class="go line" href="chapter1/">Go to Chapter 1</a></div>
+<div class="live"><div class="top"><button id="play">Play</button><span>Five bells, in Csound 7</span></div><canvas id="scope" aria-label="Oscilloscope"></canvas><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Csound code">&lt;CsoundSynthesizer&gt;
+&lt;CsInstruments&gt;
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+instr Bell
+  freq:i  = cpspch(p4)
+  index:k = expon(p5, p3, 0.1)
+  env:a   = expon(0.2, p3, 0.0002)
+  sig:a   = foscili(env, freq, 1, 1.41, index)
+  left:a, right:a = pan2(sig, p6)
+  out(left, right)
+endin
+&lt;/CsInstruments&gt;
+&lt;CsScore&gt;
+//        start  dur  pitch  index  pan
+i &quot;Bell&quot;  0      5    7.09   6      .5
+i &quot;Bell&quot;  .4     5    8.04   5      .2
+i &quot;Bell&quot;  .8     5    8.09   4      .8
+i &quot;Bell&quot;  1.2    6    9.01   3      .3
+i &quot;Bell&quot;  1.6    7    9.08   2      .7
+&lt;/CsScore&gt;
+&lt;/CsoundSynthesizer&gt;
+</textarea><p id="msg" role="status"></p></div>
+</div></header>
+<main>
+<section><div class="w course">
+<div><h2><a href="toots/">An Instrument Design TOOTorial</a></h2>
+<p>New to Csound? Start here. Thirteen small instruments, known to everyone as the Toots, take you from one sine wave to spectral fusion, one new idea at a time.</p>
+<p><a href="downloads/An-Instrument-Design-TOOTorial.pdf">PDF to print</a><br><a href="downloads/Csound-TOOTs-CSDs.zip">All the CSDs and soundfiles (zip)</a></p></div>
+<ul class="list nums"><li><a href="toots/#toot1"><b>1</b><span>Play One Note</span></a></li><li><a href="toots/#toot2"><b>2</b><span>P-Fields</span></a></li><li><a href="toots/#toot3"><b>3</b><span>Envelopes</span></a></li><li><a href="toots/#toot4"><b>4</b><span>Chorusing</span></a></li><li><a href="toots/#toot5"><b>5</b><span>Vibrato</span></a></li><li><a href="toots/#toot6"><b>6</b><span>GENs</span></a></li><li><a href="toots/#toot7"><b>7</b><span>Crossfade</span></a></li><li><a href="toots/#toot8"><b>8</b><span>Soundin</span></a></li><li><a href="toots/#toot9"><b>9</b><span>Global Stereo Reverb</span></a></li><li><a href="toots/#toot10"><b>10</b><span>Filtered Noise</span></a></li><li><a href="toots/#toot11"><b>11</b><span>Carry, Tempo, and Sort</span></a></li><li><a href="toots/#toot12"><b>12</b><span>Tables and Labels</span></a></li><li><a href="toots/#toot13"><b>13</b><span>Spectral Fusion</span></a></li></ul>
+</div></section>
+<section><div class="w course">
+<div><h2><a href="chapter1/">Introduction to Sound Design in Csound</a></h2>
+<p>Chapter 1 of <i>The Csound Book</i>. Six sound design etudes cover FM, granular and wavetable synthesis, envelopes, filters, delay lines, reverb and panning, with the theory you need along the way.</p>
+<p><a href="downloads/Csound-Book-Chapter-1.pdf">PDF to print</a><br><a href="downloads/Csound-Book-Chapter-1-CSDs.zip">All the CSDs and soundfiles (zip)</a></p></div>
+<ul class="list"><li><a href="chapter1/#etude1"><b>Etude 1</b><span>A six instrument orchestra</span></a></li><li><a href="chapter1/#etude2"><b>Etude 2</b><span>Parameter fields</span></a></li><li><a href="chapter1/#etude3"><b>Etude 3</b><span>Four enveloping techniques</span></a></li><li><a href="chapter1/#etude4"><b>Etude 4</b><span>Mixing, chorusing, tremolo and vibrato</span></a></li><li><a href="chapter1/#etude5"><b>Etude 5</b><span>Noise, filters, delay lines, and flangers</span></a></li><li><a href="chapter1/#etude6"><b>Etude 6</b><span>Reverb and panning</span></a></li></ul>
+</div></section>
+<section><div class="w"><h2>Classic and modern</h2>
+<p>Each instrument comes in two versions that sound the same. The classic style is the one you will meet in <i>The Csound Book</i> and in decades of Csound instruments. The modern style arrived with Csound 7 and reads more like other programming languages. A button on each page switches between them, so you can learn to read both.</p>
+<p>To run the files on your own computer, get Csound from <a href="https://csound.com/">csound.com</a>. To go further, try the <a href="https://flossmanual.csound.com/">Csound FLOSS Manual</a> and the <a href="https://csound.com/manual/">Csound Reference Manual</a>.</p></div></section>
+</main>
+<footer><div class="w"><p>Text and instruments by <a href="https://richardboulanger.com/">Dr. Richard Boulanger</a>. Chapter 1 is from <i>The Csound Book</i>, MIT Press, and is shared online with the permission of MIT Press. The source is <a href="https://github.com/csounder/csound-tutorials">on GitHub</a>.</p></div></footer>
+<script>
+{
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+
+const $=q=>document.querySelector(q),btn=$('#play'),msg=$('#msg'),cv=$('#scope');
+const idle=()=>{const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<=500;i++){const t=i/500*7;g.lineTo(i/500*w,h/2-h*.36*Math.exp(-t*.42)*Math.sin(2*Math.PI*t*2+3*Math.exp(-t*.5)*Math.sin(2*Math.PI*t*2.82)))}g.stroke()};
+idle();addEventListener('resize',()=>run||idle());
+async function stop(){const m=run;if(!m)return;run=null;m.dead=1;btn.textContent='Play';idle();m.gain?.gain.setTargetAtTime(0,m.ac.currentTime,.01);try{if(m.on)await m.cs.stop();await m.cs?.terminateInstance()}catch{}try{await m.ac.close()}catch{}}
+async function play(){await stop();const m=run={};msg.textContent='';btn.textContent='Loading';const log=[];
+ try{m.ac=new AudioContext({sampleRate:44100,latencyHint:'playback'});const up=m.ac.resume();const {Csound}=await engine();
+  m.cs=await Csound({audioContext:m.ac,useWorker:true,useSAB:false,autoConnect:false});await up;if(m.dead){m.cs.terminateInstance();return}
+  m.cs.on('message',t=>log.push(t));const end=()=>run===m&&stop();m.cs.on('realtimePerformanceEnded',end);m.cs.on('renderEnded',end);
+  await m.cs.setOption('-odac');if(await m.cs.compileCSD($('#code').value,1)!==0)throw 0;
+  const hook=n=>{if(!n||m.gain)return;m.gain=m.ac.createGain();m.gain.gain.value=.8;m.an=m.ac.createAnalyser();n.connect(m.an);n.connect(m.gain);m.gain.connect(m.ac.destination)};
+  m.cs.on('onAudioNodeCreated',hook);if(await m.cs.start()!==0)throw 0;m.on=1;hook(await m.cs.getNode());btn.textContent='Stop';
+  const buf=new Float32Array(2048),step=()=>{if(run!==m)return;const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');m.an.getFloatTimeDomainData(buf);let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<1000;i++)g.lineTo(i/999*w,h/2-buf[s+i]*h*.8);g.stroke();requestAnimationFrame(step)};step();
+ }catch(e){const bad=log.join('\n').split('\n').find(l=>/error|unexpected/i.test(l));msg.textContent=e?e.message||String(e):'Csound could not run this code. '+(bad||'');if(run===m)stop()}}
+btn.onclick=()=>run?stop():play();$('#code').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play()}});
+}
+</script>
+</body></html>

@@ -1,0 +1,33 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; 116.csd - Bending Strings with Envelope
+; from Introduction to Sound Design in Csound by Dr. Richard Boulanger
+; The Csound Book, Chapter 1 - CLASSIC STYLE
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+          instr     116                  ; BENDING STRINGS WITH ENVELOPE
+k1        linen     p4, p7, p3, p8
+k2        linseg    p5, p3/2, p10, p3/2, p5
+a1        pluck     k1, k2, p5, p6, p9
+          outall    a1
+          endin
+
+</CsInstruments>
+<CsScore>
+; ins  strt  dur  amp  frq    wave  atk  rel  meth  bend
+i 116  0     3    0.9  440    0     .6   .1   1     329.6
+i 116  3.5   3    0.9  220    0     1    .1   1     138.6
+i 116  6     3    0.3  110    0     .05  1    1     220
+i 116  10    10   0.9  138.6  0     .2   1    1     220
+i 116  10    10   0.9  329.6  0     .3   1    1     220
+i 116  10    10   0.9  440    0     .4   .1   1     220
+
+</CsScore>
+</CsoundSynthesizer>

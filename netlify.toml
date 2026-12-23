@@ -1,0 +1,8 @@
+# A plain static site: nothing to build.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*.csd"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
