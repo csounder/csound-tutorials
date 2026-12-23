@@ -78,6 +78,10 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 27 | [The Design of Equalizers and Compressors for Studio Use](cd27/) | Erez Webman | [PDF](downloads/Csound-Book-CD-Chapter-27.pdf) | [Notes](cd27/NOTES.md) |
 | 28 | [Composing with Csound: Howl and Macchu Picchu](cd28/) | Riccardo Bianchini | [PDF](downloads/Csound-Book-CD-Chapter-28.pdf) | [Notes](cd28/NOTES.md) |
 | 29 | [Temporal Synthesis](cd29/) | Noel Bush | [PDF](downloads/Csound-Book-CD-Chapter-29.pdf) | [Notes](cd29/NOTES.md) |
+| 30 | [Recontextualizing Ambient Music with Csound](cd30/) | Kim Cascone | [PDF](downloads/Csound-Book-CD-Chapter-30.pdf) | [Notes](cd30/NOTES.md) |
+| 31 | [From Research to Programming to Composition](cd31/) | Michael Clarke | [PDF](downloads/Csound-Book-CD-Chapter-31.pdf) | [Notes](cd31/NOTES.md) |
+| 32 | [Composing with Digital Editing Systems and Csound](cd32/) | Robert L. Cooper | [PDF](downloads/Csound-Book-CD-Chapter-32.pdf) | [Notes](cd32/NOTES.md) |
+| 33 | [Composing Fractal Music with Csound](cd33/) | Brian Evans | [PDF](downloads/Csound-Book-CD-Chapter-33.pdf) | [Notes](cd33/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
