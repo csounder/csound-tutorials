@@ -29,6 +29,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 15 | [Processing Samples with Csound’s FOF Opcode](chapter15/) | Per Byrne Villez | [PDF](downloads/Csound-Book-Chapter-15.pdf) | [Notes](chapter15/NOTES.md) |
 | 16 | [A Look at Random Numbers, Noise, and Chaos with Csound](chapter16/) | John ffitch | [PDF](downloads/Csound-Book-Chapter-16.pdf) | [Notes](chapter16/NOTES.md) |
 | 17 | [Constrained Random Event Generation and Retriggering in Csound](chapter17/) | Russell Pinkston | [PDF](downloads/Csound-Book-Chapter-17.pdf) | [Notes](chapter17/NOTES.md) |
+| 18 | [Using Global Csound Instruments for Meta-Parameter Control](chapter18/) | Martin Dupras | [PDF](downloads/Csound-Book-Chapter-18.pdf) | [Notes](chapter18/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 

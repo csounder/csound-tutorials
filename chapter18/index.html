@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Global Instruments for Meta-Parameter Control</title>
+<meta name="claude:search" content="Chapter 18 of The Csound Book, by Martin Dupras, as an interactive page: global control instruments, spectral fusion, probability masks and feedback, as playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Using Global Csound Instruments for Meta-Parameter Control</h1>
+<p>Chapter 18 of <i>The Csound Book</i><br>Martin Dupras</p>
+<p>Instruments that make no sound of their own, and shape what the others play: slides, vibrato, envelopes, clouds of random notes and feedback. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="1808a" id="hero-play">Play the probability mask</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}@media print{figure[data-d="1804"] svg,figure[data-d="1807"] svg{max-height:430px!important}}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#control,#fusion,#stochastic,#masks,#context,#feedback{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>The implementation of sound algorithms in Csound can be greatly simplified by the use of global variables and meta-level control signals. We will see that such flexibility can help achieve time independence of control parameters. It also makes possible the sharing of control information across instruments, as well as the use of feedback within an instrument.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one in the printed book. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound.</p><p>The figures keep the numbers they have in <i>The Csound Book</i>. Each pair of <code>.orc</code> and <code>.sco</code> files is now one <code>.csd</code> file. The header sets <code>0dbfs = 1</code>, so an amplitude of 10000 has become 0.3, and a mono instrument ends with <code>outall</code>, which sends its signal to both speakers. <a href="https://csound-tutorials.netlify.app/chapter1/#zerodbfs">Chapter 1</a> explains why. </p>
+</div></section>
+<section id="control"><div class="w"><h2>Control Instruments</h2>
+<p>Many algorithms can be easily implemented in a single instrument. Complex algorithms may require, however, that they be split into two or more instruments. Such algorithms may rely on information that happens before or after the note boundaries. Others may require control parameters that evolve over the duration of several notes.</p>
+<p>Suppose we want to play a sequence of “slurred” notes. One way to do this is to use the “<em>pp</em>” statement in the score to pass the last ending pitch to the instrument (see figures 18.1 and 18.2).</p>
+<figure data-d="1801"><figcaption><b>Figure 18.1.</b> Block diagram of <em>instr 1801,</em> a simple oscillator instrument with portamento.</figcaption></figure>
+<div class="run" data-t="1801"></div><p class="cap"><b>Figure 18.2.</b> Orchestra and Score code for <em>instr 1801,</em> featuring “pp” directive to relate current pitches to previous ones.</p>
+<p>There is a caveat to this approach. Each note may start with an undesirable click because when a new note is invoked, the oscillator is reset and its internal <b>phasor</b> jumps back to the beginning of the table, thus creating a discontinuity in the signal. One way to solve this problem is to split the instrument into a control instrument and a sound-generating instrument (see figures 18.3 and 18.4). The control instrument will receive the note-ons and note-offs as well as the pitch, compute portamento for the slurring effect and send the instantaneous frequency to the second instrument. Since the latter will play continuously for the duration of the score, <b>oscil</b> will not be reset and there will be no click.</p>
+<figure data-d="1802"><figcaption><b>Figure 18.3.</b> Block diagram of <em>instr 1802</em> and <em>1803,</em> global frequency control.</figcaption></figure>
+<div class="run" data-t="1802"></div><p class="cap"><b>Figure 18.4.</b> Orchestra and score code for <em>instr 1802</em> and <em>1803,</em> a global frequency control pair. Note <em>instr 1802</em> has no “local” output.</p>
+<p>Sound-generating instruments can receive control signals from more than one instrument. This allows for considerable flexibility, because many asynchronous sequences of events can control various aspects of the algorithms.</p>
+<p>For example, we can implement a low-frequency oscillator (LFO) in a second control instrument and use it to modulate the frequency of the oscillator (see figures 18.5 and 18.6).</p>
+<figure data-d="1803"><figcaption><b>Figure 18.5.</b> Block diagram of <em>instr 1804, 1805,</em> and <em>1806,</em> a set featuring separate global frequency and global LFO control instruments.</figcaption></figure>
+<div class="run" data-t="1803"></div><p class="cap"><b>Figure 18.6.</b> Orchestra and score code for <em>instr 1804, 1805,</em> and <em>1806,</em> a global LFO and Portamento set.</p>
+<p>Because the LFO is implemented in a separate instrument, its output is available to other instruments. This is analogous to what happens in an analog synthesizer. In this manner we can model a simple analog patch synthesizer with three independent oscillators, an LFO and an ADSR (attack-decay-sustain-release) generator (see figure 18.7).</p>
+<p>A significant advantage to this approach is that simultaneous notes can be played and share the same control signal. Thus, a control signal such as an LFO can be applied equally to each note of a chord (see figure 18.8).</p>
+<figure data-d="1804"><figcaption><b>Figure 18.7.</b> Block diagram of <em>instr 1807, 1808,</em> and <em>1809,</em> an analog synthesizer model with three oscillators (<em>instr 1809</em>), a global LFO (<em>instr 1807</em>) and pitch control (<em>instr 1808</em>).</figcaption></figure>
+<div class="run" data-t="1804"></div><p class="cap"><b>Figure 18.8.</b> Orchestra and score code for <em>instr 1807, 1808,</em> and <em>1809,</em> an analog synthesizer model with global controls.</p>
+<p>Note that care must be taken to ensure that the global variables are initialized before being used. The order of instruments is also important, because Csound computes instruments in ascending order and therefore, it makes sense to ensure that the control signals are computed before the sound-generating instruments in which they are used.</p>
+</div></section>
+<section id="fusion"><div class="w"><h2>Spectral Fusion</h2>
+<p>The use of global control instruments is especially useful to create “spectral fusion.” This technique relies on auditory perception to create the illusion that two spectra belong to the same source, by modulating their spectra simultaneously.</p>
+<p>When two notes of different timbres are played together, they tend to be perceived as distinct tones (see figures 18.9 and 18.10). If a single, common vibrato is applied to the two sounds, however, they tend to fuse. The vibrato creates the illusion of a single spectrum (see figures 18.11 and 18.12).</p>
+<figure data-d="1805"><figcaption><b>Figure 18.9.</b> Block diagram of <em>instr 1811</em> and <em>1812,</em> two simple fixed-frequency oscillator instruments.</figcaption></figure>
+<div class="run" data-t="1805"></div><p class="cap"><b>Figure 18.10.</b> Orchestra and score code for <em>instr 1811</em> and <em>1812</em> illustrating mixing via note statements.</p>
+<figure data-d="1806"><figcaption><b>Figure 18.11.</b> Block diagram of <em>instr 1813, 1814,</em> and <em>1815,</em> illustrating a common global vibrato applied to a pair of simple static oscillator instruments to promote spectral fusion.</figcaption></figure>
+<div class="run" data-t="1806"></div><p class="cap"><b>Figure 18.12.</b> Orchestra code for <em>instr 1813, 1814,</em> and <em>1815,</em> which realize spectral fusion through a common global vibrato.</p>
+</div></section>
+<section id="stochastic"><div class="w"><h2>Time-Varying Stochastic Generators</h2>
+<p>In some cases, such as some granular-synthesis techniques, control signals are useful to impose a direction to a stream of events. Because the control signal can evolve over the duration of the score, each instance of an instrument triggered by a note event from the score can access the instantaneous values of the control signal, thus effectively “mapping” the direction onto the sound event.</p>
+<p>In the next example we will use a meta-control instrument to generate complex random values that will be used in a sound-producing instrument. First, let us design the control instrument using the <b>rand</b> opcode. But since <b>rand</b> produces a uniform distribution of numbers, how can we generate a more complex distribution, such as a normal (Gaussian) curve?</p>
+<figure data-d="1807"><figcaption><b>Figure 18.13.</b> Block diagram of <em>instr 1816</em> and <em>1817,</em> a time-varying stochastic generator pair.</figcaption></figure>
+<div class="run" data-t="1807"></div><p class="cap"><b>Figure 18.14.</b> Orchestra and score code for <em>instr 1816</em> and <em>1817,</em> a stochastic instrument pair illustrated in figure 18.13.</p>
+<p>One method, as shown in figures 18.13 and 18.14, consists of assigning the output of a complex mathematical expression to a k-rate variable. But this yields an extremely slow instrument, because the result of the expression has to be computed on every k-rate pass. Additionally, the mathematical expression may not be particularly intuitive.</p>
+<p>A more effective method consists in loading a table with a set of values statistically distributed according to the expected distribution. If we index that table with a uniformly distributed random generator, <b>rand</b>, the output is close to the expected result (see figures 18.15 and 18.16). Instead of computing a complex expression many times, it then only has to be computed once when the table is created. The computation time for creating the table is extremely small compared to calculating the expression in the instrument.</p>
+<figure data-d="1808"><figcaption><b>Figure 18.15.</b> Block diagram of <em>instr 1818</em> and <em>1819,</em> an efficient and intuitive time-varying stochastic generator pair.</figcaption></figure>
+<div class="run" data-t="1808"></div><p class="cap"><b>Figure 18.16.</b> Orchestra and score code for the table-constrained stochastic generator instrument pair illustrated in figure 18.15.</p>
+<p>Furthermore, we can load a table with virtually any distribution and achieve the same relative computation cost. There is however a trade-off in accuracy, because by filling the table with our distribution we explicitly calculate a finite amount of values (equal to the size of the table), whereas the direct use of a mathematical expression in the instrument yields the precise result of the expression for the current parameters.</p>
+</div></section>
+<section id="masks"><div class="w"><h2>Probability Masks</h2>
+<p>Another type of useful stochastic generator is a probability mask. Whereas a uniform distribution yields random numbers between fixed values (say between –1 and 1), the probability mask allows numbers to be picked uniformly between two instantaneous values. This is achieved by rescaling the output of a random number generator (<b>rand</b>, for example) to the range bound by the time-varying values. If we want a simple linear evolution of these parameters, we can use a design similar to the one shown in figure 18.17.</p>
+<pre>iminst     =       0                      ; STARTING MIN VALUE
+iminnd     =       0.5                    ; ENDING MIN VALUE
+imaxst     =       0.6                    ; STARTING MAX VALUE
+imaxnd     =       0.9                    ; ENDING MAX VALUE
+kmin       line    iminst, p3, iminnd
+kmax       line    imaxst, p3, imaxnd
+krnd1      rand    0.5                    ; FROM -.5, TO .5
+krnd2      =       krnd1+0.5              ; BIAS FROM 0 TO 1
+krng       =       kmax-kmin
+kmsk       =       krnd2*krng+kmin</pre><p class="cap"><b>Figure 18.17.</b> Orchestra code for a probability mask, this is an example of a linear evolution between two instantaneous values.</p>
+<p>If we want to use more complex curves, we can use <b>linseg</b>, <b>expseg</b>, etc. instead of <b>line</b>. As curves increase in complexity, however, this becomes harder to manage. One solution is to store the evolution of the minima and maxima for the whole duration of the score in a table. This makes it easy to alter the curves without modifying the instrument. These curves can be generated in programs other than Csound (in a mathematics package, for instance) if the GEN routines are not sufficient. In most cases however, GEN routines should be more than adequate.</p>
+<div class="run" data-t="1808a"></div><p class="cap">New in this edition. The mask from the text, used as a control instrument: one instrument draws the two curves, a second one starts the notes, and a third one plays them. The mask sets the pitch, the brightness and the place from left to right. Listen to it widen, narrow to a thin band, and open again.</p>
+</div></section>
+<section id="context"><div class="w"><h2>Context-Sensitive Instruments</h2>
+<p>We can use the techniques we have seen so far to make instruments “listen” to each other. This is especially useful since most commercial synthesizers or synthesis methods do not have the kind of flexibility that Csound affords for implementing such methods.</p>
+<p>Our first example will consist of an FM instrument playing a series of notes of varying amplitudes (see figures 18.18 and 18.19).</p>
+<figure data-d="1809"><figcaption><b>Figure 18.18.</b> Block diagram of <em>instr 1820,</em> a simple FM instrument with pitch and amplitude envelopes.</figcaption></figure>
+<div class="run" data-t="1809"></div><p class="cap"><b>Figure 18.19.</b> Orchestra and score code for <em>instr 1820,</em> a simple FM instrument.</p>
+<p>A second instrument will also play an independent series of notes, but its amplitude will be controlled by the first instrument, so that when the latter plays loud, the second one will play softly and vice-versa (see figures 18.20 and 18.21).</p>
+<p>To broadcast the loudness of <em>instr 1821</em> to <em>instr 1822</em> we only need to add a global variable inside the first instrument. This variable will send the power value of the signal generated by the first instrument (see figure 18.20).</p>
+<p>We can then use that global variable inside <em>instr 1822</em> to control the amplitude of each note as an inverse function of <em>gkpwr.</em></p>
+<figure data-d="1810"><figcaption><b>Figure 18.20.</b> Block diagram of <em>instr 1821</em> and <em>1822,</em> context sensitive instruments that use a global <b>rms</b> opcode to control relative amplitude of each note.</figcaption></figure>
+<div class="run" data-t="1810"></div><p class="cap"><b>Figure 18.21.</b> Orchestra and score code for <em>instr 1821</em> and <em>1822,</em> a context sensitive instrument pair.</p>
+<p>It is possible to send information from within <em>instr 1822</em> back to <em>instr 1821.</em> To illustrate this idea, we will create <em>instr 1824</em> and have it receive a signal from <em>instr 1823;</em> ring modulate it with a sine wave whose frequency will be passed from the score to <em>instr 1824</em> and send the ring-modulated signal back to <em>instr 1823.</em> In effect, we will have created auxiliary inputs and outputs in <em>instr 1823</em> to send and receive the signal to be processed by <em>instr 1824</em> (see figures 18.22 and 18.23).</p>
+<figure data-d="1811"><figcaption><b>Figure 18.22.</b> Block diagram of <em>instr 1823</em> and <em>1824,</em> featuring intercommunication from one to another and then back to the first.</figcaption></figure>
+<div class="run" data-t="1811"></div><p class="cap"><b>Figure 18.23.</b> Orchestra and score code for <em>instr 1823</em> and <em>1824</em> that pass data back and forth between each other.</p>
+</div></section>
+<section id="feedback"><div class="w"><h2>Feedback Instruments</h2>
+<p>In some cases, we may want to create a “feedback loop” by sending the output of an instrument back to itself. Some applications of feedback include physical modeling and nonlinear systems.</p>
+<p>As with any feedback system, great care must be taken to ensure that the value being fed back does not grow infinitely. Additionally, because we need to use global variables within the instrument, we must make sure the global value is initialized before being used in the instrument. This must be done before the instrument, if the feedback is to be sustained across notes. If the feedback is to be constrained within the note then the global variable must be assigned a value at init time to ensure that the value will not be reset at every k-rate or a-rate pass.</p>
+<p>By default, if we simply use a global variable, the signal will be delayed by one control period, which is <b>ksmps</b> samples long. Thus, the actual delay time in seconds depends on the sample rate and on <b>ksmps</b>. This must be taken into account when creating the instrument. Also, it is best to design, test and execute the instrument at the same rates, since changing them will modify the behavior of the algorithm.</p>
+<p>Now, let us create an instrument where the oscillator modulates its own frequency (see figure 18.24). First of all, we have to make sure that the value to be fed back is in a usable range. Thus, we will set the amplitude of the oscillator to 1 and multiply it later at the output. The frequency of the <b>oscil</b> will be the multiplication of <em>p5</em> (the “base frequency” of the oscillation) by the feedback signal and a time-varying re-scaling value, changing from 0 to 1 over the course of the note.</p>
+<div class="run" data-t="1812"></div><p class="cap"><b>Figure 18.24.</b> Orchestra and score code for <em>instr 1825,</em> a feedback instrument.</p>
+<p>The feedback stays inside one instrument here, so a local variable is enough. The line <code>setksmps 8</code> gives this instrument a shorter control period than the rest of the orchestra, close to the ten samples of the original file.</p>
+<p>Feedback systems are, in general, nonlinear because they rely on previous states of the system. This makes feedback instruments hard to predict and control. Therefore, much experimentation is needed in order to obtain satisfying results.</p>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion</h2>
+<p>The techniques we have seen are only a few possibilities afforded by the use of control instruments and meta-parameters. I hope that the examples will trigger ideas and improve the elaboration of future algorithms in simpler and more powerful ways.</p>
+<h3>References</h3><div class="refs"><p>Knuth, D. E. 1981. <em>The Art of Computer Programming.</em> 2d ed. Reading, Mass.: AddisonWesley.</p></div>
+<p>Martin Dupras</p><p style="color:var(--soft)">Chapter 18 of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch18-csds.js"></script>
+<script src="ch18-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#book">All chapters</a>'+[['intro','Introduction'],['control','Control Instruments'],['fusion','Spectral Fusion'],['stochastic','Stochastic Generators'],['masks','Probability Masks'],['context','Context-Sensitive'],['feedback','Feedback'],['conclusion','Conclusion']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const t=(x,y,s,a='start')=>`<text x="${x}" y="${y}" class="in" text-anchor="${a}">${s}</text>`;
+const fr=(x,y,w,h,l)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>`+t(x+2,y-6,l);
+const gl=(x,y,l)=>['io',x,y,'',{g:1,r:l}];
+const os=(x,y,i,s,o={})=>['osc',x,y,'OSCIL',{i,s,w:78,...o}];
+const U=(x,y)=>['io',x,y,''];
+const D={
+1801:{v:[220,220],n:{l:['env',90,45,'LINSEG',{i:['p5','p6'],w:100}],o:os(70,140,['p4',''],'1'),u:U(70,200)},w:[['l','o',19.5,95],['o','u']],x:t(98,82,'(kfr)')+t(78,186,'(asig)')},
+1802:{v:[430,300],n:{l:['env',85,75,'LINSEG',{i:['p5','p6'],w:100}],g:gl(85,130,'(gkfr)'),h:gl(330,95,'(gkfr)'),e:['env',240,75,'LINEN',{w:90}],o:os(290,185,['',''],'1'),u:U(290,255)},w:[['l','g'],['e','o',-19.5,140],['h','o',19.5,140],['o','u']],x:fr(20,24,140,132,'instr 1802')+fr(180,24,220,252,'instr 1803')+t(232,120,'(kenv)','end')+t(298,232,'(asig)')},
+1803:{v:[600,330],n:{l:['env',80,75,'LINSEG',{i:['p5','p6'],w:100}],g:gl(80,130,'(gkfr)'),v:os(215,85,['p4','p5'],'1'),q:gl(215,145,'(gklfo)'),e:['env',360,75,'LINEN',{w:90}],h:gl(440,75,'(gkfr)'),k:gl(530,75,''),p:['op',530,120,'+',{r:'1'}],m:['op',440,150,'×'],o:os(410,215,['',''],'1'),u:U(410,285)},w:[['l','g'],['v','q'],['k','p'],['h','m'],'M530 129V150H449',['e','o',-19.5,175],['m','o',19.5,175],['o','u']],x:fr(16,24,130,132,'instr 1804')+fr(160,24,125,148,'instr 1805')+fr(300,24,284,282,'instr 1806')+t(352,120,'(kenv)','end')+t(516,60,'(gklfo)')+t(418,262,'(asig)')},
+1804:{v:[640,500],n:{l:os(75,85,['p4','p5'],'1'),q:gl(75,145,'(gklfo)'),s:['env',70,265,'LINSEG',{w:90}],j:gl(70,320,'(gkad)'),c:['box',175,265,'CPSPCH',{i:['p8'],w:90}],y:gl(175,320,'(gkpch)'),z:gl(520,60,'(gklfo)'),a:['op',520,95,'×',{r:'.04'}],b:['op',520,130,'+',{r:'1'}],g:gl(430,95,''),m:['op',430,160,'×'],n:['op',310,200,'×'],o:['op',550,200,'×'],f:os(290,275,['iamp',''],'2'),h:os(410,275,['iamp',''],'2'),i:os(530,275,['iamp',''],'2'),r:['op',410,350,'+'],e:gl(500,400,'(gkad)'),x:['op',410,420,'×'],u:U(410,465)},
+ w:[['l','q'],['s','j'],['c','y'],['z','a'],['a','b'],'M520 139V160H439',['g','m'],'M430 169V200H319','M430 200H541',['n','f',19.5,225],'M430 200V245',['o','i',19.5,225],['f','r','L'],['h','r'],['i','r','R'],['r','x'],['e','x','R'],['x','u']],x:fr(14,34,130,142,'instr 1807')+fr(14,220,228,122,'instr 1808')+fr(256,34,372,450,'instr 1809')+t(422,82,'(gkpch)','end')+t(300,190,'1−p5','end')+t(564,190,'1+p5')+t(440,184,'(kpch)')+t(298,318,'(avco1)')+t(418,316,'(avco2)')+t(538,318,'(avco3)')+t(402,392,'(avcos)','end')+t(418,452,'(asig)')},
+1805:{v:[300,200],n:{a:os(75,95,['p4','p5'],'1'),u:U(75,160),b:os(215,95,['p4','p5'],'2'),v:U(215,160)},w:[['a','u'],['b','v']],x:fr(16,46,120,134,'instr 1811')+fr(156,46,120,134,'instr 1812')+t(83,146,'(asig)')+t(223,146,'(asig)')},
+1806:{v:[480,320],n:{l:['env',90,70,'LINE',{i:['p5','p6'],w:80}],o:os(70,155,['1',''],'1'),m:['op',70,215,'×',{r:'.01'}],g:gl(70,260,'(gkvib)'),h:gl(240,60,'(gkvib)'),p:['op',240,95,'+',{r:'1'}],q:['op',240,130,'×',{r:'p5'}],a:os(220,205,['p4',''],'1'),u:U(220,270),i:gl(390,60,'(gkvib)'),r:['op',390,95,'+',{r:'1'}],s:['op',390,130,'×',{r:'p5'}],b:os(370,205,['p4',''],'2'),v:U(370,270)},w:[['l','o',19.5,110],['o','m'],['m','g'],['h','p'],['p','q'],['q','a',19.5,160],['a','u'],['i','r'],['r','s'],['s','b',19.5,160],['b','v']],x:fr(16,24,140,260,'instr 1813')+fr(170,24,140,260,'instr 1814')+fr(324,24,140,260,'instr 1815')+t(98,104,'(kline)')+t(78,198,'(kvb)')+t(228,254,'(asig)')+t(378,254,'(asig)')},
+1807:{v:[560,480],n:{a:['box',75,70,'RAND',{i:['.5','.05463'],w:90}],b:['op',75,125,'+',{r:'.501'}],c:['box',75,165,'LOG',{w:60}],d:['op',75,210,'×',{r:'−2'}],e:['box',75,250,'SQRT',{w:64}],f:['box',200,70,'RAND',{i:['.5','.34567'],w:90}],g:['op',200,125,'+',{r:'.5'}],h:['op',200,165,'×',{r:'itwopi'}],i:['box',200,210,'COS',{w:60}],j:['op',200,300,'×'],k:['op',200,340,'×',{r:'idev'}],l:['op',200,380,'+',{r:'imean'}],m:gl(200,425,'(gkgauss)'),n:gl(370,95,''),o:os(480,80,['1','p5'],'2'),p:['box',420,170,'SAMPHOLD',{w:130}],q:os(400,255,['1',''],'1'),r:['op',400,320,'×',{r:'p4'}],u:U(400,365)},
+ w:[['a','b'],['b','c'],['c','d'],['d','e'],['e','j','L'],['f','g'],['g','h'],['h','i'],['i','j'],['j','k'],['k','l'],['l','m'],['n','p',-32.5,125],['o','p',32.5,125],['p','q',19.5,205],['q','r'],['r','u']],x:fr(14,28,274,420,'instr 1816')+fr(304,28,240,360,'instr 1817')+t(82,104,'(krnd1)')+t(208,104,'(krnd2)')+t(66,288,'(kgs1)','end')+t(208,324,'')+t(360,82,'(gkgauss)','middle')+t(488,120,'(kgt)')+t(428,212,'(kfr)')+t(408,300,'(aosc)')},
+1808:{v:[500,390],n:{a:['box',85,70,'RAND',{i:['.5','.213'],w:90}],b:['op',85,125,'+',{r:'.5'}],c:['box',100,190,'TABLE',{i:['','3','1','0','0'],w:150}],k:['op',100,250,'×',{r:'idev'}],l:['op',100,290,'+',{r:'imean'}],m:gl(100,335,'(gkgauss)'),n:gl(300,95,''),o:os(410,80,['1','p5'],'2'),p:['box',350,170,'SAMPHOLD',{w:130}],q:os(330,255,['1',''],'1'),r:['op',330,320,'×',{r:'p4'}],u:U(330,360)},w:[['a','b'],['b','c',-60,150],['c','k'],['k','l'],['l','m'],['n','p',-32.5,125],['o','p',32.5,125],['p','q',19.5,205],['q','r'],['r','u']],x:fr(14,28,188,335,'instr 1818')+fr(234,28,240,350,'instr 1819')+t(92,104,'(krand)')+t(108,228,'(ksig)')+t(290,82,'(gkgauss)','middle')+t(418,120,'(kgt)')+t(358,212,'(kfr)')+t(338,300,'(aosc)')},
+1809:{v:[380,310],n:{l:['env',250,40,'LINE',{w:80}],m:['op',90,60,'×',{r:'igm'}],f:['box',150,130,'FOSCIL',{i:['1','p5','1','','','1'],w:240}],e:['env',150,195,'LINEN',{w:100}],x:['op',150,250,'×',{r:'p4'}],u:U(150,290)},w:[['m','f',20,86],['l','f',60,86],['f','e'],['e','x'],['x','u']],x:t(50,64,'p5','end')+'<path d="M54 60H80"/>'+t(258,72,'(klin)')+t(158,166,'(afm1)')+t(158,230,'(asig)')},
+1810:{v:[640,370],n:{l:['env',220,65,'LINE',{w:80}],m:['op',80,75,'×',{r:'igm'}],f:['box',140,145,'FOSCIL',{i:['p4','p5','1','','','1'],w:220}],e:['env',140,205,'LINEN',{w:100}],u:U(140,325),r:['box',215,265,'RMS',{w:60}],g:gl(215,325,'(gkpwr)'),o:os(330,80,['.5','8'],'1'),b:['op',330,140,'+',{r:'.5'}],c:['box',420,170,'RAND',{i:['1'],w:70}],d:['op',420,215,'×'],h:gl(540,70,'(gkpwr)'),k:['op',540,115,'−'],p:['box',540,190,'PORT',{i:['','.2'],w:80}],x:['op',500,270,'×'],v:U(500,325)},
+ w:[['m','f',18,100],['l','f',55,100],['f','e'],['e','u'],'M140 235H215V250',['r','g'],['o','b'],'M330 149V215H411',['c','d'],['h','k'],['k','p',-20,145],['p','x','R'],'M420 224V270H491',['x','v']],x:fr(14,30,266,320,'instr 1821')+fr(292,30,336,320,'instr 1822')+t(40,79,'p5','end')+'<path d="M44 75H70"/>'+t(228,100,'(kln)')+t(148,178,'(afm1)')+t(132,254,'(asig)','end')+t(338,122,'(klfo)')+t(338,180,'(klfo1)')+t(428,198,'(anoiz)')+t(412,250,'(apulse)','end')+t(500,119,'p4','end')+'<path d="M504 115H530"/>'+t(548,140,'(kpw)')+t(548,240,'(kmp)')+t(508,306,'(asig)')},
+1811:{v:[500,290],n:{o:os(70,90,['1','p5'],'1'),g:gl(70,160,'(gasine)'),h:gl(210,70,'(garing)'),e:['env',210,130,'LINEN',{w:90}],x:['op',210,190,'×',{r:'p4'}],u:U(210,240),a:os(350,90,['1','p5'],'1'),i:gl(440,95,''),m:['op',350,170,'×'],j:gl(350,230,'(garing)')},w:[['o','g'],['h','e'],['e','x'],['x','u'],['a','m'],['i','m','R'],['m','j']],x:fr(14,38,270,226,'instr 1823')+fr(298,38,190,226,'instr 1824')+t(218,168,'(asig)')+t(78,140,'(aosc)')+t(358,140,'(aosc)')+t(440,80,'(gasine)','middle')}
+};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch18-style')==='modern'?'modern':'classic';
+const key=t=>`ch18-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch18-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='1808a')$('#hero-play').textContent=s==='Play'?'Play the probability mask':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='1808a'?stop():play('1808a');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='1808a')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
