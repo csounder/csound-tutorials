@@ -1,0 +1,159 @@
+<Cabbage>
+form caption("Build a drum machine 2") size(742, 292), colour(20, 22, 42), pluginId("Jk0o")
+label bounds(14, 12, 460, 20) text("The snare") align("left") fontColour(255, 210, 31)
+combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Kick Tune", "Kick Decay", "Kick Click", "Snare Tune", "Snare Decay", "Snare Snares", "Hats Tone", "Hats Decay", "Machine Drive", "Machine Room")
+rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+rslider bounds(118, 46, 88, 88) channel("ktune") range(0, 1, 0.428, 1, 0.001) text("Tune") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(140, 134, 44, 22) channel("cc_ktune") range(0, 127, 21, 1, 1) fontColour(255, 210, 31)
+rslider bounds(222, 46, 88, 88) channel("kdec") range(0, 1, 0.572, 1, 0.001) text("Decay") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(244, 134, 44, 22) channel("cc_kdec") range(0, 127, 22, 1, 1) fontColour(255, 210, 31)
+rslider bounds(326, 46, 88, 88) channel("kclk") range(0, 1, 0.4, 1, 0.001) text("Click") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(348, 134, 44, 22) channel("cc_kclk") range(0, 127, 23, 1, 1) fontColour(255, 210, 31)
+rslider bounds(430, 46, 88, 88) channel("stune") range(0, 1, 0.404, 1, 0.001) text("Tune") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(452, 134, 44, 22) channel("cc_stune") range(0, 127, 24, 1, 1) fontColour(255, 210, 31)
+rslider bounds(534, 46, 88, 88) channel("sdec") range(0, 1, 0.462, 1, 0.001) text("Decay") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(556, 134, 44, 22) channel("cc_sdec") range(0, 127, 25, 1, 1) fontColour(255, 210, 31)
+rslider bounds(638, 46, 88, 88) channel("snap") range(0, 1, 0.6, 1, 0.001) text("Snares") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(660, 134, 44, 22) channel("cc_snap") range(0, 127, 26, 1, 1) fontColour(255, 210, 31)
+keyboard bounds(14, 184, 714, 96)
+</Cabbage>
+<CsoundSynthesizer>
+<CsOptions>
+-n -d -+rtmidi=NULL -M0
+</CsOptions>
+<CsInstruments>
+; drums-2.csd: The snare
+; Step 2 of 5: Build a drum machine. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+
+gaL       init      0                 ; EVERY NOTE ADDS ITS SOUND TO THESE TWO
+gaR       init      0
+gkcc      init      0                 ; THE LAST CONTROLLER THAT CAME IN
+gkccval   init      0
+gknewcc   init      0
+          massign   0, 1              ; ALL MIDI CHANNELS PLAY INSTR 1
+ivolume   chnget    "volume"
+gkvolume  init      ivolume
+iktune    chnget    "ktune"
+gkktune   init      30*3^iktune
+ikdec     chnget    "kdec"
+gkkdec    init      0.05*30^ikdec
+ikclk     chnget    "kclk"
+gkkclk    init      ikclk
+istune    chnget    "stune"
+gkstune   init      120*2.91667^istune
+isdec     chnget    "sdec"
+gksdec    init      0.05*16^isdec
+isnap     chnget    "snap"
+gksnap    init      isnap
+
+; ONE CONTROLLER: A KNOB ON THE SCREEN AND A MIDI CC SHARE ONE CHANNEL
+          opcode    Control, k, Si
+Sname, inum xin
+Scc       sprintf   "cc_%s", Sname
+kcc       chnget    Scc               ; THE CC NUMBER OF THIS CONTROL
+klearn    chnget    "learn"
+          if        gknewcc == 1 then
+          if        klearn == inum then ; MIDI LEARN: THIS CONTROL IS WAITING
+kcc       =         gkcc
+          chnset    kcc, Scc
+          chnset    k(1), "learn"
+          endif
+          if        gkcc == kcc then
+          chnset    gkccval/127, Sname
+          endif
+          endif
+kval      chnget    Sname
+isv       chnget    Sname
+kval      portk     kval, .03, isv    ; NO STEPS WHEN YOU TURN IT
+          xout      kval
+          endop
+
+; KICK: A SINE THAT FALLS, AND A CLICK
+          instr     11
+p3        =         i(gkkdec)*3
+kfall     expon     1, .045, .01
+kfrq      =         i(gkktune)*(1+4*kfall)
+aamp      expon     1, i(gkkdec), .05
+askin     poscil    aamp, kfrq
+aclick    expon     1, .004, .001
+anoise    rand      aclick, 2
+aout      =         tanh((askin+anoise*i(gkkclk)*.5)*1.6)*p4*.8
+aend      linseg    1, p3-.02, 1, .02, 0
+gaL       =         gaL+aout*aend
+gaR       =         gaR+aout*aend
+          endin
+
+; SNARE: TWO MODES OF THE SKIN, AND THE NOISE OF THE WIRES
+          instr     12
+p3        =         i(gksdec)*3
+aenv      expon     1, i(gksdec), .05
+abody     expon     1, .06, .05
+a1        poscil    abody, i(gkstune)
+a2        poscil    abody*.6, i(gkstune)*1.78
+anoise    rand      1, 2
+anoise    butterhp  anoise, 1400
+anoise    butterlp  anoise, 9000
+aout      =         ((a1+a2)*(1-i(gksnap)*.6)+anoise*aenv*i(gksnap)*1.1)*p4*.55
+aend      linseg    1, p3-.02, 1, .02, 0
+gaL       =         gaL+aout*aend
+gaR       =         gaR+aout*aend
+          endin
+
+          instr     1                 ; ONE NOTE OF THE KEYBOARD
+icps      cpsmidi
+iamp      ampmidi   1
+kbend     pchbend                     ; FROM -1 TO 1
+kcps      =         icps*semitone(kbend*2) ; TWO SEMITONES UP OR DOWN
+inote     =         int(12*(octcps(icps)-8)+60.5) ; THE NUMBER OF THE KEY
+ikey      =         inote%12          ; C IS 0
+ivel      =         iamp
+          if        ikey == 0 then
+          event_i   "i", 11, 0, 1, ivel
+          elseif    ikey == 2 || ikey == 1 then
+          event_i   "i", 12, 0, 1, ivel
+          endif
+          endin
+
+          instr     90                ; READS THE MIDI CONTROLLERS
+kstatus, kchan, kdata1, kdata2 midiin
+gknewcc   =         (kstatus == 176 ? 1 : 0)
+gkcc      =         kdata1
+gkccval   =         kdata2
+kvolume   Control   "volume", 2
+gkvolume  =         kvolume
+kktune    Control   "ktune", 3
+gkktune   =         30*3^kktune
+kkdec     Control   "kdec", 4
+gkkdec    =         0.05*30^kkdec
+kkclk     Control   "kclk", 5
+gkkclk    =         kkclk
+kstune    Control   "stune", 6
+gkstune   =         120*2.91667^kstune
+ksdec     Control   "sdec", 7
+gksdec    =         0.05*16^ksdec
+ksnap     Control   "snap", 8
+gksnap    =         ksnap
+          endin
+
+          instr     95                ; THE OUTPUT FOR ALL NOTES TOGETHER
+aL        =         gaL*gkvolume*gkvolume*2
+aR        =         gaR*gkvolume*gkvolume*2
+          outs      tanh(aL), tanh(aR)
+gaL       =         0
+gaR       =         0
+          endin
+
+</CsInstruments>
+<CsScore>
+; THE CONTROLS AND THE OUTPUT ARE ALWAYS ON
+i 90 0 z
+i 95 0 z
+</CsScore>
+</CsoundSynthesizer>

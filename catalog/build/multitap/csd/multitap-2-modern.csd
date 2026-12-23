@@ -63,7 +63,10 @@ ggui@global:i = ftgen(3, 0, 0, 1, "guitar.aif", 0, 0, 0)
 gspe@global:i = ftgen(4, 0, 0, 1, "speech1.aiff", 0, 0, 0)
 ggan@global:i = ftgen(5, 0, 4, -2, 1, 1.1, 1.3, 2.4) // their levels
 // five patterns with eight taps, in sixteenth notes
-gipat@global:i = ftgen(10, 0, 64, -2, 2, 4, 6, 8, 10, 12, 14, 16, 3, 6, 9, 12, 15, 18, 21, 24, 3, 6, 8, 11, 14, 16, 19, 22, 1, 2.2, 3.7, 5.5, 7.6, 10, 12.8, 16, 0.7, 1.3, 2.6, 3.1, 4.9, 5.2, 6.8, 7.7)
+gipat@global:i = ftgen(10, 0, 64, -2,
+  2, 4, 6, 8, 10, 12, 14, 16, 3, 6, 9, 12, 15, 18, 21, 24,
+  3, 6, 8, 11, 14, 16, 19, 22, 1, 2.2, 3.7, 5.5, 7.6, 10, 12.8, 16,
+  0.7, 1.3, 2.6, 3.1, 4.9, 5.2, 6.8, 7.7)
 
 // one controller: a knob on the screen and a midi cc share one channel
 opcode Control(Sname:S, inum:i):k

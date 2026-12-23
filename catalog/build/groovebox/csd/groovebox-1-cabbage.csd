@@ -1,0 +1,255 @@
+<Cabbage>
+form caption("Build a groove box 1") size(742, 410), colour(20, 22, 42), pluginId("H95j")
+label bounds(14, 12, 460, 20) text("The drums") align("left") fontColour(255, 210, 31)
+combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Beat Clock", "Beat Tempo", "Beat Pattern", "Beat Swing", "Beat Human", "Mix Drums", "Mix Bass", "Mix Chords", "Bass Line", "Bass Cutoff", "Bass Resonance", "Bass Envelope", "Bass Slide", "Harmony Chords", "Harmony Rhythm", "Harmony Cutoff", "Mix Pump", "Hands Filter", "Hands Echo", "Hands Mute the drums")
+rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+rslider bounds(118, 46, 88, 88) channel("run") range(0, 1, 1, 1, 0.001) text("Clock") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(140, 134, 44, 22) channel("cc_run") range(0, 127, 21, 1, 1) fontColour(255, 210, 31)
+rslider bounds(222, 46, 88, 88) channel("bpm") range(0, 1, 0.467, 1, 0.001) text("Tempo") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(244, 134, 44, 22) channel("cc_bpm") range(0, 127, 22, 1, 1) fontColour(255, 210, 31)
+rslider bounds(326, 46, 88, 88) channel("beat") range(0, 1, 0.4, 1, 0.001) text("Pattern") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(348, 134, 44, 22) channel("cc_beat") range(0, 127, 23, 1, 1) fontColour(255, 210, 31)
+rslider bounds(430, 46, 88, 88) channel("swing") range(0, 1, 0.15, 1, 0.001) text("Swing") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(452, 134, 44, 22) channel("cc_swing") range(0, 127, 24, 1, 1) fontColour(255, 210, 31)
+rslider bounds(534, 46, 88, 88) channel("human") range(0, 1, 0.3, 1, 0.001) text("Human") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(556, 134, 44, 22) channel("cc_human") range(0, 127, 25, 1, 1) fontColour(255, 210, 31)
+rslider bounds(638, 46, 88, 88) channel("dlev") range(0, 1, 0.8, 1, 0.001) text("Drums") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(660, 134, 44, 22) channel("cc_dlev") range(0, 127, 26, 1, 1) fontColour(255, 210, 31)
+rslider bounds(14, 164, 88, 88) channel("drop") range(0, 1, 0, 1, 0.001) text("Mute the drums") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
+nslider bounds(36, 252, 44, 22) channel("cc_drop") range(0, 127, 75, 1, 1) fontColour(255, 210, 31)
+keyboard bounds(14, 302, 714, 96)
+</Cabbage>
+<CsoundSynthesizer>
+<CsOptions>
+-n -d -+rtmidi=NULL -M0
+</CsOptions>
+<CsInstruments>
+; groovebox-1.csd: The drums
+; Step 1 of 5: Build a groove box. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+
+gaL       init      0                 ; EVERY NOTE ADDS ITS SOUND TO THESE TWO
+gaR       init      0
+gkcc      init      0                 ; THE LAST CONTROLLER THAT CAME IN
+gkccval   init      0
+gknewcc   init      0
+          massign   0, 1              ; ALL MIDI CHANNELS PLAY INSTR 1
+ivolume   chnget    "volume"
+gkvolume  init      ivolume
+irun      chnget    "run"
+gkrun     init      int(irun*1+.5)
+ibpm      chnget    "bpm"
+gkbpm     init      50+ibpm*150
+ibeat     chnget    "beat"
+gkbeat    init      int(ibeat*5+.5)
+iswing    chnget    "swing"
+gkswing   init      iswing
+ihuman    chnget    "human"
+gkhuman   init      ihuman
+idlev     chnget    "dlev"
+gkdlev    init      idlev
+idrop     chnget    "drop"
+gkdrop    init      int(idrop*1+.5)
+
+; THE FUNCTION TABLES
+gaDL      init      0                 ; THE DRUMS
+gaDR      init      0
+gkkey     init      0                 ; THE KEY: 0 IS C
+; SIX BEATS. IN EACH TABLE: 16 STEPS FOR ONE BEAT, THEN 16 FOR THE NEXT
+gikik     ftgen     21, 0, 128, -2, \
+          1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, \
+          1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, \
+          1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, \
+          1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, \
+          1, 0, 0, .6, 1, 0, 0, .6, 1, 0, 0, .6, 1, 0, 0, .6, \
+          1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0 ; KICK
+gisna     ftgen     22, 0, 128, -2, \
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, \
+          0, .3, 0, 0, 1, 0, 0, .3, 0, .3, 0, 0, 1, 0, 0, .3, \
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, \
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, .3, \
+          1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, \
+          0, 0, 0, 0, 1, 0, 0, .3, 0, .3, 0, 0, 1, 0, 0, .3 ; SNARE
+gihat     ftgen     23, 0, 128, -2, \
+          1, 0, .6, 0, 1, 0, .6, 0, 1, 0, .6, 0, 1, 0, .6, 0, \
+          1, .6, 1, .6, 1, .6, 1, .6, 1, .6, 1, .6, 1, .6, 1, .6, \
+          0, .3, 1, .3, 0, .3, 1, .3, 0, .3, 1, .3, 0, .3, 1, .3, \
+          1, 0, .6, 0, 1, 0, .6, .6, 1, 0, .6, 0, 1, 0, .6, .3, \
+          1, .3, .6, .3, 1, .3, .6, .3, 1, .3, .6, .3, 1, .3, .6, .3, \
+          1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0 ; CLOSED HAT
+giopn     ftgen     24, 0, 128, -2, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, \
+          0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0 ; OPEN HAT
+
+; ONE CONTROLLER: A KNOB ON THE SCREEN AND A MIDI CC SHARE ONE CHANNEL
+          opcode    Control, k, Si
+Sname, inum xin
+Scc       sprintf   "cc_%s", Sname
+kcc       chnget    Scc               ; THE CC NUMBER OF THIS CONTROL
+klearn    chnget    "learn"
+          if        gknewcc == 1 then
+          if        klearn == inum then ; MIDI LEARN: THIS CONTROL IS WAITING
+kcc       =         gkcc
+          chnset    kcc, Scc
+          chnset    k(1), "learn"
+          endif
+          if        gkcc == kcc then
+          chnset    gkccval/127, Sname
+          endif
+          endif
+kval      chnget    Sname
+isv       chnget    Sname
+kval      portk     kval, .03, isv    ; NO STEPS WHEN YOU TURN IT
+          xout      kval
+          endop
+
+; KICK: A SINE THAT FALLS, AND A CLICK
+          instr     11
+p3        =         .3*3
+kfall     expon     1, .045, .01
+kfrq      =         48*(1+4*kfall)
+aamp      expon     1, .3, .05
+askin     poscil    aamp, kfrq
+aclick    expon     1, .004, .001
+anoise    rand      aclick, 2
+aout      =         tanh((askin+anoise*.4*.5)*1.6)*p4*.8
+aend      linseg    1, p3-.02, 1, .02, 0
+gaDL       =         gaDL+aout*aend
+gaDR       =         gaDR+aout*aend
+          endin
+
+; SNARE: TWO MODES OF THE SKIN, AND THE NOISE OF THE WIRES
+          instr     12
+p3        =         .17*3
+aenv      expon     1, .17, .05
+abody     expon     1, .06, .05
+a1        poscil    abody, 185
+a2        poscil    abody*.6, 185*1.78
+anoise    rand      1, 2
+anoise    butterhp  anoise, 1400
+anoise    butterlp  anoise, 9000
+aout      =         ((a1+a2)*(1-.65*.6)+anoise*aenv*.65*1.1)*p4*.55
+aend      linseg    1, p3-.02, 1, .02, 0
+gaDL       =         gaDL+aout*aend
+gaDR       =         gaDR+aout*aend
+          endin
+
+; HATS: SIX SQUARE WAVES THAT DO NOT FIT TOGETHER. P5 IS THE LENGTH
+          instr     13
+idec      =         .045*p5
+p3        =         idec*3
+          if        p5 < 2 then       ; A CLOSED HAT STOPS THE OPEN ONE
+          turnoff2_i 13.2, 4, 0
+          endif
+a1        vco2      .2, 205.3, 10
+a2        vco2      .2, 304.4, 10
+a3        vco2      .2, 369.6, 10
+a4        vco2      .2, 522.7, 10
+a5        vco2      .2, 540, 10
+a6        vco2      .2, 800, 10
+anoise    rand      .3, 2
+asum      =         a1+a2+a3+a4+a5+a6+anoise
+asum      butterhp  asum, 7500
+asum      butterhp  asum, 7500
+aenv      expon     1, idec, .05
+aend      linseg    1, p3-.01, 1, .01, 0
+aout      =         asum*aenv*aend*p4*.9
+gaDL       =         gaDL+aout*.8
+gaDR       =         gaDR+aout
+          endin
+
+          instr     1                 ; ONE NOTE OF THE KEYBOARD
+icps      cpsmidi
+iamp      ampmidi   1
+kbend     pchbend                     ; FROM -1 TO 1
+kcps      =         icps*semitone(kbend*2) ; TWO SEMITONES UP OR DOWN
+gkkey     init      int(12*(octcps(icps)-8)+.5)%12 ; A KEY CHANGES THE KEY
+          endin
+
+          instr     90                ; READS THE MIDI CONTROLLERS
+kstatus, kchan, kdata1, kdata2 midiin
+gknewcc   =         (kstatus == 176 ? 1 : 0)
+gkcc      =         kdata1
+gkccval   =         kdata2
+kvolume   Control   "volume", 2
+gkvolume  =         kvolume
+krun      Control   "run", 3
+gkrun     =         int(krun*1+.5)
+kbpm      Control   "bpm", 4
+gkbpm     =         50+kbpm*150
+kbeat     Control   "beat", 5
+gkbeat    =         int(kbeat*5+.5)
+kswing    Control   "swing", 6
+gkswing   =         kswing
+khuman    Control   "human", 7
+gkhuman   =         khuman
+kdlev     Control   "dlev", 8
+gkdlev    =         kdlev
+kdrop     Control   "drop", 22
+gkdrop    =         int(kdrop*1+.5)
+          endin
+
+          instr     95                ; THE OUTPUT FOR ALL NOTES TOGETHER
+kpos      init      0                 ; THE PLACE IN THE BAR, FROM 0 TO 1
+kold      init      -1
+kbar      init      0
+          if        gkrun == 1 then
+kstep     =         int(kpos*16)
+          if        kstep != kold then ; A NEW SIXTEENTH NOTE
+kat       =         gkbeat*16+kstep
+kk        table     kat, 21
+ks        table     kat, 22
+kh        table     kat, 23
+ko        table     kat, 24
+kdur      =         15/gkbpm
+kr1       random    0, gkhuman*.012
+kr2       random    1-gkhuman*.5, 1
+klate     =         (kstep%2 == 1 ? gkswing*kdur*.5 : 0)+kr1
+kon       =         (gkdrop == 1 ? 0 : 1)
+          if        kk*kon > 0 then
+          event     "i", 11, klate, 1, kk
+          endif
+          if        ks*kon > 0 then
+          event     "i", 12, klate, 1, ks*kr2
+          endif
+          if        kh > 0 then
+          event     "i", 13.1, klate, 1, kh*.55*kr2, 1
+          endif
+          if        ko*kon > 0 then
+          event     "i", 13.2, klate, 1, ko*.55, 7
+          endif
+          endif
+kold      =         kstep
+kpos      =         kpos+gkbpm/240/kr
+          if        kpos >= 1 then
+kpos      =         kpos-1
+kbar      =         kbar+1
+          endif
+          else
+kpos      =         0
+kold      =         -1
+          endif
+aL        =         gaDL*gkdlev*gkvolume*gkvolume*2
+aR        =         gaDR*gkdlev*gkvolume*gkvolume*2
+gaDL      =         0
+gaDR      =         0
+          outs      tanh(aL), tanh(aR)
+          endin
+
+</CsInstruments>
+<CsScore>
+; THE CONTROLS AND THE OUTPUT ARE ALWAYS ON
+i 90 0 z
+i 95 0 z
+</CsScore>
+</CsoundSynthesizer>

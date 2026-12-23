@@ -1,0 +1,380 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac -Ma -m0
+</CsOptions>
+<CsInstruments>
+; groovebox-3.csd: The chords
+; Step 3 of 5: Build a groove box. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
+          chnset    0.7, "volume"
+          chnset    1, "cc_volume"
+          chnset    1, "run"
+          chnset    21, "cc_run"
+          chnset    0.467, "bpm"
+          chnset    22, "cc_bpm"
+          chnset    0.4, "beat"
+          chnset    23, "cc_beat"
+          chnset    0.15, "swing"
+          chnset    24, "cc_swing"
+          chnset    0.3, "human"
+          chnset    25, "cc_human"
+          chnset    0.8, "dlev"
+          chnset    26, "cc_dlev"
+          chnset    0.7, "blev"
+          chnset    27, "cc_blev"
+          chnset    0.5, "clev"
+          chnset    28, "cc_clev"
+          chnset    0.5, "line"
+          chnset    14, "cc_line"
+          chnset    0.373, "bcut"
+          chnset    15, "cc_bcut"
+          chnset    0.65, "bres"
+          chnset    16, "cc_bres"
+          chnset    0.5, "benv"
+          chnset    17, "cc_benv"
+          chnset    0.3, "bslide"
+          chnset    18, "cc_bslide"
+          chnset    0.25, "prog"
+          chnset    19, "cc_prog"
+          chnset    1, "rhy"
+          chnset    70, "cc_rhy"
+          chnset    0.617, "ccut"
+          chnset    71, "cc_ccut"
+          chnset    0, "drop"
+          chnset    75, "cc_drop"
+          chnset    1, "learn"        ; 1 = NOT LEARNING
+
+gaL       init      0                 ; EVERY NOTE ADDS ITS SOUND TO THESE TWO
+gaR       init      0
+gkcc      init      0                 ; THE LAST CONTROLLER THAT CAME IN
+gkccval   init      0
+gknewcc   init      0
+          massign   0, 1              ; ALL MIDI CHANNELS PLAY INSTR 1
+ivolume   chnget    "volume"
+gkvolume  init      ivolume
+irun      chnget    "run"
+gkrun     init      int(irun*1+.5)
+ibpm      chnget    "bpm"
+gkbpm     init      50+ibpm*150
+ibeat     chnget    "beat"
+gkbeat    init      int(ibeat*5+.5)
+iswing    chnget    "swing"
+gkswing   init      iswing
+ihuman    chnget    "human"
+gkhuman   init      ihuman
+idlev     chnget    "dlev"
+gkdlev    init      idlev
+iblev     chnget    "blev"
+gkblev    init      iblev
+iclev     chnget    "clev"
+gkclev    init      iclev
+iline     chnget    "line"
+gkline    init      int(iline*4+.5)
+ibcut     chnget    "bcut"
+gkbcut    init      80*75^ibcut
+ibres     chnget    "bres"
+gkbres    init      ibres
+ibenv     chnget    "benv"
+gkbenv    init      ibenv*6
+ibslide   chnget    "bslide"
+gkbslide  init      ibslide
+iprog     chnget    "prog"
+gkprog    init      int(iprog*4+.5)
+irhy      chnget    "rhy"
+gkrhy     init      int(irhy*2+.5)
+iccut     chnget    "ccut"
+gkccut    init      200*60^iccut
+idrop     chnget    "drop"
+gkdrop    init      int(idrop*1+.5)
+
+; THE FUNCTION TABLES
+gaDL      init      0                 ; THE DRUMS
+gaDR      init      0
+gkkey     init      0                 ; THE KEY: 0 IS C
+; SIX BEATS. IN EACH TABLE: 16 STEPS FOR ONE BEAT, THEN 16 FOR THE NEXT
+gikik     ftgen     21, 0, 128, -2, \
+          1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, \
+          1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, \
+          1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, \
+          1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, \
+          1, 0, 0, .6, 1, 0, 0, .6, 1, 0, 0, .6, 1, 0, 0, .6, \
+          1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0 ; KICK
+gisna     ftgen     22, 0, 128, -2, \
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, \
+          0, .3, 0, 0, 1, 0, 0, .3, 0, .3, 0, 0, 1, 0, 0, .3, \
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, \
+          0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, .3, \
+          1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, \
+          0, 0, 0, 0, 1, 0, 0, .3, 0, .3, 0, 0, 1, 0, 0, .3 ; SNARE
+gihat     ftgen     23, 0, 128, -2, \
+          1, 0, .6, 0, 1, 0, .6, 0, 1, 0, .6, 0, 1, 0, .6, 0, \
+          1, .6, 1, .6, 1, .6, 1, .6, 1, .6, 1, .6, 1, .6, 1, .6, \
+          0, .3, 1, .3, 0, .3, 1, .3, 0, .3, 1, .3, 0, .3, 1, .3, \
+          1, 0, .6, 0, 1, 0, .6, .6, 1, 0, .6, 0, 1, 0, .6, .3, \
+          1, .3, .6, .3, 1, .3, .6, .3, 1, .3, .6, .3, 1, .3, .6, .3, \
+          1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0 ; CLOSED HAT
+giopn     ftgen     24, 0, 128, -2, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, \
+          0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0 ; OPEN HAT
+; FIVE BASS LINES IN SEMITONES. 99 IS A REST, AND 50 OR MORE ABOVE A NOTE MEANS A SLIDE
+gilin     ftgen     31, 0, 128, -2, \
+          0, 99, 99, 99, 0, 99, 99, 99, 0, 99, 99, 99, 0, 99, 99, 99, \
+          0, 99, 12, 99, 0, 99, 12, 99, 0, 99, 12, 99, 0, 12, 0, 12, \
+          0, 0, 12, 0, 53, 0, 99, 0, 60, 0, 3, 99, 0, 65, 10, 12, \
+          0, 99, 99, 0, 3, 99, 5, 99, 7, 99, 99, 7, 5, 99, 3, 99, \
+          0, 99, 99, 99, 99, 99, 0, 99, 99, 99, 7, 99, 5, 99, 3, 99
+gaB       init      0
+gkbfrq    init      65
+; FIVE HARMONIES. FOUR BARS EACH: ROOT AND THREE MORE NOTES
+gihar     ftgen     32, 0, 128, -2, \
+          0, 3, 7, 10, 0, 3, 7, 10, 0, 3, 7, 10, 0, 3, 7, 10, \
+          0, 3, 7, 10, 0, 3, 7, 10, 5, 8, 12, 15, 5, 8, 12, 15, \
+          0, 3, 7, 12, 8, 12, 15, 19, 3, 7, 10, 15, 10, 14, 17, 22, \
+          2, 5, 9, 12, 7, 11, 14, 17, 0, 4, 7, 11, 0, 4, 7, 9, \
+          0, 3, 7, 14, 0, 3, 7, 14, -2, 2, 5, 12, 5, 8, 12, 19
+girhy     ftgen     33, 0, 64, -2, \
+          1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \
+          0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, \
+          1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0 ; LONG, OFFBEAT, STABS
+gaCL      init      0
+gaCR      init      0
+
+; ONE CONTROLLER: A KNOB ON THE SCREEN AND A MIDI CC SHARE ONE CHANNEL
+          opcode    Control, k, Si
+Sname, inum xin
+Scc       sprintf   "cc_%s", Sname
+kcc       chnget    Scc               ; THE CC NUMBER OF THIS CONTROL
+klearn    chnget    "learn"
+          if        gknewcc == 1 then
+          if        klearn == inum then ; MIDI LEARN: THIS CONTROL IS WAITING
+kcc       =         gkcc
+          chnset    kcc, Scc
+          chnset    k(1), "learn"
+          endif
+          if        gkcc == kcc then
+          chnset    gkccval/127, Sname
+          endif
+          endif
+kval      chnget    Sname
+isv       chnget    Sname
+kval      portk     kval, .03, isv    ; NO STEPS WHEN YOU TURN IT
+          xout      kval
+          endop
+
+; KICK: A SINE THAT FALLS, AND A CLICK
+          instr     11
+p3        =         .3*3
+kfall     expon     1, .045, .01
+kfrq      =         48*(1+4*kfall)
+aamp      expon     1, .3, .05
+askin     poscil    aamp, kfrq
+aclick    expon     1, .004, .001
+anoise    rand      aclick, 2
+aout      =         tanh((askin+anoise*.4*.5)*1.6)*p4*.8
+aend      linseg    1, p3-.02, 1, .02, 0
+gaDL       =         gaDL+aout*aend
+gaDR       =         gaDR+aout*aend
+          endin
+
+; SNARE: TWO MODES OF THE SKIN, AND THE NOISE OF THE WIRES
+          instr     12
+p3        =         .17*3
+aenv      expon     1, .17, .05
+abody     expon     1, .06, .05
+a1        poscil    abody, 185
+a2        poscil    abody*.6, 185*1.78
+anoise    rand      1, 2
+anoise    butterhp  anoise, 1400
+anoise    butterlp  anoise, 9000
+aout      =         ((a1+a2)*(1-.65*.6)+anoise*aenv*.65*1.1)*p4*.55
+aend      linseg    1, p3-.02, 1, .02, 0
+gaDL       =         gaDL+aout*aend
+gaDR       =         gaDR+aout*aend
+          endin
+
+; HATS: SIX SQUARE WAVES THAT DO NOT FIT TOGETHER. P5 IS THE LENGTH
+          instr     13
+idec      =         .045*p5
+p3        =         idec*3
+          if        p5 < 2 then       ; A CLOSED HAT STOPS THE OPEN ONE
+          turnoff2_i 13.2, 4, 0
+          endif
+a1        vco2      .2, 205.3, 10
+a2        vco2      .2, 304.4, 10
+a3        vco2      .2, 369.6, 10
+a4        vco2      .2, 522.7, 10
+a5        vco2      .2, 540, 10
+a6        vco2      .2, 800, 10
+anoise    rand      .3, 2
+asum      =         a1+a2+a3+a4+a5+a6+anoise
+asum      butterhp  asum, 7500
+asum      butterhp  asum, 7500
+aenv      expon     1, idec, .05
+aend      linseg    1, p3-.01, 1, .01, 0
+aout      =         asum*aenv*aend*p4*.9
+gaDL       =         gaDL+aout*.8
+gaDR       =         gaDR+aout
+          endin
+
+; THE BASS: ONE SAWTOOTH, ONE FILTER, ONE NOTE AT A TIME
+          instr     20
+ifrq      =         cpsmidinn(p4)
+kfrq      linseg    i(gkbfrq), .001+.06*p5, ifrq, 1, ifrq ; THE SLIDE COMES FROM THE LAST NOTE
+gkbfrq    init      ifrq
+aosc      vco2      1, kfrq
+kenv      expon     1, .22, .02
+kcf       limit     gkbcut*powoftwo(kenv*gkbenv), 50, 14000
+aflt      diode_ladder aosc, kcf, gkbres*15, 1, 1.5
+aenv      linseg    0, .003, 1, p3-.013, .8, .01, 0
+gaB       =         gaB+aflt*aenv*.7
+          endin
+
+; ONE NOTE OF A CHORD
+          instr     21
+ifrq      =         cpsmidinn(p4)
+a1        vco2      .5, ifrq*1.004
+a2        vco2      .5, ifrq*.996
+kenv      expsegr   1, .35, .15, .1, .05
+aL        moogladder a1, gkccut*(.3+kenv), .2
+aR        moogladder a2, gkccut*(.3+kenv), .2
+aenv      linseg    0, .006, 1, p3-.056, .6, .05, 0
+gaCL      =         gaCL+aL*aenv*.3
+gaCR      =         gaCR+aR*aenv*.3
+          endin
+
+          instr     1                 ; ONE NOTE OF THE KEYBOARD
+icps      cpsmidi
+iamp      ampmidi   1
+kbend     pchbend                     ; FROM -1 TO 1
+kcps      =         icps*semitone(kbend*2) ; TWO SEMITONES UP OR DOWN
+gkkey     init      int(12*(octcps(icps)-8)+.5)%12 ; A KEY CHANGES THE KEY
+          endin
+
+          instr     90                ; READS THE MIDI CONTROLLERS
+kstatus, kchan, kdata1, kdata2 midiin
+gknewcc   =         (kstatus == 176 ? 1 : 0)
+gkcc      =         kdata1
+gkccval   =         kdata2
+kvolume   Control   "volume", 2
+gkvolume  =         kvolume
+krun      Control   "run", 3
+gkrun     =         int(krun*1+.5)
+kbpm      Control   "bpm", 4
+gkbpm     =         50+kbpm*150
+kbeat     Control   "beat", 5
+gkbeat    =         int(kbeat*5+.5)
+kswing    Control   "swing", 6
+gkswing   =         kswing
+khuman    Control   "human", 7
+gkhuman   =         khuman
+kdlev     Control   "dlev", 8
+gkdlev    =         kdlev
+kblev     Control   "blev", 9
+gkblev    =         kblev
+kclev     Control   "clev", 10
+gkclev    =         kclev
+kline     Control   "line", 11
+gkline    =         int(kline*4+.5)
+kbcut     Control   "bcut", 12
+gkbcut    =         80*75^kbcut
+kbres     Control   "bres", 13
+gkbres    =         kbres
+kbenv     Control   "benv", 14
+gkbenv    =         kbenv*6
+kbslide   Control   "bslide", 15
+gkbslide  =         kbslide
+kprog     Control   "prog", 16
+gkprog    =         int(kprog*4+.5)
+krhy      Control   "rhy", 17
+gkrhy     =         int(krhy*2+.5)
+kccut     Control   "ccut", 18
+gkccut    =         200*60^kccut
+kdrop     Control   "drop", 22
+gkdrop    =         int(kdrop*1+.5)
+          endin
+
+          instr     95                ; THE OUTPUT FOR ALL NOTES TOGETHER
+kpos      init      0                 ; THE PLACE IN THE BAR, FROM 0 TO 1
+kold      init      -1
+kbar      init      0
+          if        gkrun == 1 then
+kstep     =         int(kpos*16)
+          if        kstep != kold then ; A NEW SIXTEENTH NOTE
+kat       =         gkbeat*16+kstep
+kk        table     kat, 21
+ks        table     kat, 22
+kh        table     kat, 23
+ko        table     kat, 24
+kdur      =         15/gkbpm
+kr1       random    0, gkhuman*.012
+kr2       random    1-gkhuman*.5, 1
+klate     =         (kstep%2 == 1 ? gkswing*kdur*.5 : 0)+kr1
+kon       =         (gkdrop == 1 ? 0 : 1)
+          if        kk*kon > 0 then
+          event     "i", 11, klate, 1, kk
+          endif
+          if        ks*kon > 0 then
+          event     "i", 12, klate, 1, ks*kr2
+          endif
+          if        kh > 0 then
+          event     "i", 13.1, klate, 1, kh*.55*kr2, 1
+          endif
+          if        ko*kon > 0 then
+          event     "i", 13.2, klate, 1, ko*.55, 7
+          endif
+khit      table     gkrhy*16+kstep, 33
+kplace    =         gkprog*16+(kbar%4)*4 ; THE CHORD OF THIS BAR
+          if        khit > 0 then
+klong     =         (gkrhy == 0 ? kdur*15.5 : kdur*1.6)
+kn        =         0
+          while     kn < 4 do
+kint      table     kplace+kn, 32
+          event     "i", 21, klate, klong, 60+gkkey+kint-(kint > 11 ? 12 : 0)
+kn        =         kn+1
+          od
+          endif
+kroot     table     kplace, 32
+kline     table     gkline*16+kstep, 31
+          if        kline < 99 then
+kslide    =         (kline >= 50 ? 1 : 0)
+knote     =         36+gkkey+kroot+(kslide == 1 ? kline-50 : kline)
+          event     "i", 20, klate, kdur*(kslide == 1 ? 1.05 : .8), knote, (kslide == 1 ? 1 : gkbslide*.4)
+          endif
+          endif
+kold      =         kstep
+kpos      =         kpos+gkbpm/240/kr
+          if        kpos >= 1 then
+kpos      =         kpos-1
+kbar      =         kbar+1
+          endif
+          else
+kpos      =         0
+kold      =         -1
+          endif
+aL        =         (gaDL*gkdlev+gaB*gkblev*2.2+gaCL*gkclev*2.5)*gkvolume*gkvolume*2
+aR        =         (gaDR*gkdlev+gaB*gkblev*2.2+gaCR*gkclev*2.5)*gkvolume*gkvolume*2
+gaDL      =         0
+gaDR      =         0
+gaB       =         0
+gaCL      =         0
+gaCR      =         0
+          outs      tanh(aL), tanh(aR)
+          endin
+
+</CsInstruments>
+<CsScore>
+; THE CONTROLS AND THE OUTPUT ARE ALWAYS ON
+i 90 0 z
+i 95 0 z
+</CsScore>
+</CsoundSynthesizer>

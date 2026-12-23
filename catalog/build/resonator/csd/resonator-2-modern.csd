@@ -63,7 +63,10 @@ ggui@global:i = ftgen(3, 0, 0, 1, "guitar.aif", 0, 0, 0)
 gspe@global:i = ftgen(4, 0, 0, 1, "speech1.aiff", 0, 0, 0)
 ggan@global:i = ftgen(5, 0, 4, -2, 1, 1.1, 1.3, 2.4) // their levels
 // six chords with six strings, in semitones above the root
-gcho@global:i = ftgen(10, 0, 64, -2, 0, 12, 24, 36, 12, 24, 0, 0, 0, 7, 12, 19, 24, 31, 0, 0, 0, 7, 12, 16, 19, 24, 0, 0, 0, 7, 12, 15, 19, 24, 0, 0, 0, 7, 12, 17, 19, 24, 0, 0, 0, 11.3, 18.7, 25.1, 30.6, 34.9)
+gcho@global:i = ftgen(10, 0, 64, -2,
+  0, 12, 24, 36, 12, 24, 0, 0, 0, 7, 12, 19, 24, 31, 0, 0,
+  0, 7, 12, 16, 19, 24, 0, 0, 0, 7, 12, 15, 19, 24, 0, 0,
+  0, 7, 12, 17, 19, 24, 0, 0, 0, 11.3, 18.7, 25.1, 30.6, 34.9)
 
 // one controller: a knob on the screen and a midi cc share one channel
 opcode Control(Sname:S, inum:i):k
