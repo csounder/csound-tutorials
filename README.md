@@ -18,6 +18,8 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 4 | [Optimizing Your Csound Instruments](chapter4/) | Paris Smaragdis | [PDF](downloads/Csound-Book-Chapter-4.pdf) | [Notes](chapter4/NOTES.md) |
 | 5 | [Using Csound’s Macro Language Extensions](chapter5/) | John ffitch | [PDF](downloads/Csound-Book-Chapter-5.pdf) | [Notes](chapter5/NOTES.md) |
 | 6 | [Designing Acoustically Viable Instruments in Csound](chapter6/) | Stephen David Beck | [PDF](downloads/Csound-Book-Chapter-6.pdf) | [Notes](chapter6/NOTES.md) |
+| 7 | [Designing Legato Instruments in Csound](chapter7/) | Richard Dobson | [PDF](downloads/Csound-Book-Chapter-7.pdf) | [Notes](chapter7/NOTES.md) |
+| 8 | [Contiguous-Group Wavetable Synthesis of the French Horn in Csound](chapter8/) | Andrew Horner and Lydia Ayers | [PDF](downloads/Csound-Book-Chapter-8.pdf) | [Notes](chapter8/NOTES.md) |
 | 11 | [A Survey of Classic Synthesis Techniques in Csound](chapter11/) | Rajmil Fischman | [PDF](downloads/Csound-Book-Chapter-11.pdf) | [Notes](chapter11/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.

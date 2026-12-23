@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The French Horn in Csound</title>
+<meta name="claude:search" content="Chapter 8 of The Csound Book, by Andrew Horner and Lydia Ayers, as an interactive page: contiguous-group wavetable synthesis of the French horn, playing the opening horn solo of Till Eulenspiegel by Strauss, as a playable CSD in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.note g{stroke:none}.note g.staff>path,.note g.stem path,.note g.ledgerLines path,.note g.barLine path{stroke:currentColor}.note{stroke:none!important}</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Contiguous-Group Wavetable Synthesis of the French Horn in Csound</h1>
+<p>Chapter 8 of <i>The Csound Book</i><br>Andrew Horner and Lydia Ayers</p>
+<p>A horn made from four wavetables and one envelope, playing the solo from Till Eulenspiegel. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="801" id="hero-play">Play the horn solo</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">OSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">kfreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">amp1</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}.refs p{margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#horn,#model,#implementation,#proof{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>This chapter introduces a wavetable synthesis model for the French horn in Csound. The model is intuitive, since it uses a single spectrum to describe each part of the horn’s range. Predefined amplitude envelopes control the desired articulation and ensure that the tone gets brighter with increasing amplitude.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one in the printed book. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound.</p><p>The figures keep the numbers they have in <i>The Csound Book</i>. Each pair of <code>.orc</code> and <code>.sco</code> files is now one <code>.csd</code> file. The header sets <code>0dbfs = 1</code>, so an amplitude of 10000 has become 0.3, and a mono instrument ends with <code>outall</code>, which sends its signal to both speakers. <a href="https://csound-tutorials.netlify.app/chapter1/#zerodbfs">Chapter 1</a> explains why. This chapter has one instrument, and it plays a famous solo.</p>
+</div></section>
+<section id="horn"><div class="w"><h2>The Horn</h2>
+<p>The French horn is probably the most mysterious of the brass instruments. Its ethereal sound is due in part to the bell being pointed toward the back wall instead of directly at the audience. The horn has a conical bore wrapped tightly in a circle of valves and tubes. The horn has a much more mellow sound than the trumpet and trombone, more closely related to the tuba, which is also conical. The horn plays prominent roles in orchestras, brass quintets, woodwind quintets and as a solo instrument in hunting calls and fanfares.</p>
+<p>The French horn has a much wider range than most people realize (from F2 to F5 on a MIDI scale), though the lower register of the horn is seldom used. The instrument requires considerable skill, since it is easy to miss notes because the upper register uses higher natural harmonics than the other brass instruments.</p>
+<figure><svg role="img" aria-label="The range of the horn, from F2 to F5" class="note" style="width:100%;max-width:230px;height:auto;fill:currentColor;stroke:currentColor;color:inherit" viewBox="0 0 252 132" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" overflow="visible" id="go60ew7">
+   
+   <defs>
+      <path id="r2" transform="scale(1,-1)" d="M 599 -161 Q 582 -144 582 -120 Q 582 -96 599 -79 Q 616 -62 640 -62 Q 664 -62 681 -79 Q 698 -96 698 -120 Q 698 -144 681 -161 Q 664 -178 640 -178 Q 616 -178 599 -161 Z M 599 79 Q 582 96 582 120 Q 582 144 599 161 Q 616 178 640 178 Q 664 178 681 161 Q 698 144 698 120 Q 698 96 681 79 Q 664 62 640 62 Q 616 62 599 79 Z M 158 96 Q 196 96 215.5 85 Q 235 74 246 47 L 262 8 Q 262 -18 255 -32 Q 251 -46 236 -63 Q 195 -106 152 -106 Q 113 -106 90.5 -96.5 Q 68 -87 40 -62 Q 5 -31 5 38 Q 5 95 37 150 Q 79 223 174 243 L 210 249 L 236 251 Q 448 251 510 69 Q 528 17 528 -38 Q 528 -178 460 -288 Q 342 -480 48 -576 L 18 -581 Q 4 -581 4 -573 Q 7 -564 14 -557 Q 84 -527 110 -513 L 188 -470 Q 336 -382 385 -212 Q 403 -148 407 -112 Q 412 -79 413 -73 Q 404 18 390 67 Q 382 95 374 107 Q 364 121 343 141 Q 293 185 225 185 Q 153 185 112 157 Q 70 128 70 84 L 70 68 Q 71 66 72.5 62 Q 74 58 74 57 Q 117 96 158 96 Z" />
+      <path id="r1" transform="scale(1,-1)" d="M 198 133 Q 281 133 343 97.5 Q 405 62 405 0 Q 405 -64 337 -98.5 Q 269 -133 178 -133 Q 99 -133 49.5 -98 Q 0 -63 0 0 Q 0 63 57 98 Q 114 133 198 133 Z M 293 -21 Q 293 -1 285 23 Q 274 53 252 77 Q 222 108 184 108 L 164 106 Q 141 98 128 78 Q 125 71 120 54 Q 117 44 117 27 Q 117 4 126 -30 Q 135 -63 160 -85 Q 183 -108 222 -108 Q 224 -108 240 -106 Q 268 -99 280 -76 Q 293 -52 293 -21 Z" />
+      <path id="r0" transform="scale(1,-1)" d="M 343 -190 Q 313 -195 284 -195 Q 218 -195 183 -179 Q 79 -129 37 -60 Q 6 -7 0 77 Q 0 80 -0.5 85 Q -1 90 -1 92 Q -1 154 34 224 Q 69 291 120 339 Q 165 382 239 437 Q 230 491 228 509 Q 225 542 225 578 Q 225 646 236 687 Q 247 728 278 778 Q 317 841 347 841 Q 371 841 401 770 Q 430 701 433 646 L 433 635 Q 433 574 421.5 535.5 Q 410 497 381 448 Q 343 387 305 356 Q 290 346 276 333 L 300 193 Q 306 194 322 194 Q 389 194 425 167 Q 493 118 501 24 Q 502 19 502 7 Q 502 -61 461.5 -111 Q 421 -161 361 -186 Q 364 -211 371.5 -254 Q 379 -297 381 -312 Q 385 -336 385 -374 Q 385 -409 375 -428 Q 334 -503 252 -508 Q 250 -508 245.5 -508.5 Q 241 -509 239 -509 Q 200 -509 155 -488 Q 96 -459 93 -406 L 93 -398 Q 93 -365 109 -339 Q 129 -308 170 -305 L 175 -305 Q 203 -305 225.5 -325 Q 248 -345 250 -372 L 250 -379 Q 250 -438 169 -462 Q 188 -490 248 -490 Q 282 -490 311.5 -470 Q 341 -450 357 -423 Q 367 -406 367 -366 Q 367 -339 363 -314 Q 360 -294 353 -252 Q 346 -210 343 -190 Z M 358 730 Q 324 730 298.5 691 Q 273 652 263 603 Q 253 554 253 507 Q 253 488 257 452 Q 314 496 356 552 Q 402 613 402 660 L 402 667 Q 397 730 360 730 L 358 730 Z M 315 92 L 357 -161 Q 443 -132 443 -36 Q 443 -24 442 -18 Q 435 92 325 92 L 315 92 Z M 297 91 Q 254 89 225.5 64.5 Q 197 40 197 -2 L 197 -8 Q 198 -34 217 -60.5 Q 236 -87 256 -97 Q 248 -105 248 -105 Q 159 -62 152 29 L 152 37 Q 152 108 221 161 Q 251 182 281 189 L 259 321 Q 230 303 187 264 Q 133 217 103 172 Q 51 92 51 30 L 51 20 Q 57 -61 123 -117 Q 189 -173 280 -173 Q 312 -173 339 -166 Q 330 -116 315 -21.5 Q 300 73 297 91 Z" />
+   </defs>
+   
+   <svg class="definition-scale" color="currentColor" font-family="Times, Tinos, serif" viewBox="0 0 4200 2200">
+      <g class="page-margin" transform="translate(200, 200)">
+         <g id="r10" class="mdiv pageMilestone" />
+         <g id="r6" class="score pageMilestone" />
+         <g id="r17" class="system">
+            <g id="r8" class="section placeholder systemMilestone">
+               
+            </g>
+            <g id="r3" class="pb placeholder">
+               
+            </g>
+            <g id="r7" class="measure">
+               <g id="r20" class="staff">
+                  <path d="M0 540 L3800 540" stroke-width="13" />
+                  <path d="M0 720 L3800 720" stroke-width="13" />
+                  <path d="M0 900 L3800 900" stroke-width="13" />
+                  <path d="M0 1080 L3800 1080" stroke-width="13" />
+                  <path d="M0 1260 L3800 1260" stroke-width="13" />
+                  <g id="r18" class="clef">
+                     <use href="#r2" transform="translate(88, 720) scale(0.72, 0.72)" />
+                  </g>
+                  <g id="r9" class="keySig" />
+                  <g id="r13" class="layer">
+                     <g id="r14" class="note">
+                        <g class="notehead">
+                           <use href="#r1" transform="translate(867, 1350) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                     <g id="r12" class="clef">
+                        <use href="#r0" transform="translate(1794, 1080) scale(0.72, 0.72)" />
+                     </g>
+                     <g id="r5" class="note">
+                        <g class="notehead">
+                           <use href="#r1" transform="translate(2246, 540) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="r19" class="barLine">
+                  <path d="M3625 540 L3625 1260" stroke-width="27" />
+                  <path d="M3755 540 L3755 1260" stroke-width="90" />
+               </g>
+            </g>
+            <g id="r4" class="sb placeholder">
+               
+            </g>
+            <g id="r16" class="systemMilestoneEnd x1wwt20o" />
+         </g>
+         <g id="r11" class="pageMilestoneEnd k1y1r2pm" />
+         <g id="r15" class="pageMilestoneEnd h1pg7hu6" />
+      </g>
+   </svg>
+</svg>
+<figcaption><b>Figure 8.1.</b> Range of the French horn.</figcaption></figure>
+<p>Previous work on modelling wind instruments has primarily focused on simulating the trumpet (Risset and Mathews 1969; Chowning 1973; Morrill 1977; Moorer, Grey and Strawn 1978; Beauchamp 1982). The horn has not received as much attention, despite its interesting and distinctive character.</p>
+<p>This chapter develops a wavetable synthesis model for the horn. An expressive Csound implementation of the model is also given along with a transcription of the opening horn solo in Strauss’s <em>Til Eulenspiegel’s Merry Pranks.</em></p>
+</div></section>
+<section id="model"><div class="w"><h2>The Model</h2>
+<p>Our wavetable synthesis model uses a spectrum to determine the steady-state response and one amplitude envelope to control the articulation. We use a special case of wavetable synthesis, <em>contiguous-group wavetable synthesis,</em> inspired by the idea of group synthesis using disjoint sets of harmonics in each wavetable (Kleczkowski 1989; Eaglestone and Oates 1992; Cheung and Horner 1996). Figure 8.2 is a block diagram of our contiguous-group synthesis instrument. In our model, we allocate the fundamental to group 1, harmonics 2 and 3 to group 2, harmonics 4–7 to group 3 and harmonics 8 and above to group 4. This contiguous grouping is perceptually motivated, roughly corresponding to the division of the frequency range by critical bands (Zwicker and Terhardt 1980).</p>
+<figure><svg viewBox="0 0 650 442" width="650" role="img" aria-label="Four groups of harmonics, each with its own wavetable and envelope" class="th"><text x="320.0" y="14.0" text-anchor="middle" class="sm">one steady spectrum</text><rect x="250" y="20" width="140" height="60" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M255.7 78V70.4"/><path style="stroke-width:3;stroke:currentColor" d="M262.9 78V53.4"/><path style="stroke-width:3;stroke:currentColor" d="M270.0 78V26.0"/><path style="stroke-width:3;stroke:currentColor" d="M277.1 78V35.4"/><path style="stroke-width:3;stroke:currentColor" d="M284.3 78V59.7"/><path style="stroke-width:3;stroke:currentColor" d="M291.4 78V63.8"/><path style="stroke-width:3;stroke:currentColor" d="M298.6 78V72.4"/><path style="stroke-width:3;stroke:currentColor" d="M305.7 78V70.6"/><path style="stroke-width:3;stroke:currentColor" d="M312.9 78V73.8"/><path style="stroke-width:3;stroke:currentColor" d="M320.0 78V75.2"/><path style="stroke-width:3;stroke:currentColor" d="M327.1 78V73.8"/><path style="stroke-width:3;stroke:currentColor" d="M334.3 78V75.6"/><path style="stroke-width:3;stroke:currentColor" d="M341.4 78V77.1"/><path style="stroke-width:3;stroke:currentColor" d="M348.6 78V77.3"/><path style="stroke-width:3;stroke:currentColor" d="M355.7 78V77.7"/><path style="stroke-width:3;stroke:currentColor" d="M362.9 78V77.7"/><path class="ax" d="M320.0 80.0L320.0 96.0"/><path class="ax" d="M80.0 96.0L560.0 96.0"/><path class="ax" d="M80.0 96.0L80.0 122.0"/><text x="84.0" y="116.0" text-anchor="start" class="sm">group 1</text><rect x="10" y="122" width="140" height="52" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M15.7 172V165.6"/><path class="ax" d="M80.0 174.0L80.0 188.0"/><rect x="10" y="188" width="140" height="52" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path class="sig" d="M10.0 214.0L10.9 213.1L11.8 212.3L12.6 211.4L13.5 210.6L14.4 209.7L15.2 208.9L16.1 208.0L17.0 207.2L17.9 206.4L18.8 205.6L19.6 204.8L20.5 204.0L21.4 203.3L22.2 202.5L23.1 201.8L24.0 201.1L24.9 200.4L25.8 199.7L26.6 199.1L27.5 198.4L28.4 197.8L29.2 197.3L30.1 196.7L31.0 196.2L31.9 195.7L32.8 195.2L33.6 194.8L34.5 194.4L35.4 194.0L36.2 193.7L37.1 193.4L38.0 193.1L38.9 192.8L39.8 192.6L40.6 192.4L41.5 192.3L42.4 192.2L43.2 192.1L44.1 192.0L45.0 192.0L45.9 192.0L46.8 192.1L47.6 192.2L48.5 192.3L49.4 192.4L50.2 192.6L51.1 192.8L52.0 193.1L52.9 193.4L53.8 193.7L54.6 194.0L55.5 194.4L56.4 194.8L57.2 195.2L58.1 195.7L59.0 196.2L59.9 196.7L60.8 197.3L61.6 197.8L62.5 198.4L63.4 199.1L64.2 199.7L65.1 200.4L66.0 201.1L66.9 201.8L67.8 202.5L68.6 203.3L69.5 204.0L70.4 204.8L71.2 205.6L72.1 206.4L73.0 207.2L73.9 208.0L74.8 208.9L75.6 209.7L76.5 210.6L77.4 211.4L78.2 212.3L79.1 213.1L80.0 214.0L80.9 214.9L81.8 215.7L82.6 216.6L83.5 217.4L84.4 218.3L85.2 219.1L86.1 220.0L87.0 220.8L87.9 221.6L88.8 222.4L89.6 223.2L90.5 224.0L91.4 224.7L92.2 225.5L93.1 226.2L94.0 226.9L94.9 227.6L95.8 228.3L96.6 228.9L97.5 229.6L98.4 230.2L99.2 230.7L100.1 231.3L101.0 231.8L101.9 232.3L102.8 232.8L103.6 233.2L104.5 233.6L105.4 234.0L106.2 234.3L107.1 234.6L108.0 234.9L108.9 235.2L109.8 235.4L110.6 235.6L111.5 235.7L112.4 235.8L113.2 235.9L114.1 236.0L115.0 236.0L115.9 236.0L116.8 235.9L117.6 235.8L118.5 235.7L119.4 235.6L120.2 235.4L121.1 235.2L122.0 234.9L122.9 234.6L123.8 234.3L124.6 234.0L125.5 233.6L126.4 233.2L127.2 232.8L128.1 232.3L129.0 231.8L129.9 231.3L130.8 230.7L131.6 230.2L132.5 229.6L133.4 228.9L134.2 228.3L135.1 227.6L136.0 226.9L136.9 226.2L137.8 225.5L138.6 224.7L139.5 224.0L140.4 223.2L141.2 222.4L142.1 221.6L143.0 220.8L143.9 220.0L144.8 219.1L145.6 218.3L146.5 217.4L147.4 216.6L148.2 215.7L149.1 214.9L150.0 214.0"/><path class="ax" d="M80.0 240.0L80.0 268.0"/><circle cx="80" cy="277" r="9" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><text x="80.0" y="282.0" text-anchor="middle" class="">×</text><rect x="10" y="306" width="140" height="46" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path class="sig" d="M10.0 350.0L10.7 346.7L11.4 343.3L12.1 340.0L12.8 336.7L13.5 333.3L14.2 330.0L14.9 327.3L15.6 324.7L16.3 322.0L17.0 319.3L17.7 316.7L18.4 314.0L19.1 314.0L19.8 313.9L20.5 313.9L21.2 313.8L21.9 313.8L22.6 313.7L23.3 313.7L24.0 313.6L24.7 313.6L25.4 313.5L26.1 313.5L26.8 313.5L27.5 313.4L28.2 313.4L28.9 313.3L29.6 313.3L30.3 313.2L31.0 313.2L31.7 313.1L32.4 313.1L33.1 313.0L33.8 313.0L34.5 313.0L35.2 312.9L35.9 312.9L36.6 312.8L37.3 312.8L38.0 312.7L38.7 312.7L39.4 312.6L40.1 312.6L40.8 312.5L41.5 312.5L42.2 312.5L42.9 312.4L43.6 312.4L44.3 312.3L45.0 312.3L45.7 312.2L46.4 312.2L47.1 312.1L47.8 312.1L48.5 312.0L49.2 312.0L49.9 312.0L50.6 311.9L51.3 311.9L52.0 311.8L52.7 311.8L53.4 311.7L54.1 311.7L54.8 311.6L55.5 311.6L56.2 311.5L56.9 311.5L57.6 311.5L58.3 311.4L59.0 311.4L59.7 311.3L60.4 311.3L61.1 311.2L61.8 311.2L62.5 311.1L63.2 311.1L63.9 311.0L64.6 311.0L65.3 311.0L66.0 310.9L66.7 310.9L67.4 310.8L68.1 310.8L68.8 310.7L69.5 310.7L70.2 310.6L70.9 310.6L71.6 310.5L72.3 310.5L73.0 310.5L73.7 310.4L74.4 310.4L75.1 310.3L75.8 310.3L76.5 310.2L77.2 310.2L77.9 310.1L78.6 310.1L79.3 310.0L80.0 310.0L80.7 310.1L81.4 310.1L82.1 310.1L82.8 310.2L83.5 310.2L84.2 310.3L84.9 310.4L85.6 310.4L86.3 310.4L87.0 310.5L87.7 310.6L88.4 310.6L89.1 310.6L89.8 310.7L90.5 310.8L91.2 310.8L91.9 310.9L92.6 310.9L93.3 310.9L94.0 311.0L94.7 311.1L95.4 311.1L96.1 311.1L96.8 311.2L97.5 311.2L98.2 311.3L98.9 311.4L99.6 311.4L100.3 311.4L101.0 311.5L101.7 311.6L102.4 311.6L103.1 311.6L103.8 311.7L104.5 311.8L105.2 311.8L105.9 311.9L106.6 311.9L107.3 311.9L108.0 312.0L108.7 312.1L109.4 312.1L110.1 312.1L110.8 312.2L111.5 312.2L112.2 312.3L112.9 312.4L113.6 312.4L114.3 312.4L115.0 312.5L115.7 312.6L116.4 312.6L117.1 312.6L117.8 312.7L118.5 312.8L119.2 312.8L119.9 312.9L120.6 312.9L121.3 312.9L122.0 313.0L122.7 313.1L123.4 313.1L124.1 313.1L124.8 313.2L125.5 313.2L126.2 313.3L126.9 313.4L127.6 313.4L128.3 313.4L129.0 313.5L129.7 313.6L130.4 313.6L131.1 313.6L131.8 313.7L132.5 313.8L133.2 313.8L133.9 313.9L134.6 313.9L135.3 313.9L136.0 314.0L136.7 316.4L137.4 318.8L138.1 321.2L138.8 323.6L139.5 326.0L140.2 328.4L140.9 330.8L141.6 333.2L142.3 335.6L143.0 338.0L143.7 339.2L144.4 340.4L145.1 341.6L145.8 342.8L146.5 344.0L147.2 345.2L147.9 346.4L148.6 347.6L149.3 348.8L150.0 350.0"/><path class="ax" d="M80.0 306.0L80.0 286.0"/><text x="80.0" y="368.0" text-anchor="middle" class="sm">envelope</text><path d="M89 277H162V392" class="ax"/><path class="ax" d="M240.0 96.0L240.0 122.0"/><text x="244.0" y="116.0" text-anchor="start" class="sm">group 2</text><rect x="170" y="122" width="140" height="52" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M182.9 172V151.1"/><path style="stroke-width:3;stroke:currentColor" d="M190.0 172V128.0"/><path class="ax" d="M240.0 174.0L240.0 188.0"/><rect x="170" y="188" width="140" height="52" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path class="sig" d="M170.0 214.0L170.9 211.7L171.8 209.4L172.6 207.2L173.5 205.0L174.4 203.0L175.2 201.1L176.1 199.3L177.0 197.8L177.9 196.4L178.8 195.2L179.6 194.3L180.5 193.5L181.4 193.1L182.2 192.8L183.1 192.8L184.0 193.1L184.9 193.6L185.8 194.3L186.6 195.2L187.5 196.4L188.4 197.7L189.2 199.2L190.1 200.9L191.0 202.7L191.9 204.6L192.8 206.5L193.6 208.6L194.5 210.6L195.4 212.7L196.2 214.7L197.1 216.7L198.0 218.6L198.9 220.4L199.8 222.1L200.6 223.7L201.5 225.1L202.4 226.4L203.2 227.4L204.1 228.3L205.0 228.9L205.9 229.4L206.8 229.6L207.6 229.7L208.5 229.5L209.4 229.1L210.2 228.6L211.1 227.8L212.0 226.9L212.9 225.9L213.8 224.7L214.6 223.4L215.5 222.1L216.4 220.6L217.2 219.1L218.1 217.6L219.0 216.1L219.9 214.6L220.8 213.2L221.6 211.8L222.5 210.5L223.4 209.3L224.2 208.3L225.1 207.3L226.0 206.5L226.9 205.9L227.8 205.4L228.6 205.1L229.5 205.0L230.4 205.0L231.2 205.2L232.1 205.6L233.0 206.1L233.9 206.7L234.8 207.5L235.6 208.4L236.5 209.4L237.4 210.5L238.2 211.6L239.1 212.8L240.0 214.0L240.9 215.2L241.8 216.4L242.6 217.5L243.5 218.6L244.4 219.6L245.2 220.5L246.1 221.3L247.0 221.9L247.9 222.4L248.8 222.8L249.6 223.0L250.5 223.0L251.4 222.9L252.2 222.6L253.1 222.1L254.0 221.5L254.9 220.7L255.8 219.7L256.6 218.7L257.5 217.5L258.4 216.2L259.2 214.8L260.1 213.4L261.0 211.9L261.9 210.4L262.8 208.9L263.6 207.4L264.5 205.9L265.4 204.6L266.2 203.3L267.1 202.1L268.0 201.1L268.9 200.2L269.8 199.4L270.6 198.9L271.5 198.5L272.4 198.3L273.2 198.4L274.1 198.6L275.0 199.1L275.9 199.7L276.8 200.6L277.6 201.6L278.5 202.9L279.4 204.3L280.2 205.9L281.1 207.6L282.0 209.4L282.9 211.3L283.8 213.3L284.6 215.3L285.5 217.4L286.4 219.4L287.2 221.5L288.1 223.4L289.0 225.3L289.9 227.1L290.8 228.8L291.6 230.3L292.5 231.6L293.4 232.8L294.2 233.7L295.1 234.4L296.0 234.9L296.9 235.2L297.8 235.2L298.6 234.9L299.5 234.5L300.4 233.7L301.2 232.8L302.1 231.6L303.0 230.2L303.9 228.7L304.8 226.9L305.6 225.0L306.5 223.0L307.4 220.8L308.2 218.6L309.1 216.3L310.0 214.0"/><path class="ax" d="M240.0 240.0L240.0 268.0"/><circle cx="240" cy="277" r="9" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><text x="240.0" y="282.0" text-anchor="middle" class="">×</text><rect x="170" y="306" width="140" height="46" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path class="sig" d="M170.0 350.0L170.7 349.7L171.4 348.9L172.1 347.5L172.8 345.6L173.5 343.1L174.2 340.0L174.9 337.2L175.6 334.0L176.3 330.4L177.0 326.5L177.7 322.2L178.4 317.6L179.1 317.5L179.8 317.4L180.5 317.4L181.2 317.3L181.9 317.2L182.6 317.1L183.3 317.0L184.0 316.9L184.7 316.9L185.4 316.8L186.1 316.7L186.8 316.6L187.5 316.5L188.2 316.4L188.9 316.4L189.6 316.3L190.3 316.2L191.0 316.1L191.7 316.0L192.4 315.9L193.1 315.9L193.8 315.8L194.5 315.7L195.2 315.6L195.9 315.5L196.6 315.4L197.3 315.4L198.0 315.3L198.7 315.2L199.4 315.1L200.1 315.0L200.8 314.9L201.5 314.8L202.2 314.8L202.9 314.7L203.6 314.6L204.3 314.5L205.0 314.4L205.7 314.3L206.4 314.2L207.1 314.2L207.8 314.1L208.5 314.0L209.2 313.9L209.9 313.8L210.6 313.7L211.3 313.6L212.0 313.6L212.7 313.5L213.4 313.4L214.1 313.3L214.8 313.2L215.5 313.1L216.2 313.0L216.9 312.9L217.6 312.9L218.3 312.8L219.0 312.7L219.7 312.6L220.4 312.5L221.1 312.4L221.8 312.3L222.5 312.2L223.2 312.2L223.9 312.1L224.6 312.0L225.3 311.9L226.0 311.8L226.7 311.7L227.4 311.6L228.1 311.5L228.8 311.4L229.5 311.4L230.2 311.3L230.9 311.2L231.6 311.1L232.3 311.0L233.0 310.9L233.7 310.8L234.4 310.7L235.1 310.6L235.8 310.5L236.5 310.5L237.2 310.4L237.9 310.3L238.6 310.2L239.3 310.1L240.0 310.0L240.7 310.1L241.4 310.2L242.1 310.3L242.8 310.4L243.5 310.5L244.2 310.6L244.9 310.7L245.6 310.8L246.3 310.9L247.0 311.0L247.7 311.1L248.4 311.2L249.1 311.3L249.8 311.4L250.5 311.5L251.2 311.6L251.9 311.7L252.6 311.8L253.3 311.9L254.0 312.0L254.7 312.1L255.4 312.2L256.1 312.3L256.8 312.4L257.5 312.5L258.2 312.6L258.9 312.7L259.6 312.8L260.3 312.8L261.0 312.9L261.7 313.0L262.4 313.1L263.1 313.2L263.8 313.3L264.5 313.4L265.2 313.5L265.9 313.6L266.6 313.7L267.3 313.8L268.0 313.9L268.7 314.0L269.4 314.1L270.1 314.2L270.8 314.3L271.5 314.4L272.2 314.5L272.9 314.6L273.6 314.7L274.3 314.7L275.0 314.8L275.7 314.9L276.4 315.0L277.1 315.1L277.8 315.2L278.5 315.3L279.2 315.4L279.9 315.5L280.6 315.6L281.3 315.7L282.0 315.8L282.7 315.9L283.4 316.0L284.1 316.1L284.8 316.1L285.5 316.2L286.2 316.3L286.9 316.4L287.6 316.5L288.3 316.6L289.0 316.7L289.7 316.8L290.4 316.9L291.1 317.0L291.8 317.1L292.5 317.1L293.2 317.2L293.9 317.3L294.6 317.4L295.3 317.5L296.0 317.6L296.7 321.8L297.4 325.7L298.1 329.3L298.8 332.6L299.5 335.6L300.2 338.3L300.9 340.8L301.6 342.9L302.3 344.8L303.0 346.4L303.7 347.1L304.4 347.7L305.1 348.2L305.8 348.7L306.5 349.1L307.2 349.4L307.9 349.7L308.6 349.9L309.3 350.0L310.0 350.0"/><path class="ax" d="M240.0 306.0L240.0 286.0"/><text x="240.0" y="368.0" text-anchor="middle" class="sm">envelope to the power 2</text><path d="M249 277H322V392" class="ax"/><path class="ax" d="M400.0 96.0L400.0 122.0"/><text x="404.0" y="116.0" text-anchor="start" class="sm">group 3</text><rect x="330" y="122" width="140" height="52" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M357.1 172V136.0"/><path style="stroke-width:3;stroke:currentColor" d="M364.3 172V156.5"/><path style="stroke-width:3;stroke:currentColor" d="M371.4 172V159.9"/><path style="stroke-width:3;stroke:currentColor" d="M378.6 172V167.3"/><path class="ax" d="M400.0 174.0L400.0 188.0"/><rect x="330" y="188" width="140" height="52" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path class="sig" d="M330.0 214.0L330.9 209.9L331.8 205.9L332.6 202.3L333.5 199.2L334.4 196.6L335.2 194.6L336.1 193.5L337.0 193.0L337.9 193.4L338.8 194.5L339.6 196.2L340.5 198.5L341.4 201.2L342.2 204.3L343.1 207.6L344.0 210.9L344.9 214.2L345.8 217.3L346.6 220.1L347.5 222.5L348.4 224.5L349.2 226.0L350.1 227.1L351.0 227.6L351.9 227.7L352.8 227.4L353.6 226.8L354.5 225.9L355.4 224.7L356.2 223.4L357.1 221.9L358.0 220.5L358.9 219.0L359.8 217.5L360.6 216.1L361.5 214.8L362.4 213.6L363.2 212.5L364.1 211.5L365.0 210.5L365.9 209.7L366.8 208.9L367.6 208.1L368.5 207.5L369.4 206.9L370.2 206.4L371.1 206.0L372.0 205.8L372.9 205.6L373.8 205.6L374.6 205.8L375.5 206.2L376.4 206.7L377.2 207.4L378.1 208.3L379.0 209.4L379.9 210.6L380.8 211.9L381.6 213.3L382.5 214.7L383.4 216.1L384.2 217.5L385.1 218.8L386.0 220.0L386.9 221.0L387.8 221.9L388.6 222.5L389.5 223.0L390.4 223.2L391.2 223.2L392.1 222.9L393.0 222.5L393.9 221.9L394.8 221.1L395.6 220.2L396.5 219.1L397.4 217.9L398.2 216.6L399.1 215.3L400.0 214.0L400.9 212.7L401.8 211.4L402.6 210.1L403.5 208.9L404.4 207.8L405.2 206.9L406.1 206.1L407.0 205.5L407.9 205.1L408.8 204.8L409.6 204.8L410.5 205.0L411.4 205.5L412.2 206.1L413.1 207.0L414.0 208.0L414.9 209.2L415.8 210.5L416.6 211.9L417.5 213.3L418.4 214.7L419.2 216.1L420.1 217.4L421.0 218.6L421.9 219.7L422.8 220.6L423.6 221.3L424.5 221.8L425.4 222.2L426.2 222.4L427.1 222.4L428.0 222.2L428.9 222.0L429.8 221.6L430.6 221.1L431.5 220.5L432.4 219.9L433.2 219.1L434.1 218.3L435.0 217.5L435.9 216.5L436.8 215.5L437.6 214.4L438.5 213.2L439.4 211.9L440.2 210.5L441.1 209.0L442.0 207.5L442.9 206.1L443.8 204.6L444.6 203.3L445.5 202.1L446.4 201.2L447.2 200.6L448.1 200.3L449.0 200.4L449.9 200.9L450.8 202.0L451.6 203.5L452.5 205.5L453.4 207.9L454.2 210.7L455.1 213.8L456.0 217.1L456.9 220.4L457.8 223.7L458.6 226.8L459.5 229.5L460.4 231.8L461.2 233.5L462.1 234.6L463.0 235.0L463.9 234.5L464.8 233.4L465.6 231.4L466.5 228.8L467.4 225.7L468.2 222.1L469.1 218.1L470.0 214.0"/><path class="ax" d="M400.0 240.0L400.0 268.0"/><circle cx="400" cy="277" r="9" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><text x="400.0" y="282.0" text-anchor="middle" class="">×</text><rect x="330" y="306" width="140" height="46" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path class="sig" d="M330.0 350.0L330.7 350.0L331.4 349.8L332.1 349.4L332.8 348.5L333.5 347.1L334.2 345.0L334.9 342.7L335.6 339.8L336.3 336.3L337.0 332.0L337.7 326.9L338.4 320.8L339.1 320.7L339.8 320.6L340.5 320.5L341.2 320.4L341.9 320.3L342.6 320.2L343.3 320.1L344.0 319.9L344.7 319.8L345.4 319.7L346.1 319.6L346.8 319.5L347.5 319.4L348.2 319.3L348.9 319.2L349.6 319.0L350.3 318.9L351.0 318.8L351.7 318.7L352.4 318.6L353.1 318.5L353.8 318.3L354.5 318.2L355.2 318.1L355.9 318.0L356.6 317.9L357.3 317.8L358.0 317.6L358.7 317.5L359.4 317.4L360.1 317.3L360.8 317.2L361.5 317.0L362.2 316.9L362.9 316.8L363.6 316.7L364.3 316.6L365.0 316.4L365.7 316.3L366.4 316.2L367.1 316.1L367.8 316.0L368.5 315.8L369.2 315.7L369.9 315.6L370.6 315.5L371.3 315.3L372.0 315.2L372.7 315.1L373.4 315.0L374.1 314.8L374.8 314.7L375.5 314.6L376.2 314.5L376.9 314.3L377.6 314.2L378.3 314.1L379.0 314.0L379.7 313.8L380.4 313.7L381.1 313.6L381.8 313.4L382.5 313.3L383.2 313.2L383.9 313.1L384.6 312.9L385.3 312.8L386.0 312.7L386.7 312.5L387.4 312.4L388.1 312.3L388.8 312.1L389.5 312.0L390.2 311.9L390.9 311.7L391.6 311.6L392.3 311.5L393.0 311.3L393.7 311.2L394.4 311.1L395.1 310.9L395.8 310.8L396.5 310.7L397.2 310.5L397.9 310.4L398.6 310.3L399.3 310.1L400.0 310.0L400.7 310.1L401.4 310.3L402.1 310.4L402.8 310.6L403.5 310.7L404.2 310.9L404.9 311.0L405.6 311.2L406.3 311.3L407.0 311.5L407.7 311.6L408.4 311.8L409.1 311.9L409.8 312.1L410.5 312.2L411.2 312.4L411.9 312.5L412.6 312.6L413.3 312.8L414.0 312.9L414.7 313.1L415.4 313.2L416.1 313.4L416.8 313.5L417.5 313.6L418.2 313.8L418.9 313.9L419.6 314.1L420.3 314.2L421.0 314.3L421.7 314.5L422.4 314.6L423.1 314.7L423.8 314.9L424.5 315.0L425.2 315.2L425.9 315.3L426.6 315.4L427.3 315.6L428.0 315.7L428.7 315.8L429.4 316.0L430.1 316.1L430.8 316.2L431.5 316.4L432.2 316.5L432.9 316.6L433.6 316.8L434.3 316.9L435.0 317.0L435.7 317.2L436.4 317.3L437.1 317.4L437.8 317.6L438.5 317.7L439.2 317.8L439.9 318.0L440.6 318.1L441.3 318.2L442.0 318.3L442.7 318.5L443.4 318.6L444.1 318.7L444.8 318.9L445.5 319.0L446.2 319.1L446.9 319.2L447.6 319.4L448.3 319.5L449.0 319.6L449.7 319.7L450.4 319.9L451.1 320.0L451.8 320.1L452.5 320.2L453.2 320.4L453.9 320.5L454.6 320.6L455.3 320.7L456.0 320.8L456.7 326.3L457.4 331.0L458.1 335.1L458.8 338.5L459.5 341.4L460.2 343.7L460.9 345.6L461.6 347.0L462.3 348.1L463.0 348.9L463.7 349.2L464.4 349.4L465.1 349.6L465.8 349.8L466.5 349.9L467.2 349.9L467.9 350.0L468.6 350.0L469.3 350.0L470.0 350.0"/><path class="ax" d="M400.0 306.0L400.0 286.0"/><text x="400.0" y="368.0" text-anchor="middle" class="sm">envelope to the power 3</text><path d="M409 277H482V392" class="ax"/><path class="ax" d="M560.0 96.0L560.0 122.0"/><text x="564.0" y="116.0" text-anchor="start" class="sm">group 4</text><rect x="490" y="122" width="140" height="52" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M545.7 172V165.7"/><path style="stroke-width:3;stroke:currentColor" d="M552.9 172V168.4"/><path style="stroke-width:3;stroke:currentColor" d="M560.0 172V169.6"/><path style="stroke-width:3;stroke:currentColor" d="M567.1 172V168.5"/><path style="stroke-width:3;stroke:currentColor" d="M574.3 172V169.9"/><path style="stroke-width:3;stroke:currentColor" d="M581.4 172V171.2"/><path style="stroke-width:3;stroke:currentColor" d="M588.6 172V171.4"/><path style="stroke-width:3;stroke:currentColor" d="M595.7 172V171.7"/><path style="stroke-width:3;stroke:currentColor" d="M602.9 172V171.8"/><path class="ax" d="M560.0 174.0L560.0 188.0"/><rect x="490" y="188" width="140" height="52" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path class="sig" d="M490.0 214.0L490.9 205.6L491.8 198.7L492.6 194.2L493.5 193.0L494.4 194.9L495.2 199.6L496.1 206.0L497.0 213.1L497.9 219.7L498.8 224.8L499.6 227.8L500.5 228.7L501.4 227.5L502.2 224.9L503.1 221.3L504.0 217.4L504.9 213.8L505.8 210.7L506.6 208.5L507.5 207.2L508.4 206.7L509.2 207.0L510.1 207.8L511.0 208.9L511.9 210.3L512.8 211.7L513.6 213.0L514.5 214.2L515.4 215.3L516.2 216.2L517.1 217.0L518.0 217.7L518.9 218.3L519.8 218.7L520.6 218.9L521.5 218.7L522.4 218.0L523.2 216.9L524.1 215.3L525.0 213.4L525.9 211.4L526.8 209.5L527.6 208.0L528.5 207.2L529.4 207.1L530.2 207.8L531.1 209.3L532.0 211.4L532.9 213.7L533.8 216.1L534.6 218.2L535.5 219.7L536.4 220.6L537.2 220.8L538.1 220.2L539.0 218.9L539.9 217.2L540.8 215.1L541.6 213.1L542.5 211.2L543.4 209.8L544.2 209.0L545.1 208.7L546.0 209.0L546.9 209.7L547.8 210.8L548.6 212.0L549.5 213.3L550.4 214.4L551.2 215.4L552.1 216.3L553.0 216.9L553.9 217.4L554.8 217.6L555.6 217.6L556.5 217.4L557.4 216.8L558.2 216.1L559.1 215.1L560.0 214.0L560.9 212.9L561.8 211.9L562.6 211.2L563.5 210.6L564.4 210.4L565.2 210.4L566.1 210.6L567.0 211.1L567.9 211.7L568.8 212.6L569.6 213.6L570.5 214.7L571.4 216.0L572.2 217.2L573.1 218.3L574.0 219.0L574.9 219.3L575.8 219.0L576.6 218.2L577.5 216.8L578.4 214.9L579.2 212.9L580.1 210.8L581.0 209.1L581.9 207.8L582.8 207.2L583.6 207.4L584.5 208.3L585.4 209.8L586.2 211.9L587.1 214.3L588.0 216.6L588.9 218.7L589.8 220.2L590.6 220.9L591.5 220.8L592.4 220.0L593.2 218.5L594.1 216.6L595.0 214.6L595.9 212.7L596.8 211.1L597.6 210.0L598.5 209.3L599.4 209.1L600.2 209.3L601.1 209.7L602.0 210.3L602.9 211.0L603.8 211.8L604.6 212.7L605.5 213.8L606.4 215.0L607.2 216.3L608.1 217.7L609.0 219.1L609.9 220.2L610.8 221.0L611.6 221.3L612.5 220.8L613.4 219.5L614.2 217.3L615.1 214.2L616.0 210.6L616.9 206.7L617.8 203.1L618.6 200.5L619.5 199.3L620.4 200.2L621.2 203.2L622.1 208.3L623.0 214.9L623.9 222.0L624.8 228.4L625.6 233.1L626.5 235.0L627.4 233.8L628.2 229.3L629.1 222.4L630.0 214.0"/><path class="ax" d="M560.0 240.0L560.0 268.0"/><circle cx="560" cy="277" r="9" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><text x="560.0" y="282.0" text-anchor="middle" class="">×</text><rect x="490" y="306" width="140" height="46" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path class="sig" d="M490.0 350.0L490.7 350.0L491.4 350.0L492.1 349.8L492.8 349.5L493.5 348.8L494.2 347.5L494.9 345.9L495.6 343.6L496.3 340.4L497.0 336.2L497.7 330.7L498.4 323.8L499.1 323.6L499.8 323.5L500.5 323.4L501.2 323.2L501.9 323.1L502.6 323.0L503.3 322.8L504.0 322.7L504.7 322.5L505.4 322.4L506.1 322.3L506.8 322.1L507.5 322.0L508.2 321.9L508.9 321.7L509.6 321.6L510.3 321.4L511.0 321.3L511.7 321.1L512.4 321.0L513.1 320.9L513.8 320.7L514.5 320.6L515.2 320.4L515.9 320.3L516.6 320.1L517.3 320.0L518.0 319.8L518.7 319.7L519.4 319.5L520.1 319.4L520.8 319.3L521.5 319.1L522.2 319.0L522.9 318.8L523.6 318.6L524.3 318.5L525.0 318.3L525.7 318.2L526.4 318.0L527.1 317.9L527.8 317.7L528.5 317.6L529.2 317.4L529.9 317.3L530.6 317.1L531.3 316.9L532.0 316.8L532.7 316.6L533.4 316.5L534.1 316.3L534.8 316.2L535.5 316.0L536.2 315.8L536.9 315.7L537.6 315.5L538.3 315.3L539.0 315.2L539.7 315.0L540.4 314.9L541.1 314.7L541.8 314.5L542.5 314.4L543.2 314.2L543.9 314.0L544.6 313.9L545.3 313.7L546.0 313.5L546.7 313.3L547.4 313.2L548.1 313.0L548.8 312.8L549.5 312.7L550.2 312.5L550.9 312.3L551.6 312.1L552.3 312.0L553.0 311.8L553.7 311.6L554.4 311.4L555.1 311.3L555.8 311.1L556.5 310.9L557.2 310.7L557.9 310.5L558.6 310.4L559.3 310.2L560.0 310.0L560.7 310.2L561.4 310.4L562.1 310.6L562.8 310.8L563.5 311.0L564.2 311.2L564.9 311.4L565.6 311.6L566.3 311.8L567.0 312.0L567.7 312.2L568.4 312.3L569.1 312.5L569.8 312.7L570.5 312.9L571.2 313.1L571.9 313.3L572.6 313.5L573.3 313.7L574.0 313.9L574.7 314.0L575.4 314.2L576.1 314.4L576.8 314.6L577.5 314.8L578.2 315.0L578.9 315.1L579.6 315.3L580.3 315.5L581.0 315.7L581.7 315.8L582.4 316.0L583.1 316.2L583.8 316.4L584.5 316.6L585.2 316.7L585.9 316.9L586.6 317.1L587.3 317.2L588.0 317.4L588.7 317.6L589.4 317.8L590.1 317.9L590.8 318.1L591.5 318.3L592.2 318.4L592.9 318.6L593.6 318.8L594.3 318.9L595.0 319.1L595.7 319.3L596.4 319.4L597.1 319.6L597.8 319.8L598.5 319.9L599.2 320.1L599.9 320.2L600.6 320.4L601.3 320.6L602.0 320.7L602.7 320.9L603.4 321.0L604.1 321.2L604.8 321.3L605.5 321.5L606.2 321.7L606.9 321.8L607.6 322.0L608.3 322.1L609.0 322.3L609.7 322.4L610.4 322.6L611.1 322.7L611.8 322.9L612.5 323.0L613.2 323.2L613.9 323.3L614.6 323.5L615.3 323.6L616.0 323.8L616.7 330.1L617.4 335.2L618.1 339.3L618.8 342.4L619.5 344.8L620.2 346.6L620.9 347.9L621.6 348.8L622.3 349.3L623.0 349.7L623.7 349.8L624.4 349.9L625.1 349.9L625.8 350.0L626.5 350.0L627.2 350.0L627.9 350.0L628.6 350.0L629.3 350.0L630.0 350.0"/><path class="ax" d="M560.0 306.0L560.0 286.0"/><text x="560.0" y="368.0" text-anchor="middle" class="sm">envelope to the power 4</text><path d="M569 277H642V392" class="ax"/><path class="ax" d="M162.0 392.0L642.0 392.0"/><circle cx="400" cy="410" r="9" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><text x="400.0" y="415.0" text-anchor="middle" class="">+</text><path class="ax" d="M400.0 392.0L400.0 401.0"/><path class="ax" d="M400.0 419.0L400.0 436.0"/><text x="410.0" y="436.0" text-anchor="start" class="sm">out</text></svg><figcaption><b>Figure 8.2.</b> Block diagram of the Horner-Ayers contiguous-group synthesis algorithm.</figcaption></figure>
+<p>We find a single representative steady-state spectrum from the original tone and then break it into disjoint groups of harmonics. How do we decide which steady-state spectrum is most representative? One method is picking the brightest spectrum. Another method is picking the least bright spectrum. Unfortunately, either method can select an unrepresentative spectrum if the original tone is unusually bright or dark at times.</p>
+<p>A more successful strategy is picking a spectrum with average brightness to ensure that we do not get an extreme solution. Optimization is also possible, although we have found the average brightness solution to be similar and to require much less computation. We can intuitively imagine the amplitude envelopes for these contiguous groups as equalization levels for the different frequency bands. We could use least squares to construct envelopes that would best match the original tone (Cheung and Horner 1996).</p>
+<p>This assumes, however, that the original tone has the articulation we want in resynthesis. For wind instruments, articulation seems to vary more owing to musical context than from instrument to instrument. After looking at dozens of sustained tones, we devised the prototype amplitude envelope shown as <em>ampEnv1</em> in figure 8.3.</p>
+<figure><svg viewBox="0 0 640 196" width="640" role="img" aria-label="The envelope and its powers" class="th"><path class="sig" d="M40.0 186.0L41.6 176.6L43.2 167.1L44.8 157.7L46.4 148.2L48.0 138.8L49.6 129.3L51.2 119.9L52.8 110.4L54.4 101.0L56.0 93.4L57.6 85.9L59.2 78.3L60.8 70.8L62.4 63.2L64.0 55.7L65.6 48.1L67.2 40.6L68.8 33.0L70.4 32.9L72.0 32.7L73.6 32.6L75.2 32.5L76.8 32.4L78.4 32.2L80.0 32.1L81.6 32.0L83.2 31.8L84.8 31.7L86.4 31.6L88.0 31.5L89.6 31.3L91.2 31.2L92.8 31.1L94.4 30.9L96.0 30.8L97.6 30.7L99.2 30.6L100.8 30.4L102.4 30.3L104.0 30.2L105.6 30.0L107.2 29.9L108.8 29.8L110.4 29.7L112.0 29.5L113.6 29.4L115.2 29.3L116.8 29.1L118.4 29.0L120.0 28.9L121.6 28.7L123.2 28.6L124.8 28.5L126.4 28.4L128.0 28.2L129.6 28.1L131.2 28.0L132.8 27.8L134.4 27.7L136.0 27.6L137.6 27.5L139.2 27.3L140.8 27.2L142.4 27.1L144.0 26.9L145.6 26.8L147.2 26.7L148.8 26.6L150.4 26.4L152.0 26.3L153.6 26.2L155.2 26.0L156.8 25.9L158.4 25.8L160.0 25.7L161.6 25.5L163.2 25.4L164.8 25.3L166.4 25.1L168.0 25.0L169.6 24.9L171.2 24.8L172.8 24.6L174.4 24.5L176.0 24.4L177.6 24.2L179.2 24.1L180.8 24.0L182.4 23.9L184.0 23.7L185.6 23.6L187.2 23.5L188.8 23.3L190.4 23.2L192.0 23.1L193.6 23.0L195.2 22.8L196.8 22.7L198.4 22.6L200.0 22.4L201.6 22.3L203.2 22.2L204.8 22.1L206.4 21.9L208.0 21.8L209.6 21.7L211.2 21.5L212.8 21.4L214.4 21.3L216.0 21.2L217.6 21.0L219.2 20.9L220.8 20.8L222.4 20.6L224.0 20.5L225.6 20.4L227.2 20.3L228.8 20.1L230.4 20.0L232.0 19.9L233.6 19.7L235.2 19.6L236.8 19.5L238.4 19.3L240.0 19.2L241.6 19.1L243.2 19.0L244.8 18.8L246.4 18.7L248.0 18.6L249.6 18.4L251.2 18.3L252.8 18.2L254.4 18.1L256.0 17.9L257.6 17.8L259.2 17.7L260.8 17.5L262.4 17.4L264.0 17.3L265.6 17.2L267.2 17.0L268.8 16.9L270.4 16.8L272.0 16.6L273.6 16.5L275.2 16.4L276.8 16.3L278.4 16.1L280.0 16.0L281.6 16.1L283.2 16.3L284.8 16.4L286.4 16.6L288.0 16.7L289.6 16.9L291.2 17.0L292.8 17.1L294.4 17.3L296.0 17.4L297.6 17.6L299.2 17.7L300.8 17.8L302.4 18.0L304.0 18.1L305.6 18.3L307.2 18.4L308.8 18.6L310.4 18.7L312.0 18.8L313.6 19.0L315.2 19.1L316.8 19.3L318.4 19.4L320.0 19.5L321.6 19.7L323.2 19.8L324.8 20.0L326.4 20.1L328.0 20.3L329.6 20.4L331.2 20.5L332.8 20.7L334.4 20.8L336.0 21.0L337.6 21.1L339.2 21.2L340.8 21.4L342.4 21.5L344.0 21.7L345.6 21.8L347.2 22.0L348.8 22.1L350.4 22.2L352.0 22.4L353.6 22.5L355.2 22.7L356.8 22.8L358.4 22.9L360.0 23.1L361.6 23.2L363.2 23.4L364.8 23.5L366.4 23.7L368.0 23.8L369.6 23.9L371.2 24.1L372.8 24.2L374.4 24.4L376.0 24.5L377.6 24.6L379.2 24.8L380.8 24.9L382.4 25.1L384.0 25.2L385.6 25.3L387.2 25.5L388.8 25.6L390.4 25.8L392.0 25.9L393.6 26.1L395.2 26.2L396.8 26.3L398.4 26.5L400.0 26.6L401.6 26.8L403.2 26.9L404.8 27.0L406.4 27.2L408.0 27.3L409.6 27.5L411.2 27.6L412.8 27.8L414.4 27.9L416.0 28.0L417.6 28.2L419.2 28.3L420.8 28.5L422.4 28.6L424.0 28.7L425.6 28.9L427.2 29.0L428.8 29.2L430.4 29.3L432.0 29.5L433.6 29.6L435.2 29.7L436.8 29.9L438.4 30.0L440.0 30.2L441.6 30.3L443.2 30.4L444.8 30.6L446.4 30.7L448.0 30.9L449.6 31.0L451.2 31.2L452.8 31.3L454.4 31.4L456.0 31.6L457.6 31.7L459.2 31.9L460.8 32.0L462.4 32.1L464.0 32.3L465.6 32.4L467.2 32.6L468.8 32.7L470.4 32.9L472.0 33.0L473.6 39.8L475.2 46.6L476.8 53.4L478.4 60.2L480.0 67.0L481.6 73.8L483.2 80.6L484.8 87.4L486.4 94.2L488.0 101.0L489.6 107.8L491.2 114.6L492.8 121.4L494.4 128.2L496.0 135.0L497.6 138.4L499.2 141.8L500.8 145.2L502.4 148.6L504.0 152.0L505.6 155.4L507.2 158.8L508.8 162.2L510.4 165.6L512.0 169.0L513.6 172.4L515.2 175.8L516.8 179.2L518.4 182.6L520.0 186.0"/><text x="530.0" y="29.0" text-anchor="start" class="sm">ampEnv1</text><path class="da" d="M472.0 33.0L526.0 25.0"/><path class="sig" d="M40.0 186.0L41.6 185.5L43.2 183.9L44.8 181.3L46.4 177.6L48.0 172.9L49.6 167.1L51.2 160.3L52.8 152.4L54.4 143.5L56.0 135.6L57.6 127.0L59.2 117.8L60.8 107.9L62.4 97.3L64.0 86.1L65.6 74.2L67.2 61.6L68.8 48.3L70.4 48.1L72.0 47.8L73.6 47.6L75.2 47.4L76.8 47.1L78.4 46.9L80.0 46.7L81.6 46.4L83.2 46.2L84.8 46.0L86.4 45.7L88.0 45.5L89.6 45.3L91.2 45.0L92.8 44.8L94.4 44.6L96.0 44.3L97.6 44.1L99.2 43.9L100.8 43.6L102.4 43.4L104.0 43.2L105.6 42.9L107.2 42.7L108.8 42.4L110.4 42.2L112.0 42.0L113.6 41.7L115.2 41.5L116.8 41.3L118.4 41.0L120.0 40.8L121.6 40.5L123.2 40.3L124.8 40.1L126.4 39.8L128.0 39.6L129.6 39.4L131.2 39.1L132.8 38.9L134.4 38.6L136.0 38.4L137.6 38.2L139.2 37.9L140.8 37.7L142.4 37.4L144.0 37.2L145.6 36.9L147.2 36.7L148.8 36.5L150.4 36.2L152.0 36.0L153.6 35.7L155.2 35.5L156.8 35.3L158.4 35.0L160.0 34.8L161.6 34.5L163.2 34.3L164.8 34.0L166.4 33.8L168.0 33.6L169.6 33.3L171.2 33.1L172.8 32.8L174.4 32.6L176.0 32.3L177.6 32.1L179.2 31.8L180.8 31.6L182.4 31.3L184.0 31.1L185.6 30.9L187.2 30.6L188.8 30.4L190.4 30.1L192.0 29.9L193.6 29.6L195.2 29.4L196.8 29.1L198.4 28.9L200.0 28.6L201.6 28.4L203.2 28.1L204.8 27.9L206.4 27.6L208.0 27.4L209.6 27.1L211.2 26.9L212.8 26.6L214.4 26.4L216.0 26.1L217.6 25.9L219.2 25.6L220.8 25.4L222.4 25.1L224.0 24.9L225.6 24.6L227.2 24.4L228.8 24.1L230.4 23.9L232.0 23.6L233.6 23.4L235.2 23.1L236.8 22.9L238.4 22.6L240.0 22.4L241.6 22.1L243.2 21.9L244.8 21.6L246.4 21.4L248.0 21.1L249.6 20.9L251.2 20.6L252.8 20.4L254.4 20.1L256.0 19.8L257.6 19.6L259.2 19.3L260.8 19.1L262.4 18.8L264.0 18.6L265.6 18.3L267.2 18.1L268.8 17.8L270.4 17.5L272.0 17.3L273.6 17.0L275.2 16.8L276.8 16.5L278.4 16.3L280.0 16.0L281.6 16.3L283.2 16.6L284.8 16.8L286.4 17.1L288.0 17.4L289.6 17.7L291.2 18.0L292.8 18.3L294.4 18.5L296.0 18.8L297.6 19.1L299.2 19.4L300.8 19.7L302.4 19.9L304.0 20.2L305.6 20.5L307.2 20.8L308.8 21.1L310.4 21.3L312.0 21.6L313.6 21.9L315.2 22.2L316.8 22.5L318.4 22.7L320.0 23.0L321.6 23.3L323.2 23.6L324.8 23.8L326.4 24.1L328.0 24.4L329.6 24.7L331.2 24.9L332.8 25.2L334.4 25.5L336.0 25.8L337.6 26.0L339.2 26.3L340.8 26.6L342.4 26.9L344.0 27.1L345.6 27.4L347.2 27.7L348.8 28.0L350.4 28.2L352.0 28.5L353.6 28.8L355.2 29.1L356.8 29.3L358.4 29.6L360.0 29.9L361.6 30.1L363.2 30.4L364.8 30.7L366.4 31.0L368.0 31.2L369.6 31.5L371.2 31.8L372.8 32.0L374.4 32.3L376.0 32.6L377.6 32.8L379.2 33.1L380.8 33.4L382.4 33.6L384.0 33.9L385.6 34.2L387.2 34.5L388.8 34.7L390.4 35.0L392.0 35.3L393.6 35.5L395.2 35.8L396.8 36.1L398.4 36.3L400.0 36.6L401.6 36.9L403.2 37.1L404.8 37.4L406.4 37.6L408.0 37.9L409.6 38.2L411.2 38.4L412.8 38.7L414.4 39.0L416.0 39.2L417.6 39.5L419.2 39.8L420.8 40.0L422.4 40.3L424.0 40.5L425.6 40.8L427.2 41.1L428.8 41.3L430.4 41.6L432.0 41.9L433.6 42.1L435.2 42.4L436.8 42.6L438.4 42.9L440.0 43.2L441.6 43.4L443.2 43.7L444.8 43.9L446.4 44.2L448.0 44.4L449.6 44.7L451.2 45.0L452.8 45.2L454.4 45.5L456.0 45.7L457.6 46.0L459.2 46.3L460.8 46.5L462.4 46.8L464.0 47.0L465.6 47.3L467.2 47.5L468.8 47.8L470.4 48.0L472.0 48.3L473.6 60.3L475.2 71.7L476.8 82.6L478.4 92.9L480.0 102.7L481.6 111.9L483.2 120.7L484.8 128.8L486.4 136.4L488.0 143.5L489.6 150.0L491.2 156.0L492.8 161.5L494.4 166.3L496.0 170.7L497.6 172.7L499.2 174.5L500.8 176.2L502.4 177.8L504.0 179.2L505.6 180.5L507.2 181.6L508.8 182.7L510.4 183.6L512.0 184.3L513.6 184.9L515.2 185.4L516.8 185.7L518.4 185.9L520.0 186.0"/><text x="530.0" y="50.3" text-anchor="start" class="sm">its square</text><path class="da" d="M472.0 48.3L526.0 46.3"/><path class="sig" d="M40.0 186.0L41.6 186.0L43.2 185.8L44.8 185.2L46.4 184.1L48.0 182.4L49.6 179.7L51.2 176.0L52.8 171.1L54.4 164.8L56.0 158.6L57.6 151.3L59.2 142.8L60.8 133.1L62.4 122.0L64.0 109.4L65.6 95.3L67.2 79.5L68.8 62.1L70.4 61.8L72.0 61.4L73.6 61.1L75.2 60.8L76.8 60.5L78.4 60.2L80.0 59.9L81.6 59.5L83.2 59.2L84.8 58.9L86.4 58.6L88.0 58.3L89.6 58.0L91.2 57.6L92.8 57.3L94.4 57.0L96.0 56.7L97.6 56.4L99.2 56.0L100.8 55.7L102.4 55.4L104.0 55.1L105.6 54.7L107.2 54.4L108.8 54.1L110.4 53.8L112.0 53.4L113.6 53.1L115.2 52.8L116.8 52.4L118.4 52.1L120.0 51.8L121.6 51.5L123.2 51.1L124.8 50.8L126.4 50.5L128.0 50.1L129.6 49.8L131.2 49.5L132.8 49.1L134.4 48.8L136.0 48.5L137.6 48.1L139.2 47.8L140.8 47.4L142.4 47.1L144.0 46.8L145.6 46.4L147.2 46.1L148.8 45.8L150.4 45.4L152.0 45.1L153.6 44.7L155.2 44.4L156.8 44.0L158.4 43.7L160.0 43.4L161.6 43.0L163.2 42.7L164.8 42.3L166.4 42.0L168.0 41.6L169.6 41.3L171.2 40.9L172.8 40.6L174.4 40.2L176.0 39.9L177.6 39.5L179.2 39.2L180.8 38.8L182.4 38.5L184.0 38.1L185.6 37.8L187.2 37.4L188.8 37.1L190.4 36.7L192.0 36.4L193.6 36.0L195.2 35.7L196.8 35.3L198.4 35.0L200.0 34.6L201.6 34.2L203.2 33.9L204.8 33.5L206.4 33.2L208.0 32.8L209.6 32.4L211.2 32.1L212.8 31.7L214.4 31.4L216.0 31.0L217.6 30.6L219.2 30.3L220.8 29.9L222.4 29.5L224.0 29.2L225.6 28.8L227.2 28.4L228.8 28.1L230.4 27.7L232.0 27.3L233.6 27.0L235.2 26.6L236.8 26.2L238.4 25.8L240.0 25.5L241.6 25.1L243.2 24.7L244.8 24.4L246.4 24.0L248.0 23.6L249.6 23.2L251.2 22.9L252.8 22.5L254.4 22.1L256.0 21.7L257.6 21.4L259.2 21.0L260.8 20.6L262.4 20.2L264.0 19.8L265.6 19.5L267.2 19.1L268.8 18.7L270.4 18.3L272.0 17.9L273.6 17.5L275.2 17.2L276.8 16.8L278.4 16.4L280.0 16.0L281.6 16.4L283.2 16.8L284.8 17.3L286.4 17.7L288.0 18.1L289.6 18.5L291.2 19.0L292.8 19.4L294.4 19.8L296.0 20.2L297.6 20.6L299.2 21.0L300.8 21.5L302.4 21.9L304.0 22.3L305.6 22.7L307.2 23.1L308.8 23.5L310.4 23.9L312.0 24.4L313.6 24.8L315.2 25.2L316.8 25.6L318.4 26.0L320.0 26.4L321.6 26.8L323.2 27.2L324.8 27.6L326.4 28.0L328.0 28.4L329.6 28.8L331.2 29.2L332.8 29.6L334.4 30.0L336.0 30.4L337.6 30.8L339.2 31.2L340.8 31.6L342.4 32.0L344.0 32.4L345.6 32.8L347.2 33.2L348.8 33.6L350.4 34.0L352.0 34.4L353.6 34.8L355.2 35.2L356.8 35.6L358.4 36.0L360.0 36.4L361.6 36.8L363.2 37.2L364.8 37.5L366.4 37.9L368.0 38.3L369.6 38.7L371.2 39.1L372.8 39.5L374.4 39.9L376.0 40.2L377.6 40.6L379.2 41.0L380.8 41.4L382.4 41.8L384.0 42.2L385.6 42.5L387.2 42.9L388.8 43.3L390.4 43.7L392.0 44.0L393.6 44.4L395.2 44.8L396.8 45.2L398.4 45.6L400.0 45.9L401.6 46.3L403.2 46.7L404.8 47.0L406.4 47.4L408.0 47.8L409.6 48.2L411.2 48.5L412.8 48.9L414.4 49.3L416.0 49.6L417.6 50.0L419.2 50.4L420.8 50.7L422.4 51.1L424.0 51.5L425.6 51.8L427.2 52.2L428.8 52.5L430.4 52.9L432.0 53.3L433.6 53.6L435.2 54.0L436.8 54.3L438.4 54.7L440.0 55.1L441.6 55.4L443.2 55.8L444.8 56.1L446.4 56.5L448.0 56.8L449.6 57.2L451.2 57.5L452.8 57.9L454.4 58.2L456.0 58.6L457.6 58.9L459.2 59.3L460.8 59.6L462.4 60.0L464.0 60.3L465.6 60.7L467.2 61.0L468.8 61.4L470.4 61.7L472.0 62.1L473.6 77.9L475.2 92.3L476.8 105.3L478.4 117.1L480.0 127.7L481.6 137.1L483.2 145.5L484.8 152.8L486.4 159.2L488.0 164.8L489.6 169.5L491.2 173.4L492.8 176.7L494.4 179.3L496.0 181.4L497.6 182.3L499.2 183.0L500.8 183.6L502.4 184.2L504.0 184.6L505.6 185.0L507.2 185.3L508.8 185.5L510.4 185.7L512.0 185.8L513.6 185.9L515.2 186.0L516.8 186.0L518.4 186.0L520.0 186.0"/><text x="530.0" y="70.1" text-anchor="start" class="sm">its cube</text><path class="da" d="M472.0 62.1L526.0 66.1"/><path class="sig" d="M40.0 186.0L41.6 186.0L43.2 186.0L44.8 185.9L46.4 185.6L48.0 185.0L49.6 183.9L51.2 182.1L52.8 179.4L54.4 175.4L56.0 171.1L57.6 165.6L59.2 158.6L60.8 150.1L62.4 139.7L64.0 127.3L65.6 112.4L67.2 94.9L68.8 74.5L70.4 74.1L72.0 73.7L73.6 73.3L75.2 73.0L76.8 72.6L78.4 72.2L80.0 71.8L81.6 71.4L83.2 71.0L84.8 70.7L86.4 70.3L88.0 69.9L89.6 69.5L91.2 69.1L92.8 68.7L94.4 68.3L96.0 67.9L97.6 67.5L99.2 67.2L100.8 66.8L102.4 66.4L104.0 66.0L105.6 65.6L107.2 65.2L108.8 64.8L110.4 64.4L112.0 64.0L113.6 63.6L115.2 63.2L116.8 62.8L118.4 62.4L120.0 62.0L121.6 61.5L123.2 61.1L124.8 60.7L126.4 60.3L128.0 59.9L129.6 59.5L131.2 59.1L132.8 58.7L134.4 58.3L136.0 57.8L137.6 57.4L139.2 57.0L140.8 56.6L142.4 56.2L144.0 55.7L145.6 55.3L147.2 54.9L148.8 54.5L150.4 54.0L152.0 53.6L153.6 53.2L155.2 52.8L156.8 52.3L158.4 51.9L160.0 51.5L161.6 51.0L163.2 50.6L164.8 50.2L166.4 49.7L168.0 49.3L169.6 48.9L171.2 48.4L172.8 48.0L174.4 47.5L176.0 47.1L177.6 46.6L179.2 46.2L180.8 45.8L182.4 45.3L184.0 44.9L185.6 44.4L187.2 44.0L188.8 43.5L190.4 43.1L192.0 42.6L193.6 42.2L195.2 41.7L196.8 41.2L198.4 40.8L200.0 40.3L201.6 39.9L203.2 39.4L204.8 38.9L206.4 38.5L208.0 38.0L209.6 37.6L211.2 37.1L212.8 36.6L214.4 36.2L216.0 35.7L217.6 35.2L219.2 34.7L220.8 34.3L222.4 33.8L224.0 33.3L225.6 32.8L227.2 32.4L228.8 31.9L230.4 31.4L232.0 30.9L233.6 30.5L235.2 30.0L236.8 29.5L238.4 29.0L240.0 28.5L241.6 28.0L243.2 27.5L244.8 27.1L246.4 26.6L248.0 26.1L249.6 25.6L251.2 25.1L252.8 24.6L254.4 24.1L256.0 23.6L257.6 23.1L259.2 22.6L260.8 22.1L262.4 21.6L264.0 21.1L265.6 20.6L267.2 20.1L268.8 19.6L270.4 19.1L272.0 18.6L273.6 18.1L275.2 17.5L276.8 17.0L278.4 16.5L280.0 16.0L281.6 16.6L283.2 17.1L284.8 17.7L286.4 18.3L288.0 18.8L289.6 19.4L291.2 19.9L292.8 20.5L294.4 21.0L296.0 21.6L297.6 22.1L299.2 22.7L300.8 23.2L302.4 23.8L304.0 24.3L305.6 24.9L307.2 25.4L308.8 26.0L310.4 26.5L312.0 27.1L313.6 27.6L315.2 28.1L316.8 28.7L318.4 29.2L320.0 29.7L321.6 30.3L323.2 30.8L324.8 31.3L326.4 31.8L328.0 32.4L329.6 32.9L331.2 33.4L332.8 33.9L334.4 34.5L336.0 35.0L337.6 35.5L339.2 36.0L340.8 36.5L342.4 37.0L344.0 37.6L345.6 38.1L347.2 38.6L348.8 39.1L350.4 39.6L352.0 40.1L353.6 40.6L355.2 41.1L356.8 41.6L358.4 42.1L360.0 42.6L361.6 43.1L363.2 43.6L364.8 44.1L366.4 44.6L368.0 45.1L369.6 45.6L371.2 46.1L372.8 46.6L374.4 47.0L376.0 47.5L377.6 48.0L379.2 48.5L380.8 49.0L382.4 49.5L384.0 49.9L385.6 50.4L387.2 50.9L388.8 51.4L390.4 51.9L392.0 52.3L393.6 52.8L395.2 53.3L396.8 53.7L398.4 54.2L400.0 54.7L401.6 55.1L403.2 55.6L404.8 56.1L406.4 56.5L408.0 57.0L409.6 57.5L411.2 57.9L412.8 58.4L414.4 58.8L416.0 59.3L417.6 59.7L419.2 60.2L420.8 60.6L422.4 61.1L424.0 61.5L425.6 62.0L427.2 62.4L428.8 62.9L430.4 63.3L432.0 63.8L433.6 64.2L435.2 64.7L436.8 65.1L438.4 65.5L440.0 66.0L441.6 66.4L443.2 66.8L444.8 67.3L446.4 67.7L448.0 68.1L449.6 68.6L451.2 69.0L452.8 69.4L454.4 69.8L456.0 70.3L457.6 70.7L459.2 71.1L460.8 71.5L462.4 72.0L464.0 72.4L465.6 72.8L467.2 73.2L468.8 73.6L470.4 74.0L472.0 74.5L473.6 93.0L475.2 109.1L476.8 123.1L478.4 135.0L480.0 145.2L481.6 153.7L483.2 160.9L484.8 166.8L486.4 171.5L488.0 175.4L489.6 178.4L491.2 180.7L492.8 182.5L494.4 183.7L496.0 184.6L497.6 185.0L499.2 185.2L500.8 185.4L502.4 185.6L504.0 185.7L505.6 185.8L507.2 185.9L508.8 185.9L510.4 186.0L512.0 186.0L513.6 186.0L515.2 186.0L516.8 186.0L518.4 186.0L520.0 186.0"/><text x="530.0" y="90.5" text-anchor="start" class="sm">its 4th power</text><path class="da" d="M472.0 74.5L526.0 86.5"/><path class="ax" d="M40.0 186.0L520.0 186.0"/><path class="ax" d="M40.0 16.0L40.0 186.0"/><text x="34.0" y="21.0" text-anchor="end" class="sm">1</text><text x="34.0" y="190.0" text-anchor="end" class="sm">0</text></svg><figcaption><b>Figure 8.3.</b> Exponentially related amplitude envelope set derived from prototype envelope <em>ampEnv1.</em></figcaption></figure>
+<p>We use this envelope for wavetable 1, which contains the fundamental. For the other groups, we use exponentially-related envelopes. For group 2, we square the prototype amplitude envelope, for group 3 we cube it and for group 4 we raise it to the fourth power.</p>
+<p>These relationships ensure that the tone gets brighter as it reaches the peak amplitude value and gradually gets darker during the decay. This approximation certainly loses some spectral nuances, but it guarantees a smooth spectral evolution with the brightness characteristic of acoustic wind instruments. Also, even though the group 1 amplitude envelope contains linear segments, the exponential relationship of the other groups makes the attack and decay exponential.</p>
+<p>So far we have only discussed how to match a single tone from an instrument. To represent spectral changes over the instrument’s pitch range, we use the same trick as most synthesizers by matching about two pitches from each octave. For unmatched pitches, we simply pick the nearest matched pitch and use its wavetables and amplitude envelopes with the desired fundamental frequency.</p>
+<figure><svg viewBox="0 0 650 240" width="650" role="img" aria-label="The spectrum of the horn in each of its eight ranges" class="th"><text x="30.0" y="19.0" text-anchor="start" class="sm">below 85</text><rect x="30" y="26" width="135" height="76" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M35.5 100V96.9"/><path style="stroke-width:3;stroke:currentColor" d="M42.4 100V80.4"/><path style="stroke-width:3;stroke:currentColor" d="M49.3 100V59.6"/><path style="stroke-width:3;stroke:currentColor" d="M56.2 100V32.0"/><path style="stroke-width:3;stroke:currentColor" d="M63.1 100V64.1"/><path style="stroke-width:3;stroke:currentColor" d="M69.9 100V88.8"/><path style="stroke-width:3;stroke:currentColor" d="M76.8 100V91.1"/><path style="stroke-width:3;stroke:currentColor" d="M83.7 100V90.3"/><path style="stroke-width:3;stroke:currentColor" d="M90.6 100V96.7"/><path style="stroke-width:3;stroke:currentColor" d="M97.5 100V97.6"/><path style="stroke-width:3;stroke:currentColor" d="M104.4 100V95.8"/><path style="stroke-width:3;stroke:currentColor" d="M111.3 100V97.4"/><path style="stroke-width:3;stroke:currentColor" d="M118.2 100V98.8"/><path style="stroke-width:3;stroke:currentColor" d="M125.1 100V98.9"/><path style="stroke-width:3;stroke:currentColor" d="M131.9 100V99.5"/><path style="stroke-width:3;stroke:currentColor" d="M138.8 100V99.6"/><path style="stroke-width:3;stroke:currentColor" d="M152.6 100V99.9"/><path style="stroke-width:3;stroke:currentColor" d="M159.5 100V99.9"/><text x="35.5" y="118.0" text-anchor="middle" class="sm">1</text><text x="63.1" y="118.0" text-anchor="middle" class="sm">5</text><text x="97.5" y="118.0" text-anchor="middle" class="sm">10</text><text x="131.9" y="118.0" text-anchor="middle" class="sm">15</text><text x="185.0" y="19.0" text-anchor="start" class="sm">85 to 114</text><rect x="185" y="26" width="135" height="76" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M190.5 100V90.0"/><path style="stroke-width:3;stroke:currentColor" d="M197.4 100V67.8"/><path style="stroke-width:3;stroke:currentColor" d="M204.3 100V32.0"/><path style="stroke-width:3;stroke:currentColor" d="M211.2 100V44.3"/><path style="stroke-width:3;stroke:currentColor" d="M218.1 100V76.1"/><path style="stroke-width:3;stroke:currentColor" d="M224.9 100V81.4"/><path style="stroke-width:3;stroke:currentColor" d="M231.8 100V92.7"/><path style="stroke-width:3;stroke:currentColor" d="M238.7 100V90.3"/><path style="stroke-width:3;stroke:currentColor" d="M245.6 100V94.5"/><path style="stroke-width:3;stroke:currentColor" d="M252.5 100V96.3"/><path style="stroke-width:3;stroke:currentColor" d="M259.4 100V94.5"/><path style="stroke-width:3;stroke:currentColor" d="M266.3 100V96.8"/><path style="stroke-width:3;stroke:currentColor" d="M273.2 100V98.8"/><path style="stroke-width:3;stroke:currentColor" d="M280.1 100V99.1"/><path style="stroke-width:3;stroke:currentColor" d="M286.9 100V99.6"/><path style="stroke-width:3;stroke:currentColor" d="M293.8 100V99.7"/><text x="190.5" y="118.0" text-anchor="middle" class="sm">1</text><text x="218.1" y="118.0" text-anchor="middle" class="sm">5</text><text x="252.5" y="118.0" text-anchor="middle" class="sm">10</text><text x="286.9" y="118.0" text-anchor="middle" class="sm">15</text><text x="340.0" y="19.0" text-anchor="start" class="sm">114 to 153</text><rect x="340" y="26" width="135" height="76" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M345.5 100V86.5"/><path style="stroke-width:3;stroke:currentColor" d="M352.4 100V32.0"/><path style="stroke-width:3;stroke:currentColor" d="M359.3 100V42.0"/><path style="stroke-width:3;stroke:currentColor" d="M366.2 100V71.7"/><path style="stroke-width:3;stroke:currentColor" d="M373.1 100V86.4"/><path style="stroke-width:3;stroke:currentColor" d="M379.9 100V90.9"/><path style="stroke-width:3;stroke:currentColor" d="M386.8 100V96.8"/><path style="stroke-width:3;stroke:currentColor" d="M393.7 100V97.3"/><path style="stroke-width:3;stroke:currentColor" d="M400.6 100V98.6"/><path style="stroke-width:3;stroke:currentColor" d="M407.5 100V99.0"/><path style="stroke-width:3;stroke:currentColor" d="M414.4 100V98.8"/><path style="stroke-width:3;stroke:currentColor" d="M421.3 100V99.2"/><path style="stroke-width:3;stroke:currentColor" d="M428.2 100V99.6"/><text x="345.5" y="118.0" text-anchor="middle" class="sm">1</text><text x="373.1" y="118.0" text-anchor="middle" class="sm">5</text><text x="407.5" y="118.0" text-anchor="middle" class="sm">10</text><text x="441.9" y="118.0" text-anchor="middle" class="sm">15</text><text x="495.0" y="19.0" text-anchor="start" class="sm">153 to 204</text><rect x="495" y="26" width="135" height="76" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M500.5 100V85.6"/><path style="stroke-width:3;stroke:currentColor" d="M507.4 100V32.0"/><path style="stroke-width:3;stroke:currentColor" d="M514.3 100V73.3"/><path style="stroke-width:3;stroke:currentColor" d="M521.2 100V91.5"/><path style="stroke-width:3;stroke:currentColor" d="M528.1 100V94.2"/><path style="stroke-width:3;stroke:currentColor" d="M534.9 100V96.1"/><path style="stroke-width:3;stroke:currentColor" d="M541.8 100V98.4"/><path style="stroke-width:3;stroke:currentColor" d="M548.7 100V99.1"/><path style="stroke-width:3;stroke:currentColor" d="M555.6 100V99.2"/><path style="stroke-width:3;stroke:currentColor" d="M562.5 100V99.7"/><text x="500.5" y="118.0" text-anchor="middle" class="sm">1</text><text x="528.1" y="118.0" text-anchor="middle" class="sm">5</text><text x="562.5" y="118.0" text-anchor="middle" class="sm">10</text><text x="596.9" y="118.0" text-anchor="middle" class="sm">15</text><text x="30.0" y="137.0" text-anchor="start" class="sm">204 to 272</text><rect x="30" y="144" width="135" height="76" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M35.5 218V173.0"/><path style="stroke-width:3;stroke:currentColor" d="M42.4 218V150.0"/><path style="stroke-width:3;stroke:currentColor" d="M49.3 218V206.9"/><path style="stroke-width:3;stroke:currentColor" d="M56.2 218V212.6"/><path style="stroke-width:3;stroke:currentColor" d="M63.1 218V213.5"/><path style="stroke-width:3;stroke:currentColor" d="M69.9 218V216.7"/><path style="stroke-width:3;stroke:currentColor" d="M76.8 218V215.6"/><path style="stroke-width:3;stroke:currentColor" d="M83.7 218V216.7"/><text x="35.5" y="236.0" text-anchor="middle" class="sm">1</text><text x="63.1" y="236.0" text-anchor="middle" class="sm">5</text><text x="97.5" y="236.0" text-anchor="middle" class="sm">10</text><text x="131.9" y="236.0" text-anchor="middle" class="sm">15</text><text x="185.0" y="137.0" text-anchor="start" class="sm">272 to 364</text><rect x="185" y="144" width="135" height="76" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M190.5 218V150.0"/><path style="stroke-width:3;stroke:currentColor" d="M197.4 218V190.0"/><path style="stroke-width:3;stroke:currentColor" d="M204.3 218V212.1"/><path style="stroke-width:3;stroke:currentColor" d="M211.2 218V213.2"/><path style="stroke-width:3;stroke:currentColor" d="M218.1 218V216.6"/><text x="190.5" y="236.0" text-anchor="middle" class="sm">1</text><text x="218.1" y="236.0" text-anchor="middle" class="sm">5</text><text x="252.5" y="236.0" text-anchor="middle" class="sm">10</text><text x="286.9" y="236.0" text-anchor="middle" class="sm">15</text><text x="340.0" y="137.0" text-anchor="start" class="sm">364 to 486</text><rect x="340" y="144" width="135" height="76" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M345.5 218V150.0"/><path style="stroke-width:3;stroke:currentColor" d="M352.4 218V197.0"/><path style="stroke-width:3;stroke:currentColor" d="M359.3 218V213.4"/><path style="stroke-width:3;stroke:currentColor" d="M366.2 218V215.9"/><text x="345.5" y="236.0" text-anchor="middle" class="sm">1</text><text x="373.1" y="236.0" text-anchor="middle" class="sm">5</text><text x="407.5" y="236.0" text-anchor="middle" class="sm">10</text><text x="441.9" y="236.0" text-anchor="middle" class="sm">15</text><text x="495.0" y="137.0" text-anchor="start" class="sm">above 486</text><rect x="495" y="144" width="135" height="76" style="fill:var(--bg);stroke:currentColor;stroke-width:1.2"/><path style="stroke-width:3;stroke:currentColor" d="M500.5 218V150.0"/><path style="stroke-width:3;stroke:currentColor" d="M507.4 218V207.1"/><path style="stroke-width:3;stroke:currentColor" d="M514.3 218V214.8"/><text x="500.5" y="236.0" text-anchor="middle" class="sm">1</text><text x="528.1" y="236.0" text-anchor="middle" class="sm">5</text><text x="562.5" y="236.0" text-anchor="middle" class="sm">10</text><text x="596.9" y="236.0" text-anchor="middle" class="sm">15</text></svg><figcaption>The spectrum that the instrument uses in each of its eight ranges, by the frequency of the note in Hz. The bars are harmonics 1 to 19, and each picture is scaled to its own strongest harmonic. In the low ranges the strongest harmonic is the third or the fourth, and at the top the fundamental has taken over. (New in this edition.)</figcaption></figure>
+</div></section>
+<section id="implementation"><div class="w"><h2>The Implementation</h2>
+<p>To verify the usefulness of our horn design, we created a Csound orchestra of the group synthesis model and derived the following parameters:</p>
+<ul><li><em>p4</em> = overall amplitude scaling factor</li><li><em>p5</em> = pitch in Hz (normal pitch range: F2–F5 (sounding))</li><li><em>p6</em> = percent of vibrato depth, recommended range [0, .5], 0 = no vibrato, 1 = 1% vibrato depth</li><li><em>p7</em> = attack time in seconds, recommended range [.03, .12]</li><li><em>p8</em> = decay time in seconds, recommended range [.04, .25]</li><li><em>p9</em> = overall brightness/filter cutoff factor, 1 being the least bright/lowest filter cutoff frequency (40 Hz) and 9 being brightest/highest filter cutoff frequency (10,240 Hz)</li></ul>
+<div class="run" data-t="801"></div><p class="cap"><b>Figure 8.4.</b> Orchestra code for <em>instr 801,</em> an example of contiguous-group wavetable synthesis of a French horn. <b>Figure 8.8.</b> Score file for opening horn solo from Strauss’s <em>Til Eulenspiegel’s Merry Pranks.</em></p>
+<p>Let us examine the Csound instrument in detail. After the global variables, a few lines of comments describe the parameter fields (p-fields) <em>p4–p9</em> and their appropriate values. The lines immediately following move the p<em>-</em>values into i<em>-</em>variables, making reordering of the p-fields easy if desired. The variable <em>iamp</em> (<em>p4)</em> controls the approximate maximum amplitude the instrument will reach on a sustained note. The variable <em>ifreq</em> (<em>p5)</em> contains the fundamental frequency. Avoid notes higher than F5, since aliasing can occur as the wavetable’s highest harmonics go beyond the Nyquist frequency (half the sampling rate).</p>
+<p>The variable <em>ivibd</em> (<em>p6)</em> controls the maximum depth of vibrato relative to the fundamental frequency. A value of 1.0 indicates a 1% vibrato relative to the fundamental frequency (a strong vibrato), while .5 represents a .5% vibrato (a moderate vibrato).</p>
+<p>Attack and decay times are stored in <em>iatt</em> (<em>p7)</em> and <em>idec (p8),</em> respectively. Attack times for the horn range from about .03 seconds for the higher pitches to .12 seconds for lower pitches. Decay times range from .04 seconds to as much as .25 seconds.</p>
+<p>Finally, <em>ifcut</em> stores a lowpass filter cutoff frequency, determined by <em>p9</em> as a brightness index between 1 (least bright) and 9 (most bright), where each increment increases the cutoff frequency by an octave. The brightness factor allows softer dynamics to be played with less brightness.</p>
+<p>Next, after enveloping the vibrato depth, the vibrato rate increases from about 3 Hz to about 6 Hz over the duration of the tone. The changing vibrato rate helps the instrument sound more natural, as performers typically use dynamic vibrato rates to push along the phrase. Since we know the note durations in advance in Csound, we can push the rate appropriately according to the note length (something you cannot do on a real-time synthesizer). Small random perturbations are also added to the vibrato rate.</p>
+<p>When we were first designing this instrument, Csound did not have an i-time random number generator, so we used the statement shown in figure 8.5 to quickly generate pseudo-random numbers between zero and one.</p>
+<pre>giseed    =    frac(giseed*105.947)</pre><p class="cap"><b>Figure 8.5.</b> Algorithm for generating an i-time pseudo-random number sequence.</p>
+<p>Defining <em>giseed</em> as a global variable prevents it from being re-initialized on each note. We generated 1,000,000 values using the formula above to check the distribution of the two most significant digits. Figure 8.6 shows that the distribution is basically uniform, indicating that the random number generator is good enough for our purposes. We use <em>giseed</em> throughout the instrument design to make each note unique.</p>
+<figure><svg viewBox="0 0 620 204" width="620" role="img" aria-label="How many of a million random numbers fell into each hundredth" class="th"><path class="sig" d="M50.0 47.3L55.5 46.2L60.9 46.2L66.4 47.5L71.8 45.6L77.3 47.1L82.7 46.3L88.2 46.4L93.6 46.7L99.1 46.1L104.5 45.7L110.0 45.2L115.5 47.6L120.9 47.7L126.4 46.8L131.8 44.9L137.3 46.4L142.7 47.4L148.2 46.4L153.6 47.0L159.1 47.8L164.5 45.8L170.0 46.2L175.5 46.0L180.9 46.8L186.4 48.9L191.8 46.5L197.3 46.2L202.7 45.6L208.2 46.0L213.6 44.9L219.1 47.5L224.5 47.9L230.0 44.2L235.5 46.6L240.9 47.6L246.4 48.6L251.8 44.3L257.3 47.9L262.7 46.6L268.2 47.6L273.6 46.7L279.1 48.1L284.5 43.2L290.0 48.5L295.5 46.7L300.9 47.1L306.4 45.9L311.8 46.3L317.3 46.2L322.7 45.2L328.2 47.3L333.6 47.5L339.1 48.3L344.5 45.0L350.0 47.3L355.5 46.9L360.9 43.5L366.4 45.3L371.8 47.3L377.3 44.6L382.7 46.2L388.2 44.3L393.6 47.5L399.1 47.6L404.5 49.2L410.0 45.0L415.5 48.5L420.9 46.3L426.4 45.4L431.8 46.0L437.3 45.8L442.7 47.8L448.2 46.4L453.6 47.2L459.1 50.4L464.5 46.9L470.0 47.0L475.5 48.0L480.9 46.1L486.4 49.1L491.8 46.9L497.3 46.3L502.7 48.7L508.2 48.3L513.6 47.1L519.1 46.1L524.5 46.3L530.0 46.8L535.5 44.9L540.9 43.9L546.4 45.6L551.8 47.6L557.3 47.5L562.7 45.4L568.2 46.6L573.6 48.1L579.1 47.4L584.5 49.6L590.0 45.8"/><path class="ax" d="M50.0 180.0L590.0 180.0"/><path class="ax" d="M50.0 20.0L50.0 180.0"/><text x="50.0" y="197.0" text-anchor="middle" class="sm">0.0</text><text x="158.0" y="197.0" text-anchor="middle" class="sm">0.2</text><text x="266.0" y="197.0" text-anchor="middle" class="sm">0.4</text><text x="374.0" y="197.0" text-anchor="middle" class="sm">0.6</text><text x="482.0" y="197.0" text-anchor="middle" class="sm">0.8</text><text x="590.0" y="197.0" text-anchor="middle" class="sm">1.0</text><text x="44.0" y="184.0" text-anchor="end" class="sm">0</text><text x="44.0" y="50.7" text-anchor="end" class="sm">10000</text></svg><figcaption><b>Figure 8.6.</b> Distribution of 1,000,000 values from our pseudo-random number generator.</figcaption></figure>
+<div class="mod"><h4>Csound today</h4><p>Csound now has random numbers at i-time. <code>random:i(0, 1)</code> gives a new one between 0 and 1 for every note, and <code>seed 0</code> makes every performance different.</p></div>
+<p>After the vibrato code, the amplitude envelopes are defined and the pitch range of the current note is determined. The pitch range determines which wavetables and amplitude normalization factor to use. The <b>oscil</b> statements control wavetable lookup. The scaled output of each wavetable is summed into <em>asig,</em> which is then normalized to the desired level.</p>
+<p>Next, the signal goes into a lowpass filter and is sent to the reverberator in <em>instr</em> <em>899.</em> Since the horn is pointed toward the back when played, the listener rarely hears the direct sound from the instrument. Thus, without reverberation, the instrument sounds unnatural to most people, but quite normal to players used to practicing in small rooms with absorptive walls. We use a 10% reverberation of 1.2 seconds to simulate the sound of a concert hall. Finally, we pass the signal to the output.</p>
+<div class="mod"><h4>In the modern version</h4><p>The tables have names that say what is in them. <code>Range2Group3</code> holds harmonics 4 to 7 for notes from 114 to 153 Hz. The orchestra looks up the row for its range in the table called <code>Ranges</code>, and finds the numbers of the three tables and the normalizer there.</p></div>
+</div></section>
+<section id="proof"><div class="w"><h2>The Proof</h2>
+<p>To verify the usefulness of our horn design, we scored the well-known horn solo from <em>Til Eulenspiegel’s Merry Pranks</em> by Strauss as an example. The solo is unusual in that it covers the full range of the instrument in a single phrase as shown in figure 8.7.</p>
+<figure><svg role="img" aria-label="The opening horn solo, written for horn in F" class="note" style="width:100%;max-width:620px;height:auto;fill:currentColor;stroke:currentColor;color:inherit" viewBox="0 0 600 191" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" overflow="visible" id="fcogdwc">
+   
+   <defs>
+      <path id="t13" transform="scale(1,-1)" d="M 441 -245 Q 407 -251 365 -251 Q 278 -251 235 -231 Q 103 -168 48 -77 Q 7 -8 0 99 Q 0 102 -0.5 108.5 Q -1 115 -1 118 Q -1 200 44 288 Q 88 374 154 436 Q 227 504 307 563 Q 300 601 294 655 Q 289 709 289 744 Q 289 831 303.5 884 Q 318 937 358 1001 Q 410 1083 447 1083 Q 477 1083 516 991 Q 554 901 557 832 L 557 817 Q 557 740 542 690 Q 527 640 490 576 Q 436 493 392 458 Q 379 449 355 429 L 386 248 Q 402 250 414 250 Q 500 250 547 215 Q 636 150 645 31 Q 646 24 646 9 Q 646 -78 594 -142.5 Q 542 -207 465 -239 Q 469 -264 473 -292 Q 477 -320 482 -351.5 Q 487 -383 490 -401 Q 496 -438 496 -481 Q 496 -525 482 -551 Q 429 -648 324 -654 Q 322 -654 316 -654.5 Q 310 -655 308 -655 Q 257 -655 200 -628 Q 124 -592 120 -523 L 120 -512 Q 120 -468 140 -436 Q 166 -395 219 -392 L 225 -392 Q 261 -392 290 -418.5 Q 319 -445 322 -479 L 322 -488 Q 322 -564 217 -594 Q 242 -630 319 -630 Q 363 -630 401 -604.5 Q 439 -579 459 -545 Q 472 -522 472 -471 Q 472 -435 467 -404 Q 463 -378 454 -325 Q 445 -272 441 -245 Z M 461 939 Q 427 939 400 910.5 Q 373 882 357.5 837.5 Q 342 793 334 745 Q 326 697 326 653 Q 326 620 331 582 Q 404 639 458 710 Q 518 790 518 850 L 518 858 Q 512 939 463 939 L 461 939 Z M 406 119 L 460 -207 Q 570 -169 570 -46 Q 570 -31 569 -23 Q 559 119 418 119 L 406 119 Z M 382 117 Q 326 115 290 82.5 Q 254 50 254 -3 L 254 -10 Q 255 -43 279 -77.5 Q 303 -112 329 -125 Q 322 -129 319 -135 Q 206 -82 196 37 L 196 48 Q 196 95 221.5 137 Q 247 179 284 207 Q 318 232 362 243 L 333 413 Q 298 391 241 340 Q 168 276 132 221 Q 65 118 65 39 L 65 26 Q 73 -78 158 -150 Q 244 -223 361 -223 Q 398 -223 436 -214 Q 425 -148 404.5 -23 Q 384 102 382 117 Z" />
+      <path id="t11" transform="scale(1,-1)" d="M 284 -91 Q 284 -60 264 -29.5 Q 244 1 217 1 Q 191 1 171.5 -33 Q 152 -67 152 -110 Q 152 -152 170 -183 Q 188 -214 220 -214 Q 252 -214 268 -176.5 Q 284 -139 284 -91 Z M 230 214 Q 195 214 167.5 172.5 Q 140 131 140 30 L 142 -6 Q 202 30 262 30 Q 323 30 362.5 -3.5 Q 402 -37 402 -91 Q 402 -161 345 -205.5 Q 288 -250 220 -250 Q 164 -250 122 -222.5 Q 80 -195 59.5 -153.5 Q 39 -112 29.5 -74.5 Q 20 -37 20 -6 Q 20 26 27 65 L 37 100 Q 66 196 135 226 Q 187 250 238 250 Q 302 250 341 215.5 Q 380 181 380 145 Q 380 107 355.5 90 Q 331 73 307 73 Q 285 73 266.5 85 Q 248 97 242 108 Q 236 117 235 133 L 246 163 Q 255 185 255 198 Q 255 214 230 214 Z" />
+      <path id="t4" transform="scale(1,-1)" d="M 195 -214 Q 271 -214 285 -146 Q 285 -107 228 -73 L 176 -44 Q 146 -30 142 -24 Q 110 -51 96.5 -70 Q 83 -89 80 -116 Q 101 -214 195 -214 Z M 301 135 Q 301 163 280.5 181.5 Q 260 200 236.5 205.5 Q 213 211 188 211 Q 156 211 133.5 197.5 Q 111 184 111 160 Q 115 134 137 110 Q 161 89 185 76 L 250 48 Q 301 88 301 135 Z M 176 -250 Q 151 -250 125 -244 Q 99 -238 72 -224.5 Q 45 -211 27.5 -183 Q 10 -155 10 -118 Q 10 -47 99 -2 Q 70 11 45 44 Q 20 77 20 117 Q 20 175 73 212 Q 126 249 198 249 L 216 249 Q 240 249 244 248 Q 255 248 274.5 241.5 Q 294 235 316 223 Q 338 211 354 188.5 Q 370 166 370 138 Q 370 82 301 22 Q 336 2 360 -30.5 Q 384 -63 384 -97 Q 384 -167 318 -208.5 Q 252 -250 176 -250 Z" />
+      <path id="t8" transform="scale(1,-1)" d="M 0 123 Q 5 148 23.5 164 Q 42 180 69 183 Q 110 179 122 154 Q 126 146 132 132 Q 132 108 121 97 Q 114 86 81 77 L 93 74 L 108 73 Q 140 73 175.5 89.5 Q 211 106 230 129 Q 244 144 254 171 Q 257 172 264.5 173 Q 272 174 276 174 L 136 -250 L 100 -250 L 211 80 Q 193 69 158 64 L 106 56 L 96 56 L 76 57 Q 76 57 73.5 58 Q 71 59 66 60.5 Q 61 62 55 63 Q 0 76 0 123 Z" />
+      <path id="t12" transform="scale(1,-1)" d="M 0 -39 Q 0 20 56 76.5 Q 112 133 200 133 Q 250 133 282 107 Q 314 81 314 38 Q 314 -26 246.5 -79.5 Q 179 -133 96 -133 Q 0 -133 0 -39 Z" />
+      <path id="t2" transform="scale(1,-1)" d="M 14 -82 Q 0 -68 0 -48 Q 0 -28 14 -14 Q 28 0 48 0 Q 68 0 82 -14 Q 96 -28 96 -48 Q 96 -68 82 -82 Q 68 -96 48 -96 Q 28 -96 14 -82 Z" />
+      <path id="t1" transform="scale(1,-1)" d="M 179 646 Q 177 649 173 657 Q 169 665 165 671.5 Q 161 678 161 679 L 157 689 Q 157 694 162 694 Q 167 694 175 687 Q 208 640 241 555 Q 276 464 276 392 Q 276 265 154 151 Q 99 100 93 95 Q 77 80 60.5 56 Q 44 32 34.5 16 Q 25 0 22 0 L 0 0 L 0 190 Q 79 204 87 206 Q 159 228 207 280 Q 255 332 255 406 Q 255 462 225 544 Q 209 587 179 646 Z" />
+      <path id="t3" transform="scale(1,-1)" d="M 14 14 Q 0 28 0 48 Q 0 68 14 82 Q 28 96 48 96 Q 68 96 82 82 Q 96 68 96 48 Q 96 28 82 14 Q 68 0 48 0 Q 28 0 14 14 Z" />
+      <path id="t9" transform="scale(1,-1)" d="M 136 186 L 136 355 L 153 355 L 153 191 L 197 205 L 197 114 L 153 100 L 153 -65 L 197 -53 L 197 -144 L 153 -157 L 153 -312 L 136 -312 L 136 -162 L 60 -184 L 60 -339 L 43 -339 L 43 -190 L 0 -203 L 0 -113 L 43 -99 L 43 68 L 0 54 L 0 146 L 43 159 L 43 328 L 60 328 L 60 165 L 136 186 Z M 60 73 L 60 -94 L 136 -72 L 136 96 L 60 73 Z" />
+      <path id="t5" transform="scale(1,-1)" d="M 311 -69 Q 326 -69 336 -86 Q 346 -103 346 -120 Q 346 -129 343 -136 Q 340 -143 333 -153.5 Q 326 -164 325 -165 Q 316 -178 314 -179 Q 306 -188 323 -190 Q 335 -190 345 -183 Q 355 -176 364 -160 Q 373 -144 376.5 -135 Q 380 -126 388 -106 Q 389 -103 390 -101 Q 401 -74 405 -49 Q 416 -5 463 220 L 405 220 L 405 258 L 475 258 Q 496 321 515 349 Q 547 395 580 418 Q 614 442 655 442 Q 698 442 706 404 L 710 388 Q 710 364 708 355 Q 706 346 697 328 Q 694 321 684.5 311.5 Q 675 302 666 301 Q 659 300 649 301 Q 634 304 630 332 Q 630 369 659 388 L 673 398 Q 673 411 655 414 L 649 414 Q 632 414 621 406 Q 606 395 592 363 Q 580 332 561 260 L 638 260 L 638 220 L 553 220 Q 538 133 509.5 37.5 Q 481 -58 450 -117 Q 395 -223 333 -223 Q 300 -223 281 -199.5 Q 262 -176 262 -140 Q 262 -113 274.5 -91 Q 287 -69 311 -69 Z M 337 262 Q 354 262 367 252 Q 380 242 380 227 L 380 220 L 317 37 Q 317 18 329 16 Q 342 16 355 31 Q 364 41 371 48 Q 372 50 377.5 59 Q 383 68 387 75 Q 391 82 391 83 L 405 124 L 428 124 L 404 61 Q 396 39 360 3 Q 341 -16 314 -18 Q 288 -18 265 -4 L 249 11 Q 244 23 244 28 Q 255 63 278 127 Q 301 191 309 214 Q 309 226 294 227 Q 270 227 250 182 L 186 0 L 115 0 L 192 214 Q 192 227 175 227 Q 161 227 153 216 Q 146 206 133 182 L 69 0 L 0 0 L 77 210 L 77 214 Q 77 223 65 230 Q 38 230 -1 157 Q -8 144 -22 115 L -44 115 Q -12 181 20 222 Q 51 262 99 262 Q 127 262 133 221 Q 159 244 178 253 Q 194 262 217 262 Q 246 262 252 221 Q 254 222 259.5 226.5 Q 265 231 267.5 233 Q 270 235 275.5 239 Q 281 243 284.5 245 Q 288 247 293.5 250.5 Q 299 254 304 255.5 Q 309 257 314.5 258.5 Q 320 260 325.5 261 Q 331 262 337 262 Z" />
+      <path id="t0" transform="scale(1,-1)" d="M 0 236 L 347 117 L 0 0 L 0 33 L 252 117 L 0 203 L 0 236 Z" />
+      <path id="t10" transform="scale(1,-1)" d="M 523.5 -141 Q 509 -126 509 -105 Q 509 -84 523.5 -69 Q 538 -54 559 -54 Q 580 -54 595 -69 Q 610 -84 610 -105 Q 610 -126 595 -141 Q 580 -156 559 -156 Q 538 -156 523.5 -141 Z M 523.5 69 Q 509 84 509 105 Q 509 126 523.5 141 Q 538 156 559 156 Q 580 156 595 141 Q 610 126 610 105 Q 610 84 595 69 Q 580 54 559 54 Q 538 54 523.5 69 Z M 138 84 Q 170 84 187.5 74.5 Q 205 65 215 41 L 229 7 Q 229 -16 223 -28 Q 221 -39 206 -55 Q 171 -93 133 -93 Q 101 -93 81 -85 Q 61 -77 35 -54 Q 4 -26 4 33 Q 4 82 32 131 Q 69 195 152 212 L 184 218 L 206 219 Q 392 219 446 60 Q 461 15 461 -33 Q 461 -156 402 -252 Q 300 -419 42 -503 L 16 -508 Q 3 -508 3 -501 Q 5 -494 12 -487 Q 52 -470 96 -448 L 164 -411 Q 293 -334 336 -185 Q 354 -120 356 -98 Q 357 -90 358 -82 Q 359 -74 360 -69.5 Q 361 -65 361 -64 Q 353 17 341 59 Q 335 83 327 94 Q 320 105 300 123 Q 256 162 197 162 Q 133 162 98 137 Q 61 112 61 73 L 61 59 Q 62 57 63.5 54 Q 65 51 65 50 Q 102 84 138 84 Z" />
+      <path id="t7" transform="scale(1,-1)" d="M 0 -236 L 0 -203 L 252 -117 L 0 -33 L 0 0 L 347 -117 L 0 -236 Z" />
+      <path id="t6" transform="scale(1,-1)" d="M 555 376 Q 555 347 541.5 326.5 Q 528 306 505 300 Q 478 300 475 332 Q 475 373 512 394 Q 517 399 517 400 L 511 409 Q 503 414 494 414 Q 438 414 406 258 L 481 258 L 481 220 L 398 220 Q 386 148 358 50 Q 330 -48 306 -98 Q 284 -144 256 -178 Q 231 -211 193 -221 L 174 -223 Q 143 -223 125.5 -198 Q 108 -173 108 -136 Q 108 -109 118.5 -95 Q 129 -81 152 -69 Q 169 -69 179.5 -84 Q 190 -99 190 -118 Q 190 -139 158 -183 Q 158 -190 167 -190 Q 218 -190 249 -51 Q 253 -35 259.5 -5 Q 266 25 269 38 Q 276 69 289 129.5 Q 302 190 308 220 L 147 220 Q 136 148 108.5 53.5 Q 81 -41 53 -98 Q 3 -206 -57 -221 L -75 -223 Q -107 -223 -124 -197 Q -132 -188 -139 -169 Q -142 -152 -143 -136 Q -138 -101 -130 -90 Q -120 -76 -97 -69 Q -81 -69 -71 -84 Q -61 -99 -60 -118 Q -60 -131 -65 -141 L -79 -164 L -94 -183 Q -94 -190 -84 -190 Q -54 -190 -30 -140 L -16 -104 L -1 -51 Q 25 64 40 140 L 57 220 L 0 220 L 0 258 L 70 258 Q 102 365 173 417 Q 210 442 256 442 Q 279 442 292 422.5 Q 305 403 305 376 Q 305 346 291.5 325 Q 278 304 254 300 Q 229 300 226 332 Q 226 350 236 369 Q 247 387 263 394 Q 268 399 268 400 Q 258 414 243 414 Q 210 414 189 367 Q 168 321 156 260 L 320 260 Q 339 332 388.5 387 Q 438 442 506 442 Q 551 442 555 376 Z" />
+   </defs>
+   
+   <svg class="definition-scale" color="currentColor" font-family="Times, Tinos, serif" viewBox="0 0 15000 4770">
+      <g class="page-margin" transform="translate(200, 200)">
+         <g id="t97" class="mdiv pageMilestone" />
+         <g id="t88" class="score pageMilestone" />
+         <g id="t131" class="system">
+            <g id="t21" class="section placeholder systemMilestone">
+               
+            </g>
+            <g id="t14" class="pb placeholder">
+               
+            </g>
+            <g id="t102" class="measure">
+               <g id="t103" class="staff">
+                  <path d="M0 540 L4325 540" stroke-width="13" />
+                  <path d="M0 720 L4325 720" stroke-width="13" />
+                  <path d="M0 900 L4325 900" stroke-width="13" />
+                  <path d="M0 1080 L4325 1080" stroke-width="13" />
+                  <path d="M0 1260 L4325 1260" stroke-width="13" />
+                  <g id="t45" class="clef">
+                     <use href="#t13" transform="translate(90, 1080) scale(0.72, 0.72)" />
+                  </g>
+                  <g id="t135" class="keySig" />
+                  <g id="t141" class="meterSig">
+                     <use href="#t11" transform="translate(721, 720) scale(0.72, 0.72)" />
+                     <use href="#t4" transform="translate(728, 1080) scale(0.72, 0.72)" />
+                  </g>
+                  <g id="t127" class="layer">
+                     <g id="t72" class="rest">
+                        <use href="#t8" transform="translate(1295, 900) scale(0.72, 0.72)" />
+                     </g>
+                     <g id="t80" class="beam">
+                        <polygon points="2048,450 2611,270 2611,360 2048,540" />
+                        <g id="t147" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(1840, 1080) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t64" class="stem">
+                              <path d="M2057 1052 L2057 468" stroke-width="18" />
+                           </g>
+                           <g id="t143" class="artic">
+                              <use href="#t2" transform="translate(1919, 1316) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t120" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(2385, 810) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t132" class="stem">
+                              <path d="M2602 782 L2602 288" stroke-width="18" />
+                           </g>
+                           <g id="t39" class="artic">
+                              <use href="#t2" transform="translate(2464, 956) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                     <g id="t156" class="note">
+                        <g class="notehead">
+                           <use href="#t12" transform="translate(2930, 720) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t114" class="stem">
+                           <path d="M2939 748 L2939 1350" stroke-width="18" />
+                           <g id="t58" class="flag">
+                              <use href="#t1" transform="translate(2930, 1350) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t28" class="artic">
+                           <use href="#t3" transform="translate(3009, 484) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                     <g id="t44" class="note">
+                        <g class="notehead">
+                           <use href="#t12" transform="translate(3476, 720) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t152" class="stem">
+                           <path d="M3485 748 L3485 1350" stroke-width="18" />
+                        </g>
+                        <g id="t159" class="accid">
+                           <use href="#t9" transform="translate(3290, 720) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="t113" class="dynam">
+                  <use href="#t5" transform="translate(1724, 1748) scale(0.72, 0.72)" />
+               </g>
+               <g id="t144" class="slur">
+                  <path d="M3589,279 C4052,14 4889,53 5377,426 C4870,112 4065,75 3589,279" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+               </g>
+               <g id="t157" class="tie">
+                  <path d="M3589,675 C3888,269 4533,269 4834,675 C4510,318 3911,318 3589,675" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+               </g>
+               <g id="t126" class="barLine">
+                  <path d="M4312 540 L4312 1260" stroke-width="27" />
+               </g>
+            </g>
+            <g id="t20" class="measure">
+               <g id="t111" class="staff">
+                  <path d="M4325 540 L8005 540" stroke-width="13" />
+                  <path d="M4325 720 L8005 720" stroke-width="13" />
+                  <path d="M4325 900 L8005 900" stroke-width="13" />
+                  <path d="M4325 1080 L8005 1080" stroke-width="13" />
+                  <path d="M4325 1260 L8005 1260" stroke-width="13" />
+                  <g id="t86" class="layer">
+                     <g id="t106" class="beam">
+                        <polygon points="4721,1440 5830,1620 5830,1530 4721,1350" />
+                        <g id="t98" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(4721, 720) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t160" class="stem">
+                              <path d="M4730 748 L4730 1422" stroke-width="18" />
+                           </g>
+                           <g id="t76" class="accid">
+                              <use href="#t9" transform="translate(4535, 720) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t32" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(5266, 630) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t89" class="stem">
+                              <path d="M5275 658 L5275 1512" stroke-width="18" />
+                           </g>
+                        </g>
+                        <g id="t29" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(5812, 1080) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t17" class="stem">
+                              <path d="M5821 1108 L5821 1602" stroke-width="18" />
+                           </g>
+                           <g id="t124" class="artic">
+                              <use href="#t3" transform="translate(5891, 844) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                     <g id="t99" class="beam">
+                        <polygon points="6357,1440 7465,1350 7465,1260 6357,1350" />
+                        <g id="t123" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(6357, 810) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t138" class="stem">
+                              <path d="M6366 838 L6366 1422" stroke-width="18" />
+                           </g>
+                           <g id="t59" class="artic">
+                              <use href="#t3" transform="translate(6436, 664) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t16" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(6902, 720) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t133" class="stem">
+                              <path d="M6911 748 L6911 1377" stroke-width="18" />
+                           </g>
+                           <g id="t139" class="artic">
+                              <use href="#t3" transform="translate(6981, 484) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t136" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(7447, 720) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t112" class="stem">
+                              <path d="M7456 748 L7456 1332" stroke-width="18" />
+                           </g>
+                           <g id="t105" class="accid">
+                              <use href="#t9" transform="translate(7261, 720) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="t69" class="slur">
+                  <path d="M7560,280 C8023,14 8860,54 9348,426 C8841,113 8036,75 7560,280" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+               </g>
+               <g id="t95" class="tie">
+                  <path d="M7560,675 C7784,270 8288,270 8514,675 C8261,317 7811,317 7560,675" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+               </g>
+               <g id="t46" class="barLine">
+                  <path d="M7992 540 L7992 1260" stroke-width="27" />
+               </g>
+            </g>
+            <g id="t78" class="measure">
+               <g id="t155" class="staff">
+                  <path d="M8005 540 L11431 540" stroke-width="13" />
+                  <path d="M8005 720 L11431 720" stroke-width="13" />
+                  <path d="M8005 900 L11431 900" stroke-width="13" />
+                  <path d="M8005 1080 L11431 1080" stroke-width="13" />
+                  <path d="M8005 1260 L11431 1260" stroke-width="13" />
+                  <g id="t125" class="layer">
+                     <g id="t26" class="note">
+                        <g class="notehead">
+                           <use href="#t12" transform="translate(8401, 720) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t115" class="stem">
+                           <path d="M8410 748 L8410 1350" stroke-width="18" />
+                        </g>
+                        <g id="t35" class="accid">
+                           <use href="#t9" transform="translate(8215, 720) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                     <g id="t81" class="note">
+                        <g class="notehead">
+                           <use href="#t12" transform="translate(9237, 630) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t36" class="stem">
+                           <path d="M9246 658 L9246 1260" stroke-width="18" />
+                           <g id="t150" class="flag">
+                              <use href="#t1" transform="translate(9237, 1260) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                     <g id="t33" class="beam">
+                        <polygon points="9782,1620 10891,1440 10891,1350 9782,1530" />
+                        <g id="t122" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(9782, 1080) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t51" class="stem">
+                              <path d="M9791 1108 L9791 1602" stroke-width="18" />
+                           </g>
+                           <g id="t37" class="artic">
+                              <use href="#t3" transform="translate(9861, 844) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t27" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(10328, 810) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t48" class="stem">
+                              <path d="M10337 838 L10337 1512" stroke-width="18" />
+                           </g>
+                           <g id="t129" class="artic">
+                              <use href="#t3" transform="translate(10407, 664) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t19" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(10873, 720) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t52" class="stem">
+                              <path d="M10882 748 L10882 1422" stroke-width="18" />
+                           </g>
+                           <g id="t53" class="artic">
+                              <use href="#t3" transform="translate(10952, 484) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="t30" class="barLine">
+                  <path d="M11418 540 L11418 1260" stroke-width="27" />
+               </g>
+            </g>
+            <g id="t117" class="measure">
+               <g id="t65" class="staff">
+                  <path d="M11431 540 L14603 540" stroke-width="13" />
+                  <path d="M11431 720 L14603 720" stroke-width="13" />
+                  <path d="M11431 900 L14603 900" stroke-width="13" />
+                  <path d="M11431 1080 L14603 1080" stroke-width="13" />
+                  <path d="M11431 1260 L14603 1260" stroke-width="13" />
+                  <g id="t62" class="layer">
+                     <g id="t87" class="note">
+                        <g class="notehead">
+                           <use href="#t12" transform="translate(11827, 720) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t54" class="stem">
+                           <path d="M11836 748 L11836 1350" stroke-width="18" />
+                        </g>
+                        <g id="t149" class="accid">
+                           <use href="#t9" transform="translate(11641, 720) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t104" class="artic">
+                           <use href="#t0" transform="translate(11816, 473) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                     <g id="t57" class="note">
+                        <g class="notehead">
+                           <use href="#t12" transform="translate(12663, 630) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t22" class="stem">
+                           <path d="M12672 658 L12672 1260" stroke-width="18" />
+                        </g>
+                        <g id="t60" class="artic">
+                           <use href="#t0" transform="translate(12652, 473) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                     <g id="t108" class="beam">
+                        <polygon points="13499,1125 14063,1125 14063,1035 13499,1035" />
+                        <g id="t100" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(13499, 540) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t145" class="stem">
+                              <path d="M13508 568 L13508 1107" stroke-width="18" />
+                           </g>
+                           <g id="t90" class="artic">
+                              <use href="#t3" transform="translate(13578, 417) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t47" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(14045, 540) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t121" class="stem">
+                              <path d="M14054 568 L14054 1107" stroke-width="18" />
+                           </g>
+                           <g id="t109" class="accid">
+                              <use href="#t9" transform="translate(13859, 540) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t31" class="artic">
+                              <use href="#t3" transform="translate(14124, 417) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="t83" class="barLine">
+                  <path d="M14590 540 L14590 1260" stroke-width="27" />
+               </g>
+            </g>
+         </g>
+         <g id="t142" class="system">
+            <g id="t134" class="measure">
+               <g id="t66" class="staff">
+                  <path d="M0 2808 L3862 2808" stroke-width="13" />
+                  <path d="M0 2988 L3862 2988" stroke-width="13" />
+                  <path d="M0 3168 L3862 3168" stroke-width="13" />
+                  <path d="M0 3348 L3862 3348" stroke-width="13" />
+                  <path d="M0 3528 L3862 3528" stroke-width="13" />
+                  <g id="t73" class="clef">
+                     <use href="#t13" transform="translate(90, 3348) scale(0.72, 0.72)" />
+                  </g>
+                  <g id="t137" class="keySig" />
+                  <g class="ledgerLines above">
+                     <path d="M777 2628 L1099 2628" stroke-width="22" />
+                  </g>
+                  <g id="t67" class="layer">
+                     <g id="t82" class="beam">
+                        <polygon points="825,3348 1851,3528 1851,3438 825,3258" />
+                        <g id="t85" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(825, 2628) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t25" class="stem">
+                              <path d="M834 2656 L834 3330" stroke-width="18" />
+                           </g>
+                           <g id="t34" class="artic">
+                              <use href="#t3" transform="translate(904, 2505) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t158" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(1329, 2718) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t93" class="stem">
+                              <path d="M1338 2746 L1338 3420" stroke-width="18" />
+                           </g>
+                           <g id="t68" class="artic">
+                              <use href="#t3" transform="translate(1408, 2595) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t94" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(1833, 2898) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t43" class="stem">
+                              <path d="M1842 2926 L1842 3510" stroke-width="18" />
+                           </g>
+                           <g id="t91" class="artic">
+                              <use href="#t3" transform="translate(1912, 2752) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                     <g id="t49" class="beam">
+                        <polygon points="2545,2538 3571,2718 3571,2808 2545,2628" />
+                        <g id="t154" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(2337, 3078) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t96" class="stem">
+                              <path d="M2554 3050 L2554 2556" stroke-width="18" />
+                           </g>
+                           <g id="t119" class="artic">
+                              <use href="#t2" transform="translate(2416, 3224) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t92" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(2841, 3348) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t75" class="stem">
+                              <path d="M3058 3320 L3058 2646" stroke-width="18" />
+                           </g>
+                           <g id="t38" class="artic">
+                              <use href="#t2" transform="translate(2920, 3584) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="t50" class="note">
+                           <g class="notehead">
+                              <use href="#t12" transform="translate(3345, 3528) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="t146" class="stem">
+                              <path d="M3562 3500 L3562 2736" stroke-width="18" />
+                           </g>
+                           <g id="t74" class="artic">
+                              <use href="#t2" transform="translate(3424, 3651) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="t63" class="barLine">
+                  <path d="M3849 2808 L3849 3528" stroke-width="27" />
+               </g>
+            </g>
+            <g id="t140" class="measure">
+               <g id="t84" class="staff">
+                  <path d="M3862 2808 L6475 2808" stroke-width="13" />
+                  <path d="M3862 2988 L6475 2988" stroke-width="13" />
+                  <path d="M3862 3168 L6475 3168" stroke-width="13" />
+                  <path d="M3862 3348 L6475 3348" stroke-width="13" />
+                  <path d="M3862 3528 L6475 3528" stroke-width="13" />
+                  <g id="t61" class="layer">
+                     <g id="t23" class="clef">
+                        <use href="#t10" transform="translate(3950, 2988) scale(0.72, 0.72)" />
+                     </g>
+                     <g id="t116" class="note">
+                        <g class="notehead">
+                           <use href="#t12" transform="translate(4490, 3258) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t56" class="dots">
+                           
+                        </g>
+                        <g id="t24" class="stem">
+                           <path d="M4707 3230 L4707 2628" stroke-width="18" />
+                        </g>
+                        <g id="t153" class="artic">
+                           <use href="#t7" transform="translate(4479, 3595) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                     <g id="t128" class="note">
+                        <g class="notehead">
+                           <use href="#t12" transform="translate(5476, 3528) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t71" class="dots">
+                           
+                        </g>
+                        <g id="t130" class="stem">
+                           <path d="M5693 3500 L5693 2898" stroke-width="18" />
+                        </g>
+                        <g id="t77" class="artic">
+                           <use href="#t7" transform="translate(5465, 3685) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="t101" class="dynam">
+                  <use href="#t6" transform="translate(5417, 4217) scale(0.72, 0.72)" />
+               </g>
+               <g id="t41" class="barLine">
+                  <path d="M6462 2808 L6462 3528" stroke-width="27" />
+               </g>
+            </g>
+            <g id="t148" class="measure">
+               <g id="t110" class="staff">
+                  <path d="M6475 2808 L7816 2808" stroke-width="13" />
+                  <path d="M6475 2988 L7816 2988" stroke-width="13" />
+                  <path d="M6475 3168 L7816 3168" stroke-width="13" />
+                  <path d="M6475 3348 L7816 3348" stroke-width="13" />
+                  <path d="M6475 3528 L7816 3528" stroke-width="13" />
+                  <g class="ledgerLines below">
+                     <path d="M6607 3708 L6929 3708" stroke-width="22" />
+                     <path d="M6607 3888 L6929 3888" stroke-width="22" />
+                  </g>
+                  <g id="t79" class="layer">
+                     <g id="t107" class="note">
+                        <g class="notehead">
+                           <use href="#t12" transform="translate(6655, 3888) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="t55" class="dots">
+                           
+                        </g>
+                        <g id="t70" class="stem">
+                           <path d="M6872 3860 L6872 3168" stroke-width="18" />
+                        </g>
+                        <g id="t42" class="artic">
+                           <use href="#t7" transform="translate(6644, 4045) scale(0.72, 0.72)" />
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="t40" class="barLine">
+                  <path d="M7641 2808 L7641 3528" stroke-width="27" />
+                  <path d="M7771 2808 L7771 3528" stroke-width="90" />
+               </g>
+            </g>
+            <g id="t15" class="sb placeholder">
+               
+            </g>
+            <g id="t18" class="systemMilestoneEnd x1rbxi10" />
+         </g>
+         <g id="t151" class="pageMilestoneEnd kvnvxoi" />
+         <g id="t118" class="pageMilestoneEnd gk61p8n" />
+      </g>
+   </svg>
+</svg>
+<figcaption><b>Figure 8.7.</b> Opening horn solo from Strauss’s <em>Til Eulenspiegel’s Merry Pranks.</em> The score (for horn in F) sounds a fifth lower than written, except the bass clef notes that sound a fourth higher than written.</figcaption></figure>
+<p>Press Play on <a href="#implementation">801.csd</a> and follow the notes. To hear the instrument softer and darker, change the last number in every line (<em>p9</em>) from 9 to 5.</p>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion</h2>
+<p>Our wavetable synthesis model provides an elegant way to represent the horn. Comparing the spectra from each range to see how they differ allows them to be changed, in order to produce horn-like timbres. It is possible to manipulate the few parameters directly.</p>
+<p>The exponentially-related envelopes do an effective job of modelling many articulation types. Of course, some types of noisy attacks such as initial “chiffs” do not fit the exponential model. Perhaps future work will identify other relationships between the group amplitudes that will effectively match them.</p>
+<h3>References</h3><div class="refs"><p>Beauchamp, J. 1982. “Synthesis by spectral amplitude and ‘brightness’ matching of analyzed musical instrument tones.” <em>Journal of the Audio Engineering Society</em> 30(6): 396–406.</p><p>Cheung, N.-M., and A. Horner. 1996. “Group synthesis with genetic algorithms.” <em>Journal of</em> <em>the Audio Engineering Society</em> 44(3): 130–147.</p><p>Chowning, J. 1973. “The synthesis of complex audio spectra by means of frequency modulation.” <em>Journal of the Audio Engineering Society</em> 21(7): 526–534.</p><p>Eaglestone, B., and S. Oates. 1990. “Analytical tools for group additive synthesis.” In <em>Proceedings of the 1990 International Computer Music Conference.</em> San Francisco: International Computer Music Association, pp. 66–68.</p><p>Kleczkowski, P. 1989. “Group additive synthesis.” <em>Computer Music Journal</em> 13(1): 12–20.</p><p>Moorer, J., J. Grey, and J. Strawn. 1978. “Lexicon of analyzed tones (part 3: the trumpet).” <em>Computer Music Journal</em> 2(2): 23–31.</p><p>Morrill, D. 1977. “Trumpet algorithms for computer composition.” <em>Computer Music Journal</em> 1(1):46–52.</p><p>Risset, J.-C., and M. Mathews. 1969. “Analysis of instrument tones.” <em>Physics Today</em> 22(2): 23–30.</p><p>Zwicker, E., and E. Terhardt. 1980. “Analytical expressions for critical-band rate and critical bandwidth as a function of frequency.” <em>Journal of the Acoustical Society of America</em> 68(5): 1523–1525.</p></div>
+<p>Andrew Horner and Lydia Ayers</p><p style="color:var(--soft)">Chapter 8 of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch8-csds.js"></script>
+<script src="ch8-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#book">All chapters</a>'+[['intro','Introduction'],['horn','The Horn'],['model','The Model'],['implementation','The Implementation'],['proof','The Proof'],['conclusion','Conclusion']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const t=(x,y,s,a='start')=>`<text x="${x}" y="${y}" class="in" text-anchor="${a}">${s}</text>`;
+const D={};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb table tablei frac clear reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch8-style')==='modern'?'modern':'classic';
+const key=t=>`ch8-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch8-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='801')$('#hero-play').textContent=s==='Play'?'Play the horn solo':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='801'?stop():play('801');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='801')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
