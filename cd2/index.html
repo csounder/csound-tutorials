@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Real-time Synthesis with MIDI</title>
+<meta name="claude:search" content="CD-ROM Chapter 2 of The Csound Book, by Michael Berry: Real-time Synthesis with MIDI, as an interactive page with playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Real-time Synthesis in Csound with MIDI Control</h1>
+<p>CD-ROM Chapter 2 of <i>The Csound Book</i><br>Michael Berry</p>
+<p>Latency, fast orchestras, the mouse, and five MIDI instruments that grow from one oscillator to a small synthesizer. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="307" id="hero-play">Play the last instrument</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}figure.gif img{background:#fff;padding:6px;border-radius:4px}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#midi{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>Csound was not originally designed to produce audio in real-time. At the time it was written, only large mainframes were fast enough to use for Csound and often sound files had to be taken to another machine with a digital-to-analog converter (DAC) just to hear the sound at all. Computers are much faster now and most come with a built in DAC. In fact, in the last 2 years, desktop computers capable of running Csound in real-time have become the standard.</p>
+<p>Obviously, speed is the criterion for determining real-time performance. Csound must continually provide the next output sample before the previous sample has finished playing. If it ever falls behind, you will hear an audible dropout. Even if the gap is only a single sample in duration it will be heard as a full frequency click. In order to effectively use Csound in real-time, you need to understand more about how Csound generates audio.</p>
+<p>Csound executes as a series of loops. For example, each time a note begins there is an i-time loop, and each k-period there is a k-time loop. We are concerned with the output buffer loop. As Csound runs, output samples are accumulated in internal memory, in what is called a buffer. When the number of samples in the buffer is equal to the software buffer size, designated in the command line (<em>-b</em>), Csound dumps these samples. Ordinarily this happens when sound is written to the hard-disk, but in real-time the samples are sent to the DAC. Then Csound starts to fill the buffer again and the process repeats itself.</p>
+<p>Once the samples are sent to the DAC, the DAC converts them into an analog signal for amplifiers, headphones, etc. We can calculate exactly how long it will take to play a buffer, if we know the sample rate. For instance, if the buffer is 1024 mono samples and the sampling rate is 44100, the buffer is 23.2 milliseconds long. With these settings Csound would have 23.2 ms. to generate the next buffer of samples and pass it to the DAC in order to avoid a gap.</p>
+<p>The DAC also has a buffer built in which is used for its internal processing. Csound allows us to designate the size of this buffer using the <em>-B</em> flag on the command line. This buffer is usually set smaller than, or equal to, the software buffer <em>-b</em>.</p>
+<p>We can avoid having dropouts, simply by setting the buffers to be enormously big. Unfortunately, there is a trade-off. Csound is constantly working to stay ahead of the sound that we are hearing. There is a delay between when Csound generates a sound and when we hear it. This delay is called <em>latency</em>. When we are controlling Csound in real-time, this is the delay between the time that we change a control and the time that we hear the change. We can calculate the maximum amount of latency based upon our software and hardware buffer settings. The equation is as follows:</p>
+<pre>maximum latency(ms.) = 1000*(software
+buffer + hardware buffer)*nchnls/sr</pre>
+<p>If we were to use settings of <em>-b</em> 1024 and <em>-B</em> 256 in stereo and at sr = 44100, our maximum latency would be 58 ms. When sounds have a short attack time, most keyboard players notice latency when it is larger than 20 ms. In order to stay below 20 ms., our buffers would have to be less than 441 samples in total. Since many systems impose power of 2 limits on the sizes of buffers, this would mean<em> -b</em> 256 and<em> -B</em> 128.</p>
+<p>Each computer system will have different limitations for using Csound in real-time. You can only find effective buffer sizes through trial and error. However, no matter what system you use, you will reach a point where Csound will not be able to produce sound fast enough. In that case, you will have to make the instrument simpler and faster, make the buffers larger (thus increasing the latency,) or use fewer notes.</p>
+<h3>Faster Orchestras</h3>
+<p>There are some simple guidelines to optimizing Csound orchestras for speed. The first is to make the maximum use of RAM. Let’s take the example of creating a sine wave. The standard practice is to use an interpolating oscillator (<b>oscili</b>) on a function table (<em>f-table</em>) with 1025 points. When used on the same table, the interpolating function sounds better than its non-interpolating sibling (<b>oscil</b>). However, it also takes twice as long to process. If we use a table with 16384 points with <b>oscil</b>, it will sound better than <b>oscili</b> on 1025 points and run twice as fast. Thus, whenever possible, gain quality by using bigger tables instead of interpolating opcodes.</p>
+<p>The math in an orchestra can also be streamlined. Never use a division when it is possible to multiply by the inverse. Division can take 4 to 8 times as long to process as a multiplication.</p>
+
+<p>Instead of:</p>
+<pre>asig  oscil  kamp/8, 200, 1</pre>
+<p>use:</p>
+<pre>asig  oscil  kamp*.125, 200, 1</pre>
+<p>Sometimes division is unavoidable, such as when you are dividing by a variable:</p>
+<pre>asig  oscil  kamp/kenv, 200, 1</pre>
+<p>However, division using an i-rate variable can always be replaced by multiplication. Instead of:</p>
+<pre>ifreq  midictrl  16
+asig   oscil     kamp, 200/ifreq, 1</pre>
+<p>use:</p>
+<pre>ifreq  midictrl  16
+ifreq  =         200/ifreq
+asig   oscil     kamp, ifreq, 1</pre>
+<p>Now the division is only performed when the instrument is initialized, instead of at every k-period.</p>
+<p>Another small speed increase can be realized by "in-lining" math functions. Instead of:</p>
+<pre>kfilt  =     kfreq*kamp
+aout   tone  asig, kfilt</pre>
+<p>use:</p>
+<pre>aout  tone  asig, kfreq*kamp</pre>
+<p>Try to avoid conditional statements and instruments that require excessive initialization. Conditional statements can be quite slow in Csound. Lengthy initializations can mean that there will be too much processing at the beginning of a note, leading to dropouts whenever a new note begins, even though the note plays without gaps after it is initialized.</p>
+<div class="mod"><h4>Csound today</h4><p>Computers are many times faster than when this was written, and you seldom need these rules. Multiplying and dividing now take almost the same time, and <b>oscili</b> is so cheap that you can use it everywhere. The advice about buffers is still right. Use small buffers for playing, and large ones when a piece drops out.</p></div>
+<p>Finally, you can change to mono or decrease the sampling rate. These choices are primarily aesthetic, but be careful not to choose stereo and high sampling rates simply because that is the way you always work. If you are on stage playing through a keyboard amp, stereo is meaningless and 22050 Hz may sound just as good as 44100 Hz. By changing these settings you can play 4 times as many notes at one time, or cut the latency by 75%!</p>
+<h3>Using XYIN</h3>
+<p>Standard Csound instruments can only be adjusted through a tedious process of trial and error. The <b>xyin</b> opcode is an excellent option for speeding up the process of tweaking an existing instrument because <b>xyin</b> returns the coordinates of the mouse at preset intervals. Clearly, you can then use these coordinates to control values in an instrument. You can insert <b>xyin</b> into an existing orchestra without having to make changes in the score. Whenever the instrument which has the <b>xyin</b> is active, it will respond to the mouse.</p>
+<p>The manual defines <b>xyin</b> as follows:</p>
+<pre>kx, ky  xyin  iprd, ixmin, ixmax, iymin, iymax[, ixinit, iyinit]</pre>
+<p>The minimum and maximum arguments set the size of the <b>xyin</b> window. The <em>iprd</em> argument determines how often (in seconds) a new coordinate is sensed. And the result, <em>kx</em> and <em>ky</em>, are the current mouse coordinates. If the mouse leaves the sensing window, the last coordinates are held until the mouse re-enters the window. The optional <em>ixinit</em> and <em>iyinit</em> arguments allow you to set a beginning coordinate for the mouse.</p>
+<p>There are two instruments. They are identical except that <em>instr 302</em> has an <b>xyin</b> added to control two of the parameters of the <b>fof</b> opcode. As you might know, <b>fof</b> is a complex opcode and it is often hard to predict exactly what will happen aurally when you alter a parameter. In <em>instr 301</em>, only the base frequency and the formant frequency of the <b>fof</b> opcode are set in the score (<em>p4</em> and <em>p5</em>) and the other parameters are set to reasonable values. The score plays a single note for 10 seconds.</p>
+<div class="run" data-t="301"></div><div class="run" data-t="302"></div><p class="cap"><b>Figure 2.1.</b> A simple <b>fof</b> instrument (<em>301</em>) and the same instrument with control in real time (<em>302</em>). On this page two <b>linseg</b> envelopes take the place of the mouse.</p>
+<p>In <em>instr 302</em> we have added the <b>xyin</b> opcode. This creates a sensing window 500 pixels wide and 300 pixels tall. The coordinates are updated every 1/100th of a second. With these settings, <em>kx</em> is returned as a number from 0 to 500 and <em>ky</em> will be from 0 to 300.</p>
+<p>In the <b>fof</b> opcode, <em>kx</em> is used unaltered to set the formant frequency. The <em>p4</em> value from the score is added to the current horizontal coordinate of the mouse. With our score, the formant frequency will be 650 (<em>p5</em> + 0) when the mouse pointer is at the far left of the sensing window, and move up to 1150 (<em>p5</em> + 500) when the mouse pointer is at the right side of the window. The <em>ky</em> value is scaled before it is used to affect the octaviation index. The range will be from 0 at the top to 6 (300 * .02) at the bottom.</p>
+<p>When we run the score in real-time, the mouse will control two of the parameters. You can quickly find intriguing settings by simply moving the mouse into different regions of the sensing window. You can even simulate the effect of envelopes on the particular parameters by moving the mouse over a range of the window.</p>
+<p>You can insert <b>xyin</b> into standard Csound instruments that are under development. Once you have an idea of the range of values you may want to use for a particular parameter, simply use the coordinates to move over that range. This allows you to pinpoint the exact values you would like to use in the final instrument. You can also use <b>xyin</b> as a performance tool, but you are limited to only two controls at a time. Additionally, you cannot alter the score during the performance.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the original chapter. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound. The header sets <code>0dbfs = 1,</code> so an amplitude of 10000 has become 0.3. <a href="../chapter1/">Chapter 1</a> explains why.</p>
+</div></section>
+<section id="midi"><div class="w"><h2>Using MIDI</h2>
+<p>Csound also has a full suite of opcodes to interpret incoming MIDI messages. However, MIDI cannot be mixed into a conventional orchestra and score. An instrument must be completely controlled either by MIDI or from a score file. You cannot simply add a MIDI controller to an orchestra as we added <b>xyin</b>. You must design the instrument with MIDI in mind.</p>
+<p>Before covering the MIDI opcodes, you should understand how Csound deals with incoming MIDI messages. Csound assigns the sixteen MIDI channels to instruments 1 through 16. Messages on channel 1 are received by instrument 1, channel 2 goes to instrument 2, and so on. Instruments beyond 16 cannot receive MIDI.</p>
+<p>When Csound receives a note-on message on a particular channel, it creates a note for that instrument just as if it were reading from a score. When it receives a matching note-off, it terminates the note for that instrument. Your instruments must be triggered by note-ons and note-offs. For example, an instrument which only reacts to controllers still needs to be triggered by a note-on at the beginning of the note, even if that note-on is not used for anything else in the instrument.</p>
+<p>Because notes are triggered by note-ons and not by the score, the notes cannot have any parameter fields. In particular, since there is no <em>p3</em> field, Csound does not know how long a note is going to last until it ends. This means that envelopes cannot be dependent on the length of a note. It also means that the release portion of an envelope must be calculated differently, as I will show later.</p>
+<p>Csound looks to see if there are any new MIDI messages once per <b>k</b>-period. If any are present, Csound processes the oldest one. Csound handles only one MIDI message per <b>k</b>-period. This means that a six-note chord will be triggered one note at a time, and each attack will be separated by the length of a single <em>ksmps</em>. Csound does not react well to huge streams of MIDI data. For example, since only one controller message can be handled per <b>k</b>-period, sending messages more often will only cause Csound to lag behind and create a larger latency than normal. You can increase responsiveness by making the<b> k</b>-periods shorter, though this has the side effect of slowing down the overall processing speed.</p>
+<p>This section has five tutorial MIDI instruments that I will describe in detail. I have designed them in mono, using very simple sound generators, to make them runable on as many systems as possible. Of course, you can substitute any Csound sound generation opcodes that your system can support in real-time. These instruments require a MIDI controller which can sense velocity and which has two assignable continuous controllers. I have used controllers 7 and 16, but you can change these as needed.</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPgAAADmAQMAAADCw9qjAAAABlBMVEX///8AAABVwtN+AAAELklEQVR42u2ZTYgcRRTH/9XdO12bjDO9amACG9OEOSh62ECQQLKks4gEFEHw4EFwL17VQ6JGwS2JuHpQI3oQ3ENUvHgSBLOoh0YiejL4cRCR0NExGySYcbOb9Iw9XR66e6aqeqpaYg7ZZPtW/Zv3qt7r915VvQEqngVufBAYpYlVoX6D8GOLjemx3MnMJHP1tw3yBAtpYuDpRveP5VDP5J9ZcqQxXsE1ih+ysf1n4Ds555ynWbql+ZAXwyp5Bz0CAIQDAGr5MH9qQ3l+w/qvmvsNPBtH7lG+yACAJAuLK9h3Otmfx693Dhfa9/GThx7bUQMwseXu9x7E5ZPBZKGfgHU9Cs4ypya8HrEAa4X+O4vJshQZFgJWyKcvMZynQJj9KgUuBkFWFCwAezRZNbSPH0R9Tcg/8il7nw05eR7AIVF84vC8KB/jA5zo+yPeHxz/fsTJRHnyUPbvT8AgALoAgC7g4c+RfVbKpFy3RNFs8DOQMiBbVa8GOnMBsDOZVsP+zrvCzjaPcpfV0AKJn2t+Q184He9HjSBoQQpoeUhuhvi9nrkDVywt3JKHdpV8sT+o9Z0J+4MFhMWLceursVG8FmkYGNa/R5FvMaJoJxK39y019wrwS4XvXNn9yKOChu2frC/J/ls+87QgH5+bnQkFPuc+c1Ba54vRsixPJZOnbt92RODk5f62umInFTh/J/39iVPCJ9s18/GU4H8CAFMC/+upWzqC/zkblraM3/rWpba4PgYgGvFEmV99EhSVZDN/rh3nnHMeA3Czc7uyk3BShMWAbPpvk9+83DPwNoDYwOulN/Io+g/zXzbw80b5mbx82mNPikCTly9L1fv36Pk7l7Nv1O9vdw/YvRWm5ZP37Hrttl/1vL76eD3W66dxrESPzCOf4EQi+1xef+KrdzXFvqUK+z80cQfoMAPvUqTUpD/iLDJxx4EDOFQTX1itzT1Ql7shory13vli/Y92rIvPeOABzSwLr+b7kzEVwFIOJgAwXaE/1nFWbnmIPM3t6Wr6IyTMbIs0/RGe7eAk0s3vZ7pDHT8+xqRALjCOnP7y/YqWP6nEOwAAV8u75WaYVR54Wt4DtsifR+ZJiFVgr9Y+EkFxn2wffxeAFenz6xQAJ9DzH1TzFd4LgScN/TE7QTM29McGx852vzX111weG/trvYCa6+fXpvym5XuaxFvV9dk38fkyl4LNfnP2rq16Tl755aPPTfqvnDHuf+SOr964ZJK3zPZZ9299WK2fti+Ek/s6vfcz5aIZyGtpG/qjaYX/UiX3N89/1x/3Knj/f+pPK3hcwRNT/OavftuxTPI4I44CG6uYfOjHvrb/vzsE3T46IZT6dxfnQbtXWz+gbq5lHlTJe4b6k+UXJf8Y5H2s+a/qJ/QDuGE8rbW/F6AX0I5Wvlbx/0l/o+XHAePfj+m/SUFbERchdbYAAAAASUVORK5CYII=" width="248" height="230" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 2.2.</b> Block diagram of <em>instr 303</em>, MIDI control of a table-lookup oscillator.</figcaption></figure>
+<pre>        instr    303
+inote   cpsmidi
+iveloc  ampmidi  10000
+aout    oscil    iveloc, inote, 1
+        out      aout
+        endin</pre>
+<div class="run" data-t="303"></div><p class="cap"><b>Figure 2.3.</b> <em>Instr 303,</em> a simple MIDI instrument.</p><div class="mod"><h4>Csound today</h4><p>The CSDs on this page play from the score, so you can hear them without a keyboard. They also work with one. The opcode <b>midinoteonkey</b> keeps the key and the velocity of the score, or takes them from the keyboard if a key started the note. <b>midicontrolchange</b> and <b>midipitchbend</b> do the same for the controllers and the wheel. In Csound on your own computer, add <code>-Ma</code> to the options and <code>massign 0, 303</code> to the orchestra.</p></div>
+<p>Instrument 303 is almost the simplest possible MIDI instrument. When a note-on is received on channel 1, <b>cpsmidi</b> converts the note number to cycles per second, using a standard tempered scale. <b>ampmidi</b> reads the velocity of the note-on and automatically scales it from 0 to the value given in <em>iscal</em> (in this case, 10000). These values are used to control an <em>oscil</em>, where the velocity becomes the amplitude and the note number becomes the frequency.</p>
+<p>Instrument 303 operates just like a standard synthesizer, with one exception: there is no preset limit on the number of notes that may sound at the same time. Instead, this number will be determined by how many notes your system can generate in real-time. This means there is no automatic protection from clipping. With instrument 303, if you have 4 or more full velocity notes, notes will begin to clip.</p>
+<figure class="gif"><img src="data:image/png;base64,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" width="462" height="288" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 2.4.</b> Block diagram for <em>instr 304</em>, a MIDI instrument with mapped controller messages.</figcaption></figure>
+<pre>        instr     304
+inote   cpsmidi
+iveloc  ampmidi   10000
+kctl7   midictrl  7
+ictl16  midictrl  16
+itab    table     ictl16+1, 6
+aout    oscil     iveloc, inote, itab
+        out       aout*kctl7*0.0078125
+        endin</pre>
+<div class="run" data-t="304"></div><p class="cap"><b>Figure 2.5.</b> <em>Instr 304,</em> a MIDI instrument with mapped and scaled controllers.</p>
+<p>Instrument 304 addresses this concern by adding a volume control. In MIDI, controller 7 is customarily used for volume control, though with Csound any controller can be used for any purpose. <em>midictrl</em> 7 reads the current value of controller 7 and stores it in the variable <em>kctl7</em>, which is then used in the <em>out</em> command to scale the output signal. The value 0.0078125 is used in place of division by 128. The line kctl7 * 0.0078125 turns the controller value (0 -127) into a value between 0 and just less than 1. Csound only reads controllers as 7-bit values (0 - 127). It will not interpret a 14-bit controller value, which some MIDI systems form by combining two 7-bit controller messages.</p>
+<p>Instrument 304 also contains a line to read controller 16, which is used to switch between <em>f-table</em>s 1 through 4 for the <b>oscil</b> command. The <em>f-table</em> field in <b>oscil</b> is an <b>i</b> variable and has to be an integer. After we read the controller value into the variable <em>ictl16</em>, we use a table command to look up the integer.</p>
+<pre>f6  0  128  -17  0 1 32 2 64 3 96 4</pre>
+<p><b>GEN17</b> was designed specifically for making stepped translation tables. The table is 128 points long so that we can use the controller values directly. -17 inhibits rescaling so that the values remain between 1 and 4. The controller value is 0 - 127, but <b>table</b> requires an index of 1 - 128, so we add one.</p>
+<p>In Csound, <b>i</b> variables can only be determined before a note begins and cannot be changed during the note. If you play instrument 304, you will notice that when you change controller 16, nothing will happen until the next note you play. Also, when you first start instrument 304, no sound will come out until you move controller 7. Csound assumes that all controllers are at 0 when you start. If you want a different starting value you need to move each controller before you begin to play. This will load the current value into Csound. In the case of controller 16, this means that you can choose which table to use before you play any notes.</p>
+<figure class="gif"><img src="data:image/png;base64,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" width="433" height="306" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 2.6.</b> Block diagram of <em>instr 305</em>, a MIDI instrument with linear MIDI envelope and a "velocity switch" algorithm.</figcaption></figure>
+<pre>        instr     305
+knote   cpsmidib
+iveloc  ampmidi   10000
+kctl7   midictrl  7, 100
+ivel    veloc
+itab    table     ivel+1, 6
+kenv    linenr    1, 1, 2, .01
+aout    oscil     iveloc*kenv, knote, itab
+        out       aout*kctl7*0.0078125
+        endin</pre>
+<div class="run" data-t="305"></div><p class="cap"><b>Figure 2.7.</b> <em>Instr 305,</em> a MIDI instrument with scaled controllers and velocity switching.</p>
+<p>Instrument 305 shows how a MIDI controller can be initialized to a starting value. The value of 100 in the optional field of midictrl means that Csound will assume that the initial position of the controller is 100, not 0. You will not need to move controller 7 in order to hear sound with this instrument.</p>
+<p>Instrument 305 uses note velocity instead of controller 16 to switch between <em>f-table</em>s. Csound frees you to use a single piece of data in multiple ways. Because we have already designed a table to translate a 7-bit value into the integer we need, we use the <em>veloc</em> command instead of the <em>ampmidi</em> command. This returns the velocity of the note as a value between 0 -127, just as controller 16 did in instrument 304, which we can then use in the same table command as in instrument 304.</p>
+<p>We have also added an envelope to the note using the <b>linenr</b> opcode, which is a special envelope for use with MIDI instruments. It automatically extends the note to allow for a release after the note-off is received. This is the only way to create a release envelope in Csound. In this case, there is a 1 second attack and a 2 second release. The .01 determines how steep the release is. Smaller numbers make a sharper cutoff.</p>
+<p>Finally, we have changed the <b>cpsmidi</b> command to <b>cpsmidib</b>. <b>cpsmidib</b> automatically combines the current pitch bend and the note number in Hertz. It is expressed as a <b>k</b> value so that we can use the pitch wheel continuously while a note is playing. <b>cpsmidib</b> always sets the pitch bend range to +/- 1 semitone.</p>
+<figure class="gif"><img src="data:image/png;base64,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" width="475" height="332" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 2.8.</b> Block diagram of <em>instr 306</em>, a MIDI instrument with pitch bend and smoothing via the <b>interp</b> opcode.</figcaption></figure>
+<pre>        instr     306
+knote   cpsmidib  12
+inote   cpsmidib
+iveloc  ampmidi   10000
+kctl7   midictrl  7, 100
+ivel    veloc
+itab    table     ivel+1, 6
+anote   interp    knote, inote
+kenv    linenr    1, 1, 2, .01
+aout    oscil     iveloc*kenv, anote, itab
+        out       aout*kctl7*0.0078125
+        endin</pre>
+<div class="run" data-t="306"></div><p class="cap"><b>Figure 2.9.</b> <em>Instr 306,</em> a MIDI instrument with controllers, velocity switching and pitch bend.</p>
+<p>In instrument 306 we use the pitch bend information to create bends of +/- one octave. We use the optional field of cpsmidib to set the range to 12, which gives us +/- 12 semitones.</p>
+<p>Many MIDI synthesizers and controllers do not send full, 14-bit, pitch change messages. Instead, the manufacturers save money by sending 7-bit messages, even if they use the full 14 bits for internal synthesis. 7-bit values often result in audible steps when used to control changes in pitch. If you run instrument 306 without the <b>interp</b> command you will hear the steps clearly. <b>interp</b> smoothes the corners on the steps. <b>interp</b> requires an initial value to begin interpolation. <em>inote</em> is assigned to be the initial value of the note-on message.</p>
+<p>There are still only 128 possible locations for the pitch wheel, though we are smoothing the transition between steps. This is a common problem when you use MIDI with Csound: 128 values often do not give an adequate resolution for many Csound parameters, so some smoothing scheme is needed.</p>
+<figure class="gif"><img src="data:image/png;base64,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" width="556" height="564" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 2.10.</b> A block diagram of <em>instr 307</em>, a midi instrument with a sub-oscillator and velocity controlled attack time and a continuously controlled low pass filter for EQ.</figcaption></figure>
+<pre>        instr       307
+knote   cpsmidib
+iveloc  ampmidi     10000
+kctl7   midictrl    7
+ivel    veloc
+itab    table       ivel+1, 6
+kenv    linenr      1, 1, 2, .01
+kctl16  midictrlsc  16, 2000, 200
+kfilt   table       kctl16, 10
+aout    oscil       iveloc*kenv, knote, itab
+kenv2   linenr      1, (128-iveloc)*.03125, .5, .01
+aout2   oscil       iveloc*kenv2*.5, knote*.5, itab
+afilt   tone        aout+aout2, kfilt
+        out         afilt*kctl7*0.0078125
+        endin</pre>
+<div class="run" data-t="307"></div><p class="cap"><b>Figure 2.11.</b> <em>Instr 307,</em> a MIDI instrument with controllers, velocity mapping, pitch bend and a sub-oscillator.</p>
+<p>Instrument 307 shows how a MIDI instrument can grow to be more responsive and more interesting. We have added a second oscillator one octave below the first one, at half volume. This oscillator has its own envelope. The velocity of the note is used to determine the attack time. .03125 = 4 / 128. A velocity of 0 will result in a 4 second attack. A velocity of 127 will cause the attack to be .03125 seconds.</p>
+<p>We have also added a low pass filter to the combined output of the two oscillators. The cutoff frequency is set by controller 16. We use a new opcode, <em>midictrlsc</em>, which has a scaling function built in. The range is 2000 and the offset is 200, so kfilt will vary between 200 and 2200 Hz. We use <em>kfilt</em> as the cutoff frequency for the filter.</p>
+<p>These instruments show the first steps in designing a MIDI controlled Csound instrument. Csound also has opcodes for reading aftertouch (<b>aftouch</b>) and channel pressure (<b>chpress</b>). These commands are similar to <b>pchbend</b> which we used in instrument 306. Note numbers can also be read as 0 - 127 using <b>notenum</b>, or in <b>pch</b> units using <b>pchmidi</b>.</p>
+<h3>The IN Opcode</h3>
+<p>Real-time synthesis holds the promise of real-time signal processing. In Csound, it is a standard practice to use sound files as input to instruments, either using soundin or by loading the file into a <b>GEN01</b> table. The <b>in</b> commands (<b>in</b>, <b>ins</b>, <b>inq</b>) allow you to retrieve real-time audio input from your computer's analog-to-digital (ADC) converters. Unfortunately, standard desktop systems usually have a large (~300 ms.) latency when using audio from the audio input connections.</p>
+<p>The <b>in</b> commands are very similar to <b>soundin</b>, except that no file is specified. They return the current sample values from the analog-to-digital-converter (ADC) in either mono (<b>in</b>), stereo (<b>ins</b>), or quad (<b>inq</b>). There is however, another stage of buffering involved. The ADC hardware buffers the audio and Csound buffers it again. There is no standard way to set the size of these buffers. These buffers increase the amount of latency already present in the output stage.</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAABdAQMAAADuaLh0AAAABlBMVEX///8AAABVwtN+AAABEUlEQVR42rWUsUrEQBCGv1nCsWLhCVdYBBzBh7AQDWhh6dvY5t7BB7jHsAyo72AhGMHCMmojciQW2d2MckFRbqqP4Z/d2Z1/F0wcdzHe0ZT1zkhGWWJp+00zlz48v1rnv3xYHyS+L+8GzdToveEnw43hD8NieFkO3Jp8V5h+1PCg319UABnAja73Hv7I7KU5fp17JyKyISIOBwUUsbYQ6nBqwXEWPCO0Ie9w+fIonXdzZ9LLM7IHd8pVyF9UcTPd9uePPnrvUjT1eaJvUTPFzZKGSR41TRw1KGwxaF7Wfod2pjPrGcP1SO3zSN76Njfuuu6NrIBQrnynQrVyzS4MTwHmI2/81vCr2feHP2E3/SHNJ4KCTgP1eN2JAAAAAElFTkSuQmCC" width="85" height="93" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 2.12.</b> Block diagram of <em>instr 308</em>, a simple audio input instrument.</figcaption></figure>
+<pre>      instr  308
+asig  in
+      out    asig
+      endin</pre>
+<p class="cap"><b>Figure 2.13.</b> <em>Instr 308,</em> which passes audio direct from input to output.</p>
+<p>Instrument 308 is the simplest possible instrument using real-time input. The input signal is read in mono into <em>asig</em> and then it is immediately sent to the audio outputs. When you run this, you will hear the audio input to your computer reflected through the audio output for 30 seconds. It will be delayed by the latency of your system.</p>
+<h3>Voices = Wind</h3><p>Michael Berry’s composition <em>Voices = Wind</em> (1995) was on the CD-ROM with this chapter. It lasts ten minutes. One <b>fof</b> instrument sings and whispers, and the instrument computes where each voice stands in a room and how it reflects from the four walls.</p><div class="run" data-t="voiceswind"></div>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion</h2>
+<p>Real-time software synthesis and processing is the future of audio production. We are just beginning to see affordable systems which can perform audio manipulation in real-time. All of the Csound real-time opcodes have been added to a pre-existing structure, which places distinct limitations on their use. Current Csound developers however, are paying more attention to real-time possibilities and, slowly, Csound will get faster and more flexible. As computers get faster and manufacturers improve their sound hardware, real-time Csound will seem less like an esoteric option and more like an essential feature.</p>
+<p>Michael Berry</p><p style="color:var(--soft)">Chapter 2 of the CD-ROM of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch102-csds.js"></script>
+<script src="ch102-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#cdrom">All chapters</a>'+[['intro','Introduction'],['midi','MIDI'],['conclusion','Conclusion']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch102-style')==='modern'?'modern':'classic';
+const key=t=>`ch102-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch102-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='307')$('#hero-play').textContent=s==='Play'?'Play the last instrument':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='307'?stop():play('307');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='307')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>

@@ -50,6 +50,8 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | Chapter | Title | Author | To print | Review notes |
 |---|---|---|---|---|
 | 1 | [Csound-based Microtonal Synthesis and Control with MIDI](cd1/) | Bill Alves | [PDF](downloads/Csound-Book-CD-Chapter-1.pdf) | [Notes](cd1/NOTES.md) |
+| 2 | [Real-time Synthesis in Csound with MIDI Control](cd2/) | Michael Berry | [PDF](downloads/Csound-Book-CD-Chapter-2.pdf) | [Notes](cd2/NOTES.md) |
+| 3 | [MIDI Instrument Designs for Real Time Performance](cd3/) | Gabriel Maldonado | [PDF](downloads/Csound-Book-CD-Chapter-3.pdf) | [Notes](cd3/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
