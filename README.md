@@ -45,6 +45,12 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 31 | [Extending Csound](chapter31/) | John ffitch | [PDF](downloads/Csound-Book-Chapter-31.pdf) | [Notes](chapter31/NOTES.md) |
 | 32 | [Adding New Unit Generators to Csound](chapter32/) | Marc Resibois | [PDF](downloads/Csound-Book-Chapter-32.pdf) | [Notes](chapter32/NOTES.md) |
 
+### The chapters of the CD-ROM
+
+| Chapter | Title | Author | To print | Review notes |
+|---|---|---|---|---|
+| 1 | [Csound-based Microtonal Synthesis and Control with MIDI](cd1/) | Bill Alves | [PDF](downloads/Csound-Book-CD-Chapter-1.pdf) | [Notes](cd1/NOTES.md) |
+
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
 ## Run it
