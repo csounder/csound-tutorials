@@ -88,6 +88,10 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 37 | [Composing With Csound: adeson TN](cd37/) | Magdalena Klapper | [PDF](downloads/Csound-Book-CD-Chapter-37.pdf) | [Notes](cd37/NOTES.md) |
 | 38 | [The Csound SuperSampler/Sequencer](cd38/) | James Mobberley | [PDF](downloads/Csound-Book-CD-Chapter-38.pdf) | [Notes](cd38/NOTES.md) |
 | 39 | [Granular Strategies](cd39/) | Jon Christopher Nelson | [PDF](downloads/Csound-Book-CD-Chapter-39.pdf) | [Notes](cd39/NOTES.md) |
+| 40 | [On Composing The Impossible Planet](cd40/) | Luca Pavan | [PDF](downloads/Csound-Book-CD-Chapter-40.pdf) | [Notes](cd40/NOTES.md) |
+| 41 | [Extending Timbral Possibilities for Mixed Ensembles](cd41/) | Ileana Perez | [PDF](downloads/Csound-Book-CD-Chapter-41.pdf) | [Notes](cd41/NOTES.md) |
+| 42 | [Composing Invade: Areas Where Nothing’s Definite](cd42/) | Derek Pierce | [PDF](downloads/Csound-Book-CD-Chapter-42.pdf) | [Notes](cd42/NOTES.md) |
+| 43 | [Reteplas: Microtonal Csound Composition](cd43/) | Sal Sofia | [PDF](downloads/Csound-Book-CD-Chapter-43.pdf) | [Notes](cd43/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 

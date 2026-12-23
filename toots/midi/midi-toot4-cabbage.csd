@@ -1,5 +1,5 @@
 <Cabbage>
-form caption("Chorusing - Csound Book Toot 4") size(720, 420), colour(20, 22, 42), pluginId("Ymqz")
+form caption("Chorusing - Csound Book Toot 4") size(720, 456), colour(20, 22, 42), pluginId("Ymqz")
 label bounds(14, 12, 460, 22) text("Toot 4  Chorusing") align("left") fontColour(255, 210, 31)
 label bounds(476, 16, 90, 16) text("MIDI learn") fontColour(169, 175, 208)
 combobox bounds(568, 12, 138, 24) channel("learn") value(1) text("off", "Volume", "Pan", "Filter cutoff", "Filter feedback", "Delay send", "Delay time", "Delay feedback", "Chorus send", "Reverb send", "Reverb time")
@@ -23,7 +23,11 @@ rslider bounds(434, 166, 86, 100) channel("delaytime") range(0, 1, 0.4, 1, 0.001
 nslider bounds(522, 200, 44, 30) channel("cc_delaytime") range(0, 127, 24, 1, 1) text("CC") fontColour(255, 210, 31), textColour(169, 175, 208)
 rslider bounds(574, 166, 86, 100) channel("delayfb") range(0, 1, 0.35, 1, 0.001) text("Dly fb") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(662, 200, 44, 30) channel("cc_delayfb") range(0, 127, 25, 1, 1) text("CC") fontColour(255, 210, 31), textColour(169, 175, 208)
-keyboard bounds(14, 296, 692, 108)
+label bounds(14, 290, 62, 18) text("Presets") align("left") fontColour(169, 175, 208)
+combobox bounds(78, 286, 300, 26) channel("presets") channelType("string") populate("*.snaps") automatable(0)
+filebutton bounds(386, 286, 150, 26) channel("savePreset") text("Save as", "Save as") populate("*.snaps", "test") mode("named preset")
+filebutton bounds(544, 286, 162, 26) channel("deletePreset") text("Delete", "Delete") populate("*.snaps", "test") mode("remove preset")
+keyboard bounds(14, 332, 692, 108)
 </Cabbage>
 <CsoundSynthesizer>
 <CsOptions>

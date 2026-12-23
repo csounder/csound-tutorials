@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>On Composing The Impossible Planet</title>
+<meta name="claude:search" content="CD-ROM Chapter 40 of The Csound Book, by Luca Pavan: On Composing The Impossible Planet, as an interactive page with playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>On Composing <i>The Impossible Planet</i></h1>
+<p>CD-ROM Chapter 40 of <i>The Csound Book</i><br>Luca Pavan</p>
+<p>Five seconds of a singing voice become the wind of an empty Earth, and the wind goes around you. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="4003" id="hero-play">Play the turning wind</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}a{overflow-wrap:anywhere}figure.gif img{background:#fff;padding:6px;border-radius:4px}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#using-csound,#the-piece,#conclusions{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Abstract</h2>
+<p>The idea of this work comes from the short story <em>The Impossible Planet</em> (1953) by Philip K. Dick (1928-1982). The story is set on Earth in a future time after a catastrophic event. The piece wants to recall, in a metaphorical sense, the description of the sounds in the landscape. The whole work is realized with the sound synthesis program Csound. I used only an original Csound instrument and a recorded sound of a female singing voice. This sound has been transformed, filtered and put in different locations in the stereophonic environment. I used the voice after some experiments with different kinds of sound: the voice sounds, because of their characteristics, gave the effect I was searching for producing a wind simulation. To produce the wind effect the voice is stretched many times and the pitch is controlled by a random process. The spatialization has been obtained with the creation of a circular movement of sounds: if the higher frequencies of a sound are progressively eliminated one perceives the sound as behind. I used this technique to obtain a simulation of a wind coming from different directions. In my Csound instrument I have included the control of the number of sound rotations in the stereophonic environment: when I have changed the number of sound rotations it has been possible to realize a dynamic sound movement. The structure of the piece is divided in two parts: the first, which is only one minute in length, is composed with no filtered sound. The second part is realized with filtered sounds and a large number of sound rotations. The filtered sounds come from a bank of resonant filters. The second part is recognizable especially by the presence of a higher pitch of sounds, that is the result of using the bank of filters. Two different reverberation units are used, one to transform sounds, the other for reverberation of the whole piece. The first reverberation unit controls the decay of high frequencies in the reverberated sounds. This parameter is controlled by a different function for each stereo channel. The second reverberation unit is used for simple reverberation. The goal of the piece was to obtain a dark sound, evoking a dead landscape: this was obtained especially with time stretching of the voice sound, using a particular Csound unit (<em>sound warp</em>, by R. Karpen, 1992-97): it can stretch a sound and change its pitch at the same time. So the piece is realized with only one Csound instrument: this is possible because of the Csound powerful features.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing. Save WAV writes the sound to a 24-bit file, with your changes in it.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the original chapter. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound. The header sets <code>0dbfs = 1,</code> so an amplitude of 10000 has become 0.3. <a href="../chapter1/">Chapter 1</a> explains why.</p>
+</div></section>
+<section id="using-csound"><div class="w"><h2>Using Csound to Create Music</h2>
+<p>Csound is presently one of the best known programs for digital sound synthesis. It is the development of a large number of languages (starting from the early 1960s: Music4B, Music 360, Music11 etc.) and runs on many different platforms. Because it is entirely written in C, it can be easily installed on any machine running a Unix system or the C language. These features permitted a strong development of Csound. Today we can say that it is objectively possible to create digital music with really few limitations. Of course, composers ask for realtime synthesis and Csound cannot support this yet. Probably the next generation of computer processors will give the composer the advantages of realtime synthesis. Csound works with two files, an <em>orchestra file</em> and a <em>score file</em>. In the orchestra file it is possible to build whatever instrument for producing or transforming sounds. In the score file we can control every single moment of the output sound. The composer can realize complex algorithms and produce music in a relatively brief time (depending on the algorithm's complexity). The goal of Csound developers is now realtime: today it is possible to run some Csound versions in realtime, but only for some algorithms. Composers and developers can appreciate the progress in digital sound synthesis. To learn Csound can be slow and sometimes difficult: there are some utility programs that can help the composers to build instruments and scores. These programs have many limitations, but they can give a good help to many people that want to use Csound, especially the beginners. An example of a simple interface for Csound is my score generator MCCs - Musique Concrëte for Csound.</p>
+<div class="mod"><h4>Csound today</h4><p>Realtime came very soon after this chapter was written. The piece took six hours to compute in 1997. A computer of today needs about a minute and a half, and it can play the piece while it computes it.</p></div>
+</div></section>
+<section id="the-piece"><div class="w"><h2>The Idea of a Metaphorical Piece and its Realization</h2>
+<p><em>The Impossible Planet</em> (1953), a short story by Philip K. Dick (1928-1982), is a representation of the Earth in a future time after a catastrophic event. My piece wants to recall, in a metaphorical sense, the story's descriptions of the sounds in the landscape. These descriptions are extremely accurate, especially the sounds of wind. We can easily imagine the landscape's desolation reading it. The other elements of the story, including the human figures, are in second order in comparison with the landscape. I had the idea to reproduce the soundscape immediately after reading the story. Csound is the powerful language of sound synthesis that permitted me to realize that idea. I projected and realized a Csound instrument in which a series of features are included. The first thing was the possibility of wind simulation. To obtain the wind simulation I chose a particular method, using <code>sndwarp</code>, a Csound opcode that can stretch sounds and control their pitches at the same time. The stretch and pitch parameters are controlled by two oscillators, the functions in the oscillators are random functions. Csound can easily generate random functions (gen 21). I used a beta-distributed random function. The density function of beta distribution is given by</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgIAAABIAQMAAAC+1w+sAAAABlBMVEX///8AAABVwtN+AAABmklEQVR42u2UMU/bQBiGn+9iJVaFomNjqJQbGbtncTfGjozJP8jC0KUcVYawZezYn8BP8FKpv6BidDdGCyERIvAx2CYEZFe5ZKDonsE+W++9+r73Th8EAoHAf4H226ZWy9EbqKEmASD1cKx3pJXPJ2+HpHpqzy7qPA+8c6hr3/N2+HtPnECSffN1GETEFjK+b+AwxgIcPkVqId/oPnwul7+BfnbFTwNDe7Ny/DfT6gCBKAGShP34uaAHQNxYg0zB2fKzqLzu1kRiW269gu75ZaWpnTrF8oUsBp03OixPZ9BzzjmXlU4PqvtCdji0X5qTFJPhvoqIiFHp885XzP+cmZbjMElar/sZYDKG87UezvigWpKEUYrkCom4NgCGX3ZN5dKls81dKLHgfihUUf7LXwWvJt1O1nKj1L4FIgpX/lsA61274567aM4hMgqY6YmMGxQ9RkObfmx0ODIRsNAzmduW6dNyFhMdA1Mdi7Z+k3aeL0qnrWf17qb9hkj9vtUnnfFgK68YK9tVE4lfS6tNhdtBKIFAIBB4pzwCcJhYgXNd+LcAAAAASUVORK5CYII=" width="514" height="72" alt="" style="max-width:100%;height:auto"></figure>
+<p>The expression B(<em>a</em>, <em>b</em>) has no effect on the shape of the function, as it gives an area of one under the density curve between zero and one. The two parameters <em>a</em> and <em>b</em> are generally set greater than 0. I used five different table lengths in the beta distribution, from 512 points to 32 points. For instance, there is a substantial difference between a 512 point table (table 10) and a 32 point table (table 14), giving variety in the output sounds. The first block of the Csound instrument is shown below:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJcAAACEAQMAAACnEysPAAAABlBMVEX///8AAABVwtN+AAAB4ElEQVR42u2UzWoTURSAv3Nn6MyindSsKmIbXLlrFgE3wY7VB3Dn2mdwoyDkFhe68g3E+gb6AmUKAWOpUNy46aJEEJcTKJLUOMfF3BsntREEf4J6YC7c756/e+45A/+c7Gzv0BgefQUG9s71SV83WV9/vCnRSzDl0bUOjO48wOhtiwFGq1huAjVMOHR6fWg9B2iPCay3pQeRpYs8KdkJiMAIQFNnuwp6AAwgjqfyvHwp2ZR6NPsiMWABUgiZ5Dwl88SADVVVzUBVVXWm7UBERIBdEZHwD9/j/nX7DetuZQDIIJkw8Wr1wLEPXAHJYBsDgdPreU+HZ8RtfC+XY9DUAAe+AWARIACaIkm5Y8EvK5SLAfEmoQtjYAxQADlA2c+FdU5PAJoz35KsPCbwG+cnB4Ks/AzwCCQHigaEWanfHxAtZUDc5cKL0rYGNQDa0HY1OLYsAfAGWi6u5AwBiLJgMsaqOQCBaubZmroH6RSn6+tHZ95n5gdma02n5Gy9EEZSBcHfU4Nfw6KHy8/uxTeu3q0w2bXL+4sL7/Z9TQF68fnP9uPbqq1ru4tV9skyJonetyqsbNmk6FVYPEwL83TLUomhG536rVfoJMUV/r/lT2UhRDpFZOb/77SX3zTncy1fAEuziNZiGsAGAAAAAElFTkSuQmCC" width="151" height="132" alt="" style="max-width:100%;height:auto"></figure>
+<div class="run" data-t="4001"></div><p class="cap">The same five seconds of voice, five times. Each wind uses a shorter table of random numbers, from 512 points to 32, so the glissandi become shorter and steeper steps.</p>
+<p>It was easy to produce a wind effect by stretching sounds many times, while the random function that controls the pitch created an unfinished series of <em>glissandi</em>. I also decided to realize a different kind of sound, simply filtering the signal coming out from <code>sndwarp</code>. With a bank of resonant filters I obtained different sounds, especially on the higher frequencies. The Csound opcode that simulates a resonant filter is reson. The central frequencies of the resonant filters are the same as the partials of an orchestra bell. The output filtered signal has a balanced amplitude with the input signal. To get this I used the Csound opcode balance. Now the instrument became like this:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhQAAAEYAQMAAAA+nv1AAAAABlBMVEX///8AAABVwtN+AAAFNElEQVR42u2bT2wUVRjAf29n2S3Qsgvyp2ClizHRGBPgZGNqdwSj3vSIB03lRDwYMCZghHSqKDVq9IiXUg9GLiYYL2hMGLQBDsQSiZxQpk0TMJJ0+kezu2zn87BvgC3pLs5rLJb3JbPzsvPNb77v/X9vvgErVhLI1uNbvZaerrtRVfNdeHhF99H2jQ/8sNJv/zo8fWLEnZ+RavSAfMFHXvnCx/u8lySM6HkvYC2Q9lV/RCIGZY+26wA5gSES+sIUqCEmYU8yX8QD10VcgM8S+pL1YAaouqRSico2lhXRO23h8NNFd7EqagooAOSbWZtaoKdZxtJkzCs5EREJoSgiIv5i+TKrlFLKhUmllFK2bJcUozMfGDMmt2yrJQ7u9BL7UtDn4X4/GaPCKh+2wTWUh0rYXqbixJMLUC7nFrNsZ0EuoIfcxo9qcDEMC9RqiLh4SQxUnv7JgP7593a4+qoCaEmWUz7g6IPWZHYM6fsjLzljIdrtBZ2V4gLtyejd+iDURwI7xmLGAKgwmR1ZDxUAbK5NEZOI4+P4ADnIJc3ugGwN5tGRlHGQnlqtDyklZRSlqmfdEiZlZEX3653iJa5/LXM7ZzveWsZSnGtnpU4Wba4tqk5s2VqGZdw/DDU6/NirO1bnBpsw0o0Y29e0TDvq7W9NfJkKI+nNG/mipx1Z18AXCRCcd7/81cSXEwBO35sGdqSiNdJf7Ar2mPgyMrbsE70KSSSZO1czts1ZhmVYxn/GUPXz5EWbr8fi2XKx67kGy7qguY7T5PrK8jljO7o6zPOja8rYDOU7nqkdKT9yTe1YBXtNy2XdFIwb2rEXVpn6EkAWWN6VPE+dIaj4kG41qOnalrZnk9uxDmAXRAb1owOMyyXQdWR5l0FN1/u4Jp1Hz9CNiU8f8k3aS3aMRzeefv+ECeN1AHrPmzBKHair3amLBusXzo8jmyrLZhqN+v1eYzt+AeSQ56gG0syXvzwgX1pvkh+Ru1kFpwY6TLsPmvRkXrP2cg5AvWTUJ18CyBjVU8pxfI4Bo+IDj5uNL7INOGk4Rr0A6oIh4xJkXENGGTaYjrcVn02mDClw3Hj+scsJjBnjadeY8ee6jy6bMqqXzz5nypjdo37GpD8FCMY2L8A8ea05Q31vzvjtkftp7VErWxUluHW0UG9HPPItixOr48Qz+py6Q8W1a0LLsAzLsAzLuPcZjohEIiJHROSGiEiniEyISLVPRE6JyGSscjZWKYrIFREpLaAv8YAaR1qkyzqRH41H1n6duKkyqRMFW7aW8X9i5I51dx0G6Ow5sK8F4GB5dLgAqOmrR/IekB0Z7NhRp1Ke/mnAvcUof5NpdQEmd7e2ewBnPty+G4ANW04PAMy+/F6mUKfy8erXhuvmyZGrV4+z/TtriSlnpd4CaX1Cr1LDOSrjmfW37Mi+qC/nBjXqqf16v+KP32tn56sDc1TemqjLj8q+y7VA1+mxk7VtxvNHglqgwtYHvQhg9rs3aoGbN1WOtvlyG0O8v/Wqmut6NYne3wvjwDH/xhyVEr31Zev+qKND+w6HOsQgX7u5pVSsXSmMVutV0tVO7zbGSGWmBCCDM9dCgGj/yJAPUL5S7APg6qFKtU6lOnHM9ebusKsP4j/iQOLW2NrtsfKZWEVH+tPefG/LtlvLWFIM/dY7it+CV+Ow0bAzDhzt04mbKjmdCBb2nWfqji2m/O2fStR9RJmuj+K27dYyLMMyLMMyuOf31wWD/fW0/oB5Xk3XXzp5WpTGcjcPce+NuC0rVqxYmU/+AY7NCFTPaL0HAAAAAElFTkSuQmCC" width="532" height="280" alt="" style="max-width:100%;height:auto"></figure>
+<div class="run" data-t="4002"></div><p class="cap">First the wind alone, then the same wind through the seven filters of the bell, and then a faster one.</p>
+<p>Another important thing I wanted to realize was a wind coming from different directions in a stereophonic environment. To realize this feature I decided to simulate a circular movement of sounds. If the higher frequencies of a sound are progressively eliminated, one perceives the sound as coming from behind. It is the same behaviour as human ears. To realize this effect I used two Butterworth passband filters, one per channel. The Csound opcode for a Butterworth passband filter is butterbp. The central frequency of each filter is controlled by a function (ftable 7) that progressively introduces and then eliminates the higher frequencies. When the high frequencies are put in the sound again, the effect is realized and we perceive a sort of "circular sound" moving around us. I put a control for the number of sound rotations in the instrument. In the instrument it is also possible to set the direction of rotation of each sound: the sound can move from left to right channel, or vice versa. So the instrument became like this:</p>
+<figure class="gif"><img src="data:image/png;base64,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" width="528" height="385" alt="" style="max-width:100%;height:auto"></figure>
+<div class="run" data-t="4003"></div><p class="cap">Four turns in 16 seconds, then four turns in the other direction, then sixteen fast turns of the filtered sound. Use headphones.</p>
+<p>To complete the instrument I added reverberation, using both available Csound opcodes, reverb and reverb2. I used reverb2 for a local reverberation, but also obtaining an effect at the same time: the last p-field in reverb2 controls the decay of the higher frequencies, but in the instrument we have this parameter controlled by a function (ftable 8) according to circular sounds. So the higher frequencies have a faster decay according to the movement of the central frequency in the Butterworth filters. Reverb is used for global reverberation, so it works in another instrument and with global variables. The complete instrument is shown below:</p>
+<figure class="gif"><img src="data:image/png;base64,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" width="577" height="586" alt="" style="max-width:100%;height:auto"></figure>
+<h3>Complete design instrument for The Impossible Planet</h3>
+<div class="run" data-t="4004"></div><p class="cap">The complete piece: 106 notes of one instrument, 7 minutes and 57 seconds. It is a lot of work for a browser. If it breaks up on your computer, press Save WAV and listen to the file.</p>
+<p>The output sound produced by this orchestra is very different from the input sound source. The sound source is totally transformed. This strong transformation depends especially on sound time stretching and pitch control. For the same reason in the output sound there is also a predominance of lower frequencies. To avoid frequencies too low I added two high-pass Butterworth filters for reverberated signal (the Csound opcode is butterhp). After some experiments with different sound sources I decided to use a voice sound. The particular spectrum of voice sound generated a peculiar output sound. I used five seconds of a female voice sound. The piece is divided in two parts. The first part is completely realized without filtered sounds. It is a short section and I also think about it as a sort of introductory section. The second part is composed with filtered and unfiltered sounds. It is the important part of the piece: the filtered sounds now create music on two levels with the introduction of high frequencies. So the two levels are now the wind sounds and the higher frequency sounds. In this part there is a higher tension, obtained by a larger number of sound rotations and by filtered sounds.</p>
+</div></section>
+<section id="conclusions"><div class="w"><h2>Conclusions</h2>
+<p>The main features of <em>The Impossible Planet</em> are the simplicity of its structure and, at the same time, its complex textures. I tried to realize a metaphorical work simulating a soundscape, but paying attention especially to the formal coherence. In this sense my way of thinking of music also reflects my classical music background. In all my tape works there is mainly a research of internal coherence: my principal interest is the creation of new timbres and their possible application in musical structures. <em>The Impossible Planet</em> reveals only a little part of Csound capabilities. Actually only powerful programs like Csound give me these opportunities. When new processors will allow the realtime synthesis, composers will have increased possibilities to control the many kinds of sounds produced by digital synthesis. It will be the bet for the future of electroacoustic music.</p>
+<h3>Technical details</h3><ul><li>Duration: 7:57</li><li>Instrumentation: tape only</li><li>Hard disk requirements: 85 MB</li><li>Compilation time: 6 hours and 5 minutes with a Pentium processor at 120 MHz (1997)</li><li>Input soundfile: a female singing voice, 5 seconds, mono, 44,100 Hz</li></ul>
+</div></section>
+<section id="references"><div class="w"><h2>References</h2>
+<p>Benade, A. H. (1976). <em>Fundamentals of musical acoustics</em>. London: Oxford Univ. Press.</p>
+<p>Deutsch, D., ed. (1982). <em>The psychology of music</em>. New York: Academic.</p>
+<p>Dick, P. K. (1992). The Impossible Planet. <em>The collected stories of Philip K. Dick</em>. New York: Citadel Press.</p>
+<p>Dodge, C., &amp; Jerse, T. (1985). <em>Computer music: synthesis, composition and performance</em>. New York: Schirmer Books.</p>
+<p>Keane, D. (1980). <em>Tape music composition</em>. London: Oxford Univ. Press.</p>
+<p>Manning, P. (1985). <em>Electronic and computer music</em>. London: Oxford Univ. Press.</p>
+<p>Roads, C., &amp; Strawn, J., eds. (1985). <em>Foundations of computer music</em>. Cambridge: MIT Press.</p>
+<p>Roederer, J. G. (1975). <em>Introduction to the physics and psychophysics of music</em>. New York: Springer.</p>
+<p>Wells, T. (1981). <em>The technique of electronic music</em>. New York: Schirmer Books.</p>
+<p>Luca Pavan</p><p style="color:var(--soft)">Chapter 40 of the CD-ROM of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch140-csds.js"></script>
+<script src="ch140-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#cdrom">All chapters</a>'+[['intro','Abstract'],['using-csound','Using Csound'],['the-piece','The piece'],['conclusions','Conclusions'],['references','References']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch140-style')==='modern'?'modern':'classic';
+const key=t=>`ch140-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Save CSD</button><button class="wv">Save WAV</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ $('.wv',el).onclick=()=>wavJob?.t===t?wavJob.cancel():saveWav(t);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch140-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const sayQ=new Map();let sayT=0;
+const say=(r,m,err)=>{if(!sayQ.has(r))sayQ.set(r,[]);const q=sayQ.get(r);q.push([m,err]);if(q.length>4000)q.splice(200,1000);sayT||=setTimeout(sayAll,60)};
+function sayAll(){sayT=0;for(const[r,q]of sayQ){sayQ.delete(r);r.log.append(...q.map(([m,err])=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';return s}));
+ const x=r.log.childNodes.length-601;if(x>0){for(let i=0;i<x;i++)r.log.childNodes[200].remove()}r.log.scrollTop=1e9}}
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='4003')$('#hero-play').textContent=s==='Play'?'Play the turning wind':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='4003'?stop():play('4003');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- Save WAV: Csound performs the code on the page into a 24-bit file, as fast as the computer allows ---------- */
+let wavJob=null;
+async function saveWav(t){
+ if(wavJob)return;if(run)await stop();
+ const r=runs[t],b=$('.wv',r.el),src=r.ta.value,name=fileOf(t).replace(/\.csd$/,'.wav'),me=wavJob={t},t0=Date.now();
+ const gone=new Promise((_,no)=>me.cancel=()=>{me.off=1;no(new Error('Stopped. No WAV file was saved.'))});gone.catch(()=>{});
+ const tick=()=>b.textContent=`Cancel (${Math.round((Date.now()-t0)/1000)} s)`;tick();const clock=setInterval(tick,1000);
+ r.log.textContent='';say(r,'Writing '+name+' ...');
+ $$('.wv').forEach(x=>x!==b&&(x.disabled=true));
+ // the workers of this performance, so that Cancel can end one that is still busy
+ const ws=[],Wk=self.Worker;
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(src)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100});
+  const {Csound}=await Promise.race([engine(),gone]);
+  self.Worker=class extends Wk{constructor(...a){super(...a);ws.push(this)}};
+  let cs;try{cs=await Promise.race([Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false}),gone])}finally{self.Worker=Wk}
+  me.cs=cs;cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  await cs.setOption('--sample-rate=0');
+  if(typeof SAMPLES!=='undefined')for(const n in SAMPLES)if(src.includes(n))await cs.fs.writeFile(n,aif(n));
+  const opt=/(<CsOptions>)([\s\S]*?)(<\/CsOptions>)/,to=' -o out.wav -W -3 ',code=opt.test(src)?src.replace(opt,(_,a,o,z)=>a+'\n'+o.replace(/(^|\s)(-o\s*\S+|-i\s*adc\S*|-[Wf3sd]\b)/g,'$1')+to+'\n'+z):src.replace(/<CsoundSynthesizer>/,'$&\n<CsOptions>'+to+'</CsOptions>');
+  if(await Promise.race([cs.compileCSD(code,1),gone])!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  const done=new Promise(ok=>{cs.on('renderEnded',ok);cs.on('realtimePerformanceEnded',ok)});
+  if(await Promise.race([cs.start(),gone])!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  await Promise.race([done,gone]);await cs.reset();
+  const wav=await cs.fs.readFile('out.wav');if(!wav||wav.length<100)throw new Error('Csound made no sound, so there is no WAV file.');
+  await save(name,new Blob([wav],{type:'audio/wav'}));say(r,`Saved ${name}, ${(wav.length/1e6).toFixed(1)} MB.`);b.textContent='Saved';
+ }catch(e){say(r,e.message||String(e),!me.off);if(!me.off)r.det.open=true;b.textContent=me.off?'Stopped':'No file'}
+ clearInterval(clock);
+ if(me.off)ws.forEach(w=>w.terminate());else try{await me.cs?.terminateInstance()}catch{}
+ try{await me.ac?.close()}catch{}
+ wavJob=null;setTimeout(()=>{if(wavJob?.t!==t)b.textContent='Save WAV'},1600);$$('.wv').forEach(x=>x.disabled=false)}
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='4003')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
