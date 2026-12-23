@@ -13,8 +13,9 @@ box.innerHTML=`<div class="top"><button class="pw">Start</button><label class="f
 <div class="scr"><div><span>Waveform</span><canvas class="wf"></canvas></div><div><span>Spectrum, 40 Hz to 16 kHz</span><canvas class="sp"></canvas></div></div>
 <div class="ct">${G.map(G=>'<div>'+G.map(([g,l])=>`<fieldset><legend>${g}</legend>${l.map(c=>`<div class="k" data-c="${c}"><span>${SH[c]}</span>${by[c].opts?`<select aria-label="${g} ${SH[c]}">${by[c].opts.map((o,i,a)=>`<option value="${i/(a.length-1)}">${o}</option>`).join('')}</select><input type="hidden">`:`<input type="range" min="0" max="1" step=".001" aria-label="${g} ${SH[c]}">`}<output></output><button title="MIDI learn: click, then move a knob or slider on your keyboard"></button></div>`).join('')}</fieldset>`).join('')+'</div>').join('')}</div>
 <div class="ps"><label class="f">Presets<select class="pr"></select></label><label class="f">Name<input class="nm2" type="text" maxlength="40" placeholder="My keyboard" autocomplete="off"></label><button class="psv">Save preset</button><button class="pdl" disabled>Delete</button><button class="pex">Export all</button><button class="pim">Import</button><input class="pfi" type="file" accept=".json,application/json" hidden></div>
+<div class="hr"><button class="hd" aria-pressed="false" title="Keyboard: L">Hold</button><button class="ar" aria-pressed="false" title="Keyboard: A">Arpeggiate</button><span class="arx" hidden><label class="f">Pattern<select class="ap1"><option value="up">Up</option><option value="down">Down</option><option value="updown">Up and down</option><option value="order">As played</option><option value="random">Random</option><option value="chord">Chord</option></select></label><label class="f">Speed<select class="ap2"><option value="1">1/4</option><option value="0.5">1/8</option><option value="${1/3}">1/8 triplet</option><option value="0.25">1/16</option><option value="${1/6}">1/16 triplet</option><option value="0.125">1/32</option></select></label><label class="f">Octaves<select class="ap3"><option>1</option><option>2</option><option>3</option></select></label><label class="f">Length<input class="ap4" type="range" min=".1" max="1" step=".01"></label><label class="f">Tempo<input class="ap5" type="number" min="20" max="400" value="100"></label></span></div>
 <div class="kb" role="application" aria-label="Piano keyboard. Play with the mouse, or with the letters of the computer keyboard."></div>
-<div class="ks"><button class="od" aria-label="One octave down">Octave −</button><button class="ou" aria-label="One octave up">Octave +</button><button class="pn">All notes off</button><button class="rc">Reset the CCs</button><p>Play the lower octave with Z S X D C V G B H N J M and the upper one with Q 2 W 3 E R 5 T 6 Y 7 U. The [ and ] keys change the octave. Play near the front of a key for a louder note.</p></div>
+<div class="ks"><button class="od" aria-label="One octave down">Octave −</button><button class="ou" aria-label="One octave up">Octave +</button><button class="pn">All notes off</button><button class="rc">Reset the CCs</button><p>Play the lower octave with Z S X D C V G B H N J M and the upper one with Q 2 W 3 E R 5 T 6 Y 7 U. The [ and ] keys change the octave, L is Hold and A is the arpeggiator. Play near the front of a key for a louder note.</p></div>
 <p class="msg" role="status">Press Start, then play.</p><div class="sq"></div><details class="cd"><summary>The complete code (you can change it)</summary><textarea spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off" aria-label="Code of the MIDI instrument"></textarea><div class="ks" style="margin-top:8px"><button class="ap">Run my changes</button><button class="rv">Back to the original</button></div></details><details><summary>Csound console</summary><pre class="lg"></pre></details>`;
 const say=(t,e)=>{const m=$('.msg');m.textContent=t;m.classList.toggle('er',!!e)};
 /* ---- the code, with your settings written into it ---- */
@@ -48,22 +49,45 @@ plist(mem.get('csound-midi-last'+MK)||'');if(pr.value)pset(P()[pr.value]);
 const held=new Map();
 const midi=(a,b,c)=>run?.on&&run.cs.midiMessage(a,b,c).catch(()=>{});
 const key=n=>$(`.kb i[data-n="${n}"]`);
-function on(n,v,who){if(n<0||n>127)return;if(!run){power().then(()=>held.has(who)&&midi(144,n,v))}held.set(who,n);key(n)?.classList.add('dn');midi(144,n,v);recOn(who,n,v)}
-function off(who){const n=held.get(who);if(n==null)return;held.delete(who);recOff(who);if(![...held.values()].includes(n)){key(n)?.classList.remove('dn');midi(128,n,0)}}
-const panic=()=>{halt();[...held.keys()].forEach(off);midi(176,123,0);for(let n=0;n<128;n++)midi(128,n,0)};$('.pn').onclick=panic;
+const vel=new Map(),phys=new Map(),latch=new Map(); // the notes that sound, the keys under your fingers, and the notes that Hold and the arpeggiator work with
+function snd(n,v,who){if(n<0||n>127)return;if(held.has(who))cut(who);held.set(who,n);vel.set(who,v);key(n)?.classList.add('dn');if(!run)power();midi(144,n,v);recOn(who,n,v)}
+function cut(who){const n=held.get(who);if(n==null)return;held.delete(who);recOff(who);if(![...held.values()].includes(n)){key(n)?.classList.remove('dn');midi(128,n,0)}}
+const A={hold:0,arp:0,pat:'up',rate:.25,oct:1,gate:.6,...mem.get('csound-midi-arp'),i:0,next:0,tm:0};A.hold=A.arp=0;
+function on(n,v,who){if(n<0||n>127)return;if(!A.hold&&!A.arp)return snd(n,v,who);
+ if(A.hold&&!phys.size){for(const x of[...latch.keys()])cut('h'+x);latch.clear()} // the first key of a new chord replaces the old one
+ phys.set(who,n);latch.delete(n);latch.set(n,v);if(A.arp){if(!run)power();arpGo()}else snd(n,v,'h'+n);marks()}
+function off(who){if(!phys.has(who))return cut(who);const n=phys.get(who);phys.delete(who);if(!A.hold&&![...phys.values()].includes(n)){latch.delete(n);cut('h'+n)}marks()}
+const letgo=()=>[...new Set([...phys.keys(),...[...held.keys()].filter(k=>k!=='arp'&&!latch.has(+String(k).slice(1)))])].forEach(off);
+const drop=()=>{phys.clear();latch.clear();[...held.keys()].forEach(cut);marks()};
+function marks(){$$('.kb i').forEach(k=>k.classList.toggle('la',!!A.arp&&latch.has(+k.dataset.n)))}
+/* the arpeggiator takes its tempo from the sequencer */
+function arpList(){const u=[...latch.keys()],up=u.slice().sort((a,b)=>a-b),b=A.pat==='order'?u:up;let l=[];for(let o=0;o<A.oct;o++)l.push(...b.map(n=>[n+12*o,latch.get(n)]));l=l.filter(x=>x[0]<128);if(A.pat==='down')l.reverse();if(A.pat==='updown'&&l.length>2)l=l.concat(l.slice(1,-1).reverse());return l}
+function arpGo(){if(A.tm||!A.arp||!latch.size)return;if(!run?.on){return}const now=run.ac.currentTime;A.i=0;A.next=now;if(T.on&&!T.wait){const q=T.pos%A.rate;if(q>.02)A.next=now+(A.rate-q)*60/S.bpm}A.tm=setTimeout(arpTick,Math.max(0,(A.next-now)*1000))}
+function arpTick(){A.tm=0;for(const k of[...held.keys()])if(String(k).startsWith('arp'))cut(k);if(!A.arp||!latch.size||!run?.on)return;
+ const d=A.rate*60/S.bpm,now=run.ac.currentTime;if(now-A.next>.3)A.next=now;
+ if(A.pat==='chord')for(const[n,v]of arpList())snd(n,v,'arp'+n);else{const l=arpList(),x=l[A.pat==='random'?Math.floor(Math.random()*l.length):A.i%l.length];snd(x[0],x[1],'arp'+x[0])}A.i++;
+ const mine=[...held.keys()].filter(k=>String(k).startsWith('arp'));if(A.gate<.99)setTimeout(()=>mine.forEach(cut),d*A.gate*1000);A.next+=d;A.tm=setTimeout(arpTick,Math.max(1,(A.next-run.ac.currentTime)*1000))}
+function resume(){for(const[w,n]of held)midi(144,n,vel.get(w)||90);if(latch.size){if(A.arp)arpGo();else for(const[n,v]of latch)if(!held.has('h'+n))snd(n,v,'h'+n)}}
+const HB=$('.hd'),AB=$('.ar'),ax=$('.arx');
+function setA(){HB.setAttribute('aria-pressed',!!A.hold);AB.setAttribute('aria-pressed',!!A.arp);ax.hidden=!A.arp;mem.set('csound-midi-arp',{pat:A.pat,rate:A.rate,oct:A.oct,gate:A.gate});marks()}
+HB.onclick=()=>{A.hold=+!A.hold;if(A.hold){if(!A.arp)for(const[w,n]of[...held])if(!latch.has(n)){const v=vel.get(w)||90;phys.set(w,n);held.delete(w);held.set('h'+n,n);vel.set('h'+n,v);latch.set(n,v)}say('Hold is on. Play a chord, let go, and move the sliders. The next chord takes its place.')}else{const p=new Set(phys.values());for(const n of[...latch.keys()])if(!p.has(n)){latch.delete(n);cut('h'+n)}say('Hold is off.')}setA()};
+AB.onclick=()=>{A.arp=+!A.arp;if(A.arp){for(const[w,n]of[...held])if(!latch.has(n)){latch.set(n,vel.get(w)||90);phys.set(w,n)}[...held.keys()].forEach(cut);arpGo();say(A.hold?'The arpeggiator plays the notes you hold, and goes on when you let go.':'Hold down a chord, and the arpeggiator plays its notes. Turn on Hold to have your hands free.')}else{for(const k of[...held.keys()])if(String(k).startsWith('arp'))cut(k);for(const[n,v]of latch)snd(n,v,'h'+n);say('The arpeggiator is off.')}setA()};
+[['.ap1','pat',String],['.ap2','rate',Number],['.ap3','oct',Number],['.ap4','gate',Number]].forEach(([q,k,f])=>{const e=$(q);e.value=A[k];if(e.selectedIndex===-1)e.selectedIndex=0;e.addEventListener('input',()=>{A[k]=f(e.value);setA()})});
+$('.ap5').onchange=e=>{const q=$('.q-st');q.value=e.target.value;q.dispatchEvent(new Event('change'));e.target.value=q.value};
+const panic=()=>{halt();drop();midi(176,123,0);for(let n=0;n<128;n++)midi(128,n,0)};$('.pn').onclick=panic;
 const kb=$('.kb'),AS={KeyZ:0,KeyS:1,KeyX:2,KeyD:3,KeyC:4,KeyV:5,KeyG:6,KeyB:7,KeyH:8,KeyN:9,KeyJ:10,KeyM:11,Comma:12,KeyQ:12,Digit2:13,KeyW:14,Digit3:15,KeyE:16,KeyR:17,Digit5:18,KeyT:19,Digit6:20,KeyY:21,Digit7:22,KeyU:23,KeyI:24,Digit9:25,KeyO:26,Digit0:27,KeyP:28};
 const LET=Object.fromEntries(Object.entries(AS).filter(([k])=>k!=='Comma').map(([k,n])=>[n,k.slice(-1)]));
 function keys(){const small=box.clientWidth<560,lo=(small?48:36)+12*oct,hi=lo+(small?24:48),base=48+12*oct,wh=[];for(let n=lo;n<=hi;n++)if(![1,3,6,8,10].includes(n%12))wh.push(n);const w=100/wh.length;let h='',x=0;
  for(let n=lo;n<=hi;n++){const b=[1,3,6,8,10].includes(n%12),l=LET[n-base]||'',t=l||(n%12===0?'C'+(n/12-1):'');h+=b?`<i class="bk" data-n="${n}" style="left:${x*w-w*.31}%;width:${w*.62}%">${l}</i>`:`<i class="wh" data-n="${n}" style="left:${x++*w}%;width:${w}%">${t}</i>`}kb.innerHTML=h}
 keys();new ResizeObserver(()=>{const s=box.clientWidth<560;if(s!==keys.s){keys.s=s;keys()}}).observe(box);
-const shift=d=>{const o=Math.max(-3,Math.min(3,oct+d));if(o===oct)return;[...held.keys()].forEach(off);oct=o;keys()};$('.od').onclick=()=>shift(-1);$('.ou').onclick=()=>shift(1);
+const shift=d=>{const o=Math.max(-3,Math.min(3,oct+d));if(o===oct)return;letgo();oct=o;keys();marks()};$('.od').onclick=()=>shift(-1);$('.ou').onclick=()=>shift(1);
 const at=e=>{const k=document.elementFromPoint(e.clientX,e.clientY);if(!k?.dataset?.n||!kb.contains(k))return null;const r=k.getBoundingClientRect();return[+k.dataset.n,Math.round(45+80*Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))]};
 kb.onpointerdown=e=>{e.preventDefault();kb.setPointerCapture(e.pointerId);const k=at(e);if(k)on(k[0],k[1],'p'+e.pointerId)};
-kb.onpointermove=e=>{const w='p'+e.pointerId;if(!e.buttons&&e.pointerType==='mouse'||!held.has(w))return;const k=at(e);if(k&&k[0]!==held.get(w)){off(w);on(k[0],k[1],w)}};
+kb.onpointermove=e=>{const w='p'+e.pointerId;if(!e.buttons&&e.pointerType==='mouse'||!held.has(w)&&!phys.has(w))return;const k=at(e);if(k&&k[0]!==(phys.get(w)??held.get(w))){if(A.hold&&!A.arp)return;off(w);on(k[0],k[1],w)}};
 kb.onpointerup=kb.onpointercancel=kb.onlostpointercapture=e=>off('p'+e.pointerId);
 const typing=e=>e.metaKey||e.ctrlKey||e.altKey||/^(TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.classList?.contains('q-rw')&&/^(Arrow|Back|Del| )/.test(e.key)||(e.target.tagName==='INPUT'&&!/^(range|checkbox)$/.test(e.target.type));
-addEventListener('keydown',e=>{if(!run?.on||typing(e))return;if(e.code==='BracketLeft')return shift(-1);if(e.code==='BracketRight')return shift(1);if(!(e.code in AS))return;e.preventDefault();if(!e.repeat)on(48+12*oct+AS[e.code],e.shiftKey?120:92,e.code)});
-addEventListener('keyup',e=>off(e.code));addEventListener('blur',()=>[...held.keys()].forEach(off));
+addEventListener('keydown',e=>{if(!run?.on||typing(e))return;if(e.code==='BracketLeft')return shift(-1);if(e.code==='BracketRight')return shift(1);if(e.code==='KeyL'&&!e.repeat)return HB.click();if(e.code==='KeyA'&&!e.repeat)return AB.click();if(!(e.code in AS))return;e.preventDefault();if(!e.repeat)on(48+12*oct+AS[e.code],e.shiftKey?120:92,e.code)});
+addEventListener('keyup',e=>off(e.code));addEventListener('blur',letgo);
 /* ---- USB MIDI ---- */
 const ask=navigator.requestMIDIAccess?.bind(navigator);let acc=null,dev=[];
 const heard=e=>{const[s,a,b=0]=e.data,t=s&240;if(t===144&&b)on(a,b,'m'+a);else if(t===128||t===144)off('m'+a);else if(t===176){if(!learn)recCC(a,b);ccIn(a,b);midi(176,a,b)}else if(t===224){recCC(-1,a|b<<7);midi(224,a,b)}};
@@ -89,11 +113,11 @@ async function power(){if(run)return stop();$$('.pw').forEach(b=>b.textContent='
   const n=await cs.getNode();me.out=me.ac.createGain();me.an=me.ac.createAnalyser();me.an.fftSize=4096;me.an.smoothingTimeConstant=.7;n.connect(me.out);me.out.connect(me.an);me.out.connect(me.ac.destination);
   const u=URL.createObjectURL(new Blob([REC],{type:'application/javascript'}));await me.ac.audioWorklet.addModule(u).catch(()=>me.ac.audioWorklet.addModule('data:application/javascript;base64,'+btoa(REC)));
   me.tap=new AudioWorkletNode(me.ac,'tap',{numberOfOutputs:0,channelCount:2,channelCountMode:'explicit'});me.out.connect(me.tap);
-  if(run!==me)return end(me);me.on=1;$('.pw').textContent='Stop';$('.pw').classList.remove('pwx');$('.rec').disabled=false;box.dataset.on=1;say(`Playing ${cur.id}, ${cur.title}.`);C.forEach(c=>{put(c.ch,c.v);put('cc_'+c.ch,c.cc)});draw();usb()
+  if(run!==me)return end(me);me.on=1;$('.pw').textContent='Stop';$('.pw').classList.remove('pwx');$('.rec').disabled=false;box.dataset.on=1;say(`Playing ${cur.id}, ${cur.title}.`);C.forEach(c=>{put(c.ch,c.v);put('cc_'+c.ch,c.cc)});draw();resume();usb()
  }catch(e){say(e.message||String(e),1);if(run===me)await stop(1);else end(me)}}
 async function end(me){try{me.cs?.removeAllListeners?.();await Promise.race([me.cs?.terminateInstance(),new Promise(r=>setTimeout(r,1500))])}catch{}try{if(me.ac?.state!=='closed')await me.ac?.close()}catch{}}
-async function stop(keep){const me=run;if(!me)return;halt();if(me.rec)await record();[...held.keys()].forEach(off);run=null;$('.pw').textContent='Start';$('.rec').disabled=true;delete box.dataset.on;if(!keep)say('Press Start, then play.');if(me.out)me.out.gain.setTargetAtTime(0,me.ac.currentTime,.02);await new Promise(r=>setTimeout(r,80));await end(me)}
-$('.pw').onclick=async()=>{if(busy)return;power()};
+async function stop(keep){const me=run;if(!me)return;halt();if(me.rec)await record();[...held.keys()].forEach(cut);clearTimeout(A.tm);A.tm=0;run=null;$('.pw').textContent='Start';$('.rec').disabled=true;delete box.dataset.on;if(!keep)say('Press Start, then play.');if(me.out)me.out.gain.setTargetAtTime(0,me.ac.currentTime,.02);await new Promise(r=>setTimeout(r,80));await end(me)}
+$('.pw').onclick=async()=>{if(busy)return;if(run)drop();power()};
 let busy=0;const restart=async()=>{if(!run||busy)return;const g=T.on&&!T.rec,p=T.pos;let f;busy=new Promise(r=>f=r);try{let v;do{v=cur;await stop();await power()}while(v!==cur&&run)}finally{busy=0;f()}if(g&&run?.on&&!T.on)await go(p)};
 async function choose(f,play){const v=D.list.find(x=>x.file===f);if(!v)return;cur=v;text=null;$('.ins').value=f;fill();if(run)await restart();else if(play)await power()}
 $('.ins').onchange=e=>choose(e.target.value);
@@ -133,7 +157,7 @@ function s2b(t){for(let i=0;i<S.map.length;i++){const a=S.map[i],z=S.map[i+1]?.b
 /* undo and memory */
 const hist=[],SK='csound-midi-seq',snap=()=>JSON.stringify({n:S.n.map(({t,d,k,v,p})=>({t,d,k,v,p})),cc:S.cc.map(({t,c,v})=>({t,c,v})),parts:S.parts,bpm:S.bpm,map:S.map,bar:S.bar,name:S.name,useCC:S.useCC});
 function keep(){hist.push(snap());if(hist.length>40)hist.shift()}
-function setS(o){Object.assign(S,o);S.n.forEach(x=>x.id=T.id++);T.sel=null;$('.q-st').value=Math.round(S.bpm);$('.q-sn').value=S.bar;$('.q-fn').value=S.name}
+function setS(o){Object.assign(S,o);S.n.forEach(x=>x.id=T.id++);T.sel=null;$('.q-st').value=Math.round(S.bpm);$('.ap5').value=Math.round(S.bpm);$('.q-sn').value=S.bar;$('.q-fn').value=S.name}
 function changed(q){S.n.sort((a,b)=>a.t-b.t||a.k-b.k);T.dirty=1;const h=S.n.length>0;for(const c of['.q-sp1','.q-mb[data-m=exp]','.q-fs','.q-sc','.q-sqz','.q-sdn','.q-sup'])$(c).disabled=!h&&!(c==='.q-sp1'&&T.on)&&!(c==='.q-sc'&&S.cc.length);$('.q-su').disabled=!hist.length;$('.q-nc').textContent=S.n.length+(S.n.length===1?' note':' notes');parts();size();roll();if(!q)list();clearTimeout(T.sv);T.sv=setTimeout(()=>{if(S.n.length<4000)mem.set(SK,JSON.parse(snap()))},400);if(T.on)seek(T.pos,1)}
 $('.q-su').onclick=()=>{if(!hist.length)return;const o=JSON.parse(hist.pop());quiet();setS(o);changed()};
 $('.q-sc').onclick=()=>{keep();halt();setS({n:[],cc:[],parts:[],map:[{b:0,f:1}],name:'',useCC:true});T.pos=0;changed();say('The sequencer is empty. Undo brings the notes back.')};
@@ -160,7 +184,7 @@ async function go(from=T.pos){if(!await ready())return false;clock();if(from>=le
 function halt(){if(T.rec)stopRec();T.on=0;T.pre=0;quiet();$('.q-sp1').textContent='Play';$('.q-sp1').classList.remove('on')}
 $('.q-sp1').onclick=()=>T.on?halt():go().then(o=>o&&say(`Playing ${S.name||'your notes'} with ${cur.id}. Choose another instrument at any time.`));
 $('.q-s0').onclick=()=>{quiet();seek(0);where(0);wl=0;where(0)};
-$('.q-st').onchange=e=>{const v=Math.min(400,Math.max(20,+e.target.value||100));S.bpm=v;e.target.value=v;if(T.on)seek(T.pos,1);changed(1)};
+$('.q-st').onchange=e=>{const v=Math.min(400,Math.max(20,+e.target.value||100));S.bpm=v;e.target.value=v;$('.ap5').value=v;if(T.on)seek(T.pos,1);changed(1)};
 $('.q-sn').onchange=e=>{S.bar=Math.min(16,Math.max(1,Math.round(+e.target.value)||4));e.target.value=S.bar;changed(1)};
 /* ---- recording: what you play on any keyboard, and the controls ---- */
 const heardAt=()=>s2b(run.ac.currentTime-(run.ac.outputLatency||0)*.9-T.t0);
