@@ -26,6 +26,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 12 | [A Guide to FM Implementation in Csound](chapter12/) | Russell Pinkston | [PDF](downloads/Csound-Book-Chapter-12.pdf) | [Notes](chapter12/NOTES.md) |
 | 13 | [A Guide to Granular Synthesis in Csound](chapter13/) | Allan S. C. Lee | [PDF](downloads/Csound-Book-Chapter-13.pdf) | [Notes](chapter13/NOTES.md) |
 | 14 | [A Guide to FOF and FOG Synthesis in Csound](chapter14/) | Michael Clarke | [PDF](downloads/Csound-Book-Chapter-14.pdf) | [Notes](chapter14/NOTES.md) |
+| 15 | [Processing Samples with Csound’s FOF Opcode](chapter15/) | Per Byrne Villez | [PDF](downloads/Csound-Book-Chapter-15.pdf) | [Notes](chapter15/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
