@@ -1,0 +1,34 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; pavan-noorden11.csd: Van Noorden: Wide Pairs of Tones
+; Pavan. From The Csound Catalog. Classic style.
+
+sr        =         44100
+ksmps     =         10
+nchnls    =         2
+0dbfs     =         1
+
+          instr     1
+iamp      =         ampdbfs(p4)
+ifreq     =         p5
+ifun      =         p6
+kamp      oscili    iamp, 1/p3, ifun
+asig      oscil     kamp, ifreq, 1
+          outall    asig
+          endin
+</CsInstruments>
+<CsScore>
+f 1 0 256 10 1
+f 2 0 512 7 0 30 1 452 1 30 0
+; ins start dur  amp freq fun
+i 1   0     .035 -10 3174 2
+i 1   +     .    .   1000 .
+i 1   1     .    .   440  .
+i 1   +     .    .   1396 .
+i 1   2     .    .   3809 .
+i 1   +     .    .   1200 .
+</CsScore>
+</CsoundSynthesizer>

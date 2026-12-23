@@ -114,3 +114,7 @@ All the files use the header of the Csound Reference Manual: `sr = 44100`, `ksmp
 ## Credits
 
 The Toots and Chapter 1 are by Dr. Richard Boulanger, Berklee College of Music. The other chapters are by the authors listed above. *The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming* is edited by Richard Boulanger, MIT Press, and is shared online with the permission of MIT Press.
+
+## The Csound Catalog (pilot)
+
+[catalog/](catalog/) has 123 instruments of The Csound Catalog as CSD files, in classic and modern style, with recordings, block diagrams, a sound map and 46 MIDI instruments. [catalog.json](catalog/catalog.json) holds all of it as data for Dr.C and other programs. See [the notes](catalog/NOTES.md).

@@ -6,3 +6,9 @@
   for = "/*.csd"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
+
+# other programs, such as Dr.C, may read the data of the catalog
+[[headers]]
+  for = "/catalog/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
