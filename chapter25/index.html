@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Csound-based Auditory Localization</title>
+<meta name="claude:search" content="Chapter 25 of The Csound Book, by Elijah Breder and David McIntyre, as an interactive page: how we localize sound, and 3D audio with head related transfer functions, as playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Csound-based Auditory Localization</h1>
+<p>Chapter 25 of <i>The Csound Book</i><br>Elijah Breder and David McIntyre</p>
+<p>How we hear where a sound comes from, and how to put one anywhere around your head. Please wear headphones. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="2501b" id="hero-play">Let something fly past</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#sound3d,#systems,#hrtfer,#today{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>Within Csound there exist the traditional tools for spatial manipulation—panning and multichannel processing. Both these tools have their limitations. Panning limits the composer to the stereo field, while multichannel processing requires a large and complex arrangement of speakers. In addition, both techniques rely on amplitude relations between channels to create spatial locations. But by incorporating spectral modifications, sound spatialization better approximates the way we hear sounds in the real world.</p>
+<p>The <b>hrtfer</b> opcode performs these spectral modifications to create the illusion of a three-dimensional auditory space. This space is created by processing a mono signal with Head Related Transfer Functions (HRTFs), producing a left/right pair of audio signals. Although these signals may be presented over speakers, this project was intended for headphone-based listening.</p>
+<p>This chapter will first discuss the perceptual and psychophysical issues related to human localization. This will be followed by a general discussion of 3D audio systems. The <b>hrtfer</b> unit generator will then be presented along with some examples of its use.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one in the printed book. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound.</p><p>The figures keep the numbers they have in <i>The Csound Book</i>. Each pair of <code>.orc</code> and <code>.sco</code> files is now one <code>.csd</code> file. The header sets <code>0dbfs = 1</code>, so an amplitude of 10000 has become 0.3, and a mono instrument ends with <code>outall</code>, which sends its signal to both speakers. <a href="https://csound-tutorials.netlify.app/chapter1/#zerodbfs">Chapter 1</a> explains why. </p>
+</div></section>
+<section id="sound3d"><div class="w"><h2>3D Sound</h2>
+<p>The ability to localize sound in three-dimensional space is an important aspect of real-world auditory perception. It provides for a sense of situational awareness and self-orientation by allowing us to estimate the position of sounds that may be outside the current field of view. The most important cues used in sound localization are interaural time differences (ITDs), interaural intensity differences (IIDs) and spectral changes. Other contributing factors include the precedence or Haas effect, the Doppler effect and head movement. This section will discuss these various aspects of human localization.</p>
+<h3>Interaural Time and Intensity Differences</h3>
+<p>Interaural difference cues are probably the most important localization cues we use to localize sound sources on the horizontal plane. From an evolutionary standpoint, this makes perfect sense: humans are terrain-based animals whose auditory system has been optimized through evolution to deal with terrain-based sound sources, including those sources that are outside the field of view. The horizontal placement of our ears maximizes interaural differences for sound waves emitted by a source on the horizontal plane. Our auditory system has the ability to detect interaural differences in phase, amplitude envelope onset and intensity. By minimizing these differences with head movement, we are able to direct our focal vision to items of interest that may not be in our current field of view.</p>
+<p>One of the first people to study and explain binaural localization of sound was Lord Rayleigh who, in 1876, performed experiments to determine his ability to localize sounds of different frequencies (Rossing 1990). He found that lower frequencies were much harder to localize than higher frequencies. His explanation was that sounds coming from one side of the head produced a more intense sound in the ear closer to the source (ipsilateral ear) than in the opposite ear (contralateral ear).</p>
+<p>Rayleigh went on to explain that for high frequencies, the head casts a “shadow” on the contralateral ear, thereby reducing a given sound’s intensity. This did not occur for lower frequencies because the wavelengths were long enough as to diffract around the head. In 1907, Rayleigh performed a second localization experiment, this time investigating localization of low frequencies. What he discovered was that the sound reached one ear before the other, which resulted in a phase difference between the two ears.</p>
+<p>Modern experiments have investigated the role of interaural time and intensity differences and have confirmed Rayleigh’s initial findings. Figure 25.1 shows the travel path of sound waves for two sources. We see that for the source directly in front of the listener (source A) the sound waves reach the two ears at the same time. In this case the interaural time and intensity differences are minimized (they are not equal owing to the asymmetry of the human head and ears). The sound waves emitted by the second source to the right of the listener (source B), however, will produce significant interaural differences.</p>
+<figure><svg style="max-width:350px" viewBox="0 0 330 250" width="330" role="img" aria-label="Sound reaches both ears together from the front, and one ear first from the side" class="th"><path class="sig" d="M150.0 42.0L118.0 196.0"/><path class="sig" d="M150.0 42.0L182.0 196.0"/><path class="ax" stroke-dasharray="5 4" d="M290.0 92.0L185.0 196.0"/><path class="ax" stroke-dasharray="5 4" d="M290.0 92.0L148.0 150.0L124.0 166.0L114.0 192.0"/><ellipse cx="116" cy="200" rx="5" ry="10" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><ellipse cx="184" cy="200" rx="5" ry="10" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><circle cx="150" cy="200" r="34" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><path d="M143 167L150 155L157 167" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><path d="M-9 -7h7l9-8v30l-9-8h-7z" transform="translate(150 34) rotate(90)" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><text x="150.0" y="14.0" text-anchor="middle" class="sm">A</text><path d="M-9 -7h7l9-8v30l-9-8h-7z" transform="translate(298 88) rotate(142)" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><text x="298.0" y="68.0" text-anchor="middle" class="sm">B</text></svg><figcaption><b>Figure 25.1.</b> Interaural differences.</figcaption></figure>
+<p>In general, if source B is below approximately 1 kHz, localization will be dependent on the interaural phase or time differences. If the source is greater than about 1.5 kHz (wavelengths are now smaller than the diameter of the head), the interaural intensity differences will be used. This head shadow effect increases with increasing frequency (Middlebrooks and Green 1991).</p>
+<p>The use of IIDs and ITDs by the auditory system is commonly referred to as the “duplex” theory of localization. The theory suggests that IIDs and ITDs operate over exclusive frequency regions. Although in the laboratory it is relatively easy to estimate the boundary point (around 1.5 kHz) where the system switches from using ITDs to IIDs, the interaction of the two mechanisms in the real world are not fully understood.</p>
+<p>There have been ITD studies that investigated the role of amplitude envelope onset times in the higher frequency region (Begault 1994). In the frequency region above 1.5 kHz, the phase relationship between the two ears leads to an ambiguous situation: it is hard to tell which is the leading soundwave. The studies have shown that if an amplitude envelope is imposed on the test signal, the auditory system is able to detect the difference in envelope onset times, thus providing useful ITD cues.</p>
+<p>Sound sources in the real world typically contain frequency components above and below the cutoff (about 1.5 kHz) suggested by the duplex theory. It is quite likely that the auditory system does not really rely on any one mechanism for localization. Rather all available information is used to provide the most suitable answer.</p>
+<p>The use of pan pots on conventional stereo mixing boards illustrates how amplitude changes, independent of the sources’ frequency content, are sufficient in separating and placing individual sounds on a horizontal plane (the stereo field). Amplitude differences between the left and right channels are interpreted by the listener as various spatial locations. For example, a sound can appear to move across the horizon by continuously varying the amplitude difference of the left and right channels (Begault 1994).</p>
+<h3>The Precedence Effect</h3>
+<p>The Precedence effect (other names include the Haas effect and Blauert’s “the law of the first wavefront”) describes the auditory system’s ability to localize a sound source within a reverberant environment. Localization experiments have studied the Precedence effect by delaying one side of a stereo audio signal (either through headphones or loudspeakers) and noting the perceptual effects while varying the delay time. Results show that as the delay time is increased from 1.5 milliseconds to 10 milliseconds the virtual sound position will be associated with the undelayed channel but its width will seem to increase. At some point between 10 milliseconds and 40 milliseconds, depending on the sound source, a distinct echo will be heard coming from the delayed channel. The original event, however, is still perceived as coming from the undelayed channel. In terms of real world localization, the Precedence effect explains how we are able to localize the original sound source (or direct signal) in spite of potentially being confused by reflections and echoes (Begault 1994).</p>
+<h3>Head Movement in Localization</h3>
+<p>In real-world perception and localization, our head acts as a pointer, helping us integrate information from both our visual and auditory senses. As already mentioned, we use auditory information to locate and focus on particular objects that may or may not be part of the current visual scene. We use head movements to minimize interaural differences. The following example (adapted from Begault 1994) shows how head movements are used to locate a source at right 150 degrees azimuth, which may be confused with a source at right 30 degrees azimuth.</p>
+<p>At first the interaural difference cues suggest that the source is to the right of the listener. As the listener starts turning his or her head toward the right, if the interaural differences are minimized, then the source must be in front. If, on the other hand, the differences increase, then the source is further in the back.</p>
+<p>Head movements are also important in front/back disambiguation. Studies have shown that the listener is able to integrate changes in IIDs and ITDs, as well as spectral changes, owing to head movement and use this information in localization judgments (Begault 1994). A simpler example of the importance of quick judgments based on head movements is “if I don’t see it but hear it, it must be in the back.”</p>
+<h3>The Doppler Effect</h3>
+<p>Another important cue that exists in real world human localization is the perceived pitch change of a sound source as it moves past the listener. This is termed the <em>Doppler effect.</em></p>
+<p>If, for example, a 100 Hz emitting sound source and listener are stationary, the number of vibrations per second “counted” or heard by the listener will be 100. If, however, the source or listener is moving, the number of vibrations encountered by the listener will differ. If the two are moving away from each other, a drop in pitch will be perceived. If they are moving toward each other, an increase in pitch will be perceived.</p>
+<p>Although the Doppler effect has been studied and understood as a perceptual phenomenon, further investigation is necessary to examine its interaction with other localization cues, including cognitive processes such as experience and familiarity.</p>
+<h3>Spectral Cues</h3>
+<p>Although IIDs and ITDs are probably the most important cues for localization of sound sources on the horizontal plane, they provide rather ambiguous cues for sources located on the median plane. Although IID and ITD values won’t be exactly the same owing to the asymmetrical construction of our head and pinnae, interaural difference values will be minimal along the median plane. This would lead to confusion when trying to determine whether a source is directly in front (0 degrees azimuth) or directly in back (180 degrees azimuth), solely based on interaural difference cues.</p>
+<p>The “Cone of Confusion” concept describes how, for any two points on a conical surface extending outward from a listener’s ear, identical (hence ambiguous) IID and ITD values may be calculated (points a &amp; b and c &amp; d in figure 25.2). It is in these situations that spectral cues provide further localization cues and disambiguate front from back and up from down.</p>
+<figure><svg style="max-width:420px" viewBox="0 0 400 235" width="400" role="img" aria-label="The cone of confusion" class="th"><ellipse cx="56" cy="120" rx="5" ry="10" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><ellipse cx="124" cy="120" rx="5" ry="10" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><circle cx="90" cy="120" r="34" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><path d="M83 87L90 75L97 87" style="fill:var(--bg);stroke:currentColor;stroke-width:1.6"/><path class="ax" d="M128.0 120.0L330.0 40.0"/><path class="ax" d="M128.0 120.0L330.0 200.0"/><ellipse cx="330" cy="120" rx="26" ry="80" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="330" cy="40" r="4" style="fill:#1f3bd6"/><text x="330.0" y="30.0" text-anchor="middle" class="sm">c</text><circle cx="330" cy="200" r="4" style="fill:#1f3bd6"/><text x="330.0" y="220.0" text-anchor="middle" class="sm">d</text><circle cx="304" cy="120" r="4" style="fill:#1f3bd6"/><text x="292.0" y="125.0" text-anchor="middle" class="sm">a</text><circle cx="356" cy="120" r="4" style="fill:#1f3bd6"/><text x="370.0" y="125.0" text-anchor="middle" class="sm">b</text></svg><figcaption><b>Figure 25.2.</b> Cone of confusion.</figcaption></figure>
+<p>The pinnae are responsible for the spectral alterations of incoming soundwaves. They act as directional filters, imposing amplitude and phase changes as a function of sound source location. Most of these spectral alterations are caused by time delays (0–300 µsec.) owing to the complex folds of the pinnae (Begault 1994). Because of the asymmetrical construction of the pinnae, sound coming from different locations will have different spectral changes imposed on it. The listener recognizes these modifications as spatial cues.</p>
+<p>The filtering process of the outer ears is most often called the <em>head related transfer function</em> (HRTF). Other terms used to describe this process include <em>head transfer function</em> (HTF), <em>pinnae transform, outer ear transfer function</em> (OETF), and <em>directional transfer function</em> (DTF). Modern experiments and studies record, analyze, and simulate HRTFs in order to gain a better understanding of the process of using spectral cues for localization. In general, studies have shown that although different people exhibit different ear impulse responses, or HRTFs, most measurements share similar spectral patterns (Hiranaka and Yamasaki 1982; Asano, Suzuki, and Sone 1990). Although people do better in localization tests when using their own HRTFs, they are able to make quite accurate localization judgments when using HRTFs of others. Some even do better with “foreign” HRTFs than with their own.</p>
+<p>Besides the pinnae, other parts of the body can influence the spectrum of an incoming soundwave. These can be broken down into directional and nondirectional spectral modifications. For example, the upper body will cause directionally dependent alterations to the spectrum in the 100 Hz–2 kHz range (Genuit 1984). The ear canal on the other hand, is a nondirectional influence owing to its natural resonance between 2 and 5 kHz.</p>
+</div></section>
+<section id="systems"><div class="w"><h2>3D Audio Systems</h2>
+<h3>What Is 3D Audio?</h3>
+<p>Various audio systems provide sound spatialization techniques that attempt to go beyond the two dimensional plane inherent in stereo recordings. These systems fall into two broad categories: multispeaker surround systems and headphone/two-speaker systems. The former category includes Dolby Surround and Ambisonics, which place virtual sound sources by manipulating volume levels in an array of speakers surrounding the listener. At the heart of headphone/two-speaker systems are filtering techniques that simulate the directional cues used in everyday listening. Many of these systems use HRTF-based filters to approximate the directionally-dependent spectral modifications imposed by our outer ears on incoming soundwaves.</p>
+<p>HRTF data sets are obtained by playing an analytical signal at desired locations and measuring the impulse responses with probe microphones placed at, or near, the ear canal of a human or dummy head. Often, the source of the signal is placed at a distance of 1.4 meters to minimize the effects of reverberation on the recording. The output of the microphones is then stored digitally as a series of sample points. These data may then be compressed and post-equalized for the frequency response of the measuring (and possibly the playback) system. An inherent difficulty with HRTFs is that they are discrete measurements of a continuous phenomenon. Obviously an infinite number of measurements would be required to accurately represent the continuous nature of this phenomenon, but this is not practical. This leaves a trade-off between spatial resolution and data size/processing load.</p>
+<p>Every individual has his or her own unique set of HRTFs. Since it is not practical to create individualized HRTFs, most systems use generalized data sets. These nonspecific HRTFs are created by taking the same measurements on a dummy head that approximates the features of the human ear. The KEMAR mannequin from MIT is an example of one such dummy head. As discussed above, listeners are still able to make accurate localization judgments using these generalized HRTFs.</p>
+<p>Most HRTF based 3D audio systems provide better results under binaural (headphone) listening conditions. In transaural (loudspeaker) playback, much of the detail in the spatial imagery is lost because the listening environment and loudspeakers will impose unknown nonlinear transformations on the resulting audio output. Transaural playback may be improved by using techniques such as cross-talk cancellation, but these can only approximate binaural listening conditions.</p>
+<p>Unless head-tracking is used, binaural presentation of a sound source placed in a virtual space fails to account for head movements. In a normal listening environment, head movements are used to help pinpoint sound sources outside the field of view. Again owing to practicality, most binaural 3D audio systems do not account for head movements, thus removing one key technique used to localize sound sources.</p>
+</div></section>
+<section id="hrtfer"><div class="w"><h2>The Hrtfer Unit Generator</h2>
+<p>In order for any HRTF-based filtering to succeed, a comprehensive set of HRTFs is required. For our implementation of the <b>hrtfer</b> unit generator, we chose to use the MIT HRTFs produced by Bill Gardner and Keith Martin. These data sets were recorded using the KEMAR mannequin, a dummy head and torso that produces a reasonable set of generalized HRTFs. Gardner and Martin have several versions of their HRTFs available. From these, we chose to use the compact set of HRTFs. This is a reduced data set of 128 point symmetrical HRTFs derived from the left ear measurements of their full 512 point set. What this means is that for a given left azimuth of θ, the HRTF used for the right ear would be the measurement for the left ear at 360 − θ (e.g., left ear = left 45, right ear = left 315). Gardner explains that this was done for efficiency reasons. This, however, eliminates the interaural time differences along the median plane that have been shown to help in vertical localization. Positions on the horizontal plane were sampled at approximately every five degrees, while positions on the median plane were sampled every ten degrees. In addition, elevation data are restricted to the range between forty degrees below the listener to 90 degrees above. It should also be noted that the impulse responses were sampled at 44.1 kHz. In order to use these data at a different sampling rate, the HRTFs must be resampled at the desired sampling rate (Gardner and Martin, documentation for MIT HRTFs).</p>
+<p>While the HRTF data sets are sampled in the time domain, the convolution performed by <b>hrtfer</b> requires frequency domain data. In order to reduce the computational load of <b>hrtfer</b>, the HRTF measurements were preprocessed using the Fast Fourier Transform (FFT) to translate the time domain data into the frequency domain. The <b>hrtfer</b> utility program, <b>hrtfread</b>, was used to obtain the FFT of the MIT HRTFs and store them in a file. This file is then used by <b>hrtfer</b> when processing audio.</p>
+<p>The <b>hrtfer</b> unit generator takes four arguments and produces two audio signals, a stereo left-right pair. The following is an example of an <b>hrtfer</b> call:</p>
+<pre>aleft, aright hrtfer asig, kaz, kelev, “HRTFcompact”</pre>
+<p>Where:</p>
+<ul><li><em>asig</em> is a mono audio signal. This can either be a sampled sound or a Csound generated signal. If a sample is used, it must match the sampling rate of the HRTFs (in this case, 44.1 kHz). If a Csound generated signal is used, the sampling rate of the orchestra must match that of the HRTFs.</li><li><em>kaz</em> and <em>kelev</em> are the requested azimuth and elevation values in degrees. Positions on the left are negative while positions on the right are positive. Similarly, elevation positions below the listener are negative while positions above the listener are positive. In fact, these values can be k-rate values, allowing for dynamic movement.</li></ul>
+<ul><li>The <em>HRTFcompact file</em> for this version of <b>hrtfer</b> is literally <em>HRTFcompact</em> and needs to reside in Csound’s analysis directory.</li><li><em>aleft</em> and <em>aright</em> are the resulting audio signals. Note that these signals need to be appropriately scaled before being output.</li></ul>
+<p>For example, the following line of Csound code places a sound at hard left and 40 degrees above the listener:</p>
+<pre>aleft, aright hrtfer asig, -90, 40, “HRTFcompact”</pre>
+<p>A more complicated example might have a sound move around the listener in a circle. Figures 25.3 and 25.4 show examples of Csound orchestra and score files that do just that.</p>
+<figure data-d="2501"><figcaption><b>Figure 25.3.</b> Block diagram of <em>instr 2501,</em> a 3D audio instrument using the <b>hrtfer</b> opcode to localize and move the sound source in virtual space.</figcaption></figure>
+<div class="run" data-t="2501"></div><p class="cap"><b>Figure 25.4.</b> Orchestra and score code for <em>instr 2501,</em> a 3D audio instrument with the ability to move a sound vertically and horizontally in 3D space.</p>
+<p>Where:</p>
+<ul><li>Negative values specify positions/movement to the left</li><li>Positive values specify positions/movement to the right</li><li>0 degrees <em>azimuth</em> is directly in front, 180 is directly in back</li><li>HRTFs for elevation range from 40 degrees below (−40) to 90 degrees above (90) the listener</li><li>0 degrees <em>azimuth/elevation</em> specifies the position directly ahead of the listener at a distance of 1.4 meters (the distance used in MIT’s HRTFs)</li></ul>
+</div></section>
+<section id="today"><div class="w"><h2>More to Try</h2>
+<div class="mod"><h4>Csound today</h4><p>Csound now has newer opcodes for this work: <code>hrtfstat</code> for a sound that stays in one place, <code>hrtfmove</code> and <code>hrtfmove2</code> for one that moves, and <code>hrtfearly</code> and <code>hrtfreverb</code> for a room around it. They use the same measurements by Bill Gardner and Keith Martin of the MIT Media Lab, and they blend neighboring measurements, so a moving sound goes smoothly from one place to the next.</p></div>
+<h3>Twelve places around you</h3>
+<p>Put on headphones and close your eyes. Three clicks of noise come from in front, then from right around your head in steps of 45 degrees, and at last from below, from above and from overhead. How many can you place? Front and back are easy to confuse, as this chapter explains.</p>
+<div class="run" data-t="2501a"></div>
+<h3>A fly-by</h3>
+<p>The conclusion suggests adding the Doppler effect, distance and reverberation. This CSD has all three. Something buzzes past you from left to right, first at two meters and then, faster, at one. The time that its sound needs to reach you changes as it moves, and a delay line that follows that time bends the pitch. Far away it is soft and dull, and the reverb tells you how far.</p>
+<div class="run" data-t="2501b"></div>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion</h2>
+<p>By taking into account spectral modifications and not just amplitude changes, sound spatialization may be made more effective. The <b>hrtfer</b> unit generator implements the directionally dependent spectral filtering performed by our outer ears. The use of <b>hrtfer</b> in orchestras may be complemented by the implementation of Doppler effects, distance attenuation and reverberation through other, more traditional Csound techniques (e.g., pitch manipulations, lowpass filters and reverb unit generators) to create truly vivid listening spaces.</p>
+<h3>References</h3><div class="refs"><p>Asano, F., Y. Suzuki, and T. Sone. 1990. “Role of spectral cues in median plane localization.” <em>Journal of the Acoustical Society of America.</em></p><p>Begault, D. R. 1991. “Challenges to the successful implementations of 3-D sound.” <em>Journal</em> <em>of the Audio Engineering Society.</em></p><p>Begault, D. R. 1994. <em>3-D Sound for Virtual Reality and Multimedia.</em> San Diego, Calif.: Academic Press.</p><p>Bregman, A. S. 1990. <em>Auditory Scene Analysis.</em> Cambridge, Mass.: MIT Press.</p><p>Butler, R., and K. Belendiuk. 1976. “Spectral cues utilized in the localization of sound in the median sagittal plane.” <em>Journal of the Acoustical Society of America.</em></p><p>Gardner, M., and R. Gardner. 1972. “Problem of localization in the median plane: effect of pinnae cavity occlusion.” <em>Journal of the Acoustical Society of America.</em></p><p>Gardner, M. 1973. “Some monaural and binaural facets of median plane localization.” <em>Journalof the Acoustical Society of America.</em> Hiranaka, Y., and H. Yamasaki. “Envelope representations of pinnae impulse responses relating to three-dimensional localization of sound.” <em>Journal of the Acoustical Society of America.</em></p><p>Kendall, G. S. 1996. “A 3D sound primer.” <em>Computer Music Journal.</em></p><p>Kendall, G. S., and W. Martens. 1984. “Simulating the cues of spatial hearing in natural environments.” <em>Proceedings of the 1984 International Computer Music Conference.</em> San Francisco: International Computer Music Association.</p><p>Kramer, G. 1994. <em>Auditory Display: Sonification, Audification, and Auditory Interfaces.</em> Reading, Mass: Addison Wesley.</p><p>Middlebrooks, J. C., and D. M. Green. 1991. “Sound localization by human listeners.” <em>Annual</em> <em>Review of Psychology</em> 42: 135–159.</p><p>Moore, F. R. 1990. <em>Elements of Computer Music.</em> Englewood Cliffs, N.J.: Prentice-Hall.</p><p>Plenge, G. 1972. “On the differences between localization and lateralization.” <em>Journal of the</em> <em>Acoustical Society of America.</em></p><p>Rossing, D. 1990. <em>The Science of Sound.</em> (second edition). Reading, Mass.: Addison-Wesley.</p></div>
+<p>Elijah Breder and David McIntyre</p><p style="color:var(--soft)">Chapter 25 of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch25-csds.js"></script>
+<script src="ch25-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#book">All chapters</a>'+[['intro','Introduction'],['sound3d','3D Sound'],['systems','3D Audio Systems'],['hrtfer','The Hrtfer Opcode'],['today','More to Try'],['conclusion','Conclusion']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const t=(x,y,s,a='start')=>`<text x="${x}" y="${y}" class="in" text-anchor="${a}">${s}</text>`;
+const U=(x,y)=>['io',x,y,''];
+const D={2501:{v:[400,330],n:{s:['box',70,50,'SOUNDIN',{i:['"speech1.aiff"'],w:96}],a:['env',185,50,'LINE',{w:80}],b:['env',290,50,'LINE',{w:80}],h:['box',200,150,'HRTFER',{i:['','','','"HRTFcompact"'],w:270}],l:['op',130,220,'×',{r:'300'}],r:['op',270,220,'×',{r:'300'}],u:U(130,290),v:U(270,290)},w:[['s','h',-101.25,100],['a','h',-33.75,100],['b','h',33.75,85],'M130 165V211','M270 165V211',['l','u'],['r','v']],x:t(62,82,'(asrc)','end')+t(177,82,'(kaz)','end')+t(298,82,'(kel)')+t(122,190,'(aleft)','end')+t(278,190,'(aright)')+t(122,256,'(aleftscale)','end')+t(278,256,'(arightscale)')}};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch25-style')==='modern'?'modern':'classic';
+const key=t=>`ch25-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch25-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='2501b')$('#hero-play').textContent=s==='Play'?'Let something fly past':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='2501b'?stop():play('2501b');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='2501b')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
