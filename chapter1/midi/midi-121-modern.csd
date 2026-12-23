@@ -76,8 +76,8 @@ endop
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   mix:k = expseg:k(1, 0.5, 0.3, 1, 0.3)
-  a1:a = loscil(iamp, kcps, 11, cpspch(8.00), 0)
-  a2:a = loscil(iamp * mix, kcps * 1.02, 12, cpspch(8.00), 0)
+  a1 loscil iamp, kcps, 11, cpspch(8.00), 0
+  a2 loscil iamp * mix, kcps * 1.02, 12, cpspch(8.00), 0
   aout:a = a1 + a2
   xout aout
 endop

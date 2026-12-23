@@ -74,7 +74,7 @@ endop
 
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
-  avoice:a = loscil(iamp, 440, 5, 440, 0)  // the voice at its own pitch
+  avoice loscil iamp, 440, 5, 440, 0  // the voice at its own pitch
   ring:a = comb(avoice, 3, 1 / icps)
   aout:a = avoice * 0.2 + ring * 0.12
   xout aout

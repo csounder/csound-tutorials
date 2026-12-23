@@ -76,7 +76,7 @@ endop
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   mod:a = oscili:a(1, kcps * 1.5, 1)
-  avoice:a = loscil(iamp, kcps, 5, 440, 0)
+  avoice loscil iamp, kcps, 5, 440, 0
   aout:a = avoice * mod
   xout aout
 endop
