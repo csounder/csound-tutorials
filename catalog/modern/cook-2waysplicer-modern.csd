@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // cook-2waysplicer-modern.csd: Two-Way Splicer
-// Steven Cook. From The Csound Catalog. Modern (Csound 7) style.
+// Steven Cook. From The Csound Catalog: Cook Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

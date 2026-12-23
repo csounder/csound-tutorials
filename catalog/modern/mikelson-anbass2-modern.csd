@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // mikelson-anbass2-modern.csd: Modular Analog Bass, Moving Filter
-// Hans Mikelson. From The Csound Catalog. Modern (Csound 7) style.
+// Hans Mikelson. From The Csound Catalog: Mikelson Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

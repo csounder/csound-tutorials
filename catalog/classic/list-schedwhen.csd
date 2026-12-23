@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; list-schedwhen.csd: Instruments that Start Instruments
-; The Csound mailing list. From The Csound Catalog. Classic style.
+; The Csound mailing list. From The Csound Catalog: Internet Collections. Classic style.
 
 sr        =         44100
 ksmps     =         32

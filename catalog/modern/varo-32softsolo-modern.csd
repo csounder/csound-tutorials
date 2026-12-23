@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // varo-32softsolo-modern.csd: DX7 Soft Solo Guitar
-// Varo and Russell Pinkston. From The Csound Catalog. Modern (Csound 7) style.
+// Jonathan Varo and Russell Pinkston. From The Csound Catalog: Varo and Pinkston DX7 Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

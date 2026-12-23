@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; smaragdis-anagrain.csd: Drum Loop as Grains
-; Paris Smaragdis. From The Csound Catalog. Classic style.
+; Paris Smaragdis. From The Csound Catalog: Smaragdis Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

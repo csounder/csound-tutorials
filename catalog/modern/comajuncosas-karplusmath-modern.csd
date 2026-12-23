@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // comajuncosas-karplusmath-modern.csd: Karplus-Strong String from Basic Parts
-// Josep M. Comajuncosas. From The Csound Catalog. Modern (Csound 7) style.
+// Josep M. Comajuncosas. From The Csound Catalog: Comajuncosas Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 10

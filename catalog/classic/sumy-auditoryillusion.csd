@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; sumy-auditoryillusion.csd: The Octave Illusion with a Score for Both Ears
-; Sumy. From The Csound Catalog. Classic style.
+; Sumy. From The Csound Catalog: Psychoacoustics: Rossing. Classic style.
 
 sr        =         44100
 ksmps     =         32

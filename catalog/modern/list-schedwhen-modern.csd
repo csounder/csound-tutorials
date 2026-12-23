@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // list-schedwhen-modern.csd: Instruments that Start Instruments
-// The Csound mailing list. From The Csound Catalog. Modern (Csound 7) style.
+// The Csound mailing list. From The Csound Catalog: Internet Collections. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

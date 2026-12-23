@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; comajuncosas-303emu.csd: TB-303 Bass Line with Sequencer
-; Josep M. Comajuncosas. From The Csound Catalog. Classic style.
+; Josep M. Comajuncosas. From The Csound Catalog: Comajuncosas Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

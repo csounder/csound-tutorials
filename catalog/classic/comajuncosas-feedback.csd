@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; comajuncosas-feedback.csd: Electric Guitar Feedback
-; Josep M. Comajuncosas. From The Csound Catalog. Classic style.
+; Josep M. Comajuncosas. From The Csound Catalog: Comajuncosas Collection. Classic style.
 
 sr        =         44100
 ksmps     =         10

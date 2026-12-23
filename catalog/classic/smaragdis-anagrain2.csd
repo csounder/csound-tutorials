@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; smaragdis-anagrain2.csd: Grain Clouds from a Breath
-; Paris Smaragdis. From The Csound Catalog. Classic style.
+; Paris Smaragdis. From The Csound Catalog: Smaragdis Collection. Classic style.
 
 sr        =         44100
 ksmps     =         10

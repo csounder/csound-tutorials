@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; varo-50strings2.csd: DX7 String Ensemble 2
-; Varo and Russell Pinkston. From The Csound Catalog. Classic style.
+; Jonathan Varo and Russell Pinkston. From The Csound Catalog: Varo and Pinkston DX7 Collection. Classic style.
 
 sr        =         44100
 ksmps     =         10

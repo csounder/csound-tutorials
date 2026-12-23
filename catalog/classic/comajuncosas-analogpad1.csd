@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; comajuncosas-analogpad1.csd: FM Pad through a Bank of Waveshapers
-; Josep M. Comajuncosas. From The Csound Catalog. Classic style.
+; Josep M. Comajuncosas. From The Csound Catalog: Comajuncosas Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

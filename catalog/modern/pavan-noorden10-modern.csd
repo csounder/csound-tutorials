@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // pavan-noorden10-modern.csd: Van Noorden: Short Pairs of Tones
-// Pavan. From The Csound Catalog. Modern (Csound 7) style.
+// Luca Pavan. From The Csound Catalog: Psychoacoustics: Deutsch and Noorden. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

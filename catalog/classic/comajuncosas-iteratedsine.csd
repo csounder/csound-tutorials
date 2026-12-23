@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; comajuncosas-iteratedsine.csd: Synthesis by Iterated Functions
-; Josep M. Comajuncosas. From The Csound Catalog. Classic style.
+; Josep M. Comajuncosas. From The Csound Catalog: Comajuncosas Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

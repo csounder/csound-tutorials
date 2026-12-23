@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; pavan-deutsch2.csd: Deutsch's Scale Illusion
-; Pavan. From The Csound Catalog. Classic style.
+; Luca Pavan. From The Csound Catalog: Psychoacoustics: Deutsch and Noorden. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // mikelson-19physmod1-modern.csd: Physical Models: Bass, Flute, Clarinet and Drum
-// Hans Mikelson. From The Csound Catalog. Modern (Csound 7) style.
+// Hans Mikelson. From The Csound Catalog: Mikelson Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 10

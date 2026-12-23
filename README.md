@@ -117,4 +117,4 @@ The Toots and Chapter 1 are by Dr. Richard Boulanger, Berklee College of Music. 
 
 ## The Csound Catalog (pilot)
 
-[catalog/](catalog/) has 123 instruments of The Csound Catalog as CSD files, in classic and modern style, with recordings, block diagrams, a sound map and 46 MIDI instruments. [catalog.json](catalog/catalog.json) holds all of it as data for Dr.C and other programs. See [the notes](catalog/NOTES.md).
+[catalog/](catalog/) has instruments of The Csound Catalog as CSD files, in classic and modern style, with recordings, block diagrams, a sound map and MIDI instruments. [catalog.json](catalog/catalog.json) holds all of it as data for Dr.C and other programs. See [the notes](catalog/NOTES.md).

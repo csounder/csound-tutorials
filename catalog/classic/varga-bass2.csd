@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; varga-bass2.csd: Techno Bass with a Pitch Click
-; Istvan Varga. From The Csound Catalog. Classic style.
+; Istvan Varga. From The Csound Catalog: Varga Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; volkov-night2.csd: Night: Soft Plucked Drones
-; Volkov. From The Csound Catalog. Classic style.
+; Volkov. From The Csound Catalog: Internet Collections. Classic style.
 
 sr        =         44100
 ksmps     =         32

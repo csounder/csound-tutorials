@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; cook-analogsynth.csd: Two-Oscillator Synth with Glide and Ring Modulation
-; Steven Cook. From The Csound Catalog. Classic style.
+; Steven Cook. From The Csound Catalog: Cook Collection. Classic style.
 
 sr        =         44100
 ksmps     =         10

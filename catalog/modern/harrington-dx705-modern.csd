@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // harrington-dx705-modern.csd: DX7 Algorithm 5
-// Jeff Harrington, Russell Pinkston and others. From The Csound Catalog. Modern (Csound 7) style.
+// Jeff Harrington, Russell Pinkston and others. From The Csound Catalog: Harrington DX7 Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

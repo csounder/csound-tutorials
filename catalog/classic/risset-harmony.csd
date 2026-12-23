@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; risset-harmony.csd: Risset: Harmony Becomes Timbre
-; after Jean-Claude Risset. From The Csound Catalog. Classic style.
+; after Jean-Claude Risset. From The Csound Catalog: Risset Catalog. Classic style.
 
 sr        =         44100
 ksmps     =         32

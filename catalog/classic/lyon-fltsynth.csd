@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; lyon-fltsynth.csd: Filtered Sawtooth Sweep
-; Eric Lyon. From The Csound Catalog. Classic style.
+; Eric Lyon. From The Csound Catalog: Lyon Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // varo-53synvocals1-modern.csd: DX7 Synth Vocals 1
-// Varo and Russell Pinkston. From The Csound Catalog. Modern (Csound 7) style.
+// Jonathan Varo and Russell Pinkston. From The Csound Catalog: Varo and Pinkston DX7 Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

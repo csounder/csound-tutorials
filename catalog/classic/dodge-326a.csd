@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; dodge-326a.csd: Risset Drum: Five Octaves
-; Charles Dodge and Thomas Jerse. From The Csound Catalog. Classic style.
+; Charles Dodge and Thomas Jerse. From The Csound Catalog: Dodge and Jerse: Computer Music. Classic style.
 
 sr        =         44100
 ksmps     =         10

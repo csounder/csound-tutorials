@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // midi-varo-07harpsichord-modern.csd: DX harpsichord, MIDI instrument
-// After Varo and Russell Pinkston. From The Csound Catalog. Modern (Csound 7) style.
+// After Jonathan Varo and Russell Pinkston. From The Csound Catalog. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

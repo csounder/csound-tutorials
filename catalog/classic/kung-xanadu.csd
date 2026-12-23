@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; kung-xanadu.csd: Xanadu (Short Version)
-; Joseph T. Kung. From The Csound Catalog. Classic style.
+; Joseph T. Kung. From The Csound Catalog: MIT, students of Barry Vercoe. Classic style.
 
 sr        =         44100
 ksmps     =         32

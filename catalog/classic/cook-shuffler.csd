@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; cook-shuffler.csd: Loop Shuffler
-; Steven Cook. From The Csound Catalog. Classic style.
+; Steven Cook. From The Csound Catalog: Cook Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

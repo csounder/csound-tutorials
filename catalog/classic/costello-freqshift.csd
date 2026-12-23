@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; costello-freqshift.csd: Frequency Shifter with Hilbert Filter
-; Sean Costello. From The Csound Catalog. Classic style.
+; Sean Costello. From The Csound Catalog: University of Washington, students of Richard Karpen. Classic style.
 
 sr        =         44100
 ksmps     =         32

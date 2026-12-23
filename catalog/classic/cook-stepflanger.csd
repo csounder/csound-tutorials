@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; cook-stepflanger.csd: Sample-and-Hold Flanger
-; Steven Cook. From The Csound Catalog. Classic style.
+; Steven Cook. From The Csound Catalog: Cook Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

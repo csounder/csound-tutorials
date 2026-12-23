@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // varo-64synbrass2-modern.csd: DX7 Synth Brass 2
-// Varo and Russell Pinkston. From The Csound Catalog. Modern (Csound 7) style.
+// Jonathan Varo and Russell Pinkston. From The Csound Catalog: Varo and Pinkston DX7 Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 10

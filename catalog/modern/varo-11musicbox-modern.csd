@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // varo-11musicbox-modern.csd: DX7 Music Box
-// Varo and Russell Pinkston. From The Csound Catalog. Modern (Csound 7) style.
+// Jonathan Varo and Russell Pinkston. From The Csound Catalog: Varo and Pinkston DX7 Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

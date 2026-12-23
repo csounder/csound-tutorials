@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; midi-varo-11musicbox.csd: DX music box, MIDI instrument
-; After Varo and Russell Pinkston. From The Csound Catalog. Classic style.
+; After Jonathan Varo and Russell Pinkston. From The Csound Catalog. Classic style.
 
 sr        =         44100
 ksmps     =         32

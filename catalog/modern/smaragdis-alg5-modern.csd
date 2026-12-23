@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // smaragdis-alg5-modern.csd: DX7 Algorithm 5 and Two More FM Voices
-// Paris Smaragdis. From The Csound Catalog. Modern (Csound 7) style.
+// Paris Smaragdis. From The Csound Catalog: Smaragdis Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

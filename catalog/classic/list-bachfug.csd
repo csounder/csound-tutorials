@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; list-bachfug.csd: Bach Fugue Played by Plucked Strings
-; The Csound mailing list. From The Csound Catalog. Classic style.
+; The Csound mailing list. From The Csound Catalog: Internet Collections. Classic style.
 
 sr        =         44100
 ksmps     =         32

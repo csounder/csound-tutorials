@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // risset-mutation1-modern.csd: Three Ways to Play Five Pitches, from Mutations
-// after Jean-Claude Risset. From The Csound Catalog. Modern (Csound 7) style.
+// after Jean-Claude Risset. From The Csound Catalog: Risset Catalog. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

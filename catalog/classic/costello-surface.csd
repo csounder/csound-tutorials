@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; costello-surface.csd: Surface: A Meditation upon the Surface of a Sound
-; Sean Costello. From The Csound Catalog. Classic style.
+; Sean Costello. From The Csound Catalog: University of Washington, students of Richard Karpen. Classic style.
 
 sr        =         44100
 ksmps     =         20

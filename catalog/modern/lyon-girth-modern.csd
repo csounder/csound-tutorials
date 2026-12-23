@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // lyon-girth-modern.csd: Girth: Rich Tones that Turn into FM
-// Eric Lyon. From The Csound Catalog. Modern (Csound 7) style.
+// Eric Lyon. From The Csound Catalog: Lyon Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

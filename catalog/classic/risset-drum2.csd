@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; risset-drum2.csd: Risset Drum in Ten Tunings
-; after Jean-Claude Risset. From The Csound Catalog. Classic style.
+; after Jean-Claude Risset. From The Csound Catalog: Risset Catalog. Classic style.
 
 sr        =         44100
 ksmps     =         32

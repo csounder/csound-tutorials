@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; varga-bd02.csd: Techno Kick 2: Square Wave and Distortion
-; Istvan Varga. From The Csound Catalog. Classic style.
+; Istvan Varga. From The Csound Catalog: Varga Collection. Classic style.
 
 sr        =         44100
 ksmps     =         2

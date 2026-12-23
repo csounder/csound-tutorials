@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; hanna-markov.csd: Markov Melodies
-; A. D. Hanna. From The Csound Catalog. Classic style.
+; A. D. Hanna. From The Csound Catalog: Internet Collections. Classic style.
 
 sr        =         44100
 ksmps     =         10

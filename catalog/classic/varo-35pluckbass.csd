@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; varo-35pluckbass.csd: DX7 Pluck Bass
-; Varo and Russell Pinkston. From The Csound Catalog. Classic style.
+; Jonathan Varo and Russell Pinkston. From The Csound Catalog: Varo and Pinkston DX7 Collection. Classic style.
 
 sr        =         44100
 ksmps     =         10

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // risset-endless-modern.csd: Risset's Endless Glissando
-// after Jean-Claude Risset. From The Csound Catalog. Modern (Csound 7) style.
+// after Jean-Claude Risset. From The Csound Catalog: Risset Catalog. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

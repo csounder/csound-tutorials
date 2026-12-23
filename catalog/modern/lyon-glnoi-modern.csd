@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // lyon-glnoi-modern.csd: Noise with Sliding Resonance
-// Eric Lyon. From The Csound Catalog. Modern (Csound 7) style.
+// Eric Lyon. From The Csound Catalog: Lyon Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

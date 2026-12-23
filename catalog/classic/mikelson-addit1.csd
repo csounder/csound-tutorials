@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; mikelson-addit1.csd: Wavetables: One Sonatina, Six Waves
-; Hans Mikelson. From The Csound Catalog. Classic style.
+; Hans Mikelson. From The Csound Catalog: Mikelson Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

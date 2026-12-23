@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // comajuncosas-solinapad-modern.csd: Solina String Ensemble in Four Steps
-// Josep M. Comajuncosas. From The Csound Catalog. Modern (Csound 7) style.
+// Josep M. Comajuncosas. From The Csound Catalog: Comajuncosas Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

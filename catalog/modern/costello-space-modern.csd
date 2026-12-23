@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // costello-space-modern.csd: Space: Granular Study
-// Sean Costello. From The Csound Catalog. Modern (Csound 7) style.
+// Sean Costello. From The Csound Catalog: University of Washington, students of Richard Karpen. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 20

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; risset-arpeggio.csd: Risset's Harmonic Arpeggio
-; after Jean-Claude Risset. From The Csound Catalog. Classic style.
+; after Jean-Claude Risset. From The Csound Catalog: Risset Catalog. Classic style.
 
 sr        =         44100
 ksmps     =         32

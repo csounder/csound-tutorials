@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; varga-bd10.csd: Techno Kick 10: Noise, Filters and Compressor
-; Istvan Varga. From The Csound Catalog. Classic style.
+; Istvan Varga. From The Csound Catalog: Varga Collection. Classic style.
 
 sr        =         44100
 ksmps     =         2

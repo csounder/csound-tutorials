@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; pavan-deutsch1.csd: Deutsch's Octave Illusion
-; Pavan. From The Csound Catalog. Classic style.
+; Luca Pavan. From The Csound Catalog: Psychoacoustics: Deutsch and Noorden. Classic style.
 
 sr        =         44100
 ksmps     =         32

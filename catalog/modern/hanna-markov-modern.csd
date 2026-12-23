@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // hanna-markov-modern.csd: Markov Melodies
-// A. D. Hanna. From The Csound Catalog. Modern (Csound 7) style.
+// A. D. Hanna. From The Csound Catalog: Internet Collections. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 10

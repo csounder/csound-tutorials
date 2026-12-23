@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; pavan-noorden11.csd: Van Noorden: Wide Pairs of Tones
-; Pavan. From The Csound Catalog. Classic style.
+; Luca Pavan. From The Csound Catalog: Psychoacoustics: Deutsch and Noorden. Classic style.
 
 sr        =         44100
 ksmps     =         10

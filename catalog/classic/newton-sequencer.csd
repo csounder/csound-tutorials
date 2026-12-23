@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; newton-sequencer.csd: Sequencer Inside an Instrument
-; E. G. Newton. From The Csound Catalog. Classic style.
+; E. G. Newton. From The Csound Catalog: Internet Collections. Classic style.
 
 sr        =         44100
 ksmps     =         10

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; mikelson-19fractxt2.csd: Chaotic Oscillators: Lorenz, Rossler and a Planet
-; Hans Mikelson. From The Csound Catalog. Classic style.
+; Hans Mikelson. From The Csound Catalog: Mikelson Collection. Classic style.
 
 sr        =         44100
 ksmps     =         10

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; midi-varo-10glockenspiel.csd: DX glockenspiel, MIDI instrument
-; After Varo and Russell Pinkston. From The Csound Catalog. Classic style.
+; After Jonathan Varo and Russell Pinkston. From The Csound Catalog. Classic style.
 
 sr        =         44100
 ksmps     =         32

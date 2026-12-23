@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // esch-circle02-modern.csd: Bells that Move on Circles
-// Peter Esch. From The Csound Catalog. Modern (Csound 7) style.
+// Peter Esch. From The Csound Catalog: Internet Collections. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

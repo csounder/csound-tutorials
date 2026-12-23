@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; harrington-dx717.csd: DX7 Algorithm 17
-; Jeff Harrington, Russell Pinkston and others. From The Csound Catalog. Classic style.
+; Jeff Harrington, Russell Pinkston and others. From The Csound Catalog: Harrington DX7 Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; lyon-drnoi.csd: Twice-Resonated Noise
-; Eric Lyon. From The Csound Catalog. Classic style.
+; Eric Lyon. From The Csound Catalog: Lyon Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // smaragdis-altfm-modern.csd: FM with Other Waveforms
-// Paris Smaragdis. From The Csound Catalog. Modern (Csound 7) style.
+// Paris Smaragdis. From The Csound Catalog: Smaragdis Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

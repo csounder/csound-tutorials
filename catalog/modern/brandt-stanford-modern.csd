@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // brandt-stanford-modern.csd: Gated Voice in a Large Reverb
-// Brandt. From The Csound Catalog. Modern (Csound 7) style.
+// Brandt. From The Csound Catalog: Internet Collections. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

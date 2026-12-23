@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // sumy-auralcombitones-modern.csd: Tones Made by Your Ear
-// Sumy. From The Csound Catalog. Modern (Csound 7) style.
+// Sumy. From The Csound Catalog: Psychoacoustics: Rossing. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

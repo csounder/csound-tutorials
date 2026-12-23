@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // neuwirth-tuning1-modern.csd: Musical Temperaments Tone
-// Erich Neuwirth. From The Csound Catalog. Modern (Csound 7) style.
+// Erich Neuwirth. From The Csound Catalog: Internet Collections. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

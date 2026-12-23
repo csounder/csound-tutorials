@@ -12,7 +12,7 @@ The pilot is made from the 129 CSD files of "Selected Instruments" on the 2011 D
 
 ## Questions for Dr. B
 
-1. First names: Pavan, Sumy, Varo, Brandt and Volkov are listed with their last names only.
+1. First names: Sumy, Brandt and Volkov are listed with their last names only.
 2. Lost samples: `choir2.aif` (Stereo Delay) is replaced by another recording. `hamlet` and `mu_brahms` come from the sample folder of the DVD and may differ from those that Steven Cook used.
 3. Who made `bachfug.csd` and `schedwhen.csd`? They are listed as "The Csound mailing list".
 4. Four MP3 files do not match their instrument (Dodge 3.27, DX7 algorithms 2 and 5, Costello's Space), so their pages have no button for the original recording.

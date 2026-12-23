@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; mikelson-bdrum5.csd: Overdriven Kick with Limiter
-; Hans Mikelson. From The Csound Catalog. Classic style.
+; Hans Mikelson. From The Csound Catalog: Mikelson Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

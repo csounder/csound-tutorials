@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // comajuncosas-clarinet-modern.csd: Waveguide Clarinet, Played from a MIDI File
-// Josep M. Comajuncosas. From The Csound Catalog. Modern (Csound 7) style.
+// Josep M. Comajuncosas. From The Csound Catalog: Comajuncosas Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 1

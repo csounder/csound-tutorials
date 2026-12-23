@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; varga-bd11.csd: Techno Kick 11: Hoover Kick
-; Istvan Varga. From The Csound Catalog. Classic style.
+; Istvan Varga. From The Csound Catalog: Varga Collection. Classic style.
 
 sr        =         44100
 ksmps     =         32

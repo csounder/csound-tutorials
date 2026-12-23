@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; varga-bd14.csd: Techno Kick 14: Pure Noise Kick
-; Istvan Varga. From The Csound Catalog. Classic style.
+; Istvan Varga. From The Csound Catalog: Varga Collection. Classic style.
 
 sr        =         44100
 ksmps     =         2

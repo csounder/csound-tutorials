@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // mikelson-addit2-modern.csd: Four Partials with Their Own Envelopes
-// Hans Mikelson. From The Csound Catalog. Modern (Csound 7) style.
+// Hans Mikelson. From The Csound Catalog: Mikelson Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

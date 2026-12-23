@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // midi-varo-35pluckbass-modern.csd: DX pluck bass, MIDI instrument
-// After Varo and Russell Pinkston. From The Csound Catalog. Modern (Csound 7) style.
+// After Jonathan Varo and Russell Pinkston. From The Csound Catalog. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

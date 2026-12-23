@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; sumy-cancelharmonics.csd: Cancelled Harmonics
-; Sumy. From The Csound Catalog. Classic style.
+; Sumy. From The Csound Catalog: Psychoacoustics: Rossing. Classic style.
 
 sr        =         44100
 ksmps     =         10

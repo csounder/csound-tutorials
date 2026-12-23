@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // neubaecker-algocomp-modern.csd: A Fractal that Composes
-// Peter Neubaecker. From The Csound Catalog. Modern (Csound 7) style.
+// Peter Neubaecker. From The Csound Catalog: Internet Collections. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32
