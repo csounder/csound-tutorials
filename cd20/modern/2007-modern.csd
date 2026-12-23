@@ -1,0 +1,59 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// 2007-modern.csd: Hammer Action
+// Josep M. Comajuncosas. From The Csound Book, CD-ROM chapter 20. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 1
+nchnls = 2
+0dbfs = 1
+
+instr 1                        // hammer action simulator
+  // set initial position and velocity of the mass
+  iv0:i = 0
+  ix0:i = 0.5
+  // set k, z and m
+  ik:i = p4
+  iz:i = p5
+  im2:i = 30
+  im3:i = 22
+  // normalize (don't touch this!)
+  ik = ik / (sr * sr)
+  iz = iz / (1000000000 * sr)  // z given in n*s/(kg*10e-9)
+  im2 = im2 / 1000000000       // mass given in kg*10e-9
+  im3 = im3 / 1000000000       // mass given in kg*10e-9
+  kx3:k init ix0
+  xprev3:k init ix0 - 1000 * iv0 / sr
+  kx2:k init 0
+  xprev2:k init 0
+  kf1:k = ik * (kx2) + iz * ((kx2 - xprev2))
+  if kx3 > kx2 goto nolink
+  kf2:k = -kf1 + ik * (kx3 - kx2) + iz * ((kx3 - xprev3) - (kx2 - xprev2))
+  kf3:k = -kf2 + ik * (-kx3) + iz * (-(kx3 - xprev3))
+  goto next
+nolink:
+  kf2 = -kf1
+  kf3 = ik * (-kx3) + iz * (-(kx3 - xprev3))
+next:
+  next2:k = kf2 / im2 + 2 * kx2 - xprev2
+  next3:k = kf3 / im3 + 2 * kx3 - xprev3
+  aout:a = upsamp(next2)
+  outall aout
+  xprev2 = kx2
+  xprev3 = kx3
+  kx2 = next2
+  kx3 = next3
+endin
+</CsInstruments>
+<CsScore>
+//ins  strt  dur  k     damping
+i 1    0     2    0.1   300
+i 1    2     2    0.05  500
+i 1    4     2    0.2   200
+i 1    6     4    0.01  50
+i 1    10    12   0.03  5
+</CsScore>
+</CsoundSynthesizer>

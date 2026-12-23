@@ -67,6 +67,9 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 16 | [Neural Processing in Csound](cd16/) | Pedro A. G. Batista | [PDF](downloads/Csound-Book-CD-Chapter-16.pdf) | [Notes](cd16/NOTES.md) |
 | 17 | [Tools for Heterodyne Data Manipulation](cd17/) | Fabio P. Bertolotti | [PDF](downloads/Csound-Book-CD-Chapter-17.pdf) | [Notes](cd17/NOTES.md) |
 | 18 | [NetSound: Structured Audio using Auditory Group Theory](cd18/) | Michael A. Casey | [PDF](downloads/Csound-Book-CD-Chapter-18.pdf) | [Notes](cd18/NOTES.md) |
+| 19 | [Analog Dreams: Modeling Commercial Synthesizers](cd19/) | Josep M. Comajuncosas | [PDF](downloads/Csound-Book-CD-Chapter-19.pdf) | [Notes](cd19/NOTES.md) |
+| 20 | [Physical Models of Strings and Plates Using a Simplified Mass-string Method](cd20/) | Josep M. Comajuncosas | [PDF](downloads/Csound-Book-CD-Chapter-20.pdf) | [Notes](cd20/NOTES.md) |
+| 21 | [Wave-terrain Synthesis](cd21/) | Josep M. Comajuncosas | [PDF](downloads/Csound-Book-CD-Chapter-21.pdf) | [Notes](cd21/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
