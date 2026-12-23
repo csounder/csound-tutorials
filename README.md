@@ -31,6 +31,8 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 17 | [Constrained Random Event Generation and Retriggering in Csound](chapter17/) | Russell Pinkston | [PDF](downloads/Csound-Book-Chapter-17.pdf) | [Notes](chapter17/NOTES.md) |
 | 18 | [Using Global Csound Instruments for Meta-Parameter Control](chapter18/) | Martin Dupras | [PDF](downloads/Csound-Book-Chapter-18.pdf) | [Notes](chapter18/NOTES.md) |
 | 19 | [Mathematical Modeling with Csound: From Waveguides to Chaos](chapter19/) | Hans Mikelson | [PDF](downloads/Csound-Book-Chapter-19.pdf) | [Notes](chapter19/NOTES.md) |
+| 20 | [An Introduction to Signal Processing with Csound](chapter20/) | Erik Spjut | [PDF](downloads/Csound-Book-Chapter-20.pdf) | [Notes](chapter20/NOTES.md) |
+| 21 | [Understanding Csound’s Spectral Data Types](chapter21/) | Barry Vercoe | [PDF](downloads/Csound-Book-Chapter-21.pdf) | [Notes](chapter21/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 

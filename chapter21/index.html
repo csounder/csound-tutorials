@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Understanding Csound’s Spectral Data Types</title>
+<meta name="claude:search" content="Chapter 21 of The Csound Book, by Barry Vercoe, as an interactive page: spectral data types, a beat tracker and tempo follower, and a pitch tracker and harmonizer, as playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Understanding Csound’s Spectral Data Types</h1>
+<p>Chapter 21 of <i>The Csound Book</i><br>Barry Vercoe</p>
+<p>A Csound that listens: it finds the beat in a string of taps and makes Bach follow it, and finds the pitch of a voice and harmonizes it. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="2101" id="hero-play">Make Bach follow the taps</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}@media print{figure[data-d="2101"] svg,figure[data-d="2102"] svg{max-height:430px!important}}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#opcodes,#beat,#pitch{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>Most of the signals in Csound are discrete-time sequences of floating-point values, varying at a fixed audio rate or control rate, or at some nonperiodic rate determined by score events, MIDI events and control sensing. They can often replace each other as inputs to compound generators, so that an audio oscillator can take an amplitude that is variously an i-time constant, a control signal, or an audio signal. Also, a Csound instrument normally progresses from event constants to control signals to audio signals and we spend most of our sound-design time making this progression real.</p>
+<p>Spectral data types are different. Although they represent audio and control signals and likewise vary at some fixed rate over time, they cannot be plugged into normal signal slots, nor can normal signals substitute for them. They create a separate network of data communication, often with several simultaneously different refresh rates, and generally maintain an orderly world of their own. Moreover, the entrance and exit to this world is the reverse of the above: we begin with audio signals and end with control signals. The goal of this chapter then is to make this progression seem just as real.</p>
+<p>The reason for this reverse is signal analysis, sensing and detection. Csound utilities such as <b>lpanal</b> and <b>pvanal</b> do analyze signals, producing output that can lead to effective reconstruction under time or frequency modifications, but there is little real <em>sensing</em> or <em>detection</em> in these processes and certainly none that squarely represents what you and I would sense in a sound either acoustically or musically. While <b>lpanal</b> and <b>pvanal</b> exploit the elegance of all-pole filters and Fast Fourier Transforms (with linearly spaced filter bins of equal bandwidth), the human cochlea has evolved hair-cell collectors that are exponentially spaced with proportional bandwidths. Both systems have had their reasons. The problem with mathematically elegant analysis, however, is that it appeals mostly to computers (and some people). What the rest of us really need for computer-assisted music performance are sound analysis and sensing mechanisms that work just like our own.</p>
+<p>The Csound spectral data types are based on perceptually relevant methods of analysis and feature detection. From the initial massaging of audio input data to the gradual mounting of evidence favoring a certain pitch, pulse or tempo, the methods and opcodes I have devised are inspired by what we currently know about how humans “get” a musical signal. As a result, the opcodes enable one to build models of human auditory perception and detection within a running Csound instrument. This gives the resulting pitch and rhythm detectors both relevance and strength. In describing the nature and use of these opcodes below I will occasionally allude to their physiological and perceptual roots. For a more detailed account, however, see my chapter “Computational auditory pathways to music understanding” in (Vercoe 1997).</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one in the printed book. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound.</p><p>The figures keep the numbers they have in <i>The Csound Book</i>. Each pair of <code>.orc</code> and <code>.sco</code> files is now one <code>.csd</code> file. The header sets <code>0dbfs = 1</code>, so an amplitude of 10000 has become 0.3, and a mono instrument ends with <code>outall</code>, which sends its signal to both speakers. <a href="https://csound-tutorials.netlify.app/chapter1/#zerodbfs">Chapter 1</a> explains why. </p>
+</div></section>
+<section id="opcodes"><div class="w"><h2>Opcodes</h2>
+<p>A feature-detecting sequence that uses spectral data types is formed from a small set of opcodes that can be grouped as shown in figure 21.1.</p>
+<pre>ENTERING:                 wsig         spectrum    xsig,    ...
+
+PROCESSING AND VIEWING:   wsig         specaddm    wsig1, wsig2, ...
+                          wsig         specdiff    wsigin
+                          wsig         specscal    wsigin,  ...
+                          wsig         spechist    wsigin
+                          wsig         specfilt    wsigin,  ...
+                                       specdisp    wsig,    ...
+
+LEAVING:                  koct, kamp   specptrk    wsigin,  ...
+                          ksum         specsum     wsig,    ...</pre><p class="cap"><b>Figure 21.1.</b> Csound’s spectral data type opcodes.</p>
+<p>The connecting data object <em>wsig</em> contains not only spectral magnitudes, but also a battery of other information that makes it self-defining. In a chain of processing opcodes, each will modify its input spectral data, but the output object will retain the self-defining parts to pass on to the next opcode. This opcode will in turn “know” things, such as which spectrum opcode is periodically refreshing the first link in the chain, the time of last refresh, how often refreshes occur, how many spectral points there are per octave, whether they are magnitude or dB, the frequency range, etc. All of this means that an ending operator like <b>specdisp</b> or <b>specptrk</b> can tell from its input how often it must do work and how detailed this must be. It can also opt to ignore some changes and work at a slower pace.</p>
+<p>The originating spectral analysis of audio is done by:</p>
+<pre>wsig  spectrum  xsig, iprd, iocts, ifrqs, iq[, ihann, idbout,
+                idisprd, idsines]</pre>
+<p>The analysis is done every <em>iprd</em> by a set of exponentially spaced Fourier matchings, wherein a windowed segment of the audio signal is multiplied by sinusoids with specific frequencies. The process is first performed for the top octave, for <em>ifrqs</em> different frequencies exponentially spaced. The window size is determined by <em>iq,</em> the ratio of Fourier center frequency to bandwidth. For efficiency, the data are not actually windowed at all, but the sinusoids are and these can be viewed by making <em>idsines</em> nonzero. Next, the audio data are downsampled and the process repeated for the next octave and so on, for as many octaves as requested. To fill the window of the lowest bin in the lowest octave, the downsampled data must be kept around for some time. The stored down-samples (dynamically changing) can be periodically displayed by giving <em>idisprd</em> a nonzero value.</p>
+<p>Keeping downsampled audio to fill a slow-moving low-frequency window brings us to a problem we will encounter later. Both the Hanning and Hamming-shaped windows are symmetric (bell-shaped sinusoidal) and designed to focus analytic attention on their temporal center. To make the centers of all frequency-analysis windows coincide at the exact same time-point, the higher frequency windows are delayed until the low frequency window is complete. This introduces an input-output time delay across the <b>spectrum</b> opcode. The amount of delay depends on both the window size (indirectly <em>iq</em>) and the number of octaves (<em>iocts</em>). While this delaying strategy might at first seem unnecessarily fussy, the coincident windows turn out to make a big difference for some spectral operations like <b>specptrk</b>, as we will see shortly.</p>
+<p>Once we have reliable spectral data, the other opcodes can then proceed with their work. The unit <b>specaddm</b> does a weighted add of two incoming <em>wsigs,</em> while <b>specdiff</b> calculates the difference between consecutive frames of a single varying spectrum. This latter can be seen as a delta analyzer, operating independently on each “channel” of the spectrum to produce a differential spectrum as output. In fact, it reports only the positive differences to produce a positive difference spectrum and is thus useful as an energy onset detector. The units <b>spechist</b> and <b>specfilt</b> are similar to each other, the first accumulating the values in each frequency channel to provide a running histogram of spectral distribution, while the second injects each new value into a first-order lowpass filter attached to each channel. We will see this used in one of the examples below.</p>
+<p>The units <b>specptrk</b> and <b>specsum</b> have only control signal output and provide a way back into standard Csound instrument processing. The first is a pitch detector, which reports the frequency and amplitude as control signals.</p>
+<pre>koct, kamp  specptrk  wsig, kvar, ilo, ihi, istrt, idbthresh,
+                      inptls, irolloff [, iodd, iconfs,
+                      interp, ifprd, iwtflg]</pre>
+<p>The detection method involves matching the spectral data of <em>wsig</em> with a template of harmonic partials (optionally odd, with some roll-off per octave). Matching is done by cross-correlation to produce an internal spectrum of candidate pitches over a limited pitch range (<em>ilo</em> to <em>ihi</em>). The internal spectrum is then scanned for the strongest candidate, which, if confirmed over <em>iconfs</em> consecutive <em>wsigs,</em> is declared the winner. The output is then modified accordingly.</p>
+<p>The combination of suitably scaled <b>spectrum</b> and <b>specptrk</b> units creates a robust pitch detector, capable of extracting the most prominent component of a mixed source signal (e.g., a sitar against a background drone). We can observe some of this at work: we can display the original spectrum via a <b>specdisp</b> and we can display the cross-correlation spectrum of the present unit by giving <em>ifprd</em> a nonzero value. When an incoming signal has almost no energy at the fundamental (e.g., a high bassoon-like nasal sound), this tracker will still report the human-perceived fundamental pitch. And whereas traditional pitch detectors have difficulty with fast-moving tones like octave scoops, this tracker will stay with the signal, largely because we have time-aligned all the windows of octave down-samples (as described above). Lastly, the pitch resolution of any tone is not restricted to the frequency bins-per-octave of the originating spectrum, but employs parabolic interpolation to obtain much higher resolution.</p>
+<div class="mod"><h4>Csound today</h4><p>These opcodes still work in Csound 7, and everything on this page uses them. Csound now calls them “deprecated,” which means that they are kept for older pieces and may one day be taken out. For new work, look at the streaming phase vocoder opcodes, whose names begin with <code>pvs</code>, and at <code>ptrack</code> and <code>pvspitch</code> for pitch.</p></div>
+<p>With an understanding of the above we are now in a position to consider some applications.</p>
+</div></section>
+<section id="beat"><div class="w"><h2>A Beat Tracker and Tempo Follower</h2>
+<p>Energy assessment in the human auditory system is a complex affair. It is not measured immediately but is integrated over time, and we cannot gauge the full intensity of a single impact for about 300 milliseconds. If another impact should occur within that period, the integration of the first is incomplete and the second impact becomes the beneficiary of the remainder (Povel and Okkerman 1981). Consequently, when a stream of impacts arrives grouped in pairs, the first of each pair will seem <em>softer</em> than the second, even when both have the same physical intensity. This leads us to the perception of a “lilting” rhythm, and the same phenomenon is at the base of all human rhythmic perception.</p>
+<p>A machine will not see it that way. An instrumentation-quality intensity detector will report something much closer to the truth. And if it is digital, even its own integration time (in the low nanoseconds) will be thwarted by the sample-and-hold process.</p>
+<p>So how do we get a computer to hear rhythms the way we do? We could program a set of rules that would reinterpret the intensity patterns along human perceptual lines; for a complex score, this could be time consuming. Or we could model the above energy integration in the data gathering itself. This latter is the strategy implemented in Csound’s spectral data processing, and an instrument that would track audible beats and follow a changing tempo in human-like fashion would look as shown in figure 21.2.</p>
+<figure data-d="2101"><figcaption><b>Figure 21.2.</b> Block diagram of <em>instr 2101,</em> a beat tracker and tempo follower.</figcaption></figure>
+<div class="run" data-t="2101"></div><p class="cap"><b>Figure 21.3.</b> Orchestra code for <em>instr 2101,</em> an instrument for taking microphone input and controlling the tempo of the performance based on beat tracking.</p>
+<h3>What you will hear</h3>
+<p>In a concert, someone would tap on the table. Here <em>instr 2100</em> does the tapping, so that you can hear the instrument work without a microphone. It taps at 120 to the minute, speeds up to 160, and then slows down to 95. The tracker is given nothing but the sound of the taps. From that it works out the tempo, and it controls the speed of the score: the opening of Bach’s Prelude in C-sharp Major from the second book of <i>The Well-Tempered Clavier,</i> in a meantone tuning, two notes to every tap. When the taps change speed, the music follows a moment later, because the tracker needs a few beats to be sure of a change. The console prints the tempo it hears.</p>
+<figure><svg viewBox="0 0 580 185" width="580" role="img" aria-label="The tempo of the taps and the tempo the tracker hears" class="th"><rect x="50" y="15" width="505" height="136" fill="none" stroke="var(--line)"/><text x="44.0" y="140.0" text-anchor="end" class="sm">100</text><path class="ax" d="M46.0 135.0L50.0 135.0"/><text x="44.0" y="108.0" text-anchor="end" class="sm">120</text><path class="ax" d="M46.0 103.0L50.0 103.0"/><text x="44.0" y="76.0" text-anchor="end" class="sm">140</text><path class="ax" d="M46.0 71.0L50.0 71.0"/><text x="44.0" y="44.0" text-anchor="end" class="sm">160</text><path class="ax" d="M46.0 39.0L50.0 39.0"/><text x="50.0" y="168.0" text-anchor="middle" class="sm">0 s</text><text x="145.0" y="168.0" text-anchor="middle" class="sm">5 s</text><text x="240.0" y="168.0" text-anchor="middle" class="sm">10 s</text><text x="335.0" y="168.0" text-anchor="middle" class="sm">15 s</text><text x="430.0" y="168.0" text-anchor="middle" class="sm">20 s</text><text x="525.0" y="168.0" text-anchor="middle" class="sm">25 s</text><path class="ax" stroke-dasharray="5 4" d="M50.0 103.0L51.9 103.0L53.8 103.0L55.7 103.0L57.6 103.0L59.5 103.0L61.4 103.0L63.3 103.0L65.2 103.0L67.1 103.0L69.0 103.0L70.9 103.0L72.8 103.0L74.7 103.0L76.6 103.0L78.5 103.0L80.4 103.0L82.3 103.0L84.2 103.0L86.1 103.0L88.0 103.0L89.9 103.0L91.8 103.0L93.7 103.0L95.6 103.0L97.5 103.0L99.4 103.0L101.3 103.0L103.2 103.0L105.1 103.0L107.0 103.0L108.9 103.0L110.8 103.0L112.7 103.0L114.6 103.0L116.5 103.0L118.4 103.0L120.3 103.0L122.2 103.0L124.1 103.0L126.0 103.0L127.9 103.0L129.8 103.0L131.7 103.0L133.6 103.0L135.5 103.0L137.4 103.0L139.3 103.0L141.2 103.0L143.1 103.0L145.0 103.0L146.9 103.0L148.8 103.0L150.7 103.0L152.6 103.0L154.5 103.0L156.4 103.0L158.3 103.0L160.2 103.0L162.1 103.0L164.0 103.0L165.9 103.0L167.8 103.0L169.7 103.0L171.6 103.0L173.5 103.0L175.4 103.0L177.3 103.0L179.2 103.0L181.1 103.0L183.0 102.4L184.9 101.5L186.8 100.6L188.7 99.6L190.6 98.7L192.5 97.8L194.4 96.9L196.3 96.0L198.2 95.1L200.1 94.2L202.0 93.2L203.9 92.3L205.8 91.4L207.7 90.5L209.6 89.6L211.5 88.7L213.4 87.8L215.3 86.8L217.2 85.9L219.1 85.0L221.0 84.1L222.9 83.2L224.8 82.3L226.7 81.4L228.6 80.4L230.5 79.5L232.4 78.6L234.3 77.7L236.2 76.8L238.1 75.9L240.0 75.0L241.9 74.0L243.8 73.1L245.7 72.2L247.6 71.3L249.5 70.4L251.4 69.5L253.3 68.6L255.2 67.6L257.1 66.7L259.0 65.8L260.9 64.9L262.8 64.0L264.7 63.1L266.6 62.2L268.5 61.2L270.4 60.3L272.3 59.4L274.2 58.5L276.1 57.6L278.0 56.7L279.9 55.8L281.8 54.8L283.7 53.9L285.6 53.0L287.5 52.1L289.4 51.2L291.3 50.3L293.2 49.4L295.1 48.4L297.0 47.5L298.9 46.6L300.8 45.7L302.7 44.8L304.6 43.9L306.5 43.0L308.4 42.0L310.3 41.1L312.2 40.2L314.1 39.3L316.0 39.0L317.9 39.0L319.8 39.0L321.7 39.0L323.6 39.0L325.5 39.0L327.4 39.0L329.3 39.0L331.2 39.0L333.1 39.0L335.0 39.0L336.9 39.0L338.8 39.0L340.7 39.0L342.6 39.0L344.5 39.0L346.4 39.0L348.3 39.0L350.2 39.0L352.1 39.0L354.0 39.0L355.9 39.0L357.8 39.0L359.7 39.0L361.6 39.0L363.5 39.0L365.4 39.0L367.3 39.0L369.2 39.0L371.1 39.0L373.0 39.0L374.9 39.0L376.8 39.0L378.7 39.0L380.6 39.0L382.5 39.0L384.4 39.0L386.3 39.0L388.2 39.0L390.1 39.0L392.0 39.8L393.9 40.9L395.8 42.1L397.7 43.2L399.6 44.4L401.5 45.5L403.4 46.7L405.3 47.9L407.2 49.0L409.1 50.2L411.0 51.3L412.9 52.5L414.8 53.6L416.7 54.8L418.6 55.9L420.5 57.1L422.4 58.3L424.3 59.4L426.2 60.6L428.1 61.7L430.0 62.9L431.9 64.0L433.8 65.2L435.7 66.3L437.6 67.5L439.5 68.7L441.4 69.8L443.3 71.0L445.2 72.1L447.1 73.3L449.0 74.4L450.9 75.6L452.8 76.7L454.7 77.9L456.6 79.1L458.5 80.2L460.4 81.4L462.3 82.5L464.2 83.7L466.1 84.8L468.0 86.0L469.9 87.1L471.8 88.3L473.7 89.5L475.6 90.6L477.5 91.8L479.4 92.9L481.3 94.1L483.2 95.2L485.1 96.4L487.0 97.6L488.9 98.7L490.8 99.9L492.7 101.0L494.6 102.2L496.5 103.3L498.4 104.5L500.3 105.6L502.2 106.8L504.1 108.0L506.0 109.1L507.9 110.3L509.8 111.4L511.7 112.6L513.6 113.7L515.5 114.9L517.4 116.0L519.3 117.2L521.2 118.4L523.1 119.5L525.0 120.7L526.9 121.8L528.8 123.0L530.7 124.1L532.6 125.3L534.5 126.4L536.4 127.6L538.3 128.8L540.2 129.9L542.1 131.1L544.0 132.2L545.9 133.4L547.8 134.5L549.7 135.7L551.6 136.8"/><path class="sig" d="M61.4 97.2L63.3 97.2L65.2 97.2L67.1 97.2L69.0 97.2L70.9 95.3L72.8 95.3L74.7 95.3L76.6 95.3L78.5 95.3L80.4 95.0L82.3 95.0L84.2 95.0L86.1 95.0L88.0 95.0L89.9 96.0L91.8 96.0L93.7 96.0L95.6 96.0L97.5 96.0L99.4 96.7L101.3 96.7L103.2 96.7L105.1 96.7L107.0 96.7L108.9 97.0L110.8 97.0L112.7 97.0L114.6 97.0L116.5 97.0L118.4 97.2L120.3 97.2L122.2 97.2L124.1 97.2L126.0 97.2L127.9 97.3L129.8 97.3L131.7 97.3L133.6 97.3L135.5 97.3L137.4 97.3L139.3 97.3L141.2 97.3L143.1 97.3L145.0 97.3L146.9 97.4L148.8 97.4L150.7 97.4L152.6 97.4L154.5 97.4L156.4 97.4L158.3 97.4L160.2 97.4L162.1 97.4L164.0 97.4L165.9 97.4L167.8 97.4L169.7 97.4L171.6 97.4L173.5 97.4L175.4 97.4L177.3 97.4L179.2 97.4L181.1 97.4L183.0 97.4L184.9 97.4L186.8 97.4L188.7 97.4L190.6 97.4L192.5 97.4L194.4 96.4L196.3 96.4L198.2 96.4L200.1 96.4L202.0 94.8L203.9 94.8L205.8 94.8L207.7 94.8L209.6 94.8L211.5 90.6L213.4 90.6L215.3 90.6L217.2 90.6L219.1 90.6L221.0 87.2L222.9 87.2L224.8 87.2L226.7 87.2L228.6 83.4L230.5 83.4L232.4 83.4L234.3 83.4L236.2 83.4L238.1 79.0L240.0 79.0L241.9 79.0L243.8 79.0L245.7 75.9L247.6 75.9L249.5 75.9L251.4 75.9L253.3 73.0L255.2 73.0L257.1 73.0L259.0 73.0L260.9 73.0L262.8 67.8L264.7 67.8L266.6 67.8L268.5 67.8L270.4 64.3L272.3 64.3L274.2 64.3L276.1 64.3L278.0 61.1L279.9 61.1L281.8 61.1L283.7 61.1L285.6 55.9L287.5 55.9L289.4 55.9L291.3 55.9L293.2 51.5L295.1 51.5L297.0 51.5L298.9 51.5L300.8 49.0L302.7 49.0L304.6 49.0L306.5 49.0L308.4 44.3L310.3 44.3L312.2 44.3L314.1 41.8L316.0 41.8L317.9 41.8L319.8 41.8L321.7 37.7L323.6 37.7L325.5 37.7L327.4 37.7L329.3 35.7L331.2 35.7L333.1 35.7L335.0 35.7L336.9 34.2L338.8 34.2L340.7 34.2L342.6 34.4L344.5 34.4L346.4 34.4L348.3 34.4L350.2 34.3L352.1 34.3L354.0 34.3L355.9 34.3L357.8 32.8L359.7 32.8L361.6 32.8L363.5 32.8L365.4 32.9L367.3 32.9L369.2 32.9L371.1 33.7L373.0 33.7L374.9 33.7L376.8 33.7L378.7 33.9L380.6 33.9L382.5 33.9L384.4 33.9L386.3 32.6L388.2 32.6L390.1 32.6L392.0 32.6L393.9 32.8L395.8 32.8L397.7 32.8L399.6 33.7L401.5 33.7L403.4 33.7L405.3 33.7L407.2 35.7L409.1 35.7L411.0 35.7L412.9 35.7L414.8 40.9L416.7 40.9L418.6 40.9L420.5 40.9L422.4 43.0L424.3 43.0L426.2 43.0L428.1 43.0L430.0 46.4L431.9 46.4L433.8 46.4L435.7 46.4L437.6 50.1L439.5 50.1L441.4 50.1L443.3 50.1L445.2 50.1L447.1 54.4L449.0 54.4L450.9 54.4L452.8 54.4L454.7 59.0L456.6 59.0L458.5 59.0L460.4 59.0L462.3 63.5L464.2 63.5L466.1 63.5L468.0 63.5L469.9 63.5L471.8 72.0L473.7 72.0L475.6 72.0L477.5 72.0L479.4 72.0L481.3 75.6L483.2 75.6L485.1 75.6L487.0 75.6L488.9 80.8L490.8 80.8L492.7 80.8L494.6 80.8L496.5 80.8L498.4 86.5L500.3 86.5L502.2 86.5L504.1 86.5L506.0 86.5L507.9 91.0L509.8 91.0L511.7 91.0L513.6 91.0L515.5 91.0L517.4 91.0L519.3 96.7L521.2 96.7L523.1 96.7L525.0 96.7L526.9 96.7L528.8 107.7L530.7 107.7L532.6 107.7L534.5 107.7L536.4 107.7L538.3 107.7L540.2 115.4L542.1 115.4L544.0 115.4L545.9 115.4L547.8 115.4L549.7 115.4L551.6 122.0"/><text x="224.8" y="64.6" text-anchor="end" class="sm">taps</text><text x="441.4" y="42.2" text-anchor="start" class="sm">heard</text></svg><figcaption>The tempo of the taps (dashed) and the tempo that <em>instr 2101</em> hears (solid), in beats per minute. (New in this edition.)</figcaption></figure>
+<p>To tap for yourself, use the CSD in a desktop version of Csound. Replace the first line of <em>instr 2101</em> as its comment says, delete the score line for <em>instr 2100</em>, and tap near the microphone. Start at about 120.</p>
+<p>Every .01 seconds we form a new spectrum, 8 octaves, 12 frequencies per octave, with a bandwidth Q of 8. We use a <em>Hamming</em> window, request magnitudes in dB and skip the display of downsampled data. We next apply <em>Fletcher-Munson</em> scaling, using stored function tables <em>f 13</em> and <em>f 14,</em> to simulate the frequency-favoring effect of the auditory canal.</p>
+<p>For the inner ear, calculation of a positive difference spectrum is relevant for the following reason: when the human cochlea receives a sudden increase in energy at a hair cell, the neural firing rates on its attached auditory nerve fibers register a sudden increase, then a rapid adaptation to more normal behavior. By contrast, when it receives a sudden decrease in energy, the hair cell almost ignores the event. Clearly our hearing has evolved to be highly sensitive to new onsets (life-threatening?) and almost oblivious to endings, and our music reflects this with event-oriented structures flavored with percussive sounds. We give our machine a similar predilection on each frequency channel with <b>specdiff</b>.</p>
+<p>The energy integration phenomenon, however, is not visible on the auditory nerve fibers. Apparently this must be happening at a later stage of processing and we can measure it only by psychoacoustic experiment (Povel and Okkerman 1981). It is not yet clear how this actually works. We simply presume in the above model to inject the positive difference data directly into integrating filters (<b>specfilt</b>), whose time constants are frequency dependent and are conveyed via stored f-table <em>f 15.</em> Finally, we sum the energy sensation across all frequency bins to produce a running composite, in <em>ksum4.</em> This is a simple sum, purposely disregarding the effects of simultaneous masking on loudness perception (Zwicker and Scharf 1965), since our real goal is to compare the energies across time.</p>
+<p>To the extent that <em>ksum4</em> adequately represents the fluctuation in our own sensations, we can now perform pulse and tempo estimation on a single channel of k-rate data. The <b>tempest</b> unit does not traffic in spectral data types, so it will not be described here beyond what is already covered in the Csound manual and further in (Vercoe 1997). It does however afford some good graphic display of the short-term (echoic) memory modeling from which the beat structure and tempo are derived, along with its development of rhythmic expectations that are an essential part of human beat and tempo tracking, and the reader is advised to try running the unit with the input values given above so as to observe them.</p>
+<p>The final <b>tempo</b> opcode takes us beyond analysis and observation. Although it does nothing for the beat-tracking instrument itself, the <b>tempo</b> opcode takes the machine-estimated running <em>ktempo</em> and passes it to the Csound scheduler, which controls the timing of every new event. Therefore, if the above instrument is inserted into another working orchestra and score, and the command-line flag <b>-t 60</b> is invoked, you can control that orchestra’s performance by simply tapping into the microphone. A live demonstration of this was initially given at the 1990 ICMC (Vercoe and Ellis 1990), when Dan Ellis controlled the tempo of a Bach performance by tapping arbitrary drum rhythms on a table near a microphone.</p>
+<div class="mod"><h4>Csound today</h4><p>The printed <b>tempest</b> line has one number too few for the opcode as it is now. The missing one is the feedback, which says how much the beats already expected add to what is heard. It is .2 here. The last table, <em>f 16,</em> has a single value: a longer one is read past its end by the present version of <b>tempest</b>, and then no beat is found. The flag in this CSD is <code>-t240</code>, because the music starts at 240 notes to the minute.</p></div>
+<h3>The whole prelude</h3>
+<p>The CD-ROM has the score of the entire prelude, 540 beats long. Here it is without the tracker, played at a steady tempo. The first part is in decimal octaves and meantone tuning, and the quick second part changes to pitch classes and equal temperament.</p>
+<div class="run" data-t="2101a"></div>
+</div></section>
+<section id="pitch"><div class="w"><h2>A Pitch Tracker and Harmonizer</h2>
+<p>Since the same human ear that detects rhythms is also responsible for sensations of pitch, we can build a model of this new phenomenon using many of the same initial principles. The two paths of course eventually diverge, and we will be forced to consider some of the special needs of pitch acuity as we get deeper into the search. Given a good sense of pitch, it is not hard to build automatic harmonizers and pitch-to-MIDI converters. We will look briefly at both of these before forming some conclusions.</p>
+<p>The two examples we will use, however, employ opcodes that are not part of the normal Csound distribution. These are from my Extended Csound, a version I have developed that can run complex instruments in real-time using the Analog Devices 21060 floating-point DSP accelerator (Vercoe 1996). In that system, some number of DSPs (1–6) on a plug-in audio card can dynamically share the computational load of a large Csound orchestra, which often contains new opcodes that extend both its repertoire and its real-time performance capacity. Although my personal exploration into these real-time complexities is currently dependent on such accelerators, I fully expect the experience gained will eventually migrate to more generally accessible platforms. The interested reader will also find additional presaging examples of Extended Csound on the CD-ROM that accompanies this volume.</p>
+<p>A Csound instrument that can pitch-track an incoming audio signal and turn that into a five-part harmony would look as shown in figures 21.4 and 21.5.</p>
+<figure data-d="2102"><figcaption><b>Figure 21.4.</b> Block diagram of <em>instr 2102,</em> a pitch tracker and harmonizer.</figcaption></figure>
+<div class="run" data-t="2102"></div><p class="cap"><b>Figure 21.5.</b> Orchestra code for <em>instr 2102,</em> a pitch tracking harmonizer instrument shown in figure 21.4.</p>
+<p>First, we take one channel from our stereo microphone and give it some simple equalization (EQ) to heighten the voice partials. Our spectral analysis is similar to the above, with the following new considerations: we will form a new spectrum only every .02 seconds, since percussive rhythm is not the likely input. We request 6 octaves of downsampling, 24 frequencies per octave, with a bandwidth Q of 12. We also request a <em>Hanning</em> window and root magnitude spectral data.</p>
+<p>The choice of 24 frequency bins of Q 12 merits some discussion. Both are weighted toward pitch-tracking rather than intensity measurement as was the case above, yet they still fall short of an ideal model of the ear. The human cochlea has about 400 hair-cell detectors per octave in this frequency region. On the other hand those detectors are broad-band, with a Q of 4 (1/3 octave). Broad-band implies fast energy collection, where things like binaural sensing of direction depend on accurate measurement of interaural time differences. This is not our goal here, and we opt for slower, more narrowly focused filters, one quarter-tone apart. The parabolic interpolation in <b>specptrk</b> will do the rest.</p>
+<p>We are now sending <b>specptrk</b> some favorable data. The range restriction of 6.5 to 8.9 (in decimal octaves) is sufficient to cover my voice range even on a good day and we give it an initial hint of 7.5. So that it will not try to pitch-track just microphone noise, we set a minimum threshold of 10 dB, below which it will output zeroes for both pitch and amplitude. Since I may decide to sing some strange vocal sounds (e.g., with missing fundamentals), we ask for an internal template of 7 harmonic partials, with a rolloff of .7 per octave. We request just 3 confirmations of any octave leap (proportionally less for smaller intervals) and ask that the pitch and amplitude outputs be k-rate interpolated between consecutive analyses. Finally, we ask it to display the running cross-correlation spectrum so that we can observe the various pitch candidates in dynamic competition.</p>
+<p>There was a price to pay for all this, it may be recalled. So that the tracker would stay locked onto fast-moving voice “scoops,” we carefully delayed all channels of analysis until the low-frequency window was full and the other windows could be centrally aligned. The amount of delay incurred by <b>spectrum</b> is reported on the user console at i-time. For a sampling rate of 16K, a Q of 12 and 6 octaves of downsampling, that value is 66 milliseconds. Having now emerged from the spectral data type world with a running pitch value, we now delay the audio signal by this amount so that the audio and its pitch estimate are synchronized.</p>
+<div class="mod"><h4>Csound today</h4><p>This CSD runs at 44.1 kHz, not 16 kHz, and at that rate <b>spectrum</b> reports a delay of 1024 samples, 23 milliseconds. The delay of the voice is set to <code>1024/sr</code> to match. In place of a microphone, it listens to a recording of someone singing. You hear the singer in the left speaker and the four new voices in the right.</p></div>
+<p>We are now ready for the harmonizer. The <b>harmon4</b> unit is not part of regular Csound, but an addition that exists in Extended Csound (Vercoe 1996). It is similar to Csound’s <b>harmon</b> unit, but depends on other processing modules (such as <b>specptrk</b>) to provide a reliable pitch estimate. Like <b>harmon</b>, <b>harmon4</b> will pitch-shift the original audio stream while preserving the vocal formants and vowel quality. Also, like <b>harmon</b>, the pitch-shifts can be specified either as frequency ratios (with the source) or as specific cps values. Its main advantage is better sound quality and the ability to generate up to four vocal transpositions at once.</p>
+<p>If you have an Extended Csound accelerator card you can run the <b>harmon4</b> instrument as shown above. The four transpositions are given as ratios from the source: .75, 1.25, 1.5 and 1.875, outlining a major triad in 6–4 position with an added major seventh at the top. This is basically the instrument that I demonstrated live at the 1996 International Computer Music Conference (Vercoe 1996), and the voice transposing quality is quite good. If you have only the standard Csound distribution, you should replace the <b>harmon4</b> line with the following:</p>
+<div class="mod"><h4>Csound today</h4><p>You do not need an accelerator card any more. <b>harmon4</b> is part of every Csound, and it runs in your browser.</p></div>
+<pre>a3       harmon    a2, cpsoct(koct), .2, 1.25, .75, 0, 110, .1</pre>
+<p>The transposed voice quality will not be as good, and there are only two added voices instead of four, but the example will serve to demonstrate the effect.</p>
+<p>One can imagine many variants of the above. A simple one is to replace the fixed-ratio harmonies with independently derived pitches, as from an external MIDI keyboard, or from some algorithm cognizant, say, of the “changes” in a jazz standard. Another is to replace <b>harmon4</b> with a different generator, either a Csound looping sample oscillator reading a different sound (a voice-controlled trombone is fun), or a pitch-to-MIDI converter that would let you take your voice control outside the system to another device:</p>
+<pre>midiout       kamp, koct, iampsens, ibendrng, ichan</pre>
+<h3>A voice-controlled synthesizer</h3>
+<p>This is the author’s second suggestion. The pitch that <b>specptrk</b> finds in the speech from Hamlet now plays a sawtooth oscillator, and the loudness of the voice opens a filter.</p>
+<div class="run" data-t="2102a"></div>
+<p>The possibilities for experimentation and development here are quite unbounded and the reader is encouraged to develop his or her own instruments or opcodes that would take advantage of the feature detection that spectral data types provide.</p>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion</h2>
+<p>Csound’s spectral data types, based on perceptual methods of gathering and storing auditory relevant data, provide a fresh look at how to enable computer instruments to extract musically important information from audio signals. They offer a new future of computer-assisted ensemble performance connected by sound, not merely by electrical signals. While we do not yet have a full understanding of how humans do the feature extraction that informs both their own performance and their listening, we have shown that imbedding what we do know within a computer instrument can give it an ensemble relevance that normally only live performers achieve. This is why listening to a live performance is still so exciting and this is where computer music eventually must go.</p>
+<h3>References</h3><div class="refs"><p>Povel, D., and H. Okkerman. 1981. “Accents in equitonal sequences.” <em>Perception and Psychophysics</em> 30: 565–572.</p><p>Vercoe, B. 1996. “Extended Csound.” <em>Proceedings of the International Computer Music Conference</em>, pp. 141–142.</p><p>Vercoe, B. 1997. “Computational Auditory Pathways to Music Understanding.” In Deliege, I. and J. Sloboda (eds). <em>Perception and Cognition of Music (</em>pp. 307–326). East Sussex: Psychology Press.</p><p>Vercoe, B., and D. Ellis. 1990. “Real time Csound: software synthesis with sensing and control.” <em>Proceedings of the International Computer Music Conference,</em> pp. 209–211.</p><p>Zwicker, E., and B. Scharf. 1965. “A model of loudness summation.” <em>Psychological Review</em> <em>72:</em> 3–26.</p></div>
+<p>Barry Vercoe</p><p style="color:var(--soft)">Chapter 21 of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch21-csds.js"></script>
+<script src="ch21-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#book">All chapters</a>'+[['intro','Introduction'],['opcodes','Opcodes'],['beat','Beat Tracker'],['pitch','Pitch Tracker'],['conclusion','Conclusion']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const t=(x,y,s,a='start')=>`<text x="${x}" y="${y}" class="in" text-anchor="${a}">${s}</text>`;
+const U=(x,y)=>['io',x,y,''];
+const D={
+2101:{v:[430,620],n:{a:['box',60,35,'TAPS',{w:70}],b:['box',120,105,'SPECTRUM',{i:['','.01','8','12','8'],w:150}],c:['box',160,180,'SPECSCAL',{i:['','13','14'],w:120}],d:['box',160,245,'SPECDIFF',{w:100}],e:['box',185,320,'SPECFILT',{i:['','15'],w:100}],f:['box',210,395,'SPECSUM',{i:['','1'],w:100}],g:['box',243.3,470,'TEMPEST',{i:['','. . .',''],w:100}],h:['op',243.3,525,'×',{r:'2'}],i:['box',265.8,580,'TEMPO',{i:['','240'],w:90}]},w:[['a','b',-60],['b','c',-40],['c','d'],['d','e',-25],['e','f',-25],['f','g',-33.3],['g','h'],['h','i',-22.5]],x:t(52,74,'(asig)','end')+t(112,146,'(wsig1)','end')+t(152,218,'(wsig2)','end')+t(152,286,'(wsig3)','end')+t(177,360,'(wsig4)','end')+t(202,436,'(ksum4)','end')+t(235,506,'(ktempo)','end')},
+2102:{v:[400,470],n:{a:['box',100,45,'DISKIN2',{i:['"sing.aif"'],w:100}],b:['box',148.75,130,'RESON',{i:['','0','3000','1'],w:130}],c:['box',240,215,'SPECTRUM',{i:['','. . .',''],w:120}],d:['box',280,295,'SPECPTRK',{i:['','. . .',''],w:120}],e:['box',80,295,'DELAY',{i:['','1024/sr'],w:100}],f:['box',185,385,'HARMON4',{i:['','','. . .'],w:120}],u:U(55,445),v:U(185,445)},w:[['a','b',-48.75],'M148.75 145V170H200V199','M148.75 145V240H55V279',['c','d',-40],'M80 310V345H145V369','M280 310V345H185V369','M80 345H55V438',['f','v']],x:t(92,78,'(a1)','end')+t(140,162,'(a1)','end')+t(232,248,'(w1)','end')+t(288,330,'(koct)')+t(88,330,'(a2)')+t(193,425,'(a3)')}};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch21-style')==='modern'?'modern':'classic';
+const key=t=>`ch21-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch21-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='2101')$('#hero-play').textContent=s==='Play'?'Make Bach follow the taps':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='2101'?stop():play('2101');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='2101')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
