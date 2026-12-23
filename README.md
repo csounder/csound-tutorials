@@ -35,6 +35,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 21 | [Understanding Csound’s Spectral Data Types](chapter21/) | Barry Vercoe | [PDF](downloads/Csound-Book-Chapter-21.pdf) | [Notes](chapter21/NOTES.md) |
 | 22 | [Using Csound to Understand Delay Lines and Their Applications](chapter22/) | Russell Pinkston | [PDF](downloads/Csound-Book-Chapter-22.pdf) | [Notes](chapter22/NOTES.md) |
 | 23 | [An Introduction to Reverberation Design with Csound](chapter23/) | Eric Lyon | [PDF](downloads/Csound-Book-Chapter-23.pdf) | [Notes](chapter23/NOTES.md) |
+| 24 | [Implementing the Gardner Reverbs in Csound](chapter24/) | Hans Mikelson | [PDF](downloads/Csound-Book-Chapter-24.pdf) | [Notes](chapter24/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
