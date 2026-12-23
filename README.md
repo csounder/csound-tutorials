@@ -17,6 +17,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 3 | [What Happens When You Run Csound](chapter3/) | John ffitch | [PDF](downloads/Csound-Book-Chapter-3.pdf) | [Notes](chapter3/NOTES.md) |
 | 4 | [Optimizing Your Csound Instruments](chapter4/) | Paris Smaragdis | [PDF](downloads/Csound-Book-Chapter-4.pdf) | [Notes](chapter4/NOTES.md) |
 | 5 | [Using Csound’s Macro Language Extensions](chapter5/) | John ffitch | [PDF](downloads/Csound-Book-Chapter-5.pdf) | [Notes](chapter5/NOTES.md) |
+| 6 | [Designing Acoustically Viable Instruments in Csound](chapter6/) | Stephen David Beck | [PDF](downloads/Csound-Book-Chapter-6.pdf) | [Notes](chapter6/NOTES.md) |
 | 11 | [A Survey of Classic Synthesis Techniques in Csound](chapter11/) | Rajmil Fischman | [PDF](downloads/Csound-Book-Chapter-11.pdf) | [Notes](chapter11/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
