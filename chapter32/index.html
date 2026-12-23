@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Adding New Unit Generators</title>
+<meta name="claude:search" content="Chapter 32 of The Csound Book, by Marc Resibois, as an interactive page: how the opcodes impulse and dam are designed and written in C, with playable versions in Csound itself.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Adding New Unit Generators to Csound</h1>
+<p>Chapter 32 of <i>The Csound Book</i><br>Marc Resibois</p>
+<p>Two opcodes from the first idea to the finished code: a single impulse, and a compressor, expander, limiter and noise gate in one. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="3201" id="hero-play">Strike the impulse</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#impulse,#model,#code,#using{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Creating a Csound Executable</h2>
+<p>Csound is an outstanding tool. From the off-the-net version we have the means to realize a myriad of applications. But still, sometimes we need to optimize a special purpose algorithm, or sometimes the particular synthesis technique that inspires us is not yet implemented. Fortunately, Csound was designed to allow users to expand the language by adding their own opcodes to the basic set.</p>
+<p>In this chapter we will learn how to add new functionality to the program by creating our own processing units and then compiling them into the Csound language. First, we will look at the steps involved in building a user-extended Csound from the source code. Then, we will build our own simple unit generator.</p>
+<p>Along the way, we’ll see the steps and issues involved in this procedure and focus on those issues specific to the Csound environment. Finally, we will build a more complicated opcode that acts as a general purpose compressor/expander unit. This example will allow us to go over the various steps involved in converting a desired unit generator’s behavior into actual code that is implemented in Csound.</p>
+<p>Quite obviously, this chapter relies on C programming, the language in which Csound was written. Although it is not absolutely required to fully understand this language in order to follow the basics of this chapter, it is assumed that the reader has at least some knowledge of C.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>The printed chapter has only C code. The three CSDs on this page are new. Each is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the printed book. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound.</p><p>The figures keep the numbers they have in <i>The Csound Book</i>. Each pair of <code>.orc</code> and <code>.sco</code> files is now one <code>.csd</code> file. The header sets <code>0dbfs = 1</code>, so an amplitude of 10000 has become 0.3, and a mono instrument ends with <code>outall</code>, which sends its signal to both speakers. <a href="https://csound-tutorials.netlify.app/chapter1/#zerodbfs">Chapter 1</a> explains why. </p>
+<p>Before even thinking of adding any code to the Csound environment, the first task is to make sure you can get the existing code to compile. Although this might sound trivial, it is not always an easy task. If you are familiar with programming, this will probably not take more than a quarter of an hour, but for novices, it can be hard to understand what is going wrong if complications arise.</p>
+<div class="mod"><h4>Csound today</h4><p>You no longer have to compile Csound to add an opcode. The two opcodes of this chapter are written on this page in Csound itself, so you can play them and change them. And an opcode in C is now a separate <em>plugin</em> that Csound loads. The first one is in the section about <b>impulse,</b> and <a href="../chapter31/#today">Chapter 31</a> shows how to compile it.</p></div>
+<h3>The Compilation Process</h3>
+<p>The compilation process is the action that will turn source code (the program text) into a program that will run on your computer platform. Basically, compilation involves two phases: the first is to individually compile each of the required pieces of <em>source code</em> (representing the different functionalities of the software) and turn these into <em>object code.</em> Then, all the <em>objects</em> are <em>linked</em> together in order to form a single Csound executable (see figure 32.1).</p>
+<figure><svg viewBox="0 0 620 280" width="620" role="img" aria-label="Compilation and link" class="th"><rect x="20.0" y="13.0" width="110" height="34" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="75.0" y="35.0" text-anchor="middle" class="sm">Source1.c</text><path d="M130 30H195" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M195.0 30.0L186.0 25.5L186.0 34.5Z" style="fill:currentColor"/><rect x="195.0" y="13.0" width="110" height="34" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="250.0" y="35.0" text-anchor="middle" class="sm">Source1.o</text><rect x="20.0" y="78.0" width="110" height="34" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="75.0" y="100.0" text-anchor="middle" class="sm">Source2.c</text><path d="M130 95H195" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M195.0 95.0L186.0 90.5L186.0 99.5Z" style="fill:currentColor"/><rect x="195.0" y="78.0" width="110" height="34" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="250.0" y="100.0" text-anchor="middle" class="sm">Source2.o</text><rect x="20.0" y="143.0" width="110" height="34" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="75.0" y="165.0" text-anchor="middle" class="sm">Source3.c</text><path d="M130 160H195" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M195.0 160.0L186.0 155.5L186.0 164.5Z" style="fill:currentColor"/><rect x="195.0" y="143.0" width="110" height="34" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="250.0" y="165.0" text-anchor="middle" class="sm">Source3.o</text><rect x="20.0" y="208.0" width="110" height="34" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="75.0" y="230.0" text-anchor="middle" class="sm">Source4.c</text><path d="M130 225H195" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M195.0 225.0L186.0 220.5L186.0 229.5Z" style="fill:currentColor"/><rect x="195.0" y="208.0" width="110" height="34" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="250.0" y="230.0" text-anchor="middle" class="sm">Source4.o</text><path d="M305 30L455 127.5" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M305 95L455 127.5" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M305 160L455 127.5" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M305 225L455 127.5" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M450 127.5H465" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M465.0 127.5L456.0 123.0L456.0 132.0Z" style="fill:currentColor"/><rect x="465.0" y="108.5" width="130" height="38" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="530.0" y="132.5" text-anchor="middle" class="sm">Executable</text><text x="163.0" y="268.0" text-anchor="middle" class="sm">compilation phase</text><text x="380.0" y="268.0" text-anchor="middle" class="sm">link phase</text></svg><figcaption><b>Figure 32.1.</b> An illustration of the compilation and link phases of the compilation process.</figcaption></figure>
+<p>Compiling for a given platform implies a few strategic decisions. First, you have to select which part of the code is needed for your machine. And even though Csound is known to be cross-platform compatible, the way you address a sound output device on a Silicon Graphics machine is quite different from how you do it on a Macintosh. For each of these platforms, you will need to select a different source code file, implementing the same functionality for the different hardware.</p>
+<p>Then you have to activate the right compiler options. The way to specify some actions may differ from compiler to compiler and you need to select the right ones. When it comes to making these choices and determining the correct compiler settings, it is worth noting that all platforms are not equal. For instance, if the source code you grabbed is destined for a PC or a Mac, it is likely that it will contain a <em>project</em> file that, assuming you use the same compiler as the creator, already contains all the settings needed. The only thing you have to do is launch your compiler, open the project file and press the <em>compile</em> button. If, on the other hand, you work on UNIX machines, you will have to cope with the dreaded <em>makefile</em> and edit it in order to suit your needs. A complete discussion of the makefile syntax is beyond the scope of this chapter. But if you are a novice, I would recommend that you read some documentation and try a few little examples before trying to attack the Csound configuration.</p>
+</div></section>
+<section id="impulse"><div class="w"><h2>The Basics of Opcode Design: IMPULSE</h2>
+<p>The addition of opcodes to Csound is not complicated, once the basic principles are known. Generally, the most difficult thing is coming up with a synthesis or processing algorithm that provides relevant and useful results, not its interfacing with Csound. Throughout this section, we will see how to convert a simple process into a Csound opcode that can be used in an instrument definition. This new opcode will only generate one single pulse of a given amplitude. In Csound terms, we would define the following opcode:</p>
+<pre>aout   impulse   iamp</pre>
+<p>Just writing the code from scratch and without worrying about Csound, we might end up with the following bit of C code:</p>
+<pre>void impulse(float amplitude, float *buffer, int bufferLength)
+{
+ int i ;
+ buffer[0]=amplitude ;
+ for (i=1; i&lt;bufferLength;i++) {
+ buffer[i]=0 ;
+ }
+}</pre>
+<p>Now, starting from this piece of code, we will need to make it into something compatible with Csound. The first conflict with the code above is that Csound is oriented toward real-time output. Although this has other implications, the main concern here is that Csound cannot afford to compute the whole content of the sound buffer, corresponding to the rendering of an instrument and mix it to the result of the others. Since a note can have an arbitrary length, it has to cut its duration into small chunks that are processed, one after the other and sent regularly to the output device that is selected—either DAC or file.</p>
+<p>This means that, if an instrument, consisting of a collection of opcodes (let us suppose <em>opcode 1, opcode 2,</em> . . . , <em>opcode n</em>), is allocated for a given time, Csound’s sequence of operations doesn’t allow all the opcodes to successively compute their entire result. Rather, Csound computes some small block of each opcode in succession. From an implementation point of view, this has a quite big impact. Indeed, our main processing routine, instead of being called once to do all the computing, will be called several times and will have to act on a specified time slice. This means that we will need to be able to recover the state of the processing from one call to the next, so that we can continue computing from the place we left off the last time we called.</p>
+<p>Getting back to our example above, it would mean that each time the code is called, we will have to check if the chunk that is currently processed is the first one or not. If the answer is yes, then we generate the impulse. Otherwise, we just fill everything with zeros. In C code, this can lead to something like:</p>
+<pre>for (i=0; i&lt;chunkSize; i++) {
+ chunk[i]=0 ;
+}
+if (isFirstTime) {
+ buffer[0]=amplitude ;
+}</pre>
+<p>Note that in Csound, the size of those chunks is actually determined by the initialization variable <em>ksmps,</em> which tells us how many a-rate samples there are in one k-rate. Essentially, this means that our opcode will be called at each k-time pass. This variable is known globally and can be accessed by including the <em>cs.h</em> file.</p>
+<p>Since we need to associate some internal state to our opcode, we will have, at some time, to initialize it. This means that, for each opcode, we need to create at least two routines. The first one is an initialization routine—called by the kernel at each new note of an instrument, and the other one is a processing routine—called to process each chunk of <em>ksmps</em> samples. In our case, we will name them <em>impulseinit</em> and <em>impulse.</em> Both of them have to be declared as receiving one argument that is an <em>opcode data structure</em> pointer. This opcode data structure is in fact a collection of information relevant to the particular opcode that is used to communicate with Csound. In our case, we will choose the name of this structure to be <em>impulse</em> and we can thus declare our routines to be:</p>
+<pre>/* file: impulse.c */
+
+#include "impulse.h" /* declaration of IMPULSE structure */
+
+void impulseinit(IMPULSE *p) {
+ /* init code here */
+}
+ void impulse(IMPULSE *p) {
+/* processing code */
+}</pre>
+<figure><svg viewBox="0 0 640 342" width="640" role="img" aria-label="Block processing" class="th"><text x="85.0" y="16.0" text-anchor="middle" class="">One go</text><text x="410.0" y="16.0" text-anchor="middle" class="">Csound</text><rect x="15.0" y="40.0" width="140" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="85.0" y="57.0" text-anchor="middle" class="sm">process full</text><text x="85.0" y="73.0" text-anchor="middle" class="sm">opcode 1</text><path d="M85 80V120" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M85.0 120.0L80.5 111.0L89.5 111.0Z" style="fill:currentColor"/><rect x="15.0" y="120.0" width="140" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="85.0" y="137.0" text-anchor="middle" class="sm">process full</text><text x="85.0" y="153.0" text-anchor="middle" class="sm">opcode 2</text><path d="M85 160V200" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M85.0 200.0L80.5 191.0L89.5 191.0Z" style="fill:currentColor"/><rect x="15.0" y="200.0" width="140" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="85.0" y="217.0" text-anchor="middle" class="sm">process full</text><text x="85.0" y="233.0" text-anchor="middle" class="sm">opcode n</text><path d="M85 240V280" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M85.0 280.0L80.5 271.0L89.5 271.0Z" style="fill:currentColor"/><rect x="15.0" y="280.0" width="140" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="85.0" y="305.0" text-anchor="middle" class="sm">output result</text><rect x="205.0" y="40.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="260.0" y="57.0" text-anchor="middle" class="sm">initialize</text><text x="260.0" y="73.0" text-anchor="middle" class="sm">opcode 1</text><path d="M260 80V120" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M260.0 120.0L255.5 111.0L264.5 111.0Z" style="fill:currentColor"/><rect x="205.0" y="120.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="260.0" y="137.0" text-anchor="middle" class="sm">initialize</text><text x="260.0" y="153.0" text-anchor="middle" class="sm">opcode 2</text><path d="M260 160V200" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M260.0 200.0L255.5 191.0L264.5 191.0Z" style="fill:currentColor"/><rect x="205.0" y="200.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="260.0" y="217.0" text-anchor="middle" class="sm">initialize</text><text x="260.0" y="233.0" text-anchor="middle" class="sm">opcode n</text><path d="M260 240V280" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M260.0 280.0L255.5 271.0L264.5 271.0Z" style="fill:currentColor"/><rect x="205.0" y="280.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="260.0" y="305.0" text-anchor="middle" class="sm"></text><path d="M315 300H335V60H355" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M355.0 60.0L346.0 55.5L346.0 64.5Z" style="fill:currentColor"/><rect x="355.0" y="40.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="410.0" y="57.0" text-anchor="middle" class="sm">process</text><text x="410.0" y="73.0" text-anchor="middle" class="sm">opcode 1</text><path d="M410 80V120" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M410.0 120.0L405.5 111.0L414.5 111.0Z" style="fill:currentColor"/><rect x="355.0" y="120.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="410.0" y="137.0" text-anchor="middle" class="sm">process</text><text x="410.0" y="153.0" text-anchor="middle" class="sm">opcode 2</text><path d="M410 160V200" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M410.0 200.0L405.5 191.0L414.5 191.0Z" style="fill:currentColor"/><rect x="355.0" y="200.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="410.0" y="217.0" text-anchor="middle" class="sm">process</text><text x="410.0" y="233.0" text-anchor="middle" class="sm">opcode n</text><path d="M410 240V280" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M410.0 280.0L405.5 271.0L414.5 271.0Z" style="fill:currentColor"/><rect x="355.0" y="280.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="410.0" y="297.0" text-anchor="middle" class="sm">output</text><text x="410.0" y="313.0" text-anchor="middle" class="sm">chunk 1</text><path d="M465 300H485V60H505" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M505.0 60.0L496.0 55.5L496.0 64.5Z" style="fill:currentColor"/><rect x="505.0" y="40.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="560.0" y="57.0" text-anchor="middle" class="sm">process</text><text x="560.0" y="73.0" text-anchor="middle" class="sm">opcode 1</text><path d="M560 80V120" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M560.0 120.0L555.5 111.0L564.5 111.0Z" style="fill:currentColor"/><rect x="505.0" y="120.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="560.0" y="137.0" text-anchor="middle" class="sm">process</text><text x="560.0" y="153.0" text-anchor="middle" class="sm">opcode 2</text><path d="M560 160V200" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M560.0 200.0L555.5 191.0L564.5 191.0Z" style="fill:currentColor"/><rect x="505.0" y="200.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="560.0" y="217.0" text-anchor="middle" class="sm">process</text><text x="560.0" y="233.0" text-anchor="middle" class="sm">opcode n</text><path d="M560 240V280" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M560.0 280.0L555.5 271.0L564.5 271.0Z" style="fill:currentColor"/><rect x="505.0" y="280.0" width="110" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="560.0" y="297.0" text-anchor="middle" class="sm">output</text><text x="560.0" y="313.0" text-anchor="middle" class="sm">chunk 2</text><rect x="4" y="26" width="162" height="306" style="fill:none;stroke:var(--line)"/><rect x="190" y="26" width="440" height="306" style="fill:none;stroke:var(--line)"/></svg><figcaption><b>Figure 32.2.</b> Comparison of Csound’s “block-processing” to “one go” processing.</figcaption></figure>
+<p>Let us get into the detail of what the <em>impulse</em> structure must contain. It will act as a communication channel between the Csound kernel and our opcode. It is through these means that we receive current values of the input(s) and send back the output resulting from our processing. This is also the place where we will store the internal state of our opcode, in order to remember where we are when doing the chunk by chunk processing. Indeed, the other option would be to store our opcode state in some global variables, but this would lead us to problems when we have more than one instance of the opcode working at the same time (e.g., when playing two simultaneous notes). Since a new copy of the structure is created for each new instrument’s note, it is the perfect place to store anything that might be needed to keep track of our opcode’s internal status.</p>
+<p>To create this opcode data structure, we need to follow some rules. First, it has to start with an <em>OPDS</em> part. This is something we do not really need to know about; it is just needed by Csound to handle the invocation and registration of the various instruments in an uniform way. Since the definition of <em>OPDS</em> is located in <em>cs.h,</em> we will have to include this file at the beginning of our header file:</p>
+<pre>/* file: impulse.h */
+
+#include "cs.h"
+
+typedef struct {
+ OPDS h ; /* Csound opcode common part */
+ ...
+} IMPULSE ;</pre>
+<p>Then, we have to declare variables for the output and input (in that order). Note that in Csound, when we communicate a parameter value, it is always through a pointer to a float. Actually, it is because it wants to handle, in an uniform way, the a, k or i-rate variable.</p>
+<p>Remember that each time the opcode is called, we have to process one k-rate step and <em>ksmps</em> a-rate steps. This means that any a-rate parameter will be passed as a buffer of <em>ksmps</em> values while any i and k-rate parameter will be passed as a single value. Using pointers gives a common interface to both situations. In our case, we have one a-rate output and one i-rate input. This gives:</p>
+<pre>typedef struct {
+ OPDS h; /* Csound opcode */
+ float *aout ; /* Declare output first */
+ float *iamp ; /* Input value */
+ ...
+} IMPULSE ;</pre>
+<p>After those declarations, we can add whatever variable we find suitable for the good functioning of our opcode. In our case, all we need to know when the processing routine is called is whether it is the first time the opcode has been called or not. We will keep track of this by adding a flag variable to the <em>impulse</em> structure that will be properly initialized in <em>impulseinit.</em> Our <em>impulse.h</em> file finally looks like the following:</p>
+<pre>#include "cs.h"
+typedef struct {
+ OPDS h; /* Csound opcode */
+
+float *aout ; /* Declare output first */
+float *iamp ; /* Input value */
+
+char isFirstTime ; /* opcode internal state */
+} IMPULSE ;
+
+/* opcode routine prototypes */
+void impulseinit(IMPULSE *) ;
+void impulse(IMPULSE *) ;</pre>
+<p>Now, having all the pieces together, we can easily write the routine’s content. Our <em>impulse.c</em> file contains the following lines:</p>
+<pre>/* file: impulse.c */
+
+#include "impulse.h" /* declaration of IMPULSE structure */
+
+/* Initialization code */
+
+void impulseinit(IMPULSE *p) {
+ p-&gt;isFirstTime= 1 ;
+}
+
+/* Processing code: process ksmps samples at a time */
+/* the value of ksmps is known through the cs.h file */
+
+void impulse(IMPULSE *p) {
+ int i;
+
+for (i=0;i&lt;ksmps;i++) {
+ p-&gt;aout[i]=0.0 ;
+ }
+ if (p-&gt;isFirstTime) {
+ p-&gt;aout[0]=*(p-&gt;iamp) ;
+ p-&gt;isFirstTime=0 ;
+ }
+}</pre>
+<p>The last step we need to complete is to let Csound know that our opcode exists and what its syntax is. The list of all opcodes available is defined in a file called <em>entry.c.</em> This is where we’ll have to add ours. Since this file will have to know our code, we will need to reference both our opcode data structure and our routine in it. This can all be done by including our <em>impulse.h</em> (containing both the <em>impulse</em> definition and our function prototypes) at the beginning of the file. All opcodes are declared by means of a big array called <em>opcodlst.</em> For each opcode declared in this array, we have to declare the following fields:</p>
+<ul><li>The name of the opcode in the Csound language: <code>impulse</code></li><li>The size of the opcode data structure: <code>sizeof(IMPULSE)</code></li><li>When the opcode can be called: <code>i and a rate</code></li><li>The rate(s) of the output variables: <code>a</code></li><li>The rate(s) of the input variables: <code>i</code></li><li>The initialization routine name: <code>impulseinit</code></li><li>An eventual k-rate routine name: <code>none</code></li><li>The a-rate processing routine: <code>impulse</code></li></ul>
+<p>This gives us the following line that has to be added to the array:</p>
+<pre>OENTRY opcodlst[] = {
+ ...
+ ...
+ { "impulse",S(IMPULSE), 5, "a", "i", impulseinit, 0 , impulse}
+} ;</pre>
+<p>Now that our code is complete, we have to produce a new executable of Csound. What we need first is to add the file containing our opcode (the <em>impulse.c</em> file) to the list of files to be used for the compilation (this is done via the edition of the makefile, or through a specific project-builder feature) and to ask for a recompilation of all the modified files (<em>impulse.c</em> and <em>entry.c</em>). If this compilation is successful, we will now have a customized version of Csound that is able to understand our new opcode.</p>
+<div class="run" data-t="3201"></div><p class="cap">The opcode <b>impulse,</b> written in Csound. First you hear the impulse alone, a click. Then it strikes three resonant filters. (New in this edition.)</p>
+<p>Here is the same opcode in C, as a plugin for today’s Csound. The code is still the code of this chapter. The structure, the two routines and the line for the array are all in one file, <em>impulse.c.</em> It was compiled and tested with Csound 7.1, and it makes exactly the same samples as the CSD.</p>
+<pre>/* impulse.c: the opcode "impulse" of chapter 32, as a plugin for Csound 7.
+
+     aout impulse iamp                 one single pulse, at the start of the note */
+
+#include "csdl.h"
+
+/* Opcode data structure */
+typedef struct {
+  OPDS     h;           /* Csound opcode common part */
+  MYFLT    *aout;       /* Declare output first */
+  MYFLT    *iamp;       /* Input value */
+  int32_t  isFirstTime; /* opcode internal state */
+} IMPULSE;
+
+/* Initialization code */
+static int32_t impulseinit(CSOUND *csound, IMPULSE *p)
+{
+  p-&gt;isFirstTime = 1;
+  return OK;
+}
+
+/* Processing code: process ksmps samples at a time */
+static int32_t impulse(CSOUND *csound, IMPULSE *p)
+{
+  uint32_t i, ksmps = p-&gt;h.insdshead-&gt;ksmps;
+
+  for (i = 0; i &lt; ksmps; i++) {
+    p-&gt;aout[i] = 0.0;
+  }
+  if (p-&gt;isFirstTime) {
+    p-&gt;aout[0] = *p-&gt;iamp;
+    p-&gt;isFirstTime = 0;
+  }
+  return OK;
+}
+
+/* Making the opcode known to Csound */
+static OENTRY localops[] = {
+  { "impulse", sizeof(IMPULSE), 0, "a", "i", (SUBR) impulseinit, (SUBR) impulse }
+};
+
+LINKAGE</pre>
+</div></section>
+<section id="model"><div class="w"><h2>A Full Opcode Implementation: Dynamic Amplitude Modifier</h2>
+<p>In this section we will construct a new opcode, whose goal is to modify the amplitude of a signal as a function of its power content—a compressor/expander-type unit. It will help us crystallize the notions we have just learned and will demonstrate how we can start from a desired behavior and wind up with an actual Csound implementation. Note that, although the flow of this chapter might suggest the opposite, getting an opcode right is not trivial. Usually, one has to make some suppositions of the opcode’s behavior and validate them through the use of a number of model implementations. It turns out regularly that some assumptions were not correct and that the model has to be revised, re-implemented and re-tested. As I said earlier, the most difficult part of adding relevant code to Csound is the modeling itself.</p>
+<h3>Defining the Model</h3>
+<p>The first thing to do is to analyze what we want to model. In our case, we would like to build a single opcode that can be used to model a number of compression/expansion/limiting and gating effects found in many commercial recording studio processor boxes. In order to picture the common attributes of this family, we will take a look at them one after the other:</p>
+<ul><li><b>Compressors</b> are used when one wants to reduce the amplitude of the peaks found in a signal, thus making it more uniform. This is achieved by lowering the amplitude of the sound when it is too loud and keeping it unchanged otherwise. Also, a compressor could be used to smooth the transient attack of an acoustic signal such as a bass guitar, for instance, while giving more emphasis to its release.</li><li><b>Expanders</b> are used to increase the dynamics of a signal’s tail. It works by keeping the signal unchanged when it is loud and amplifying it when it is quiet. It could be used to lift up an instrument whose release is too fast (on guitar strings or drums, for example) to achieve a <em>hold</em> effect.</li><li><b>Limiters</b> ensure that the level of the output signal will not exceed a given value (to avoid hard clipping in digital recording systems, for example.) This effect is obtained by reducing a lot of the signal’s amplitude when it is above the given limit and keeping it unchanged when it is under.</li><li><b>Noise gates</b> are used to remove static or system noise when no musical sounds are being produced. This is done by setting the output gain to zero when the sound is under a low threshold level and by leaving the signal unchanged when it is above this threshold.</li></ul>
+<p>From this enumeration, we can deduce that what we want from our opcode is a processor that modifies the amplitude of the sound fed into it. In fact, each of the four algorithms described above uses a ‘threshold’ value to divide the amplitude range of the input signal into two zones and, depending whether the sound’s amplitude is over or under this threshold, to amplify the input by the corresponding factors (see figure 32.3).</p>
+<p>Let us consider the prerequisites of our unit. First, our opcode should not modify the harmonic content of our signal. This means that the only transformation we can apply to the input signal is a multiplication. Moreover, this multiplication factor has to be the same, no matter if the instantaneous value of the input is above or under the threshold. Failing to do so would introduce modifications in the original waveform and distort the signal. As a consequence, the central part of our opcode has to be something like this:</p>
+<pre>aout(t) = ain(t)*gain(t)</pre>
+<p>Thus, our job will be to properly link or map the value of the gain applied to the input signal with its own loudness characteristics. Again, since we do not want to modify the signal’s harmonic content, the variation of the gain will have to be much slower than the frequency content of the signal; we cannot directly link the gain to the value of <em>ain.</em> What we need is an average value of the amplitude; that is, we will link the gain to the mean value of the signal’s power over a short period of time. Starting from that, we can start to shape the algorithm. We will somehow have to measure an average power value of the signal and compute a resulting gain, depending on whether this value is above the threshold or not (see figure 32.4).</p>
+<figure><svg viewBox="0 0 630 220" width="630" role="img" aria-label="Two zones" class="th"><path d="M20 109.2V110.9M21 109.8V111.6M22 110.2V111.9M23 108.3V110.8M24 105.1V137.0M25 74.4V104.8M26 91.2V145.1M27 93.4V127.9M28 92.2V119.7M29 92.0V116.2M30 112.3V127.7M31 91.7V117.9M32 101.1V127.3M33 104.9V160.9M34 47.7V163.2M35 46.4V124.3M36 124.1V161.1M37 108.5V141.9M38 79.6V111.4M39 79.0V119.2M40 100.4V123.8M41 100.0V126.1M42 91.6V115.9M43 91.1V122.3M44 109.6V122.4M45 98.0V121.7M46 98.5V120.5M47 98.1V123.7M48 99.8V124.0M49 86.6V205.6M50 34.6V85.5M51 69.5V128.5M52 101.3V131.0M53 88.4V118.5M54 84.3V127.0M55 97.6V124.4M56 96.1V123.6M57 102.1V127.3M58 93.1V122.0M59 93.1V198.5M60 65.1V132.6M61 59.3V109.4M62 89.6V118.7M63 90.2V122.6M64 92.0V117.9M65 95.4V126.9M66 89.7V120.6M67 98.4V126.2M68 99.9V124.4M69 93.9V129.8M70 96.7V125.6M71 105.7V127.2M72 95.8V118.8M73 95.6V123.3M74 98.1V122.9M75 101.7V128.0M76 87.9V123.9M77 101.3V124.8M78 97.2V127.8M79 98.9V120.3M80 97.2V122.3M81 99.5V122.2M82 99.3V122.6M83 92.9V126.5M84 94.9V116.5M85 97.0V126.5M86 102.1V118.4M87 99.2V126.9M88 93.8V118.1M89 94.1V126.4M90 93.8V116.7M91 99.2V121.2M92 91.4V118.0M93 101.2V120.6M94 95.0V124.7M95 98.5V120.2M96 96.3V122.2M97 102.2V121.5M98 97.1V119.7M99 94.9V121.0M100 93.1V117.1M101 91.4V121.4M102 97.5V117.4M103 95.9V125.0M104 99.6V120.2M105 99.1V123.1M106 99.9V123.1M107 97.8V121.9M108 100.7V120.3M109 97.1V117.1M110 96.0V120.5M111 96.7V120.5M112 102.8V123.7M113 97.9V122.4M114 97.8V120.5M115 101.7V123.0M116 102.4V123.1M117 96.4V117.9M118 100.1V116.6M119 100.1V120.0M120 99.0V124.4M121 100.1V118.5M122 101.9V122.4M123 101.2V119.3M124 101.8V121.9M125 99.2V117.5M126 100.9V118.3M127 96.6V121.3M128 100.6V120.5M129 96.2V120.4M130 103.3V119.8M131 103.1V122.3M132 102.5V119.7M133 101.8V118.9M134 96.8V116.1M135 100.8V117.9M136 97.5V120.4M137 103.5V115.9M138 100.2V122.3M139 103.0V121.8M140 101.6V121.3M141 101.0V115.0M142 103.8V118.5M143 99.0V118.7M144 103.9V115.1M145 98.7V118.6M146 104.1V119.0M147 101.1V120.9M148 103.1V115.1M149 105.3V118.3M150 102.9V120.9M151 100.4V116.2M152 99.4V116.1M153 104.4V115.3M154 99.7V119.8M155 102.4V117.0M156 103.6V119.2M157 106.3V120.0M158 102.4V117.9M159 101.6V115.6M160 103.7V115.7M161 101.9V118.2M162 102.6V115.5M163 101.1V118.1M164 102.4V118.9M165 105.8V119.1M166 104.8V117.5M167 104.0V117.3M168 102.6V116.8M169 105.3V117.0M170 100.1V114.4M171 100.4V116.7M172 104.7V118.0M173 102.8V119.0M174 105.2V116.0M175 105.3V118.3M176 105.0V117.3M177 103.4V115.8M178 101.1V115.8M179 103.4V115.0M180 102.1V119.2M181 105.3V115.0M182 103.1V116.9M183 104.4V118.2M184 106.6V118.3M185 104.1V114.6M186 103.1V114.3M187 101.9V116.4M188 106.9V114.9M189 101.3V116.0M190 105.5V116.3M191 105.4V119.9M192 104.7V116.8M193 104.5V114.5M194 103.6V116.9M195 106.7V115.6M196 101.9V114.6M197 105.0V114.5M198 102.5V118.2M199 104.7V117.8M200 104.8V115.6M201 104.9V116.2M202 106.2V117.2M203 104.1V116.7M204 105.1V113.9M205 101.9V115.7M206 103.8V116.1M207 103.6V116.0M208 104.0V116.8M209 105.6V116.2M210 107.2V117.5M211 106.4V116.7M212 102.6V114.1M213 103.4V114.2M214 103.9V115.9M215 103.1V115.1M216 105.3V114.8M217 105.2V117.5M218 107.6V117.7M219 105.4V115.7M220 104.9V114.2M221 104.9V114.8M222 104.6V115.2M223 103.2V112.9M224 103.1V117.1M225 107.7V115.6M226 106.1V116.1M227 105.7V115.6M228 106.3V115.9M229 106.2V116.1M230 103.9V113.2M231 102.7V113.8M232 107.0V114.9M233 104.8V116.8M234 104.8V116.1M235 106.3V116.4M236 107.5V116.3M237 105.7V114.6M238 104.3V114.4M239 106.2V113.1M240 104.8V115.1M241 107.1V115.6M242 104.1V115.2M243 105.3V115.8M244 107.9V115.7M245 106.3V116.3M246 106.0V113.9M247 105.3V114.7M248 107.4V113.7M249 104.1V114.4M250 104.1V114.3M251 106.4V114.4M252 107.1V117.0M253 106.9V113.5M254 105.8V114.6M255 107.6V114.6M256 105.5V114.6M257 104.7V112.2M258 105.2V114.9M259 105.9V116.0M260 107.6V113.8M261 106.1V115.0M262 107.3V114.5M263 106.8V115.3M264 106.5V113.3M265 104.3V113.2M266 105.8V114.2M267 108.2V113.4M268 105.2V114.6M269 107.5V114.2M270 108.0V115.8M271 107.8V115.1M272 105.8V113.4M273 105.6V113.0M274 106.2V113.5M275 105.6V114.2M276 106.6V112.7M277 106.1V115.6M278 107.3V115.8M279 107.5V113.8M280 106.7V114.0M281 107.0V114.1M282 106.8V113.7M283 107.2V112.5M284 104.8V113.4M285 105.6V114.2M286 107.1V114.7M287 106.4V113.7M288 107.6V113.7M289 108.0V114.9M290 107.8V114.1M291 105.6V112.7M292 107.7V112.4M293 106.6V114.8M294 106.3V114.1M295 106.8V112.5M296 106.8V115.0M297 108.8V113.7M298 106.0V113.2M299 106.9V112.3M300 107.0V113.4M301 106.8V113.5M302 105.7V112.4M303 106.4V114.0M304 108.7V114.0M305 108.1V114.8M306 107.3V113.3M307 107.1V113.7M308 107.2V113.2M309 105.6V112.4M310 105.8V112.6M311 108.1V113.3M312 107.2V115.1M313 108.0V114.1M314 107.3V113.8M315 107.3V113.4M316 107.5V113.7M317 106.3V112.7M318 107.0V112.2M319 106.4V114.2M320 108.1V114.0M321 106.4V113.7M322 107.4V113.4M323 108.6V113.9M324 107.6V114.1M325 106.5V112.3M326 106.2V112.8M327 108.5V112.8M328 106.4V113.4M329 106.4V112.3M330 108.2V114.8M331 108.5V115.0M332 107.1V112.5M333 107.1V112.6M334 108.1V112.9M335 107.0V113.0M336 107.0V112.1M337 106.6V113.9M338 107.9V114.2M339 108.6V112.9M340 107.4V112.9M341 107.7V113.1M342 107.8V113.5M343 107.7V112.2M344 106.5V112.3M345 107.1V113.2M346 107.6V113.3M347 107.3V113.5M348 108.1V112.6M349 108.8V114.2M350 108.6V113.7M351 106.8V111.9M352 106.6V111.8M353 107.7V112.9M354 107.2V113.1M355 108.0V112.1M356 107.4V113.8M357 108.5V113.5M358 108.7V113.0M359 107.1V111.7M360 108.1V112.7M361 107.9V112.8M362 107.9V111.8M363 106.5V112.8M364 109.3V113.1M365 108.1V113.8M366 108.2V112.3M367 108.2V112.4M368 107.9V113.0M369 109.0V112.1M370 106.8V111.9M371 108.3V112.0M372 107.9V114.1M373 108.3V112.8M374 108.2V112.0M375 108.3V113.2M376 108.5V112.9M377 107.4V112.1M378 107.9V111.6M379 107.3V112.9M380 108.3V112.8M381 107.1V112.3M382 107.9V112.6M383 109.4V113.3M384 108.5V113.3M385 108.0V112.3M386 107.5V112.2M387 108.1V112.1M388 107.6V112.3M389 107.5V112.1M390 108.2V112.6M391 108.7V113.6M392 108.9V113.3M393 107.8V112.3M394 108.6V112.4M395 108.3V112.4M396 107.5V111.7M397 107.9V111.9M398 108.0V113.2M399 109.2V112.3M400 108.2V112.6M401 108.1V112.0M402 109.1V113.2M403 108.4V113.1M404 107.6V111.2M405 107.7V112.5M406 109.3V112.3M407 108.0V112.7M408 108.2V112.0M409 108.7V113.3M410 108.9V112.4M411 108.2V111.8M412 107.2V111.8M413 108.9V112.2M414 108.3V112.8M415 108.5V111.8M416 107.7V113.0M417 109.3V112.8M418 109.0V112.3M419 107.9V112.5M420 108.7V112.0M421 108.4V112.4M422 108.8V111.9M423 107.0V111.9M424 108.3V112.0M425 108.8V112.5M426 108.7V112.9M427 108.8V112.0M428 108.6V112.7M429 109.0V112.3M430 107.8V111.8M431 108.1V111.4M432 108.6V112.8M433 108.8V112.9M434 108.3V111.6M435 108.6V112.2M436 109.3V112.7M437 108.3V112.5M438 108.2V111.4M439 108.5V112.0M440 108.5V112.1M441 108.5V111.8M442 108.1V112.0M443 109.2V112.5M444 109.3V112.7M445 108.4V112.1M446 108.3V111.4M447 108.5V112.0M448 108.4V112.0M449 107.7V111.6M450 108.9V112.1M451 108.8V112.8M452 109.2V112.5M453 108.7V111.9M454 108.1V112.0M455 109.1V112.1M456 108.1V112.0M457 108.5V111.3M458 108.3V112.3M459 109.1V112.5M460 108.3V112.2M461 108.6V111.7M462 109.3V112.1M463 108.8V112.7M464 108.9V111.5M465 107.8V111.3M466 109.4V111.7M467 108.4V112.1M468 108.5V111.3M469 108.9V111.8M470 109.3V112.9M471 109.4V111.6M472 108.3V111.6M473 108.9V111.4M474 108.8V112.0M475 108.8V111.5M476 108.4V111.1M477 109.2V112.3M478 109.2V112.0M479 108.5V111.8M480 108.8V111.5M481 109.1V112.0M482 109.1V111.5M483 108.4V111.3M484 108.6V111.4M485 109.5V111.9M486 109.2V112.0M487 109.1V111.4M488 109.3V111.8M489 109.5V111.9M490 108.9V111.1M491 108.7V111.0M492 109.4V111.4M493 109.3V111.5M494 109.3V111.4M495 109.2V111.3M496 109.6V111.5M497 109.7V111.3M498 109.1V111.3M499 109.4V110.9M500 109.5V111.2M501 109.6V110.9M502 109.3V111.0M503 109.5V111.1M504 109.8V111.3M505 109.7V111.3M506 109.6V110.8M507 109.6V111.0M508 109.9V110.9M509 109.6V110.8M510 109.6V110.7M511 109.8V111.0M512 109.9V110.8M513 109.9V110.7M514 109.8V110.8M515 110.0V110.7M516 109.9V110.7M517 109.9V110.6M518 110.0V110.6M519 109.7V110.6" style="stroke:#1f3bd6;stroke-width:1;fill:none"/><path d="M10 75H560" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M10 145H560" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="300.0" y="66.0" text-anchor="middle" class="sm">threshold</text><text x="570.0" y="66.0" text-anchor="start" class="sm">zone 1</text><text x="570.0" y="98.0" text-anchor="start" class="sm">zone 2</text><text x="570.0" y="128.0" text-anchor="start" class="sm">zone 2</text><text x="570.0" y="165.0" text-anchor="start" class="sm">zone 1</text></svg><figcaption><b>Figure 32.3.</b> A signal divided into two zones by a threshold setting.</figcaption></figure>
+<p>The way the gain is computed in both zones will depend on the settings made by the user of our opcode. Intuitively, we want to allow the user to say how strongly the sound should be amplified or reduced in each region. In order to do this, we will introduce a parameter called <em>compression ratio</em> for both zones. With a ratio equal to one, the sound is left unchanged. When greater than one, the sound will be expanded and, when less, it will be compressed.</p>
+<p>We now need to establish a relationship that links the compression ratio defined by the user to the gain to be applied to the signal. To do this properly, we have to consider and comply with some additional criteria. First, the application of a change in one of the regions should never send the signal over the other threshold. Indeed, what we want is to control how the sound is modified in a given range, not send it all over the place.</p>
+<p>Also, to help us realize a smooth transition between the two zones, no matter what the settings in either, we would like the signal’s power left unchanged when it hovers around the threshold value. In order to address these requirements, we will consider power values and, for each zone, define how a given input power value should induce some output power value, given the various compression ratios. The actual gain to be applied to the sound will then be computed by evaluating the ratio of the output power divided by the input power.</p>
+<p>Let us first take a look at what happens when the signal is over the threshold. First, we know that the resulting output power should never be under the threshold. Also, for a compression ratio lower than one, we would want the general output power to be lower than the input power and vice versa. One can easily meet these specifications by having a linear relation between the input and output power. Thus we define a family of lines that passes through the point (threshold,threshold) and have a slope equal to the compression factor as shown in figure 32.5.</p>
+<figure><svg viewBox="0 0 480 330" width="480" role="img" aria-label="Compressor overview" class="th"><rect x="40.0" y="11.0" width="180" height="38" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="130.0" y="35.0" text-anchor="middle" class="sm">compute sound power</text><path d="M130 49V84" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M130.0 84.0L125.5 75.0L134.5 75.0Z" style="fill:currentColor"/><path d="M35 120L130 84L225 120L130 156Z" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="130.0" y="125.0" text-anchor="middle" class="sm">above threshold?</text><path d="M225 120H270" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M270.0 120.0L261.0 115.5L261.0 124.5Z" style="fill:currentColor"/><text x="245.0" y="112.0" text-anchor="middle" class="sm">no</text><rect x="270.0" y="101.0" width="180" height="38" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="360.0" y="125.0" text-anchor="middle" class="sm">compute gain, type 2</text><path d="M130 156V201" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M130.0 201.0L125.5 192.0L134.5 192.0Z" style="fill:currentColor"/><text x="138.0" y="182.0" text-anchor="start" class="sm">yes</text><rect x="40.0" y="201.0" width="180" height="38" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="130.0" y="225.0" text-anchor="middle" class="sm">compute gain, type 1</text><path d="M130 239V286" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M130.0 286.0L125.5 277.0L134.5 277.0Z" style="fill:currentColor"/><rect x="40.0" y="286.0" width="180" height="38" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="130.0" y="310.0" text-anchor="middle" class="sm">apply gain to input</text><path d="M360 139V305H220" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M220.0 305.0L229.0 309.5L229.0 300.5Z" style="fill:currentColor"/></svg><figcaption><b>Figure 32.4.</b> A general overview of the compressor algorithm.</figcaption></figure>
+<figure><svg viewBox="0 0 620 300" width="620" role="img" aria-label="Above the threshold" class="th"><rect x="60" y="30" width="430" height="215" fill="none" stroke="var(--line)"/><path d="M60.0 183.6L62.7 183.6L65.4 183.5L68.1 183.5L70.8 183.5L73.5 183.5L76.2 183.5L78.9 183.4L81.6 183.4L84.3 183.4L87.0 183.4L89.7 183.4L92.5 183.3L95.2 183.3L97.9 183.3L100.6 183.3L103.3 183.3L106.0 183.2L108.7 183.2L111.4 183.2L114.1 183.2L116.8 183.2L119.5 183.1L122.2 183.1L124.9 183.1L127.6 183.1L130.3 183.1L133.0 183.0L135.7 183.0L138.4 183.0L141.1 183.0L143.8 183.0L146.5 183.0L149.2 182.9L151.9 182.9L154.7 182.9L157.4 182.9L160.1 182.9L162.8 182.8L165.5 182.8L168.2 182.8L170.9 182.8L173.6 182.8L176.3 182.7L179.0 182.7L181.7 182.7L184.4 182.7L187.1 182.7L189.8 182.6L192.5 182.6L195.2 182.6L197.9 182.6L200.6 182.6L203.3 182.5L206.0 182.5L208.7 182.5L211.4 182.5L214.2 182.5L216.9 182.5L219.6 182.4L222.3 182.4L225.0 182.4L227.7 182.4L230.4 182.4L233.1 182.3L235.8 182.3L238.5 182.3L241.2 182.3L243.9 182.3L246.6 182.2L249.3 182.2L252.0 182.2L254.7 182.2L257.4 182.2L260.1 182.1L262.8 182.1L265.5 182.1L268.2 182.1L270.9 182.1L273.6 182.0L276.4 182.0L279.1 182.0L281.8 182.0L284.5 182.0L287.2 181.9L289.9 181.9L292.6 181.9L295.3 181.9L298.0 181.9L300.7 181.9L303.4 181.8L306.1 181.8L308.8 181.8L311.5 181.8L314.2 181.8L316.9 181.7L319.6 181.7L322.3 181.7L325.0 181.7L327.7 181.7L330.4 181.6L333.1 181.6L335.8 181.6L338.6 181.6L341.3 181.6L344.0 181.5L346.7 181.5L349.4 181.5L352.1 181.5L354.8 181.5L357.5 181.4L360.2 181.4L362.9 181.4L365.6 181.4L368.3 181.4L371.0 181.3L373.7 181.3L376.4 181.3L379.1 181.3L381.8 181.3L384.5 181.3L387.2 181.2L389.9 181.2L392.6 181.2L395.3 181.2L398.1 181.2L400.8 181.1L403.5 181.1L406.2 181.1L408.9 181.1L411.6 181.1L414.3 181.0L417.0 181.0L419.7 181.0L422.4 181.0L425.1 181.0L427.8 180.9L430.5 180.9L433.2 180.9L435.9 180.9L438.6 180.9L441.3 180.8L444.0 180.8L446.7 180.8L449.4 180.8L452.1 180.8L454.8 180.8L457.5 180.7L460.3 180.7L463.0 180.7L465.7 180.7L468.4 180.7L471.1 180.6L473.8 180.6L476.5 180.6L479.2 180.6L481.9 180.6L484.6 180.5L487.3 180.5L490.0 180.5" style="stroke:#1f3bd6;stroke-width:2.2;fill:none"/><path d="M60.0 183.6L62.7 183.4L65.4 183.2L68.1 183.0L70.8 182.8L73.5 182.6L76.2 182.4L78.9 182.2L81.6 182.0L84.3 181.8L87.0 181.6L89.7 181.4L92.5 181.3L95.2 181.1L97.9 180.9L100.6 180.7L103.3 180.5L106.0 180.3L108.7 180.1L111.4 179.9L114.1 179.7L116.8 179.5L119.5 179.3L122.2 179.1L124.9 178.9L127.6 178.7L130.3 178.5L133.0 178.4L135.7 178.2L138.4 178.0L141.1 177.8L143.8 177.6L146.5 177.4L149.2 177.2L151.9 177.0L154.7 176.8L157.4 176.6L160.1 176.4L162.8 176.2L165.5 176.0L168.2 175.8L170.9 175.7L173.6 175.5L176.3 175.3L179.0 175.1L181.7 174.9L184.4 174.7L187.1 174.5L189.8 174.3L192.5 174.1L195.2 173.9L197.9 173.7L200.6 173.5L203.3 173.3L206.0 173.1L208.7 172.9L211.4 172.8L214.2 172.6L216.9 172.4L219.6 172.2L222.3 172.0L225.0 171.8L227.7 171.6L230.4 171.4L233.1 171.2L235.8 171.0L238.5 170.8L241.2 170.6L243.9 170.4L246.6 170.2L249.3 170.0L252.0 169.9L254.7 169.7L257.4 169.5L260.1 169.3L262.8 169.1L265.5 168.9L268.2 168.7L270.9 168.5L273.6 168.3L276.4 168.1L279.1 167.9L281.8 167.7L284.5 167.5L287.2 167.3L289.9 167.2L292.6 167.0L295.3 166.8L298.0 166.6L300.7 166.4L303.4 166.2L306.1 166.0L308.8 165.8L311.5 165.6L314.2 165.4L316.9 165.2L319.6 165.0L322.3 164.8L325.0 164.6L327.7 164.4L330.4 164.3L333.1 164.1L335.8 163.9L338.6 163.7L341.3 163.5L344.0 163.3L346.7 163.1L349.4 162.9L352.1 162.7L354.8 162.5L357.5 162.3L360.2 162.1L362.9 161.9L365.6 161.7L368.3 161.5L371.0 161.4L373.7 161.2L376.4 161.0L379.1 160.8L381.8 160.6L384.5 160.4L387.2 160.2L389.9 160.0L392.6 159.8L395.3 159.6L398.1 159.4L400.8 159.2L403.5 159.0L406.2 158.8L408.9 158.7L411.6 158.5L414.3 158.3L417.0 158.1L419.7 157.9L422.4 157.7L425.1 157.5L427.8 157.3L430.5 157.1L433.2 156.9L435.9 156.7L438.6 156.5L441.3 156.3L444.0 156.1L446.7 155.9L449.4 155.8L452.1 155.6L454.8 155.4L457.5 155.2L460.3 155.0L463.0 154.8L465.7 154.6L468.4 154.4L471.1 154.2L473.8 154.0L476.5 153.8L479.2 153.6L481.9 153.4L484.6 153.2L487.3 153.1L490.0 152.9" style="stroke:#1f3bd6;stroke-width:2.2;fill:none"/><path d="M60.0 183.6L62.7 182.6L65.4 181.6L68.1 180.7L70.8 179.7L73.5 178.7L76.2 177.8L78.9 176.8L81.6 175.8L84.3 174.9L87.0 173.9L89.7 172.9L92.5 172.0L95.2 171.0L97.9 170.0L100.6 169.1L103.3 168.1L106.0 167.2L108.7 166.2L111.4 165.2L114.1 164.3L116.8 163.3L119.5 162.3L122.2 161.4L124.9 160.4L127.6 159.4L130.3 158.5L133.0 157.5L135.7 156.5L138.4 155.6L141.1 154.6L143.8 153.6L146.5 152.7L149.2 151.7L151.9 150.7L154.7 149.8L157.4 148.8L160.1 147.8L162.8 146.9L165.5 145.9L168.2 144.9L170.9 144.0L173.6 143.0L176.3 142.0L179.0 141.1L181.7 140.1L184.4 139.1L187.1 138.2L189.8 137.2L192.5 136.2L195.2 135.3L197.9 134.3L200.6 133.3L203.3 132.4L206.0 131.4L208.7 130.4L211.4 129.5L214.2 128.5L216.9 127.6L219.6 126.6L222.3 125.6L225.0 124.7L227.7 123.7L230.4 122.7L233.1 121.8L235.8 120.8L238.5 119.8L241.2 118.9L243.9 117.9L246.6 116.9L249.3 116.0L252.0 115.0L254.7 114.0L257.4 113.1L260.1 112.1L262.8 111.1L265.5 110.2L268.2 109.2L270.9 108.2L273.6 107.3L276.4 106.3L279.1 105.3L281.8 104.4L284.5 103.4L287.2 102.4L289.9 101.5L292.6 100.5L295.3 99.5L298.0 98.6L300.7 97.6L303.4 96.6L306.1 95.7L308.8 94.7L311.5 93.7L314.2 92.8L316.9 91.8L319.6 90.8L322.3 89.9L325.0 88.9L327.7 88.0L330.4 87.0L333.1 86.0L335.8 85.1L338.6 84.1L341.3 83.1L344.0 82.2L346.7 81.2L349.4 80.2L352.1 79.3L354.8 78.3L357.5 77.3L360.2 76.4L362.9 75.4L365.6 74.4L368.3 73.5L371.0 72.5L373.7 71.5L376.4 70.6L379.1 69.6L381.8 68.6L384.5 67.7L387.2 66.7L389.9 65.7L392.6 64.8L395.3 63.8L398.1 62.8L400.8 61.9L403.5 60.9L406.2 59.9L408.9 59.0L411.6 58.0L414.3 57.0L417.0 56.1L419.7 55.1L422.4 54.1L425.1 53.2L427.8 52.2L430.5 51.2L433.2 50.3L435.9 49.3L438.6 48.4L441.3 47.4L444.0 46.4L446.7 45.5L449.4 44.5L452.1 43.5L454.8 42.6L457.5 41.6L460.3 40.6L463.0 39.7L465.7 38.7L468.4 37.7L471.1 36.8L473.8 35.8L476.5 34.8L479.2 33.9L481.9 32.9L484.6 31.9L487.3 31.0L490.0 30.0" style="stroke:#1f3bd6;stroke-width:2.2;fill:none"/><text x="60.0" y="262.0" text-anchor="middle" class="sm">100</text><text x="275.0" y="262.0" text-anchor="middle" class="sm">125</text><text x="490.0" y="262.0" text-anchor="middle" class="sm">150</text><text x="53.0" y="188.6" text-anchor="end" class="sm">100</text><text x="53.0" y="127.1" text-anchor="end" class="sm">200</text><text x="53.0" y="65.7" text-anchor="end" class="sm">300</text><text x="53.0" y="250.0" text-anchor="end" class="sm">0</text><text x="275.0" y="281.0" text-anchor="middle" class="sm">input power</text><text x="60.0" y="22.0" text-anchor="start" class="sm">output power</text><text x="498.0" y="35.0" text-anchor="start" class="sm">ratio 5</text><text x="498.0" y="158.0" text-anchor="start" class="sm">ratio 1</text><text x="498.0" y="186.0" text-anchor="start" class="sm">ratio .1</text></svg><figcaption><b>Figure 32.5.</b> Compression curve for threshold = 100, above the threshold.</figcaption></figure>
+<p>Then, on the lower side of the threshold, we have to satisfy one more condition. If the input power is zero, the output power should also be zero. Therefore, the relation between the input and the output has to be a family of curves, always passing by the two points (0,0) and (threshold,threshold). For the compression ratio equal to one, the curve should be a straight line, for values lower than one, the curve should rise slower than this line and for a compression ratio greater than one, it should rise faster. One can achieve this behavior by adopting the family of curves shown in figure 32.6.</p>
+<figure><svg viewBox="0 0 620 340" width="620" role="img" aria-label="Below the threshold" class="th"><rect x="60" y="30" width="430" height="250" fill="none" stroke="var(--line)"/><path d="M60.0 280.0L62.7 280.0L65.4 280.0L68.1 280.0L70.8 280.0L73.5 280.0L76.2 280.0L78.9 280.0L81.6 280.0L84.3 280.0L87.0 280.0L89.7 280.0L92.5 280.0L95.2 280.0L97.9 280.0L100.6 280.0L103.3 280.0L106.0 280.0L108.7 280.0L111.4 280.0L114.1 280.0L116.8 280.0L119.5 280.0L122.2 280.0L124.9 280.0L127.6 280.0L130.3 280.0L133.0 280.0L135.7 280.0L138.4 280.0L141.1 280.0L143.8 280.0L146.5 280.0L149.2 280.0L151.9 280.0L154.7 280.0L157.4 280.0L160.1 280.0L162.8 280.0L165.5 280.0L168.2 280.0L170.9 280.0L173.6 280.0L176.3 280.0L179.0 280.0L181.7 280.0L184.4 280.0L187.1 280.0L189.8 280.0L192.5 280.0L195.2 280.0L197.9 280.0L200.6 280.0L203.3 280.0L206.0 280.0L208.7 280.0L211.4 280.0L214.2 280.0L216.9 280.0L219.6 280.0L222.3 280.0L225.0 280.0L227.7 280.0L230.4 280.0L233.1 280.0L235.8 280.0L238.5 280.0L241.2 280.0L243.9 279.9L246.6 279.9L249.3 279.9L252.0 279.9L254.7 279.9L257.4 279.9L260.1 279.9L262.8 279.9L265.5 279.8L268.2 279.8L270.9 279.8L273.6 279.8L276.4 279.7L279.1 279.7L281.8 279.7L284.5 279.6L287.2 279.6L289.9 279.5L292.6 279.5L295.3 279.4L298.0 279.3L300.7 279.2L303.4 279.2L306.1 279.1L308.8 278.9L311.5 278.8L314.2 278.7L316.9 278.6L319.6 278.4L322.3 278.2L325.0 278.0L327.7 277.8L330.4 277.6L333.1 277.3L335.8 277.0L338.6 276.7L341.3 276.4L344.0 276.1L346.7 275.7L349.4 275.2L352.1 274.8L354.8 274.3L357.5 273.7L360.2 273.1L362.9 272.5L365.6 271.8L368.3 271.0L371.0 270.2L373.7 269.3L376.4 268.4L379.1 267.3L381.8 266.2L384.5 265.0L387.2 263.7L389.9 262.3L392.6 260.8L395.3 259.2L398.1 257.5L400.8 255.6L403.5 253.6L406.2 251.4L408.9 249.1L411.6 246.6L414.3 244.0L417.0 241.1L419.7 238.1L422.4 234.8L425.1 231.3L427.8 227.6L430.5 223.6L433.2 219.4L435.9 214.8L438.6 210.0L441.3 204.8L444.0 199.3L446.7 193.4L449.4 187.2L452.1 180.5L454.8 173.5L457.5 165.9L460.3 157.9L463.0 149.4L465.7 140.4L468.4 130.8L471.1 120.6L473.8 109.8L476.5 98.4L479.2 86.2L481.9 73.4L484.6 59.7L487.3 45.3L490.0 30.0" style="stroke:#1f3bd6;stroke-width:2.2;fill:none"/><path d="M60.0 280.0L62.7 280.0L65.4 280.0L68.1 279.9L70.8 279.8L73.5 279.8L76.2 279.6L78.9 279.5L81.6 279.4L84.3 279.2L87.0 279.0L89.7 278.8L92.5 278.6L95.2 278.3L97.9 278.1L100.6 277.8L103.3 277.5L106.0 277.1L108.7 276.8L111.4 276.4L114.1 276.0L116.8 275.6L119.5 275.2L122.2 274.8L124.9 274.3L127.6 273.8L130.3 273.3L133.0 272.8L135.7 272.2L138.4 271.7L141.1 271.1L143.8 270.5L146.5 269.9L149.2 269.2L151.9 268.6L154.7 267.9L157.4 267.2L160.1 266.5L162.8 265.7L165.5 265.0L168.2 264.2L170.9 263.4L173.6 262.6L176.3 261.7L179.0 260.9L181.7 260.0L184.4 259.1L187.1 258.2L189.8 257.2L192.5 256.3L195.2 255.3L197.9 254.3L200.6 253.3L203.3 252.2L206.0 251.2L208.7 250.1L211.4 249.0L214.2 247.9L216.9 246.7L219.6 245.6L222.3 244.4L225.0 243.2L227.7 242.0L230.4 240.8L233.1 239.5L235.8 238.2L238.5 236.9L241.2 235.6L243.9 234.3L246.6 232.9L249.3 231.5L252.0 230.2L254.7 228.7L257.4 227.3L260.1 225.8L262.8 224.4L265.5 222.9L268.2 221.4L270.9 219.8L273.6 218.3L276.4 216.7L279.1 215.1L281.8 213.5L284.5 211.9L287.2 210.2L289.9 208.6L292.6 206.9L295.3 205.2L298.0 203.4L300.7 201.7L303.4 199.9L306.1 198.1L308.8 196.3L311.5 194.5L314.2 192.6L316.9 190.8L319.6 188.9L322.3 187.0L325.0 185.0L327.7 183.1L330.4 181.1L333.1 179.1L335.8 177.1L338.6 175.1L341.3 173.0L344.0 171.0L346.7 168.9L349.4 166.8L352.1 164.7L354.8 162.5L357.5 160.3L360.2 158.2L362.9 156.0L365.6 153.7L368.3 151.5L371.0 149.2L373.7 146.9L376.4 144.6L379.1 142.3L381.8 140.0L384.5 137.6L387.2 135.2L389.9 132.8L392.6 130.4L395.3 127.9L398.1 125.5L400.8 123.0L403.5 120.5L406.2 118.0L408.9 115.4L411.6 112.9L414.3 110.3L417.0 107.7L419.7 105.1L422.4 102.4L425.1 99.8L427.8 97.1L430.5 94.4L433.2 91.7L435.9 88.9L438.6 86.2L441.3 83.4L444.0 80.6L446.7 77.8L449.4 74.9L452.1 72.1L454.8 69.2L457.5 66.3L460.3 63.4L463.0 60.5L465.7 57.5L468.4 54.5L471.1 51.5L473.8 48.5L476.5 45.5L479.2 42.4L481.9 39.3L484.6 36.2L487.3 33.1L490.0 30.0" style="stroke:#1f3bd6;stroke-width:2.2;fill:none"/><path d="M60.0 280.0L62.7 278.4L65.4 276.9L68.1 275.3L70.8 273.7L73.5 272.1L76.2 270.6L78.9 269.0L81.6 267.4L84.3 265.8L87.0 264.3L89.7 262.7L92.5 261.1L95.2 259.6L97.9 258.0L100.6 256.4L103.3 254.8L106.0 253.3L108.7 251.7L111.4 250.1L114.1 248.6L116.8 247.0L119.5 245.4L122.2 243.8L124.9 242.3L127.6 240.7L130.3 239.1L133.0 237.5L135.7 236.0L138.4 234.4L141.1 232.8L143.8 231.3L146.5 229.7L149.2 228.1L151.9 226.5L154.7 225.0L157.4 223.4L160.1 221.8L162.8 220.3L165.5 218.7L168.2 217.1L170.9 215.5L173.6 214.0L176.3 212.4L179.0 210.8L181.7 209.2L184.4 207.7L187.1 206.1L189.8 204.5L192.5 203.0L195.2 201.4L197.9 199.8L200.6 198.2L203.3 196.7L206.0 195.1L208.7 193.5L211.4 191.9L214.2 190.4L216.9 188.8L219.6 187.2L222.3 185.7L225.0 184.1L227.7 182.5L230.4 180.9L233.1 179.4L235.8 177.8L238.5 176.2L241.2 174.7L243.9 173.1L246.6 171.5L249.3 169.9L252.0 168.4L254.7 166.8L257.4 165.2L260.1 163.6L262.8 162.1L265.5 160.5L268.2 158.9L270.9 157.4L273.6 155.8L276.4 154.2L279.1 152.6L281.8 151.1L284.5 149.5L287.2 147.9L289.9 146.4L292.6 144.8L295.3 143.2L298.0 141.6L300.7 140.1L303.4 138.5L306.1 136.9L308.8 135.3L311.5 133.8L314.2 132.2L316.9 130.6L319.6 129.1L322.3 127.5L325.0 125.9L327.7 124.3L330.4 122.8L333.1 121.2L335.8 119.6L338.6 118.1L341.3 116.5L344.0 114.9L346.7 113.3L349.4 111.8L352.1 110.2L354.8 108.6L357.5 107.0L360.2 105.5L362.9 103.9L365.6 102.3L368.3 100.8L371.0 99.2L373.7 97.6L376.4 96.0L379.1 94.5L381.8 92.9L384.5 91.3L387.2 89.7L389.9 88.2L392.6 86.6L395.3 85.0L398.1 83.5L400.8 81.9L403.5 80.3L406.2 78.7L408.9 77.2L411.6 75.6L414.3 74.0L417.0 72.5L419.7 70.9L422.4 69.3L425.1 67.7L427.8 66.2L430.5 64.6L433.2 63.0L435.9 61.4L438.6 59.9L441.3 58.3L444.0 56.7L446.7 55.2L449.4 53.6L452.1 52.0L454.8 50.4L457.5 48.9L460.3 47.3L463.0 45.7L465.7 44.2L468.4 42.6L471.1 41.0L473.8 39.4L476.5 37.9L479.2 36.3L481.9 34.7L484.6 33.1L487.3 31.6L490.0 30.0" style="stroke:#1f3bd6;stroke-width:2.2;fill:none"/><path d="M60.0 280.0L62.7 260.2L65.4 252.0L68.1 245.7L70.8 240.3L73.5 235.7L76.2 231.4L78.9 227.5L81.6 223.9L84.3 220.5L87.0 217.3L89.7 214.2L92.5 211.3L95.2 208.5L97.9 205.8L100.6 203.2L103.3 200.7L106.0 198.3L108.7 195.9L111.4 193.6L114.1 191.3L116.8 189.1L119.5 187.0L122.2 184.9L124.9 182.9L127.6 180.9L130.3 178.9L133.0 177.0L135.7 175.1L138.4 173.2L141.1 171.4L143.8 169.6L146.5 167.8L149.2 166.1L151.9 164.4L154.7 162.7L157.4 161.0L160.1 159.4L162.8 157.8L165.5 156.2L168.2 154.6L170.9 153.0L173.6 151.5L176.3 150.0L179.0 148.5L181.7 147.0L184.4 145.5L187.1 144.1L189.8 142.6L192.5 141.2L195.2 139.8L197.9 138.4L200.6 137.0L203.3 135.7L206.0 134.3L208.7 133.0L211.4 131.6L214.2 130.3L216.9 129.0L219.6 127.7L222.3 126.4L225.0 125.2L227.7 123.9L230.4 122.6L233.1 121.4L235.8 120.2L238.5 118.9L241.2 117.7L243.9 116.5L246.6 115.3L249.3 114.1L252.0 112.9L254.7 111.8L257.4 110.6L260.1 109.4L262.8 108.3L265.5 107.2L268.2 106.0L270.9 104.9L273.6 103.8L276.4 102.7L279.1 101.6L281.8 100.5L284.5 99.4L287.2 98.3L289.9 97.2L292.6 96.1L295.3 95.1L298.0 94.0L300.7 93.0L303.4 91.9L306.1 90.9L308.8 89.8L311.5 88.8L314.2 87.8L316.9 86.8L319.6 85.7L322.3 84.7L325.0 83.7L327.7 82.7L330.4 81.7L333.1 80.7L335.8 79.8L338.6 78.8L341.3 77.8L344.0 76.8L346.7 75.9L349.4 74.9L352.1 74.0L354.8 73.0L357.5 72.1L360.2 71.1L362.9 70.2L365.6 69.2L368.3 68.3L371.0 67.4L373.7 66.5L376.4 65.5L379.1 64.6L381.8 63.7L384.5 62.8L387.2 61.9L389.9 61.0L392.6 60.1L395.3 59.2L398.1 58.3L400.8 57.5L403.5 56.6L406.2 55.7L408.9 54.8L411.6 53.9L414.3 53.1L417.0 52.2L419.7 51.4L422.4 50.5L425.1 49.6L427.8 48.8L430.5 47.9L433.2 47.1L435.9 46.3L438.6 45.4L441.3 44.6L444.0 43.7L446.7 42.9L449.4 42.1L452.1 41.3L454.8 40.4L457.5 39.6L460.3 38.8L463.0 38.0L465.7 37.2L468.4 36.4L471.1 35.6L473.8 34.8L476.5 34.0L479.2 33.2L481.9 32.4L484.6 31.6L487.3 30.8L490.0 30.0" style="stroke:#1f3bd6;stroke-width:2.2;fill:none"/><path d="M60.0 280.0L62.7 129.4L65.4 118.6L68.1 111.9L70.8 107.0L73.5 103.1L76.2 99.9L78.9 97.1L81.6 94.6L84.3 92.4L87.0 90.4L89.7 88.6L92.5 86.9L95.2 85.4L97.9 83.9L100.6 82.6L103.3 81.3L106.0 80.1L108.7 78.9L111.4 77.8L114.1 76.8L116.8 75.8L119.5 74.9L122.2 73.9L124.9 73.1L127.6 72.2L130.3 71.4L133.0 70.6L135.7 69.9L138.4 69.1L141.1 68.4L143.8 67.7L146.5 67.0L149.2 66.4L151.9 65.7L154.7 65.1L157.4 64.5L160.1 63.9L162.8 63.3L165.5 62.8L168.2 62.2L170.9 61.7L173.6 61.2L176.3 60.6L179.0 60.1L181.7 59.6L184.4 59.2L187.1 58.7L189.8 58.2L192.5 57.8L195.2 57.3L197.9 56.9L200.6 56.4L203.3 56.0L206.0 55.6L208.7 55.2L211.4 54.8L214.2 54.4L216.9 54.0L219.6 53.6L222.3 53.2L225.0 52.8L227.7 52.5L230.4 52.1L233.1 51.7L235.8 51.4L238.5 51.0L241.2 50.7L243.9 50.4L246.6 50.0L249.3 49.7L252.0 49.4L254.7 49.0L257.4 48.7L260.1 48.4L262.8 48.1L265.5 47.8L268.2 47.5L270.9 47.2L273.6 46.9L276.4 46.6L279.1 46.3L281.8 46.0L284.5 45.7L287.2 45.5L289.9 45.2L292.6 44.9L295.3 44.6L298.0 44.4L300.7 44.1L303.4 43.8L306.1 43.6L308.8 43.3L311.5 43.1L314.2 42.8L316.9 42.5L319.6 42.3L322.3 42.1L325.0 41.8L327.7 41.6L330.4 41.3L333.1 41.1L335.8 40.9L338.6 40.6L341.3 40.4L344.0 40.2L346.7 39.9L349.4 39.7L352.1 39.5L354.8 39.3L357.5 39.0L360.2 38.8L362.9 38.6L365.6 38.4L368.3 38.2L371.0 38.0L373.7 37.8L376.4 37.6L379.1 37.3L381.8 37.1L384.5 36.9L387.2 36.7L389.9 36.5L392.6 36.3L395.3 36.1L398.1 35.9L400.8 35.7L403.5 35.6L406.2 35.4L408.9 35.2L411.6 35.0L414.3 34.8L417.0 34.6L419.7 34.4L422.4 34.2L425.1 34.1L427.8 33.9L430.5 33.7L433.2 33.5L435.9 33.3L438.6 33.2L441.3 33.0L444.0 32.8L446.7 32.6L449.4 32.5L452.1 32.3L454.8 32.1L457.5 32.0L460.3 31.8L463.0 31.6L465.7 31.5L468.4 31.3L471.1 31.1L473.8 31.0L476.5 30.8L479.2 30.6L481.9 30.5L484.6 30.3L487.3 30.2L490.0 30.0" style="stroke:#1f3bd6;stroke-width:2.2;fill:none"/><text x="60.0" y="297.0" text-anchor="middle" class="sm">0</text><text x="167.5" y="297.0" text-anchor="middle" class="sm">.25</text><text x="275.0" y="297.0" text-anchor="middle" class="sm">.5</text><text x="382.5" y="297.0" text-anchor="middle" class="sm">.75</text><text x="490.0" y="297.0" text-anchor="middle" class="sm">1</text><text x="53.0" y="285.0" text-anchor="end" class="sm">0</text><text x="53.0" y="160.0" text-anchor="end" class="sm">.5</text><text x="53.0" y="35.0" text-anchor="end" class="sm">1</text><text x="275.0" y="316.0" text-anchor="middle" class="sm">input power / threshold</text><text x="60.0" y="22.0" text-anchor="start" class="sm">output power / threshold</text><text x="150.0" y="92.0" text-anchor="start" class="sm">ratio 10</text><text x="165.0" y="118.0" text-anchor="start" class="sm">2</text><text x="262.0" y="185.0" text-anchor="start" class="sm">1</text><text x="300.0" y="226.0" text-anchor="start" class="sm">.5</text><text x="412.0" y="268.0" text-anchor="start" class="sm">.1</text></svg><figcaption><b>Figure 32.6.</b> Family of compression curves X<sup>1/n</sup>. OutputPower/Threshold = (InputPower/Threshold)<sup>1/CompressionRatio</sup>.</figcaption></figure>
+<p>Now, for any value of the input signal power, using the curves shown in figure 32.6, we are able to compute what the output power has to be and derive what gain should be applied to the signal.</p>
+<p>The last situation we have to account for is if the sound power suddenly changes from region to region. Often we do not want the gain to change drastically and would rather have a smooth change from one behavior to the other. To do so, we will introduce two speeds that describe how fast the gain is allowed to grow and how fast it is allowed to diminish. The full algorithm is shown in figure 32.7.</p>
+<figure><svg viewBox="0 0 560 560" width="560" role="img" aria-label="The full algorithm" class="th"><rect x="45.0" y="11.0" width="190" height="38" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="140.0" y="27.0" text-anchor="middle" class="sm">compute input</text><text x="140.0" y="43.0" text-anchor="middle" class="sm">sound power</text><path d="M140 49V84" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M140.0 84.0L135.5 75.0L144.5 75.0Z" style="fill:currentColor"/><path d="M45 120L140 84L235 120L140 156Z" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="140.0" y="125.0" text-anchor="middle" class="sm">above threshold?</text><path d="M235 120H290" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M290.0 120.0L281.0 115.5L281.0 124.5Z" style="fill:currentColor"/><text x="258.0" y="112.0" text-anchor="middle" class="sm">no</text><rect x="290.0" y="97.0" width="210" height="46" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="395.0" y="117.0" text-anchor="middle" class="sm">compute target gain using</text><text x="395.0" y="133.0" text-anchor="middle" class="sm">cratio2 and exp. curve</text><path d="M140 156V197" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M140.0 197.0L135.5 188.0L144.5 188.0Z" style="fill:currentColor"/><text x="148.0" y="180.0" text-anchor="start" class="sm">yes</text><rect x="35.0" y="197.0" width="210" height="46" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="140.0" y="217.0" text-anchor="middle" class="sm">compute target gain using</text><text x="140.0" y="233.0" text-anchor="middle" class="sm">cratio1 and linear curve</text><path d="M140 243V304" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M140.0 304.0L135.5 295.0L144.5 295.0Z" style="fill:currentColor"/><path d="M395 143V275H140V304" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M140.0 304.0L135.5 295.0L144.5 295.0Z" style="fill:currentColor"/><path d="M30 340L140 304L250 340L140 376Z" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="140.0" y="345.0" text-anchor="middle" class="sm">target gain > gain?</text><path d="M250 340H395V407" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M395.0 407.0L390.5 398.0L399.5 398.0Z" style="fill:currentColor"/><text x="300.0" y="332.0" text-anchor="middle" class="sm">no</text><path d="M140 376V407" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M140.0 407.0L135.5 398.0L144.5 398.0Z" style="fill:currentColor"/><text x="148.0" y="396.0" text-anchor="start" class="sm">yes</text><rect x="35.0" y="410.0" width="210" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="140.0" y="435.0" text-anchor="middle" class="sm">gain = gain + upSpeed</text><rect x="290.0" y="410.0" width="210" height="40" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="395.0" y="435.0" text-anchor="middle" class="sm">gain = gain − downSpeed</text><path d="M140 450V506" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M140.0 506.0L135.5 497.0L144.5 497.0Z" style="fill:currentColor"/><path d="M395 450V480H140V506" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-width:1.3"/><path d="M140.0 506.0L135.5 497.0L144.5 497.0Z" style="fill:currentColor"/><rect x="45.0" y="506.0" width="190" height="38" style="fill:none;stroke:currentColor;stroke-width:1.6"/><text x="140.0" y="530.0" text-anchor="middle" class="sm">apply gain to input</text></svg><figcaption><b>Figure 32.7.</b> Flow chart of the full compressor/limiter algorithm.</figcaption></figure>
+</div></section>
+<section id="code"><div class="w"><h2>Turning the Algorithm into Code</h2>
+<p>In itself, the processing is not complicated. Each time we have a new sample, we first have to compute the average sound around the current time. Since we are in a real-time oriented environment, we cannot use the future samples and will therefore rely only on past values. One convenient way to implement the power calculation is to have a buffer filled with the <em>n</em> previous values of the samples. Each time we start processing a new sample we add its value to the power and retrieve the oldest one contained in the buffer. Then we drop the oldest value from the buffer and replace it with the newest. This can be represented in the following C code:</p>
+<pre>/* NOTE: powerPos is the current position in the power buffer */
+ /* Adds and store value of new sample */
+
+*powerPos=fabs(ain[i])/(float)POWER_BUFSIZE*sqrt(2.0) ;
+power+=(*powerPos++) ;
+
+/* Look if we reach the end of the buffer */
+
+if ((powerPos-powerBuffer)== POWER_BUFSIZE) {
+powerPos=p-&gt;powerBuffer ;
+}
+
+/* Removes the value of the oldest sample */
+
+power-=(*powerPos) ;</pre>
+<p>Looking at the current value, we see which side of the threshold we are on and, according to the equations described above, deduce a target gain to be reached:</p>
+<pre>/* Looks where the power is related to the threshold
+ and compute target gain */
+
+if (power&gt;threshold) {
+tg=((power-threshold)*comp1+threshold)/power ;
+} else {
+tg=threshold*pow(power/threshold,1/comp2)/power ;
+}</pre>
+<p>Finally, we modify the actual gain value in the direction of the target gain, according to the allowed speed and apply it to the input sound:</p>
+<pre>/* move gain toward target */
+
+if (gain&lt;tg) {
+gain+=p-&gt;rspeed ;
+} else {
+    gain-=p-&gt;fspeed ;
+}
+
+/* compute output */
+
+aout[i]=ain[i]*gain ;</pre>
+<h3>Implementing the Opcode</h3>
+<p>We will now follow all the steps needed to introduce our algorithm into the Csound environment. Since we know all the parameters governing our opcode, we can define its syntax in the orchestra:</p>
+<pre>ar  dam   ain, kthreshold, icomp1, icomp2, rtime, ftime</pre>
+<p>With <em>ar</em> being the output signal, <em>ain</em> the input signal, <em>kthreshold</em> the sound level separating the two zones, <em>icomp1</em> and <em>icomp2</em> their associated compression ratio, <em>rtime</em> the time in milliseconds it takes for the gain to rise one unit and <em>ftime</em> the time it takes for the gain to drop one unit value.</p>
+<h3>Opcode Data Structure</h3>
+<p>As we’ve seen, the opcode data needs to respect some structure. First, it has to contain the <em>OPDS</em> part:</p>
+<pre>/* file dam.h */
+
+#include "cs.h"
+
+typedef struct {
+
+OPDS h ; /* Csound opcode */
+ ...
+} DAM ;</pre>
+<p>Then, we have to declare the output and input variables:</p>
+<pre>typedef struct {
+ ...
+
+float *aout ; /* Declare output array first */
+float *ain ; /* Input array */
+float *kthreshold ;/* sound level threshold */
+float *icomp1 ; /* Compression factors */
+float *icomp2 ;
+float *rtime ; /* Raise/Fall times */
+float *ftime ;
+
+...
+} DAM ;</pre>
+<p>And after those declarations, we can add all that we need to store the state of our opcode from one call to the other. From the processing code we have just described, we can see that from one call to the other we need to keep track of:</p>
+<ul><li>The current gain</li><li>The current power value</li><li>The power buffer</li><li>The current “store” position in the buffer</li></ul>
+<p>Additionally, we will need to derive gain variation speeds (in gain unit per sample) from the time given by the user and the sample rate. Since this conversion is always the same, we’ll do it once, at initialization time and store the value in the opcode too. We finally wind up with a complete structure looking like:</p>
+<pre>typedef struct {
+ OPDS h ;
+
+float *aout ; /* Declare output array first */
+float *ain ; /* Input array */
+float *kthreshold ;/* sound level threshold */
+float *icomp1 ; /* Compression factors */
+float *icomp2 ;
+float *rtime ; /* Raise/Fall times */
+float *ftime ;
+
+float rspeed ;
+float fspeed ;
+float gain ;
+float power ;
+float powerBuffer[POWER_BUFSIZE] ;
+float *powerPos ;
+
+} DAM ;</pre>
+<h3>Initialization Routine</h3>
+<p>As we saw, this routine is called once every time a new instrument copy is started. It is here that the additional variables representing the internal state of the particular opcode instance have to be set. In our particular case, we need to initialize the current gain value, the power value, the power buffer and compute the two gain speed changes.</p>
+<pre>void daminit(DAM *p)
+{
+ int i ;
+
+/* Initialize gain value */
+
+p-&gt;gain=1.0 ;
+
+/* Compute the gain speed changes from parameter given by
+Csound */
+ /* the computed values are stored in the opcode data
+structure p */
+ /* for later use in the main processing */
+
+p-&gt;rspeed=(*p-&gt;rtime)/esr*1000.0 ;
+p-&gt;fspeed=(*p-&gt;ftime)/esr*1000.0 ;
+
+/* Initialize power value and buffer */
+
+p-&gt;power=*(p-&gt;kthreshold) ;
+for (i=0;i&lt;POWER_BUFSIZE;i++) {
+p-&gt;powerBuffer[i]=p-&gt;power/(float)POWER_BUFSIZE ;
+}
+
+p-&gt;powerPos=p-&gt;powerBuffer ;
+}</pre>
+<h3>The Main Processing Routine</h3>
+<p>The main routine has to treat <em>ksmps</em> samples each time the function is called. According to what we just saw, we have:</p>
+<pre>/*
+ * Run-time computation code
+ */
+
+void dam(DAM *p)
+{
+ int i;
+ float *ain,*aout ;
+ float threshold ;
+ float gain ;
+ float comp1,comp2 ;
+ float *powerPos ;
+ float *powerBuffer ;
+ float power ;
+ float tg ;
+
+ain=p-&gt;ain ;
+aout=p-&gt;aout ;
+threshold=*(p-&gt;kthreshold) ;
+gain=p-&gt;gain ;
+comp1=*(p-&gt;icomp1) ;
+comp2=*(p-&gt;icomp2) ;
+powerPos=p-&gt;powerPos ;
+powerBuffer=p-&gt;powerBuffer ;
+power=p-&gt;power ;
+
+/* Process ksmps samples */
+
+for (i=0;i&lt;ksmps;i++) {
+
+/* Estimates the current power level */
+
+*powerPos=fabs(ain[i])/(float)POWER_BUFSIZE*sqrt(2.0) ;
+power+=(*powerPos++) ;
+if ((powerPos-powerBuffer)==POWER_BUFSIZE) {
+    powerPos=p-&gt;powerBuffer ;
+}
+power-=(*powerPos) ;
+/* Looks where the power is related to the threshold
+     and compute target gain */
+
+if (power&gt;threshold) {
+    tg=((power-threshold)*comp1+threshold)/power ;
+} else {
+    tg=threshold*pow(power/threshold,1/comp2)/power ;
+}
+
+/* move gain toward target */
+
+if (gain&lt;tg) {
+    gain+=p-&gt;rspeed ;
+} else {
+    gain-=p-&gt;fspeed ;
+}
+
+/* compute output */
+
+aout[i]=ain[i]*gain ;
+}
+
+/* Store the last gain value for next call */
+
+p-&gt;gain=gain ;
+ p-&gt;power=power ;
+ p-&gt;powerPos=powerPos ;
+}</pre>
+<h3>Making the Opcode Known to Csound</h3>
+<p>To let our opcode be known, we just have to add a new opcode line in the <em>opcodlst</em> table. The characteristics of our opcode are:</p>
+<ul><li>Its name</li><li>The size of the opcode data structure</li><li>When can it be called (i- and a-rates)</li><li>The rate of the output variable(s)</li><li>The rate of the input variables (in order)</li><li>Its initialization function</li><li>No k-rate processing function</li><li>Its a-rate processing function</li></ul>
+<pre>{ "dam", S(DAM), 5, "a", "akiiii", daminit, NULL, dam }</pre>
+<p>Remember, because this line has to know your opcode data and your function prototypes, we will need to include <em>dam.h</em> at the beginning of the <em>entry.c</em> file.</p>
+</div></section>
+<section id="using"><div class="w"><h2>Using the Opcode</h2>
+<p>Now that our opcode is created, we can recapitulate the various units described in figure 32.8 and see what parameters need to be used.</p>
+<table><thead><tr><th>Unit name</th><th>Threshold meaning</th><th>gain1 value</th><th>gain2 value</th></tr></thead><tbody><tr><td>Compressor</td><td>Compression threshold</td><td>&lt; 1</td><td>1</td></tr><tr><td>Expander</td><td>Expansion limit</td><td>1</td><td>&gt; 1</td></tr><tr><td>Limiter</td><td>Output limit</td><td>very small</td><td>1</td></tr><tr><td>Noise gate</td><td>Noise level</td><td>1</td><td>very small</td></tr></tbody></table><p class="cap"><b>Figure 32.8.</b> Table of recommended parameter values for the <b>dam</b> opcode’s various modes of operation.</p>
+<div class="mod"><h4>Csound today</h4><p>The opcode <b>dam</b> is still part of Csound. The rise and fall times are now in seconds, not in milliseconds, and the gain stops exactly at its target.</p></div>
+<div class="run" data-t="3202"></div><p class="cap">The four units of figure 32.8, on a guitar with a little noise. Listen to the end of each note. (New in this edition.)</p>
+<p>In addition to those uses, the opcode can also be turned into a <em>ducker,</em> a unit that reduces the loudness of one signal in response to the value of another. In order to do that, one has simply to put the opcode in <em>limiter</em> mode and adjust the threshold at k-rate as a function of the master sound level.</p>
+<p>The next CSD has the whole algorithm of this chapter as an opcode in Csound itself, with the names of the C code. It makes exactly the same samples as the built-in <b>dam,</b> so you can change the model and hear at once what each line does.</p>
+<div class="run" data-t="3203"></div><p class="cap">The algorithm of <b>dam,</b> line by line. (New in this edition.)</p>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion</h2>
+<p>As a quick summary of the work needed for adding our opcodes, we’ve seen that first we had to create two new functions—one for the opcode initialization and one for the run-time code. We have chosen to place those functions in a separate source file—<em>dam.c,</em> although we could have put them into an existing one. Then, we had to edit the <em>entry.c</em> file in order to let Csound know the presence of our routines. Using our compilation environment, we added the new file to the list of currently included source code, then recompiled the program with all those changes and created a new version of Csound with the new functionality of our <b>dam</b> and <b>impulse</b> opcodes.</p>
+<h3>References</h3><div class="refs"><p>Embree, P. M. 1995. <em>C Algorithms for Real-time DSP.</em> Englewood Cliffs: Prentice Hall.</p><p>Kernighan, B., and D. Ritchie. 1988. <em>The C Programming Language.</em> 2nd ed. Englewood Cliffs: Prentice Hall.</p><p>Moore, R. F. 1990. <em>Elements of Computer Music.</em> New York: Prentice Hall.</p><p>Press, W., B. Flannery, S. Tevkolsky, and W. Vetterling. 1993. <em>Numerical Recipes in C.</em> 2nd ed. Cambridge, England: Cambridge University Press.</p></div>
+<p>Marc Resibois</p><p style="color:var(--soft)">Chapter 32 of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch32-csds.js"></script>
+<script src="ch32-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#book">All chapters</a>'+[['intro','Creating an Executable'],['impulse','Impulse'],['model','Dam: the Model'],['code','Dam: the Code'],['using','Using Dam'],['conclusion','Conclusion']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch32-style')==='modern'?'modern':'classic';
+const key=t=>`ch32-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch32-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='3201')$('#hero-play').textContent=s==='Play'?'Strike the impulse':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='3201'?stop():play('3201');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='3201')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
