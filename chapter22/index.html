@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Delay Lines and Their Applications</title>
+<meta name="claude:search" content="Chapter 22 of The Csound Book, by Russell Pinkston, as an interactive page: slapback echo, delay-line vibrato, flanging, pitch shifting and harmonizing, as playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Using Csound to Understand Delay Lines and Their Applications</h1>
+<p>Chapter 22 of <i>The Csound Book</i><br>Russell Pinkston</p>
+<p>Echoes, vibrato, a stereo flanger, a pitch shifter and a harmonizer, all of them made from delay lines. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="2208" id="hero-play">Play the harmonizer</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}@media print{figure[data-d="2204"] svg,figure[data-d="2205"] svg{max-height:430px!important}}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#global,#vibrato,#flanging,#shift,#harmonizer{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>A delay line is a simple mechanism that records an input signal, stores it temporarily and then plays it back again. In its most trivial application, it can be used to produce simple “slapback echo” effects. But in truth, a simple delay line is the basis for a wide variety of synthesis and signal processing algorithms, some of which are highly sophisticated. Examples include reverberation, phasing, flanging, chorus, pitch-shifting and harmonization, not to mention all types of digital filtering. Delay lines are also central to some of the most advanced synthesis techniques, such as physical modeling. Indeed, it can be argued that the delay line is the single most important basic function in audio signal processing.</p>
+<p>To understand how a digital delay line works, let us look at something comparable in the analog studio. An effect called <em>tape echo</em> can be created by simultaneously monitoring both the record and playback heads of a standard reel-to-reel tape deck while recording. We hear a sound as it is being recorded on tape, then a short time later as it is played back. The delay time is a function of the tape speed and the physical distance between the record and playback heads on the tape recorder. Since we can’t change the distance between the heads, the only way we can affect the delay time is by changing the speed of the tape: the slower the tape goes by the heads, the longer the delay before we hear the echo and vice versa. If we don’t want to waste a lot of good tape, we can use a short tape loop. In theory, it just needs to be longer than the distance between the record and playback heads, but in practice, of course, it has to be long enough to fit over the tape transport mechanism.</p>
+<p>A digital delay line is, in effect, a model of a classic analog tape recorder with a tape loop. Instead of recording the analog waveform on a moving strip of magnetic tape, however, the digital waveform is stored sample-by-sample in memory, in what is referred to as a “circular buffer.” The buffer isn’t actually circular, of course, but it functions like the loop of tape in our analog delay system, which is recorded over and over again as it continually circles through the transport mechanism and passes by the record and playback heads. In a circular buffer, however, the memory doesn’t move—the “heads” do.</p>
+<p>Essentially, we record (write data) into a buffer starting at the beginning and continuing until the end of the buffer is reached, after which we “circle back” and start recording at the beginning again, erasing what was stored there previously. Meanwhile, we keep playing back (reading data) some distance behind where we are recording. Both the record and playback points keep moving in the same direction, continually “chasing” one another and “wrapping around” when they reach the end of the buffer.</p>
+<p>As in the analog tape echo system, the length of the delay in a digital system is a function of the distance (i.e., the number of samples) between the record and playback points and the speed at which we are recording (the sample rate). But unlike our analog model, in a digital delay system the distance between the record and playback points is not necessarily fixed. It can vary anywhere from a single sample to the full length of the buffer. Moreover, in some delay lines, the distance can be varied dynamically, with interesting results. Finally, there can be multiple output (playback) points in a single delay line, referred to as “taps,” each of which may be moving independently in relation to the input (record) point.</p>
+<p>Csound provides the following basic digital delay lines:</p>
+<pre>ar     delay1   asig[, iskip]
+ar     delay    asig, idlt[, iskip]
+ar     vdelay   asig, adlt, imaxdlt[, iskip]</pre>
+<p>The first of these opcodes, <b>delay1</b>, is a fixed, one sample, delay that is intended for use in constructing FIR filters. The other two opcodes, however, are standard delay lines with a single output tap that allows the delay time to be specified in seconds: <b>delay</b> has a fixed delay time <em>idlt,</em> while <b>vdelay</b> has a variable delay time <em>adlt,</em> which can range from 1/sr seconds (1 sample period) to <em>imaxdlt</em> seconds.</p>
+<p>There is one difference to watch for. <b>delay</b> takes its time in seconds, but <b>vdelay</b> takes both of its times in <em>milliseconds.</em></p>
+<p>Figures 22.1 and 22.2 show an example of a simple instrument that generates a stereo slapback echo from a plucked string sound using the Csound <b>delay</b> opcode.</p>
+<figure data-d="2201"><figcaption><b>Figure 22.1.</b> Block diagram of <em>instr 2201,</em> a stereo slap-back echo instrument.</figcaption></figure>
+<div class="run" data-t="2201"></div><p class="cap"><b>Figure 22.2.</b> Orchestra and score code for <em>instr 2201,</em> stereo slap-back echo of a plucked string.</p>
+<p>In order to demonstrate the basic idea as clearly as possible this instrument was deliberately kept simple. It works fine and produces the expected results. The design, however, has a number of problems or “inelegancies” that may not be immediately apparent. The first problem is that we have tied our “sound” to a particular “effect.” We might not always want echoes on our plucked string and we might want to use our echo unit on some other sounds.</p>
+<p>Aside from limiting our creative options, however, this approach makes our lives much more difficult in terms of the score, because the instrument will always need to execute long enough to produce not only the <b>pluck</b>, but also both <em>echoes.</em> Consequently, the <em>p3</em> duration setting of the note statements will not correspond to the musical note durations, as usual and things might get pretty complicated if we used a variable tempo statement, because the delay times are in seconds, not beats.</p>
+<p>Also, we are wasting memory, because each <b>delay</b> opcode allocates its own internal buffer at initialization time (<em>i-time</em>). The size of each buffer is determined by the delay time in seconds, specified in the score as <em>p6</em> and <em>p7,</em> respectively. Hence, with a sample rate of 44100, the buffer of the first <b>delay</b> opcode would be .3 * 44100 = 13230 samples long and the second .4 * 44100 = 17640 samples long. Admittedly, that isn’t very much memory these days. But what if we want to play a big chord, or a long passage of very fast notes, whose echoes would overlap? Every time Csound needs to allocate a new instance of our instrument to make a note, it will also need to allocate a new pair of delay buffers. The approach shown in figure 22.3 is both more flexible and more efficient, even though it may look a bit more complicated.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one in the printed book. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound.</p><p>The figures keep the numbers they have in <i>The Csound Book</i>. Each pair of <code>.orc</code> and <code>.sco</code> files is now one <code>.csd</code> file. The header sets <code>0dbfs = 1</code>, so an amplitude of 10000 has become 0.3, and a mono instrument ends with <code>outall</code>, which sends its signal to both speakers. <a href="https://csound-tutorials.netlify.app/chapter1/#zerodbfs">Chapter 1</a> explains why. </p>
+</div></section>
+<section id="global"><div class="w"><h2>Global Stereo Echo Notes</h2>
+<div class="run" data-t="2202"></div><p class="cap"><b>Figure 22.3.</b> Orchestra and score code for <em>instr 2202</em> and <em>2203,</em> a combination of a dry plucked string instrument (<em>2202</em>) with a “global” effect instrument (<em>2203</em>).</p>
+<p>This example plays the same melody as before, with a simple harmony added. This requires that the note amplitudes in the score be reduced somewhat, to avoid samples out of range. Instrument 2202 is basically the same as instrument 2201, but without the delay lines (see figure 22.3). It now just produces a “dry” (un-echoed) pluck, which is sent directly to both output channels via <b>outs</b>. It also adds its signal into the variable <em>gasend,</em> however, which functions like an “effects send” on a traditional mixing console. The <em>ga</em> prefix indicates that it is a <em>global</em> audio-rate variable—accessible anywhere in the orchestra.</p>
+<p>The <b>delay</b> opcodes are now placed in a separate, <em>higher numbered</em> instrument (<em>2203</em>) that receives input from the global variable <em>gasend.</em> Only one instance of this instrument is required. It serves as an effects unit that may be used by the whole orchestra and hence must be turned on for the entire duration of the passage it is processing, plus the longest delay time.</p>
+<p>The <em>gasend</em> variable is initialized in <em>instr 2202</em> and must be cleared after it is used by <em>instr 2203.</em> Otherwise, the samples being added by all copies of <em>instr 2202</em> would simply accumulate indefinitely. The basic concept is that we are “mixing” the outputs of multiple instruments together and “sending” them to a single “effects unit.” Hence, the sending instruments <em>add</em> to the global variable, while the receiving instrument uses the sum for input and then zeros the global variable.</p>
+<h3>Using Csound Global Variables</h3>
+<p>Csound executes the instruments in the orchestra in ascending order. Consequently, an instrument that is receiving input from a global variable should have a higher instrument number than any instruments that are producing output for that variable. Otherwise the input received by the processing instrument will be delayed one k-period.</p>
+<p>If multiple instruments (or copies of a single instrument) are using the same global variable for output, they must add (mix) into the variable (i.e., with an assignment statement such as <em>gavar</em> = <em>gavar</em> + <em>avar</em>) so as to preserve the current contents. Note that in order to avoid a syntax error from such a statement when the orchestra is compiled, the global variable must already have been defined previously, either in the same instrument or in an another instrument somewhere higher in the orchestra. Typically, the first instrument that will use the global variable for output will contain a statement such as <em>gavar</em> <b>init</b> <em>0.</em></p>
+<p>One approach to using multiple global variables as effects sends is to put all of them in a single instrument at the top of the orchestra and make sure that that instrument is turned on (playing) for the entire score. The function of such an instrument is to first define all the global variables before any other instruments attempt to reference them and then to zero them on every sample, either <em>before any</em> or <em>after all</em> other instruments have used them. Consequently, it must have either the lowest or the highest instrument number in the orchestra. The advantage of this method is that none of the other instruments using these variables have to worry about defining and/or clearing them, which keeps the orchestra code cleaner and helps to avoid syntax errors.</p>
+</div></section>
+<section id="vibrato"><div class="w"><h2>Using Variable Delay Lines</h2>
+<p>The most common use for a variable delay line is to produce a temporary pitch change in an audio signal. It is common knowledge that if a sound is recorded at one speed and played back at a different speed, it produces a proportional change in pitch and an inversely proportional change in duration. Similarly, in a digital delay line, if the record and playback points keep moving through the circular buffer at the same rate, we hear a fixed delay time without any change in pitch. If they move at different speeds, however, both the delay time and the perceived pitch of the output will vary.</p>
+<p>In the Csound delay opcodes, the record point always moves at the same speed (the sample rate), but the speed of the playback point can vary. If the playback point is moving more rapidly than the record point, the delay time will gradually shorten and the pitch will be raised. Conversely, if the playback point is moving more slowly than the record point, the delay time will gradually lengthen and the pitch will be lowered. Obviously, if two points are moving at different constant speeds around a circle, one point will eventually overtake the other, so a pitch change in any one direction can only be temporary. Hence, a common practice with a variable delay line is to apply a low frequency oscillator (LFO) to the delay time parameter, which causes a periodic fluctuation in the delay time and, indirectly, the pitch. As the delay time increases, the playback point is moving more slowly than the record point and the pitch drops; as the delay time decreases, the playback point is moving more rapidly than the record point and the pitch rises.</p>
+<p>The waveshape used for the LFO is typically a sine, which results in a smooth “vibrato” effect. The greater the amplitude of the LFO (amount of change in the delay), the greater the depth of the vibrato. The delay time is never allowed to reach zero or exceed the buffer length, so the record and playback points will never actually meet, but the distance between them (and hence, the speed of the playback pointer) is continually changing (see figures 22.4 and 22.5).</p>
+<figure data-d="2204"><figcaption><b>Figure 22.4.</b> Block diagram of <em>instr 2204,</em> a variable delay vibrato instrument.</figcaption></figure>
+<div class="run" data-t="2204"></div><p class="cap"><b>Figure 22.5.</b> Orchestra and score code for <em>instr 2204,</em> a variable delay-line vibrato instrument.</p>
+<h3>Delay-Line Vibrato Notes</h3>
+<p>Once again, this example is deliberately kept simple, in order to demonstrate both the basic technique and the gross effect. A single instrument contains both the sound generator and the effect, which is not ideal, as has been discussed. Moreover, this is not clearly the best way to generate a vibrato in a synthesized wave, but the variable delay method will work with any input signal, including recorded sounds. To get a perceptible vibrato with a single delay line, the maximum delay time has to be moderately long and the amount of variation (LFO amplitude) fairly large.</p>
+</div></section>
+<section id="flanging"><div class="w"><h2>Flanging</h2>
+<p>The same basic algorithm used in the previous instrument can also be used to create a well-known effect called <em>flanging.</em> The term derives from the practice of playing the same recording from two tape decks simultaneously and alternately applying pressure to the flange of one or the other machine’s supply reels. This causes a slight, temporary slowing of the tape speed of the affected machine, which slightly lowers the pitch of the recording. When the detuned signal from that deck is combined with that of the other deck, the result is a distinctive “wooshing” sound that sweeps up and down throughout the frequency spectrum, caused by frequency cancellations and reinforcements between the two signals.</p>
+<p>The effect can be simulated digitally by combining the original sound with a copy sent through a delay line with a varying delay time. The delay time must be short (on the order of a few milliseconds) and vary at a relatively slow rate of speed and the delayed signal must be combined with the original in order to create the flange effect. The effect can be accentuated by incorporating a feedback loop into the delay line, but it is a wise precaution to use a <b>balance</b> opcode to make sure that the feedback stays in control. In the following example, we will use a single delay line that has two variable taps, each of which is controlled by a separate LFO. The output of one tap is sent to the left speaker, the other to the right.</p>
+<p>The following Csound delay opcodes must be used if multiple taps from the same delay buffer are needed:</p>
+<pre>ar     delayr    idlt[, iskip]
+ar     deltap    kdlt
+ar     deltapi   xdlt
+       delayw    asig</pre>
+<p>These are the most flexible Csound delay opcodes, but they are a bit more complicated to use. The <b>delayr</b> and <b>delayw</b> opcodes must be used together in order to establish the delay line and write a signal into it. The <b>delayr</b> opcode, which allocates a delay buffer <em>idlt</em> seconds long, must come first. After the <b>delayr</b>, any number of <b>deltap</b> or <b>deltapi</b> opcodes may be used, followed by the <b>delayw</b> opcode, which actually writes data into the buffer. The <b>deltapi</b> opcode is simply the interpolating version of <b>deltap</b>. It is slightly less efficient, but it produces a significantly better sound when the delay time is varying. Figure 22.6 shows a global stereo flanger effect instrument and figure 22.7 shows the corresponding Csound code.</p>
+<figure data-d="2205"><figcaption><b>Figure 22.6.</b> Block diagram of <em>instr 2205</em> and <em>2206,</em> a soundin instrument (<em>2205</em>) with a global output to a stereo flanger instrument (<em>2206</em>).</figcaption></figure>
+<div class="run" data-t="2205"></div><p class="cap"><b>Figure 22.7.</b> Orchestra and score code for <em>instr 2205</em> and <em>2206,</em> a dry soundin instrument (<em>2205</em>) with global sends to a stereo flanger instrument (<em>2206</em>).</p>
+<h3>Flanging Notes</h3>
+<p>In this example (see figure 22.7), <em>instr 2205</em> uses basically the same method as <em>instr 2202</em> to send its signal to the effects instrument: it initializes the global variable <em>gasend</em> to zero at i-time, then mixes a portion of the signal from the <b>soundin</b> opcode into <em>gasend</em> on every sample. The only addition is the variables <em>imain</em> and <em>isend,</em> which are used to control the proportion of the signal sent directly to the outputs and/or to the effects unit, respectively. Once again, the effects instrument (<em>instr 2206</em>) must zero the global variable (<em>gasend</em>) after it has been used as an input.</p>
+<p>In <em>instr 2206,</em> a single delay circuit is established by the <b>delayr</b>/<b>delayw</b> pair, which allocates a buffer large enough for a delay of <em>imaxdel</em> seconds. The output of <b>delayr</b> (<em>afixed</em>) is not used, but a result variable is required nonetheless.</p>
+<p>The <b>deltapi</b> opcodes are used to provide two variable taps, whose delay times are controlled by two <b>oscili</b> opcodes. The <b>oscili</b> opcodes both use Hamming window functions, whose values range from 0–1. They have different frequencies and amplitudes (peak delay times), producing two completely independent variable delay taps. The “depth” of the flange produced by each <b>deltapi</b> is determined by the values of <em>p8</em> and <em>p9</em> from the score, which must have values between 0–1, since they will be multiplied by <em>imaxdel</em> to determine the actual peak delay time for each tap, which cannot be longer than the size of the buffer.</p>
+<p>The outputs of the <b>deltapi</b> opcodes are first sent to separate output channels (which produces a simulated stereo effect from a mono input signal), then summed and fed back into the delay line. The feedback accentuates the flange effect, but it must be controlled carefully. The variable <em>ifeed</em> attenuates the summed signal before it is added back into the delay input, which provides one means of limiting gain. It is wise, however, to use a <b>balance</b> opcode as well, which ensures that the feedback will not become uncontrolled.</p>
+<p>Whenever audio feedback (or “recursion”) is used in Csound, <em>ksmps</em> must always be smaller than the feedback interval. In this example, <b>kr</b> is set equal to <b>sr</b>, so a feedback interval as small as a single sample can be implemented.</p>
+<p>The maximum delay time in this example is short (.005 seconds) and the taps set to .8 and .9 of <em>imaxdel,</em> yielding peak delays of .004 and .0045, respectively. These short delay times result in slight detunings, which are appropriate for flanging. Longer delay times cause proportionally larger amounts of pitch shift, which can also be an interesting effect. If the pitch shifting becomes too great, however, it results in an audible vibrato and the distinctive sound of flanging is lost.</p>
+<p>The minimum delay time for the Csound <b>deltapi</b> opcode is one k-period. Here, the opcodes are given minimum delay values of .001 and .0005, respectively. The times are staggered slightly to avoid the resonant peak that would occur when both times are initially the same and then summed and fed back into the delay network.</p>
+</div></section>
+<section id="shift"><div class="w"><h2>Continuous Pitch Shifting</h2>
+<p>In both of the previous examples, the delay times were varied periodically, with the result that the playback point was sometimes moving faster than the record point and sometimes moving slower, but the points were never allowed to meet. This produced a “vibrato” effect, with the pitch sometimes higher and sometimes lower and constantly fluctuating. To produce a continuous pitch shift using a delay line, the playback point must consistently move at a different rate from the record point, which will eventually result in the two points meeting somewhere as they move around the circular buffer. When that happens, the delay instantly changes from the maximum to the minimum, or <em>vice-versa,</em> which causes an audible click or pop.</p>
+<p>To solve this problem, we can use two delay taps one-half of a buffer-length apart and crossfade back and forth between them, so that we are never listening to a tap at the moment when it meets and crosses the record point. This is the basic method used by some commercial pitch shifters.</p>
+<figure><svg viewBox="0 0 560 225" width="560" role="img" aria-label="Two delay taps that take turns" class="th"><rect x="70" y="20" width="460" height="80" fill="none" stroke="var(--line)"/><rect x="70" y="130" width="460" height="60" fill="none" stroke="var(--line)"/><path class="sig" d="M70.0 20.0L300.0 100.0"/><path class="sig" d="M300.0 20.0L530.0 100.0"/><path class="ax" d="M70.0 60.0L185.0 100.0"/><path class="ax" d="M185.0 20.0L415.0 100.0"/><path class="ax" d="M415.0 20.0L530.0 60.0"/><path class="sig" d="M70.0 190.0L72.3 188.8L74.6 187.6L76.9 186.4L79.2 185.2L81.5 184.0L83.8 182.8L86.1 181.6L88.4 180.4L90.7 179.2L93.0 178.0L95.3 176.8L97.6 175.6L99.9 174.4L102.2 173.2L104.5 172.0L106.8 170.8L109.1 169.6L111.4 168.4L113.7 167.2L116.0 166.0L118.3 164.8L120.6 163.6L122.9 162.4L125.2 161.2L127.5 160.0L129.8 158.8L132.1 157.6L134.4 156.4L136.7 155.2L139.0 154.0L141.3 152.8L143.6 151.6L145.9 150.4L148.2 149.2L150.5 148.0L152.8 146.8L155.1 145.6L157.4 144.4L159.7 143.2L162.0 142.0L164.3 140.8L166.6 139.6L168.9 138.4L171.2 137.2L173.5 136.0L175.8 134.8L178.1 133.6L180.4 132.4L182.7 131.2L185.0 130.0L187.3 131.2L189.6 132.4L191.9 133.6L194.2 134.8L196.5 136.0L198.8 137.2L201.1 138.4L203.4 139.6L205.7 140.8L208.0 142.0L210.3 143.2L212.6 144.4L214.9 145.6L217.2 146.8L219.5 148.0L221.8 149.2L224.1 150.4L226.4 151.6L228.7 152.8L231.0 154.0L233.3 155.2L235.6 156.4L237.9 157.6L240.2 158.8L242.5 160.0L244.8 161.2L247.1 162.4L249.4 163.6L251.7 164.8L254.0 166.0L256.3 167.2L258.6 168.4L260.9 169.6L263.2 170.8L265.5 172.0L267.8 173.2L270.1 174.4L272.4 175.6L274.7 176.8L277.0 178.0L279.3 179.2L281.6 180.4L283.9 181.6L286.2 182.8L288.5 184.0L290.8 185.2L293.1 186.4L295.4 187.6L297.7 188.8L300.0 190.0L302.3 188.8L304.6 187.6L306.9 186.4L309.2 185.2L311.5 184.0L313.8 182.8L316.1 181.6L318.4 180.4L320.7 179.2L323.0 178.0L325.3 176.8L327.6 175.6L329.9 174.4L332.2 173.2L334.5 172.0L336.8 170.8L339.1 169.6L341.4 168.4L343.7 167.2L346.0 166.0L348.3 164.8L350.6 163.6L352.9 162.4L355.2 161.2L357.5 160.0L359.8 158.8L362.1 157.6L364.4 156.4L366.7 155.2L369.0 154.0L371.3 152.8L373.6 151.6L375.9 150.4L378.2 149.2L380.5 148.0L382.8 146.8L385.1 145.6L387.4 144.4L389.7 143.2L392.0 142.0L394.3 140.8L396.6 139.6L398.9 138.4L401.2 137.2L403.5 136.0L405.8 134.8L408.1 133.6L410.4 132.4L412.7 131.2L415.0 130.0L417.3 131.2L419.6 132.4L421.9 133.6L424.2 134.8L426.5 136.0L428.8 137.2L431.1 138.4L433.4 139.6L435.7 140.8L438.0 142.0L440.3 143.2L442.6 144.4L444.9 145.6L447.2 146.8L449.5 148.0L451.8 149.2L454.1 150.4L456.4 151.6L458.7 152.8L461.0 154.0L463.3 155.2L465.6 156.4L467.9 157.6L470.2 158.8L472.5 160.0L474.8 161.2L477.1 162.4L479.4 163.6L481.7 164.8L484.0 166.0L486.3 167.2L488.6 168.4L490.9 169.6L493.2 170.8L495.5 172.0L497.8 173.2L500.1 174.4L502.4 175.6L504.7 176.8L507.0 178.0L509.3 179.2L511.6 180.4L513.9 181.6L516.2 182.8L518.5 184.0L520.8 185.2L523.1 186.4L525.4 187.6L527.7 188.8L530.0 190.0"/><path class="ax" d="M70.0 130.0L72.3 131.2L74.6 132.4L76.9 133.6L79.2 134.8L81.5 136.0L83.8 137.2L86.1 138.4L88.4 139.6L90.7 140.8L93.0 142.0L95.3 143.2L97.6 144.4L99.9 145.6L102.2 146.8L104.5 148.0L106.8 149.2L109.1 150.4L111.4 151.6L113.7 152.8L116.0 154.0L118.3 155.2L120.6 156.4L122.9 157.6L125.2 158.8L127.5 160.0L129.8 161.2L132.1 162.4L134.4 163.6L136.7 164.8L139.0 166.0L141.3 167.2L143.6 168.4L145.9 169.6L148.2 170.8L150.5 172.0L152.8 173.2L155.1 174.4L157.4 175.6L159.7 176.8L162.0 178.0L164.3 179.2L166.6 180.4L168.9 181.6L171.2 182.8L173.5 184.0L175.8 185.2L178.1 186.4L180.4 187.6L182.7 188.8L185.0 190.0L187.3 188.8L189.6 187.6L191.9 186.4L194.2 185.2L196.5 184.0L198.8 182.8L201.1 181.6L203.4 180.4L205.7 179.2L208.0 178.0L210.3 176.8L212.6 175.6L214.9 174.4L217.2 173.2L219.5 172.0L221.8 170.8L224.1 169.6L226.4 168.4L228.7 167.2L231.0 166.0L233.3 164.8L235.6 163.6L237.9 162.4L240.2 161.2L242.5 160.0L244.8 158.8L247.1 157.6L249.4 156.4L251.7 155.2L254.0 154.0L256.3 152.8L258.6 151.6L260.9 150.4L263.2 149.2L265.5 148.0L267.8 146.8L270.1 145.6L272.4 144.4L274.7 143.2L277.0 142.0L279.3 140.8L281.6 139.6L283.9 138.4L286.2 137.2L288.5 136.0L290.8 134.8L293.1 133.6L295.4 132.4L297.7 131.2L300.0 130.0L302.3 131.2L304.6 132.4L306.9 133.6L309.2 134.8L311.5 136.0L313.8 137.2L316.1 138.4L318.4 139.6L320.7 140.8L323.0 142.0L325.3 143.2L327.6 144.4L329.9 145.6L332.2 146.8L334.5 148.0L336.8 149.2L339.1 150.4L341.4 151.6L343.7 152.8L346.0 154.0L348.3 155.2L350.6 156.4L352.9 157.6L355.2 158.8L357.5 160.0L359.8 161.2L362.1 162.4L364.4 163.6L366.7 164.8L369.0 166.0L371.3 167.2L373.6 168.4L375.9 169.6L378.2 170.8L380.5 172.0L382.8 173.2L385.1 174.4L387.4 175.6L389.7 176.8L392.0 178.0L394.3 179.2L396.6 180.4L398.9 181.6L401.2 182.8L403.5 184.0L405.8 185.2L408.1 186.4L410.4 187.6L412.7 188.8L415.0 190.0L417.3 188.8L419.6 187.6L421.9 186.4L424.2 185.2L426.5 184.0L428.8 182.8L431.1 181.6L433.4 180.4L435.7 179.2L438.0 178.0L440.3 176.8L442.6 175.6L444.9 174.4L447.2 173.2L449.5 172.0L451.8 170.8L454.1 169.6L456.4 168.4L458.7 167.2L461.0 166.0L463.3 164.8L465.6 163.6L467.9 162.4L470.2 161.2L472.5 160.0L474.8 158.8L477.1 157.6L479.4 156.4L481.7 155.2L484.0 154.0L486.3 152.8L488.6 151.6L490.9 150.4L493.2 149.2L495.5 148.0L497.8 146.8L500.1 145.6L502.4 144.4L504.7 143.2L507.0 142.0L509.3 140.8L511.6 139.6L513.9 138.4L516.2 137.2L518.5 136.0L520.8 134.8L523.1 133.6L525.4 132.4L527.7 131.2L530.0 130.0"/><text x="64.0" y="30.0" text-anchor="end" class="sm">longest</text><text x="64.0" y="100.0" text-anchor="end" class="sm">0</text><text x="64.0" y="140.0" text-anchor="end" class="sm">1</text><text x="64.0" y="190.0" text-anchor="end" class="sm">0</text><text x="70.0" y="14.0" text-anchor="start" class="sm">delay time</text><text x="70.0" y="124.0" text-anchor="start" class="sm">loudness</text><text x="530.0" y="212.0" text-anchor="end" class="sm">time</text></svg><figcaption>How the pitch shifter hides its clicks. One tap is blue and the other is black. Each delay time jumps back to its longest value just when that tap is silent and the other one is at its loudest. (New in this edition.)</figcaption></figure>
+<p>The amount of pitch shift produced by a variable delay line depends on the rate at which the delay time is changing. The more rapid the rate of change, the greater the interval of shift. If the delay time is shortening, the pitch will be shifted up; if it is lengthening, the pitch will be shifted down. The exact amount of shift is determined by the ratio of the speed of the playback point to that of the record point. The Csound <b>deltapi</b> opcode, however, does not allow us to specify the speed of the playback point directly; we can only affect it indirectly by changing the delay time dynamically. This is a bit awkward and counter-intuitive, so a brief explanation may be useful.</p>
+<p>For a moment let us think of the delay buffer as a short wavetable. If the table contains <em>D</em> seconds of sound, then it should take exactly <em>D</em> seconds to play back that sound if we don’t plan to change the pitch. If the table were being used as the stored function for a Csound <b>oscil</b> opcode, which assumes its function contains one cycle of a fundamental, we would need to use a frequency input of 1/<em>D</em> cycles per second (Hz) in order to play back the sound exactly once in <em>D</em> seconds and reproduce the original pitch.</p>
+<p>To shift up by an octave, we would simply double the frequency to 2/<em>D</em> Hz; to shift down an octave, we would halve the basic frequency (.5/<em>D</em> Hz). In fact, we could get any relative pitch we wanted by simply taking the ratio of the desired frequency to the original frequency and multiplying it by 1/<em>D</em>, where <em>D</em> is the original duration of the sound. So, we can define a simple formula for pitch shifting a recorded sound by “resampling” with an <b>oscil:</b></p>
+<div class="eq"><math display="block"><mrow><mi>oscil</mi><mspace width=".17em"/><mspace width=".17em"/><mi>cps</mi><mo>=</mo><mfrac><mrow><mi>newhz</mi></mrow><mrow><mi>oldhz</mi></mrow></mfrac><mo>*</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>D</mi></mrow></mfrac></mrow></math><span>(22.1)</span></div>
+<p>In effect, gradually changing the delay time of a <b>deltap</b> opcode from the maximum delay time to zero is the same thing as moving the playback point all the way through (completing one cycle of) a wavetable, relative to the record point. So we can think about the rate of change in delay time (and the resulting pitch shift) in terms of cycles per second, just as we did with <b>oscil</b>—each time we sweep the delay time from the maximum to zero (or <em>vice versa</em>), we are completing a single “cycle.”</p>
+<p>But in a delay line, of course, the playback point is already moving at a rate of 1/<em>D</em>th of the buffer per second, even when there is no pitch shift and the delay time is constant. Consequently, anything we do to alter the pitch by dynamically changing the delay time is simply being added to that basic rate. So we can use almost the same formula for pitch shifting with <b>deltap</b> that we used with <b>oscil</b>; but we need to subtract out the rate at which the playback point is already moving for untransposed playback, which is 1/<em>D</em>, hence:</p>
+<div class="eq"><math display="block"><mrow><mi>xdlt</mi><mo>=</mo><mo stretchy="true">(</mo><mfrac><mrow><mi>newhz</mi></mrow><mrow><mi>oldhz</mi></mrow></mfrac><mo>*</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>D</mi></mrow></mfrac><mo stretchy="true">)</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>D</mi></mrow></mfrac></mrow></math><span>(22.2)</span></div>
+<p>or</p>
+<div class="eq"><math display="block"><mrow><mi>xdlt</mi><mo>=</mo><mo stretchy="false">(</mo><mi>newhz</mi><mo>/</mo><mi>oldhz</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>/</mo><mi>D</mi></mrow></math><span>(22.3)</span></div>
+<p>Consequently, if <em>newhz</em> = <em>oldhz,</em> then (<em>newhz/oldhz</em>−1)/<em>D</em> is zero, which produces no pitch shift. If <em>newhz/oldhz</em> = 2, then <em>xdlt</em> is 1/<em>D</em>, which when added internally to the <b>deltap</b> basic rate (1/<em>D</em>), results in a playback speed of 2/<em>D</em>, producing an octave pitch shift up. Similarly, if <em>newhz</em>/<em>oldhz</em> = .5, then <em>xdlt</em> equals −.5/<em>duration,</em> which when added internally to the basic rate, results in a playback speed of +.5/<em>duration,</em> which causes an octave drop in pitch.</p>
+<p>Figure 22.8 shows a simple example of a continuous pitch shifter that allows the user to specify the amount of shift in semitones.</p>
+<div class="run" data-t="2207"></div><p class="cap"><b>Figure 22.8.</b> Orchestra and score code for <em>instr 2207,</em> a continuous pitch-shift instrument.</p>
+<h3>Pitch-Shift Notes</h3>
+<p>The ratio for pitch shifting is calculated by converting the number of semitones specified in <em>p6</em> to a fraction of an octave (<em>insemis</em>/12), then adding the fraction to an arbitrary base octave (8 = middle C) and comparing the CPS frequency of the resulting pitch to the frequency of the base octave (see figure 22.8).</p>
+<p>Two <b>phasor</b> opcodes are used to control the delay times and gating functions of the two <b>deltapi</b> opcodes. They are given the same input frequency, -<em>irate,</em> but one of the <b>phasor</b> opcodes has an initial phase of <em>.5.</em> This results in the two delay taps being kept precisely 1/2 buffer length apart and the two <b>tablei</b> opcodes used for gating being similarly offset by 1/2 the length of the triangle window function they both reference. The delay times are changing gradually and continually, as are the gate signals, <em>agate1</em> and <em>agate2.</em> Whenever the delay time of a particular <b>deltapi</b> opcode approaches the wraparound, between <em>0</em> and <em>idelay</em> seconds, its gate function is approaching zero; when it approaches the midpoint—<em>idelay</em>/2, its gate function is approaching 1. The outputs of the two taps are summed, so that we are always listening to both of them, but we never hear the click of the wraparound.</p>
+<p>The frequency argument to the <b>phasor</b> opcodes is negated, which causes their outputs to ramp down from 1 to 0 (shortening the delay times and raising the pitch) when <em>irate</em> is positive, but ramp up from 0 to 1 (lengthening the delay times and lowering the pitch) when <em>irate</em> is negative.</p>
+<p>This pitch shifting algorithm will work regardless of the length of the delay <em>(p5).</em> The longer the delay line, however, the more of an audible delay there is in the output. On the other hand, the shorter the delay line, the more rapid the gating between the two taps, which can cause audible aliasing with large transposition values and/or short delay times. The gating length of the delay for this example was chosen to be <em>.1 seconds,</em> which is a reasonable compromise.</p>
+<p>This example does not use a separate “effects” unit that receives input from a global variable, which is generally to be preferred, because the score plays a four-note chord from a single <b>soundin</b> file and a separate delay network is required for each transposed pitch in the chord.</p>
+</div></section>
+<section id="harmonizer"><div class="w"><h2>Harmonizer Instrument</h2>
+<p>The final example is an extension of the previous instrument, with the addition of an LFO and a feedback loop, which produces the distinctive interval cycling that is the hallmark of commercial harmonizers. In the example shown in figure 22.9, the harmonizer is placed in an effects instrument and it receives input from the global variable <em>gasend.</em></p>
+<div class="run" data-t="2208"></div><p class="cap"><b>Figure 22.9.</b> Orchestra and score code for <em>instr 2208</em> and <em>2209,</em> a soundin instrument (2208) with sends to a global harmonizer instrument (2209) with internal LFO and feedback.</p>
+<h3>Harmonizer Notes</h3>
+<p>The addition of an LFO requires that the rate variable be changed from <em>irate</em> to <em>krate.</em> Note that if the LFO frequency (<em>ilfohz1</em>) is zero, the <b>oscili</b> opcode is skipped altogether during performance (see figure 22.9).</p>
+<p>The outputs of the two <b>deltapi</b> opcodes are fed back into the <b>delayw</b> opcode, but the only limits are the <em>igain</em> and <em>ifeed</em> variables, so it is possible for uncontrolled feedback to occur, which will result in samples out of range and clipping. A <b>balance</b> opcode could be employed, but its use would prevent the distinctive interval cycling that continues after notes in commercial harmonizers.</p>
+<p>With longer delay times, larger intervals and significant feedback, the interval cycling effect is most pronounced. With shorter delay times, smaller intervals, feedback and LFO, the harmonizer can serve as a flanger.</p>
+<p>If feedback is employed with short delays, it may be necessary to make <em>kr</em> = <em>sr,</em> as was done in the stereo flanger instrument (<em>instr 2206</em>).</p>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion</h2>
+<p>In this chapter we have explained some of the basic concepts associated with digital delay lines and demonstrated several of the most common applications for them. We have only scratched the surface of this subject, however from what has been presented, one can clearly see that digital delay lines are exceedingly flexible and powerful functions, capable of an enormous variety of subtle and complex effects and the reader is strongly encouraged to experiment further with them. A particularly useful exercise is to study a typical commercial multieffects box and try to implement some of the effects in Csound. Most of these devices include documentation on the various algorithms and with manual in hand, a good ear and a little patience, it is often not difficult to emulate them using the standard Csound opcodes.</p>
+<p>Russell Pinkston</p><p style="color:var(--soft)">Chapter 22 of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch22-csds.js"></script>
+<script src="ch22-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#book">All chapters</a>'+[['intro','Introduction'],['global','Global Echoes'],['vibrato','Variable Delay'],['flanging','Flanging'],['shift','Pitch Shifting'],['harmonizer','Harmonizer'],['conclusion','Conclusion']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const t=(x,y,s,a='start')=>`<text x="${x}" y="${y}" class="in" text-anchor="${a}">${s}</text>`;
+const fr=(x,y,w,h,l)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>`+t(x+2,y-6,l);
+const gl=(x,y,l)=>['io',x,y,'',{g:1,r:l}];
+const oi=(x,y,i,s,o={})=>['osc',x,y,'OSCILI',{i,s,w:84,...o}];
+const U=(x,y)=>['io',x,y,''];
+const D={
+2201:{v:[430,440],n:{l:['env',70,50,'LINSEG',{w:90}],c:['box',185,50,'CPSPCH',{i:['p5'],w:90}],p:['box',140,140,'PLUCK',{i:['','','0','1','0','0'],w:190}],a:['op',165,215,'×',{r:'.7'}],b:['op',305,215,'×',{r:'.5'}],d:['box',180,275,'DELAY',{i:['','p6'],w:90}],e:['box',320,275,'DELAY',{i:['','p7'],w:90}],f:['op',180,345,'+'],g:['op',320,345,'+'],u:U(180,400),v:U(320,400)},w:[['l','p',-79.2,85],['c','p',-47.5,85],'M140 155V180H60V345H170','M140 180H165V206','M165 180H305V206','M305 180H400V345H330',['a','d',-15],['b','e',-15],['d','f'],['e','g'],['f','u'],['g','v']],x:t(62,82,'(kgate)','end')+t(193,82,'(icps)')+t(132,174,'(asig)','end')+t(188,318,'(atap1)')+t(328,318,'(atap2)')},
+2204:{v:[470,400],n:{l:['env',70,130,'LINEN',{w:86}],c:['box',175,130,'CPSPCH',{i:['p5'],w:90}],o:oi(90,215,['',''],'2'),h:['op',365,30,'÷',{r:'2'}],m:['op',365,75,'×',{r:'idelfac'}],q:oi(386,150,['','ilfohz'],'1'),d:['op',300,165,'÷',{r:'2'}],s:['op',300,225,'+'],v:['box',150,300,'VDELAY',{i:['','','imaxdel'],w:180}],u:U(150,365)},w:[['h','m'],['m','q',-21],['l','o',-21,172],['c','o',21,172],['q','s','R'],['d','s'],['o','v',-60],['s','v',0,258],['v','u']],x:t(350,35,'imaxdel','end')+t(285,170,'imaxdel','end')+t(357,106,'(ilfoamp)','end')+t(62,162,'(kgate)','end')+t(183,162,'(icps)')+t(394,200,'(avarydel)')+t(102,250,'(asig)','end')+t(308,252,'(adelay)')+t(158,345,'(aout)')},
+2205:{v:[640,560],n:{s:['box',90,75,'SOUNDIN',{i:['"speech1.aiff"'],w:96}],a:['op',60,150,'×',{r:'imain'}],b:['op',150,150,'×',{r:'isend'}],u:U(60,200),g:gl(150,200,''),
+ p:['op',320,55,'×',{r:'imaxdel'}],o:oi(341,130,['','p5'],'1'),x:['op',341,190,'+',{r:'.001'}],k:['box',341,250,'DELTAPI',{w:90}],
+ q:['op',480,55,'×',{r:'imaxdel'}],r:oi(508,130,['','p6','.5'],'1',{w:100}),y:['op',508,190,'+',{r:'.0005'}],z:['box',508,250,'DELTAPI',{w:90}],
+ d:['box',253,250,'DELAYR',{i:['imaxdel'],w:72}],v:U(300,320),w:U(560,320),f:['op',420,330,'+'],h:['op',420,375,'×',{r:'ifeed'}],i:gl(270,375,''),j:['op',270,430,'+'],l:['box',310,480,'BALANCE',{w:100,i:['','']}],n:['box',310,535,'DELAYW',{w:90}]},
+ w:[['s','a',0,122],['s','b',0,122],['a','u'],['b','g'],['p','o',-21],['o','x'],['x','k'],['q','r',-33.3,92],['r','y'],['y','z'],'M341 265V290H300V313','M341 290H420V320','M508 265V290H560V313','M508 290H420','M420 339V365','M420 384V430H280',['i','j'],'M270 395H335V464',['j','l',-25],['l','n']],
+ x:fr(14,30,190,190,'instr 2205')+fr(212,30,414,524,'instr 2206')+t(304,60,'p8','end')+t(464,60,'p9','end')+t(312,82,'(ivdel1)','end')+t(472,82,'(ivdel2)','end')+t(98,108,'(asig)')+t(142,184,'(gasend)','end')+t(333,172,'(avary1)','end')+t(500,172,'(avary2)','end')+t(349,284,'(aout1)')+t(516,284,'(aout2)')+t(262,366,'(gasend)')+t(428,408,'(afeed)')+t(318,515,'(ainput)')}};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||['shifter'].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch22-style')==='modern'?'modern':'classic';
+const key=t=>`ch22-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch22-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='2208')$('#hero-play').textContent=s==='Play'?'Play the harmonizer':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='2208'?stop():play('2208');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='2208')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>

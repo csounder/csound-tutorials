@@ -33,6 +33,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 19 | [Mathematical Modeling with Csound: From Waveguides to Chaos](chapter19/) | Hans Mikelson | [PDF](downloads/Csound-Book-Chapter-19.pdf) | [Notes](chapter19/NOTES.md) |
 | 20 | [An Introduction to Signal Processing with Csound](chapter20/) | Erik Spjut | [PDF](downloads/Csound-Book-Chapter-20.pdf) | [Notes](chapter20/NOTES.md) |
 | 21 | [Understanding Csound’s Spectral Data Types](chapter21/) | Barry Vercoe | [PDF](downloads/Csound-Book-Chapter-21.pdf) | [Notes](chapter21/NOTES.md) |
+| 22 | [Using Csound to Understand Delay Lines and Their Applications](chapter22/) | Russell Pinkston | [PDF](downloads/Csound-Book-Chapter-22.pdf) | [Notes](chapter22/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
