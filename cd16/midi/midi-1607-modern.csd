@@ -77,8 +77,8 @@ endop
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   vel:i = veloc()
   morph:i = limit:i((vel - 30) / 80, 0, 1)
-  adr loscil3 1, kcps / 261.626, 11, 1, 0
-  aht loscil3 1, kcps / 261.626, 12, 1, 0
+  adr:a loscil3 1, kcps / 261.626, 11, 1, 0
+  aht:a loscil3 1, kcps / 261.626, 12, 1, 0
   fdr:f = pvsanal(adr, 1024, 128, 1024, 1)
   fht:f = pvsanal(aht, 1024, 128, 1024, 1)
   fmix:f = pvsmorph(fdr, fht, morph, morph)

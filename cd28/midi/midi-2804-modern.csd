@@ -76,7 +76,7 @@ endop
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   kgl:k = expseg:k(1, 0.4, 1, 2, 0.5, 1, 0.5)
-  avx loscil3 1, kcps * kgl, 11, 261.626, 1
+  avx:a loscil3 1, kcps * kgl, 11, 261.626, 1
   asx:a = oscili:a(1, 102 + iside * 3, 1)
   aout:a = (avx * 0.5 + avx * asx * 0.8) * iamp * 2
   xout aout

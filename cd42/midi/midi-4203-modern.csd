@@ -78,7 +78,7 @@ opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   kfl:k = expseg:k(2, 5, 0.01, 1, 0.01)
   kpt:k = (1 + kfl) * kcps / 261.626
   iol:i = (iside == 0 ? 11 : 9)
-  asn sndwarp 1, 58, kpt, 1, 0, 3000, 500, iol, 3, 0
+  asn:a sndwarp 1, 58, kpt, 1, 0, 3000, 500, iol, 3, 0
   aout:a = asn * iamp * 2
   xout aout
 endop

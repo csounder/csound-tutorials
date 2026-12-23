@@ -77,7 +77,7 @@ endop
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   kwd:k = randi:k(0.5, 0.7, 2)
   kpt:k = kcps / 261.626 * powoftwo(kwd)
-  asn sndwarp 1, 60, kpt, 1, 0, 1600 + iside * 137, 700, 8, 9, 0
+  asn:a sndwarp 1, 60, kpt, 1, 0, 1600 + iside * 137, 700, 8, 9, 0
   aout:a = asn * iamp * 2
   xout aout
 endop

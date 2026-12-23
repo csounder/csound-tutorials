@@ -74,7 +74,7 @@ endop
 
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
-  a1 loscil3 1, 261.626, 1, 261.626, 0
+  a1:a loscil3 1, 261.626, 1, 261.626, 0
   acb:a = comb(a1, 6, 0.16 + iside * 0.03)
   kbw:k = expseg:k(3000, 1, 60, 1.5, 10, 1, 10)
   af1:a = reson(acb, kcps, kbw, 2)

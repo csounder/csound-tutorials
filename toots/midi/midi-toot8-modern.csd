@@ -74,7 +74,7 @@ endop
 
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
-  aout loscil iamp, kcps, 5, 261.626, 0
+  aout:a loscil iamp, kcps, 5, 261.626, 0
   xout aout
 endop
 

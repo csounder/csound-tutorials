@@ -79,7 +79,7 @@ opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   vel:i = veloc()
   ifn:i = (vel < 50 ? 3 : (vel < 90 ? 2 : 1))
   ksl:k = linseg:k(0, 0.3, 0, 0.8, -2, 1, -2)
-  aout loscil3 iamp * 2, kcps * semitone(ksl), ifn, 261.626, 0
+  aout:a loscil3 iamp * 2, kcps * semitone(ksl), ifn, 261.626, 0
   xout aout
 endop
 

@@ -74,7 +74,7 @@ endop
 
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
-  asp loscil3 1, kcps, 5, 261.626, 1
+  asp:a loscil3 1, kcps, 5, 261.626, 1
   ess:a = butterhp(asp, 3000 * kcps / 261.626)
   ess = butterhp(ess, 3000 * kcps / 261.626)
   env:a = follow2(ess, 0.002, 0.02)

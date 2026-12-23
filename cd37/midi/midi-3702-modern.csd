@@ -74,9 +74,9 @@ endop
 
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
-  a1 loscil3 1, kcps, 1, 261.626, 0
-  a2 loscil3 0.8, kcps * 1.055, 1, 261.626, 0
-  a3 loscil3 0.8, kcps * (1.128 + iside * 0.01), 1, 261.626, 0
+  a1:a loscil3 1, kcps, 1, 261.626, 0
+  a2:a loscil3 0.8, kcps * 1.055, 1, 261.626, 0
+  a3:a loscil3 0.8, kcps * (1.128 + iside * 0.01), 1, 261.626, 0
   aout:a = (a1 + a2 + a3) * iamp
   xout aout
 endop

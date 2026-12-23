@@ -74,7 +74,7 @@ endop
 
 // the design
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
-  a1 loscil3 1, kcps, 1, 261.626, 0
+  a1:a loscil3 1, kcps, 1, 261.626, 0
   rev:a = reverb(a1, 6)
   kpl:k = linseg:k((iside == 0 ? 0.9 : 0.1), 3, (iside == 0 ? 0.1 : 0.9), 1, 0.5)
   aout:a = (a1 + rev * kpl * 0.5) * iamp * 2

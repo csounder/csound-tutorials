@@ -79,7 +79,7 @@ opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   fact:i = table:i(note % 12, 3)
   freq:i = 261.626 * fact * powoftwo(int(note / 12) - 5)
   iphs:i = 0.1 + iside * 0.13
-  gtr loscil3 1, 113, 5, 113, 0
+  gtr:a loscil3 1, 113, 5, 113, 0
   acomb:a = comb(gtr, 8, 1 / freq)
   flt:k = expseg:k(freq * 9, 2, freq * 2, 1, freq * 2)
   sig:a = butterlp(acomb, limit(flt, 50, 15000))

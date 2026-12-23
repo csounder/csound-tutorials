@@ -80,7 +80,7 @@ opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   klr:k = sin(6.2832 * kph)
   kpan:k = 0.5 + 0.5 * klr * (iside == 0 ? 1 : -1)
   kpt:k = kcps / 261.626
-  asn sndwarp 1, 60, kpt, 1, 0, 1600 + iside * 137, 700, 8, 9, 0
+  asn:a sndwarp 1, 60, kpt, 1, 0, 1600 + iside * 137, 700, 8, 9, 0
   kbd:k = 800 * powoftwo(2 * kfb)
   abp:a = butterbp(asn, kcps * 3, kbd + 200)
   arv:a = reverb(abp, 2.5)

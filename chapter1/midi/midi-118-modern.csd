@@ -77,7 +77,7 @@ endop
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   shape:k = oscil1i(0, iamp, 0.5, 6)  // the table, once, in .5 second
   slide:k = expseg:k(0.97, 0.4, 1.02, 0.4, 1, 1, 1)
-  aout loscil shape, kcps * slide, 4, 440, 0
+  aout:a loscil shape, kcps * slide, 4, 440, 0
   xout aout
 endop
 

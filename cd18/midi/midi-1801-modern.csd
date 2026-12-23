@@ -77,7 +77,7 @@ endop
 opcode Voice(iamp:i, kcps:k, icps:i, iside:i):a
   bend:k = linseg:k(0, 4, 3, 2, 0, 1, 0)
   puls:k = oscil:k(0.4, 8, 5)
-  a0 loscil3 1, kcps, 14, 261.626, 0
+  a0:a loscil3 1, kcps, 14, 261.626, 0
   a1:a = reson(a0, 220 * powoftwo(bend + iside * 0.2), 100)
   a2:a = balance(a1, a0)
   aout:a = a2 * (0.6 + puls) * iamp * 2
