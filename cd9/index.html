@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Improving the Composer’s Interface</title>
+<meta name="claude:search" content="CD-ROM Chapter 9 of The Csound Book, by Matt Ingalls: Improving the Composer’s Interface, as an interactive page with playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Improving the Composer’s Interface: Recent Developments to Csound for the Power Macintosh Computer</h1>
+<p>CD-ROM Chapter 9 of <i>The Csound Book</i><br>Matt Ingalls</p>
+<p>How three composers at Mills College made Csound a pleasure to use on the Macintosh, with CSDs from the MacCsound that followed. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="909" id="hero-play">Play the score generator</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}figure.gif img{background:#fff;padding:6px;border-radius:4px}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#the-csound-software,#early-compositions,#macintosh-csound{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>Thirty years ago, in the beginnings of computer music, realizing sound digitally was a laborious and time-consuming process. As a result, considerable research was conducted to develop computationally efficient algorithms to speed up the generation of sound on a computer. Complex and powerful programs were created for the handful of composers who had access to the various mainframe computers owned by research and educational institutions. Today, even with the abundance of commercially available software, these programs remain some of the most versatile and powerful computer music applications. (This is most probably due to clever solutions to the severe limitations of computers at the time.) Now running on personal computers, these applications have both an accessibility and processing power far greater than they had on the now obsolete mainframe machines of the 1960s. Moreover, unlike present day commercial music software, these older programs lack the user interface capabilities possible on today's personal computers. Barry Vercoe's digital sound processing program, Csound, is one of these applications.</p>
+<p>This paper will detail problems facing a composer working with Csound. By tracing through my own compositions and developments in Csound (notably the Power Macintosh version developed by Mike Berry, Dave Madole, and myself), a history of the Csound composing environment will be shown. In conclusion, I will propose further directions for Csound development from a composer's perspective. The instruction manual, <em>Csound for Power Macintosh</em>, was the companion of this paper.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the original chapter. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound. The header sets <code>0dbfs = 1,</code> so an amplitude of 10000 has become 0.3. <a href="../chapter1/">Chapter 1</a> explains why.</p>
+</div></section>
+<section id="the-csound-software"><div class="w"><h2>The Csound Software</h2>
+<p>Csound is a freely distributed application for synthesizing and manipulating digital audio. It functions as a high-level interpretive language, in which a user programs synthesis instruments in an "orchestra" file that are compiled into digital sound samples specified by note events in a "score" file. The programming is done in text, modeling its language and program flow from analog synthesizers. To initiate the sound generation, a user forms a "command line" containing all the file names and other information needed to create the sound.</p>
+<p>The history of Csound dates back to Max Mathews' general-purpose sound synthesis programs, <em>Music 3</em> and <em>Music 4</em>, developed at the Bell Telephone Laboratories in the early 1960s. In 1968, while an instructor at M.I.T., Barry Vercoe created <em>Music 360</em>, drawing from Mathews' work as well as from additions made by Godfrey Winham at Princeton University. Further improvements were made by Vercoe in 1973 with <em>Music 11</em>, the first computer music language written for a minicomputer: Digital Equipment Corporation's PDP-11. In the mid-1980s, Vercoe rewrote <em>Music 11</em> in the C programming language, entitling it "Csound." Because Csound was written in C, it could be compiled easily on various platforms and operating systems, ensuring a larger user population as well as a longer existence.</p>
+<p>For approximately ten years, Csound continued to be developed by Vercoe and others at M.I.T. New opcodes, data types, MIDI implementation, sound file analysis utilities, and hooks for potential real-time processes were all added in the early part of the nineties. In addition, John ffitch, Paris Smaragdis, Greg Sullivan, Robin Whittle, and many others contributed significant changes and additions to the source code. Presently, Csound is still evolving and exists on most known operating systems, the most common being NeXT, SGI, SUN, Linux, DOS, Windows, and Macintosh.</p>
+</div></section>
+<section id="early-compositions"><div class="w"><h2>Early Compositions with Csound</h2>
+<p>I was first exposed to Csound at the University of Texas at Austin in 1991 while learning the basics of computer music synthesis on a PC. Later that year, I began writing C programs that algorithmically generated Csound scores. In 1992, I wrote my first Csound composition, <em>Silent Cacophony</em>, a seven minute work for four-channel tape consisting of manipulated vocal sounds. I realized the entire work on a NeXT computer, which had a much faster CPU and larger hard-disk space than the IBM clones with which I was previously working. In addition, the NeXT was a multitasking environment, so it was possible to have a sound player application, a text editor, and multiple instances of Csound running simultaneously. As a result, I could edit a Csound instrument while processing a different instrument or playing a sound file. Even though the NeXT eliminated switching between applications and contained a much faster processor than the PC, most of my studio time was still spent waiting for Csound to finish rendering a file. As my patience grew shorter, I had to discover new working methods that would increase productivity and shorten computation time.</p>
+<p>The first solution was to create a Csound "mixing" instrument. With a mixing instrument, I could dynamically change the volume of a previously created sound file while simultaneously combining it with other sound files. Before creating the mixing instrument, I used the score file for my Csound instruments to completely represent all events within a piece. A problem, however, was as I added more material to a piece, I added more time to the generation of the score: progress became slower and slower. With my new mixing instrument, I could create numerous gestures in separate Csound processes, then later combine them with the mixer. In fact, with the NeXT's multitasking abilities, I could run a mix of the entire piece in the background while simultaneously creating new gestures.</p>
+<p>Another problem I encountered while working on <em>Silent Cacophony</em> was a difficulty in debugging some instruments I was creating. By using the "timout" and "reinit" unit generators, I had managed to assemble some convoluted algorithmic instruments that were as slow as they were complex. To simplify the situation, I created a C application that algorithmically generated note events to a Csound score. By using this technique, I not only simplified and increased the speed of my instruments, but I also created greater flexibility in the use of my algorithms.</p>
+<p>In fact, generating Csound scores has become my primary method of creating electronic sound. Over the years, I have created a handful of pieces using different variants of my original program. When I arrived at Mills College in the fall of 1994, I used the NeXT machine to finish two works, <em>CrusT</em>, a thirteen minute composition for clarinet and tape, and <em>Gargoyles</em>, a tape accompaniment for dance. As with my previous compositions, I used Csound and my score generator program to granularly manipulate sound files. To combine the gestures, I abandoned my Csound mixing instrument in favor of Paul Lansky's application, <em>rt</em>. Running on NeXT machines, <em>rt</em> is a text-based mixing application designed to run in real-time.</p>
+<div class="mod"><h4>Csound today</h4><p>A composer can now keep the score generator in the orchestra. This CSD follows the author’s <em>guidemo,</em> “a kind of port of the Mills Macintosh score generator.” The first instrument makes the sound, and the second one decides when each note comes and what it is.</p></div><div class="run" data-t="909"></div><p class="cap"><b>Figure 9.1.</b> A cloud of notes that thickens, spreads and thins out.</p>
+<p>Using <em>rt</em> was my first experience composing computer generated tape music in real-time, and I began to realize its potential. By eliminating the waiting time, real-time mixing gave me immediate feedback on my input, creating a greater sense of connection to the sound. I felt as if I were playing a (fairly limited) instrument, rather than listening to a performance of my composition. For the first time, my experiences as an acoustic instrumentalist and a computer music programmer had overlapped.</p>
+<p>While I was exploring real-time mixing on the NeXT, Mills acquired a <em>ProTools</em> system along with a Power Macintosh 7100/66. <em>ProTools</em> is a hardware/software mixing environment more complex than <em>rt</em>, and includes a graphic interface. With the new Motorola PPC processor, the Power Macintosh far exceeded the NeXT in speed. The new Macintosh became my machine of choice.</p>
+<p>Unfortunately, I could not simply switch my work over from the NeXT. My score generator application could only run on the NeXT. It was possible, however, to run the score generator and Csound on the NeXT then transfer all the sounds to the Macintosh for mixing in <em>ProTools</em>, but transferring files over the network was impractical due to its slow speed. In addition, I had developed a method of working that was continually alternating between mixing and running Csound, making the use of two platforms awkward.</p>
+<p>The main reason I did not want to compose with the Macintosh version of Csound, however, was my dissatisfaction with the program itself. On the Macintosh, Csound was not fully developed, often crashed, and contained many problems with the interface, some of which could not be worked around. With the Macintosh Csound version considerably outperforming the NeXT in generation times, my desire to work on the more powerful Macintosh was intense. In order to fulfill my wish, however, I first needed certain improvements to be made to the interface. This would not be an easy task, for some of my problems with the application had been present ever since Csound was first ported to a Macintosh.</p>
+</div></section>
+<section id="macintosh-csound"><div class="w"><h2>Macintosh Csound</h2>
+<p>The first version of Csound for Macintosh computers was developed by Bill Gardner from 1989 to 1992. Gardner set up a standard Macintosh interface that allowed a user to form a Csound command line by graphically selecting the required option flags and file names. Although it was functional, the port was not terribly useful for musicians, as Macintosh computers were not yet powerful enough for practical rendering of sound. In other words, they took a very long time to generate even simple instruments compared to the current UNIX and NeXT machines.</p>
+<p>There were also interface problems specific to Gardner's port. Most significantly, due to the procedural nature of the original UNIX code, the Macintosh version had to be closed after every generation of sound. Originally this was not a problem. Since there was no play feature in Csound, the user had to open another program to hear the newly created sound file anyway. With the arrival of System 7, however, composers wanted to take advantage of the multitasking environment by running Csound, a text editor, and a sound editor simultaneously. There were other problems with the port as well, stemming from differences in the way the two operating systems handled files, input, and output.</p>
+<p>In 1995, Erik Dahl released a new version of Csound for Power Macintosh which combined a PC version (Vercoe-Ffitch-Whittle) with Gardner's old Macintosh interface. With this port, he fixed bugs, added real-time output capabilities, and implemented real-time MIDI input, using the French MIDI driver, MIDIShare. Dahl added many invaluable changes that simplified or eliminated steps to process sound, including the ability to generate sound immediately upon launching, to send a new sound file automatically into a different application, and to quit after generation. These features were significant in that their focus was to improve the Csound composer's working environment.</p>
+</div></section>
+<section id="the-mills-development"><div class="w"><h2>The Mills Development</h2>
+<p>During the first part of 1996, Dave Madole downloaded Dahl's new version to Mills College for Berry, Madole, and myself to begin testing. We were all extremely excited, for with Dahl's improvements, combined with the new speed of the Power Macintosh, composing with Csound on a Macintosh was finally becoming a realistic possibility. However, there were still many changes and improvements needed before an enjoyable and productive Csound working environment was achieved. In fact, Madole had been in contact with Dahl, giving suggestions and reporting bugs we found at Mills, most of which Dahl tried to implement or fix. Later that year, however, Dahl announced that he would halt development, turning his attention towards other platforms. With the desire to use Csound on our studio's most powerful machine and with no other options available, we asked Dahl for permission to complete the development he had just abandoned.</p>
+<p>By the time we received Dahl's code, we had already begun brainstorming about our Macintosh Csound development. Quickly, our ideas exceeded fixing bugs, as we started to formulate the perfect working environment for Csound composers. On February 18, 1996, I mailed a list of bugs, changes, and additions for potential development:</p>
+<p class="cap"><b>Table 9.1.</b> Initial development proposals.</p>
+<h3>Bugs</h3>
+<ul><li>The sound input directory selection did not work.</li><li>A click outside the table window caused a crash.</li><li>Real-time MIDI note-offs (instead of 0 velocity) were not recognized and sometimes caused a crash.</li><li>The directory button was disabled during real-time audio, which was not always wanted.</li></ul>
+<h3>Annoyances</h3>
+<ul><li>The available header selections did not include Sound Designer II (even though that was the default header).</li><li>It was possible to select more than one header at once.</li><li>There was no way within the program to stop a generation.</li><li>There were many options that were not included in the graphic interface, even though they could be typed in the command line dialog box.</li><li>There was a ten note maximum polyphony with real-time MIDI input.</li></ul>
+<h3>Desired Changes and Additions to the Interface</h3>
+<ul><li>Allow unlimited generations, so that a user does not need to quit after each run.</li><li>Add the ability to play the generated sound file.</li><li>Add real-time audio input.</li><li>Add an "Executables" menu that will run Csound utilities (hetro, lpanal, pvanal, cvanal, and sndinfo).</li><li>Create a "Mega-options" window that will replace all UNIX flags.</li><li>Improve primitive MIDI (and other) communication with other applications, such as HMSL.</li><li>Create an internal text editor Make the windows modeless, so a user could view the options, file formats, file names, the command line, and any other information while running a sound generation. In turn, make these windows launchable from a "Windows" menu.</li><li>Create an "orc/sco" default directory.</li><li>Create a "Generate" menu option, corresponding to the button in the main window.</li><li>Create a "project" file to save all current options, default directories, and files. This would be really useful for a machine with multiple users and projects, each with separate sound file directories and options.</li><li>Create the ability to automate multiple generations in a single "batch." Create the ability to playback through a multi-channel sound card, such as a <em>ProTools</em> system.</li><li>Add a scroll bar to the table graphics window.</li><li>Update the core source code to the most current version controlled by John ffitch at Bath University, England.</li></ul>
+<p>With these goals in mind, we began the development process. All of the programming occurred on Power Macintoshes at either the Center for Contemporary Music (CCM) at Mills College, or at our respective homes. The CCM supplied <em>Code Warrior</em>, <em>ResEdit</em>, <em>THINKRef</em>, and <em>Resorcerer</em> development software, as well as references such as <em>Inside Macintosh</em>.</p>
+<p>Madole began the development by downloading the code and organizing all the files into a working <em>Code Warrior</em> project file. The next task, and in some ways the most important, was to get Csound to stay open indefinitely, letting the user generate sound as many times as needed. Since the original UNIX code was structured to run as a command line executable, no measure was programmed by Barry Vercoe to reinitialize variables or file descriptors, making it nearly impossible to restructure the program to generate sound more than once per launch. Dahl's implementations worked around this problem by bypassing the graphical interface altogether--in some ways a step backwards toward the port's UNIX past. Upon Madole's suggestion, and following ports on other platforms, I decided to break up the code into two separate applications.</p>
+<p>One application, <em>Csound,</em> became the "front-end" application, containing all the graphic interface and handling almost all user interaction. The other application, <em>perf</em>, became the "performer" by rendering the sound with the original UNIX code. Acting as if it were a UNIX application, <em>perf</em> simply launches, creates sound, and quits immediately. Usually, <em>Csound</em> controls the<em>perf</em> application, opening and closing <em>perf</em> when needed. To the user, these two applications act as one, simulating what would be expected from a single application.</p>
+<p>Once the two applications were in place, we began to overhaul <em>Csound's</em> interface, with the primary objective of improving the entire environment while composing with <em>Csound</em>. Working for more than a year, our developments have finally made <em>Csound</em> productive and enjoyable on the Macintosh. Currently, this version is being praised by musicians around the world, and is being used for composition, sound design, and as a teaching tool in electronic music courses.</p>
+<p>Looking back, most of our initial development goals (Table 1) have been accomplished:</p>
+<p class="cap"><b>Table 9.2.</b> Present state of the initial development proposals.</p>
+<h3>Bugs</h3>
+<ul><li>The sound input directory selection now works.</li><li>The table window does not crash when it is clicked outside of.</li><li>Real-time MIDI note-offs are now recognized with a new OMS implementation.</li><li>The directory button is now enabled during real-time audio.</li></ul>
+<h3>Annoyances</h3>
+<ul><li>The header choices have been moved to a pop-up menu, allowing only one choice among "No Header," "Sound Designer II," "AIFF-C," or "WAV." A transport was added to pause, play, continue, and kill a generation.</li><li>All options except for -i and -L have been implemented.</li><li>There is now no maximum polyphony limitation for real-time MIDI input.</li></ul>
+<h3>Desired Changes and Additions to the Interface</h3>
+<ul><li>The <em>Csound/perf</em> separation has removed the need to quit after each generation.</li><li>The ability to play the generated sound file has been added.</li><li>Real-time audio input has been added.</li><li>Csound utilities (hetro, lpanal, pvanal, cvanal, and sndinfo) have been supported, including a graphic interface.</li><li>An "Options" menu has been added in favor of a "Mega-options" window.</li><li>OMS and new MIDI opcodes have been added.</li><li>The ability to select a preferred text editor has been added instead of creating an internal text editor to <em>Csound.</em> All the windows have been removed except for the main window and default directories. These still remain modal however.</li><li>A "Windows" menu has been decided not needed.</li><li>An "orc/sco" default directory has been decided not needed.</li><li>A "Generate" menu option has been decided not needed. "Project" files have been created, allowing one to save all current options, default directories, and files.</li><li>The ability to automate multiple generations in a single "batch" has been implemented.</li><li>The ability to playback through the <em>ProTools</em> multi-channel sound card, has not been implemented due to Digidesign's refusal to supply the necessary information.</li><li>A scroll bar has been added to the table graphics window.</li><li>The core source code has been updated to the most current version controlled by John ffitch.</li></ul>
+<p>In addition, there have been many other developments that we did not initially anticipate:</p>
+<p class="cap"><b>Table 9.3.</b> Additional developments, not originally proposed.</p>
+<ul><li>A score generator was included into the front-end.</li><li>A handful of minor bugs were found and corrected.</li><li>The "command line" dialog was moved out of the front-end and into <em>perf.</em> Color was added.</li><li>Elements in the main window were graphically rearranged for aesthetics and ease of use.</li><li>The "Edit" menu was enabled.</li><li>A "Preferences" menu was created to contain all Macintosh specific options.</li><li>A "Set Buffers..." item dialog box was added where the user can select audio buffer sizes, set the maximum number of displayed function tables, and change the screen buffer size.</li><li>A "safety" feature was created to prevent overwriting a preexisting sound file.</li><li>The "Quit after Generation" option was removed.</li><li>An option to "Play When Done" was added.</li><li>An option to "Reset all Options/Settings" was added.</li><li>A new floating point file header option for AIFF-C was created.</li><li>An option to rescale floats to shorts was implemented.</li><li>The Graphics Window was improved with a scroll bar, graph lines, a red center line, a function information display, and different size options.</li><li>The ability to record MIDI input was added.</li><li>The "xyin" opcode was made functional.</li><li>A "diskin" opcode was created to shift pitch of sound files.</li><li>The "sndinfo" utility was made to play the sound in addition to displaying information.</li><li>The manual was created in application form, using <em>DocMaker.</em> A <em>CsRef</em> reference application was created to display opcode prototypes.</li><li>A <em>Mr.</li><li>Tweaky</em> application was created to convert analysis files to text files and back.</li></ul>
+<p>Future developments will depend on the state of the Macintosh Operating System. Apple's promise for a multi-threading and preemptive multitasking operating system means that <em>Csound</em> will be able to run multiple generations at once, be controlled by another running application without conflicts, and obtain an increased efficiency in real-time sound input/output. In addition, with the speed of new Power PC processors increasing exponentially, new models of Macintoshes will make <em>Csound</em> faster and able to handle more complex real-time instruments. Other plans for <em>Csound</em> development include a function editor, "scrubbing" playback, the ability to view a generated wave form, a cleaner looking front-end, and some graphical editing features for the analysis utilities.</p>
+<h3>From Csound to MacCsound</h3><p>The work described in this chapter went on. Matt Ingalls wrote <em>MacCsound</em> for Mac OS X, with sliders, meters and buttons in the same window as the orchestra and the score. It came with tutorials and examples, and these are some of them. The sliders are envelopes here, so the page can play them.</p><div class="run" data-t="901"></div><p class="cap"><b>Figure 9.2.</b> The first sound: one note of the <b>pluck</b> opcode.</p><div class="run" data-t="904"></div><p class="cap"><b>Figure 9.3.</b> The fourth and fifth p-fields give each note its own amplitude and pitch.</p><div class="run" data-t="905"></div><p class="cap"><b>Figure 9.4.</b> The same score with an instrument that changes both during the note.</p><div class="run" data-t="907"></div><p class="cap"><b>Figure 9.5.</b> The three rates of Csound in one instrument.</p><div class="run" data-t="908"></div><p class="cap"><b>Figure 9.6.</b> The noise synth, played by its author’s “wrong” use of <b>cpspch.</b> The wave menu goes through seven tables.</p>
+<p>Matt Ingalls</p><p style="color:var(--soft)">Chapter 9 of the CD-ROM of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch109-csds.js"></script>
+<script src="ch109-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#cdrom">All chapters</a>'+[['intro','Introduction'],['the-csound-software','The Csound software'],['early-compositions','Early compositions'],['macintosh-csound','Macintosh Csound'],['the-mills-development','The Mills development']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch109-style')==='modern'?'modern':'classic';
+const key=t=>`ch109-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch109-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='909')$('#hero-play').textContent=s==='Play'?'Play the score generator':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='909'?stop():play('909');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='909')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>

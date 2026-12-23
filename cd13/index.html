@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Designing Auditory Displays</title>
+<meta name="claude:search" content="CD-ROM Chapter 13 of The Csound Book, by Stephen Barrass: Designing Auditory Displays, as an interactive page with playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Some "Golden Rules" for Designing Auditory Displays</h1>
+<p>CD-ROM Chapter 13 of <i>The Csound Book</i><br>Stephen Barrass</p>
+<p>Can you hear if there is gold in the dirt? Principles of information design, each with a sound, and a detector that puts them together. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="1313" id="hero-play">Play the gold detector</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}figure.gif img{background:#fff;padding:6px;border-radius:4px}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#principles-for-information-design,#for-auditory-design,#directness,#appropriateness,#range,#level,#organisation,#putting-them-to-work,#summary{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>Information sizzles and rustles, it can whooosh or splash, or rumble. You can hear information in the natural environment, but can you hear information in digital data? The soundtracks of computer games demonstrate that synthetic sounds can provide information that may be difficult to see, and that sounds may enhance enjoyment and performance in an activity. However game design is not driven by issues of faithful representation that are primary for the designer of an auditory display of data structure. The design of sounds to support information processing activities is a new challenge because of the types of information involved, and the need for a consistent understanding by a cross-section of people. This chapter introduces some principles for designing auditory information that address these challenges. These principles are demonstrated by individual examples, and then applied as a whole to the design of an auditory display that can allow a listener to quickly answer the question "is there gold in this pile of dirt?"</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the original chapter. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound. The header sets <code>0dbfs = 1,</code> so an amplitude of 10000 has become 0.3. <a href="../chapter1/">Chapter 1</a> explains why.</p>
+</div></section>
+<section id="principles-for-information-design"><div class="w"><h2>Principles for Information Design</h2>
+<p>Yes, people can hear information about data that is mapped into sounds. This conclusion is based on the results of a series of formal experiments carried out by Sarah Bly in the early 1980’s. In one of her experiments she asked participants to sort gold from dirt by listening to a six dimensional mapping of soil measurements into sounds. Most listeners were able to correctly identify more than half the samples. However the ability to hear this information depends critically upon how the data is mapped into sound. The lack of a systematic approach to designing the data-to-sound mapping was identified by Bly as a "gaping hole" impeding progress in auditory display [Bly S. 1994]. Perhaps we can look to methods of graphic display that involve similar issues of representation to bridge this gap. Some principles of information design that have been consistently identified, and broadly applied, are summarised in figure 13.1.</p>
+<table><tbody><tr><td><b>Directness</b></td><td>The most direct representation is the one with the shortest psychological description [Norman D.A. (1991)]</td></tr><tr><td><b>Appropriateness</b></td><td>An appropriate representation provides the information required by the task: neither more nor less [Norman D.A. (1991)]</td></tr><tr><td><b>Range</b></td><td>Any undetectable element is useless. Utilise the entire range of variation [Bertin J. (1981)]</td></tr><tr><td><b>Level</b></td><td>The power of a graphical display is that it allows us to summarise general behaviour and at the same time to examine details [Cleveland W.S. (1985)]</td></tr><tr><td><b>Organisation</b></td><td>Useful information involves regrouping. The interactive reorganisation of relations between elements can uncover information in the interplay of the data [Bertin J. (1981)]</td></tr></tbody></table><p class="cap"><b>Figure 13.1.</b> Some principles for information design.</p>
+</div></section>
+<section id="for-auditory-design"><div class="w"><h2>Principles for Auditory Information Design</h2>
+<p>The marriage of principles for information design with observations about auditory perception may produce the systematic approach to auditory display called for by Bly. In the following sections each of the principles is related to auditory perception. A small auditory example of each principle is provided to help get a feel for how it might apply in practice. The principles are then tried out on a design of an auditory display for Bly’s dirt and gold scenario. The examples and final display can be generated with Csound.</p>
+</div></section>
+<section id="directness"><div class="w"><h2>Principle of Directness</h2>
+<p>The most direct representation is the one with the shortest psychological description. A less direct scheme exacts a penalty in mental workload that will become apparent by poorer performance under stress [Norman D.A. (1991)]. A direct representation can be understood with little training, can be understood almost immediately, and allows judgements that are not readily swayed by the opinions of others. [Ware C. (1993)]. Some examples of direct representations are scatterplots, satellite images, and geiger counters. On the other hand, conventional symbols need to be learnt or looked up in a legend, are usually read one at a time, and operations with them may be limited by the 7 item limit of human short term memory. Conventional symbols have the advantage that they can carry complex concepts built upon on layers of learnt reference.</p>
+<p>Different degrees of directness are demonstrated by the displays that may be generated from figure 13.2 and figure 13.3. The scenario is a mine rescue in which you might imagine that you have an instrument that measures the level of a dangerous gas as a reading between 0 and 9. The more direct display is a geiger counter-like granular synthesis where the density of grains increases with the level of gas. The other display is a morse code signal that taps out the level as a series of long and short tones. A short walk along the mineshaft is simulated by a set of instrument readings. Listen to each walk-through. You can tell immediately when there is more gas with the geiger counter. The morse code is exact, but has to be looked up or learnt. It is suited to robust communications of more complex messages.</p>
+<div class="run" data-t="1301"></div><p class="cap"><b>Figure 13.2.</b> Example of direct representation.</p>
+<div class="run" data-t="1302"></div><p class="cap"><b>Figure 13.3.</b> Example of conventional representation.</p>
+</div></section>
+<section id="appropriateness"><div class="w"><h2>Principle of Appropriateness</h2>
+<p>A representation should provide the information required by the task: neither more nor less [Norman D.A. (1991)]. If the task requires qualitative information then use a qualitative representation. If the task requires quantitative information then use a quantitative representation. For example you can support the task of finding a country on a globe by colouring the countries in qualitatively different hues. If the task is to find the country with the highest rainfall then hues would make this difficult because they do not look ordered and you cannot compare them. To design an appropriate representation you need to be able to describe the information that is required. Information can be described as one of four types - nominal, ordinal, interval and ratio, shown in figure 13.4.</p>
+<table><tbody><tr><td><b>nominal</b></td><td>qualitative difference e.g. countries</td></tr><tr><td><b>ordinal</b></td><td>qualitative difference and order e.g. fine, fair, foul weather</td></tr><tr><td><b>interval</b></td><td>quantitative difference, order and metric e.g. temperature</td></tr><tr><td><b>ratio</b></td><td>quantitative difference, order, metric and a zero e.g. rainfall</td></tr></tbody></table><p class="cap"><b>Figure 13.4.</b> Information types.</p>
+<p>The information types are further characterised by elementary relations of difference, order, metric and zero that are the building blocks of more complex information structures. Order is a directed difference, which might be expressed as more or less, or low and high. Metric is an equal unit of difference that is consistent, for example a 1 degree rise in temperature is the same no matter what the current temperature is. Zero is a point of correspondence between all scales independent of unit, so for example zero rainfall is the same whether your rain gauge is in mm or inches. The elementary information relations are described in figure 13.5.</p>
+<table><tbody><tr><td><b>difference</b></td><td>qualitative or quantitative</td></tr><tr><td><b>order</b></td><td>directed difference</td></tr><tr><td><b>metric</b></td><td>equal units of difference throughout the range of variation</td></tr><tr><td><b>zero</b></td><td>a point of correspondence between all scales independent of unit</td></tr></tbody></table><p class="cap"><b>Figure 13.5.</b> Elementary information relations.</p>
+<p>The information building blocks can be aligned with perceptual building blocks that have similar properties. Gibson describes perception as the obtaining of information about the environment from higher order invariants such as stimulus energy, ratios and proportions [Gibson J.J. (1966)]. Sebba found that subjects made consistent judgements of similarity between music and colour structure due to correspondences in perceived order, contrast and ratios [Sebba R. 1991]. A characterisation of elementary perceptual relations is shown in figure 13.6.</p>
+<table><tbody><tr><td><b>difference</b></td><td>all perceptual elements are detectably different</td></tr><tr><td><b>order</b></td><td>the perceptual elements have a discernable order</td></tr><tr><td><b>metric</b></td><td>there is a unit of equal perceptual difference</td></tr><tr><td><b>zero</b></td><td>an absolute point of reference for variations at any scale</td></tr></tbody></table><p class="cap"><b>Figure 13.6.</b> Elementary perceptual relations.</p>
+<p>To recap - we started with a description of four types of information characterised by lower level building blocks of difference, order, metric and zero. These building blocks were also used to describe perceptual relations with similar properties. This gives us the opportunity to construct a faithful mapping of an information type to a perceptual representation. If we can realise the perceptual building blocks as auditory relations then the process can be used to design faithful auditory representations for a general range of information types. The following examples demonstrate that the perceptual building blocks can be heard in auditory relations, as required by this process. The demonstrations can be generated with Csound.</p>
+
+<h3>Difference</h3>
+<p>Qualitatively different sounds can be easily generated by plugging in parameters to a synthesis instrument. The demonstration is an fm instrument and a score that generates a sequence of three different sounds, shown in figure 13.8. You can hear that the sounds are different by listening to the sequence in a loop. It can take some fiddling with parameters to ensure that the sounds are more than a little different from one another. When the sounds are not very different you can hear a double sound in the loop. As you adjust the parameters you may get a feel for the folds, flat regions and non-linearities in the mapping from synthesis parameters to perceived sounds. This can be a problem if a display simply connects data values to synthesis parameters, because some differences may be undetectable, and others may be exaggerated.</p>
+<div class="run" data-t="1303"></div><p class="cap"><b>Figure 13.8.</b> Auditory difference.</p>
+<h3>Order</h3>
+<p>Changes in a sound are sometimes described by words like buzziness, or squelchiness or heaviness that indicate a degree of order in the sounds. The demonstration, shown in figure 13.9, is a vibrato at three different rates. When you listen to the sequence in a repeating loop it is easy to hear an ordered change in the sound. Try to pick the middle sound, the one that lies between the other two. Even if the middle sound is closer to one side or the other the sequence is ordered.</p>
+<div class="run" data-t="1304"></div><p class="cap"><b>Figure 13.9.</b> Auditory order.</p>
+<h3>Metric</h3>
+<p>A metric variation has a unit of equal perceptual difference. This can be heard by a unit step in difference no matter where the step occurs. The units that are available in Csound are semitones and decibels. The example below demonstrates equal steps in pitch. The size of the steps can be heard by listening to the sequence in a loop. The difference between the middle sound and those on either side should seem equal.</p>
+<div class="run" data-t="1305"></div><p class="cap"><b>Figure 13.10.</b> Auditory metric.</p>
+<h3>Zero</h3>
+<p>A zero can be detected no matter where it occurs in a sequence, and no matter what the scale of variation. There are two types of zero that can be heard</p>
+<ul><li>a natural zero which causes the sound to disappear</li><li>an original zero which causes an observable aspect of the sound to disappear.</li></ul>
+<p>The natural zero is demonstrated by varying the density of grains in the geiger counter, from figure 13.2, in figure 13.11. Generate the sequence and listen to it in a loop. As the density goes to zero the sound disappears. The zero can be detected anywhere in the sequence and at any scale of variation.</p>
+<p>The original zero is demonstrated with the vibrato instrument, from figure 13.9, in figure 13.11b. The vibrato disappears at both the lower and upper extremes of its range, although the sound remains. The lower point is the zero because timbre of an upper extrema can be heard to change with scaling.</p>
+<div class="run" data-t="1306"></div><p class="cap"><b>Figure 13.11.</b> A natural zero.</p><div class="run" data-t="1307"></div><p class="cap"><b>Figure 13.11b.</b> An original zero.</p>
+</div></section>
+<section id="range"><div class="w"><h2>Principle of Range</h2>
+<p>Any undetectable element is useless. Utilise the entire range of variation [Bertin J. (1981)] The number of differentiated elements that can be obtained from a display depends on the available range of variation. People can’t hear the pitch of frequencies below 20 Hz in which case human hearing is the limiting factor. Some devices can’t play frequencies above 4 kHz, in which case the device is the limiting factor. The range of perceptual variation available on a given device can be measured and represented by a display gamut [Barrass S. (1994a)]. The knowledge of a gamut allows the designer to maximise the difference between display elements. If the display is to be transported to other devices the intersection of the gamuts may be factored into the display design to ensure the capability to reproduce information relations. The effect of available range is demonstrated by the orchestra and score in figure 13.12. The sequence consists of 4 levels of rainfall {none, light, medium, heavy} mapped to loudnesses of (0, 40,60, 80} dB. This demonstration assumes that you can easily change the loudness setting of your audio equipment. Generate the sequence and turn the loudness knob down low to avoid the risk of an uncomfortably loud sound. Start playing the sequence in a loop and adjust the loudness knob to a comfortable level. Can you hear the 3 sounds that correspond with light, medium and heavy rain? You might notice that the equal differences in dB of loudness do not really sound equal at all, an observation that led Stevens to propose a new law of psychophysics which states that psychological judgements are based on ratios in stimulus, rather than differences [Stevens S.S. (1962)]. Turn the loudness knob down until the light rain can no longer be heard. If the display were used in this condition there would be no way to hear information about periods of light rain. A display that relies on loudness will need to be calibrated to ensure that all the elements are discriminable. Some attributes, like duration are not so susceptible to device settings or characteristics, and may be a better option for a portable display.</p>
+<div class="run" data-t="1308"></div><p class="cap"><b>Figure 13.12.</b> Auditory range.</p>
+</div></section>
+<section id="level"><div class="w"><h2>Principle of Level</h2>
+<p>The power of a graphical display is that it allows us to summarise general behaviour and at the same time to examine details [Cleveland W.S. (1985)]. Higher level information is contained in the groupings, clusters, trends, correlations, outliers and other relations between data elements. The level of the display can be determined by the level of question that can be immediately answered from the display. A poor display can only answer questions about individual elements [Bertin J. (1981)].</p>
+<table><tbody><tr><td><b>local</b></td><td>can answer questions about a single element</td></tr><tr><td><b>intermediate</b></td><td>can answer questions about subsets and groups of elements</td></tr><tr><td><b>global</b></td><td>can answer questions about the entire set of elements as a whole</td></tr></tbody></table><p class="cap"><b>Figure 13.13.</b> Levels of information.</p>
+<p>The different levels of information defined by Bertin correspond well with the description of acoustic grouping used by Bregman in his theory of auditory scene analysis [Bregman A.S. (1990)]. This theory has two levels of listening processes- a global level of overall analysis, and a local level of attention to details. These processes group and segregate acoustic elements into coherent sounds or "streams". Levels of information may be linked with levels of auditory scene analysis as shown in figure 13.14.</p>
+<table><tbody><tr><td><b>local</b></td><td>answered by listening to an element within a stream</td></tr><tr><td><b>intermediate</b></td><td>answered by listening to a stream</td></tr><tr><td><b>global</b></td><td>answered by listening to an auditory scene</td></tr></tbody></table><p class="cap"><b>Figure 13.14.</b> Levels of auditory information.</p>
+<p>Bregman first noticed streams whilst investigating phonemes in speech. He wondered whether non-speech sounds would hold together the way spoken phonemes do. To find out he concatenated 26 sounds such as water splashing in a sink, a doorbell, and a dentist’s drill to form a sentence of mock phonemes. He found that the sentence did not sound like speech at all, even when it was played at speech rates of 10 phonemes per second. Parts of the sentence seemed to pop-out, and the order of the phonemes was disrupted. We can repeat this experiment with the fm sounds from figure 13.8. Play the looped sequence at the slow rate of 1 sound per second and notice that you can easily write down the order of the three sounds. Now speed it up to 10 sounds per second by playing the CSD in figure 13.16, which has ten sounds in a second. Play the loop and try to write down the order again - this time it will be very difficult to tell which sound comes after which. This is because the sounds have segregated into different auditory streams. The segregation of elements into streams can make simple tasks like counting much harder. Some consequences of streaming for auditory display are</p>
+<div class="run" data-t="1309"></div><p class="cap"><b>Figure 13.16.</b> The three sounds of figure 13.8, ten times faster.</p>
+<ul><li>streams are categorical and exclusive</li><li>judgements involving elements in the same stream are easy</li><li>judgements involving elements in different streams are difficult</li></ul>
+<p>An understanding of the factors that influence streams can guide the design of a higher level display. As mentioned earlier, there is a global level and a local level. The global level, or primitive process, is a default bottom up grouping by acoustic factors such as spectral similarity. The local level, or schema process, allows the listener to alter the default grouping by mental effort. Mental schemas detect familiar acoustic patterns and draw attention to them. These Schemas are a top down process that explains why what we hear depends so much on attention and previous listening experience. In this view, the characteristics of sounds are calculated from streams, not directly from the acoustic array. This is very different from a straightforward signal processing model of auditory perception.</p>
+<h3>Primitive Grouping in Auditory Displays</h3>
+<p>The factors that influence the primitive process operate sequentially across time, and simultaneously across the spectrum. The perception of a new sound depends on the streams that exist when it is introduced. Parts that are acoustically similar to an existing stream will be grouped with it, leaving the residue to be heard as the new sound. This is called the old-plus-new heuristic, and it implies that the sequential factors that capture recent auditory context tend to override the moment to moment spectral factors. A listing of factors in order of influence can be made from results of experiments that have placed various factors in competition. The sequential factors are toward the top of the list. This listing may provide a basis for controlling the primitive grouping of elements in a higher level auditory display.</p>
+<ul><li>temporal rate measured by the separation of onsets in the range 60-150 ms</li><li>the difference between spectral centroids</li><li>difference in fundamental frequency in the range 4-13 semitones</li><li>binaural harmonic correlation</li><li>correlated frequency modulations</li><li>correlated amplitude modulations</li><li>harmonic relations</li><li>parallel spectral movement</li><li>synchronous onsets</li></ul>
+<h3>Schemas in Auditory Displays</h3>
+<p>Schemas are important in auditory design because attention and previous learning have a marked influence on what is heard. We can take advantage of familiar patterns to improve the detection of information elements, and to improve the coherence of information in a mixture. The semantics of familiar sounds can also be used to improve the interpretation of the display in a particular task - for example rain sounds can be easily related to rainfall records [Barrass S. (1994b)]. Some consequences of schemas in auditory display include</p>
+<ul><li>improved coherence and separation of figure from ground</li><li>the selection of streams and material from streams</li><li>recognition of familiar patterns</li><li>restoration of hidden material</li></ul>
+<p>The effects of a schema can be demonstrated by the restoration of a damaged tune. Generate the example from the orchestra and scores in figure 13.15, and listen to the sequence in a loop. Can you identify the tune, despite all the noise and interference? Some notes are actually missing, can you tell which ones? To find out, listen to the tune without the noises, at the end. The interesting thing is that the noises don’t provide any acoustic clues, yet you can hear the correct notes! If you can’t hear the tune then it may be because it isn’t familiar (hint: 3 blind mice), and you could try again with one that is.</p>
+<div class="run" data-t="1310"></div><p class="cap"><b>Figure 13.15.</b> Restoration of a tune by a schema.</p>
+</div></section>
+<section id="organisation"><div class="w"><h2>Principle of Organisation</h2>
+<p>Useful information involves regrouping. The interactive reorganisation of relations between elements can uncover information in the interplay of the data [Bertin J. (1981)]. Bertin demonstrates by permuting matrices of visual elements so they group in different ways to reveal information about the peak booking periods in a hotel. The useful information does not correspond with the values of the individual elements (such as age, profession etc.) but with the structures formed by the interplay of these elements with each other as a whole. Bertin’s display consisted of cards with simple marks on them, such as dots that vary in size, that could be moved around on a table top. Only the spatial organisation of the elements is permuted, not any of the other visual variables such as lightness or size. This is because you can only see two distinct cards if they have different positions on the table, or are in the same place at different times. This is why space and time are called the "indispensable" dimensions of a visual display. Elements that use up an indispensable dimension constrict the options for permutation. For example a time series plot uses up the horizontal dimension, leaving only the vertical for permutation. A map uses up both the horizontal and vertical dimensions and so cannot be permuted.</p>
+<p>Streaming experiments have shown two sounds can occupy the same space and time but still be heard as separate identities when they occupy different parts of the spectrum. It seems that the auditory display designer has a great deal of freedom to organise and reorganise display elements. The degree of freedom rests upon the capabilities of the display device. A display that uses Csound may employ multiple synthesis parameters to reorganise spectral relations. The score events can be organised to separate elements in time. A quadraphonic pan is available that can provide a degree of separation in space. Interactive permutation and exploration is supported by real-time input sensors. A limiting factor is the amount of computation required to generate the sounds in real time. Any apparent lag in reaction can compromise the usability of an interactive display. One way to address this problem is to design the synthesis to be as computationally simple as possible. Another way is to take advantage of fast hardware for audio synthesis.</p>
+</div></section>
+<section id="putting-them-to-work"><div class="w"><h2>Putting the Principles to Work</h2>
+<p>So far we’ve borrowed some principles of information design from graphic designers, and tried some simple demonstrations to get a feel that they may be of benefit in the design of auditory displays as well. The next step is to try them out in the design of an actual display. In this instance I have chosen Bly’s dirt and gold scenario because it is a good example of the type of activity where sounds may provide information that is difficult to obtain visually, and it is a reference for other investigators. Here is the problem scenario described by Bly ...</p>
+<p><em>"Can you find the gold ?" It is hypothesised that six different aspects of the land in which gold may be found are determinative of whether or not gold is there. The first 20 data variables (each 6-d) are from sites known to have gold; the second 20 data variables are from sites known not to have gold. For each of the remaining 10 data variables, decide for each whether or not it is from a site with gold.</em></p>
+<p><em>The data set consists of 100 samples generated from a normal random deviate generator and then separated into two distinct sets. Only samples in which all six variables had positive values between 0.0 and 3.5 were included. A sample s=(x21,x2,x3,x4,x5,x6) belongs to Set 2 (dirt) if</em></p>
+<pre>x2*x2 + x3*x3 + x4*x4 + x5*x5 + x6*x6 &lt;= 1.5*1.5  or
+x1*x1 + x3*x3 + x4*x4 + x5*x5 + x6*x6 &lt;= 1.5*1.5  or
+x1*x1 + x2*x2 + x4*x4 + x5*x5 + x6*x6 &lt;= 1.5*1.5</pre>
+<p><em>At least five of the six variables in each sample of Set 2 have a value less than 1.5 and at most one of x1,x2,x3 have a value greater than 1.5. The 2 sets are completely distinct only in six-space; any representation in fewer dimensions will overlap Set 1 and Set 2.</em></p>
+<p>Before we begin the design we must be clear about the information that is required by the task, and the data elements that are involved. A task analysis and data characterisation can help specify the design of a useful display [Barrass S. (1996c)]. Bertin observes that "useful information is the answer to a question" [Bertin J. (1981)]. The question in the scenario is "can you find the gold?", which has the useful answers {yes, no}. A direct display will allow the listener to give one of these answers almost immediately, without extensive training, and with confidence to resist instructional bias. The first step in the design of the direct display is an appropriate representation of the display elements. Each sample is comprised of 6 ratio variables that are characterised by quantitative difference, order, metric and a zero. We could map these to perceptual building blocks with the same characteristics. However it is not the individual measurements that are of interest, but the samples themselves. The appropriate display is one that allows the difference between gold and dirt to be heard by an auditory difference, not one that allows us to hear measurements that are part of the samples. In the demonstration of the principle of difference we found that the fm algorithm in figure 13.8 could produce quite different sounds and hence may be appropriate for a display of difference between the dirt and gold elements. Of course there are many other synthesis algorithms that could also be tried, the important point is that they have 6 parameters that cause perceptual difference. Having selected a synthesis mapping we need to check the range on the display device. In this case the number of differential elements is only two - yes and no. The scaling of the parameters needs to be adjusted to ensure that representative pairs of gold and dirt can be discriminated in the display. The orchestra has a global scaling factor gis, but individual elements may also be adjusted if necessary. Some representative pairs to tune the range against are in figure 13.17. The CSD plays three pairs.</p>
+<div class="run" data-t="1311"></div><p class="cap"><b>Figure 13.17.</b> Range calibration.</p>
+<p>It is easy to tell the pairs of sounds apart with this display, which indicates that the range is ok. It is also easy to tell different gold samples apart, which is not such good news because this is more information than we need to answer the question. Although the display enables people to answer the question "is this sample gold?" quite accurately, it only answers a question about a local element. A more useful higher level display would enable the listener to answer the question "is there any gold in all this dirt?" quickly and directly. The principle of level raised the possibility of streaming as a way to construct a higher order auditory display. In the demonstration we found that the fm sounds tend to segregate if they are played at speech rates of 10 per second. Perhaps we can calibrate the fm parameters so that gold tends to segregate from the dirt. This can be done using a sequence of dirt-gold-dirt-silence, shown in figure 13.19. If you listen to this sequence in a loop you will hear the gold as a high stream that is distinctly separate from the low stream made of the two different dirt samples. The gold clearly segregates for these samples, but should this not be the case then the fm parameters may be tuned to cause segregation.</p>
+<div class="run" data-t="1312"></div><p class="cap"><b>Figure 13.19.</b> Level calibration.</p>
+<p>According to the principle of organisation we may also take advantage of spare indispensable dimensions to improve the separation of the answers. At the moment we are only using the spectral dimension of the display. However the soil samples have no intrinsic order in space or time, leaving these indispensable dimensions spare. The Csound pan command can provide spatial separation for two data measurements. The temporal separation is not so easy in Csound because a start and duration for each event has to be specified up front in the score, and cannot be varied by the measurement fields. My solution was to copy one of the measurements into the start field. The result is a redundant mapping of 3 of the 6 measurements in the samples to spare indispensable dimensions which may improve the perception of the answer categories. The display is presented as a Csound instrument called the <em>gold detector</em> in figure 13.20. You can listen to a handful of dirt and a handful of gold (which are in fact Bly’s training sets) in the same CSD. Listen to each to get a feel for how some typical dirt and gold samples sound. Then try listening to the mixture of dirt and gold from Bly’s first test set that is at the end of the CSD. You can immediately tell that there is gold in this test set, demonstrating that the display answers the question at a high level. The local question can be answered by slowing down the display rate, either by editing the tempo in the score, or playing the sequence with a tool that allows variable rate playback. Intermediate structure may be heard by altering the rate of presentation so that different streams pop-out. As the rate slows the streams become broader and encompass more elements. This effect is akin to a visual zoom that shows detail at different scales. If you have an ear for gold you can mix up your own sets from the training sets, or you can generate new samples from the equations. The orchestra may be simple enough to allow real-time interaction from score statements generated on the fly.</p>
+<div class="run" data-t="1313"></div><p class="cap"><b>Figure 13.20.</b> The gold detector: handfuls of dirt and of gold from Bly’s training sets, and her first test set.</p>
+
+
+</div></section>
+<section id="summary"><div class="w"><h2>Summary</h2>
+<p>Sounds are useful in everyday activities and they can also be useful in abstract information processing activities. The advent of faster audio synthesis hardware has potential to allow auditory displays to become common in many as yet unforeseen computer-based activities. However auditory display is still a new field and the designer is faced with some difficult challenges, due to the type of information to be represented, the need for consistent comprehension, and the need to support interactive exploration. The lack of a systematic approach for mapping data into sounds has been identified as a gaping hole that is impeding progress in this field of practise. One way to bridge this gap is to borrow some principles that have been developed by graphic designers faced with similar issues. Principles of directness, appropriateness, range, level, and organisation have appeared consistently and been applied broadly, and may also be helpful in auditory display. The integration of these principles with psychoacoustic observations may provide the systematic approach that has been called for.</p>
+<p>This suggestion was investigated by a demonstration of each principle in the context of auditory display. The demonstrations show that the principles could apply to sounds. The next step was to find out whether they were of any benefit in practise. Bly’s dirt and gold scenario was chosen as a test bed because it is an example of information that may be difficult to display and understand visually, and because it is a reference for other designers. The resulting display may allow a listener to hear information about gold and dirt that can allow direct answers to the question "is there gold?" at local and global levels. The important thing is that these principles demonstrably do address important issues and do provide a useful method for auditory information design. If you are interested in digging up more information about auditory display a good place to start is the International Community of Auditory Display (ICAD) at <a href="http://www.santafe.edu/~icad">http://www.santafe.edu/~icad</a>.</p>
+<h3>Acknowledgments</h3>
+<p>Thanks to Matthew Hutchins, and Dr. Simon Kravis of CSIRO Maths and Information Science for their reviews. Many thanks to Tim Barrass for reviewing both the words and the sounds. Finally thanks to Dr. Richard Boulanger for his suggestions.</p>
+</div></section>
+<section id="references"><div class="w"><h2>References</h2>
+<p>Barrass S. (1996a) Sculpting a sound space with information properties, Organised Sound, 1, 2, Cambridge University Press.</p>
+<p>Barrass S. (1996b) EarBenders: using stories about listening to design auditory displays, Proceedings of the First Asia-Pacific Conference on Human Computer Interaction APCHI’96, Information Technology Institute, Singapore.</p>
+<p>Barrass S. (1996c) TaDa! Demonstrations of auditory information design, Proceedings of the International Conference on Auditory Display ICAD’96, Xerox PARC, Palo Alto.</p>
+<p>Bertin J. (1981) Graphics and Graphic Information Processing, Walter de Gruyter.</p>
+<p>Bly S. (1994) Multivariate data analysis, in Kramer G. (ed) Auditory Display: Sonification, Audification and Auditory Interfaces, SFI Studies in the Sciences of Complexity, Proceedings Volume XVIII, Addison Wesley Publishing Company, Reading, MA, U.S.A.</p>
+<p>Bregman A.S. (1990) Auditory Scene Analysis, The MIT Press.</p>
+<p>Cleveland W.S. (1985) The Elements of Graphing Data, Wadsworth Advanced Books and Software, Monterey, California.</p>
+<p>Gibson J.J. (1966) The Senses Considered as Perceptual Systems, Houghton Mifflin Company, Boston.</p>
+<p>Norman D.A. (1991) Cognitive Artifacts, in Carroll J.M. (ed), Designing Interaction : Psychology at the Human-Computer Interface, Cambridge University Press.</p>
+<p>Sebba R. (1991) Structural Correspondence Between Music and Color, COLOR Research and Applications, 16, 2, pp 81-88.</p>
+<p>Stevens S.S. (1962) The surprising simplicity of sensory metrics, American Psychologist, 1962, 17, pp 29-39.</p>
+<p>Ware C. (1993) The Foundations of Experimental Semiotics: a Theory of Sensory and Conventional Representation, Journal of Visual Languages and Computing, 4, pp 91-100, Academic Press Limited, London.</p>
+<p>Stephen Barrass</p><p style="color:var(--soft)">Chapter 13 of the CD-ROM of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch113-csds.js"></script>
+<script src="ch113-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#cdrom">All chapters</a>'+[['intro','Introduction'],['principles-for-information-design','Principles for information design'],['for-auditory-design','For auditory design'],['directness','Directness'],['appropriateness','Appropriateness'],['range','Range'],['level','Level'],['organisation','Organisation'],['putting-them-to-work','Putting them to work'],['summary','Summary'],['references','References']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch113-style')==='modern'?'modern':'classic';
+const key=t=>`ch113-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch113-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='1313')$('#hero-play').textContent=s==='Play'?'Play the gold detector':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='1313'?stop():play('1313');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='1313')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>

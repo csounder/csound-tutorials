@@ -57,6 +57,11 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 6 | [An Introduction to Cscore](cd6/) | Archer Endrich | [PDF](downloads/Csound-Book-CD-Chapter-6.pdf) | [Notes](cd6/NOTES.md) |
 | 7 | [Algorithmic Score Generators](cd7/) | Michael Gogins | [PDF](downloads/Csound-Book-CD-Chapter-7.pdf) | [Notes](cd7/NOTES.md) |
 | 8 | [Creating and Using a Platform-Independent GUI for Csound in Java](cd8/) | Michael Gogins | [PDF](downloads/Csound-Book-CD-Chapter-8.pdf) | [Notes](cd8/NOTES.md) |
+| 9 | [Improving a Composer’s Interface: Recent Developments to Csound for the Power Macintosh Computer](cd9/) | Matt Ingalls | [PDF](downloads/Csound-Book-CD-Chapter-9.pdf) | [Notes](cd9/NOTES.md) |
+| 10 | [VMCI: An Interface to Control Csound in Real-time under Windows](cd10/) | Gabriel Maldonado | [PDF](downloads/Csound-Book-CD-Chapter-10.pdf) | [Notes](cd10/NOTES.md) |
+| 11 | [Cecilia: A Production Interface to Csound](cd11/) | Jean Piché and Alexandre Burton | [PDF](downloads/Csound-Book-CD-Chapter-11.pdf) | [Notes](cd11/NOTES.md) |
+| 12 | [Audification of Heart Rhythms in Csound](cd12/) | Mark Ballora, Bruce Pennycook and Leon Glass | [PDF](downloads/Csound-Book-CD-Chapter-12.pdf) | [Notes](cd12/NOTES.md) |
+| 13 | [Some “Golden Rules” for Designing Auditory Displays](cd13/) | Stephen Barrass | [PDF](downloads/Csound-Book-CD-Chapter-13.pdf) | [Notes](cd13/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 

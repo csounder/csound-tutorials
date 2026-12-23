@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Audification of Heart Rhythms</title>
+<meta name="claude:search" content="CD-ROM Chapter 12 of The Csound Book, by Mark Ballora, Bruce Pennycook, Leon Glass: Audification of Heart Rhythms, as an interactive page with playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Audification of Heart Rhythms in Csound</h1>
+<p>CD-ROM Chapter 12 of <i>The Csound Book</i><br>Mark Ballora, Bruce Pennycook, Leon Glass</p>
+<p>An hour of a human heart in thirty seconds of sound, from the real data of the authors. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="1201" id="hero-play">Play the heart</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}figure.gif img{background:#fff;padding:6px;border-radius:4px}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#background,#implementation,#the-orchestra,#conclusions{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the original chapter. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound. The header sets <code>0dbfs = 1,</code> so an amplitude of 10000 has become 0.3. <a href="../chapter1/">Chapter 1</a> explains why.</p>
+</div></section>
+<section id="background"><div class="w"><h2>Background</h2>
+<p>This chapter describes preliminary steps in the creation of an auditory display for heart rate variability (HRV) data. In cardiology, researchers are showing increasing interest in the ever-present fluctuations of the heart’s frequency patterns (the human internal tempo track). These fluctuations can be readily measured from an electrocardiogram and provide important insights into cardiac function [1]. For example, following a heart attack, patients whose heart rates are overly steady are prone to sudden arrhythmia, a large rhythmic jump which is often fatal. However, there have been a large number of different statistical measures proposed to evaluate heart rate variability and there is not agreement as to which are the most useful. This project is motivated by the desire to generate novel methods for displaying heart rate information that may be of potential clinical utility to physicians.</p>
+<p>In synthesist’s terms, the heart is analogous to a simple frequency modulation system. The heart’s contractions are the result of electrochemical waves produced by the sinus node (analogous to the carrier oscillator). The sinus node is the pacemaker of the heart and produces excitation waves spontaneously at a frequency of roughly 70 cpm. The sinus frequency is modulated by the presence of chemicals secreted by the autonomic nervous system (ATN). The ATN’s components are twofold: sympathetic nerves secrete norepinephrine, which increases the heart rate, while the parasympathetic nerves secrete acetylcholine, which decreases the heart rate. The autonomic system responds to a wide variety of internal and external cues, leading to continual fluctuation in the heart rate.</p>
+<p>Medical literature pertaining to heart rate variability analysis [1] describes the implementation of a variety of statistical techniques. Researchers have considered time-based measures (mean, standard deviation) or frequency-based measures (power spectrum in a certain frequency range). These quantities may be computed over varying time periods, from five minutes, to an hour, to a day. Identifying the start of each heart beat depends on pinpointing a transient voltage jump known as the QRS complex [see figure 12.1], which is associated with the cardiac contraction. Heart rate variability is measured by the time between QRS complexes, the RR interval. A stream of RR intervals was the set of values represented in this work.</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfIAAACzAQMAAABILAzuAAAABlBMVEX///8AAABVwtN+AAAFRUlEQVR42u2ZT2gcVRzHv2/euLvRpTsppW40slP1JAhL6WELNTuHHqSnIFTEU3Lz4CFIDxXSZkoRPZSkoIfqpQUvRYoWD+JBcIyFChab+gcqVvtSS7tqsU8Mdkxm5+dhN2lmd97On2dpS/ouWSbzed/35/fvvQEetA3euA5sADShI86qP7ywyfw5dwfs7X+unz/v5sVNPOVsLb+uMX8Zrrjf5F8AdnXHuYXTGvpX6u0hlnv+jM0P8QVMallQfvlOa2oaL/11Vx3I1vMf4D7nxzfw/AHAv8fHX/zSn1a9m4Znx7c8PECfmQm8tQDwNx99TTSOxHZ/KonfXPYKP7770/ZXL8aOf3/iBG58Vjje8FovH8vlv9bm8qaydeG9x8J6zv1j+wAA804uviR84BUwFFq5+KUp2r086aF6cioXf+soPm5/6NLpr8/ki3+WWiqFPoPUsv+Hun/DnHxB0/9MTX5ck7f1XuCa8Ydp8ls0+armAnl6+szT0y9oxn9d3tTjjXE93rSzGHhN1sRqMdqZeCVb/iyjGt0yy83Ctzf/+3TPC5l4+JAUIUay5v+eB6UEhzBisv2Vbf6BwzU3hfXH8CHas9fspd0jE3nqlxIswKMlSb7Sem01z/8sXgIAEBZSBB/V/g3JQYZjDt6/zo+Tlmr5ESTaP5kIhzXqP7+sXT+eQ675dx5sOwU8YmXWd7r7RcsN4Fc38/lL9P8rbhd3qfQt4B6r350sPEOtzxmtpE4jm2mLNKnJU47/zCEWbZOpJtUVYTFl3uMx/PTg9SuA806M83Kt/3JSSpYq3gO72f7lk3B6//PiwM3nrivCv6HWp52/762/c+R7C1f3fLBXoR+qeeYBLqbqVXz6udJ/XDVvOICL8TMebgy7qZYsyodnt/6xgNMNoHHtxRVVza0uL2jkpSt7ANit1rDS+oVKv5TBb1Tx+wQA4EQuPuU9gK/gDTdH7W4MzvWUVI8bOsV7Mn8riTBUG5tyI3PEXy8DP5VBP02pOogviRwZIGH8wkvv/3Qn7p+c/3f/+AA+TMGbbiZ9FvvFQsFb/cbTt6Sl3nUepP9WzOHRGTB+mTx4q/f5Kl/pDz5GzNHPrgMrcbzVvwBmvDmUYvUnHAQ94y+9f/t3s+sb7VnF/N1+QWfdlJxRAEBxn8J+2HJ/HfhR63YHbvc96fWY2ap+q377XHWja6rBuq3onEqruBCvX7i8zsC4BAAzDFc3mxmL9v6DOFgXwvc6ozOdSJKouD7q3aqfkwSAos883gl2fE4UiQIicotilANAzYvoW+uigilLAFBqoHvdeWxpSiwDHGi7QU0AYCSiSWoMu9b0m4fbgotnZ4A2wQN/gygEZoiIBBgFnM3NEHkRfnqNN0AgIqIQIIJ4gohIAsWg+MVFAVDAOVGEb4bko8anygBQuRWgRkQUADVynVqnq7U2Nt3h1z1qEklUSJYBdplIorJ02a0AqMxhokcLaPAiyUUZNXLZyer2og0cBZXLS0Yn0zMAhyK+dRFVRCt1eyYEGMlykVYoGIvUspM023uBxZsirkiw5aYaEfW8PdmfVPhYbPwQMrSBds8VsxGTlJbj449txDi9maV+2jlSTHP95qv69/vvx0tu+vNjIeYAcjAmAUhV/Japclh4p86PLEksKf+KdLef8j76fhfcAX2h4IOYxfoqRU1upy22E8ZPG/T7893iRzX5v7v20pyhfC3QnD/XW7uK1ONrmus3jAdt4zZ2TNN/W3r6/DvapaMfOjue0fTfS1rj3/5kqKk/rxNCjCPGb/M6/Lf22asP3GCDt/8AgeXQcTreXm0AAAAASUVORK5CYII=" width="498" height="179" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 12.1.</b> The heart’s voltage patterns, measured through an electrocardiogram. Normally, the QRS complex corresponds to the heart’s contraction.</figcaption></figure>
+<p>Many composers have explored applications of chaos theories to music composition and synthesis (examples can be found within this same volume). The heart’s rhythms are also not new to musical contexts [3][6]. This project, however, takes a different focus. Rather than setting out to create musically interesting sounds, our approach is to explore whether these chaotic patterns can be a source of medically useful sounds. The question pursued here is: can cardiological diagnoses be aided by information taken from an auditory display?</p>
+<p>Auditory display is already well established in the medical field for the purpose of real-time auditory monitoring (any episode of <em>ER,</em> or even a visit to a real emergency room, will be replete with examples). It has been documented that the ears are better suited than the eyes for following simultaneous streams of information [2][5]. Analyses of potentially volatile environments, such as emergency rooms or airline cockpits, have shown that people respond with greater speed and accuracy when sudden changes are signaled through sound monitor cues, rather than verbally- or visually-based cues.</p>
+<p>This project concerns itself with a newer and more complicated area of auditory display: non-real-time analysis of large data sets. The objective is not to create a direct analogy of the subject, as in the beeps of a medical monitor, but rather to come up with an abstraction represented by some appropriate auditory parameter. Since the analysis is done on already existing data, the listening time can be adjusted to whatever degree is desired, allowing large amounts of information to be displayed over relatively short listening periods. While the use of auditory displays for such analyses shows considerable promise, such displays have yet to provide a breakthrough in illumination that would result in their widespread acceptance and practice [5].</p>
+<p>The data vector, the series of RR values, was a stream of numbers ranging from roughly 0.7 seconds to 1.3 seconds. The HRV file was truncated to 3,650 values to streamline the task of creating a working test model. Event times were reduced to 1/100th their actual value, so that an hour of data was displayed in 30 seconds. Mapping the numbers effectively was, conceptually, a case of dealing with too much freedom: in just how many ways can one treat a single stream of numbers, all with values near 1.0? The success of the implementation lies in the degree to which the incoming data can be processed. While a MIDI implementation could have been attempted, it would certainly have been clumsy and imprecise (having to assign a pitch bend value to every note-on, for example, to realize specific frequencies as opposed to equal-tempered pitches). Csound, however, with its flexibility in the creation and mapping of parameters, is an optimal platform on which to create such a display.</p>
+<p>The work was undertaken without a specific intention as far as how the final product should sound. The goal was to map the HRV values onto as many synthesis parameters as possible, creating a sound mass within which identifiable parameters were in a continual state of change. With clear delineations of parameters within the sound mass, one can begin to explore whether they change with any aurally perceptible pattern. To explore whether similar patterns might appear in micro- and macrocosmic forms, four successive halvings of the data were adjusted to play back over the same listening period from four respective quadraphonic channels. The next section describes how the HRV values were mapped to parameters of note-entry time, pitch, amplitude, timbre and localization for each note.</p>
+</div></section>
+<section id="implementation"><div class="w"><h2>Csound Implementation</h2>
+<h3>The .sco File</h3>
+<p>The instrument included here is the third set of auditory mappings created on an SGI Indy in McGill’s Electronic Music Studio, and is the most sonically interesting. Before examining it in detail, we describe the first two versions.</p>
+<p>The HRV data file was first opened in a spreadsheet, modified, formatted and saved in text form into a <b>.sco</b> file. Initial attempts at mapping parameters were based on calculations performed within the spreadsheet. A pitch value, for example, was created by taking a value for frequency based on each HRV value. Copying the numbers into a new column and multiplying each by 440 created a <b>p-field</b> in the <b>.sco</b> file for pitch values, all based in the region of Middle A, but not constrained by any tonal scale system.</p>
+<p>The first version treated time sequentially, producing note events at regular intervals. The patch contained four instruments. The first three were based on pitch mapping described above. Their difference was in resolution. Increasingly "smoother" versions of the same overall pitch pattern were created. Each instrument’s time/duration values represented a successive averaging of a set of 8192 HRV values which represented approximately two and a half hours of HRV activity. Instrument 1 consisted of 8192 note events, and was sounded with a glassy, sinus tone, panned center. Instrument 2 had 4096 note events, each an average of two successive events from the 8192, and was sounded with a sawtooth tone, panned right. Instrument 3 was another averaging, with 2048 events, sounded by a square wave, panned left. Instrument 4 was a two-operator frequency modulation unit. The HRV values determined the modulator:carrier ratio. The carrier frequency was based on the HRV value multiplied by 110, so that this instrument served as the "bass voice". Timbral fluctuation was achieved by having the carrier frequency modulated by the same frequency, multiplied by the HRV value. All ratios, then, were in the range of 0.7:1 to 1.3:1.</p>
+<div class="run" data-t="1203"></div><p class="cap"><b>Figure 12.2.</b> The first version: every beat has the same length. The heart is the pitch of three tones, one smoother than the other, and the FM ratio of a bass.</p>
+<p>A second instrument explored the effect of using only one pitch, but sounding it at time intervals determined by the HRV values. When a pitch of 440 was produced by a sine wave, and the note durations set to overlap the next note entry somewhat, the result was varying degrees of amplitude modulation. When the sound source was a short sample of a fingersnap, there was some change in global pitch which could be perceived with sufficient attention, but the overall effect was more of noise than anything else.</p>
+<p>By the third instrument, it was clear that the most flexible method was to limit the <b>.sco</b> file to four consistent columns. After adding the instrument number to create <b>p1</b>, the original HRV values were kept in <b>p3</b>. For <b>p2</b>, each HRV value was added successively, so that <b>p-field 2</b> was cumulative and <b>p-field 3</b> was incremental. The note entry times, then, were determined by the HRV values. It was a matter of multiplying each by a fractional value that produced the desired degree of time compression. All further conversions could then be made in the .<b>orc</b> file, by using the <b>p-fields</b> as factors in the variable assignment statements. To enable continuous values, a <b>p4</b> was added, which was an <b>np3</b> directive. Adding this <b>p4</b>, which enabled each note event to refer to the value of the next note event, allowed interpolation from each HRV value to the next. Attempts were made to introduce continuous pitch glissandi by using a <b>line</b> from the <b>p3</b> to the <b>p4</b> value for each <b>i-time</b>. Continuous vibrato or tremolo were also employed through a secondary <b>oscili</b> which determined the amplitude of the tone generator according to levels or frequencies determined by the HRV values. It turned out, however, that none of these continual changes were even remotely audible. As yet, any implementations of continuity are lost at the compression levels which are employed, and are thus not worth the extra computation required. The field was kept in the .<b>sco</b> file</p>
+<p>Once the HRV values were reduced to 1/100th their value, different time realizations were superimposed through another instrument for which the values were scaled differently. Assigning different fractional relationships of the data to different instruments was an attempt to realize a fractal relationship among the voices. In order to realize progressive divisions of the data simultaneously over the same amount of time, four instruments were created and sent to quad outs 1 through 4. <b>i1</b>, was all of the values, each divided by 100; <b>i2</b>, which was half the values, all divided by 50; <b>i3</b> was one quarter of the values, all divided by 25. <b>i4</b> was one eighth the values, all divided by 12.5. (For the stereo version of this patch, <b>i3</b> and <b>i4</b> were omitted). A side effect of using <b>p2</b>, the cumulative HRV total, as the parameter for note entry times is that different divisions do not end uniformly. Due to irregularities in the rate, the data for an hour’s activity, for example, will not play back over precisely twice the time it takes to play a half hour’s worth of data, even though the number of values may be a precise 2:1 ratio.</p>
+<div class="run" data-t="1202"></div><p class="cap"><b>Figure 12.3.</b> The same heart, 4, 12.5, 50 and 200 times faster. Slow, it is a melody. Fast, it is a sound.</p>
+</div></section>
+<section id="the-orchestra"><div class="w"><h2>The .orc File</h2>
+<p>The .<b>orc</b> file was created in two steps to enable use of the Ambisonics localization algorithms described in [7]. Ambisonics provides an alternative to Csound’s pan generator, with two significant differences. The <b>pan</b> generator is based on a Cartesian coordinate system, in which the location of the sound is specified by <em>X</em> and <em>Y</em> values. Ambisonics is based on a polar coordinate system, so that the location is expressed as the angle from the listener, in radians. Ambisonics also requires that the file be created in two steps, encoding and decoding. The <b>.orc</b> files will be presented here in pieces, to allow commentary to be interspersed. The instrument below is replicated three times, with each sent to a different quad out channel.</p>
+<pre>idur = p3
+    ihrv = p3*100
+    ipitch = (1/ihrv)*440
+    iamp = ampdb(ihrv)
+    ivol = iamp*3000</pre>
+<p>Following the standard header declaration of sample and control rates, the basic parameters are applied to multiples of <b>p3</b>. The variable <b>ihrv</b> is used when the original HRV value is needed. Pitch is derived by multiplying each value by 440, as described previously, and then taking the inverse of that value. The inverse avoids a counter-intuitive interpretation of pitch from the variability change: in other words, longer time intervals between beats represent a lowering of the heart rate. But if each value is simply multiplied by 440, higher pitch frequencies will be produced from lower heart frequencies. Taking the inverse of each HRV value per delta time creates pitch levels which increase in frequency as the heart frequency increases. The duration value, <b>idur</b>, is taken from <b>p3</b>, so that there is no overlap among the notes. The amplitude value, <b>iamp</b>, is taken from <b>(p3*100)</b>, and the actual volume is taken by multiplying the <b>iamp</b> value by 3000.</p>
+<p>Ambisonics’ localization principles are based on simulating the response characteristics of the Soundfield microphone, which is actually four microphones in one. There are three perpendicular figure-eight microphones forming an <em>X</em>, <em>Y</em> and <em>Z</em> axis, and an omnidirectional microphone which acts as a scalar to the overall signal. The four signals contain information on the horizontal and the vertical angles within a unit sphere around the listener. The two angles are specified with variables <b>kone</b> and <b>ktwo</b>.</p>
+<pre>kone = ihrv*.7854 ; ihrv*pi/4 radians
+    ktwo = 0</pre>
+<p>These are normally determined by pfields in the <b>.orc</b> file, which give the measurement in the <em>X-Y</em> and <em>Z</em> planes. The value <b>kone</b> represents the radian value of the intended angle in <em>X</em> -<em>Y</em> values, with the origin located to the listener’s right. The value <b>ktwo</b> corresponds to the radian value in the <em>Z</em> axis. In practice, this axis is only realized when playback takes place in an 8-channel cube. For a quadraphonic system, this step is a formality, and the value is maintained at zero. As is seen in the figure, the value of 0 neutralizes the contribution of <b>ktwo</b> to the patch; it is included to complete the illustration of the Ambisonics’ encoding process. For <em>instr 1</em>, a median HRV value of 1.0 corresponds to a position located directly in speaker one, at 45° (π/4 radians, or .7854). Multiplying each HRV value by the float value for this radian measurement produces notes in <em>instr 1</em> which all fall in the proximity of the speaker 1. Similarly, the values for <em>instr 2</em> are located in the proximity of Channel 2, at 135° (3π/4 radians, or 2.3562); <em>instr 3</em> is located near Channel 3, at 225° (5π/4 radians, or 3.927); <em>instr 4</em> is assigned to Channel 4, at 315° (7π/4 radians, or 5.4978).</p>
+<pre>kenv linen ivol, idur*.01, idur,
+    idur*.15
+    if (p3 &lt; .008) goto wave2
+    if ((p3 &gt;= .008) &amp;&amp; (p3 &lt; .0095)) goto wave3
+    if ((p3 &gt;= .0095) &amp;&amp; (p3 &lt; .011)) goto wave1
+    if (p3 &gt;= .011) goto wave4
+    wave2:
+    a5 oscili kenv, ipitch, 2
+    goto contin
+    wave3:
+    a5 oscili kenv, ipitch, 3
+    goto contin
+    wave1:
+    a5 oscili kenv, ipitch, 1
+    goto contin
+    wave4:
+    a5 oscili kenv, ipitch, 4
+    goto contin</pre>
+<p>Following the declaration of a volume envelope, <b>kenv</b>, is a series of four conditional statements. Depending on four ranges for the HRV values, chosen arbitrarily for this model, the sound is produced by one of four definitions of <b>a5</b>, which differ only by lookup function table in the <b>.sco</b> file. This division of the data into four timbral elements is meant to emphasize any tendencies toward a certain value range.</p>
+<p>The last lines of each instrument complete the Ambisonics algorithm by taking values from the sine and cosine of the <b>kone</b> parameter, producing four encoded channels and sending them to the four quadraphonic outputs. <b>ax</b>, <b>ay</b> and <b>az</b> are based on the location information recorded by each of the three figure-eight microphones. <b>aw</b> simulates the signal from the omni-directional microphone, which distributes a uniform, "base" signal over the four channels.</p>
+<pre>contin:
+    kca = cos(kone)
+    ksa = sin(kone)
+    kcb = cos(ktwo) ;for quad, cos(0)=1
+    ksb = sin(ktwo) ;for quad, sin(0)=0
+    ax = a5*kca*kcb
+    ay = a5*ksa*kcb
+    az = a5*ksb
+    aw = a5*.707
+    outq ax,ay,az,aw
+    endin</pre>
+<figure class="gif"><img src="data:image/png;base64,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" width="720" height="613" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 12.4.</b> Block diagram of the encoding orchestra.</figcaption></figure>
+<p>The resulting soundfile is imported via a <b>soundin</b> generator to the decoding <b>.orc</b> file, where each channel is put through a decoding equation which distributes the signal over the four channels. These equations are based on phase relationships which are the basis of M-S stereophony, described in [4] and numerous other sources.</p>
+<pre>instr 1
+    ay,ax,az,aw soundin "[name of file]"
+    a1 = aw + (ax*.707) + (ay*.707)
+    a2 = aw + (ax*.707) - (ay*.707)
+    a3 = aw - (ax*.707) - (ay*.707)
+    a4 = aw - (ax*.707) + (ay*.707)
+    outq a1,a2,a3,a4
+    endin</pre>
+<p>The first two channels for the <b>soundin</b> generator were switched because Csound treats quad channels differently than the circular pattern employed by the Ambisonics equations. In Csound, the odd channels, 1 and 3, are to the left front and rear, and the even channels are to the right. Switching <b>ax</b> and <b>ay</b> was just one way to compensate for this difference. It would have been just as easy to switch channels 1 and 2 at the output stage of the encoding instrument, or to switch the two audio outputs.</p>
+<div class="run" data-t="1201"></div><p class="cap"><b>Figure 12.5.</b> The third version, complete. Four streams read the same data at four speeds, 100, 50, 25 and 12.5 times faster than the heart. The CSD encodes and decodes in one step and folds the four loudspeakers to stereo.</p><div class="mod"><h4>Csound today</h4><p>The score of the original has one <b>i</b> statement for each heart beat, some seven thousand lines. Here the 3552 measurements are in a file, <em>hrv.txt,</em> that <b>GEN23</b> reads into a table, and an instrument schedules the notes, as the authors foresaw at the end of the chapter. Csound also has Ambisonics now, in the opcodes <b>bformenc1</b> and <b>bformdec1.</b></p></div>
+</div></section>
+<section id="conclusions"><div class="w"><h2>Conclusions and Projections</h2>
+<p>The sound file produced by this instrument has a high density, due to the 6,300-or-so note events over the thirty seconds of its duration. The type of auditory overview created depends on the time compression employed. The intention of the conditional step in the encoding <b>.orc</b> file, as described above, is to give any significant indications of shifts among predefined, quantized steps. Refining these levels of definition is the next step, with the aim of creating effective auditory correlates to the elements which factor into a patient’s risk stratification, the overall assessment of the patient’s condition.</p>
+<p>The reduced version of the <b>.sco</b> file for the third implementation can be created by a C function. The first two implementations were hampered by limited numbers of values which could be loaded into a spreadsheet and by long computation times. The beauty of Csound (in this case) is that it can just as easily perform all these computations with statements in the .<b>orc</b> file. As for the .<b>sco</b> file, it will be a simple matter to write a function which generates it automatically by reading each HRV value from the source file—or every <em>n</em>th value, or the average of every <em>n</em> values—dividing it by a user-specified amount, and then sending the new value and a cumulative total out to a <b>.sco</b> file.</p>
+<p>Given the many different statistical measures applied to HRV data, auditory display may become an effective method for examining new superpositions of different statistical treatments. Localization may be a key to such comparisons. Spatial imaging is a somewhat slippery factor in the perception of multiple events, as reported in [2]. Spatial separation alone is not sufficient for the auditory system to perceive two events. Audio technology relies on this fact in its use of phantom imaging: a signal produced identically from two speakers will be localized directly between them. Panning effects are produced by adjusting the relative volumes of the speakers, causing the image to "drift" towards the speaker which produces the louder signal. The effect demonstrates a heuristic of the auditory system to fuse events from different locations—all other parameters being equal. The slightest difference in the signals, however, will cause them to segregate and be perceived as two independent streams. Small frequency differences, for example, which are imperceptible when two tones are panned center, become noticeable when the tones are panned to opposite channels. The phantom imaging falls apart, and the auditory image becomes that of two distinct streams, emitted from the respective speakers.</p>
+<p>Discussion of stereophonic imaging, however, has a tendency to focus on localizability as the measure of its effectiveness. The better the listeners are able to localize sound events, the better the stereophonic system is said to be. Its place in auditory display consideration is somewhat tenuous as a result, as reported in [5]. Asking people to make judgments based on the location of a cue, which might differ by a few degrees from its last occurrence, is not likely to yield promising results. The eyes are superior to the ears in identifying precise changes in space. The place for localization in the auditory analysis of data, then, might seem curious: certainly, it is unlikely that a physician could determine anything based on pinpointing a blip in the quadraphonic field. Little has been written, however, on the auditory streaming effects inherent in stereophonic separation, and their qualitative changes in perception. Incorporating a spatial set of parameters can affect the cohesion and segregation of sound events. The quadraphonic implementation of this patch raises the question of whether similar timbral sources assigned to different speakers can be distinguished. Spatialization applied to a more sophisticated statistical treatment may yield significant commonalities or differences which may not be as readily apparent in a visual representation.</p>
+<p>Ultimately, clinical implementation will be dependent on the amount of listener education which is necessary to understanding the auditory data. Since cardiologists have well-developed ears—accustomed as they are to detecting nuances in the heart through the stethoscope—the slope of the learning curve would depend on a balancing of two considerations, described in [1]. On the one hand, there is the auditory display concept of the "beacon", which refers to a distinct sonic event designed to happen when some known condition is reached. (For a simplified example, if the heart rate were to go below a certain value, a bell could ring.) With a focus on creating beacons for significant HRV events, it becomes the burden of the synthesist to create a display which makes the significance clear, rather than the burden of the cardiologist to learn to hear it. On the other hand, by emphasizing known conditions, one would not want to impose constraints on the display which might obscure features that are not expected. A successful system will have to make known factors explicit, while remaining general enough to allow unexpected factors to be perceived.</p>
+<p>Auditory display is a rewarding study due to its inter-disciplinary nature. The sound synthesist must become familiar with the terminology and problems of a research field, in this case cardiology, in order to create an effective auditory display for it. Much work remains to be done before any clinical implementation of the work described here is feasible, but it is clear at this point that Csound can easily be tailored to function as an auditory spreadsheet, and as such it is a natural choice for research applications.</p>
+
+
+<h3>Acknowledgment:</h3>
+<p>Partial funding for this project was provided from the Natural Sciences Engineering and Research Council.</p>
+</div></section>
+<section id="references"><div class="w"><h2>References:</h2>
+<p>[1] "Heart Rate Variability: Standards of Measurement, Physiological Interpretation, and Clinical Use." Special Report of the Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology. <em>Circulation</em>. 1996;93:1043-1065.</p>
+<p>[2] Bregman, Albert S. <em>Auditory Scene Analysis: The Perceptual Organization of Sound</em>. Cambridge, MA: MIT Press, 1990.</p>
+<p>[3] Davids, Zach. <em>Heartsongs: Musical Mappings of the Heartbeat</em>. Wellesley, MA: Ivory Moon Recordings. 1995. Liner notes: Ary L. Goldberger, Zach Goldberger, Chung-Kang Peng, Paul Trunfio.</p>
+<p>[4] Dickreiter, Michael. <em>Tonmeister Technology.</em> New York: Temmer Enterprises, Inc., 1989.</p>
+<p>[5] Kramer, Gregory, ed. <em>Auditory Display: Sonification, Audification and Auditory Interfaces</em>. Proceedings Volume XVIII, Santa Fe Institute: Studies in the Sciences of Complexity. Reading, MA: Addison-Wesley Publishing Company, The Advanced Book Program, 1994.</p>
+<p>[6] Lombreglia, Ralph. "Every Good Boy Deserves Favor." <em>The Atlantic Monthly</em>, December 1993.</p>
+<p>[7] Malham, D.B. and A. Myatt. "3-D Sound Spatialization using Ambisonic Techniques." <em>Computer Music Journal</em> 19(4), Spring 1995: 58-70.</p>
+<p>Mark Ballora, Bruce Pennycook, Leon Glass</p><p style="color:var(--soft)">Chapter 12 of the CD-ROM of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch112-csds.js"></script>
+<script src="ch112-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#cdrom">All chapters</a>'+[['intro','Introduction'],['background','Background'],['implementation','Implementation'],['the-orchestra','The orchestra'],['conclusions','Conclusions'],['references','References']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch112-style')==='modern'?'modern':'classic';
+const key=t=>`ch112-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch112-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='1201')$('#hero-play').textContent=s==='Play'?'Play the heart':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='1201'?stop():play('1201');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='1201')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
