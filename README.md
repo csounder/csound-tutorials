@@ -1,9 +1,23 @@
-# Csound Tutorials by Dr. Richard Boulanger
+# Csound Tutorials and The Csound Book, CSD Edition
 
-Two Csound tutorials that run in the browser. Every instrument is a complete CSD file that you can play, change and hear on the page, in classic Csound style and in the modern style of Csound 7.
+Csound tutorials that run in the browser. Every instrument is a complete CSD file that you can play, change and hear on the page, in classic Csound style and in the modern style of Csound 7.
 
-- **An Instrument Design TOOTorial** (`toots/`): thirteen instruments, from one sine wave to spectral fusion.
-- **Introduction to Sound Design in Csound** (`chapter1/`): Chapter 1 of *The Csound Book*, with six sound design etudes and instruments 101 to 143.
+See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app).
+
+## An Instrument Design TOOTorial
+
+`toots/`, by Dr. Richard Boulanger: thirteen instruments, from one sine wave to spectral fusion.
+
+## The Csound Book
+
+| Chapter | Title | Author | To print | Review notes |
+|---|---|---|---|---|
+| 1 | [Introduction to Sound Design in Csound](chapter1/) | Richard Boulanger | [PDF](downloads/Csound-Book-Chapter-1.pdf) |  |
+| 2 | [Understanding and Using Csound’s GEN Routines](chapter2/) | Jon Christopher Nelson | [PDF](downloads/Csound-Book-Chapter-2.pdf) | [Notes](chapter2/NOTES.md) |
+| 3 | [What Happens When You Run Csound](chapter3/) | John ffitch | [PDF](downloads/Csound-Book-Chapter-3.pdf) | [Notes](chapter3/NOTES.md) |
+| 11 | [A Survey of Classic Synthesis Techniques in Csound](chapter11/) | Rajmil Fischman | [PDF](downloads/Csound-Book-Chapter-11.pdf) | [Notes](chapter11/NOTES.md) |
+
+The review notes list every change to the instruments and the text, and the questions that are still open.
 
 ## Run it
 
@@ -11,10 +25,10 @@ Open `index.html` in Chrome, or serve this folder with any web server. There is 
 
 ## Use the CSDs on your own computer
 
-The files are in the `classic` and `modern` folders of each tutorial, next to the soundfiles they use. The classic files run in Csound 6 and 7, and the modern ones need Csound 7. The `downloads` folder has the same files as zips, and both tutorials as PDFs.
+The files are in the `classic` and `modern` folders of each chapter, next to the soundfiles they use. The modern files need Csound 7. The `downloads` folder has the same files as zips.
 
 All the files use the header of the Csound Reference Manual: `sr = 44100`, `ksmps = 32`, `nchnls = 2`, `0dbfs = 1`.
 
 ## Credits
 
-Text and instruments by Dr. Richard Boulanger, Berklee College of Music. Chapter 1 is from *The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming*, MIT Press, and is shared online with the permission of MIT Press.
+The Toots and Chapter 1 are by Dr. Richard Boulanger, Berklee College of Music. The other chapters are by the authors listed above. *The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming* is edited by Richard Boulanger, MIT Press, and is shared online with the permission of MIT Press.

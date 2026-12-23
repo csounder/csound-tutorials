@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>What Happens When You Run Csound</title>
+<meta name="claude:search" content="Chapter 3 of The Csound Book, by John ffitch, as an interactive page: how Csound compiles an orchestra, sorts a score and performs it, with every information, warning and error message explained, its Csound 7 wording, and broken CSDs to mend.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>What Happens When You Run a Csound Program</h1>
+<p>Chapter 3 of <i>The Csound Book</i><br>John ffitch</p>
+<p>What Csound does with your orchestra and your score, what its messages mean, and what to do when it says no. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="301" id="hero-play">Play figure 3.1</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">OSCIL</text><text x="72" y="56" font-size="14">EXPON</text><text x="30" y="90" font-size="16">pitch</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">amp</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}.msgs{overflow-x:auto}.msgs table{min-width:640px;width:100%}.msgs td{vertical-align:top}.msgs td:first-child{width:42%}.msgs td:nth-child(2){width:14%}.msgs code{white-space:normal;overflow-wrap:anywhere}.msgs .why td{width:auto;padding-bottom:1.5em;border-bottom:2px solid var(--line)}.msgs tbody{break-inside:avoid}.refs p{margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#running,#orchestra,#score,#performance,#messages,#mistakes,#conclusion,#reference{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>Csound is a reasonably large program. In this chapter, I am not aiming to give a complete description, for which there is no alternative to reading the source code itself. Rather, I plan to give you a general introduction to the various components of the program so that you will understand how they fit together. In addition, I will provide you with sufficient details about the operation of the program so that error and warning messages may be better understood and problems may be both appreciated and avoided.</p>
+<h3 id="page">Reading the messages on this page</h3>
+<p>Every CSD in this chapter runs right here in your browser. Press Play and watch the <b>Csound console</b> under the code: it shows, word for word, what Csound says while it works. In this chapter the console is the point, so it starts open. The code is live. Change something, press Play again, and see how the messages change. Reset brings back the original.</p>
+<p>Some of these CSDs are broken on purpose. They are the quickest way to learn what an error message is telling you, and mending them takes only a few keystrokes.</p>
+<p>Each CSD comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one in the printed book. The modern style uses the Csound 7 syntax, with named and typed variables, and builds the function tables in the orchestra. The header sets <code>0dbfs = 1</code>, so an amplitude of 20000 has become 0.6, and a mono instrument ends with <code>outall</code>. <a href="https://csound-tutorials.netlify.app/chapter1/#zerodbfs">Chapter 1</a> explains why.</p>
+<p>John ffitch wrote this chapter in 1998, when Csound was at version 3.48, and the listings in figures 3.3 to 3.7 are what it printed then. They are reproduced as they were, old file names and all. Under each one you can run the same music today and compare.</p>
+</div></section>
+<section id="running"><div class="w"><h2>Running Csound</h2>
+<p>When running Csound, there are actually three kinds of information that are passed to the program: (1) the various “command-line flags,” that set and control detailed aspects of the way Csound works; (2) the orchestra file; and (3) the score file—be it text-based, a MIDI file, real-time MIDI, real-time audio, or any combination of these inputs. For the present, we will not consider MIDI or real-time audio inputs. Rather, we will focus on Csound’s traditional text-based score file.</p>
+<p>Essentially, the three types of information that the user presents to the Csound program point to the three main functions of the software: (1) general control and house-keeping; (2) orchestra translation; and (3) score translation. You might be asking, “What about the synthesis?” Well, in my three-part division of labor, I will include Csound’s rendering or sound synthesis actions as an aspect of part 1 or control.</p>
+<figure data-d="flow"><figcaption>The three jobs that this chapter describes. (New in this edition.)</figcaption></figure>
+<div class="mod"><h4>Csound today</h4><p>A CSD file holds all three kinds of information in one place. The flags go in <code>&lt;CsOptions&gt;</code>, the orchestra in <code>&lt;CsInstruments&gt;</code>, and the score in <code>&lt;CsScore&gt;</code>.</p></div>
+<h3>Argument Decoding</h3>
+<p>Most implementations of Csound feature some form of graphical user interface (GUI) that allows the user to set program options by selecting from menus, choosing files through dialog boxes and clicking on-screen buttons with a mouse or pointing device. The original interface to Csound, however, was through a text-based “command-line” with options. And in fact, the command-line interface is still accessible from most of today’s graphical “front-ends.” For the sake of clarity, it is this command-line interface that will be described here.</p>
+<h3>File Names</h3>
+<p>Csound requires but two arguments to run: the names of the orchestra and the score files. These can be specified without any additional or special flags. This is because Csound has default settings for all flags. When you run the program, the number of names is checked and an error message would be produced warning if one or both were missing, or if there were more than two file names specified.</p>
+<div class="mod"><h4>Csound today</h4><p>A CSD is a single file, so there is only one name to give: <code>csound 301.csd</code>. Separate orchestra and score files still work too.</p></div>
+<h3>Flags</h3>
+<p>Flags are command-line options. They are introduced with a “-” character. In general, command-line flags control the form of the output, such as the size of the sample (8, 16 or 32-bit) or the header format (AIFF, WAVE, Floating Point) as well as specifying the name of the input MIDI file, the name of the listing file used for debugging purposes, and the name of the output file. Other flags control the quantity of messages the system generates, the quality of graphics and a number of other special features. The manual gives a complete list of these flags.</p>
+<p>Most flags are checked for validity, so it is possible to get error messages or warnings from the argument decoding. For example, it is wrong to specify both WAVE and AIFF output and any such attempt would give rise to a message. Many graphical user interfaces would not even allow such a selection. With a graphical user interface the checking itself may be done in a different way, but the purpose is the same: to control the detailed behavior of Csound.</p>
+<div class="mod"><h4>Csound today</h4><p>The CSDs in this chapter have two flags in <code>&lt;CsOptions&gt;</code>. <code>-odac</code> sends the sound to your speakers and not to a file. <code>-d</code> leaves out the small text drawing that Csound makes of every function table, which keeps the console short. Delete <code>-d</code> in any of them and press Play to see the drawings.</p></div>
+</div></section>
+<section id="orchestra"><div class="w"><h2>Orchestra Compilation</h2>
+<p>The orchestra file describes the individual instruments in a language for signal processing. In common with all computer languages, this language has to be translated into an internal form that is usable by the control components. This translation takes place in two parts, as described in the source files <em>otran.c</em> and <em>oload.c,</em> together with associated files such as <em>rdorch.c.</em></p>
+<div class="run" data-t="301"></div><p class="cap"><b>Figure 3.1.</b> The complete CSD, with <em>instr 301, instr 302</em> and <em>instr 399,</em> a simple stereo orchestra consisting of two instruments and a global reverb. Note that only the reverb instrument generates output to both channels.</p>
+<p>The first stage of any compilation process is the recognition of the words of the language. Csound checks for a number of possible errors. It notices missing labels, variables whose values are used but unassigned, and similar errors. If the orchestra is a particularly big one, or has a large number of variables, Csound will expand from its initial allocations of space for the translation process. This is sometimes accompanied by a short message indicating that expansion has happened. Larger orchestras inevitably take longer to compile and so such a message serves as a warning that you may have to wait a while.</p>
+<p>For each opcode there are usually two kinds of associated action, an initialization and an action to be performed at the control or audio rate. The first task the compilation has to achieve is to arrange that each opcode in an instrument be initialized. The second task is to call these opcode-actions with the appropriate arguments for as long as required by the score. The orchestra translation creates structures that facilitate this, but they are only used during the performance. The performance needs to know what to play and when to play and this information is read from the score or MIDI file.</p>
+<div class="mod"><h4>Csound today</h4><p>The source files have changed since then. The orchestra is now read by a parser written with the tools Flex and Bison, and Csound 7 also checks the type of every variable and every opcode argument before it plays a note. The two jobs described here, setting up the initialization and setting up the performance, are the same.</p></div>
+<div class="mod"><h4>In the modern version</h4><p>The global reverb send is <code>Reverb@global:a</code>. Each note adds to it with <code>+=</code>, and <em>instr 399</em> sets it back to 0 after using it.</p></div>
+</div></section>
+<section id="score"><div class="w"><h2>Score Compilation</h2>
+<p>The score language is just a collection of events, with information about when to play and what to play. As such, the score does not need much alteration or translation. The two main actions needed by the score compiler are: (1) to sort the note events into time-order; and (2) to take account of the number of beats per second plus any accelerations and decelerations. The sorting is necessary as Csound allows the notes to be written in any order because it is sometimes more convenient to write one instrument’s part in total before writing the other parts. While sorting, the system also takes account of the non-numerical characters in the score language, like the <em>carry</em> (<b>.</b>) and the <em>ramp</em> (&gt;) characters, expanding them to numeric values. The result of all this analysis and sorting can be seen in the file <em>score.srt,</em> which is produced as a side effect of running Csound. The score in figure 3.2 is shown as written by the user. The score in figure 3.3 is the translated version as it appears in the <em>score.srt</em> file.</p>
+<pre>i 399    0         42        1
+
+i 301    0.0       0.5       8.05      ; F
+i 301    0.5       1.5       8.07      ; G
+i 301    2.0       1.0       8.07      ; G
+i 301    3.0       0.5       8.07      ; G
+i 301    3.5       0.5       8.09      ; A
+i 301    4.0       0.5       8.11      ; B
+i 301    4.5       1.5       9.00      ; C
+
+i 301    18.0      1.0       8.06      ; F#
+i 301    18.0      1.0       8.09      ; A
+i 301    19.0      1.0       8.07      ; G
+i 301    19.0      1.0       8.04      ; E
+i 301    20.0      1.0       8.05      ; F
+
+i 302    1.0       0.5       7.00      ; C
+i 302    1.5       0.5       7.02      ; D
+i 302    2.0       0.5       7.04      ; E
+i 302    2.5       0.5       7.05      ; F
+i 302    3.0       2.0       7.05      ; F
+i 302    5.0       0.5       7.05      ; F
+i 302    5.5       0.5       7.07      ; G
+
+i 302    18.0      1.0       8.00      ; C
+i 302    18.0      1.0       8.04      ; E
+i 302    19.0      1.0       7.11      ; B
+i 302    20.0      1.0       8.00      ; C
+i 302    20.0      1.0       7.08      ; G#
+
+t        0 120     10 100    20 120</pre><p class="cap"><b>Figure 3.2.</b> Note-list from the score file for the orchestra shown in figure 3.1, a two instrument score in which both parts are listed separately and in which variable tempo is specified.</p>
+<pre>w 0      120    10          100       20           120
+i 301    0      0           .5        .2512500     8.05
+i 399    0      0           42        22           1
+i 301    .5     .25125      1.5       .76875000    8.07
+i 302    1      .505        .5        .25625000    7.00
+i 302    1.5    .76125      .5        .25874996    7.02
+i 301    2      1.02        1         .52499997    8.07
+i 302    2      1.02        .5        .26125000    7.04
+i 302    2.5    1.28125     .5        .26374995    7.05
+i 301    3      1.545       .5        .26625000    8.07
+i 302    3      1.545       2         1.0800000    7.05
+i 301    3.5    1.81125     .5        .26874995    8.09
+i 301    4      2.08        .5        .27125000    8.11
+i 301    4.5    2.35125     1.5       .82875030    9.00
+i 302    5      2.625       .5        .27625010    7.05
+i 302    5.5    2.90125     .5        .27875018    7.07
+i 301    18     9.98        1         .51500030    8.06
+i 301    18     9.98        1         .51500030    8.09
+i 302    18     9.98        1         .51500030    8.00
+i 302    18     9.98        1         .51500030    8.04
+i 301    19     10.495      1         .50500010    8.07
+i 301    19     10.495      1         .50500010    8.04
+i 302    19     10.495      1         .50500010    7.11
+i 301    20     11          1         .50000000    8.05
+i 302    20     11          1         .50000000    8.00
+i 302    20     11          1         .50000000    7.08
+e</pre><p class="cap"><b>Figure 3.3.</b> After compilation, the sorted score file from figure 3.2. Note that the instruments are time and number ordered and that the tempo statement is at the top.</p>
+<p>The sorted and normalized score (reformatted slightly to make it easier to read) is shown in figure 3.3. The most obvious feature of this score is the time-ordering (<em>p2</em>) of events. Looking a little closer, you see that there are 6 parameter fields (p-fields) while the original score file only has 4. The additional two fields are the third and fifth, which give the time in seconds of the start time and length of the note. As this score has a nonconstant beat speed, as defined by the <b>t</b>-statement, these additional parameters are not such simple values. This form allows Csound to work in seconds, but report the start and end of events in beats, which is easier to relate to the original score. Also, the tempo information in the score’s <b>t</b>-statement is transformed to the <b>w</b>-statement.</p>
+<figure><svg viewBox="0 0 620 240" width="620" role="img" aria-label="The notes of instr 301 and 302 in beats and in seconds" class="th"><text x="20.0" y="20.0" text-anchor="start" class="sm">score time, in beats</text><rect x="20.0" y="30" width="10.6" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="32.1" y="30" width="34.8" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="68.3" y="30" width="22.7" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="92.5" y="30" width="10.6" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="104.6" y="30" width="10.6" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="116.7" y="30" width="10.6" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="128.8" y="30" width="34.8" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="455.0" y="30" width="22.7" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="455.0" y="30" width="22.7" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="479.2" y="30" width="22.7" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="479.2" y="30" width="22.7" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="503.3" y="30" width="22.7" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="44.2" y="58" width="10.6" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="56.2" y="58" width="10.6" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="68.3" y="58" width="10.6" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="80.4" y="58" width="10.6" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="92.5" y="58" width="46.8" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="140.8" y="58" width="10.6" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="152.9" y="58" width="10.6" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="455.0" y="58" width="22.7" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="455.0" y="58" width="22.7" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="479.2" y="58" width="22.7" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="503.3" y="58" width="22.7" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="503.3" y="58" width="22.7" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><path class="ax" d="M20.0 86.0L600.0 86.0"/><path class="ax" d="M20.0 86.0L20.0 91.0"/><text x="20.0" y="106.0" text-anchor="middle" class="sm">0</text><path class="ax" d="M68.3 86.0L68.3 91.0"/><text x="68.3" y="106.0" text-anchor="middle" class="sm">2</text><path class="ax" d="M116.7 86.0L116.7 91.0"/><text x="116.7" y="106.0" text-anchor="middle" class="sm">4</text><path class="ax" d="M165.0 86.0L165.0 91.0"/><text x="165.0" y="106.0" text-anchor="middle" class="sm">6</text><path class="ax" d="M213.3 86.0L213.3 91.0"/><text x="213.3" y="106.0" text-anchor="middle" class="sm">8</text><path class="ax" d="M261.7 86.0L261.7 91.0"/><text x="261.7" y="106.0" text-anchor="middle" class="sm">10</text><path class="ax" d="M310.0 86.0L310.0 91.0"/><text x="310.0" y="106.0" text-anchor="middle" class="sm">12</text><path class="ax" d="M358.3 86.0L358.3 91.0"/><text x="358.3" y="106.0" text-anchor="middle" class="sm">14</text><path class="ax" d="M406.7 86.0L406.7 91.0"/><text x="406.7" y="106.0" text-anchor="middle" class="sm">16</text><path class="ax" d="M455.0 86.0L455.0 91.0"/><text x="455.0" y="106.0" text-anchor="middle" class="sm">18</text><path class="ax" d="M503.3 86.0L503.3 91.0"/><text x="503.3" y="106.0" text-anchor="middle" class="sm">20</text><path class="ax" d="M551.7 86.0L551.7 91.0"/><text x="551.7" y="106.0" text-anchor="middle" class="sm">22</text><path class="ax" d="M600.0 86.0L600.0 91.0"/><text x="600.0" y="106.0" text-anchor="middle" class="sm">24</text><text x="20.0" y="140.0" text-anchor="start" class="sm">real time, in seconds</text><rect x="20.0" y="150" width="10.6" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="32.1" y="150" width="35.7" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="69.3" y="150" width="23.9" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="94.7" y="150" width="11.4" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="107.5" y="150" width="11.5" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="120.5" y="150" width="11.6" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="133.6" y="150" width="38.6" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="502.4" y="150" width="23.4" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="502.4" y="150" width="23.4" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="527.3" y="150" width="22.9" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="527.3" y="150" width="22.9" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="551.7" y="150" width="22.7" height="20" fill="var(--sun)" stroke="currentColor"/><rect x="44.4" y="178" width="10.9" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="56.8" y="178" width="11.0" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="69.3" y="178" width="11.1" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="81.9" y="178" width="11.2" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="94.7" y="178" width="50.7" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="146.9" y="178" width="11.9" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="160.2" y="178" width="12.0" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="502.4" y="178" width="23.4" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="502.4" y="178" width="23.4" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="527.3" y="178" width="22.9" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="551.7" y="178" width="22.7" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><rect x="551.7" y="178" width="22.7" height="20" fill="var(--ac,#1f3bd6)" stroke="currentColor"/><path class="ax" d="M20.0 206.0L600.0 206.0"/><path class="ax" d="M20.0 206.0L20.0 211.0"/><text x="20.0" y="226.0" text-anchor="middle" class="sm">0</text><path class="ax" d="M68.3 206.0L68.3 211.0"/><text x="68.3" y="226.0" text-anchor="middle" class="sm">1</text><path class="ax" d="M116.7 206.0L116.7 211.0"/><text x="116.7" y="226.0" text-anchor="middle" class="sm">2</text><path class="ax" d="M165.0 206.0L165.0 211.0"/><text x="165.0" y="226.0" text-anchor="middle" class="sm">3</text><path class="ax" d="M213.3 206.0L213.3 211.0"/><text x="213.3" y="226.0" text-anchor="middle" class="sm">4</text><path class="ax" d="M261.7 206.0L261.7 211.0"/><text x="261.7" y="226.0" text-anchor="middle" class="sm">5</text><path class="ax" d="M310.0 206.0L310.0 211.0"/><text x="310.0" y="226.0" text-anchor="middle" class="sm">6</text><path class="ax" d="M358.3 206.0L358.3 211.0"/><text x="358.3" y="226.0" text-anchor="middle" class="sm">7</text><path class="ax" d="M406.7 206.0L406.7 211.0"/><text x="406.7" y="226.0" text-anchor="middle" class="sm">8</text><path class="ax" d="M455.0 206.0L455.0 211.0"/><text x="455.0" y="226.0" text-anchor="middle" class="sm">9</text><path class="ax" d="M503.3 206.0L503.3 211.0"/><text x="503.3" y="226.0" text-anchor="middle" class="sm">10</text><path class="ax" d="M551.7 206.0L551.7 211.0"/><text x="551.7" y="226.0" text-anchor="middle" class="sm">11</text><path class="ax" d="M600.0 206.0L600.0 211.0"/><text x="600.0" y="226.0" text-anchor="middle" class="sm">12</text></svg><figcaption>The notes of figure 3.2, drawn from their beats (above) and from their seconds (below). <em>Instr 301</em> is yellow and <em>instr 302</em> is blue. The tempo falls from 120 to 100 and comes back, so the 21 beats of notes last 11.5 seconds. (New in this edition.)</figcaption></figure>
+<div class="mod"><h4>Csound today</h4><p>Csound still sorts and warps every score in this way, but it now does so in memory, and no longer leaves a <em>score.srt</em> file behind unless you ask for one.</p></div>
+</div></section>
+<section id="performance"><div class="w"><h2>Performance</h2>
+<p>Despite being written in C, Csound is in effect an object-oriented language in its implementation. The instrument definition is, in computer terminology, a <em>class,</em> which is used during the performance to create <em>instances</em> of the instrument for each “note” that is “played” upon it. Within each of these instances the individual opcodes are also object-like. They are assigned a data area, typically a small amount of memory, which is used to pass arguments between the opcodes. This data area is also reserved for variables associated with that particular instance of the instrument.</p>
+<p>Each opcode has two functions associated with it. The first receives the input values and initializes the local variables. Then, for each control period (for each sample at the k-rate) the second function of the opcode is called. A large contributory factor to the speed of Csound is the use of the <em>control-rate</em> rather than <em>audio-rate</em> for most operations. Since the aim is to render audio signals, the solution is to render all audio rate values in “blocks” of <em>ksmps</em> at a time. This allows the domination of the control rate. You can think of the k-rate as the master clock. In fact, audio variables are placed in vectors whose addresses are given in the argument data block.</p>
+<p>Thus the main responsibility of the performance system is to schedule the actions required by each note in time order, within each control period and if more than one instrument is active, to perform them in increasing instrument order. When using a score file as input, at each k-rate time, it may be necessary to initialize a number of new notes, deactivate a number of notes and then to call the k-rate functions of all active instruments.</p>
+<p>Whenever a new note is to be played, Csound looks to see if there is an instance of the required instrument available, because it was created earlier and is no longer being used. If so, it re-uses this instrument-instance, saving on the overheads of creating the necessary space. If there is no spare created instrument, it makes a new one and outputs the following message:</p>
+<pre>new alloc for instr 301:</pre>
+<p>When a note finishes, the space is retained for a later note on the same instrument. Only at the end of a section are the instruments deallocated. While apparently wasteful, this system saves on the time taken to create new instrument instances and is actually one of the reasons for the speed of Csound. Figure 3.4 shows the typical display from a Csound score and orchestra run.</p>
+<p>As you might notice, ends of notes are not always displayed. What the user sees in the display is a report of the score progress as new instruments are allocated, or when new notes are started. This is also because some instruments require internal memory whose size is not known until performance time. In these cases the initialization function itself must allocate the memory. Of course there are internal functions to take care of this, but there may be times when Csound will not run because you have not allocated enough RAM to the application or you do not have enough RAM in your computer.</p>
+<pre>new alloc for instr 301:
+new alloc for instr 399:
+B  0.000   ..  0.500  T  0.251 TT  0.251  M: 7997.5   5831.7
+B  0.500   ..  1.000  T  0.505 TT  0.505  M: 9882.4   6767.5
+new alloc for instr 302:
+B  1.000   ..  1.500  T  0.761 TT  0.761  M: 8001.5   15213.6
+B  1.500   ..  2.000  T  1.020 TT  1.020  M: 13419.9  18107.3
+B  2.000   ..  2.500  T  1.281 TT  1.281  M: 14198.0  25133.5
+B  2.500   ..  3.000  T  1.545 TT  1.545  M: 16622.9  25425.0
+B  3.000   ..  3.500  T  1.811 TT  1.811  M: 16372.1  16728.2
+B  3.500   ..  4.000  T  2.080 TT  2.080  M: 16325.5  16761.4
+B  4.000   ..  4.500  T  2.351 TT  2.351  M: 18931.5  20842.4
+B  4.500   ..  5.000  T  2.625 TT  2.625  M: 25155.2  22479.2
+B  5.000   ..  5.500  T  2.901 TT  2.901  M: 16542.0  22560.7
+B  5.500   ..  6.000  T  3.180 TT  3.180  M: 17882.1  25978.8
+B  6.000   ..  18.000 T  9.980 TT  9.980  M: 18540.5  18540.5
+new alloc for instr 301:
+new alloc for instr 302:
+B  18.000  ..  19.000 T  10.495 TT 10.495 M: 18262.0  22401.0
+B  19.000  ..  20.000 T  11.000 TT 11.000 M: 24652.0  24393.7
+B  20.000  ..  21.000 T  11.500 TT 11.500 M: 22107.2  28999.7
+B  21.000  ..  42.000 T  22.000 TT 22.000 M: 23660.9  23660.9</pre><p class="cap"><b>Figure 3.4.</b> Typical message output during performance, indicating: new instrument allocations (new alloc for <em>instr 301</em>); begin time of score events (B 0.000); the duration of the score event ( . . 0.500); the current time in this section (T 0.251); the total running time of the piece (TT 0.251) and the maximum amplitude of each channel (M: 7997.5 5831.7).</p>
+<p>The other action that could happen at performance-time is the creation of a table. This is rather like playing a note and there are internal functions that create the table. This is described in more detail in a later section.</p>
+<p>Press Play on <em>301.csd</em> <a href="#orchestra">above</a> and you will see the same story: the same allocations, and the same times in the <b>B</b>, <b>T</b> and <b>TT</b> columns. The amplitudes in the <b>M</b> column are now fractions of full scale, so 8000 has become 0.24.</p>
+</div></section>
+<section id="messages"><div class="w"><h2>Messages, Warnings, and Errors</h2>
+<p>In the process of compiling the Csound orchestra and performing the resulting sounds, the system will most likely produce a number of lines of output. These messages can be divided into three main categories: information, warnings and errors; the last category subdivides into fatal and nonfatal errors.</p>
+<h3>Information Messages</h3>
+<p>In common with other computer systems, there are a number of messages that are produced to provide information to the user. Figure 3.5 is an example output from a small Csound rendering.</p>
+<pre>orchname: Csound:Book:ffitch:303.orc
+scorename: Csound:Book:ffitch:303.sco
+sorting score ...
+     ... done
+orch compiler:
+16 lines read
+     instr 303
+MIT Csound: 3.483 (Jul 6 1998)
+(Mills/PPC: 3.4.8a2)
+orch now loaded
+audio buffered in 8192 sample-frame blocks
+writing 16384-byte blks of shorts to Csound:Soundfiles:303.snd (AIFF)
+SECTION 1:
+ftable 1:
+new alloc for instr 303:
+B 0.000 .. 2.000 T 2.000 TT 2.000 M: 9373.1
+B 2.000 .. 3.000 T 3.000 TT 3.000 M: 12292.8
+B 3.000 .. 4.000 T 4.000 TT 4.000 M: 16540.2
+end of section 1 sect peak amps: 16540.2
+inactive allocs returned to freespace
+SECTION 2:
+new alloc for instr 303:
+B 0.000 .. 4.000 T 4.000 TT 8.000 M: 20606.6
+end of section 2 sect peak amps: 20606.6
+inactive allocs returned to freespace
+SECTION 3:
+new alloc for instr 303:
+B 0.000 .. 2.000 T 2.000 TT 10.000 M: 9810.3
+B 2.000 .. 3.000 T 3.000 TT 11.000 M: 12426.7
+B 3.000 .. 4.000 T 4.000 TT 12.000 M: 16152.1
+end of section 3 sect peak amps: 16152.1
+inactive allocs returned to freespace
+SECTION 4:
+new alloc for instr 303:
+B 0.000 .. 4.000 T 4.000 TT 16.000 M: 19692.0
+end of section 4 sect peak amps: 19692.0
+end of score.   overall amps: 20606.6
+     overall samples out of range: 0
+0 errors in performance
+87 16384-byte soundblks of shorts written to Csound:Soundfiles:303.snd (AIFF)
+**Total Rendering time was: 11.91662 secs
+reopened 303.snd for playing</pre><p class="cap"><b>Figure 3.5.</b> Complete output of a simple score indicating source directories, Csound version, instrument allocation, event onset times, amplitudes, samples-out-of-range and errors in performance.</p>
+<p>Every one of the lines in figure 3.5 is an information message. These messages tell us the names and locations of the orchestra and score files (Csound: Book: ffitch: 303.orc, Csound: Book: ffitch: 303.sco) and what instrument is defined in it (instr 303). It also tells which version of Csound you are using (MIT Csound: 3.483 (Jul 6 1998)), where the output was written (written to Csound:Soundfiles:303.snd  (AIFF)), as well as its size (87 16384-byte soundblks of shorts). Each score event corresponds with a line beginning with the letter B. Each of these lines corresponds with the duration of the event in score-time and real-time, in both the section-time (T) and the overall piece-time (TT). The M information gives the maximum amplitude of the score at that event-time. (B 2.000 .. 3.000 T 3.000 TT 11.000 M: 12426.7). At the end of each section we are told that instruments are deallocated (inactive allocs returned to freespace) and the section peak amp (end of section 2 sect peak amps: 20606.6). At the end of the rendering we are reassured from the overall amplitude (end of score. overall amps:  20606.6) that the number of samples that were out of range was zero (overall samples out of range: 0). Finally, we are told how long it took to compute the file (**Total Rendering time was: 11.91662 secs). This information is particularly useful because it is an indication of the system performance. By comparing the time it took to generate the files with the total duration of the file, one can determine if the orchestra and score will run in real-time. For example, in figure 3.5 you can see that the total-time of the score was 16 seconds and the total rendering time took only 11.91662 seconds. There are other factors, of course, but given these numbers, this file would probably run in real-time on your system.</p>
+<p>There are a number of other information messages that can appear and the command line option <em>-m</em> (or the GUI equivalent) can control just how “informative” the system is. It should be noted, however, that if one is attempting to obtain real-time performance, the fewer messages produced, the more time there is for the “performance.” Printing, even on a screen, is still slow.</p>
+<div class="run" data-t="302"></div><p class="cap">The CSD that made figure 3.5. Its instrument is still <em>instr 303</em>, a physical model of a clarinet.</p>
+<div class="mod"><h4>Csound today</h4><p>Four things are different in the console now. The amplitudes are fractions of full scale. There are a few extra <b>B</b> lines, each a tenth of a second long, because <code>wgclar</code> holds its note a little past the end so that it can die away. The rendering time is reported as <em>Elapsed time</em>. And <em>overall samples out of range</em> appears only when there are some.</p></div>
+<h3>Warning Messages</h3>
+<p>In computer parlance, a <em>warning</em> is a message that suggests that there is a situation of which you should be aware. It might indicate a problem that should be fixed, but if left unaddressed, the results would still be valid and the job would still run. The most common warning message is one pointing out that there have been some samples out of range. Samples out of range means that the requested amplitude was greater than the resolution of the DAC. For instance, if you are writing 16-bit samples, then the maximum value that can be represented is 2<sup>15</sup>, or 32,768. When Csound computes notes, it sums their amplitudes. If two notes sounding at the same time each had an amplitude of 0.6 (20000 in the original), the output amplitude would be 1.2 and result in a warning message that there were 98572 samples out of range as in <em>304.csd.</em> Typically, if this number is small, indicating that there are only a few samples out of range, you might decide not to do anything about it, even if there were a slight reduction in audio quality and noticeable clicks or crackling. The program is offering advice that a reduction in amplitude might be warranted. Of course, if the number of samples that are too large in magnitude is a significant proportion of the audio output, the resulting audio may be so distorted as to be useless.</p>
+<figure><svg viewBox="0 0 630 180" width="630" role="img" aria-label="Two sine waves of 0.6 add up to a wave of 1.2, which goes over the line" class="th"><path class="da" d="M20.0 28.0L600.0 28.0"/><path class="da" d="M20.0 152.0L600.0 152.0"/><path class="ax" d="M20.0 90.0L600.0 90.0"/><path class="sig" d="M20.0 90.0L21.0 87.6L22.0 85.2L23.0 82.8L24.0 80.4L25.0 78.0L26.0 75.6L27.0 73.2L28.0 70.9L29.0 68.5L30.0 66.2L31.0 64.0L32.0 61.7L33.0 59.5L34.0 57.3L35.0 55.2L36.0 53.0L37.0 51.0L38.0 48.9L39.0 46.9L40.0 45.0L41.0 43.1L42.0 41.2L43.0 39.4L44.0 37.7L45.0 36.0L46.0 34.4L47.0 32.8L48.0 31.3L49.0 29.8L50.0 28.4L51.0 27.1L52.0 25.8L53.0 24.6L54.0 23.5L55.0 22.5L56.0 21.5L57.0 20.6L58.0 19.8L59.0 19.0L60.0 18.3L61.0 17.7L62.0 17.2L63.0 16.7L64.0 16.3L65.0 16.0L66.0 15.8L67.0 15.7L68.0 15.6L69.0 15.6L70.0 15.7L71.0 15.9L72.0 16.1L73.0 16.5L74.0 16.9L75.0 17.3L76.0 17.9L77.0 18.5L78.0 19.2L79.0 20.0L80.0 20.9L81.0 21.8L82.0 22.8L83.0 23.9L84.0 25.0L85.0 26.2L86.0 27.5L87.0 28.9L88.0 30.3L89.0 31.8L90.0 33.3L91.0 34.9L92.0 36.5L93.0 38.3L94.0 40.0L95.0 41.8L96.0 43.7L97.0 45.6L98.0 47.6L99.0 49.6L100.0 51.6L101.0 53.7L102.0 55.9L103.0 58.0L104.0 60.2L105.0 62.5L106.0 64.7L107.0 67.0L108.0 69.3L109.0 71.7L110.0 74.0L111.0 76.4L112.0 78.8L113.0 81.2L114.0 83.6L115.0 86.0L116.0 88.4L117.0 90.8L118.0 93.2L119.0 95.6L120.0 98.0L121.0 100.4L122.0 102.8L123.0 105.2L124.0 107.6L125.0 109.9L126.0 112.2L127.0 114.5L128.0 116.8L129.0 119.0L130.0 121.2L131.0 123.4L132.0 125.6L133.0 127.7L134.0 129.7L135.0 131.8L136.0 133.7L137.0 135.7L138.0 137.5L139.0 139.4L140.0 141.2L141.0 142.9L142.0 144.6L143.0 146.2L144.0 147.7L145.0 149.2L146.0 150.7L147.0 152.0L148.0 153.3L149.0 154.6L150.0 155.7L151.0 156.8L152.0 157.9L153.0 158.8L154.0 159.7L155.0 160.5L156.0 161.2L157.0 161.9L158.0 162.5L159.0 163.0L160.0 163.4L161.0 163.8L162.0 164.0L163.0 164.2L164.0 164.4L165.0 164.4L166.0 164.4L167.0 164.2L168.0 164.0L169.0 163.8L170.0 163.4L171.0 163.0L172.0 162.5L173.0 161.9L174.0 161.2L175.0 160.5L176.0 159.7L177.0 158.8L178.0 157.9L179.0 156.8L180.0 155.7L181.0 154.6L182.0 153.3L183.0 152.0L184.0 150.7L185.0 149.2L186.0 147.7L187.0 146.2L188.0 144.6L189.0 142.9L190.0 141.2L191.0 139.4L192.0 137.5L193.0 135.7L194.0 133.7L195.0 131.8L196.0 129.7L197.0 127.7L198.0 125.6L199.0 123.4L200.0 121.2L201.0 119.0L202.0 116.8L203.0 114.5L204.0 112.2L205.0 109.9L206.0 107.6L207.0 105.2L208.0 102.8L209.0 100.4L210.0 98.0L211.0 95.6L212.0 93.2L213.0 90.8L214.0 88.4L215.0 86.0L216.0 83.6L217.0 81.2L218.0 78.8L219.0 76.4L220.0 74.0L221.0 71.7L222.0 69.3L223.0 67.0L224.0 64.7L225.0 62.5L226.0 60.2L227.0 58.0L228.0 55.9L229.0 53.7L230.0 51.6L231.0 49.6L232.0 47.6L233.0 45.6L234.0 43.7L235.0 41.8L236.0 40.0L237.0 38.3L238.0 36.5L239.0 34.9L240.0 33.3L241.0 31.8L242.0 30.3L243.0 28.9L244.0 27.5L245.0 26.2L246.0 25.0L247.0 23.9L248.0 22.8L249.0 21.8L250.0 20.9L251.0 20.0L252.0 19.2L253.0 18.5L254.0 17.9L255.0 17.3L256.0 16.9L257.0 16.5L258.0 16.1L259.0 15.9L260.0 15.7L261.0 15.6L262.0 15.6L263.0 15.7L264.0 15.8L265.0 16.0L266.0 16.3L267.0 16.7L268.0 17.2L269.0 17.7L270.0 18.3L271.0 19.0L272.0 19.8L273.0 20.6L274.0 21.5L275.0 22.5L276.0 23.5L277.0 24.6L278.0 25.8L279.0 27.1L280.0 28.4L281.0 29.8L282.0 31.3L283.0 32.8L284.0 34.4L285.0 36.0L286.0 37.7L287.0 39.4L288.0 41.2L289.0 43.1L290.0 45.0L291.0 46.9L292.0 48.9L293.0 51.0L294.0 53.0L295.0 55.2L296.0 57.3L297.0 59.5L298.0 61.7L299.0 64.0L300.0 66.2L301.0 68.5L302.0 70.9L303.0 73.2L304.0 75.6L305.0 78.0L306.0 80.4L307.0 82.8L308.0 85.2L309.0 87.6L310.0 90.0L311.0 92.4L312.0 94.8L313.0 97.2L314.0 99.6L315.0 102.0L316.0 104.4L317.0 106.8L318.0 109.1L319.0 111.5L320.0 113.8L321.0 116.0L322.0 118.3L323.0 120.5L324.0 122.7L325.0 124.8L326.0 127.0L327.0 129.0L328.0 131.1L329.0 133.1L330.0 135.0L331.0 136.9L332.0 138.8L333.0 140.6L334.0 142.3L335.0 144.0L336.0 145.6L337.0 147.2L338.0 148.7L339.0 150.2L340.0 151.6L341.0 152.9L342.0 154.2L343.0 155.4L344.0 156.5L345.0 157.5L346.0 158.5L347.0 159.4L348.0 160.2L349.0 161.0L350.0 161.7L351.0 162.3L352.0 162.8L353.0 163.3L354.0 163.7L355.0 164.0L356.0 164.2L357.0 164.3L358.0 164.4L359.0 164.4L360.0 164.3L361.0 164.1L362.0 163.9L363.0 163.5L364.0 163.1L365.0 162.7L366.0 162.1L367.0 161.5L368.0 160.8L369.0 160.0L370.0 159.1L371.0 158.2L372.0 157.2L373.0 156.1L374.0 155.0L375.0 153.8L376.0 152.5L377.0 151.1L378.0 149.7L379.0 148.2L380.0 146.7L381.0 145.1L382.0 143.5L383.0 141.7L384.0 140.0L385.0 138.2L386.0 136.3L387.0 134.4L388.0 132.4L389.0 130.4L390.0 128.4L391.0 126.3L392.0 124.1L393.0 122.0L394.0 119.8L395.0 117.5L396.0 115.3L397.0 113.0L398.0 110.7L399.0 108.3L400.0 106.0L401.0 103.6L402.0 101.2L403.0 98.8L404.0 96.4L405.0 94.0L406.0 91.6L407.0 89.2L408.0 86.8L409.0 84.4L410.0 82.0L411.0 79.6L412.0 77.2L413.0 74.8L414.0 72.4L415.0 70.1L416.0 67.8L417.0 65.5L418.0 63.2L419.0 61.0L420.0 58.8L421.0 56.6L422.0 54.4L423.0 52.3L424.0 50.3L425.0 48.2L426.0 46.3L427.0 44.3L428.0 42.5L429.0 40.6L430.0 38.8L431.0 37.1L432.0 35.4L433.0 33.8L434.0 32.3L435.0 30.8L436.0 29.3L437.0 28.0L438.0 26.7L439.0 25.4L440.0 24.3L441.0 23.2L442.0 22.1L443.0 21.2L444.0 20.3L445.0 19.5L446.0 18.8L447.0 18.1L448.0 17.5L449.0 17.0L450.0 16.6L451.0 16.2L452.0 16.0L453.0 15.8L454.0 15.6L455.0 15.6L456.0 15.6L457.0 15.8L458.0 16.0L459.0 16.2L460.0 16.6L461.0 17.0L462.0 17.5L463.0 18.1L464.0 18.8L465.0 19.5L466.0 20.3L467.0 21.2L468.0 22.1L469.0 23.2L470.0 24.3L471.0 25.4L472.0 26.7L473.0 28.0L474.0 29.3L475.0 30.8L476.0 32.3L477.0 33.8L478.0 35.4L479.0 37.1L480.0 38.8L481.0 40.6L482.0 42.5L483.0 44.3L484.0 46.3L485.0 48.2L486.0 50.3L487.0 52.3L488.0 54.4L489.0 56.6L490.0 58.8L491.0 61.0L492.0 63.2L493.0 65.5L494.0 67.8L495.0 70.1L496.0 72.4L497.0 74.8L498.0 77.2L499.0 79.6L500.0 82.0L501.0 84.4L502.0 86.8L503.0 89.2L504.0 91.6L505.0 94.0L506.0 96.4L507.0 98.8L508.0 101.2L509.0 103.6L510.0 106.0L511.0 108.3L512.0 110.7L513.0 113.0L514.0 115.3L515.0 117.5L516.0 119.8L517.0 122.0L518.0 124.1L519.0 126.3L520.0 128.4L521.0 130.4L522.0 132.4L523.0 134.4L524.0 136.3L525.0 138.2L526.0 140.0L527.0 141.7L528.0 143.5L529.0 145.1L530.0 146.7L531.0 148.2L532.0 149.7L533.0 151.1L534.0 152.5L535.0 153.8L536.0 155.0L537.0 156.1L538.0 157.2L539.0 158.2L540.0 159.1L541.0 160.0L542.0 160.8L543.0 161.5L544.0 162.1L545.0 162.7L546.0 163.1L547.0 163.5L548.0 163.9L549.0 164.1L550.0 164.3L551.0 164.4L552.0 164.4L553.0 164.3L554.0 164.2L555.0 164.0L556.0 163.7L557.0 163.3L558.0 162.8L559.0 162.3L560.0 161.7L561.0 161.0L562.0 160.2L563.0 159.4L564.0 158.5L565.0 157.5L566.0 156.5L567.0 155.4L568.0 154.2L569.0 152.9L570.0 151.6L571.0 150.2L572.0 148.7L573.0 147.2L574.0 145.6L575.0 144.0L576.0 142.3L577.0 140.6L578.0 138.8L579.0 136.9L580.0 135.0L581.0 133.1L582.0 131.1L583.0 129.0L584.0 127.0L585.0 124.8L586.0 122.7L587.0 120.5L588.0 118.3L589.0 116.0L590.0 113.8L591.0 111.5L592.0 109.1L593.0 106.8L594.0 104.4L595.0 102.0L596.0 99.6L597.0 97.2L598.0 94.8L599.0 92.4L600.0 90.0"/><path class="da" d="M20.0 90.0L21.0 88.8L22.0 87.6L23.0 86.4L24.0 85.2L25.0 84.0L26.0 82.8L27.0 81.6L28.0 80.4L29.0 79.3L30.0 78.1L31.0 77.0L32.0 75.9L33.0 74.7L34.0 73.7L35.0 72.6L36.0 71.5L37.0 70.5L38.0 69.5L39.0 68.5L40.0 67.5L41.0 66.5L42.0 65.6L43.0 64.7L44.0 63.8L45.0 63.0L46.0 62.2L47.0 61.4L48.0 60.6L49.0 59.9L50.0 59.2L51.0 58.5L52.0 57.9L53.0 57.3L54.0 56.8L55.0 56.2L56.0 55.7L57.0 55.3L58.0 54.9L59.0 54.5L60.0 54.2L61.0 53.9L62.0 53.6L63.0 53.4L64.0 53.2L65.0 53.0L66.0 52.9L67.0 52.8L68.0 52.8L69.0 52.8L70.0 52.9L71.0 52.9L72.0 53.1L73.0 53.2L74.0 53.4L75.0 53.7L76.0 53.9L77.0 54.3L78.0 54.6L79.0 55.0L80.0 55.4L81.0 55.9L82.0 56.4L83.0 56.9L84.0 57.5L85.0 58.1L86.0 58.8L87.0 59.4L88.0 60.1L89.0 60.9L90.0 61.6L91.0 62.4L92.0 63.3L93.0 64.1L94.0 65.0L95.0 65.9L96.0 66.9L97.0 67.8L98.0 68.8L99.0 69.8L100.0 70.8L101.0 71.9L102.0 72.9L103.0 74.0L104.0 75.1L105.0 76.2L106.0 77.4L107.0 78.5L108.0 79.7L109.0 80.8L110.0 82.0L111.0 83.2L112.0 84.4L113.0 85.6L114.0 86.8L115.0 88.0L116.0 89.2L117.0 90.4L118.0 91.6L119.0 92.8L120.0 94.0L121.0 95.2L122.0 96.4L123.0 97.6L124.0 98.8L125.0 100.0L126.0 101.1L127.0 102.3L128.0 103.4L129.0 104.5L130.0 105.6L131.0 106.7L132.0 107.8L133.0 108.8L134.0 109.9L135.0 110.9L136.0 111.9L137.0 112.8L138.0 113.8L139.0 114.7L140.0 115.6L141.0 116.4L142.0 117.3L143.0 118.1L144.0 118.9L145.0 119.6L146.0 120.3L147.0 121.0L148.0 121.7L149.0 122.3L150.0 122.9L151.0 123.4L152.0 123.9L153.0 124.4L154.0 124.8L155.0 125.3L156.0 125.6L157.0 125.9L158.0 126.2L159.0 126.5L160.0 126.7L161.0 126.9L162.0 127.0L163.0 127.1L164.0 127.2L165.0 127.2L166.0 127.2L167.0 127.1L168.0 127.0L169.0 126.9L170.0 126.7L171.0 126.5L172.0 126.2L173.0 125.9L174.0 125.6L175.0 125.3L176.0 124.8L177.0 124.4L178.0 123.9L179.0 123.4L180.0 122.9L181.0 122.3L182.0 121.7L183.0 121.0L184.0 120.3L185.0 119.6L186.0 118.9L187.0 118.1L188.0 117.3L189.0 116.4L190.0 115.6L191.0 114.7L192.0 113.8L193.0 112.8L194.0 111.9L195.0 110.9L196.0 109.9L197.0 108.8L198.0 107.8L199.0 106.7L200.0 105.6L201.0 104.5L202.0 103.4L203.0 102.3L204.0 101.1L205.0 100.0L206.0 98.8L207.0 97.6L208.0 96.4L209.0 95.2L210.0 94.0L211.0 92.8L212.0 91.6L213.0 90.4L214.0 89.2L215.0 88.0L216.0 86.8L217.0 85.6L218.0 84.4L219.0 83.2L220.0 82.0L221.0 80.8L222.0 79.7L223.0 78.5L224.0 77.4L225.0 76.2L226.0 75.1L227.0 74.0L228.0 72.9L229.0 71.9L230.0 70.8L231.0 69.8L232.0 68.8L233.0 67.8L234.0 66.9L235.0 65.9L236.0 65.0L237.0 64.1L238.0 63.3L239.0 62.4L240.0 61.6L241.0 60.9L242.0 60.1L243.0 59.4L244.0 58.8L245.0 58.1L246.0 57.5L247.0 56.9L248.0 56.4L249.0 55.9L250.0 55.4L251.0 55.0L252.0 54.6L253.0 54.3L254.0 53.9L255.0 53.7L256.0 53.4L257.0 53.2L258.0 53.1L259.0 52.9L260.0 52.9L261.0 52.8L262.0 52.8L263.0 52.8L264.0 52.9L265.0 53.0L266.0 53.2L267.0 53.4L268.0 53.6L269.0 53.9L270.0 54.2L271.0 54.5L272.0 54.9L273.0 55.3L274.0 55.7L275.0 56.2L276.0 56.8L277.0 57.3L278.0 57.9L279.0 58.5L280.0 59.2L281.0 59.9L282.0 60.6L283.0 61.4L284.0 62.2L285.0 63.0L286.0 63.8L287.0 64.7L288.0 65.6L289.0 66.5L290.0 67.5L291.0 68.5L292.0 69.5L293.0 70.5L294.0 71.5L295.0 72.6L296.0 73.7L297.0 74.7L298.0 75.9L299.0 77.0L300.0 78.1L301.0 79.3L302.0 80.4L303.0 81.6L304.0 82.8L305.0 84.0L306.0 85.2L307.0 86.4L308.0 87.6L309.0 88.8L310.0 90.0L311.0 91.2L312.0 92.4L313.0 93.6L314.0 94.8L315.0 96.0L316.0 97.2L317.0 98.4L318.0 99.6L319.0 100.7L320.0 101.9L321.0 103.0L322.0 104.1L323.0 105.3L324.0 106.3L325.0 107.4L326.0 108.5L327.0 109.5L328.0 110.5L329.0 111.5L330.0 112.5L331.0 113.5L332.0 114.4L333.0 115.3L334.0 116.2L335.0 117.0L336.0 117.8L337.0 118.6L338.0 119.4L339.0 120.1L340.0 120.8L341.0 121.5L342.0 122.1L343.0 122.7L344.0 123.2L345.0 123.8L346.0 124.3L347.0 124.7L348.0 125.1L349.0 125.5L350.0 125.8L351.0 126.1L352.0 126.4L353.0 126.6L354.0 126.8L355.0 127.0L356.0 127.1L357.0 127.2L358.0 127.2L359.0 127.2L360.0 127.1L361.0 127.1L362.0 126.9L363.0 126.8L364.0 126.6L365.0 126.3L366.0 126.1L367.0 125.7L368.0 125.4L369.0 125.0L370.0 124.6L371.0 124.1L372.0 123.6L373.0 123.1L374.0 122.5L375.0 121.9L376.0 121.2L377.0 120.6L378.0 119.9L379.0 119.1L380.0 118.4L381.0 117.6L382.0 116.7L383.0 115.9L384.0 115.0L385.0 114.1L386.0 113.1L387.0 112.2L388.0 111.2L389.0 110.2L390.0 109.2L391.0 108.1L392.0 107.1L393.0 106.0L394.0 104.9L395.0 103.8L396.0 102.6L397.0 101.5L398.0 100.3L399.0 99.2L400.0 98.0L401.0 96.8L402.0 95.6L403.0 94.4L404.0 93.2L405.0 92.0L406.0 90.8L407.0 89.6L408.0 88.4L409.0 87.2L410.0 86.0L411.0 84.8L412.0 83.6L413.0 82.4L414.0 81.2L415.0 80.0L416.0 78.9L417.0 77.7L418.0 76.6L419.0 75.5L420.0 74.4L421.0 73.3L422.0 72.2L423.0 71.2L424.0 70.1L425.0 69.1L426.0 68.1L427.0 67.2L428.0 66.2L429.0 65.3L430.0 64.4L431.0 63.6L432.0 62.7L433.0 61.9L434.0 61.1L435.0 60.4L436.0 59.7L437.0 59.0L438.0 58.3L439.0 57.7L440.0 57.1L441.0 56.6L442.0 56.1L443.0 55.6L444.0 55.2L445.0 54.7L446.0 54.4L447.0 54.1L448.0 53.8L449.0 53.5L450.0 53.3L451.0 53.1L452.0 53.0L453.0 52.9L454.0 52.8L455.0 52.8L456.0 52.8L457.0 52.9L458.0 53.0L459.0 53.1L460.0 53.3L461.0 53.5L462.0 53.8L463.0 54.1L464.0 54.4L465.0 54.7L466.0 55.2L467.0 55.6L468.0 56.1L469.0 56.6L470.0 57.1L471.0 57.7L472.0 58.3L473.0 59.0L474.0 59.7L475.0 60.4L476.0 61.1L477.0 61.9L478.0 62.7L479.0 63.6L480.0 64.4L481.0 65.3L482.0 66.2L483.0 67.2L484.0 68.1L485.0 69.1L486.0 70.1L487.0 71.2L488.0 72.2L489.0 73.3L490.0 74.4L491.0 75.5L492.0 76.6L493.0 77.7L494.0 78.9L495.0 80.0L496.0 81.2L497.0 82.4L498.0 83.6L499.0 84.8L500.0 86.0L501.0 87.2L502.0 88.4L503.0 89.6L504.0 90.8L505.0 92.0L506.0 93.2L507.0 94.4L508.0 95.6L509.0 96.8L510.0 98.0L511.0 99.2L512.0 100.3L513.0 101.5L514.0 102.6L515.0 103.8L516.0 104.9L517.0 106.0L518.0 107.1L519.0 108.1L520.0 109.2L521.0 110.2L522.0 111.2L523.0 112.2L524.0 113.1L525.0 114.1L526.0 115.0L527.0 115.9L528.0 116.7L529.0 117.6L530.0 118.4L531.0 119.1L532.0 119.9L533.0 120.6L534.0 121.2L535.0 121.9L536.0 122.5L537.0 123.1L538.0 123.6L539.0 124.1L540.0 124.6L541.0 125.0L542.0 125.4L543.0 125.7L544.0 126.1L545.0 126.3L546.0 126.6L547.0 126.8L548.0 126.9L549.0 127.1L550.0 127.1L551.0 127.2L552.0 127.2L553.0 127.2L554.0 127.1L555.0 127.0L556.0 126.8L557.0 126.6L558.0 126.4L559.0 126.1L560.0 125.8L561.0 125.5L562.0 125.1L563.0 124.7L564.0 124.3L565.0 123.8L566.0 123.2L567.0 122.7L568.0 122.1L569.0 121.5L570.0 120.8L571.0 120.1L572.0 119.4L573.0 118.6L574.0 117.8L575.0 117.0L576.0 116.2L577.0 115.3L578.0 114.4L579.0 113.5L580.0 112.5L581.0 111.5L582.0 110.5L583.0 109.5L584.0 108.5L585.0 107.4L586.0 106.3L587.0 105.3L588.0 104.1L589.0 103.0L590.0 101.9L591.0 100.7L592.0 99.6L593.0 98.4L594.0 97.2L595.0 96.0L596.0 94.8L597.0 93.6L598.0 92.4L599.0 91.2L600.0 90.0"/><text x="604.0" y="32.0" text-anchor="start" class="sm">1</text><text x="604.0" y="156.0" text-anchor="start" class="sm">-1</text></svg><figcaption>One note of 0.6 (dashed) and two of them together. Everything beyond 1 or -1 is out of range, and the speaker never gets it. (New in this edition.)</figcaption></figure>
+<div class="run" data-t="304"></div><p class="cap">Two notes at once, each at 0.6. This one is meant to distort, so turn the volume down first. Then change one of the amplitudes to 0.4 and the warning goes away.</p>
+<pre>orchname: Csound:Book:ffitch:304.orc
+scorename: Csound:Book:ffitch:304.sco
+sorting score ...
+     ... done
+orch compiler:
+19 lines read
+     instr 304
+     instr 305
+MIT Csound: 3.483 (Jul 15 1998)
+(Mills/PPC: 3.4.8a3)
+orch now loaded
+audio buffered in 8192 sample-frame blocks
+writing 16384-byte blks of shorts to Csound:Soundfiles:304.snd (AIFF)
+SECTION 1:
+ftable 1:
+new alloc for instr 304:
+B 0.000 .. 0.500 T 0.250 TT 0.250 M: 15861.2
+new alloc for instr 305:
+B 0.500 .. 1.000 T 0.500 TT 0.500 M: 27514.9
+new alloc for instr 304:
+B 1.000 .. 1.500 T 0.750 TT 0.750 M: 37372.7
+      number of samples out of range: 20
+new alloc for instr 305:
+B 1.500 .. 2.000 T 1.000 TT 1.000 M: 36577.8
+      number of samples out of range: 54
+new alloc for instr 304:
+B 2.000 .. 2.500 T 1.250 TT 1.250 M: 40464.4
+      number of samples out of range: 111
+new alloc for instr 305:
+B 2.500 .. 3.000 T 1.500 TT 1.500 M: 39064.1
+      number of samples out of range: 55
+new alloc for instr 304:
+B 3.000 .. 3.500 T 1.750 TT 1.750 M: 51162.4
+      number of samples out of range: 366
+new alloc for instr 305:
+B 3.500 .. 5.500 T 2.750 TT 2.750 M: 49288.0
+      number of samples out of range: 617
+B 5.500 .. 7.500 T 3.750 TT 3.750 M: 15807.4
+B 7.500 .. 8.000 T 4.000 TT 4.000 M: 8073.8
+B 8.000 .. 9.000 T 4.500 TT 4.500 M: 815.1
+B 9.000 .. 9.500 T 4.750 TT 4.750 M: 0.0
+B 9.500 .. 12.500 T 6.250 TT 6.250 M: 0.0
+end of score.    overall amps: 51162.4
+      overall samples out of range: 1223
+0 errors in performance
+34 16384-byte soundblks of shorts written to Csound:Soundfiles:304.snd (AIFF)</pre><p class="cap"><b>Figure 3.6.</b> Messages from an earlier version of <em>303.csd.</em> Note the warning message indicating “samples out of range” in <em>instr 304</em> and <em>instr 305.</em></p>
+<p>Other typical warning messages include remarks that input samples or analysis files have finished before the instrument using them finished playing. Again, this may be what you wanted, or it may indicate a miscalculation and you would want to increase the size of the input sample or the length of the analysis file.</p>
+<p>What you should do with these warnings is to look at them and convince yourself that the situation is what you expected, or is acceptable. If it is neither of these, then it is worth some investigation into the source of the warning. You might then choose to remove the cause of the warning, or perhaps realize that it is acceptable after all. In figure 3.6 the number of samples out of range is reasonably small and so you might choose to live with the added grunge. Alternatively, reducing the amplitude of one of the instruments playing between times 1 and 5.5 in the score might prove the correct action in this case to reduce the noticeable distortion.</p>
+<div class="run" data-t="303"></div><p class="cap">The CSD that made figure 3.6. In 1998 it had 1223 samples out of range. The bell and electric piano opcodes have been revised since, and now it has 14, all in one place. How would you get rid of them?</p>
+<p>Another warning that is frequently seen is the “pmax = ... note pcnt = ...” message that appears when there is a mismatch between the number of p-fields provided by a score and the number of p-fields used in an instrument.</p>
+<p>For example, figure 3.7 warns us that the first line in the score for <em>instr 309</em> provides a value for <em>p7</em> even though the instrument only uses up to <em>p6.</em> It also warns that <em>instr 307</em> requires parameters up to and including <em>p4,</em> while the score only provided 3. Other warnings are indicated as well. As with all warnings, you should verify that this is what you wanted or expected and consider correcting the situation.</p>
+<pre>orchname: Csound:Book:ffitch:305.orc
+scorename: Csound:Book:ffitch:305.sco
+sorting score ...
+     ... done
+orch compiler:
+55 lines read
+     instr 307
+     instr 308
+     instr 309
+     instr 310
+MIT Csound: 3.483 (Jul 15 1998)
+(Mills/PPC: 3.4.8a3)
+orch now loaded
+audio buffered in 8192 sample-frame blocks
+writing 32768-byte blks of shorts to Csound:Soundfiles:305.snd (AIFF)
+SECTION 1:
+ftable 1:
+ftable 11:
+ftable 51:
+ftable 52:
+new alloc for instr 308:
+B 0.000 .. 1.000 T 1.000 TT 1.000 M: 3686.9 3686.9
+new alloc for instr 309:
+WARNING: instr 309 pmax = 6, note pcnt = 7
+B 1.000 .. 2.000 T 2.000 TT 2.000 M: 7797.4 7423.2
+new alloc for instr 307:
+WARNING: instr 307 pmax = 4, note pcnt = 3
+B 2.000 .. 3.000 T 3.000 TT 3.000 M: 11579.7 13208.2
+new alloc for instr 309:
+WARNING: instr 309 pmax = 6, note pcnt = 7
+B 3.000 .. 4.000 T 4.000 TT 4.000 M: 17053.1 15530.3
+new alloc for instr 309:
+WARNING: instr 309 pmax = 6, note pcnt = 7
+B 4.000 .. 5.000 T 5.000 TT 5.000 M: 16912.9 14230.5
+new alloc for instr 310:
+new alloc for instr 310:
+WARNING: instr 310 pmax = 4, note pcnt = 3
+B 5.000 .. 5.100 T 5.100 TT 5.100 M: 20522.9 17494.9
+B 5.100 .. 5.200 T 5.200 TT 5.200 M: 16204.1 12399.1
+B 5.200 .. 5.300 T 5.300 TT 5.300 M: 16392.6 11418.4
+B 5.300 .. 5.400 T 5.400 TT 5.400 M: 20373.0 15302.8
+B 5.400 .. 5.500 T 5.500 TT 5.500 M: 20727.0 16972.2
+B 5.500 .. 5.600 T 5.600 TT 5.600 M: 15574.4 11174.1
+B 5.600 .. 5.700 T 5.700 TT 5.700 M: 23788.3 19189.1
+B 5.700 .. 7.000 T 7.000 TT 7.000 M: 16765.4 11694.7
+B 7.000 .. 7.100 T 7.100 TT 7.100 M: 27350.8 23295.1
+B 7.100 .. 10.000 T 10.000 TT 10.000 M: 16147.2 14967.6
+B 10.000 .. 11.000 T 11.000 TT 11.000 M: 12579.9 15027.0
+B 11.000 .. 12.000 T 12.000 TT 12.000 M: 10018.8 9908.6
+B 12.000 .. 13.000 T 13.000 TT 13.000 M: 5018.3 4896.6
+B 13.000 .. 14.000 T 14.000 TT 14.000 M: 30.6 26.2
+end of score.   overall amps: 27350.8 23295.1
+      overall samples out of range: 0 0
+0 errors in performance
+76 32768-byte soundblks of shorts written to Csound:Soundfiles:305.snd (AIFF)</pre><p class="cap"><b>Figure 3.7.</b> Message from <em>305a.csd</em> showing warning message indicating both missing and additional p-fields.</p>
+<div class="run" data-t="305a"></div><p class="cap">The same score with the two mistakes of figure 3.7 in it. Csound 7 words the warning differently: <em>instr 309 uses 6 p-fields but is given 7</em>.</p>
+<p>The first of those is harmless, because nothing uses the extra number. The second is not. <em>Instr 307</em> gets no amplitude, Csound takes the missing <em>p4</em> as 0, and the pure sine wave at beat 2 is silent. The message looks the same in both cases, so it is up to you to decide which it is. Here is the score with both mistakes corrected.</p>
+<div class="run" data-t="305"></div><p class="cap">Noise that narrows to a tone, a pure sine wave, two rough ones, and a run of pitched drums, all at 333 Hz.</p>
+<h3>Error Messages</h3>
+<p>Error messages indicate that something is definitely wrong and corrections are needed. Most (but not all) errors will lead to the premature stopping of the program—the so-called <em>fatal errors.</em> Error messages are generally explicit as to the cause of the problem and should give you a good idea of what is required to correct the situation. From the description earlier in this chapter, it is hoped you will have a good idea at what stage of the Csound compilation and performance process the error was detected. Fatal errors include missing or unreadable orchestra files, missing tables for instruments, detected at initialization of notes and thus the incorrect skipping of initialization of an instrument. In the nonfatal cases either a default value is used or an individual note may be deleted. There is a complete and annotated list of Csound messages in the manual appendix.</p>
+</div></section>
+<section id="mistakes"><div class="w"><h2>Six Mistakes to Mend</h2>
+<p>This section is new in this edition. Each of these CSDs should play three rising notes, and each has one thing wrong with it. Press Play, read the console, and mend the code. The message printed below each one is what Csound 7 says about the classic version. The modern version has different line numbers, and sometimes slightly different words.</p>
+<h3>1. A misspelled opcode</h3>
+<div class="run" data-t="opcode"></div>
+<pre>syntax error, unable to find opcode with name: osclii, line 16, columns 11-16
+Parsing failed due to syntax errors</pre>
+<p>This is a syntax error, so the orchestra does not compile and nothing plays. Csound gives the word it did not know, the line, and the columns. Count the lines from the top of the file.</p>
+<h3>2. A missing endin</h3>
+<div class="run" data-t="endin"></div>
+<pre>syntax error, unexpected end of file (token ""),  line 18, columns 1,1
+Parsing failed due to invalid input!
+Stopping on parser failure</pre>
+<p>Csound went on reading, looking for the end of the instrument, until the orchestra ran out. The line it reports is where it gave up. The mistake is farther up.</p>
+<h3>3. A misspelled variable</h3>
+<div class="run" data-t="variable"></div>
+<pre>syntax error, get_arg_type2: Variable 'asgi' used before defined, line 17
+syntax error, Variable type for asgi could not be determined, line 17
+Parsing failed due to syntax errors
+Stopping on parser failure</pre>
+<p>Csound met a variable that nothing had given a value to. The usual cause is that its name is spelled in two ways.</p>
+<h3>4. A missing table</h3>
+<div class="run" data-t="table"></div>
+<pre>INIT ERROR in instr 1 (opcode oscili.a) line 16: Invalid ftable no. 2.000000
+INIT ERROR in instr 1 (opcode oscili.a) line 16: table not found
+INIT ERROR in instr 1: note deleted (2 init errors)
+3 errors in performance</pre>
+<p>This orchestra compiles, so the performance begins. The trouble comes at the start of each note, when the oscillator looks for its table. That is an initialization error: the note is deleted and the performance goes on, in silence.</p>
+<h3>5. A missing instrument</h3>
+<div class="run" data-t="instrument"></div>
+<pre>B  1.000 - note deleted. instr 2(200) undefined
+1 errors in performance</pre>
+<p>The first and last notes play. The middle one asks for an instrument that the orchestra does not have, so only that note is lost.</p>
+<h3>6. A missing soundfile</h3>
+<div class="run" data-t="soundfile"></div>
+<pre>warning: instr 1 uses 4 p-fields but is given 5
+INIT ERROR in instr 1 (opcode diskin) line 16: diskin2: nofile.wav: failed to open file (No Error.)
+INIT ERROR in instr 1: note deleted (1 init errors)
+3 errors in performance</pre>
+<p>The name is wrong, or the file is not where Csound is looking. Keep a soundfile in the same folder as the CSD and you will rarely see this one. There is also a warning about p-fields, because this instrument has no use for the pitch in <em>p5</em>. To hear it play, replace the <b>diskin</b> line with the <b>oscili</b> line from any of the other five.</p>
+<p>When there are many messages, begin with the first one. Later errors are often caused by it, and disappear when it is mended.</p>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion</h2>
+<p>In this chapter, an initial glimpse at the internal structure of the Csound program has been given. There is a great deal more to learn if you wish to become a Csound programming expert. Still, I hope that I provided you with sufficient clues to start you off on your investigation. If you decide that you do not want to look any further, I hope that this preliminary view at the underlying structure of the program will help you better understand the warnings, errors and other messages that Csound presents and assist you as you debug your scores and develop your instruments. Good luck.</p>
+</div></section>
+<section id="reference"><div class="w"><h2>Common Messages and their Explanation</h2>
+<p>An experienced Csound user comes to recognize the familiar informational messages and also is familiar with a number of common error messages. Here is presented a guide to my “favorite” messages and what they might mean. Note that the words in <em>italics</em> will be replaced by numbers, strings or characters as indicated.</p>
+<p>Also, do remember that:</p>
+<ul><li><b>Fatal</b>—messages of this class cause Csound to stop, as they are irrecoverable.</li><li><b>Error</b>—messages indicate an error, usually of the user getting something wrong in an opcode. They do not cause Csound to stop but the individual note may stop, or other similar patch-up is taken. Errors in the parsing of the orchestra may cause Csound to refuse to run.</li><li><b>Warning</b>—messages are not necessarily errors, but indicate that there may be something wrong. The user should ensure that they are expecting this situation, or correct for later runs.</li><li><b>Information</b> messages are printed by Csound as it runs. These include the names of the orchestra file, number of instruments and so on. They are mainly for reassurance, but they can also indicate small errors.</li></ul>
+<p>The third column is new. It shows the wording in Csound 7, found by looking for each message in the program itself or by making the mistake on purpose. The words in italics there are examples. “Not in Csound 7” means that this wording is gone. In most cases the program no longer has the limit, or the mistake is now caught in another place.</p>
+<div class="msgs"><table><thead><tr><th>Message in the book</th><th>Type</th><th>In Csound 7</th></tr></thead><tbody><tr><td><code>note deleted. <i>i</i> had <i>integer</i> init errors</code></td><td>Information</td><td><code>INIT ERROR in instr <i>1</i>: note deleted (<i>2</i> init errors)</code></td></tr><tr><td><code>note deleted. instr <i>integer(integer)</i> undefined</code></td><td>Information</td><td>The same</td></tr><tr class="why"><td colspan="3">As a result of previous errors (in the first case initialization errors in some opcode of the instrument and in the second case because the requested instrument does not exist), the note event has been deleted. The required actions are to correct the initialization error, define the instrument, or correct the typing error in the score.</td></tr></tbody><tbody><tr><td><code>audio_in <i>string</i> has <i>integer</i> chnls, orch <i>integer</i> chnls</code></td><td>Information</td><td>The same</td></tr><tr><td><code>audio_in <i>string</i> has sr = <i>integer</i>, orch sr = <i>integer</i></code></td><td>Information</td><td>The same</td></tr><tr class="why"><td colspan="3">While reading an input audio file, there were some inconsistencies noticed, with the orchestra having a different sampling rate or a different number of channels. This could be what was meant, but could indicate a problem.</td></tr></tbody><tbody><tr><td><code>cannot load <i>string</i>, or SADIR undefined</code></td><td>Fatal</td><td>The same</td></tr><tr class="why"><td colspan="3">The system failed to load an analysis file; it could not find it; or the SADIR environment parameter was not set to say where the analysis files are stored.</td></tr></tbody><tbody><tr><td><code>cannot open <i>string</i> for writing</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">The named file could not be written. This could indicate a problem with the host computer’s file-system, or the file being open in another program.</td></tr></tbody><tbody><tr><td><code>deferred size for GEN1 only</code></td><td>Fatal</td><td><code>deferred size not supported</code></td></tr><tr><td><code>deferred size, but filesize unknown</code></td><td>Fatal</td><td>The same</td></tr><tr><td><code>deferred size ftable <i>float</i> illegal here</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">These three messages refer to the method of deferring the allocation of space for a table until the data are ready. This is only available for tables generated by method 1 and for it to work, the size of the input file must be determinable. An attempt to use a “deferred table” before it is properly filled will also give an error.</td></tr></tbody><tbody><tr><td><code>error in score. Illegal opcode <i>char</i> (ASCII <i>integer</i>)</code></td><td>Error</td><td>The same</td></tr><tr class="why"><td colspan="3">In the score file a command was found that was not known. This is usually because an older version of Csound is being used that does not have, for example, the <b>b</b> command, or because the score file is corrupted; sometimes this happens when a DOS file is fed to a UNIX system.</td></tr></tbody><tbody><tr><td><code>ERROR: line <i>integer</i>. Unknown label:</code></td><td>Error</td><td><code>Variable ‘<i>done</i>’ used before defined, line <i>12</i></code></td></tr><tr class="why"><td colspan="3">In the orchestra, a reference was made to a label that was not defined. This is usually due to a typing error. Correct the label name and re-render. It could also indicate that the text defining the instrument was not complete.</td></tr></tbody><tbody><tr><td><code>ERROR: illegal character <i>char(hex)</i> in scoreline:</code></td><td>Error</td><td>The same</td></tr><tr class="why"><td colspan="3">A character was found in the score that was not recognized. Arguments to score events are typically numbers, strings or one of the special ramp and carry indicators. The character that was not recognized is printed, both as a character and in hexadecimal code in case it was unprintable.</td></tr></tbody><tbody><tr><td><code>ERROR: too many pfields:</code></td><td>Error</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">The score attempted to use more than the permitted maximum number of arguments to an instrument or table. This maximum is currently 800 for most systems, but it might be more or less depending on local modifications.</td></tr></tbody><tbody><tr><td><code>Ftable does not exist</code></td><td>Fatal</td><td><code>Invalid ftable no. <i>2</i></code></td></tr><tr class="why"><td colspan="3">An attempt was made to reference a table that was not defined. This is often a simple user error, in not providing a table that an instrument taken from some other orchestra requires. Of course, it could also be a typing error. Find and correct.</td></tr></tbody><tbody><tr><td><code>Ftable <i>integer</i> now deleted</code></td><td>Information</td><td>The same</td></tr><tr class="why"><td colspan="3">This message is not so disastrous as it sounds. The score has called for a table to be removed so the memory it occupies can be recycled. It should have been expected.</td></tr></tbody><tbody><tr><td><code>FTERROR, ftable <i>integer</i>:</code></td><td>Information</td><td><code>ftable <i>1</i>:</code></td></tr><tr class="why"><td colspan="3">This message precedes a number of error messages concerning the creation of f-tables.</td></tr></tbody><tbody><tr><td><code>Gen call has illegal x-ordinate values:</code></td><td>Fatal</td><td>The same</td></tr><tr><td><code>Gen call has negative segment size:</code></td><td>Fatal</td><td>The same</td></tr><tr class="why"><td colspan="3">In GEN17 there are restrictions on the x-values; for instance, they must be in ascending order. In GEN5 and GEN7 segments of the curve must be positive in size.</td></tr></tbody><tbody><tr><td><code>GEN01: AIFF file truncated by ftable size</code></td><td>Warning</td><td><code>GEN1: file truncated by ftable size</code></td></tr><tr><td><code>GEN01: input file truncated by ftable size</code></td><td>Warning</td><td><code>GEN1: input file truncated by ftable size</code></td></tr><tr class="why"><td colspan="3">GEN1 reads in a sound file. If the file is larger than the user-specified table-size then this message occurs. It could be expected or acceptable, or it may indicate a user error in ignoring part of the input sound.</td></tr></tbody><tbody><tr><td><code>illegal ftable number</code></td><td>Fatal</td><td><code>Invalid ftable no. <i>2</i></code></td></tr><tr><td><code>illegal gen number</code></td><td>Fatal</td><td>The same</td></tr><tr><td><code>illegal instr number</code></td><td>Error</td><td>Not in Csound 7</td></tr><tr><td><code>illegal no. of output args</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr><td><code>illegal table length</code></td><td>Fatal</td><td>The same</td></tr><tr class="why"><td colspan="3">There are restrictions on a number of Csound’s parameters and arguments; for example, table numbers need to be positive integers. Orchestra/scores that break these rules will be rewarded with one of these messages.</td></tr></tbody><tbody><tr><td><code>inconsistent sr, kr, ksmps</code></td><td>Fatal</td><td>The same</td></tr><tr class="why"><td colspan="3">The variables <b>sr</b>, <b>kr</b> and <b>ksmps</b> must satisfy the equation <b>kr</b> * <b>ksmps</b> = <b>sr</b>. If this constraint is not satisfied, one sees this error message. The corrective action is to change one of the variables, or to omit one so that the default values take over.</td></tr></tbody><tbody><tr><td><code>Increasing number of tables from <i>integer</i> to <i>integer</i></code></td><td>Information</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">When Csound starts, the number of tables accepted is set to a smallish number (typically 300), but if a table of a larger number is used, then the space grows to accommodate the new table. This message indicates that this expansion has occurred.</td></tr></tbody><tbody><tr><td><code>instr <i>integer</i> had <i>integer</i> init errors</code></td><td>Information</td><td><code>INIT ERROR in instr <i>1</i>: note deleted (<i>2</i> init errors)</code></td></tr><tr class="why"><td colspan="3">This message summarizes the errors that occurred in the initialization of the numbered instrument.</td></tr></tbody><tbody><tr><td><code>instr <i>integer</i> pmax = <i>integer</i>, note pcnt = <i>integer</i></code></td><td>Warning</td><td><code>instr <i>309</i> uses <i>6</i> p-fields but is given <i>7</i></code></td></tr><tr class="why"><td colspan="3">This warning indicates that the instrument used <em>pmax</em> arguments but <em>pcnt</em> were provided by the score and that these two values were different. The action is either to fix the score or to fix the orchestra.</td></tr></tbody><tbody><tr><td><code>instr <i>integer</i> redefined</code></td><td>Fatal</td><td><code>instr <i>1</i> redefinition not allowed.</code></td></tr><tr class="why"><td colspan="3">Instruments cannot be redefined. This error message usually indicates a problem in merging two orchestras.</td></tr></tbody><tbody><tr><td><code>instr <i>integer</i> seeking MIDI chnl data, no chnl assigned</code></td><td>Warning</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">An instrument has been scheduled that needs a MIDI channel that has not been assigned. The user needs to review the channels being used and their assignments.</td></tr></tbody><tbody><tr><td><code>Insufficient args</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr><td><code>Insufficient args and no file header</code></td><td>Error</td><td>Not in Csound 7</td></tr><tr><td><code>Insufficient arguments</code></td><td>Fatal</td><td>The same</td></tr><tr><td><code>Insufficient gen arguments</code></td><td>Fatal</td><td>The same</td></tr><tr class="why"><td colspan="3">Although these messages seem similar, they arise in a number of different contexts. The first of this group comes from the arguments to an f-table, while the third is from the command-line argument decoding. This shows that is not sufficient just to read the message, but that one also needs to be aware of the stage at which it is generated.</td></tr></tbody><tbody><tr><td><code><i>Integer</i> errors in performance</code></td><td>Information</td><td>The same</td></tr><tr class="why"><td colspan="3">At the end of a performance, a count of the number of performance-time errors encountered is printed. This is a summary of the earlier messages.</td></tr></tbody><tbody><tr><td><code><i>Integer integer</i>-byte soundblks of <i>format</i> written to <i>file</i> (WAV), (AIFF) or (IRCAM)</code></td><td>Information</td><td><code><i>256 1024</i> sample blks of <i>floats</i> written to <i>out.wav</i> (<i>WAV</i>)</code></td></tr><tr class="why"><td colspan="3">At the end of a sound rendering, a message like one of these is produced to say how much sound was produced, in what format and to which file it was written.</td></tr></tbody><tbody><tr><td><code><i>Integer</i> syntax errors in orchestra. compilation invalid</code></td><td>Information</td><td><code>Parsing failed due to syntax errors</code></td></tr><tr class="why"><td colspan="3">Another summarizing message following errors in the syntax of an orchestra. The earlier messages say what the problems are.</td></tr></tbody><tbody><tr><td><code>Memory allocate failure for <i>integer</i></code></td><td>Fatal</td><td>The same</td></tr><tr class="why"><td colspan="3">An internal error occurred when attempting to get some more memory. It is usually the case that the user has made inordinate demands on the system, with large tables, multiple delay lines, or similar excessive uses.</td></tr></tbody><tbody><tr><td><code>MIDI channel <i>integer</i> using instr <i>integer</i></code></td><td>Information</td><td><code>chnl <i>1</i> using instr <i>1</i></code></td></tr><tr class="why"><td colspan="3">Just reporting the association between MIDI channels and Csound instruments.</td></tr></tbody><tbody><tr><td><code>Missing endin</code></td><td>Fatal</td><td><code>syntax error, unexpected end of file</code></td></tr><tr class="why"><td colspan="3">An instrument has not been properly terminated in the orchestra. You must terminate your instruments with an <b>endin</b> statement. This indicates a serious error with the orchestra and Csound cannot continue.</td></tr></tbody><tbody><tr><td><code>new alloc for instr <i>integer</i>:</code></td><td>Information</td><td>The same</td></tr><tr class="why"><td colspan="3">Each note-event requires a small data-block to maintain the information from one control-period to the next. When a note terminates, the space is not returned to the central pool, but retained for subsequent use by the same instrument, or until the end of a section. When there is no suitable data-block for a new note, this message displays to show simultaneous use of the instrument. It is usually ignorable, but it does show the level of multiple invocation of the instrument and can help when looking for samples-out-of-range.</td></tr></tbody><tbody><tr><td><code>no MIDIfile name</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr><td><code>no orchestra name</code></td><td>Fatal</td><td>The same</td></tr><tr><td><code>no outfilename</code></td><td>Fatal</td><td>The same</td></tr><tr class="why"><td colspan="3">In argument decoding, names were missing although they had been indicated. A user error.</td></tr></tbody><tbody><tr><td><code>no -s and no soundheader, using sr default <i>integer</i></code></td><td>Information</td><td>Not in Csound 7</td></tr><tr><td><code>no soundin header, presuming orchestra sr</code></td><td>Warning</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">In reading a sound file, there was no indication in the file of the correct sampling rate. Csound takes a default value from the orchestra’s <b>sr</b> and reports it. This could result in some curious transpositions and you might want to adjust the rates so that they agree with each other.</td></tr></tbody><tbody><tr><td><code>null iopadr</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr><td><code>null opadr</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">Internal errors in preparing an instrument for performance led to some internal structures being empty. Apart from system errors, this can happen with incorrect use of <b>goto</b> statements.</td></tr></tbody><tbody><tr><td><code>Output arg <i>string</i> illegal type</code></td><td>Fatal</td><td><code>Unable to find opcode entry for ‘<i>oscil</i>’ with matching argument types</code></td></tr><tr class="why"><td colspan="3">The output variable was not of acceptable type for the opcode. Type here refers to <b>i</b>-, <b>k</b>- or <b>a</b>-rate variables, as well as the spectral <b>w</b>- type.</td></tr></tbody><tbody><tr><td><code>Output name previously used, type <i>char</i> must be uniquely defined</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">For d- and w- variables there are additional restrictions that mean they cannot be reused. This message reports a violation of that rule.</td></tr></tbody><tbody><tr><td><code>perf-pass statements illegal in header blk</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">Only a certain number of initialization opcodes can occur outside any instrument, in the header block. An attempt to use a <b>k</b>- or <b>a</b>- rate opcode in the header will give rise to this message. A common problem is using = rather than <b>init</b> in the header.</td></tr></tbody><tbody><tr><td><code>Pvanal: frameSize must be 2^r</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">In the phase vocoder analysis utility, the frameSize parameter must be a power of 2. It is set with the –n option on the command line.</td></tr></tbody><tbody><tr><td><code>PVOC ktimpnt truncated to last frame</code></td><td>Warning</td><td>The same</td></tr><tr><td><code>PVOC timpnt &lt; 0</code></td><td>Error</td><td>The same</td></tr><tr class="why"><td colspan="3">The first of these says that the analysis file for use by the phase vocoder opcode was shorter than the input sound, so it was truncated. The second of these is the error produced by an attempt to use a negative time pointer.</td></tr></tbody><tbody><tr><td><code>Replacing previous ftable <i>integer</i></code></td><td>Information</td><td>The same</td></tr><tr class="why"><td colspan="3">F-tables can be replaced at any time by alternative ones, by using the second argument that says when the table is required. The message marks a replacement in case it was not intended.</td></tr></tbody><tbody><tr><td><code>Sample rate overrides: esr = <i>float</i>, ekr = <i>float</i>, ksmps = <i>integer</i></code></td><td>Information</td><td>The same</td></tr><tr class="why"><td colspan="3">At least one of the sample rates has been overridden by a command-line switch.</td></tr></tbody><tbody><tr><td><code>Sfinit: cannot open <i>string</i></code></td><td>Fatal</td><td>The same</td></tr><tr class="why"><td colspan="3">The named soundfile could not be opened.</td></tr></tbody><tbody><tr><td><code>skip time larger than audio data, substituting zero.</code></td><td>Warning</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">In the <b>diskin</b> opcode, the part of the soundfile skipped is longer than the duration of the sample, so a skip time of zero is used instead.</td></tr></tbody><tbody><tr><td><code>Skipping meta event type <i>hex</i></code></td><td>Information</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">Csound does not know what to do with the particular MIDI meta event. It is ignored with this message.</td></tr></tbody><tbody><tr><td><code>Soundfile write returned bytecount of <i>integer</i>, not <i>integer</i></code></td><td>Information</td><td>The same</td></tr><tr class="why"><td colspan="3">The system had detected that the data written to a sound file were not accepted. The common reason for this is that the file system is full. One should never forget the size of audio files, especially at CD sampling rates and in stereo or more channels.</td></tr></tbody><tbody><tr><td><code>Soundin can’t find <i>string</i> in its search paths</code></td><td>Error</td><td><code>diskin2: <i>nofile.wav</i>: failed to open file</code></td></tr><tr><td><code>Soundin cannot open <i>string</i></code></td><td>Error</td><td>The same.</td></tr><tr class="why"><td colspan="3">These are both failures to read a soundfile, either because it could not be found, or having found it, the opening of the file failed.</td></tr></tbody><tbody><tr><td><code>sread: illegally placed string, sect <i>integer</i> line <i>integer</i></code></td><td>Error</td><td>The same</td></tr><tr class="why"><td colspan="3">A string was found in the score where it is not allowed, particularly in the first three arguments of a note-event.</td></tr></tbody><tbody><tr><td><code>sread: instr pcount exceeds PMAX</code></td><td>Error</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">In the score, an instrument was detected with more arguments than is allowed. The value of PMAX is typically 800.</td></tr></tbody><tbody><tr><td><code>sread: requesting more memory</code></td><td>Information</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">Just an indication that the score is larger than the space allocated allows, so the space is expanded.</td></tr></tbody><tbody><tr><td><code>sread: unexpected char <i>char</i>, sect <i>integer</i> line <i>integer</i></code></td><td>Error</td><td><code>sread: unexpected char <i>-</i></code></td></tr><tr class="why"><td colspan="3">The reported character in the particular section and line is not one that is allowed in a score file. Look at the score and it should be apparent what caused the problem.</td></tr></tbody><tbody><tr><td><code>swrite: output, sect <i>integer</i> line <i>integer</i> p <i>integer</i> has illegally terminated string</code></td><td>Error</td><td>The same</td></tr><tr class="why"><td colspan="3">In writing out the score for sorting into time order, an unterminated string was detected. The section and line are given in the message to assist in finding the problem.</td></tr></tbody><tbody><tr><td><code>time advanced <i>float</i> beats by score request</code></td><td>Information</td><td>The same</td></tr><tr class="why"><td colspan="3">A score <b>a</b>-statement has advanced time; this message reports that this has happened.</td></tr></tbody><tbody><tr><td><code>too many allocs</code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">This rather cryptic message indicates that the program has run out of memory and will stop. One could purchase more memory, reconfigure the machine, or more probably check why the orchestra and score used such a large amount. It could be that a number of large tables are being used.</td></tr></tbody><tbody><tr><td><code>too many arguments</code></td><td>Fatal</td><td>The same</td></tr><tr class="why"><td colspan="3">The command line that invoked Csound called for more than two files. The first should have been the orchestra; the second should have been the score; so what are the other files? One possible reason is the omission of a command-line flag character “<b>-</b>”.</td></tr></tbody><tbody><tr><td><code>too many arguments to macro</code></td><td>Error</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">A macro in either the orchestra or score can only have up to five arguments. This indicates that the orchestra or score needs some simplification.</td></tr></tbody><tbody><tr><td><code>twarp: t has non-positive tempo</code></td><td>Error</td><td>The same</td></tr><tr class="why"><td colspan="3">All Csound scores are subjected to time warping, which is applying the variations in tempo indicated by a <b>t</b>-statement. This cannot work if the tempo is negative or zero. Almost certainly a user error.</td></tr></tbody><tbody><tr><td><code>Unknown opcode</code></td><td>Fatal</td><td><code>unable to find opcode with name: <i>osclii</i>, line <i>12</i>, columns <i>6-10</i></code></td></tr><tr class="why"><td colspan="3">The orchestra seemed to want to use an opcode that was not recognized by the parser. This is usually a typing error, or a problem with new versions.</td></tr></tbody><tbody><tr><td><code>Unknown sound format <i>integer(0xhex)</i></code></td><td>Fatal</td><td>Not in Csound 7</td></tr><tr class="why"><td colspan="3">Csound can recognize a number of different sound formats (signed and unsigned characters, ulaw bytes, shorts, longs and floats), but the one used is not one of the set. The integer printed in both decimal and hexadecimal is an indication of the format found, which is helpful to a system debugger if this message is unexpected.</td></tr></tbody></table></div>
+</div></section>
+<section id="coda"><div class="w"><h2>Coda</h2>
+<p>There are of course many more messages than these and each individual composer’s style of use tends to generate a personal pattern of errors. So your messages may not be in this set, but there are general lessons to be learnt about the kinds of errors that exist and how they are reported. I hope this enumeration has given you some additional insight into the workings of the program and its sometimes ambiguous utterances.</p>
+<p>John ffitch</p><p style="color:var(--soft)">Chapter 3 of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch3-csds.js"></script>
+<script src="ch3-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#book">All chapters</a>'+[['intro','Introduction'],['running','Running Csound'],['orchestra','Orchestra'],['score','Score'],['performance','Performance'],['messages','Messages'],['mistakes','Six Mistakes'],['conclusion','Conclusion'],['reference','All the Messages'],['coda','Coda']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const t=(x,y,s,a='start')=>`<text x="${x}" y="${y}" class="in" text-anchor="${a}">${s}</text>`;
+const D={
+flow:{v:[620,330],n:{a:['io',310,30,''],f:['box',310,75,'READ THE OPTIONS',{w:190}],o:['box',150,150,'COMPILE THE ORCHESTRA',{w:230}],s:['box',470,150,'SORT THE SCORE',{w:230}],p:['box',310,235,'PERFORM, ONE CONTROL PERIOD AT A TIME',{w:380}],u:['io',310,300,'']},
+ w:[['a','f'],'M310 90V112H150V134','M310 112H470V134','M150 165V195H250V219','M470 165V195H370V219',['p','u']],x:t(326,35,'your CSD file')+t(326,305,'sound')+t(140,187,'playable instruments','end')+t(480,187,'notes in time order')}
+};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb wgclar fmbell fmrhode gauss butterbp expon outch reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch3-style')==='modern'?'modern':'classic';
+const key=t=>`ch3-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details open><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch3-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='301')$('#hero-play').textContent=s==='Play'?'Play figure 3.1':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='301'?stop():play('301');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='301')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
