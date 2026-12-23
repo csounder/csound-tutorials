@@ -62,6 +62,9 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 11 | [Cecilia: A Production Interface to Csound](cd11/) | Jean Piché and Alexandre Burton | [PDF](downloads/Csound-Book-CD-Chapter-11.pdf) | [Notes](cd11/NOTES.md) |
 | 12 | [Audification of Heart Rhythms in Csound](cd12/) | Mark Ballora, Bruce Pennycook and Leon Glass | [PDF](downloads/Csound-Book-CD-Chapter-12.pdf) | [Notes](cd12/NOTES.md) |
 | 13 | [Some “Golden Rules” for Designing Auditory Displays](cd13/) | Stephen Barrass | [PDF](downloads/Csound-Book-CD-Chapter-13.pdf) | [Notes](cd13/NOTES.md) |
+| 14 | [Using Csound for Sonification](cd14/) | David Rossiter | [PDF](downloads/Csound-Book-CD-Chapter-14.pdf) | [Notes](cd14/NOTES.md) |
+| 15 | [An Introduction to Sound Synthesis with Wavelet Packets](cd15/) | Pedro A. G. Batista | [PDF](downloads/Csound-Book-CD-Chapter-15.pdf) | [Notes](cd15/NOTES.md) |
+| 16 | [Neural Processing in Csound](cd16/) | Pedro A. G. Batista | [PDF](downloads/Csound-Book-CD-Chapter-16.pdf) | [Notes](cd16/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>An Introduction to Sound Synthesis with Wavelet Packets</title>
+<meta name="claude:search" content="CD-ROM Chapter 15 of The Csound Book, by Pedro A. G. Batista: An Introduction to Sound Synthesis with Wavelet Packets, as an interactive page with playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>An Introduction to Sound Synthesis with Wavelet Packets</h1>
+<p>CD-ROM Chapter 15 of <i>The Csound Book</i><br>Pedro A. G. Batista</p>
+<p>Tone bursts, a wavelet transform and a denoiser, all written in the Csound language. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="1502" id="hero-play">Play the wave-packet synthesizer</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}a{overflow-wrap:anywhere}figure.gif img{background:#fff;padding:6px;border-radius:4px}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#wickerhauser-s-code,#wave-packets,#the-wavelet-transform{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introducing wavelets</h2>
+
+<p>Wavelets are mathematical functions that can process complex data and facilitate the extraction of significant features by representing the data in frequency-space domain. Perhaps their most interesting characteristic is that the analyzed signals can be inspected simultaneously in several scales, giving us a coherent means of detecting both localized, small scale behavior, and broad range, gross properties. This analysis over several scales, is known as a <em>Multi-Resolution Analysis</em>.</p>
+<p>When compared with Fourier techniques, wavelets have some similarities, as well as some advantages. They are both linear operations, with comparable computational expense, and there are fast window-type methods to perform both the FFT (Fast Fourier Transform) for Fourier analysis, and the FWT (Fast Wavelet Transform) for wavelet analysis. Both methods use convolution techniques to process a window of values (with size a power of two), and generate another window of data of the same size. Additionally, the transformation is performed in place (using the same array of data where the original signal was stored, to write the transformed signal), which makes both methods very neat and economic.</p>
+<p>Where wavelets excel, is in the representation of the transformed signals. While in the case of FFT, the representing signals are sines and cosines, in the wavelet case these signals are special functions called mother wavelets. The big difference resides in the fact that while the representing signals for Fourier analysis are not localized in space (although they are in frequency), the wavelet bases are localized both in space, and in frequency domains. Also, the base functions are not a short set, as with Fourier's sines and cosines, but rather there is an infinity of wavelets that can be used (even if most of them are of no particular use). One of the most important wavelet bases are the ones found by Ingrid Daubechies. Its smallest (and more compact) element has only four coefficients, and is known as DAUB4. In general, the wavelet basis range from highly localized, rough wavelets, to very smooth, wide spread ones. An obvious tradeoff must be made, between smooth and compact.</p>
+<h3>The Wavelet Transform</h3>
+<p>The easiest way I found so far, to understand wavelet transform's principles, is described in Wim Sweldens and Peter Schroder's paper <em>'Building Your Own Wavelets at home'</em>. We start by taking an example signal just two samples long. Let's call these samples <em>u</em> and <em>v</em>. A simple linear transform that would let us look at this short signal in other ways, would be to replace these samples by both their average (<em>a</em>) and their difference (<em>d</em>), like this:</p>
+<pre>a = (u + v) / 2
+d = v - u</pre>
+<p>This is a completely reversible process, since we can at any time recover the original signal, using:</p>
+<pre>u = a - d / 2
+v = a + d / 2</pre>
+<p>Now, if the original signal was not too rapidly changing (if it was a <em>smooth</em> signal), then probably the difference will be a very small value, and replacing it with zero (better yet, discarding it entirely), will not yield significant changes, when reconstructing the signal back, by the above method. Therefore, we have a means of representing a signal that was initially 2 samples long, by using fewer samples.</p>
+<p>The wavelet transform achieves this same goal over a vector of samples, using a couple of FIR filters: a low-pass filter (<em>H</em>) for the <em>sum</em> (<em>s</em>), and a high-pass filter (<em>G</em>) for the <em>difference</em> (<em>d</em>). These filters are specially related to each other to form what is called a <em>quadrature mirror pair.</em> The signal passes through the filter pair, and results in a vector of the same length, but in which half the values will be the <em>detail coefficients</em>, resulting from the high-pass filter, and the other half will be <em>smooth coefficients</em>, from the low-pass filter output. The output of each filter is a signal the same length of the original, so, in order to fit both <em>smooth</em> and <em>detail</em> data in a vector of the same length, half the coefficients (every other one) is discarded, through a process known as <em>decimation</em> (<em>downsampling by half</em> - the frequency range of the filtered signal will be half of the original, so according to Nyquist, half the samples are enough to fully describe the signal). Then, after sorting the interleaved <em>smooth</em> and <em>detail</em> coefficients, into their own half of the signal table, the same quadrature filter pair is again applied to the signal, but only to the smooth half, resulting in a smooth-smooth quarter and a smooth-detail quarter (remember we preserved the other half, with the detail coefficients). The details are always preserved, and the smooth part is consecutively double-filtered until only a trivial number of smooth-smooth-smooth-... coefficients remains (usually 2). As I said, the process is completely reversible.</p>
+<p>So, what have we gained by doing so? Well, hopefully, the signal will exhibit some coherent behavior over time, and will have some smooth evolution. In this case, the <em>detail coefficients</em>, will be very small, and rounding them off, won't have a big impact in the reconstructed signal. In fact, if the signal is not too wild, we can simply discard all coefficients below a certain threshold, and the inverse wavelet transformation will still regenerate a signal very much like the original. So, using the wavelet transform, we can use less space to store a given signal, and still preserve its significant features. This provides a method for data compression, which is one of the primary applications for wavelets. The compressing ratio, will be higher for smooth signals, and furthermore, the wavelet basis should be chosen in a way as to maximize the number of near-zero <em>detail coefficients</em>. That way, a larger number of coefficients can be discarded.</p>
+<p>Additionally, each successive application of the algorithm, reveals the signal's shape, being analyzed at increasingly coarser resolutions. At each application of the filter pair, we analyze data one octave down, thus by controlling the depth of the transform, we can observe data at various levels of detail, or at various resolutions. An analogy can be made with those gradual-downloading images we see on the net (block DCT, or JPEG format): at first only the smooth-smooth-smooth-... coefficients (which are very few) are sent, resulting in a picture made of big averaged blurs of color, and a very crude detail, but as the transmission proceeds, each new set of coefficients (every step up the number of coefficients increases by a factor of 2) is also sent, resulting in successive increases in definition, until all the detail of the original picture, finally emerges.</p>
+<h3>The Boundary Effect</h3>
+<p>The algorithms we'll be using, simple as they are, suffer from a limitation, usually taken as problematic. For the sake of simplifying the formulation and the implementation of the algorithm, the signal is assumed to be periodic, so that in a window of samples, the beginning and ending of the signal have the same amplitude. This simplifying assumption has no effect over the wave packet synth instrument, but when dealing with the fast wavelet transform, and since our signals will hardly fit the periodicity requirement, we will get 'glitches' on the window boundaries, when we reconstruct the signal (you'll have a chance of confirming that for yourself, once we study the FWT instrument). This is an inconvenience, and several methods have been used to overcome it. Developing an aperiodic wavelet transform instrument, is unfortunately beyond the scope of this introductory paper, so I invite the curious reader to check some of the solutions that have been proposed, using the links provided in the reference section.</p>
+<h3>Wave-Packets</h3>
+<p>Wave packets are a generalization of wavelets. If, when calculating the wavelet transform, not only we apply the filter-pair to the <em>smooth coefficients</em>, but also to the <em>detail coefficients</em>, and proceed recursively, expanding the wavelet tree in all directions, instead of just down to the left, as in the plain wavelet case, we arrive at the wave-packet tree:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZEAAAChAQMAAAA84hANAAAABlBMVEX///8AAABVwtN+AAACe0lEQVR42u2Yz2oTURTGf3cSbMSQ3EIXLorpog9gQTCLtk6IfQwhvoErV5GkkLW4cxkfROiYdt+Kmy5TuslC6JSWGuKk18Wk5mT0ajOtHYT7QTIz59zvzjn3z+GbCw63ifbk9zt4/+Bd8+D9g979YM7Y1HbDzMsZfgytMaQZg7vi5K2O8uXc7zHdg7kDKGQ/BplDBf/l2nGcjNZoxVgQZV9DxsrSatnNqeM43JL0yWROl22tHtk592ycnJ1jVR4VO2eYIp+vKTiXKTgrtlZHds7Ixhm7nfAnLF9PaLra6zgCLamibrp2nhljjPlmjDHm8m/fWVeVQP3a/4RzKlwLbk4dxyE95D7U0q6ymJ/cW/HQPxeOL0LtnW/I2NWuODhY+y4eXhan9w+fzmQtUlWeGIPCkkgjvy3zkR+Ts8dhxjoG49fC1JhRLW3ruO0I0+whWmDjzORjRHWOVkWYhd5MPhvCtT8QD11/ej8YuT2SwKvryFrP1V7HSSBWU8Nrr50kZ0HKsVihhUlHUlfFx0+TYv5JTcu8cHjAkVJKKd/NqeM43FROxdvI1z93noqvvo7/83c6p9XjNlDth0CpXAJK5VwArFf7wHp1HSjndttQzgVxRdla8oGtxSKwqD8Di3rvMVDf0kD9eR3Qe0980HtrRfAgCgMgOh0CRrcAozt9YDMKgc1oE9CdfgC6czQED052AE4CgIgIuFJZsS1MKiwPDl+0gcMGwAUXwMXEGdsOkwprGlsYd2ZEl7EtSiosD2p5gJopADp8B+iwuQL0agA9vweEzVUgbFYK4MHZvg+c7Q+AsXkDjE3rAzA6OwBG5yPAtLo+mFZ34DZMWvwAtuHxPDF3BdcAAAAASUVORK5CYII=" width="401" height="161" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.1.</b> The wave-packet tree.</figcaption></figure>
+<p>Shown in bold, are the operations (<em>sum</em> and <em>difference</em>) required to calculate the wavelet transform part of the tree. Expanding the whole tree leads to many basis wavelet packets (of which the wavelet transform is a particular case), each one sufficient to regenerate the original signal. Not all wave packets are equally suited for a particular application, so one must choose the best wave-packets (the <em>best-basis</em>) to represent the problem at hand.</p>
+<h3>Applications</h3>
+<p>Wickerhauser suggested that wave packets could be used in the synthesis of audio signals. Specifically, if we anticonvolved a signal made of a single one, and the remain with zeros, the result would be a sonic burst in the time domain (a <em>tone burst</em>). Different wave packets would produce different tones, and by experimentation, a musician could choose the more appropriate. Since the algorithm is so fast, this could replace a large number of oscillators.</p>
+<p>Another application, would be as a sample compression tool, to be used in sampler-type instruments. Instrument samples could be compressed using appropriate wave packets, and the coefficients stored. During performance it would suffice to load the coefficients into a wave-packet generator, which would then recreate the original sound. Other aspects of the particular instrument, like timbre dynamics, could be mimic by using amplitude and filter envelopes. Alternatively, longer packets could be used and these characteristics encoded in the wave-packets themselves.</p>
+<p>A very effective application, consists of the denoising of noisy data. Since the wavelet transformation decomposes the input signal into average and detail coefficients, and since these detail coefficients correspond to the details, or sharp edges, of the signal, one can perform denoising by simply rounding the small coefficients off. In fact, simply setting to zero all detail coefficients that lie below a predetermined threshold, can have a great effect in eliminating noise from a given source, without compromising general characteristic behavior of the data.</p>
+<h3>Some Pictures of Tonebursts</h3>
+<p>This is the familiar graph obtained by using Daubechies' filters (in this case DAUB4). These wavelet basis have a fractal nature, and exhibit self-similarity when closely inspected.</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJcAAACoAQMAAADXfe5CAAAABlBMVEX///8AAABVwtN+AAABt0lEQVR42uXXMVLDMBAF0NXiJC4yg0pKHcVljkCZI+QAFCrouQIlx9ARKCl9BBUUmoxHosB2JO0PMWSGJq4yL9J6tVorjkpUX4msMGaS162aBmauiNcB2wNz0lQrjQ/S0sJcGmBrYAMwDSwsvK8B5oF1wHpgFpiTpkAuDOamojA8lioIiyBeC2wApoE9APPSlJPGr9KSXdaTDbBYjudxaUNtA+5xVZsuq8WiW37IzwDzwDpg/Zl72Mps+dCwLPM8bknODCxVOTIRbUEux3NniQHmLueiq3bjqfR9aQbM9VecnV31OPB0S/+3eFZavUXnxonTbrYA7K4wBrl8t8rRyrnp4jqa+mjj+dEA8bJdOZlbWD+dW1sfnyye3l/txxi8zS3UR/lpbgMsXPE7jT4NwNRcsZPF/fyFndahPBFtuvLd542IVqbM5ZOItx9ERCmNC1XPRJvD/UuK2RauiVaOQhFvINp01Bbx1JR3ZnFKK7PU0aOoi6V3YWZMIjc39kxuGtS5V6D2LOO1SY7zIF4DLDTSOEobwFwFLKJ+sdLSDox7AmaAuYV9qoH1wDywcNvv2f9tCvwX+gJuCV5vy+neKAAAAABJRU5ErkJggg==" width="151" height="168" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.2.</b> A tone burst with the DAUB4 filter.</figcaption></figure>
+<p>Here's a more complex (but rather uninteresting) tone burst, using a Coifman filter, and a different sequence of H's and G's</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQUAAAC1AQMAAABs5XgTAAAABlBMVEX///8AAABVwtN+AAACSElEQVR42u2Yv47TQBDGv11bkQvrMBJFikMyEjVKQUWBXNLSUZp3oDzpFtHwEAjdI1BQo61ok4LiOlygU4QojHRCTs7xUpyTeNd/5sB71ll3rpzkp/lmZndnJssUup8VBEF4HNRzR4yf8Oyo+BTBBEFEw+RDEIRjLev1iCvE5H9VXP3jRPX1NMR0PDtZ3Ag/vP422FX8mBFEPEC0AUVMr6IievsRWlpbjyRSgnhAqmS0H/H1r1w0lh4l7Kg0dRhO7ON/UfnK7OQjue6cTmfDrW3QQYQA4GcdxG/j66BGuOKgTXv3Hsbl+xRwokZaQJU196kHWSe8bRt9FIMJt8FGrnsaGoTvROXBL61/Mm2wuGUGqqjsf59wo0ZwM6QX7FQCzJE6UZHIzWGGA2BC6nkO4B9qBJ/52tlUPyRe3d/Gz4+VusBBzS/x5J26+K6USvlbxg6jagFS8IBc/lLvP39kjAUugOUpgOThtuY+Pn7tKfHyw9neajHLqkXsC5Aiyc6IfbrSPePaur0BUKRCI1YAMokc/DLcZT3rYhcH7rlG874k5vu0/3k+//msugw1TyVw0nyidq3nm9FDajYWALCxcLLP22fLMui4wYYiVRILFUa2djKbc+GSIs4LiO4etSFVTrBeDFWTo2Q8/003/W2sxxEtI4nChh/FELHkzceb60Wur0rYMIrrhKRsqBZJXq15R91EhmXjSM9BhcupImUQEW0jJ4lFF7Gu1fxa5Z/PnVt1P6ZuiqcpRRTm3NCksrm72bxFBCPv+f8CCR+Hdh/CwXkAAAAASUVORK5CYII=" width="261" height="181" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.3.</b> A tone burst with a Coifman filter.</figcaption></figure>
+<p>More appealing tonebursts can be generated with some experimentation with the type of filter and the filter sequence:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL4AAACbAQMAAADm27NbAAAABlBMVEX///8AAABVwtN+AAAB+klEQVR42uWXsXHcMBBFP1YcC5HM0JHNEuxMIUpxCSoB7kQluASWwMAFcFwBPaMAI5OEAumOSy4+KcZidLg3H7t/CSxAl1F8JsQyqATk+UDAM1Az8PNsDBfPKj4x4BmoGWgYCNvVcPkRp7LCsXSFgYoBz0DNQLONchm2RHHDqlsZJ2/gnikCA5EAx16tWJWUK3W4SrzNTMolPJyqsetEiPE3EAm4YTFe/X2xwDNFvb+dKwbEgoZNFfZjOAsiUThW3ct08XS/etgCbfnaUrTC67Go4lZaLaq4AsAHklVdysrpeq4UEQiNAs2aFWO4lcGwtCZZpYilmVVXU7LO1V8dCnlPa4XH93IDq9oWrkVvgPsBoLmtDZA7AF/vP99GwLFDWH65xe0MAP/qyTnn1+n+BdA9PZkY/79FANODAQmPyAGPheoOr3G2YEDCyFZiKoEeIwYFWn25KFa33ZS9V+PQk+WzUlziZQBdKcYMILXEx6gVSf05azAq07kUo9OZCfG3v52ngwaQ399k7Fl32Ev6ZbmVFKMFA5sq7QdPFjzDTiiL5/7EwVKyLoVZFBgYSAyMNtBBp57ZeZ73apVPXSbwm4E/DMwM5Miyarciue59ohgYSAw885KMZWDyFZBr3/GR2jGQGBgZmBnINKtw+sOkYyB92G+19wJ6CL8Aa0xt+YoLmWkAAAAASUVORK5CYII=" width="190" height="155" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.4.</b> Another filter and sequence.</figcaption></figure>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAC2AQMAAADN80kQAAAABlBMVEX///8AAABVwtN+AAAEVUlEQVR42u2av2/VMBDHz/cCGFFEhEBijBiYGApiY4mYGBj4E/gTGBlQ8diRkbEwMTIyIJSBgQmxIFYPTAzIgkrklbyY4b0k/nF27FIqVdChjRJ/cue7r8/3/Mo0ZP+IXIBhvpH/yL+C1PnIi3zkUj5yNgk5bQo9bfr840S8opYT4djWdHmXChnmpwDzk3Yk2S8xF2Fyui4AqgQE/0yWPA3hdMpjSPlnjpXHtZDLBKSa3QxOTlGq55IftXKzHrA6ikzhKk4N16ycs7IR/NmRRp49/a0iEZkebUenz0it4JyV0oh3kRXkKbI1S0SqDMHweKdzBBqjXsHmhrDKHYhxpCACW9i6xPDUxQBzO3ousu3cY+vUlkkRw5QHHGiFVGHksljnjB22XGyZYisCyNWaMCDiVqpgK40BpC6D82Y0ch342ufaXGg1MIA90z8DuZPYmBkIE2Sli01fAMDFQ6yXgAFOl5tyTFiVaIXRg6s0wdheFCCsJg2DU6lCxpDsKX2LOOMYJ2InEsQvQmHA/M9/mLo/ld6ohVvMWLBaDUghjGUhrABysMvIgPB73JVPqC4Pg8ptZ07VaAOdeY5XC2X7f9exx4SLVI4X57yM1HNxvSWM6NliSNjFascP9HaX2VyipRQe0Q13EOYObcYBzPUA51ZaUJbF/FEFM5Az0i2qUBkqLQZv708eqqXfUBhWd90+DmFBNCDllcgyLQD4yu/TqeJ3bbSyBYsP7kheE9EbhImoAG6knQE93CDnAQB2HbWecpqH9c8F/fXTDgDTAADLM/b7+phaWf7JFTYAAH0W8l4C6MVmLnubu0tjhBqvnjPGGENcbgPIUHAAAJ6NV3LISwv6qvfGhnBID3mBDg68p60kkIMx+ytoTYc3DIG0k/gvKO+p6ghETUgr/bdOUdePiVV5UAM4b6WmovfidUxr36CwkdX6z6MxxpP6tROwqY7JmU3z1+vkAtsH90pp+gAAclpljaMMtO53oy/jgG4In5xz7HvCJq6f2v4LN+veLqZATHPVAS3bSPutDQmgDSDdLefBFwfoPWQFTpT7/I8JOriCSGQ/sloSBKO8cCT3Yw2BdGDXjSa/UTTfZUUDqefxNYD2zcaJDhVEDE5VNua7FIXoKZTSd0sGrfguSe+mgTyxNatC0jGQt8IRuqSzZCDvYvkXgbmoTVqE93qd1LO3IeGZXdVbRi+sN7b6TCudWDug0z9ZfKb6PQHg7D9IZKIbfneJa19CdBn7iCLk3satSLoeyQjS0lWpyTi50vkHqq3vKCZ8YajzjtR6vz4hMcRrYHb03ztPloGKcERWPrrvllFEh8tyzIowtNP5uozMZXm73iT+18vU6X8brx6kIu0hzvllGtLEepET9p2FNAKlUq3oY3BM2blUCch+vpW+zkb0saeyJ5XpI6rPt/Jmpo3FWFegf6QhP5V5wtNk/0PIKv8fQrr8vPzMRx7mIzIfaU5ShTnEocpv6tgG+PbSFoEAAAAASUVORK5CYII=" width="400" height="182" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.5.</b> Several separate bursts from one packet.</figcaption></figure>
+<p>These pictures were all obtained with the WPT.ORC and WPT.SCO instrument we'll study right away.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the original chapter. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound. The header sets <code>0dbfs = 1,</code> so an amplitude of 10000 has become 0.3. <a href="../chapter1/">Chapter 1</a> explains why.</p>
+</div></section>
+<section id="wickerhauser-s-code"><div class="w"><h2>The Wave Packet Code by M. V. Wickerhauser</h2>
+<p>This is the direct transcription of a message that appeared on <a href="http://www.wavelet.org/wavelet/digest_02/digest_02.14.html#2">The Wavelet Digest - Volume 2, Issue 14 (October 5, 1993)</a>. It contains M. V. Wickerhauser's <em>Mathematica</em> code to generate wave packets. I transcribe the full message here because, besides from being the basic inspiration I used for the programming, it contains everything that is needed to recreate the same results, once you translate to whatever programming language.</p>
+<pre>From: Mladen Victor Wickerhauser, Washington University.
+Subject: Mathematica wavelet packets programs.</pre>
+<p>Here are some old Mathematica programs to generate individual wavelet packets and to calculate inner products with individual wavelet packets. The one example I have provided is intended to be a template: change the relevant parameters, or the sequence of filters, to get any wavelet packet you wish.</p>
+<p>I hereby put this code into the public domain.</p>
+<p>Cheers, Victor</p><p>Professor Mladen Victor Wickerhauser, Department of Mathematics, Washington University in Saint Louis</p>
+<p><em>Wave Packets and Modulated Pulses</em></p>
+<p><em>M. Victor Wickerhauser</em></p>
+<p><em>21 May 1990</em></p>
+<p><em>FILTER COEFFICIENTS</em></p>
+<p><em>We start with some standard conjugate quadrature filters:</em></p>
+<pre>stdH[10] = {0.160102397974, 0.603829269797, 0.724308528438,
+    0.138428145901, -0.242294887066, -0.032244869585,
+    0.077571493840, -0.006241490213, -0.012580751999,
+    0.003335725285};</pre>
+<pre>std[12] = { 0.111540743350, 0.494623890398, 0.751133908021, 0.315250351709,
+    -0.226264693965, -0.129766867567, 0.097501605587, 0.027522865530,
+    -0.031582039318, 0.000553842201, 0.004777257511, -0.001077301085};</pre>
+<pre>coif[12] = {.0115875967387, -.02932013798, -.04763959031,
+    .273021046535, .574682393857, .294867193696, -.0540856070917,
+    -.0420264804608, .0167444101633, .00396788361296,-.00128920335614,
+    -.000509505399};</pre>
+<pre>sr15 = Sqrt[15.0];</pre>
+<pre>coif[6] = {(sr15-3.0)/32.0,(1.0-sr15)/32.0,(3.0-sr15)/16.0,(sr15+3.0)/16.0,
+    (sr15+13.0)/32.0,(9.0-sr15)/32.0};</pre>
+<pre>mirrorFilter[ filter_ ] :=
+    Block[{len},
+        len = Length[filter];
+        Table[ (-1)^n filter[[len+1-n]], {n,1,len}]
+    ]</pre>
+<p><em>CONVOLUTION AND DECIMATION</em></p>
+<p><em>Define the convolution decimation operators convolveDecimate as a function of two arguments: filter list, and vector list:</em></p>
+<pre>convolveDecimate[filter_, vector_]:=
+    Block[{vectorLength,filterRange},
+        vectorLength = Length[vector];
+        filterRange = Length[filter];
+        Table[
+            Sum[ filter[[j]] vector[[Mod[2i+j-3,vectorLength]+1]],
+                {j,1,filterRange}
+                ],
+            {i,1,vectorLength/2}
+        ]
+    ]</pre>
+<p><em>The adjoint of this operation is similarly defined:</em></p>
+<pre>antiConvolve[filter_, vector_]:=
+    Block[{tempVec, newLength, filterRange, vectorLength},
+        vectorLength = Length[vector];
+        filterRange = Length[filter];
+        newLength = 2 vectorLength;
+        tempVec = Table[0,{i,1, newLength}]; (* initialize output *)
+        Do[
+            tempVec[[ Mod[2j+i-3,newLength]+1 ]] += vector[[j]] filter[[i]],
+            {j,1,vectorLength},
+            {i,1,filterRange}
+            ];
+        tempVec
+        ]</pre>
+<p><em>MAKING WAVELETS AND WAVELET PACKETS</em></p>
+<p><em>Now we can anticonvolve a wavelet of length 512:</em></p>
+<pre>H = coif[6]; G = mirrorFilter[H];</pre>
+<pre>w1 = antiConvolve[ H,
+    antiConvolve[ H,
+        antiConvolve[ H,
+            antiConvolve[ H,
+                antiConvolve[ H,
+                    antiConvolve[ G,{1,0,0,0,0,0,0,0}]
+                ]
+            ]
+        ]
+    ]
+];</pre>
+<pre>ListPlot[w1,PlotRange-&gt;{-.05,.05},PlotJoined-&gt;True]</pre>
+<p><em>Wavelet packets are similarly made with other sequences of filters:</em></p>
+<pre>wp1 = antiConvolve[ H,
+    antiConvolve[ G,
+        antiConvolve[ H,
+            antiConvolve[ G,
+                antiConvolve[ G,
+                    antiConvolve[ G,{1,0,0,0,0,0,0,0}]
+                ]
+            ]
+        ]
+    ]
+];</pre>
+<pre>ListPlot[wp1,PlotRange-&gt;{-.05,.05},PlotJoined-&gt;True]</pre>
+<h3>Translating to C...</h3>
+<p>Since I'm not fluent in Mathematica, I took the liberty of translating the code to C. Mind you, I didn't compile the routines to see if they work (although they should work); I merely used them as a support while coding the Csound instructions. That settled, here's the informal C code for the ConvolveDecimate and AntiConvolve routines. I don't know about you, but this sure makes it more readable to me... Please notice that I've switched from the original 1-based arrays to the C flavored 0-based arrays (for non-programmers, a zero based array has its index ranging from 0 to <em>length-1</em>).</p>
+<pre>float *ConvolveDecimate(float *filter, float *vector)
+{
+    vectorLen=length(vector);
+    filterRng=length(filter);
+    for(i=0; i&lt;vectorLen/2; ++i) {
+        for(j=0,soma=0; j&lt;filterRng; j++)
+            soma+=filter[j]*vector[(2*i+j)%vectorLen];
+        tmpVec[i]=soma;
+    }
+    return tmpVec;
+}</pre>
+<pre>float *AntiConvolve(float *filter, float *vector)
+{
+    vectorLen=length(vector);
+    filterRng=length(filter);
+    newLen=2*vectorLen;
+    for(i=0; i&lt;newLen; ++i) tmpVec[i] = 0.0;
+    for(j=0; j&lt;vectorLen; ++j)
+        for(i=0; i&lt;filterRng; i++)
+            tmpVec[(2*j+i)%newLen]+=vector[j]*filter[i];
+    return tmpVec;
+}</pre>
+</div></section>
+<section id="wave-packets"><div class="w"><h2>The wave-packet instrument explained</h2>
+<p>As you can see, the algorithm is quite clear and simple. The only awkward part to implement in Csound is the last section where the wavepackets are anticonvolved, in a recursive manner. While coding this in C would preferably take advantage of its recursive possibilities, with Csound we must use separate storage areas to maintain the coefficients for all the levels of the wavelet, and call the convolve/anticonvolve code several times inside a main loop. Another particularity resides in programming the sequence of filters to be used (at each level we can use either H, the LPF, or G, the HPF). As you'll see I used a function table to store a sequence of 0's and 1's, with 0 meaning H, and 1 meaning its mirror G. This way, a different sequence of filters and mirror filters can be easily stated, by specifying the corresponding 0s and 1s sequence.</p>
+<p>This instrument merely scratches the surface, by allowing you to build a function table with any anticonvolved wave packet. The resulting table is then used to drive an oscillator. The whole table-generation code is done at i-time, but it shouldn't be so hard to port it to k-time (merely change prefixes and some ugens to k-rate). I've also split the code over several instruments (which must run prior to the actual sounding instruments), for the sake of clarity.</p>
+<p>Next we'll be seeing the design of WPT.ORC and WPT.SCO, in some more detail.</p>
+<p>Later on, this same instrument will be improved to allow for dynamic shaping of the wavepackets during performance, in order to create a simple 'Wave Packet Synthesizer'. This will be the goal of the last instrument of this section, the WSYNTH.ORC and WSYNTH.SCO instrument.</p>
+<h3>WPT.ORC</h3>
+<p>First of all we need some filters. I've added the DAUB4 standard to the original code, apart from that it's a mere transposition (you don't wanna mess with these golden numbers).</p>
+<pre>;=-=-=-=-=-=-=-=-=-=-=- F I L T E R S -=-=-=-=-=-=-=-=-=-=-=-=-=;
+;standard 4
+ifn ftgen 1, 0, 4, -2, 0.4829629131445341, 0.8365163037378079, 0.2241438680420134,
+-0.1294095225512604
+;standard 10
+ifn ftgen 2, 0, 16, -2, 0.160102397974, 0.603829269797, 0.724308528438, 0.138428145901,
+-0.242294887066, -0.032244869585, 0.077571493840, -0.006241490213, -0.012580751999,
+0.003335725285
+;standard 12
+ifn ftgen 3, 0, 16, -2, 0.111540743350, 0.494623890398, 0.751133908021, 0.315250351709,
+-0.226264693965, -0.129766867567, 0.097501605587, 0.027522865530, -0.031582039318,
+0.000553842201, 0.004777257511, -0.001077301085
+;coifman 12
+ifn ftgen 4, 0, 16, -2, .0115875967387, -.02932013798, -.04763959031, .273021046535,
+.574682393857, .294867193696, -.0540856070917, -.0420264804608, .0167444101633,
+.00396788361296,-.00128920335614, -.000509505399
+;coifman 6
+ifn ftgen 5, 0, 8, -2, (sqrt(15)-3.0)/32.0, (1.0-sqrt(15))/32.0, (3.0-sqrt(15))/16.0,
+(sqrt(15)+3.0)/16.0, (sqrt(15)+13.0)/32.0, (9.0-sqrt(15))/32.0</pre>
+<div class="mod"><h4>Csound today</h4><p>The first number of the Coifman 12 filter was 1.15875967387 in the original, both in the Mathematica code and in the orchestra. It had lost its exponent of -2. With .0115875967387 the coefficients add up to 1, as they must, and the filter is orthogonal.</p></div>
+<p>Now, we'll be needing a table to store both the filter and the mirror filter, that we actually choose. The filter table can be one of the above, but we need an additional table for the mirror (which will be derived from the chosen filter).</p>
+<pre>;mirror filter
+ifn ftgen 6, 0, 16, -7, 0, 16, 0</pre>
+<p>Since these filters have various sizes, I store each one's size in a lookup table:</p>
+<pre>;size table
+ifn ftgen 7, 0, 8, -2, 4, 10, 12, 12, 6</pre>
+<p>Finally, to keep track within each instrument, of what filter table numbers are the chosen ones, and their respective size, I use the following global variables to circulate the information:</p>
+<pre>gifilt = 0
+gimirr = 0
+gifsz = 0</pre>
+<p>As mentioned, we'll be needing space to hold the complete wave-packet pyramid in memory. This sums up to 512+256+128+64+32+16+8+4+2 = 1022. Should you ever want to use a table size bigger than 512, don't forget to update it here accordingly.</p>
+<p><code>zakinit 1, 1022</code></p>
+<p>We're ready to look at our first instrument. This will just initialize the filters, by calculating the mirror pair for whatever filter was chosen from the score. The original code read:</p>
+<pre>Table[ (-1)^n filter[[len+1-n]], {n,1,len}]</pre>
+<p>So we read the filter table backwards from the end, and each value is multiplied by (-1)^n, where n is the index of the table. This power results in +1 for n even, and -1 for n odd, thus if the fractional part of half the index is zero, the number is even (divisible by two) and the factor is +1; otherwise it's -1. The resulting mirror coefficients are written into the mirror filter table, and the global variables are updated.</p>
+<pre>instr 1
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+; MirrorFilter
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+ifilter = p4
+imirror = 6
+isztab = 7
+ifiltsz table ifilter-1, isztab
+indx = 0
+loop:
+ifil table ifiltsz-indx-1, ifilter
+tableiw (frac((indx+1)/2)==0 ? +1:-1)*ifil, indx, imirror
+indx = indx+1
+if (indx&lt;ifiltsz) igoto loop
+gifilt = ifilter
+gimirr = imirror
+gifsz = ifiltsz
+endin</pre>
+<p>The next instrument is a bit more tricky. To generate a tone burst, we must go down the storage area to the level we want to start anticonvolving from, and there write a number of coefficients with a single one and the remain with zeros.</p>
+<p>First of all we have some variables storing the p-fields corresponding to the result audio table size (must be a power of two), the size of the wavelet that will be written (must be a smaller power of two), and the position where the 1 will be placed (this can range from 0 to iwavlen-1). Finally istart denotes the start of the storage area, should I need to relocate it easily.</p>
+<pre>;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+instr 3
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+; Toneburst
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+ivectsz = p4 ; audio table size
+iwavlen = p5 ; length of wavelet
+i1pos = p6 ; position of the single '1'
+istart = 0 ; start of storage area</pre>
+<p>This bit of the code will now "recursively" run the storage area, down to the level we specified (with the iwavlen variable). We start at position istart, with a wavelet size of 512, and then successively add the wavelet size to the start position (storing it in iovec), and halve the wavelet size (ivlen). We proceed by smaller and smaller steps, till we reach a wavelet of the size specified. That's the place to write.</p>
+<pre>ipass = 0
+iovec = istart
+ivlen = ivectsz
+main:
+iivec = iovec
+iovec = iivec+ivlen
+ivlen = ivlen/2
+ipass = ipass+1
+if (ivlen&gt;iwavlen) igoto main</pre>
+<p>Another variable ipass is being incremented during the loop. This marks the position of the sequence table that the current wavelet is referring to, and at the end of the loop stores the sequence table position to start reading (backwards) from, in the anticonvolution instrument.</p>
+<p>The following instructions will write the all-zeros-with-a-single-one wavelet at the iovec position:</p>
+<pre>ii = 0
+loop1:
+ziw (ii==i1pos ? 1:0), iovec+ii
+ii = ii+1
+if (ii&lt;ivlen) igoto loop1</pre>
+<p>And finally the global variables are updated, to be used in the next instrument.</p>
+<pre>givec = iovec
+gilen = ivlen
+giseq = ipass
+endin</pre>
+<p>The anticonvolution instrument also follows Wickerhauser's code. At first, a bunch of variables are updated to retain all the necessary parameters.</p>
+<pre>;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+instr 4
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+; AntiConvolve
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+ivector = p4
+ivectsz = p5
+iseqtab = p6
+ifilter = gifilt; filter table number
+imirror = gimirr; mirror table number
+ifiltsz = gifsz ; filter table size
+istart = 0</pre>
+<p>Now, from here on we will be using some tracking variables: iivec refers at each successive step, to the start of the wavelet (of size ivlen) that we will be anticonvolving; iovec, conversely, corresponds to the initial position for the new resulting wavelet (of size ivlen * 2). At the end, iovec will be equal to istart, and we will have anticonvolved a wavelet of size 256 into our final signal (in this example of final size 512).</p>
+<pre>iovec = givec
+ivlen = gilen
+ipass = giseq
+main:</pre>
+<p>Notice the way the ipass variable is used as index to the sequence table, ultimately determining whether the filter will be applied, or rather its mirror will:</p>
+<pre>istp table ipass, iseqtab
+ipass = ipass-1
+ifilter = (istp==0 ? gifilt:gimirr)</pre>
+<p>At each pass the output position will be 2 * ivlen less than the input position.</p>
+<pre>iivec = iovec
+iovec = iivec-ivlen*2</pre>
+<p>First of all lets initialize the output area with zeros:</p>
+<pre>ii = 0
+loop0:
+ziw 0, iovec+ii
+ii = ii+1
+if (ii&lt;ivlen*2) igoto loop0</pre>
+<p>Now for the actual calculation of the new vector. The original code could translate rather freely to C, to something like this:</p>
+<pre>OutVector[(2*j+i)%(2*InVecLen)]+=Filter[i]*InVector[j]</pre>
+<p>The index of the output vector is calculated into the ipos variable, as the remainder of the division of (2j+i) by the new vector length (twice the input length). Next the filter coefficient at position i and the input vector coefficient at position j are read from their locations into respectively i_f and i_v. Finally their product is calculated and added to the output position pointed by iovec + ipos.</p>
+<pre>ij = 0
+loop1:
+ii = 0
+loop2:</pre>
+<pre>ipos = 2*ij+ii-int((2*ij+ii)/(2*ivlen))*2*ivlen
+i_f table ii, ifilter
+i_v zir iivec+ij
+i_vv zir iovec+ipos
+i_vv = i_vv+i_v*i_f
+ziw i_vv, iovec+ipos
+ii = ii+1
+if (ii&lt;ifiltsz) igoto loop2
+ij = ij+1
+if (ij&lt;ivlen) igoto loop1</pre>
+<p>This calculation is performed within two chained loops j spanning the input vector, and i spanning the filter. At the end of an anticonvolve stage, we start again with the output vector we just generated acting as the new input vector for the next stage. The new vector length will be twice the preceding one:</p>
+<pre>ivlen = ivlen*2
+if (ivlen&lt;ivectsz) igoto main</pre>
+<p>Ok, so our anticonvolved tone burst is now calculated, and stored at the beginning of Zak space, ready for us to load into a function table. While we're at it, we might as well find the minimum and maximum values, cause we'll need to do some normalization later on.</p>
+<pre>indx = 0
+imin = 32767
+imax = -32768
+load:
+isig zir istart+indx
+if (isig&lt;=imax) igoto next1 ; find maximum and minimum
+imax = isig ; to perform normalization
+igoto next2
+next1: if (isig&gt;=imin) igoto next2
+imin = isig
+next2: tableiw isig, indx, ivector
+indx = indx+1
+if (indx&lt;ivectsz) igoto load</pre>
+<p>Another pass through the table to normalize it... Notice that the (isig-imin) / (imax-imin) calculation, scales the resulting isig to the range 0.0 to 1.0. Suffice to subtract .5 from it, to have the table centered in amplitude.</p>
+<pre>indx = 0
+norm:
+isig table indx, ivector
+isig = (isig-imin)/(imax-imin)-.5 ; scale the table to the
+tableiw isig, indx, ivector ; range [-.5, +.5]
+indx = indx+1
+if (indx&lt;ivectsz) igoto norm
+endin</pre>
+<p>Finally we can hear the function table we generated. This following instrument does that in the simplest of ways. A mere linear envelope, and a frequency sweep.</p>
+<pre>;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+instr 5
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+; Test : A simple oscilator
+;=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=;
+ivector = p4
+iamp = p5
+ifrq0 = p6
+ifrq1 = p7
+kamp linseg 0, p3/8 , iamp, 3*p3/4, iamp, p3/8, 0
+kfrq linseg ifrq0, p3, ifrq1
+asig oscil kamp, kfrq, ivector
+out asig
+endin</pre>
+<p>And that ends the orchestra definition.</p>
+<p>The score file provides all the initialization parameters for the wave-packet, as well as whatever data is needed for the actual sounding instrument(s) to perform.</p>
+<h3>WPT.SCO</h3>
+<p>We'll need a table to store the generated toneburst:</p>
+<pre>;signal table
+f8 0 512 -7 0 512 0</pre>
+<p>As well as a means to choose the actual anticonvolved wave-packet, by specifying the sequence of H's and G's that it'll be undergoing. This is done with the 0's and 1's sequence of this next table (the 512 entry is not needed, but it helps clarity).</p>
+<pre>;filter sequence table</pre>
+<pre>;              512  256  128  64  32  16  8  4  2
+f9  0  16  -2  0    1    0    1   1   0   0  0  0</pre>
+<p>Now let's choose a filter (from the five provided in the orchestra)...</p>
+<pre>;initialize filter</pre>
+<pre>;            filter (1-5)
+i1  0  0  1  ; try filters 1 to 5</pre>
+<p>... as well as a wavelet size, and the position of the single one.</p>
+<pre>;* * Tone Burst * *</pre>
+<pre>;         vecsz  wavsz  1pos  ; try any 2&lt;=wavsz&lt;=512 (must be pow'of-2)
+i3  0  0  512    4      0     ; try 1pos from 0 to wavsz-1</pre>
+<p>Finally, anticonvolve the specified wave packet, using the chosen sequence of filters, into the resulting function table.</p>
+<pre>;* * AntiConvolve * *</pre>
+<pre>;         vectab  vecsz  seqtab
+i4  0  0  8       512    9</pre>
+<p>Now just play the generated table, by whatever method you see fit.</p>
+<div class="run" data-t="1501"></div><p class="cap"><b>Figure 15.11.</b> A wave-packet synthesizer. Three tone bursts, with three filters and three sequences. The first is the one of the text and the second is the one of the original file.</p>
+<pre>; Lets hear it:</pre>
+<pre>;   str  dur  vectab  dynrng  frq0  frq1
+i5  0    5    8       30000   1     55</pre>
+<p>Should you want to experiment with bigger wavelets, all there is to it is to update all "512" values in this score to read a higher power of two. You will need to resize Zak-space within the orchestra, and the sequence table will need more entries at the start, but that should be it.</p>
+<div class="mod"><h4>Csound today</h4><p>The tables here are the same size as in 1998. The code runs at i-time, so it does not matter for the sound how long it takes. In a new instrument you could use arrays in place of the zak space: one array for each level, or one for the whole pyramid.</p></div>
+<h3>A Wave-packet Synthesizer</h3>
+<p>Using the code from this last instrument, it is a trivial matter to program a 'dynamic' version, that allows the tone burst wavetable to change during performance. This is the goal of the WSYNTH.ORC and WSYNTH.SCO instrument, which we will now discuss briefly.</p>
+<p>All relevant parameters are changed within the score, so that's what we'll be seeing.</p>
+<p>First of all we have the signal table declaration. No surprises here, since it's just the same as the previous instrument.</p>
+<pre>;signal table
+f10 0 8192 -7 0 8192 0</pre>
+<p>I've used a bigger table now, to have some added sound fidelity, but as long as the table size is coherent all over the score, you can choose any power of two (don't forget that you must make room in the zak-space allocation, for the signal size you'll be using).</p>
+<p>Next we have the filter choosing instrument. This selects one of the five available filters and makes that particular one the active filter, until eventually some other instance of this instrument overrides it. This instrument can have its duration set to zero, since all processing is done at i-time.</p>
+<pre>;filter control</pre>
+<pre>;   str  dur  filter (1-5)
+i1  0    0    1
+i1  1    0    5
+i1  3    0    3
+i1  4    0    5
+i1  5    0    1
+i1  6    0    5
+i1  7    0    1</pre>
+<p>In a similar manner, the next instrument chooses the particular wave-packet that will be active in the signal table. This particular wave packet will be sounding until another instance of this instrument changes it to another wave packet. You choose each particular wave packet by specifying the sequence of low-pass or high-pass filters it will be anticonvolved through. This is done with the zeros and ones in this instrument, with 0 meaning H (the low pass filter) and 1 meaning G (the high-pass filter). A good deal of experimentation is needed with this sequence, in order to find suitable wavepackets for a given application. Notice that in this instrument the duration still does not have significance, since once more its code is all done at i-time.</p>
+<pre>; filter sequence table</pre>
+<pre>;         4096  2048  1024  512  256  128  64  32  16  8  4  2
+i2  0  2  0     1     0     0    0    0    0   0   0   0  0  0
+i2  +  2  0     0     0     0    0    0    0   1   1   1  1  1
+i2  +  1  0     0     1     0    0    0    1   0   1   0  1  0
+i2  +  1  1     1     0     0    0    0    0   0   0   0  1  1
+i2  +  2  0     0     0     0    0    0    0   0   0   1  1  1</pre>
+<p>The next instrument now combines what were the 'tone burst' and 'anticonvolve' instruments in our last score. Here you can set the wavelet size (lowest level to go) and the single one's position. These are not fundamental parameters, so you may prefer to mess with filters and filter sequence instead. Nevertheless they're here, should you want to change them.</p>
+<p>One important thing, though : this instrument must be kept running during the whole performance, otherwise it won't reshape the signal table each time that either the filter, or the filter sequence changes.</p>
+<pre>;* * Tone Burst * *</pre>
+<pre>;   str  dur  vectab  vecsz  wavsz  1pos
+i3  0    8    10      8192   2      0</pre>
+<p>Finally we have the basic sound generation instrument, a simple oscil reading the generated sound table. I strongly advise changing this instrument into something more sophisticated, maybe with resonant low-pass filtering to smooth some of the brightest timbres these tonebursts are capable of generating.</p>
+<pre>;   str  dur  vectab  dynrng  frq0  frq1
+i5  0    1.8  10      30000   44    22
+i5  2    1.8  10      30000   8     16
+i5  4    .8   10      30000   10    6
+i5  5    .8   10      30000   2     8
+i5  6    .8   10      30000   11    22
+i5  7    1.3  10      30000   33    1</pre>
+<p>And that's all, folks. Please take some time to vary the most important parameters, namely the filter type, and sequence, as this experimentation is paramount in order to find interesting combinations. The complete orchestra WSYNTH.ORC and score WSYNTH.SCO are given here for you to try.</p>
+<div class="run" data-t="1502"></div><p class="cap"><b>Figure 15.12.</b> The dynamic synthesizer. The tone burst changes at every new filter or sequence.</p>
+<p>Although these instruments per se may not yield more than beautiful shapes and unusual timbres, I think there is a lot that can be done with these sounds, once they are further processed (especially after filtering, which is one of the things these sounds are crying out for). The overall structure of the instruments is not that complex, so it shouldn't be so hard to include the sound generation core, in your own orc's and sco's.</p>
+</div></section>
+<section id="the-wavelet-transform"><div class="w"><h2>The fast Wavelet Transform Instrument...</h2>
+<p>Next we'll be analyzing the design issues behind the making of the FWT.ORC and FWT.SCO instrument.</p>
+<p>The original code was intended to perform convolution/decimation and conversely anticonvolution, on a wave-packet perspective. At each pass, the signal to be convolved only needed to go through one filter (either H or G according to the particular wave packet). Similarly, each anticonvolution stage only used a single filter (again, either H or G, depending on the specific wave packet) to generate the anticonvolved signal. In order to perform the fast wavelet transform, some adjustments must be made: first, when convolve-decimating, the original signal must go through both the H filter (to obtain the left half portion of the resulting signal) and the G filter (generating in the right half portion of the resulting signal); second, when anti-convolving the wavelet, the resulting signal must take in account both the H and G filters, as well as both the leftmost (H) and rightmost (G) portions of the wavelet coefficients.</p>
+<p>The following graph should help clear things up. We start with a signal of size 16 (in this illustrating example), and convolve and decimate down till all is left is a single H coefficient (the overall average of the original signal) and a bunch of detail coefficients (all the G portions from levels 1 to 4). Indicated on the graph are also the array start and end positions for each of the levels; the intermediate wavelets are being stored contiguously in zak space, and hopefully this simplified graph serves the purpose of organizing our ideas for the programming.</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfEAAAC+AQMAAAAfhaQzAAAABlBMVEX///8AAABVwtN+AAAEgElEQVR42u2aPW/bRhjHf0debAIxJKZDwEFQ5HbJ0AJyZyGg0aVbXz6B2iljsnXIQHto2k6eOnUw+iW61YTcoUMGjx4VwSiUooVpIEVVWfJ1EGVR0inmnWzFsnOABpL3f97uuYf/eyh4Ny5xPDGavR7jjN8JjPCb9Um82Qib8+G34vnwak774bLxbTP7d299wouxq2Jigu3L+ddvfKyBBz5UIIQIAQ5I/e21y88fG7wvBj88O3yiAJVeR7iwCgVwoAQedBAxbkQ15KuI/Ug8xxWsFDT2i5gzEBEuAK/BgwBRR8Q06+zBVqxEdAa97gD/8vNXHxaijcKPqyGIZiooAQk++Bnhw+rYASd11xHVzeqKS+C6ImL0/A5ICCAAf2yj9cCNhsuHIzpbyXGRTvHf787xIuIUPHiRzhJ1VHhe9ehHSPgj638ykdQ+fDS8rAD0M8I9uB+Nr/9hWhEq6U0P9iHMyIxQO6lwCa1oINZRnvI5ITyhE5FaeTfin2H8X0OI2kUAuwB3Yk4jgO5A8Ev/1XphZ6Ow8/xTi/yXPOBBhyeQRJb563oAG5Ft/p8dAPxtvX8GMW/dhPo175BXOHsh+tdjEwFPJ2fLrysm+n+Ymv2zkQPeJF5+YGK/rE7pf79ipD+cyD/T+Ifz6f9+Mv+lESOSfzZvff6PI+4uvP6M6+8L/aTeLLZ13fj7aKzMOErFM8WEKVlIffa1QXI7s/2v53nfeLPtjy0ybIgvbZfGH7hNo/h5jQnDZpBR/5keX6Y8/uC/ql5AT4+vUctlb7KjxzeOGvny3dfjWzkJxOmhHt9tdycCFWrx3YMLzi8GZeVa7z+r+uOqG8m/5NLof6qvQfdia0YFID+u2DKqwfiyki//5ENT/8fxvUOtol6YE69hVADysQGj0o338vqvZ1RyUY2q5cv/XPyrL6+s/s2u/+GFrwWuZ/0X32YKuoGYIf8ScuR/sWngv6b5LioG9msYo5/X/9J26bx/1bGIn9fwlMakzSQnvkx5SNlUNlx58TVqOmf3wpz4xlEDTaz9vPgWLV3tPK7nxHfbXfHNNMVrh7dv/10+/1pY/bvM+h8uo/4M0RIWb80s0fpkzTx/epkt3PDM8eb+OzOJ1m++hf/dkQOf/WoR/wzRsop/Zv025bv8Nx1FNRrxW6iffSGEEPeEEEIsR/2ewu8D+VpRWbxzvmB7AOInG/2Jxd7J4EVgEZUM/xq8u57ZxW/Y/xosu/fIFF+mzEOAFQDOTPE1aoxaS53fTfGNo0YmYx3PFN+iRTTaB3+Z4rvtrnp8rrnfZo7zj5+7G7r8/MuZ4F9KKXWslFJqMfqvov77y6v/wvPKRV/04vn0fxHOlT/m/k/wr808Z8Y3+H/aXHD8nZuVf29Z/4B/JQusf7r/b1WXtn5b44f8ayXI3TKb1u/DWYe15nz2i4oNvrRdSvs/vjX/quT+ajnz+6OXo2U2k3+Fg6+WicX/h5xH7UD84q31gnaAf2Cuv0VLBRYlcPr744Utszftv6DurRrtv2Xfv7r+14m/OP3/A4/SF8Di0YOcAAAAAElFTkSuQmCC" width="497" height="190" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.6.</b> The levels of the wavelet transform, and where they are stored.</figcaption></figure>
+<p>For additional support, here are the equivalent C-like routines that perform the Convolution and Anticonvolution stages of the FWT. Notice how the routines are adapted from the more generic wave-packet case.</p>
+<pre>float *ConvolveDecimate(float *filter, float *vector)
+{
+    vectorLen=length(vector);
+    filterRng=length(filter);
+    for(i=0; i&lt;vectorLen/2; ++i) {
+        for(j=0,sumH=0, sumG=0; j&lt;filterRng; j++) {
+            sumH+=filter[j]*vector[(2*i+j)%vectorLen];
+            sumG+=mirror[j]*vector[(2*i+j)%vectorLen];
+        }
+        tmpVec[i]=sumH;
+        tmpVec[i+vectorLen/2]=sumG;
+    }
+    return tmpVec;
+}</pre>
+<pre>float *AntiConvolve(float filter[], float vector[])
+{
+    vectorLen=length(vector);
+    filterRng=length(filter);
+    newLen=2*vectorLen;
+    for(i=0; i&lt;newLen; ++i) tmpVec[i] = 0.0;
+    for(j=0; j&lt;vectorLen; ++j)
+        for(i=0; i&lt;filterRng; i++)
+            tmpVec[(2*j+i)%newLen]+=vector[j]*filter[i]+
+                vector[j+vectorLen]*mirror[i];
+    return tmpVec;
+}</pre>
+<p><b>The orchestra</b> FWT.ORC</p>
+<p>The processing has been split over several instruments to help debugging and provide more clarity. The first instrument just initializes the filters. Suffice to set its start and duration times both to zero, since all it does is init-time code. The only parameter is then the filter number, from one up to the three standard filters available.</p>
+<pre>instr 1; InitializeFilters
+; p4 = filter number (1 to 3)
+endin</pre>
+<pre>; p4 = filter number (1 to 3)</pre>
+<p>The second instrument gathers the sound to be transformed. I just use soundin to read a specified soundfile. The pointer number for the soundin is passed through parameter p5. This instrument writes blocks of ksmps samples to a function table, using the <em>tablewa</em> ugen, so an additional value must be passed (p4) denoting the number of the signal table to write the samples to. This brings us to one of the idiosyncrasies of this program: since tablewa must have a table of size &gt;= ksmps to write to, we'll use a signal window size that is (a power of two, and) as close as possible to ksmps, without being less than ksmps. For a sample rate of 44100, we see by inspection that not many fitting solutions exist. I've chosen here to use a value of ksmps = 490, which corresponds to a signal table (window) size of 512. Some other possible values are:</p>
+<table><thead><tr><th>sr</th><th>kr</th><th>ksmps</th><th>window size</th></tr></thead><tbody><tr><td>44100</td><td>2940</td><td>15</td><td>16</td></tr><tr><td>44100</td><td>1470</td><td>30</td><td>32</td></tr><tr><td>44100</td><td>700</td><td>63</td><td>64</td></tr><tr><td>44100</td><td>350</td><td>126</td><td>128</td></tr><tr><td>44100</td><td>175</td><td>252</td><td>256</td></tr><tr><td>44100</td><td>90</td><td>490</td><td>512</td></tr><tr><td>44100</td><td>45</td><td>980</td><td>1024</td></tr><tr><td>44100</td><td>25</td><td>1764</td><td>2048</td></tr><tr><td>44100</td><td>12</td><td>3675</td><td>4096</td></tr><tr><td>44100</td><td>6</td><td>7350</td><td>8192</td></tr></tbody></table>
+<p>The table must be initialized with zeros, since the wavelet transform will act through the whole table, although only the beginning ksmps samples are actually played.</p>
+<pre>instr 2; InitializeSound
+; p4 = signal table number
+; p5 = soundin file number
+endin</pre>
+<pre>; p4 = signal table number</pre>
+<pre>; p5 = soundin file number</pre>
+<p>Next we have the FWT stage. This was also written using i-code, since it makes debugging easier, but it can be easily converted to k-code once its stable. Notice that in order to have this instrument run on every k-cycle, the instrument must be constantly <em>reiniting</em> (as will the equivalent anticonvolution instrument), otherwise the code would only run once at the beginning. The parameters used are the signal's table number and size, and an additional value denoting the wavelet size to reach (this must, of course, be a lower power of two than the signal size). The instrument writes consecutive stages of the wavelet transform, in zak-space, following the organization depicted in the picture above. Finally it internally informs the next (inverse-transform) instrument, of the position and wavelet size where it left, so that things can be reconstructed from the bottom up.</p>
+<pre>instr 3; ConvolveDecimate
+; p4 = signal table number
+; p5 = signal table size
+; p6 = lowest wavelet size (level down to go)
+endin</pre>
+<pre>; p4 = signal table number</pre>
+<pre>; p5 = signal table size</pre>
+<pre>; p6 = lowest wavelet size (level down to go)</pre>
+<p>At this point we have our wavelet, consisting of p6/2 smooth coefficients, and all the detail coefficients that were generated down to the lowest level. This would be the place to apply denoising, or thresholding routines, prior to reconstructing the signal. It is no big hassle to insert another instrument, in sequence, here, working with k-rate (or <em>reinit</em>ed i-rate) over the array of data.</p>
+<p>The inverse-transform instrument is in every sense similar to the convolution instrument, only working backwards. The lowest wavelet size is passed internally, but the signal's table number and size must also be supplied. At the end the instrument reloads the signal table with the reconstructed signal, and we're ready to sound the reconstructed samples.</p>
+<pre>instr 5; AntiConvolve
+; p4 = signal table number
+; p5 = signal table size
+endin</pre>
+<pre>; p4 = signal table number</pre>
+<pre>; p5 = signal table size</pre>
+<p>That's what we do in the last instrument, merely table-reading ksmps with <em>tablera</em>, and outputting them. The only needed parameter is the signal table number.</p>
+<pre>instr 6; Play Sound
+; p4 = signal table number
+endin</pre>
+<pre>; p4 = signal table number</pre>
+<p><b>The score</b> FWT.SCO</p>
+<p>The score file invokes all instruments. Remember that the order in which they run can't be changed, and furthermore, the convolution and anticonvolution instruments must be run through the whole time that the sound in &amp; out instruments are active.</p>
+<p>First of all we need a table to store the windowed signal. Its size must be bigger than ksmps, and its content must be initialized with zeros. Also, to keep things coherent, this function table number and size must be supplied to the ConvolveDecimate and AntiConvolve instruments.</p>
+<pre>;signal table
+f10 0 512 -7 0 512 0</pre>
+<p>Next we need to choose a filter from the five available in this implementation. This next instrument takes care of that, once you specify a filter number. As discussed, this instrument should have both its start and duration times set to zero.</p>
+<pre>;initialize filter</pre>
+<pre>;         filter (1-3)
+i1  0  0  1</pre>
+<p>This following instrument (which pairs with the last instrument) is responsible for the sound input. The soundin number you provide will be used to load the signal table (specified as the <em>vectab</em> parameter) in 512-samples chunks. Again, its up to you to change this signal generating instrument to something different. All you have to do is to fill a table with ksmps samples, at each k-cycle. For test purposes you can use soundin.1 as the input sample.</p>
+<pre>;in sound</pre>
+<pre>;vectab             soundin.#
+i2       0  .5  10  1</pre>
+<p>At last the FWT routines are applied over the signal. The necessary parameters are the signal table's number and size, and additionally the lowest wavelet size to reach (the <em>wavsz</em> parameter).</p>
+<pre>;* * ConvolveDecimate * *</pre>
+<pre>;   str  dur  vectab  vecsz  wavsz
+i3  0    .5   10      512    2</pre>
+<p>It may seem wasteful to just anticonvolve it immediately, but this is just an academic program, intended to give us some working knowledge. Should we want some kind of denoising, or compression implemented (hey, thats the whole point), and this would be the right place to put it.</p>
+<p>This instrument must be numbered in between the convolution and anticonvolution instruments, so it must be instr 4 (more instruments could be inserted if we shifted the last instruments numbering to provide space). As for the code, it can be k-code looping over the internal vector table (table 10), and performing some kind of operation. To perform compression, you need to save all the non-zero coefficients, as well as their position! To perform denoising you apply a threshold over all positions of the table, as we'll see down below.</p>
+<p>Finally, we're ready to anticonvolve the whole wavelet, and regenerate the original signal. Our next instrument does just that, requiring that we pass it the signal table's number and size. The result should be just exactly the same as the input signal. Unfortunately things are not so simple, and due to the 'boundary effect' you will get unwanted irregularities in the outcome, more or less spaced according to the wavelet window size.</p>
+<pre>;* * AntiConvolve * *</pre>
+<pre>;   str  dur  vectab  vecsz
+i5  0    .5   10      512</pre>
+<p>And that's it, really. All that remains to do now is to sound the samples we just reconstructed, using the <em>tablera</em> ugen. That's the purpose of the last instrument.</p>
+<pre>;out sound</pre>
+<pre>;          vectab
+i6  0  .5  10</pre>
+<div class="run" data-t="1503"></div><p class="cap"><b>Figure 15.13.</b> The fast wavelet transform and its inverse. First the original sound, and then the same sound after the round trip.</p><div class="mod"><h4>Csound today</h4><p>As long as nobody touches the coefficients, the round trip is exact. In this CSD the largest difference between the two sounds is smaller than 0.000000000001. The boundary effect appears when you change the coefficients between the two transforms, as the denoiser does. Today <b>ksmps</b> can be a power of two, so the window of 512 samples and the control period are the same here.</p></div>
+<p><em><b>Denoising</b></em></p>
+<p>For this humble attempt at denoising (the DENOISER.ORC and DENOISER.SCO files), I restructured the code, in order for it to save the results (of the convolution/anticonvolution) in the same signal table used for the input sample, as the process goes along through each new stage. This facilitates inserting an instrument between the <em>ConvolveDecimate</em> and <em>AntiConvolve</em> instruments, to process the wavelet transform coefficients in some way, as now all coefficients are stored sequentially in a single vector table. I've placed a 'denoising' instrument there, just to prove my point.</p>
+<p>This design has another advantage: if you comment the <em>AntiConvolve</em> instrument activation line in the score, what will actually be output will be the wavelet coefficients themselves. Take care because they may exceed the audio range, resulting in clipping. But with the necessary caution, you will see a burst of audio, that gradually extinguishes, in a more or less peaceful way.</p>
+<p>For instance, if we took this audio signal, and <em>ConvolveDecimate</em> it</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPUAAACgAQMAAADuPLhiAAAABlBMVEX///8AAABVwtN+AAACQElEQVR42u2VsW4UMRCGPxsTbZQrTGgokHBJmTeIQaKjyCPcI1BSIBgiCh6BguJKynTQoCwUiDIPEMEWSEQiiixxilaw8VJ4927vuLuKCvkvdu0dzfwz/4y9kJGRkZGR8R/CfdAj69J69LdZp5df564Ha7POXqyn1wvuxcb4qzh6uwDFigz00kpvjm+WP+h1icw/C4BSZp7Ikn/ZLRUUqEU99Ain9ArlTO9vZ7pIii3uxqAqjwdrAVAgViWmxbSLlJlS+NTM8aqynADsDfutAR4c4iYewDnnzVJ9txzKAPd6qut4pzoh9KEBULZTx2IpZhLYnv8w7V3Hexfz0o6SaAVWAF+wN09pC+3R6N7fGWtB309lCgW3nWe8jU4OpS8E9lvAbTO2QOEU7pHG0QJinPWA51Mj0KAun5/fORJtQ0daOgGqEWBQGvkYo3mjK8BB2wtyAbrGPjtQOwcPYzDobgAU2IACdq5eTH+Pd8c/3p6/1jQKPFRfPuuKXQQq3r0f8TO2UGuIUMFZOG2wp+k0nlCX1I1MZv2rZs+4TxtPIgSYzuzfjpEJUPD9aQQmTOb9jQIQgOMGqhoIZ3OxBc4RQOrHwmnwCHLV2S+hgksQ2rLkCOpw0s7n40n9Clpi2oZ6CtAMxvw4wLR3iCqpJcNjUH69SbnFFQhtu3xMqmtNC7MOTKAnA9ChixWBuuNtFua3BSoa6ouh44A/BpNihF+r75cpQE298X5rFngX7d0NEVfbw6b72+dfWEZGRkZGxr/GH0nuq9YlVKhSAAAAAElFTkSuQmCC" width="245" height="160" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.7.</b> An audio signal.</figcaption></figure>
+<p>this would give rise to a set of wavelet coefficients shaped like this</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPcAAACiAQMAAACnAclUAAAABlBMVEX///8AAABVwtN+AAABFElEQVR42u2WPW7CQBCFH/YWKwUJS0gQKYWNxD2gRTQoJ8g1qHC6dFyJG9DSARcACiR+ZPEoIookeKZA1q6Dt/12d96b2VkNoKzwS8QBIoWjUI5w4TR+xYMqP+Xmkd/6jOf5qxV7v33695nKPCm3P/PP6xep5/sKDx6Kn6jxjcI7fZlbWFnfqxRgQi5eNH9r5H0zAYCusR/S+XDVehvdEmX/xueWvLQ5TAGg/nPeq1FMH9Hj92ryPUUK2F9ueyTnHKOJ+wJiktNBklvImDw05PyclPex2+dzA6w+JY8xlw/2x6Hg/ssUfnHa/zvn/9NM3NCg5/MPi73/6NhfVs3nbnnmtT6EZ8f6jiWv78xzfZuqP0vMr/hhQZ7Xwo15AAAAAElFTkSuQmCC" width="247" height="162" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.8.</b> Its wavelet coefficients.</figcaption></figure>
+<p>Notice how the rightmost coefficients are all zero or close to zero? Of course a different signal, would give rise to a differently shaped wavelet. This provides, just like FFT, a sonic <em>fingerprint</em> of the audio. Reshaping this wavelet will have numerous results, but not being particularly knowledgeable in wavelets, I can only find out by experimentation, exactly what these results will be. But we can use the power of csound to reshape this table at will, so it's not like we're short on options. I've even tried combining several wavelets (for different signals) and regenerating the result. Not surprisingly, the effect of regenerating a set of coefficients that are averaged from the input signals respective coefficients, is just the same as if we averaged (mixed) the signals directly in the time domain. Don't forget that FWT is a linear operation...</p>
+<p>To perform denoising, we will base ourselves in the work of D. L. Donoho, regarding wavelet shrinkage. The wavelet transform of white noise is white noise, and consequently, the wavelet coefficients of a noisy signal, will be affected by the same noise as the original signal was. Here's what we could expect the wavelet shape to be, if we superimposed white noise to the signal prior to applying the FWT:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPcAAACiAQMAAACnAclUAAAABlBMVEX///8AAABVwtN+AAABVklEQVR42u2WsU7DMBCGf1sGvKAGJOZmYe/MlI2lD8HAMzCwxAOgjrwAEo/AyELJgMTKzpBsdEBqJFQ1giQ/AyAVEPYQRSFtbrL0+Xzn8++zAYeJOyuW0A6OWjnEc6PxOy66+qw21/WuL5e9fqaSv1p5/QXV/L3/vT/Z7vPBBidWf105vvUBkp7TX/q2CX3yUtnzU478AxH9zX1Awzc2fyk1frQJvci3BjtqF8NtwGCEjwvhGQmjTtYRkiQLXjAOy9nstjyLyeN4zL0XkmPw04qvwT0XrBS0lo+/z+fhe/4BgAyYZkAK5MnTNcJokj9mh0fIDobok5y/3cjT8034IwOjAE8KozDwsAb0yNd941v1MUZi4WmZW3bQ4/RKOPRHO09hX9+hv9zBi6Xu31nt8RMHjxruj7rR+uct10/Z/c+r8bLd/wtRNJxf3nD8pOX6m3f3s8X8Hd9MfqxLz1nhAAAAAElFTkSuQmCC" width="247" height="162" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.9.</b> The coefficients of the signal with white noise.</figcaption></figure>
+<p>Now there's some fixed noise level, over all the wavelet coefficients. In practice, simply discarding coefficients below some level, won't do, because this will also eliminate many coefficients on the left side of the graph and have an undesired effect over the real coefficients, those that represent the signal. A <em>soft-threshold</em> method will be used instead, in particular the simple wavelet shrinkage method (the coefficients are shrinked down to zero, by some threshold) developed by Donoho.</p>
+<p>This technique requires that we estimate the median energy content of the coefficients at the lowest level. In practice this will be an intensity factor we'll be supplying from the score.</p>
+<p>Applying the denoising method with an empirically determined energy estimation (sigma), changes the look of the wavelet to:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPgAAACiAQMAAABWCpLZAAAABlBMVEX///8AAABVwtN+AAABAklEQVR42u2WMQrCQBBF/2ZXWBRxS7HJIjaeQmtP4RGsrVKm80p6A0s7PYFaCAYJjo2CCM4UIawxSfvyd2b+zE4CCI9OWRwJcpm7ks+X6tsFjd/wqPGn3tyVe775c/9UMb2t/fwlxfT+t+sz1e4PerRl9a5wfPaVyIt6M+X5GJbPj7uC0RRINK932LDcmD4+1oR750MMMUM6AqBewAMKXWsVCQZOiOh0Xba0H0CpZxijYTH3aGvERJcVvlsUE106bH2HPOPrX5DQ/zuTf0x7ob8k8Ezgt7/en+fS46+F/eDC+kNh/c8qPj95839cjOfV/r7rW+D8ssDx1xWfv2NzP2vMH1AZLEv6KXv6AAAAAElFTkSuQmCC" width="248" height="162" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 15.10.</b> The same after shrinkage.</figcaption></figure>
+<p>Which is close enough to the original. It is not possible with the naive methodology I've used in this demonstrative instrument, to fully eliminate the noise without losing some character of the sound. But I hope you get the notion as to the potential of these techniques.</p>
+<p>Here's the DENOISER.ORC and DENOISER.SCO, for you to experiment. I've added some white noise to soundin.1, which resulted in the noisy soundin.2, that you can use for test purposes.</p>
+<div class="run" data-t="1504"></div><p class="cap"><b>Figure 15.14.</b> A modest denoiser. First the noisy sound, and then the sound after wavelet shrinkage. Try other values of sigma, the last p-field of instrument 4.</p><div class="mod"><h4>Csound today</h4><p>The estimated power of 18000 has become 0.55, because the full scale is 1 now. The window has 8192 samples here, so the sound comes out 0.19 seconds late.</p></div>
+<p>The score has a bunch of instruments running sequentially. I only did it like this to compartment things, but it could all just be a long instrument.</p>
+<pre>; in sound
+;   str dur soundin
+i2  0   .5  2       ; &lt;--- change soundin.#
+; * * ConvolveDecimate * *
+;   str dur wavsz
+i3  0   .5  2
+; * * Denoiser * *
+;   str dur sigma
+i4  0   .5  18000   ; &lt;--- estimated power
+; * * AntiConvolve * *
+;   str dur
+i5  0   .5
+; out sound
+;   str dur
+i6  0   .5</pre>
+<pre>;* * ConvolveDecimate * * ; str dur wavsz i3 0 .5 2</pre>
+<pre>;* * Denoiser * * ; str dur sigma i4 0 .5 18000 ; &lt;--- estimated power</pre>
+<pre>;* * AntiConvolve * * ; str dur i5 0 .5</pre>
+<pre>;out sound ; str dur i6 0 .5</pre>
+<p>As a consequence of this design, all instruments must be running during the same time and for the whole performance, in order for things to be properly executed.</p>
+<p>You can comment the <em>denoiser</em> (i4) and <em>anticonvolve</em> (i5) instruments, to observe the shape of the wavelet for the particular soundin number you supplied. Or you can just comment the <em>anticonvolve</em> (i5) instrument, and observe the effect the <em>denoiser</em> instrument is having over the coefficients. Keep in mind the fact that the coefficient values can often exceed the audio range, resulting in clipping, something that speakers and, most importantly, eardrums don't seem to appreciate.</p>
+</div></section>
+<section id="references"><div class="w"><h2>References</h2>
+<p>This material was inspired by M. V. Wickerhauser's work with wave packets, and his ideas about synthesizing complex signals using wave packet <em>tonebursts.</em> The guidelines are described in his classic paper:</p>
+<p><em>M. V. Wickerhauser.</em> 'Acoustic signal compression with wave packets'<em>. Numerical Algorithms Research Group, Department of Mathematics, Yale University.</em></p>
+<p>The algorithms were derived from some public domain <a href="http://www.wavelet.org/wavelet/digest_02/digest_02.14.html#2">Mathematica code</a> that Wickerhauser published on the <a href="http://www.wavelet.org/">Wavelet Digest</a>.</p>
+<p>And the soft threshold method was taken from <em>D. Donoho, I. Johnstone, G. Kerkyacharian and D. Picard,</em> 'Wavelet Shrinkage: Asymptopia?'</p>
+<p>I also invoked the average/difference paradigm, and the two-sample signal example, from the highly educative paper, <em>Wim Sweldens and Peter Schroder.</em> <a href="http://cm.bell-labs.com/who/wim/papers/athome.ps.gz">'Building Your Own Wavelets at Home'</a>.</p>
+<p>To start you off with wavelets, download Chapter 13.10 of the <a href="http://www.ulib.org/Books/Numerical_Recipes/index.html">online books</a> from <a href="http://www.nr.com/">Numerical Recipes</a>, which is an excellent introduction (lets be honest, the whole book is great) and has all the C and Fortran routines to implement a version of the algorithm.</p>
+<p>Additionally, a very good collection of papers (all the classics by Meyer, Daubechies, Coifman, Wickerhauser, Mallat, Sweldens and many others) as well as some tutorials, can be obtained from <a href="http://www.mathsoft.com/wavelets.html">MathSoft's Wavelet Resources</a> site.</p>
+<p>Finally, I must refer Amara Graps' excellent <a href="http://www.amara.com/current/wavelet.html">Wavelet Page</a>, which besides from being the place I first heard about <em>tonebursts</em> (literally), is a well thought and carefully maintained entry point to this whole matter.</p>
+<div class="mod"><h4>Csound today</h4><p>Many of these addresses are from the 1990s and do not answer any more. The names of the papers and authors are still the best way to find them.</p></div>
+<p>Pedro A. G. Batista</p><p style="color:var(--soft)">Chapter 15 of the CD-ROM of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch115-csds.js"></script>
+<script src="ch115-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#cdrom">All chapters</a>'+[['intro','Introducing wavelets'],['wickerhauser-s-code','Wickerhauser’s code'],['wave-packets','Wave packets'],['the-wavelet-transform','The wavelet transform'],['references','References']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch115-style')==='modern'?'modern':'classic';
+const key=t=>`ch115-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch115-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='1502')$('#hero-play').textContent=s==='Play'?'Play the wave-packet synthesizer':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='1502'?stop():play('1502');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='1502')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>

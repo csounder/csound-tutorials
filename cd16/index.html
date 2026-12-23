@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Neural Processing in Csound</title>
+<meta name="claude:search" content="CD-ROM Chapter 16 of The Csound Book, by Pedro A. G. Batista: Neural Processing in Csound, as an interactive page with playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Neural Processing in Csound</h1>
+<p>CD-ROM Chapter 16 of <i>The Csound Book</i><br>Pedro A. G. Batista</p>
+<p>Artificial neurons, Hebbian learning, back-propagation and RProp, written with loops and the zak space. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="1604" id="hero-play">Hear a net that has learned ten patterns</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}a{overflow-wrap:anywhere}figure.gif img{background:#fff;padding:6px;border-radius:4px}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#introduction,#neurons,#networks,#first-questions,#hebbian-learning,#associative-memory,#back-propagation,#exclusive-or,#rprop,#encoder,#custom-nets,#sound-example,#what-next{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Summary</h2>
+
+<p>This paper is the result of an idea I had of making use of distributed processing in the musical field, particularly using Csound. It's far from being an exhaustive approach of all possible applications of neural algorithms to sound synthesis, and sadly the results are not that convincing. But some ground is covered, and some tools offered, although these routines may not be appropriate for the fainthearted.</p>
+<p>This ain't exactly a tutorial on neural networks (so don't expect me to be nitpicking with the details). We'll be focusing primarily on the neural algorithms implementation, and keep theoretical explanations to a minimum. I am not by the slightest chance an expert on neural nets, and some of the stuff I say here may be plain wrong. Hopefully after reading this you will have a better understanding of how a neural network actually does whatever it does, and will have learned how to implement some of the classic algorithms, like hebbian learning and back-propagation.</p>
+<p>I just started this line of instruments, and feel like I'm merely scratching the surface. I've had trouble enough debugging the routines, to make sure the neural processing actually works, in order to take full advantage of the Csound synthesis power just yet. I keep trying to discover the most effective network models to work with sound, as well as the best audio encoding procedures to use, building my, still rather limited, knowledge of sound synthesis on the way.</p>
+<p>Once the code is fully debugged and optimized, we can start thinking of other sound applications, in which neural nets can prove useful. But just so that I, and you, can contemplate more advanced uses in the sound synthesis field, we need to assert exactly how far can we go, and at what expense. That will be this paper's main goal.</p>
+<h3>Why Csound?</h3>
+<p>My interests concern a great deal more than artificial intelligence. One of the most important is obviously music, along with everything else that relates to it. I've studied music theory, improvisation, rhythm, and then, more recently, sound synthesis and processing, which then lead me to Csound. Quite naturally, it gave me the same passionate feelings I had towards A.I., maybe because of its complex structure, yet inner simplicity, maybe because of its huge potential, and more or less esoteric codings, that render it a virtually endless challenge (the best kind :)).</p>
+<p>So, why not bring these two passions together?</p>
+<p>Well, unfortunately, this is not that straight forward. There are many adversities to fight against, when porting the massive neural processing routines to a Csound environment.</p>
+<p>Granted, it may not be the best computational environment for neural algorithms, but that should not prevent us from experimenting with it. I think new ways of pushing the boundaries of Csound are never too much, so why not give it a try? As we'll see, we'll have to adapt to Csound idiosyncrasy, and the sonic domain properties, as well as to the neural algorithms characteristics and computational limitations, in order to get something tangible.</p>
+<p>The usefulness of these programs, and their applications in digital sound processing?, well, you tell me, if you find any :)</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the original chapter. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound. The header sets <code>0dbfs = 1,</code> so an amplitude of 10000 has become 0.3. <a href="../chapter1/">Chapter 1</a> explains why.</p>
+</div></section>
+<section id="introduction"><div class="w"><h2>Introduction</h2>
+<p>The work in the field of neural networks, started back in the early forties, when the first computers were far from being built. At the time McCulloch and Pitts were developing models of artificial neurons, based on their knowledge of neurophysiology and logical algebra. Their models were rather crude, using binary (either ON or OFF) neurons to calculate simple logic functions, like AND's and OR's. The fifties saw other pioneers continue this kind of investigation, using the first computer simulations, and at the end of that decade Rosenblatt presented the Perceptron. This was a machine, which was said to be inspired by the way the human eye operated, and that was able to associate patterns to specific output cells, thus performing some pattern recognition.</p>
+<p>The Perceptron was a fairly simple device by today's standards, with just a layer of input neurons which would receive the pattern, and an output layer providing the result. These layers were linked by a number of weighted connections, that could be tuned in strength to achieve a solution. The training was done by a method known as hebbian learning (after Hebb, its developer), in which the connection's weights are updated based solely on its input and output values. This provided a method for single layer networks to learn, but although it could learn simple AND and OR functions, it could not be taught, for instance, a more complicated XOR function. This function required the presence of a hidden layer, one that wasn't directly connected to the input, neither to the output of the net. It was the lack of a training rule for hidden layers that led to the Minsky and Papert, 1969's disappointed book, describing the limitations of perceptrons, which, at the time, eliminated much of the funding and discouraged many researchers to proceed their work in the field.</p>
+<p>During the seventies, research proceeded, at a slow pace, but with the eighties, several new paradigms were presented. Grossberg's work around Adaptive Resonance Theory (ART), in some aspects thought to operate similarly to the brain, and Kohonen's self-organization maps, a very popular unsupervised learning algorithm, are among the most interesting. The backpropagation rule was discovered independently a number of times, with the first progresses apparently emerging still in the fifties. In 1974 Werbos had already discovered and used the rule, but it was only in 1986 that the first paper on the subject, "Learning Internal Representations by Error Propagation" by Rumelhart, Hinton and Williams, was published, bringing it to public knowledge. What this paper described was a method for training networks with hidden layers. This kind of networks had the ability to construct their own internal representations of the training patterns, and that allowed them to provide much more complicated mappings, namely the solution for the exclusive-or paradigm.</p>
+<p>This paper was one of the chapters of the 'Parallel Distributed Processing' (PDP) book, which along with Minsky and Papert's 'Perceptrons', remain some of the most interesting books on the subject, that I read in my university days. At that time I did program some simple perceptron nets, and managed to implement the back-propagation rule, using the described algorithm. But then there was another problem. Back propagation (as the algorithm is known, because of the way the error is back flushed through the hidden layers), is a very slow method. It is an iterative method, which means you have to run the same set of patterns, over and over again, causing the net to get a little bit closer to the solution, for each iteration. It may take thousands of iterations before the net arrives at a convenient solution (a minimum), and even that only when it converges to a solution at all. Furthermore, there isn't any guarantee, the net will arrive at an optimal, or even good solution!</p>
+<p>Over the years, many enhancements and alterations to the basic algorithm have been proposed, in an effort to overcome its limitations. Some of the most popular are Fahlman's Cascade Correlation, Riedmiller's Resilient Backpropagation, and Johansson's Conjugate Gradient techniques. Several completely different approaches to neural computing have also been proposed, so many that it's hard to keep track of every one of them. The field of neural computing is more alive than ever, with lots of researchers pursuing different routes and publishing their results. The reference and links section will provide pointers to several papers, if you wish to build your knowledge on the subject. This paper will only focus on the simplest algorithms, namely hebbian learning and back-propagation, with some emphasis placed on resilient backpropagation as well.</p>
+<h3>What Can Neural Nets Do?</h3>
+<p>Neural nets can provide solution for cases where the data is uncertain, or deterministic rules are hard to apply but there is a lot of empirical data available. They can be a wonderful "doctor", trained by the presentation of many symptoms and diagnosis pairs, which later presents a correct medical opinion when questioned with new cases. In theory, you could train a neural net with all of J. S. Bach's compositions, and then have it generate some new compositions using the same stylistic devices of the master (in fact this has been tried, check Mozer's work in the reference section), but there we must address several questions, with such an ambitious task, and the required architecture is very complex, and computationally expensive, making it rather impossible to code in Csound.</p>
+<p>They are great at data encoding. The information learned by the net, is contained in the values of the connection weights between neurons. This means this array of values (which does not vary in size during training, or if it does it is as part of the algorithm) contains the information for all patterns trained and learned, the size of which is often substantially larger than the size of the connection weight's array.</p>
+<p>But the solutions arrived at, are often not optimal, and furthermore, the fitness of the solution can't be determined by the net. So it's rather unpredictable in results. Also, the arriving at a solution (converging) of the net, is highly dependant of the net structure, training algorithm, and training data. So solutions must be sharply tailored to particular needs. Unfortunately, since the global knowledge about the subject is still building, and particularly in the musical field, experimental data is scarce, a long process of trial-and-error must be performed to, hopefully, arrive at a not so bad solution.</p>
+<h3>How Can Neural Nets be Used with Csound ?</h3>
+<p>Possible applications may be: 1) to extract significan't features, from a set of examples, possibly in order to apply these features to other data, or generate similar new data. 2) to extract a function representation y = f (x) from a set of example (x; y) pairs, which may be used to mimic functions we don't know, or that are hard to calculate otherwise. 3) to learn to predict the value of a variable, based on the past occurrences of this variable, which might be used for sample generation based on the time behavior of a training set of samples, but also for MIDI composition, where the training examples could be sequences of notes or chords. Theoretically all these applications can be implemented with some degree of complexity, and more or less elaborate architectures, but in practice, as we'll see, some of the more complex (and more interesting) applications, seem impracticable at least within Csound orchestra definitions, due to the extraordinary amount of calculations that distributed processing requires. Maybe the design of specific ugens, or Csound utilities, can overcome this practical limitation. Alternatively, RISC machines or UNIX mainframes, may afford the additional processing required, but that's something most of us don't possess, so let's remain conscious of the limitations.</p>
+</div></section>
+<section id="neurons"><div class="w"><h2>Neural Networks - The Basics</h2>
+<h3>The Biological Neuron</h3>
+<p>The strength and effectiveness of our brain, is most certainly related to its structure. Brain processing isn't clearly separated among strictly delimited sections, in fact it appears to be distributed among millions of tiny cells called neurons, all working for a collective goal. It is accepted that there are specialized groups of these cells providing for specific tasks (say, a group deals with visual information reaching the brain, another group learns speech recognition and grammatical rules, other groups provide for locomotion and muscle coordination, etc), but even these specialized groups don't have a single cell doing a separate task, but instead a group of cells competing to collectively reach a suitable solution.</p>
+<p>If all these cells, somehow act in unison, each of them providing for a small part of the solution, then they must have a way of connecting to each other, so that the overall response can be gathered from the collective effort. In fact we see that these neurons are very simple mechanisms when inspected individually, and their computational power comes from the synergy of a huge number of them, and most important, from the high degree of connectivity between them.</p>
+<p>Biological neurons are interconnected by thin filaments, called dendrites. At the extremity of these connections, synapses occur, which are basically electrical bursts neurons can send to increase the stimulus level of the receiving neurons. Each neuron is virtually connected to thousands of others, and can influence the excitatory state of connected neurons by sending higher or lower stimulus over each connection. The state of each neuron is determined by the amount of energy it is receiving at each instant.</p>
+<h3>The Artificial Neuron</h3>
+<p>The first model of an artificial neuron was proposed by Warren McCulloch and Walter Pitts in 1943. It consisted of a "black-box" with <em>n</em> inputs and a single output. The inputs would be connected to other neuron's outputs, so that each neuron would have <em>n</em> other neurons in its input, feeding it with a combined stimulus. The neuron's single output, would in turn be connected to yet other neurons, which would, as well, gather its input from a number of neurons, and once again present its single output to other neurons inputs.</p>
+<p>This turned out to be a very crude model of a real neuron, since the binary nature (they just had an ON or OFF state) of these neurons was far from being a correct approximation of the virtual infinite range of values biological neurons can display.</p>
+<p>In an artificial neuron's model, the output level, is determined by two factors:</p>
+<ul><li>the level of excitatory stimulus being presented through each of the input connections</li><li>the strength of each of the neuron's input connections, through which the stimulus is fed to the neuron</li></ul>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAT4AAADKAQMAAAAGgr7IAAAABlBMVEX///8AAABVwtN+AAAFyklEQVR42u1ZT2gcVRj/vTcvO1MzbSalqbGEZBpysCIhLR4ihO6kWqoHDx6UgJdNUVAvVhAMUuhrU7HiZcGL4MH14FUoiAgWOtsexFPiRYqHOhHFXEqnZWm36e4+DzuzO7M78+arilTxHcLy5jffm+99/37fF+A/umaUyn/IE78rQEgRaAZAkyJxrQbspwhsAjApEi8A2PGpmodU4CIVaOc9MAY32kSJhiQCGVnt4K+qzQc3BFXiHirQwN+udpMKPEoFmuSPJHtaiwocI98k2dzqATIG8daVUlT/LSvihxqqU+SPcTAySTx68OwciR7gkOytlGpRJPLhJ9lAAYBRgBYASALQiRTKACasO3w1afP6fZforhx0ObLZmPKBM0opFWZ/Y33Z70bMlld0yU0AKDcjP1OqmaO1OhEAKFtFVhMwlQ8WxBYcsmHCGDOxZxcBUY7cdRDIAcmTwDrjpDI8sNl79PbEk8c9rrmv+Mfk/ZLy+aA7JVZkVCYRRq/xDmAl7tdIKnxr3BqdN77lKRfM+QYHz4KDr1ycmMoGMMYYc2B5sw44YE/eL+lyldo41tiUAgj8guIyAynBASb59eIw5uAec55Kb3YSfxNGEBe8InPJ7t7GsR1Suu++7yZzXoab9U5JAO1z2XI5BsL9dFbMJBNdfHKoDdeEr1e1F+olOVJ5OFPwTGAwzFc4ldD0gTOxQ29HnM/Pk7gU7dQiupBTP2TMEUqRbTq5IWd0eoL1VaHTLVZLAJQEGvlBzJSMeY++cilZAUo+AGwCNZ2vnQGmc6prGjgT+4yRWxh4XByCHCcXOYmpAVphZ5t5QJ52cq5NpAmg8IhHm5rqkcqok7qjk8CVXIlW+p0wlySLVuxmAGCO+BqJlpaMZ2v9iBZopTrEvOWk0lRIPJpVtRI9rV14lqktDTBVFHZpkpmbtOCCFsj1aYo/KGN3E9Fj6NJeEjhK5RTzemD/8r7SA538UM05uuTpgF7fecyCZN+T8yaVSa3pgb0mwqgWAHtVRNt2sN4bZX23x2ILlgvaLQYrqkMFbVkP6BfSn2KClBU0VOqqBbpUoEcDcupEQTDtDCdxNAOAV4laG4SeUYiCk2OJQhScnKoZlG7VcormMon8eJJoa9LJcLyiiVA/AcwSnYJVSd42XjiL4jFwlua/s9RR1FyJGAriCDF0DlGHYC9To5BTgdv4f/1rlxnCYkkG62bnc952ANWz+elstg6AC3KyNz7Yw1cuTrCrH+2fevq5X/zFU8ETi+bsoIdys15fhz15n63W10uj9cMV+7GFOzY7P5jP+b0law2BD/5rq+kuMYVAnsKUNTT35TAlwLrDlyUmAdwMxaXhHoBbzB/nHnMAy7kCi+P4gZr7Om46w6HAumMAb/mssOC4EXEYHLHwscttABvHVFmisX2mBvXzpmi0m/LPls4Hr64P/RIAQ6VbYpkL6VrOMG13AJxPdOgsoqfMKtA6Z+plmPNHRmbe+nTfte1XLl77femngyNH7X2Hbx54x3vxh9tJiWzlmdKjdTmyMFp/f8FeMCybfVJi6+xqZ72UDgVZDRdbuIfAuhdunXLCqZYfirWOiWaK4fC71WkwGQ0e43VXAiyeR0TA3WzLFbvk2N5l6XDPgsuf/9B9YXyOyfErA1pzDgCuYNIVXdoXtcapAOWquoNQuqqGtqqpYAfb3fFDh2WEt9VjZk7udXIArAfkfeBB6P4Bl9B9+qFyRtm7MK9PTHlmMyp6hFS4LIegkqPQMOedL3+78c1r392o//jehlo+ceLzlw59P/G1ejzdUXG2YlbAKqv2rlXbsO/Y+88eXq2vlyqTC4MMU45zsGCuPtaZak5dD75gt/e2nGkmBzoqfrcKoB14737sXwIEbnXNMqzMbjY7t7zPE3Z77o0qx/FJQFhbEY0ecgoPgOtFHuO6y+cErIFMylUVbVWueeFlr4GmUFvqMw87jfJmUcagrQvU/Bj+kz72B5OTrst7TZhEAAAAAElFTkSuQmCC" width="318" height="202" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 16.1.</b> A neuron with its input connections and its output.</figcaption></figure>
+<p>Basically, each neuron has a threshold value which represents the minimum stimulus it needs to get activated (commonly referred to as <em>firing</em>). If the sum of all input stimulus the neuron receives, times their corresponding connection weights, exceeds some predetermined inertia value, then the neuron will itself output a stimulus burst in its output (the neuron will fire). If the added stimulus stays below that threshold, the neuron will not fire.</p>
+<p>The McCulloch-Pitts neuron, being a binary neuron, would fire (output a one), if the weighted sum of its inputs exceeded a threshold, otherwise it would not fire (output a zero). More advanced approaches use continuous neurons, that can take inputs in a range of values (usually 0 to 1, or some symmetric range between <em>-x</em> and <em>+x</em>, with <em>x</em> being an arbitrary small value) and whose output is given by some continuous function usually also ranging from 0 to 1 (see the logistic function below). In any case this is, just to start with, still a huge limitation in comparison with real neurons, whose electro-chemical synapses take a virtually infinite range of values, capable of much finer processing.</p>
+<p>The weights, or strengths of each of the connections, are also frequently a real number (a float), and in some optimized algorithms, even a signed integer value (for increased computational speed).</p>
+<p>The resulting weighted sum of inputs that we computed for each neuron, is often further processed by an Activation Function, which computes this weighted sum and results in the actual neuron output. This activation function can be a number of things, but it's usually either</p>
+<ul><li>linear: the output of the neuron is a linear function of the weighted input amount (scaled by a gain factor G),</li></ul>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ4AAAAgAQMAAADZi1M9AAAABlBMVEX///8AAABVwtN+AAABIUlEQVR42sXRPWobURiF4efeO5HGIGQHUrgwQe5SqkwVDWgLXoCW4cpRElBlsgV7CV7CKGlCIGB3LoUrkzRKEEbYGk2KGZOfBSSnfDnn4+Mc/p0WOfLfSRQucmxg99MjTsMJEgxfPjrT5QLPYXgNiogC9RSDNpzpPMA5QoNCwSgYh/myaO/O0rtF5ot0Mj6btMlutfPqPNrESofBaJNwr0e0J9ychtI8E9Z5/LgfpxEG6yZdHz9TfC8lvbv68GvX8lKqXnzefjh6X2f2v8W087ZqvOvuk6epijBdYbSpTNRuiWxRWMyz9qupaKnu3o5hW7LtX80wCbN+Pynxmt7BQUdGff8DJd6wWjVFKX6V0fbZKwwQ/4AVF387dZrRcv9DPwG/fE51MOO6CQAAAABJRU5ErkJggg==" width="158" height="32" alt="" style="max-width:100%;height:auto"></figure>
+<ul><li>logistic: the output of the neuron follows the function,</li></ul>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKwAAAA+AQMAAACMUWLTAAAABlBMVEX///8AAABVwtN+AAABQElEQVR42uWUPUoDQRSAv/lhs4EQki6F4orYWQgeICOxEE+xNzGIiIWFJ5AcwQsIk8rWxjKwBgtBhCAW0WSzFpuoMzu9iA8GZr55vDfvb+CvSRqkIgNA+XxyByDDpv4NzmIgruTssgXo1Wm63KjdNJTJCANsVl0aoOg7WBPNAAa+ka6gJ4YT40DFy0xdbd90bObansucCJLu3MEtxPhCWIbaDz6ZpqGc2C0LUCuWskDTeZaqfpKn8C5c7f4b4LlkARgyz+WEovbUq7aoOGs2FfYHMmgoPl7BweWVAb4fwd56hmwYErem49oAmcP1SruMVSdAVJY3/pqE4/ZhH5XDnHKVkzCsH8RW+v6hfW9D7SPeDNqHa4+j0W1V+yjcg2kQCxsY7I1CNALaD/tyJ2z7PIxNGOsgXpxWo55iyH7rf/sEX6lUolP/WokAAAAASUVORK5CYII=" width="172" height="62" alt="" style="max-width:100%;height:auto"></figure>
+<p>which is depicted as follows:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANsAAACZAQMAAACc3d1kAAAABlBMVEX///8AAABVwtN+AAABYklEQVR42s2VsU7EMBBEZx1DTISEOZqrwAUf4vJ+h4YS3aflU66ipjzQoVAcoCPyDjDSCdzE8dPMrncdB/jr8fA566ZpN4Pp/dnvSWw63BkAILTYRWqt7hftCT48/Xht2S5AlBsCexDbSwZXDBb4MQ1ESeHAYGQwM1gYBIMV/j4Nqq2uDAxG2TYxmGXbwmD9qe08VWMxDWq2gcEo2yYGs2xbZGWFWHiDGlNXUhiOYxuPY5tkZZaVRVZWiMfkzLftRhp/+MVV98V2PcPdwfwVjy9kKzvfNuLez/ZqvWRFWLLaZvkMFVlZIfbTkhrT5G8lyMooK5OszLKyyMoKsZ8GtZ8m331BVkZZmWRllpVFVlbaMbVlJv+uAoNRtk0MZtm2MPhNacXaGoMDg5HBzKKPzQoe5ONt5YRtZcHgisCukFzPQRK6ZS0ZnZMCANfwYb9xYTdt2wcwAvZsXio3kze2+HfjDbL/NLIuwcrUAAAAAElFTkSuQmCC" width="219" height="153" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 16.2.</b> The logistic function.</figcaption></figure>
+<p>In both cases, <em>net</em> equals the weighted sum of the neuron's inputs (just so that there are no doubts, it is the activation value of input neuron 1 times the weight of connection 1, plus the activation value of neuron 2 times the weight of connection 2, plus ...)</p>
+<p>So I guess we're ready to establish our artificial neuron's model, as</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAiQAAADMAQMAAAB5tSr1AAAABlBMVEX///8AAABVwtN+AAAFb0lEQVR42u1aPW8cRRh+3tmxbzGRWQsLHdKJW6BJhwuKROLjEihSUFBTGX6BRUUBZBKBlA6IROfifgIVlWWtjUWdMgXFGlmyC6SskEPO8d0Nxd7d3sfuzN7MSyKkTHNzq9vn3u/3mQ/gxTCO5iceL4vx5LzHIYs88ng5mExO/mDQiMBhF7ykGFCGr0AxyJJyoPSTgMMuGLKgePmIUg5fr26NQA59UK40R5M1H42uMJhIoDnJ6ufvoy0WlEIlT40CrbXWOnUvccBWlOQB56Pb9nEymoUeFZOedFP/fGyjM1+DHax7PJkPFEvUpT7eHmuEiEWWHgvKkAXl0scuhVETlgyPfbu9l31nq1SfqWZ5js+3AJDytAulPfckmKBc6h4AZH6WEBGHjyQA4C9fr7ytAGhPlN6NRPkUqnxs5GWm4yfLo9xdmW+0fgAADz2DlwgAVl3fHoWruOlDy8aMrHHoU6jmGFnMwsgyFkbWZ6lL/7AwMq04GJlOPBlZ4tzyBbC1MyAiIuo6NxMBqLFKe86FKgD1sJ/PH2sAIO3GyORsw1bObDUfLTgWKglAjuP1tMgBvfQ6O5rlIOG0WlQ7XgqU9xwZlZgpBqeOjEoA+LhgvKlbJgkAX2FWpdQJRRZfTxWAX3zryyB1KlRy7vueoVBR7j0trLXuVBlafp760l4xB6lLoVqQbg/Aba09UU4VcEDkiTLIWBjurhfK9ujzifJB+dFDpRLOvuuDsgN3lQqUroeXylYhuywoy6tUhjLwz4BR7gKB1n3/1dmQZ413QYtd8rYeWmru3NCypIx3aUFL+dQoy138vfAsK8JqwpfNGh2UPs3q5fRU0y6jVQsabRn+RAFttTrb7QloI5xdxqQ72qxR1nla8rSQrwl8HwDXy3N68vvYHBmrCPbvVOb0xAKWDSZSUt3KqZdBo1EnLMYQaE/H13YDj7HTM0bdiFRRwTsJwGsnBQm9AJDGlgzQsnxhp/NGS/HZ+tiHpr2Su4uPPoxnd6IE0h0Lyn6JraajKmmJ5NAqS9/8TKvJ+yaUa2ZPDwEpzVRWjfgdTbFeyiNXTGjytUbj5TsJmj47URnQQBiF5pwmK9dM1xFFIc5K+nSRMlZKdd5C/FZktq5UC5vPNFtxLu+hs59O8+U5jRSwjsa8dSkr++PIlNPrdTtGvKyPwqX7UWvxndZqucuFKXTfmX90LMr3zQ0oP9Rnz9UoxNKn69t9m+ksq7ruDujZnqslppyuO15XppyuO1ZYNPrT2Kf9uDfXCQAP372x7IqvLOqoah9HV62nS1Eq9NG0jEZrLNaVLCgRC0qXA4U6DOtprHCsp10SVNTuXHVr8PRkQnJdL28ov65S/QYtbZcVlvoiWFCusqBELCgdMIwAHD4ilh4gWVCusqBEHCjU+e9Oy5f1UTnKt9lyKJsVbGk5lBD190tMHK1stNOar8tXDWZsJzU1WnvDgJLVPis3NfpeXVn6bzpn0TTcfcNZblDb08KXIgJAsEnuZ9yi2G3Rpi4ia2p08aupi4Q176k+apl+e6VuHiXAp971hO6bDu3rrnvo3QoXBQdJ42BokaUxim6dVrio9Xu80f7SgrLRnTiz3EUnK7hlv0PwYDQ9q+oiEtuWg+KZ0//yLiJ/ooM0s6Aoa6OPU2HVqCiGQYXYSkhLlxJUSFCRi+EhfrbsdAkkmbmLAOroqMYdAjRyavvQ+cacBFJcGOuKllbKKEC2xrcOBZUYM0nqm+9bUyz+zEpIvg4se6etxke/BV2LRt8NLf/TCjvXZWzzkZ34fHPeT2x7o0G03D3UCnEiDzbBe1MboskiS+i6+JpG6T94/vc4GdYq7D56liiaBeULFpRNvBj/6/EvDFpT6h/NipYAAAAASUVORK5CYII=" width="548" height="204" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 16.3.</b> The model of the artificial neuron.</figcaption></figure>
+<p>Where:</p>
+<p><em>o(1), o(2), ..., o(n)</em>, are the activation values of the neurons connected to this neuron's input</p>
+<p><em>w(1)(j), w(2)(j), ..., w(n)(j)</em>, are the respective strengths of each of the connections on this neuron's input (which will be multiplied by the respective output of each of the input neurons)</p>
+<p><em>net(j)</em> is the weighted sum of all the input stimulus, times the respective connection strength, following the formula</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAI4AAABEAQMAAABtQJ+ZAAAABlBMVEX///8AAABVwtN+AAABUElEQVR42tWTMUrEQBiFv5nESYSwrNpssUVAC8s5gYywaOsRUgi23sCAsOfYEwjeIGizhYUXEFawEGyiWGRlNRaZ2cSdxkIWnGp48/7/f2/mDfzDpTK7kUtoYTxWkHqsGg/Ch6RfSLpmi1Fdl9ZGq/6wmv5kiQK9Wjmjv1rINK5aQwZg6tt+omwhYQDe2hbj4HIG0IPBLqIgjD43DyYAc8heHjYmyA8S4KJikTP5Qt1DcKRvndYkY6CRmNeiMZS6+YE6s3IzklO0RoZqK3COWIBG1jw37TEQN1FIsrGzkJyP9A2B2H6/ngMIkHtXYqcgGQ6VstZic9dTHe8hwAjZuYmwuSYLSYDK4S2rbyV0alIGiJi4w0oB8ubYis7RuEeCfUDUdQknrn3cmdEN9DITf7GEFwAjf8MqlnLayD16rOPSg+Z9D4pKf54/MZf5Wv7cN8ZoRo03QdkUAAAAAElFTkSuQmCC" width="142" height="68" alt="" style="max-width:100%;height:auto"></figure>
+<p><em>out(j)</em> is the actual output of the neuron (its activation) once the sum net(j) has been computed by the activation function, whatever that is.</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJIAAAAmAQMAAAAV7lCuAAAABlBMVEX///8AAABVwtN+AAABB0lEQVR42s3QMS4EURyA8d97M5EtFKPbqKZUKKbcSMTTu4PFBRQOMJzAEbiBQiWKWZuIwgGUcwSFQmRYxS6zHED8m5d8+d7L/3v8yxnlEIk928xh9sN7rEAjg9QirD88M+jadumuErQg1JBpUKlEx+XhGFabpmiO97Ri2Dj/uICXpL3cuEaMJ3XLTmcWpFgzEDPVWW2SyxkdqfzYmcHHEOLKEnseXM3zVg+mYIXTaTnuk3c6aN/NvWEUTPJ5fSG9im/V7f0MOu5u1pqG+F6OtzIo7NreT828WoChBKlc2u918SMLFpAVCkh1782SJwhpiZW677d/RdeLM+9R+FKKnuVf7Jf3F/MJ7Q4+r95EuaYAAAAASUVORK5CYII=" width="146" height="38" alt="" style="max-width:100%;height:auto"></figure>
+</div></section>
+<section id="networks"><div class="w"><h2>Neural Networks - The Basics</h2>
+<h3>The Network Structure</h3>
+<p>So we've seen that a neuron can be fully described by both, its activation function(s), and the set of its input weights. But to have some practical use, we must group these neurons in what is commonly referred as a layer. A layer is merely an array of neurons. The simplest network will have just a single layer, comprised of n neurons and their respective connections. To help visualize things, let's consider a simple network which will have a single layer, comprised of two neurons. Each of these two neurons will be connected to the two network inputs, and their respective output values will consist of the network's (two) outputs:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAR8AAADOAQMAAAA9jJQwAAAABlBMVEX///8AAABVwtN+AAAFdUlEQVR42t1ZvW4dRRT+ZnZlr4URC6S4EpZ96VIaicIRkbwXpYAuj+CCgpKSIiKTCFECjxDlCfwACNYgkZQuKOi8EVbkAqJrKcibeO8eit2dnZ8zu2sSGqaw79777Zkz3/mdGQAAEG3f/PL8j0ffOf92YQ4JdqSDv7LjKtj/btiKy1fX+NUoEDThtW0sx6f7GFujIDHHhaYghJUAlOaJiIgqdiW5frgnhBBJ87D5rgZdA3rNY/P13Yu/uo8JgN87WKtMDQA4riewKBf64xxAxYLKTH/MANSaAgUAcYNd/1DT1PzhfXwxrhPF901JpDhQXX5li+Ao6Olrvs45SVXxbzwzBYBZIBCsHLAGCQjlSdhsTNrMLpQj4mHzQgTgI/3lgcW4HvuPgV+BfSIiorKRG106872AyIEnAgB2jiTwFrAS9siOIXtNH0jggll71vDbGFjxFBAQJd3DKkDmS+1EAJ5DAms+6AzAB72VeUlPAWzbXqC0F2jHvIPVonH0FiQYUQdYfWZ5wZsMaOamQ+lSsE6ldP3pFIhW1GcjrERS6bjqw3wV1YnLgeiDMGYUiiucAJQJJ1pqGNkn6SfqKciMeGnWtCIFgxsJUNba1Agb5ADkUEWYt+4deyFFysoogbjTGVIoACWA6z7Ijt4/AaR8LugzSm1OK90M0n5FCpHyQaVlBCqwwRRFJ+H/iFMjMIiIKmmwkvalrJMkhBAiNnVvfiHB8UQm4aF0SOoqNTgbyn2ZwWWwLyh8kD/d8go6yUFs0pdDZ0QtSeL+TlsSN8ug8LV4Qv/xEnltLZul4JM5eVZxJVHS2SUboCAdsEbLr6yfPjw7zgMtkfaCJ9/PioBV+vFNkqShNKN1qge6wx6bpIlnFaYvqAKmM0Fp7c/gga77v3outlWKkIf3kk4TUmNh0EoRr6dBLgJWkc5i5KjAhOeSS4cj01XDkrS8dAoF8/HGb4pOpAat0mIzgQkU8KDIfjynCaBLm9W0ZCgo4ymZLpkAqqbkzDqd0CDTfIpO2QQQ8bkg6jZCLeF2uU5KRpIoJkw3KbLidIIXxOWE6ZJqAiidtFmuJ0ia0wRQNlDSO6zo+2u2KOowKMZ8XBJfruWgVTgK4kDdd18uR0FJIBTkkFXYQJgH7OLqRKOgzG21HArWNhS3G7Q7+9llW8jzgenOiG2Bbez6jVbqQOWsqzlf7e3VLdrkVA5SsJf5KcrpC6KtW/k8ZKdOD6ryal6M6VS2yYkGQPUy9nYdjAsmC4x2YkjEhMp5Tfp28VqjO6fBFtJva9PB/ikJxov0XqvGKkIgRUl7WzdagDI/XrzVaS6Vvzr/4MwPhf7gzLFKVHM6SXvLeCMqGApim5yvaW+o5JQAEGV4xrmK26dfMukwtUp6bPqo9Amvux63GNCJOhoPfRBXyF0K+uRECrvITM+S8DunHJtCBc8ONeVRu/V2KbDRuZsOoxWiS7zoydw5wd+WZ8n2yEQYhB+J7Nj1thWj1q1mmcuhBpk8H98OnGRZoGf8SdboHiFLDCJmgT5nBkSH1gHjpg9aAzYO+yMUXpJQzasNBQcxgGLunR2efzEDsP9Tc5AYA2IXKyfo7r4NFMBRf8D4HuOcCrtKU/CgPQZxVKsBrOsnJYHHfvV6DkTaVUMHjMeAPIN5wMhkr7zEbymQLRseYgC389YLDvY+17hHC7Ky10FH4b1wOqRUL3zp7No5L3gnMfKBVII9+v7ZfHgj0Ib0rW8NnCvBB2f07XhrVL7/ixkJkt+Y/rA0j/ZifjplxXnCUnASuiK4S0RUsunrNl+HRGzmYsXf3MhPjWwTqu7rJ0ZPvIbRkXcHxEPjpihGb5OaUjZ2XbiSr+tCDf+jO0XBX9C2CeAfuZWI0zAVszUAAAAASUVORK5CYII=" width="287" height="206" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 16.4.</b> A network with a single layer of two neurons.</figcaption></figure>
+<p>As we see from this picture, the actual layer is enclosed by the dashed rectangular box. It consists of the two neurons (the circles a1 and a2), and their respective weights (w11, w12, w21 and w22). The square boxes represent the input of the net, where an input pattern is placed. Usually, each of the neurons is connected to every single input cell, but not connected to other neurons in the same layer, although that may vary accordingly to the desired network behavior. There is also a common practice of referring to the input (in this example the square boxes) as a layer in itself, but I prefer to call it a layer only when describing a group of neurons with respective input connections, and consider the input to be just a buffer area from where input values are presented to the net.</p>
+<p>Since this network has only one layer, the output of this one layer (the two arrows coming out of a1 and a2) is the actual output of the net. This need not be the case, since the network could consist of any number of layers. If there were more layers, the output of layer 1 would have been fully connected to the input of each neuron in the subsequent layer 2, and so forth. So, each layer receives activation from previous cells (either the input cells, or each of the neurons in the preceding layer), and forwards its output to following cells (to either the network output, or each of the neurons in the subsequent layer).</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUQAAABoAQMAAACzPRt8AAAABlBMVEX///8AAABVwtN+AAAEpElEQVR42t2XPYseVRTHf/fOkL2BR3ZiYyKymUCENMKWkax602nnRzCNiFXExkDguQGLNBK0sgmJH8BvIGTEFFtIyBcQJmFJLGdXwYnMzrW4L2eeZzbLBmz0NHt49sx5+Z/Xq4A3vrqztXPjYG/3ztbVT/d272zZ4cbB3u47P4Xfdm4c/GYBoCJTKSyOFdKclE4uuUJLZxK72anEFgN2TWehusxf28rsuQ0HUHp8klaikuoPifKwiRHqFLuhXKSP4FaK3VKvWzeMvUg+IEt2Dc2KZIWfQNJmn+hh+8QoLdBAirjGfy252nfZkcFSrKTvpVQ8gAZH4SM1kNgezkd2hNLi0eDPqEAOvolsBQe3AhusHq5H1AvrJz83DCeO/XdwFL4BKHyL8gGH5QAfjACc92DAUYJXNYBSNZyOyBh4WgRWA7ZxwXoXIOxQDCEtI9TeQfhjciX3Ies9mjGA7cHShKw3sX0cuipDhkrMQsUMOaVcHTJUY3MtjTGX7rPeuyDZvebpYi4L2wB66YeExKGvoAEM3HuaAXr+IndppXLTltRAHfwya20dpVQs5iypKIN6mHRckyQDYkEnY5aUfm+lTfqoIma+WrFdUaWPF5RJvXK49JFY75Nkz5gkPTRJssmSg5jxk35tUW7NzzFHgXeCTJfjzKTSDDRgo3oFJn1kJ4CqNByoo3oFZQJpMkMaMdNlRxgncKJnM7lPtty8RyqoyyxZqpxiJeqz9U4qYRRHvJtL9uKQn7RrY2cOlHWOndsZOS4wi32cmNkVdn++O7w9ch78zXEo8fjYzaUaqc5tqc5TeS5lSd3Kx5eF3ZzrLGUTqZvy3/PzPFUmo6S1oOTsDKWpFX/seEx5N2Bi0ArJuxWU6jGjZGikQrpZRNZnlKq4szzoNM0FJeV8jrIWRSXDuk5FMglW1oJhnJVS6k0T2oc0OdU6SqWsRIUoqvHr/W5kE+nJJrITp2If1cnkApOqSDmVx55Yr5PJlR2n8p4WlKyYNGSTeuVT7f243tK0R2bcoUlzfonBBunNVhHnfNGLnyr4Uqg2ON/DtZ3gyAjnNgUlnYbldhiYA1TPgiMeyrBlNBB2XEdJH0bNiHIeV4dxWocIdYqXHsPQ6wSQX4ZJ1mBpmxBI4VuATX+fwvcAyv8Jy4Db8hDC6ptcazW6lJKxcgVV0K3fSxPJJyLZ23hZnehkQoNKR5KDvyLbwVZkB9h44GmmflrUQrJ/weXsm3hZneheWr2sWllUw2SVgeGVLqspSp3gOcJVl9djZbkfqi6HYUzuO6Wkm8JtM7lYBllp3qmJ+xZAK5VR8u6xrOE38/QeNtz6a+LQ1xmlew8zSs/3cy//22+ZNTIr1wGTYYICNm7nN9d7n8ub68ed2ZvrP0SVnDoGuJ47K2/UhGctSFfAWUFHfXKsTiM6c0WnJXn314/TV4+eXcodeeX7+/Wqztc//K6NOk9f/Oh6qoSL377dNLmPg8m7X/wcB2z56MUPfaypM5efaNetWr95kPP9/otcXarfm9eSntbGpSPLEIB3ny7aON3f2j91PRX0lw/P/dK8/CWtOLKy9StLnp0+LYW2+R/TP+Fhk1xSqnNJAAAAAElFTkSuQmCC" width="324" height="104" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 16.5.</b> A network with three layers.</figcaption></figure>
+<p>Please notice that for simplicity the picture depicts all layers as having only two neurons each. This need not be the case, as the input size, and each of the layer's sizes, can take any dimension (with the obvious expense of processing time). But in any case, each of the layer's neurons will be connected to each and every cell in the preceding layer.</p>
+<p>In the following material, the convention used to refer to the network arrays (where the activation of each neuron, plus the strengths of each connection, plus other relevant data is stored) will remain consistently as follows (in C style):</p>
+<table><tbody><tr><td><code>A[L][I]</code></td><td>the activation value for neuron I, in layer L</td></tr><tr><td><code>W[L][J][K]</code></td><td>the weight of the connection between cell J in the input layer L-1, and cell K in layer L</td></tr></tbody></table>
+<p>So, for example</p>
+<table><tbody><tr><td><code>A[1][3]</code></td><td>the activation state of neuron 3 in layer 1</td></tr><tr><td><code>W[2][4][1]</code></td><td>the weight of the connection between cell 4 of layer 1, and cell 1 of layer 2</td></tr></tbody></table>
+</div></section>
+<section id="first-questions"><div class="w"><h2>First Questions</h2>
+<p>First questions that arise are: what kind of net will I use, and what will I train the net with?</p>
+<p>Well, the examples presented deal with pattern-association networks, so we'll focus on static non-recurrent networks, with or without hidden layers. Emphasis will be placed on the learning process. To use fast hebbian learning, we may at most create a pattern recognizer which will hold some three patterns, assuming they aren't correlated. To be able to go past that we need slow back-propagation. First of all, we have the choice of lowering the control rate. Other possibilities include moving to frequency domain, having the net learn value differences instead of instantaneous values, or presenting a window of values to the net, instead of just a single one. Alternatively, resorting to some of the recent back-propagation extensions, may decrease learning time.</p>
+<p>Recurrent nets, where the output is feedback to the input, thus learning some evolution of the training data, have not been considered here, due to the limited number of past values they can learn, and to the additional computational expense of those architectures. Nevertheless, they may be an interesting lead, if we overcome the referred limitations. It is very difficult to have a recurrent net learning values far in the past (the so called long-term dependencies), but maybe with the use of a delay line, or window methods, we can make some interesting applications, in the future, where evolution of audio (or non audio) data, is the learning material.</p>
+<p>As you see, there's still a lot to try.</p>
+<p>But what will the patterns be? Well, supposing they will be audio, amplitude or frequency values, there's the problem of neural networks not dealing so well with large values. One single neuron can't learn values from 20 to 20,000, for instance (theoretically it can, but the training method and duration, play a big role). It can usually learn a small continuous range like, but even there it's very imprecise, and to get within say 10% of the desired value, it takes maybe thousands of iterations.</p>
+<p>One of the best compromises, is still to use binary inputs and outputs. But then we have to find a way to encode the audio data in a binary form, without losing definition. One clumsy attempt at this, is to simply use the binary encoded 16-bit sample value, and present it as a binary string to a 16 binary input network. The pitfall here is the fact that binary 1000000 is just next to 0111111, while to the network, these are very different patterns.</p>
+<p>Maybe using a logarithmic coding (using the -6dB per bit rule) will improve results, but anyway there's need for a better encoding strategy. Another slight improvement resides in using some kind of Gray code for the binary value (Gray codes, are binary codings, where by definition, two consecutive values representations, only differ in a single bit). So, the problem with binary values, where for instance 01111 and 10000, although representing two consecutive numbers, differ by five digits, is overcome. This kind of encoding has been used in genetic algorithms, for the same reasons.</p>
+<p>It is possible, using back-propagation and its variations, to use continuous neurons, instead of binary ones. Our later approaches will consider this, but at the expense of limited accuracy. It turns out that with real valued (not discrete) inputs and outputs, we cannot expect the net to learn precise representations. What we'll settle for, is getting the net within some narrow range from the exact solution. Our implementations will provide a precision factor, which will measure the amount of error (drift from the exact solution) we will allow. Using the same code, you can also 'quantize' the input and output values, so that you have not only binary, but ternary, quaternary, or n-ary neurons (the bigger the value of n, the smaller the allowed error must be). As will be shown, a higher precision net will turn out to be much harder to implement, and train.</p>
+<p>My future projects will try to take into consideration the way the network "thinks", as well as the way audio data behaves over time. We need a net that learns audio movement and time behavior, instead of just a sequence of still pictures of audio samples.</p>
+</div></section>
+<section id="hebbian-learning"><div class="w"><h2>Hebbian Learning</h2>
+<p>Let's just focus on a very simple network, consisting of a single layer. To simplify explanations, let's keep the dimension of the input pattern, neuron layer and output pattern arrays fixed at two cells each</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAR8AAADOAQMAAAA9jJQwAAAABlBMVEX///8AAABVwtN+AAAFdUlEQVR42t1ZvW4dRRT+ZnZlr4URC6S4EpZ96VIaicIRkbwXpYAuj+CCgpKSIiKTCFECjxDlCfwACNYgkZQuKOi8EVbkAqJrKcibeO8eit2dnZ8zu2sSGqaw79777Zkz3/mdGQAAEG3f/PL8j0ffOf92YQ4JdqSDv7LjKtj/btiKy1fX+NUoEDThtW0sx6f7GFujIDHHhaYghJUAlOaJiIgqdiW5frgnhBBJ87D5rgZdA3rNY/P13Yu/uo8JgN87WKtMDQA4riewKBf64xxAxYLKTH/MANSaAgUAcYNd/1DT1PzhfXwxrhPF901JpDhQXX5li+Ao6Olrvs45SVXxbzwzBYBZIBCsHLAGCQjlSdhsTNrMLpQj4mHzQgTgI/3lgcW4HvuPgV+BfSIiorKRG106872AyIEnAgB2jiTwFrAS9siOIXtNH0jggll71vDbGFjxFBAQJd3DKkDmS+1EAJ5DAms+6AzAB72VeUlPAWzbXqC0F2jHvIPVonH0FiQYUQdYfWZ5wZsMaOamQ+lSsE6ldP3pFIhW1GcjrERS6bjqw3wV1YnLgeiDMGYUiiucAJQJJ1pqGNkn6SfqKciMeGnWtCIFgxsJUNba1Agb5ADkUEWYt+4deyFFysoogbjTGVIoACWA6z7Ijt4/AaR8LugzSm1OK90M0n5FCpHyQaVlBCqwwRRFJ+H/iFMjMIiIKmmwkvalrJMkhBAiNnVvfiHB8UQm4aF0SOoqNTgbyn2ZwWWwLyh8kD/d8go6yUFs0pdDZ0QtSeL+TlsSN8ug8LV4Qv/xEnltLZul4JM5eVZxJVHS2SUboCAdsEbLr6yfPjw7zgMtkfaCJ9/PioBV+vFNkqShNKN1qge6wx6bpIlnFaYvqAKmM0Fp7c/gga77v3outlWKkIf3kk4TUmNh0EoRr6dBLgJWkc5i5KjAhOeSS4cj01XDkrS8dAoF8/HGb4pOpAat0mIzgQkU8KDIfjynCaBLm9W0ZCgo4ymZLpkAqqbkzDqd0CDTfIpO2QQQ8bkg6jZCLeF2uU5KRpIoJkw3KbLidIIXxOWE6ZJqAiidtFmuJ0ia0wRQNlDSO6zo+2u2KOowKMZ8XBJfruWgVTgK4kDdd18uR0FJIBTkkFXYQJgH7OLqRKOgzG21HArWNhS3G7Q7+9llW8jzgenOiG2Bbez6jVbqQOWsqzlf7e3VLdrkVA5SsJf5KcrpC6KtW/k8ZKdOD6ryal6M6VS2yYkGQPUy9nYdjAsmC4x2YkjEhMp5Tfp28VqjO6fBFtJva9PB/ikJxov0XqvGKkIgRUl7WzdagDI/XrzVaS6Vvzr/4MwPhf7gzLFKVHM6SXvLeCMqGApim5yvaW+o5JQAEGV4xrmK26dfMukwtUp6bPqo9Amvux63GNCJOhoPfRBXyF0K+uRECrvITM+S8DunHJtCBc8ONeVRu/V2KbDRuZsOoxWiS7zoydw5wd+WZ8n2yEQYhB+J7Nj1thWj1q1mmcuhBpk8H98OnGRZoGf8SdboHiFLDCJmgT5nBkSH1gHjpg9aAzYO+yMUXpJQzasNBQcxgGLunR2efzEDsP9Tc5AYA2IXKyfo7r4NFMBRf8D4HuOcCrtKU/CgPQZxVKsBrOsnJYHHfvV6DkTaVUMHjMeAPIN5wMhkr7zEbymQLRseYgC389YLDvY+17hHC7Ky10FH4b1wOqRUL3zp7No5L3gnMfKBVII9+v7ZfHgj0Ib0rW8NnCvBB2f07XhrVL7/ixkJkt+Y/rA0j/ZifjplxXnCUnASuiK4S0RUsunrNl+HRGzmYsXf3MhPjWwTqu7rJ0ZPvIbRkXcHxEPjpihGb5OaUjZ2XbiSr+tCDf+jO0XBX9C2CeAfuZWI0zAVszUAAAAASUVORK5CYII=" width="287" height="206" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 16.6.</b> The single-layer network again.</figcaption></figure>
+<p>Up until now, we've focused on the network and neuron structure, but we have said nothing about the way the net actually learns. Hopefully this section will begin to clarify that.</p>
+<p>Let's start with the training material. To train the net, we will give it pairs of patterns, that will be presented respectively to the input and the output of the net. These patterns will be in this simple case, a sequence of binary numbers. So what we need here is a set of pairs of binary numbers, each with two digits, to present to the net's input and output.</p>
+<p>The basic training procedure is</p>
+<ul><li>Present the input patterns to the input of the net , and the desired outputs to the output of the net</li><li>Apply the training procedure so that the net evolves towards associating the two patterns</li><li>Repeat with another pair of patterns</li></ul>
+<p>How does the net learn the association between the input and output patterns? By correcting each neuron's weights, towards the desired response. What this means is that the net will take the pattern at the input, and forward it through each neuron till the output. This will result in a certain output pattern, depending on the current weights of the net, which will probably be different from the desired pattern we wanted to get on the output. Then, the training algorithm will correct the necessary weights, so that the output of the net becomes the desired pattern.</p>
+<p>For instance, consider neuron n is outputting the value 1. And consider also that for the current training pattern, the output of this particular neuron should be 0. This means that this neuron is getting too much stimulus in its input. Since we can't change the input pattern to decrease the input stimulus, we must change the connection weights, weakening some of the connections so that the neuron doesn't get such a high stimulus, and does not fire (thus outputting the desired 0). The connections that will have to be weakened will be those that are receiving a 1 from the input pattern.</p>
+<p>If the situation was reverse (outputting a 0 when the expected target was 1), then some of the connections would have to be strengthened, so that their input stimulus would be amplified and would cause the neuron to fire.</p>
+<p>What we expect to reach, with the training process, is a correct mapping of all of the input patterns to the respective output patterns. The mapping will be solely provided by the network weights, so this provides a very effective way of information encoding:</p>
+<p>If the input size is N, and the output size is M, then the whole weight array will take N*M values. If each pattern would have been recognized by a conventional program, it would have to store the whole pattern pairs, thus requiring N+M values per pattern pair. Now to store X patterns, a conventional program would require X*(N+M) values, while the neural network just uses the same N*M values in memory regardless of the number of patterns. In fact, the constraint here is the number of patterns the network can learn (which in the simple single-layer net we're studying is about three...)</p>
+<p>The learning rule, is the process by which the network algorithm corrects every network connection strength, for each of the training pairs presented. This rule can be very complex, but for single-layer networks, a form of training, called hebbian learning, can be successfully applied. The simplicity of this rule, stems from the fact that only the activation values on each end of the connection, need to be taken in consideration to determine the weight change.</p>
+<p>Suppose the input of the net, consists of a vector 'in', made of individual binary values, and the desired output of the net is also a vector 'out', consisting of individual binary digits. Then the correction amount for the weight between the input cell number i and the output cell j, is given by</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAAmAQMAAABeY9RqAAAABlBMVEX///8AAABVwtN+AAABu0lEQVR42tWUv27VMBTGf3Z8Q4bo3pQpA6IRE2MkJqaGN7kSD8DaoRIuSB0Rj1DxIk2ADQkxdrwjTA1SJUKbxgx2HAdyBStn8XH8+fP59wX+bkW0/F3MdtJ72X6qJZD6jambQIX3hv1MM1OzzQSqvGf+kWlYjklw7LwYDVHtMeWUlRA9bAEeolGbnQe1Sk5Z3XfrVyD5+dbXtJKSZHyvg3N/PalngTsmGcRaQQvAaizIdbp6od3ps0/XQf8umvV3bZnqshjTjt7c2JsJtKzeVT+0e+74i4GjHuDO8QwJQPwZPcb06gZNo0BJ8eHMljyDIkvF+9iBhG95t0JoXnZgzqF+bAMzO5DmbgRltxg4dSXRlzmAEQUgo7gEiIBonQMxTZEC5fM4ByhjyaAVHPVD0Nem7WxFXR5SgjqgUZbL5iM7yGGbuLmSMHRXAOKW6OSBBug7Npd8u7jKe8u1MR+LJ4B4PXAvf6rh8FQTH7aso7M8BXpLd+AfQtvex+EYp3IuFOFq3IeT2Us/NvWSMgNBPJqfywmXAGTSS64IQQtqKQB2HqTA6ADT/inFmWUT08K/ogoW6+d7mbb81/YLfE1o9mspek0AAAAASUVORK5CYII=" width="288" height="38" alt="" style="max-width:100%;height:auto"></figure>
+<p>What the formula does, is to convert the binary values at the input and output, from either 0 or 1 (binary), to either -1 or +1 (bipolar) - the 2*x-1, factor does that - and then multiplies these new input and output values. The result amount is then added to the corresponding weight.</p>
+<p>Returning to the simple example depicted at the top of this page, this means that for the pattern pair consisting of input i[1], i[2], and output o[1], o[2], we would need to perform the following updates to the weight array,</p>
+<pre>w[1][1] = w[1][1] + (2*i[1]-1)*(2*o[1]-1)
+w[1][2] = w[1][2] + (2*i[1]-1)*(2*o[2]-1)
+w[2][1] = w[2][1] + (2*i[2]-1)*(2*o[1]-1)
+w[2][2] = w[2][2] + (2*i[2]-1)*(2*o[2]-1)</pre>
+<p>in order to have the net learn this pattern pair.</p>
+<p>One important issue is weight array initialization. Hebbian learning requires that the weight array is initialized with zeros (this is because the learning algorithm updates weights in a +1 or -1 basis, zero being the middle value).</p>
+<p>Other algorithms like back propagation can have the weights initialized by a value between 0 and 1, or in a symmetric small range centered at zero, although there's a lot of discussion still going about the best weight initializations methods. In the back-propagation algorithms I present, the weights are initialized with random values in the range 0 to 1, or -1 to +1.</p>
+</div></section>
+<section id="associative-memory"><div class="w"><h2>An Associative Memory Instrument</h2>
+<p>So, we should be able by now to implement a Bidirectional Associative Memory (BAM), using the hebbian learning rule described previously. To do so, we must think what will the training patterns be, or in other words, what do we want the net to learn.</p>
+<p>One possible implementation is to have the network learn sample values, provided for by a number of audio samples. What we'll do, then, is to build a simple pattern recognizer, which will take audio files as the training patterns, and that will allow us afterwards, to test it using one of the learned patterns, or even an unknown one.</p>
+<p>To be able to learn a sample file, we must train the net using one sample at a time. So basically, our net will be presented with a single sample in its input, and another single sample in its output. These sample patterns will then be learned by the net using the hebbian rule. Finally, another stimulus sample will be presented to the net, and the response of the net to that stimulus will be our resulting sample, the one that will actually be output.</p>
+<p>What I'm actually talking about, is building an instrument that for each control pass, trains a single layer network with up to three pattern pairs, and finds the response of the net to an additional stimulus sample. You can imagine, the computational stress this will put on your machines, if you use this:</p>
+<pre>sr = 44100
+kr = 44100
+ksmps = 1</pre>
+<p>One way of speeding up the performance of this instrument, is to decrease the control rate. The neural net is being trained at k-rate, so if we lower this rate, we'll be getting a downsampled version of the original sound samples, being used in the training. The result is obviously not so detailed, but it's a compromise. In a perfect environment, we should leave ksmps at 1, so that there is no difference between sr and kr, but values up to ksmps = 10 are still satisfactory, while decreasing the compiling time to almost a tenth. Lowering even more the control rate, say to 100 ksmps, you get all sorts of weird effects (some of them cool :)).</p>
+<p>Since we'll be using zak space to hold both the sample values for the training patterns, and the data arrays for the network, we need to allocate it at program start. Just count the amount of zak k-rate positions you need (16 for the in array + 16 for the out array + 16*16 for the weight array), and update it here. Since zero is not allowed, we need to define 1 for the a-space, although no a-space is needed.</p>
+<pre>zakinit 1, 288</pre>
+<p>Now let's start by inspecting the initial constants we'll be needing for the instrument. First there's the number of patterns (inump). This variable just provides a way of making the program loops start at a pattern number less than the maximum of 3. If you want just two patterns trained, decrease this value to 2.</p>
+<pre>inump = 3</pre>
+<p>For the array data storage, I think the best solution is to keep each array start position in a i-variable, and use this i-variable, plus an offset k-variable to determine the position of a single cell within the array. This makes accessing each position of the array very simple. If the array start is iarray, and the offset value is koffset, you just have to read or write from position iarray+koffset, using an offset value in the range 0 to size-1.</p>
+<p>To implement this kind of network we need three arrays. The input array, where the input sample in binary form will be placed, the output array, which does the same for the output sample, and the weight array, holding the weights for all the connections. The input/output arrays will be 16 positions each, since we'll be using 16 bit patterns. The weight array has the size equal to the input size times the output size, which in this case is 16*16=256.</p>
+<p>Here are the start position holders for each of the three arrays:</p>
+<pre>ibin = 1; [1-16]
+ibout = 17; [17-32]
+ipes = 33; [33-288]</pre>
+<p>Let's move on to the actual audio part. You could use any method for the a-signal generation, but I choose to use soundin for simplicity. For example, input pattern number 1 is loaded with the following code:</p>
+<pre>ain1 soundin "c:\csound\samples\soundin.1"
+ksigi1 downsamp ain1</pre>
+<p>And for the remaining patterns the same method is used (I choose the first 3 standard sample files, merely by convenience; please try your weirdest stuff :)) :</p>
+<pre>ain2 soundin "c:\csound\samples\soundin.2"
+ksigi2 downsamp ain2</pre>
+<pre>ain3 soundin "c:\csound\samples\soundin.3"
+ksigi3 downsamp ain3</pre>
+<p>An even better way, is to have a p-field here in place of the soundin parameter filename, and simply change the soundin number(s) from the score (you will need 3+3+1 soundin numbers being passed as p-fields).</p>
+<p>Since the BAM is only called at k-time, we need to downsample the signal to k-time. This downsampling allows you to spare on the computation, but if you want to preserve all the original definition, you should try running this with the control rate equal to the sample rate (sr = kr, ksmps = 1).</p>
+<p>You must provide as many training pattern pairs in the ksigi1/ksigo1, ksigi2/ksigo2, ksigi3/ksigo3 variables, as the number you defined in inump. Additionally, you must provide for another signal kstim, which will be the stimulus signal the trained net is fed with. All these variables will be getting some downsampled signal, but you can generate this signal all sorts of ways. Since this is just an introductory example, I start by using one same signal for each input/output pair. Furthermore, I will only be asking the net (using the stimulus pattern) for the previously learned patterns, but I could stimulate the net with whichever sample I could come up with. The net will hopefully respond with something close to the pattern that bears more resemblance to the stimulus.</p>
+<p>So for simplicity, the stimulus will be either ksigi1, ksigi2 or ksigi3</p>
+<pre>kstim = ksigi1</pre>
+<p>Another important point deals with the range of values the net will have to learn. Since the training patterns will be samples, this represent values in the range of -32768 to +32767 (assuming 16 bit samples). As I said previously, single neurons can't be expected to deal with such wide ranges of values. One possibility would be to scale the value down to a more appropriate range, but this would mean losing audio definition. Another possibility is to encode the audio in some way, splitting the value across a group of neurons, instead of a single one.</p>
+<p>One very basic approach is to simply calculate the 16 bit value that corresponds to the sample integer value, and present this value to the net, one bit per neuron. This is a convenient solution, since our neurons will be binary in this first instrument. But this method has a serious disadvantage, that stems from the fact that binary number for 10000, although being next to 01111, results in very different patterns for the net. This means that if the net mistakes just one bit, and if that bit is in one of the most significan't positions (binary digits to the left), the resulting audio value will be very far from the intended one. Nevertheless, this method is very easily implemented, and we'll stick with this far from perfect solution for now.</p>
+<p>A possible improvement would be to use a Gray code, to overcome this limitation. But Gray codes do not eliminate the problem, as a bit in error may still lead to wide deviations. Nevertheless, you may want to check the example below, which codes binary to Gray.</p>
+<div class="run" data-t="1601"></div><p class="cap"><b>Figure 16.9.</b> Binary and Gray code. Each bit has a tone, and the counter goes from 0 to 15. In binary all four bits change at the middle. In Gray code only one of them changes at each step.</p>
+<h3>Now, We're Ready to Start Training</h3>
+<p>As our first step, we need to initialize the weight array. This is done once at the start of each k-pass, thus clearing the array for each k-rate sample that is going to be learned. The following code implements that, zeroing the weight array. The math involved is that for finding the offset within the array, from a two dimensional position (i,j). It is easily proven that the offset of value at position (i, j) is ( i * 16 + j ). You can check that below:</p>
+<pre>kndi = 0
+loopi:
+kndj = 0
+loopj:
+zkw 0, ipes+kndi*16+kndj
+kndj = kndj+1
+if (kndj&lt;16) kgoto loopj
+kndi = kndi+1
+if (kndi&lt;16) kgoto loopi</pre>
+<p>Since there will be three patterns, being run by the same code, and since I didn't want to repeat the code three times (trust me, it's not a good programming practice) I use the same code for all three patterns. It's easily done using a pair of variables (ksigi and ksigo) to hold the current input and output samples within the loop. Another variable kpass holds the actual pattern that is being processed. The main code will be executed for each incremental value of this variable, ranging from 1 to a maximum of 3 (unless inump is lower than 3, in which case inump will be the upper limit). The restrt: label sets the point where the training cycle will restart, for each pattern.</p>
+<pre>kpass = 1
+restrt:
+if (kpass==1) kgoto case1
+if (kpass==2) kgoto case2
+if (kpass==3) kgoto case3
+kgoto skip
+case1:
+ksigi = ksigi1
+ksigo = ksigo1
+kgoto skip
+case2:
+ksigi = ksigi2
+ksigo = ksigo2
+kgoto skip
+case3:
+ksigi = ksigi3
+ksigo = ksigo3
+skip:</pre>
+<p>Now we're ready to present each sample to the net, and train it. First, as was discussed, we must convert the input signal to a 16 bit binary. This binary string will be placed in the input array, starting at ibin.</p>
+<p>To calculate the binary value, we first convert from the -32768 to +32767 range (a signed integer) to the 0 to 65535 range (an unsigned integer). It becomes simple to determine the binary, this value corresponds to, by knowing that in binary notation, the rightmost bit is "1", whenever there's an odd number , and is reciprocally "0", when the number's even. So, we just divide the value by 2 sixteen times, and at each time check if we have a zero remainder (which means a 0 bit).</p>
+<pre>kndx = 0
+ksigi = ksigi+32768
+loop1:
+kbit = (frac(ksigi/2)==0 ? 0:1)
+zkw kbit, ibin+kndx
+ksigi = int(ksigi/2)
+kndx = kndx+1
+if (kndx&lt;16) kgoto loop1</pre>
+<p>The same method is then applied to the current output sample</p>
+<pre>kndx = 0
+ksigo = ksigo+32768
+loop2:
+kbit = (frac(ksigo/2)==0 ? 0:1)
+zkw kbit, ibout+kndx
+ksigo = int(ksigo/2)
+kndx = kndx+1
+if (kndx&lt;16) kgoto loop2</pre>
+<p>Finally, we are ready to start training. As you'll recall, hebbian learning will just use the input and output values (the binary input and output digits, we just wrote) to calculate the weight changes. To run the whole weight array, two nested loops are used, to cover all input/output combinations. At each (i,j) index pair, the input cell number i, and the output cell number j, are first zkr-ed from the input/output area, into local variables kbi and kbo, and then the weight follows the correction specified by the rule (see hebbian section). The corrected weight is then re-written to its position in the weight array.</p>
+<pre>train:
+kndi = 0
+loop3:
+kndj = 0
+loop4:
+kbi zkr ibin+kndi
+kbo zkr ibout+kndj
+kw zkr ipes+kndi*16+kndj
+kw = kw+((kbi*2-1)*(kbo*2-1))
+zkw kw, ipes+kndi*16+kndj
+kndj = kndj+1
+if (kndj&lt;16) kgoto loop4
+kndi = kndi+1
+if (kndi&lt;16) kgoto loop3</pre>
+<p>OK, we trained this pattern, now we can go to the next pass, and if there are still patterns to train, restart the loop, loading new training values into the net, and again correcting weights in accordance, till the last pattern is introduced</p>
+<pre>kpass = kpass+1
+if (kpass&lt;=inump) kgoto restrt</pre>
+<p>By now, all the training patterns have been presented to the net, and the net connection weights were updated to reflect each and everyone of them. Now, we have completed the training part, and can present the net with a test (or stimulus) pattern. The resulting output of the net, is the response we went to all this trouble for, and later it will be output.</p>
+<p>First, and using the now familiar method, we'll convert the stimulus signal to binary and place it in the in cells.</p>
+<pre>kndx = 0
+kstim = kstim+32768
+loop5:
+kbit = (frac(kstim/2)==0 ? 0:1)
+zkw kbit, ibin+kndx
+zkw 0, ibout+kndx
+kstim = int(kstim/2)
+kndx = kndx+1
+if (kndx&lt;16) kgoto loop5</pre>
+<p>Now, let's calculate the net response. This will be done in a back-and-forth fashion. First we'll calculate the output activity that corresponds to the input pattern. We do this by adding for each output cell, the complete stimulus presented to its input, times the respective weight of that connection. If this weighted sum is above 0, the neuron will fire (output 1). If it is below zero, the neuron will not fire (output 0). A tricky part is the test if kact equals 0. If that's the case, the neuron's state will remain unchanged. This is because this net evolves till it reaches a stable position, and zero activation means 'don't change'.</p>
+<p>After we calculate the activation for all neurons on the output of the net, we will repeat the same process, this time forwarding the output values through the net, backwards, using the same weights, in order to obtain a new activation array for the input. This new set of input values, will again be forwarded to the output, and the process repeated until the net reaches a stable situation. Only then, the output of the net is taken.</p>
+<p>To determine when the stable state has been reached, before each forward or backward pass, the previous activation of each neuron is saved. If the new calculated activation of the neuron is different from the saved one, an error variable (kerr) is incremented. The net is considered stable when this error variable remains with the value zero, meaning no neuron has changed its activity in the last network pass.</p>
+<pre>prop:
+kerr = 0
+kndi = 0
+loop6:
+kbo zkr ibout+kndi
+kact = 0
+kndj = 0
+loop7:
+kbi zkr ibin+kndj
+kw zkr ipes+kndj*16+kndi
+kact = kact+kw*kbi
+kndj = kndj+1
+if (kndj&lt;16) kgoto loop7
+if (kact==0) kgoto skp1
+kact = (kact&gt;0 ? 1:0)
+kerr = kerr+abs(kact-kbo)
+zkw kact, ibout+kndi
+skp1:
+kndi = kndi+1
+if (kndi&lt;16) kgoto loop6</pre>
+<pre>kndi = 0
+loop8:
+kbi zkr ibin+kndi
+kact = 0
+kndj = 0
+loop9:
+kbo zkr ibout+kndj
+kw zkr ipes+kndj*16+kndi
+kact = kact+kw*kbo
+kndj = kndj+1
+if (kndj&lt;16) kgoto loop9
+if (kact==0) kgoto skp2
+kact = (kact&gt;0 ? 1:0)
+kerr = kerr+abs(kact-kbi)
+zkw kact, ibin+kndi
+skp2:
+kndi = kndi+1
+if (kndi&lt;16) kgoto loop8</pre>
+<pre>if (kerr&gt;0) kgoto prop ; until stable</pre>
+<p>So now, we have the stabled net response, and it's merely a matter of reconverting it to an audio value. We'll be performing the reverse of our binary encoding procedure, by means of adding each bit of the output string, multiplied by the value of the corresponding binary position (as you know, the powers of 2: 2^0, 2^1, ..., 2^15). We keep a kpow2 variable with this value, just multiplying it by two for each increasingly significan't bit.</p>
+<p>This will result in a value in the range 0 to 65535. We just subtract 32768 from that to get the original signed integer range.</p>
+<pre>kndx = 0
+ksigo = 0
+kpow2 = 1</pre>
+<pre>loop10:
+kbit zkr ibout+kndx
+ksigo = ksigo+kbit*kpow2
+kpow2 = kpow2*2
+kndx = kndx+1
+if (kndx&lt;16) kgoto loop10</pre>
+<pre>ksigo = ksigo-32768</pre>
+<p>Since the net may occasionally mistakenly generate 'weird' values, it's a good safety procedure to compress the response signal, to avoid clipping. I'll let you include your favorite routine here.</p>
+<pre>; compress the resulting signal
+; kclip table ... accepting ideas here :)</pre>
+<p>At last, we have our ksigo updated with response of the net, once trained, to the stimulus signal... All this trouble may seem too much for just a single sample, but it's the truth. For the next sample, the net will be reinitialized (the weights cleared) so there's absolutely no learning of the signal evolution over time. That's one of the major limitations of this instrument, since output samples become unrelated to each other, and can produce very noisy drifts. I'll try to improve on that, using better encoding strategies, and other network topologies.</p>
+<p>But for now, let's just interpolate the response signal and output it,</p>
+<pre>aout interp ksigo
+out aout</pre>
+<p>...and that's it!</p>
+
+<p>Here is the complete instrument, quite nostalgically named 'Perceptron'</p>
+<p>The only score you will need for this instrument, is one that keeps the instrument running for the sample time. Something like this:</p>
+<pre>i1 0 1</pre>
+<h3>So What Can I Do With It?</h3>
+<p>This is a rather limited instrument. Nevertheless, you can experiment varying the training data, that is, the training samples you want the net to learn. Experiment changing the soundin numbers to point to your favorite samples. You can also try different stimulus patterns, even samples you haven't trained the net with (notice that since we trained this net in auto-association, if you stimulate the net with one of the trained samples, the resulting response should be that same sample). Try different control rates, also, as sometimes downsampling does interesting things.</p>
+<p>Later on we'll be building a better version of this instrument, so just consider this as an introductory example.</p>
+<div class="run" data-t="1602"></div><p class="cap"><b>Figure 16.10.</b> The associative memory. You hear the three sounds that it learns, then its answer to the first of them, and then its answer to the first one with noise.</p><div class="mod"><h4>Csound today</h4><p>The original trained the net at the sampling rate, much slower than real time. This CSD learns from every tenth sample, one in each control period, while the three sounds play. The answers go to a table, and an instrument plays them afterwards. The answer to the first sound is only similar to it: three patterns of 16 bits are about the limit for this net, as the author says.</p></div>
+</div></section>
+<section id="back-propagation"><div class="w"><h2>Training Internal Layers Using Back-Propagation</h2>
+<p>As we've seen, hebbian learning can produce interesting results, but its learning capabilities are very modest. We may get about three patterns effectively learned, but that's it! And the training data cannot be correlated, for the training rule to work. This excludes programming for instance a simple XOR, a network with two inputs and an output, that presents a "1" at the output, when one and only one of its inputs is "1". This kind of problem, needs an extra hidden layer, one that does not connect directly to the input nor the output of the net.</p>
+<p>To train neural networks containing hidden layers, however, hebbian rules can't be applied. You'll remember hebbian rules must have access to the activation values at each end of a connection, in order to determine how to correct it. But in the case of the hidden layer, you don't have immediate access to its in- and out- activation values, since this layer constructs its internal representation, of the external training patterns. Another strategy must be used...</p>
+<p>This strategy is the back-propagation rule, or shortly, back-prop. What this rule intends to achieve, is a minimization of an error function (the error gradient), reflecting the network's global output error (a measure of by how much the net misses the target pattern), over the whole set of training patterns. Since the goal of the algorithm is to minimize the error gradient, this technique and others derived from it, are known as gradient-descent techniques.</p>
+<p>By an iterative process, weights are corrected in the direction that minimizes the error function, hoping the net will evolve to an error minimum. Over the iterations, the error gradient value will fluctuate up and down, going up or downhill along the error function curvature. Sometimes a shallow region is encountered, one where the error value is not so high, and that may offer a solution for the given problem, but sometimes the net must progress over extensive regions of slow gradient descent, until a minimum appears.</p>
+<p>There is no guarantee, when this minimum is reached, that there could not be even shallower minimums, or in other words, that this found minimum (possibly a local minimum) is in fact optimal (a global minimum). Under some circumstances, there's even the possibility the net will miss any minimums at all, and will diverge (the error increases instead of decreasing), not being able to learn. One of the important requirements to assure net converging, is keeping the training coefficient small.</p>
+<p>Let's see how the algorithm works:</p>
+<p>First, let's recall the activation functions for neurons. As you'll recall, each neuron has the amount of its input stimulus, scaled by each connection weight, computed as</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAI4AAABEAQMAAABtQJ+ZAAAABlBMVEX///8AAABVwtN+AAABUElEQVR42tWTMUrEQBiFv5nESYSwrNpssUVAC8s5gYywaOsRUgi23sCAsOfYEwjeIGizhYUXEFawEGyiWGRlNRaZ2cSdxkIWnGp48/7/f2/mDfzDpTK7kUtoYTxWkHqsGg/Ch6RfSLpmi1Fdl9ZGq/6wmv5kiQK9Wjmjv1rINK5aQwZg6tt+omwhYQDe2hbj4HIG0IPBLqIgjD43DyYAc8heHjYmyA8S4KJikTP5Qt1DcKRvndYkY6CRmNeiMZS6+YE6s3IzklO0RoZqK3COWIBG1jw37TEQN1FIsrGzkJyP9A2B2H6/ngMIkHtXYqcgGQ6VstZic9dTHe8hwAjZuYmwuSYLSYDK4S2rbyV0alIGiJi4w0oB8ubYis7RuEeCfUDUdQknrn3cmdEN9DITf7GEFwAjf8MqlnLayD16rOPSg+Z9D4pKf54/MZf5Wv7cN8ZoRo03QdkUAAAAAElFTkSuQmCC" width="142" height="68" alt="" style="max-width:100%;height:auto"></figure>
+<p>which represents the global stimulus this particular neuron will receive. This value is then compute by the activation function</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJIAAAAmAQMAAAAV7lCuAAAABlBMVEX///8AAABVwtN+AAABB0lEQVR42s3QMS4EURyA8d97M5EtFKPbqKZUKKbcSMTTu4PFBRQOMJzAEbiBQiWKWZuIwgGUcwSFQmRYxS6zHED8m5d8+d7L/3v8yxnlEIk928xh9sN7rEAjg9QirD88M+jadumuErQg1JBpUKlEx+XhGFabpmiO97Ri2Dj/uICXpL3cuEaMJ3XLTmcWpFgzEDPVWW2SyxkdqfzYmcHHEOLKEnseXM3zVg+mYIXTaTnuk3c6aN/NvWEUTPJ5fSG9im/V7f0MOu5u1pqG+F6OtzIo7NreT828WoChBKlc2u918SMLFpAVCkh1782SJwhpiZW677d/RdeLM+9R+FKKnuVf7Jf3F/MJ7Q4+r95EuaYAAAAASUVORK5CYII=" width="146" height="38" alt="" style="max-width:100%;height:auto"></figure>
+<p>resulting in the actual neuron output. In the back-propagation examples, we'll be using the sigmoid function, more adequate for continuous neurons (neurons that can take an interval of values, usually 0 to 1). The sigmoid function is given by</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKwAAAA+AQMAAACMUWLTAAAABlBMVEX///8AAABVwtN+AAABQElEQVR42uWUPUoDQRSAv/lhs4EQki6F4orYWQgeICOxEE+xNzGIiIWFJ5AcwQsIk8rWxjKwBgtBhCAW0WSzFpuoMzu9iA8GZr55vDfvb+CvSRqkIgNA+XxyByDDpv4NzmIgruTssgXo1Wm63KjdNJTJCANsVl0aoOg7WBPNAAa+ka6gJ4YT40DFy0xdbd90bObansucCJLu3MEtxPhCWIbaDz6ZpqGc2C0LUCuWskDTeZaqfpKn8C5c7f4b4LlkARgyz+WEovbUq7aoOGs2FfYHMmgoPl7BweWVAb4fwd56hmwYErem49oAmcP1SruMVSdAVJY3/pqE4/ZhH5XDnHKVkzCsH8RW+v6hfW9D7SPeDNqHa4+j0W1V+yjcg2kQCxsY7I1CNALaD/tyJ2z7PIxNGOsgXpxWo55iyH7rf/sEX6lUolP/WokAAAAASUVORK5CYII=" width="172" height="62" alt="" style="max-width:100%;height:auto"></figure>
+<p>Now, as part of the back-prop algorithm, we'll be needing also the derivative of the activation function, which in the case of the sigmoid results quite simply in</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARwAAAA+AQMAAADDKTYqAAAABlBMVEX///8AAABVwtN+AAACIElEQVR42u2VMW8TQRCFv909NidnRU5AcZZQYoGUiuKCKVxEwoKOP8ER/gQFxRmjiEABJf+DPnIcLFGB6SgNDaEAGRGJCBwvhe+cO9+hdY2YxuvRaPbNe7Pv4H8UYrs6LQv/bi1T5JcyFaGqi4qpKVBzFT1QHXXRdd3ADLqmGsU8ROP9j2Dwy4FbRPd16MBkxRI8eURLkAnu65AQODt5ohdUwxrRBhqACpteLc7yjfS3jUS8og2MgembL0oOs6Kr8yagmgqgRLR4nh5CQCsJ8HixqJOKIXxkBn5a6pQdJoCRBlBqUSKdZrRG0mQizIq3X5y4/XofQPQ6ew8BI/01Xe8WZFNb8aGnAL1zsCuRTKbBMSEkdpzpPFaf6fkA+i2JQBKA2o0UiIxsEWjuzRAZ0dfpZCL5lFRIIewop53lGQAb1lprk4xZKxphukLhEX7tiv4NfJyjr/f3Zofr3Qs/MyKHQA44eIvvdQwCkhxwIo8TAGIfCzTw/Rs7YYEncyBfegqoPzoXSSDGhK2WKciyIg6NXuvBebUbaiCe3S//urMektFsAUpFNldk2rOl8EtcZvwGyFM4TUhnXs936p2RoGH+ELiZ73T2EIpxexmnE8kSTmerna642tub37zV745Om62jO19d190dEuOyw41LH1bfHTuGE5e3jMufJBN5ze10jeiJ0+nESUmESjv0XNPxtP9i3Rs6tBvHo1H0D33k/wDrNHHQ94Ln3QAAAABJRU5ErkJggg==" width="284" height="62" alt="" style="max-width:100%;height:auto"></figure>
+<p>To train the net, by correcting the weights to accommodate each pattern, the algorithm must compute the error gradient, or the error derivative of the weights, <b>dE/dw</b>, which represents the rate by which the error changes, with small changes in the weight connections strengths. To calculate that, it must first compute the error derivative of the output, <b>dE/do</b>, which represents the rate by which the error changes, with changes in the activation level of a cell.</p>
+<p>First the training input pattern is presented to the net, and the activation of each layer is calculated, layer by layer, all the way through to the output of the net. Once the output layer's activation has been determined, the error derivative of the output is obtained for each neuron, as the simple difference between the actual and desired outputs of each cell.</p>
+<p>To determine this value for a neuron in the hidden layer just behind the output layer, we start by identifying each connection from this hidden neuron to each of output neurons, and back propagate the previously determined values for each output neuron, scaled by the respective connection weight, to the hidden neuron, as a weighted sum of the output neurons error derivative (similar to the way we calculate activity, but in reverse direction, and using the error levels instead of the activation levels). This way we can compute dE/do for each of the hidden neurons. If there are still hidden layers behind this one, the process is restarted, this time back propagating the computed dE/do's of the hidden layer.</p>
+<p>You can get a more detailed explanation, and even a derivation of the back-prop rule, in the reference material. For now, let's just see in pragmatic terms, what the necessary math will be, to apply this algorithm.</p>
+<p>First we present the input pattern, and forward it through the net, computing each layer's activity from the input till the output layer.</p>
+<p>Next, we will determine an error signal <em>δ</em> (delta), for each of the output neurons. This delta for output neurons is obtained by calculating the difference between the actual, out(k), and desired, t(k), outputs of each output neuron, multiplied by the derivative of the activation function:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOgAAAAkAQMAAAC5TeT0AAAABlBMVEX///8AAABVwtN+AAABbUlEQVR42t3TPW7UQBjG8d+MB8cBFxsUKQEtYEUpUi4XiFxE9LTQwA24wc6ClDNQ5iiGFLQ5grtQhm6FliyFHQeOAFO97/z1jJ73Y/j/TglmU17xQTNE0bP8N93wdqAb0XNwMdGtcBXaIaIFuRlhDooiQBtEPYR8r82EKVpAoRtYQVfGchB0zCGGG+jbb532xcfkvPjUa+PodnuF4nWzabnOdn7tnl4QvWG5TsOz1zqa29vqpxpNLDKrSuhQel8M/YiXhzETt5PZ5fqPDrY/OsQ0Xayq+p7mVxlxzGKGJ1/PUZPKvQKxLBeWawZdGsq39d0h0aa3qjbWsEh6PWvkG71yNkMsE+ov8fNMO5PS05d1pbXz7gBF8aBjJ1zWB7qFsp7Py0e5wzGC3dHesbwYvD6WcQL54UhPgmaY0X4Qx7Vo7+qexbIho4rutM2kTakbVmI/iRzBTTXO/yhtW3rsJTgDe6P2bGrm0b/5x34D0bxQHjZ7fI8AAAAASUVORK5CYII=" width="232" height="36" alt="" style="max-width:100%;height:auto"></figure>
+<p>After determining the error signal for each of the output neurons, we can correct each of the connections reaching a particular output neuron, by an amount given by</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAAmAQMAAAA/XqEBAAAABlBMVEX///8AAABVwtN+AAAA7klEQVR42s2QMUoEQRBFX9c07YCLrIFgINJHmMADTGCweAdhbmBqOCAY7SHWi8iAF/AIBh5ggg0MdqsNqrtHDyBYScPjUV3/w7+ZAaD5AeTkE4B1Jf7S3m4hZtJWopnESlwm+9X5CNBc68QVCFNnlrYO7kB4fE9AmhnCjnuAEOy3JnSDewJxZSPMtjkdM0naIyOIlDt8m0OJe75hIM1hNb01Abwc8TLh8AdeCQcV0C8FaNcvo24VOdV+DmcAXPCwCbmYjdUiPYIAWP4IPRiRWMMX58NOThSH27wvVrLP4q6UtxRLa85SLNHIL+fv5huqZzHQJitNvQAAAABJRU5ErkJggg==" width="132" height="38" alt="" style="max-width:100%;height:auto"></figure>
+<p>where <em>η</em> (eta) is the learning coefficient, which will determine how fast the net will learn (we can't just raise this value, since for bigger values the algorithm tends to diverge), and O(j) is the activation through the particular connection. So we see that basically, each individual connection is updated proportionally to the activity at its start, and the error signal at the end.</p>
+<p>To calculate delta for the hidden layers, we will back propagate the output layer deltas, using the connection weights to each of the hidden layer's neurons.</p>
+<p>Considering the output layer k, for which we have computed the deltas for each cell, and a cell in hidden layer j just before the output layer:</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYoAAAEfAQMAAABlGxOjAAAABlBMVEX///8AAABVwtN+AAAG9UlEQVR42u1az4scRRT+qrpnt2Mmbh+C7CFuekUwCMIqgivE0Ks5eAziH7D5CxLBgwfB0lMOguDRS/JPCDnF9gd6STB4yiFqKUQWFOnFmO1Neqo8VHfPdHdVT71JdpGQPuzOdM/Xr6q+97736nUDT44nx+N8LLkvccf5I3TIAmNYGoSsEG4vyQNbruay5w8pK8j9RzSwFfoiX6BDrljPhhXkacJcMgO5SICczAAOXLNdU3bITgoAOG27dtq+jmO6W1aQ0slz/1g1kNR2zXoScUoemBZkCKv+57aL1pNY+8BYCfytrIEMAQPAwWxhzuwDwwgAh77rbyS9ZgYW2yiT9kAu3bd7IyOHGM/Icrg2BR8RvdBkivUhv09992h/YMeYZaorRf1pX1u807ZkF5frT8Hr3TtxnLPEBov3m/knM+fPrwDgSHCvDxHYrj9vzY5oXxivYbZ4Xa0H9sX0dABsV8SI/vyMygEITiQimypfDHBeCVoXUquSLreaW4ZAAfCw0vPWkQDN2hZfNUIQAaVHIKsc2GwZ55EtatNKGWqNbBm3WmGiPcG2QvEYQOGh91Pj3Kk9ctx8vdRbHERLliBKaiV/70Y8c6cUPAFQrg5p7Gev5ZaoTCxWdkUr3XUh2WBJUrSmaO5gFb8o6AaX5jNGWfvqv2MAdyehXVpCAFCa93P1ZFCUtPDPSrUxa2FwcxCyY7vk0mouAYS2YmlFUQRWAUCsHkE5qo2j8NwEaP8oSooVDQAnnLwUsCclS+WjhXF+Z0Vw5k+XmdDGcwowZJn1NLhyu8ZFdybva3ICBLK/kEm1XH3JGCMGRqpT97O8kmoOiac6kBdQAseZeNBy8NEpFFVc9LPYW+DAuu7MMYxr5Yfqefmz0AKXdUd4VQ4NnAM4/tFJL1B0vpwq4HbHJSaiq0UzBeRKgQ+73pRVWdfG/vPAbgTVCfDlBLi864B8DgDYA7TspIPdyEGu4WO946/xttv5q1O/ina1nAzEi1bNdGf3XBsDkDBqNlET0dlUuaKyTJu6V4KFdQx8woQTEomwFvyrWKoXiX2nnUISyLQJvhDBp5WnneHMObBJYgoYBUBDxRXkmzrm7DqW1zozyWa5uTlQDpvxCwAJu9EsLsu81LIA1rM6+4oBSNRk0L/x9dZ2XteC7lv/ETcuwtg4SczX5VcSt5UT00XQWVnt2bH/i3RDeDpN3heKJm3GAzJextNd3y0gCVtOxgc21ar6kxI3a0ysJy96ZzEtAOjsne8JfYfUhBan5srb3d8Mb/dyAKVWhBQcN7Wp98AKoCNmc49wlnQ/K2po6z+08aZsiOuYEhRespbmEcqeqxQqjdQUigIpLPXt8BHBWXkPc9nJqcPTV+0KntBEWaJzySiQlD7/pJMn/SERgcpqsfiEzGUrmOdZUZ0MPt+T1WAja7AhNiZzSdpNpP35c49uMFHM4s5/wiCNmJ3Mvbjc2pjyJ326wiH7dqNZOlb1+uZwqRPZrMMIOvNRz3t3cgDYuQuMSmT5XCtaVJLxl3HS3MfK2p6sxWw1B8r5i1xzOMmAxK/bk+dvG4XZBlJA9foSlrCUXxoe/cUsejMy910C89SnENH1Udbw6APhiN4dGTFz7PZs++WYt7aZ3KMdLo0C3PJ2/gxnwxQAFDdf50Pk8dFHKQA8EIS4rH57dqjV0g6yemFfhXu/b2syTOfPPaN+xmXmQxS9qaIXgAh66yZrDdFrxSTdCiG3dJIf6njhIBCzQOdK+FpRnZXzL0+DH3cgESgfK7qpfSQQelqRABDeAQqMC6/pGy4nQOFqpTnyJRNY8i6zDJdB5pnFplweSaDlMc/l5U1T5WROYj8B8FtMojKCpNY+2xnFLc2Pf6AUsgkAnI9E6m8lB4CfCxAgRdVU2aRuMJjjQfkAlwySGsiMsmImW4Qfn/K3YuLy6OoOuY6NSHKRA8C4AL2OpVgp6RBFh2g65OHfhyHsSUgDk3RITocUdEhJhyg6RD8UlQsQswD7AchcekNyOqSgQ0o6RNEh+jConOEyAJmYg2R/yqU/pKBDSjpE0SH6MKicchmAzOWBUtlwSYAUdEhJhyg6RB8GlRDAcknjJQNeXhYkiAQuTSRpYAkYENOmX3ANlCRIGShAUeZSIjRvEFHYj9xvELnYjwEtSHMRuQQgOfFdU2JUyhSAJEHygy7hpi9TxyQrJX1g6lAgeAJZoHVDZP+Q5pKZt6EO2IoE6QE5sIGY+FQN1xERR8XGCKuXjryP96uOvT9Ep9Agju0KdIZzpOnnwGYgSKXLZpVeCW2SVTL7Eb1S4v5d66azkNDdMq+ep3JK3qd2e/bSuhtJIOYl9RNxYCq5T392GVNjnsWnyM2u+DnywJ65v6ga8f9Fz+YxP/4D0GDDpvRHBHQAAAAASUVORK5CYII=" width="394" height="287" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 16.7.</b> Back-propagation of the deltas from the output layer k to a hidden cell in layer j.</figcaption></figure>
+<p>Then the delta value for the hidden cell, is computed as the sum of the weighted deltas back from the output layer, multiplied by the activation function derivative</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANYAAAA2CAMAAACMeZeeAAAAQlBMVEX///+2tqq2tlW2kqq2klWStqqStlWSkqqSklVtkqptklWSbaqSbVVtbaptbVVtbQBJbVVJbQBtSQBJSVVJSQAAAABpb1FyAAADX0lEQVR42u1ZbXezIAw1RYftM0Pdmv//Vx/lTUBQqO3ZqYd82M6QwL3kJkHXNNWqVatWrdrb7EFR+3RasOYA+CpaiCiQlfmwkQi9ES6ynUfm8MLwqU9rAvcoBTdbj70EWcaKkMHkgmLZPn9vvnBhROFxIPngQDwTP6FXL3Kap8/YrNtdFPmPuFCkMSTtJJ8O6RO0uOTVFcnWHLf5jbh/EuD9hctaYbwcEkoC8IQIB3+/PBGZnemhB9h+Agcq7h1e+EJwy7K3QlbCemhAgvZdAuhOiIYNXsXgIpLKnO30FnWYrd2bI3I5hdu5aH28ZW5OHHCTF/oFTlUUmYAP3DrI6bT6wm7jpwEaiAo8Akgs8089d5314MJN8prKu/9o3gFMuURKHwaTq0ZqXbLrI337A3ebWrdJW7dZVpPEeolHeQ+rMs48tCLKSx5XCE7ObOUgpKI1qnMmYkUyZKkGOqUQGuXoA70rl2G76wqjW2+MqYl8pUrFNVV/kf7pLUrq+yp8jihJluRZKEBX23ghKocwZVkIbtATwS+O2HRywdS9xjZhoktJsEQKIdgKIRXETP2LFaWQaZgosID78sdFg9Jb8FRXQDuzhNY1hVDDR3UBoZ8bWG3u04J4CQzBTXRb6Y08dcHQGsRI00uXjOD0pD83j5j95bpF1MACpr/9CtzgZPKyGsi6PSWciCaE9JR0LnYHyrpiiGjFko9+jEpBp0QrtCivwQYBLRwSi7Z6HvlhJpNxtEauEpqVXVCGtaDAphDX8hE4k2NTrWrVwPc1cRTKWkz0YbAtcaHF3DpC8exHXN5+sm7KsUk63fVeqMrh3EgV2ivptxbH14s5w2iKiOl4Oiskkw3Cuyqr8QBU13aJu3OBBmelZF5TnAz5Wr1FrERw6VxHSixIu8gppw5CkwxXPq3RzSXRZTjS5jgdYDW/CxNPPipg5d0PbmG5gJj0E7ToeLCoZwKLohjfoPdYra5APRVH6xCtrReIholsWoJ5rxoZkacEMTN+NLWOGeWMsdiVZMOZDqbWW1iFH6zYpiTKkdO7aUU3ELGvuviChYt68SFalPyCEBg/vvCfGo9/g4fms+3T8Vc7k33+/7T+qGdWWq/t1ScUIp0zXnROFdI5SyGdVIOnJLb3JlitWrVq77D/q+48q2YCZzYAAAAASUVORK5CYII=" width="214" height="54" alt="" style="max-width:100%;height:auto"></figure>
+<p>Finally, the weights reaching the particular hidden cell, are updated in a similar fashion to the output layer's weights, by multiplying the learning rate eta, and the input activation through the respective connection, by the error amount delta.</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAAmCAMAAAA8y39aAAAAOVBMVEX///+2tqq2tlW2kqq2klWStqqStlWSkqqSklVtkqptklWSbaptbaptbVVtbQBJbQBJSVVJSQAAAADJl1xLAAABuUlEQVR42u1W7ZLCIAwEOaV6hOq+/8Ne+CjSgl6qvXFupvlBsSbZZJNAldpll13+mZDzRFqobDcE1oyqCZBpG+gNc474UmgP2hB6COsgS+YEaYwi6DUUEtGWaa/g0IBLM8Ydx5DfsAeSZhmgPO6AHWxW6gVETilElvh/DNF2WgTI3M1OE1nAZQ7PSxiL0agR7RwhRvWd9sHoGEtvfatZSeFMOVBAuka8WGk37x2bImkbytbvY9HTUJJ02BNj6UEwaf/VU+glnTGVuvDDHIKS9kLkA3yaZB+82Aw21HX2qYGW0Dk5g1scR4amGN/VCKHPCSbEXg4S1AM24hIeDstkYGptDu0QqSGnxHwX+1xU9uJbvpu+J5r1go56vFAfpdNmFd+Td4JpYmv5xmmuEVdMhKH0wpOxPic6qUDqxHBxgPshh/qaqXyEfZ5v+VVW8Z0bSs/aO+TLXeCb49XXHPrp3pmqEtz+crwfQYXv0FF8U9/0Iq77UbbirhAQPlGW2tKcdGdyH/9+iizTxoPrCi8iy5M28BJk9Sd807bQcr6F0Fg3N299v6A7iK8Zv4W80hYfMlb4mPEuu7wrPwD7GXSHfT7PAAAAAElFTkSuQmCC" width="122" height="38" alt="" style="max-width:100%;height:auto"></figure>
+<p>For any additional hidden layers, just keep back propagating delta back, using the same method.</p>
+<p>This provides the weight correction to contemplate a given training pattern. The same process must be performed for each of the training pairs. This will complete an iteration, or as it's commonly referred, an epoch. But this one iteration brought the net just slightly closer to the solution (proportionally to eta, which usually is less than one). Many iterations are required, to get the net's output really close to the desired output.</p>
+<p>In the simple XOR problem, all we need is a binary value on the output. Since the logistic function crosses the y-axis at 0.5, we can just consider that the output is a "1", whenever the activation level for the output neuron exceeds 0.5, so we can settle for a solution within say 40% of the desired output (we settle for a relative high error), which may take fewer iterations. If we were to use the actual value of the output neuron, in the range 0 to 1, we may need to get the solution much closer to the desired value, until, say, within 10% of the target, thus requiring many more iterations to succeed.</p>
+</div></section>
+<section id="exclusive-or"><div class="w"><h2>Testing the Back-Prop Algorithm with the XOR Problem</h2>
+<p>In this section, we'll be constructing a soundless instrument, which will merely help us consolidate our knowledge of the back-prop algorithm. We will be implementing a solution for the xor problem, using simply i-code and print instructions to display the net's output.</p>
+<p>Let's first consider the topology of the net we'll be needing. It will have two inputs, and a single output. The hidden layer size will be two cells, which is enough for solving this particular problem (so I've heard :)):</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdkAAADdAQMAAADNb5rjAAAABlBMVEX///8AAABVwtN+AAAH/klEQVR42u1avY/cxhX/vSG1R8mL81i4Ym0IEi2ouMLFugkuQQCP7cblpUt5tmEgpasgMJJozhACBXCRNt0F+QdSBUqAOCMrgIJUKlKoUMFCSFTIwtoQrI2O5KQguRzucD72NnDhaJrjx/32vZl5H7/3OMCL8WL8nw3SW4AvYxH8H2Zcq8+Mm3dwaRNwQqbWOZ5tAq6wNMASlQyCtdZalwCAq+nwR1UQfExElAEAPjWe7wHhFTMXLM366wzA/U3AGw8TnL0C0S1SDqDcBLy4iuPuWgCoN1L7c1zvdwoIGqixOyhOtpjzXw0bAQAtv63Vth6rMHj6v5YcDX7a33z2O9Fd76oItDQ3LO1N+03VmFm82sauz+PUnvV3SzMoRYELINFrY4GjCMkpkAMVrT3Ottoq+kICfKM5D4SzoEM7jWR6mAaDrxO8My9RqeCCze+NPNc/eh3Ax2eSXOJVAPmDMNhthc+C4Mw9s0oCU/d7BvxErD1LtD7twhow5z7JHEi0NnILESVt/L0F3IP0gHOgIrJMZe8jAE8AlotNVjsFNPDwTyRxKrHMw1tVWl6RA9AF8LYMgo3cwpuQrQjAH6KMxMwtOwVU+64EHe/2KSw855x+g6INSs+gWUKe6H64lluEYRaVQrnQdSh6ij5PzRonnwPAPOUUVrswEjXwGG0geVAuNvEqQt0svmh9g8LgRf+oArREIjvfCIOXvYFNJXSB8910WBhsmNhVAXyOh83NLZxzil4xwLQ3sPeVQZknuPLqnWiOkEOZ7k/SmQJ6tXVvYIPQoYsIsHPccpJQQ3I3L8GGoh/HGInq+Vtq2oWOARcrCsZumrOp1CZhqE6WAzf6OCLb8s7AaDlQO4prZf2fITiJULt0kQKnb0SRuCKaYeSW2i7u0CGmmer2cyTGP/GD53xlYgLAhS8G0zyVXqZ/bzp4//Uv1n3DN3YPZBuzqI+pwUm3ai/zblFHwY8BYMfFrCa/7ZYqHXudAMDPEuWrq9z0QgGUVQ4j33mNp5cyN+ucN+ylu72itdZatpI1y7NJ6QY/AC4YafgrIiJaqV0Wy8L0LZtTpcDp+Jzrpb92rCS4XaW14HLRxZvc5Ru5zf6Z2QGQZqZdD6HCdq/YuuoJSXszmWnmqq19R8bp8XoBMwRfQOHOxaO+sQLv/+MNLDzT+DN8jQABcIdpr2w+HQRayUzwMgSuXXOWQBlbUDm2inujuvaAa+DsxbcOV70esIRw9/Xum969I+05k5O58HNHK7eaAq8IC+yr4CaDkDY7scAFedBLU8jc3qqFx8mmAHBda621ypvanLlbRWPjmIiIRDFmJEsPbma0IETDl4bg0medpDKDHx1ZetbcHfjp19/jj5rL5+O27TEw+tcqCj0C6LYl2dN7W5R8ZUMFB0stydptnXhoaqXf/cQCk3efTPQf7TmTinWoGyMLVviMU6xrNgQzX3uXTqJbWnb/gt3Z8xpz5rPP6rJOvQHQ3Q2qAYIXzL0hcPCSyXWwxzr1GueoLLBw2+dL0o7qa3N2t3evKVszg/UCJN0hkBc2bTBYr9e0SSzswNzWD08m/yyApHbSwMlf0ueYVAN7EK3kVQ/HWfm99Y2dFU3W67PO/RvXJfa7u5e11loPWC+4Oz+r4xHWOwDnTuEE5ebbO6/x5FPkTkIzGW3f9qyX/uaxzou458nPZVGWEM74meGRG1wv/fZ50vUuXDXsOwQXcU2Q7PpphXBbJ41Xsmz9ejR+7pm8YExtYqmTiB1hOvVKJpE6U3Qe6JMf3L3LXdVNAsz8vFK4K7opMJsdMI/awk0hU+DpbJoGZDuKjiPgZZUy71YJR36nHPhK+LMmYaz6XQnI2HhxO8zslpm89BwA0kp71HZa5zXXRxVmXRaOvg/3glNH/CRhyI/oDY1x5Z/fjehKZY4fHfF0ZoGtGLnvBK/byIiJRdErMb5jFFXdONQ6FyOYBu3ycD9r8LWfHHPM4r72D42+XoXsiDmzIf/8ftL8TUQMOB22iG7og2YpEjYPg7NBiZOItnm35wk/zL32TTPnvaduHs3ssrvsvhzJJmTf5GFwPqCY++3KJbLOItQWA5bJ0XwxOg/w/KyfzdNA5T5fK7tX/aUlgEMgf1ce5H7JNPBBks3KUQ7cPlZT4VKroSqsNksc0i25l4AuoS6dZc4XAPwysNqJ1v2BAVzR+ut22a8BuvSBj4Bq4Fi3ifjAckTqAifStUNakgg0WXwfpM7JZhezsxgJa1PGnm/OTpbdyP/Vjw/h+DqoRoyQ46cAhPKr5/TnWZ/iPODxgptJI2SXm3pVDeBiRD+ssA9mFEnMCYsUeH1uH8zgUV9OGNjJGN2cTOPaeG85kmbMmTiHeX4gJ1ENxNF1+YEsosAjcXl5eiNEJIZnKyapYeX/+Xtk37MVsM7HWQyYbnZdrujOkPHzLecjIzWUAFKSYbBu1S25HTnje73GCYwa+P0bhLPkouTLi8BlzTaR/PZNaj5xn39PAxSx3HIlP9mdsWsCADIOGXPmyfz1elE3MSNdQG0I7vPK89h9vq611stBAY6q2fvDIJiIiNLhbtUS9xHR3x9d0V2B0teid1QZzdmPeYEEmGz4EYSao3xzoFLBwLs2Ln34bwUAqgB+SMWGPtYukVIGZY5WO++JUcWiTuPZhYza5uAkMWw64X7cmRA/M7hk4GdWO93ysCj/Nk6aBpv/G4PFFvpssVXYeXOxxVLwbRaM48X4To3/Av+IJmBWRAdrAAAAAElFTkSuQmCC" width="473" height="221" alt="" style="max-width:100%;height:auto"><figcaption><b>Figure 16.8.</b> The network for the exclusive-or problem.</figcaption></figure>
+<p>The picture also shows the variables we'll be needing to store values:</p>
+<table><tbody><tr><td>i [1], i [2]</td><td>The input pattern area</td></tr><tr><td>o [1]</td><td>The target pattern area</td></tr><tr><td>a [1][1], a [1][2]</td><td>Activation values for hidden layer</td></tr><tr><td>a [2][1]</td><td>Activation values for output layer</td></tr><tr><td>w [1][1][1], w [1][1][2], w [1][2][1],w [1][2][2]</td><td>Weight values for the input connections of hidden layer</td></tr><tr><td>w [2][1][1], w [2][2][1]</td><td>Weight values for input connections of output layer</td></tr><tr><td>d [1][1], d [1][2]</td><td>Delta for hidden layer</td></tr><tr><td>d [2][1]</td><td>Delta for output layer</td></tr></tbody></table>
+<p>Since this is a very small network, and to make things clear, I will use single variables for each of these values, instead of some zak-space array. The nomenclature used for the variable names, will consist of the variable letter (A, W or D), followed by a number identifying the respective layer, followed by an underscore, followed by the indexes that identify each value within the layer.</p>
+<p>Examples:</p>
+<table><tbody><tr><td><code>i_a1_2</code></td><td>the activation value of cell 2 in layer 1 (the hidden layer)</td></tr><tr><td><code>i_w2_21</code></td><td>the connection weight between cell 2 in layer 1 (the hidden layer) and cell 1 in layer 2 (the output layer)</td></tr><tr><td><code>i_i2</code></td><td>input value number 2</td></tr><tr><td><code>i_o1</code></td><td>the output (target) value</td></tr></tbody></table>
+<p>Let's inspect the code then. First the usual sr/kr definition (not relevant in this case since all is done is i-time processing)</p>
+<pre>sr = 44100
+kr = 441
+ksmps = 100</pre>
+<p>Next, the start of the instrument definition, where some parameters are defined.</p>
+<p>The learning rate eta, which will determine the scaling factor by which weights are updated. Let's keep it low for now, but you may increase this value later (up to 1, and even 2 or 3), to see how the algorithm behaves (you won't be able to increase it much, before the algorithm starts diverging...).</p>
+<pre>ieta = .25 ;training coefficient</pre>
+<p>The number of patterns to be trained (since we'll be training a xor table, this corresponds to the four possible combinations of the two binary inputs)</p>
+<pre>inump = 4 ;number of patterns</pre>
+<p>for the exclusive-OR table:</p>
+<table><thead><tr><th>I1</th><th>I2</th><th>O1</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0 xor 0 = 0</td></tr><tr><td>0</td><td>1</td><td>0 xor 1 = 1</td></tr><tr><td>1</td><td>0</td><td>1 xor 0 = 1</td></tr><tr><td>1</td><td>1</td><td>1 xor 1 = 0</td></tr></tbody></table>
+<p>And also the maximum number of iterations (in case the net diverges, this is a maximum value of epochs; if at this point the net hasn't found a solution, you might as well give up) :</p>
+<pre>imaxit = 50000 ;maximum number of iterations</pre>
+<p>This value is way overestimated. This particular implementation reaches the solution at 2490 iterations, within a 40% range. It's certainly not like we're making things hard for it... Maybe 10,000 iterations would be an ideal number, but sadly many solutions (when there are solutions) go past that.</p>
+<p>Next the whole bunch of variables is initialized with zero (which wasn't really necessary, except for the weights which need be initialized, but serves as presentation for the nomenclature).</p>
+<p>Just be sure to notice the weight array initialization. It seems best to initialize the weights with random values, which is what's being done here, with a value in the range 0 to 1 (1/100 to 100/100 to be precise).</p>
+<pre>;the activation array
+i_a1_1 = 0
+i_a1_2 = 0
+i_a2_1 = 0</pre>
+<pre>;the delta array
+i_d1_1 = 0
+i_d1_2 = 0
+i_d2_1 = 0</pre>
+<pre>;the weight array
+i_w1_11 = (rnd(99)+1)/100
+i_w1_12 = (rnd(99)+1)/100
+i_w1_21 = (rnd(99)+1)/100
+i_w1_22 = (rnd(99)+1)/100
+i_w2_11 = (rnd(99)+1)/100
+i_w2_21 = (rnd(99)+1)/100</pre>
+<pre>;the input array
+i_i1 = 0
+i_i2 = 0</pre>
+<pre>;the output array
+i_o1 = 0</pre>
+<p>Now we'll start the iteration loop. The variable iter holds the present iteration number, and the loop restarts at the newitr: label.</p>
+<pre>;iteration loop
+iter = 0
+newitr:</pre>
+<p>This next variable ihit is used to determine if the solution has been reached. I start it with 1 in each iteration (in boolean style, a value of 'true'), and after each pattern training I turn it to 0 if the pattern is not correctly recognized. If I manage to still arrive with the value of 1 to the end of an iteration, it means all patterns were successfully recognized, and the net already found a solution.</p>
+<pre>ihit = 1</pre>
+<p>Inside the iteration loop, we have the pattern loop, which will, one by one, present each pattern pair to the net (all four of them for each epoch) and update the weights. Again a restart label newpat: is used for the looping:</p>
+<pre>ipat = 0
+newpat:</pre>
+<p>For the actual training, we must start by loading the input/output variables with the pattern corresponding to the current pattern number. This is straight forward with the following code:</p>
+<pre>;load input/output patterns
+if (ipat&gt;0) igoto skp0
+i_i1 = 0
+i_i2 = 0
+i_o1 = 0
+igoto skp3
+skp0:
+if (ipat&gt;1) igoto skp1
+i_i1 = 0
+i_i2 = 1
+i_o1 = 1
+igoto skp3
+skp1:
+if (ipat&gt;2) igoto skp2
+i_i1 = 1
+i_i2 = 0
+i_o1 = 1
+igoto skp3
+skp2:
+if (ipat&gt;3) igoto skp3
+i_i1 = 1
+i_i2 = 1
+i_o1 = 0
+skp3:</pre>
+<p>Then the output of the net is calculated, layer by layer, from the input to the output (the temporary variable inet). For each cell, we first multiply each weight by the stimulus through that particular weight and add the combined result. Then, the activation amount is updated using the formula for the logistic function:</p>
+<pre>;activation of neuron 1 from layer 1
+inet = i_i1*i_w1_11+i_i2*i_w1_21
+i_a1_1 = 1/(1+exp(-inet))</pre>
+<pre>;activation of neuron 2 from layer 1
+inet = i_i1*i_w1_12+i_i2*i_w1_22
+i_a1_2 = 1/(1+exp(-inet))</pre>
+<p>Once all neurons in the first layer have been computed, proceed with next layer:</p>
+<pre>;activation of neuron 1 from layer 2
+inet = i_a1_1*i_w2_11+i_a1_2*i_w2_21
+i_a2_1 = 1/(1+exp(-inet))</pre>
+<p>At this point, we have our output neuron (i_a2_1) firing the output of the net, for the pattern that is being trained (i_i1 and i_i2). What we want to do is display the result, so that we can see the net evolving, during the instrument's execution. This is done simply with a print instruction (notice the variable itimes, the number of iterations to go by before printing, since we don't need to see the results at every single iteration):</p>
+<pre>;print output of the net
+itimes = 100; every 100 times
+if (frac(iter/itimes)!=0) igoto prskp
+print iter, ipat, i_i1, i_i2, i_a2_1
+prskp:</pre>
+<p>And we must check if the net has found the solution. The irange variable holds the error percentage that we'll be allowing. Since we're dealing with binary patterns, we may find that a value above .6 is already a sufficient approximation to 1, a goal which won't demand as many iterations, as to get within, say, 10% of the result. You may later try smaller values for irange, to realize for yourself the number of required iterations.</p>
+<p>If the distance between the actual and desired output is less than the maximum error percentage, then it means the pattern was successfully recognized. Otherwise zero ihit, so that the program knows training isn't over yet.</p>
+<pre>;check if output within range
+irange = .4
+idst = abs(i_a2_1-i_o1)
+if (idst&lt;irange) igoto yes
+ihit = 0; no
+yes:</pre>
+<p>If this was the last pattern, and the ihit value is still 1 (meaning all patterns were within the specified range from the target), then we can stop training, since we already found a solution</p>
+<pre>if (ipat&lt;3) igoto sk1
+if (ihit==1) igoto done
+sk1:</pre>
+<p>Otherwise, let's correct the weights using the back-propagation rule:</p>
+<p>First let's find delta for the output layer. This will consist of the difference between the actual and desired outputs, multiplied by the derivative of the activation function, out*(1-out), where out is the activation level of the neuron.</p>
+<pre>;find delta for output layer
+i_d2_1 = (i_o1-i_a2_1)*(i_a2_1*(1-i_a2_1))</pre>
+<p>Then, let's backpropagate this delta to the hidden layer. The back propagated amount is stored in ibp, and as you see it consists of the found delta for the output layer, times the respective connection weights to each cell in the hidden layer. This backpropagated value, is then multiplied by the activation function derivative, as before:</p>
+<pre>;delta for cell 1
+ibp = i_d2_1*i_w2_11
+i_d1_1 = ibp*(i_a1_1*(1-i_a1_1))</pre>
+<pre>;delta for cell 2
+ibp = i_d2_1*i_w2_21
+i_d1_2 = ibp*(i_a1_2*(1-i_a1_2))</pre>
+<p>We're finally able to correct all the connection weights, based on the just found deltas. For each connection, the change in weight value equals the connection's input activation (activation level of the cell on the input of the connection), times the delta value for the cell on the output of the connection, times the learning rate eta.</p>
+<p>Here's the code for the four connections of the hidden layer, plus the two connections of the output layer:</p>
+<pre>;layer 1 connections
+i_w1_11 = i_w1_11+ieta*i_d1_1*i_i1
+i_w1_12 = i_w1_12+ieta*i_d1_2*i_i1
+i_w1_21 = i_w1_21+ieta*i_d1_1*i_i2
+i_w1_22 = i_w1_22+ieta*i_d1_2*i_i2</pre>
+<pre>;layer 2 connections
+i_w2_11 = i_w2_11+ieta*i_d2_1*i_a1_1
+i_w2_21 = i_w2_21+ieta*i_d2_1*i_a1_2</pre>
+<p>At this point, we've trained one pattern, and should proceed with the next one. That's what's done by</p>
+<pre>ipat = ipat+1
+if (ipat&lt;inump) igoto newpat</pre>
+<p>After all four patterns have been used, it looks like we ended an iteration cycle. So let's just increment the iteration counter, and loop to the next epoch (unless the maximum number of iterations was reached, which means the net diverged)</p>
+<pre>iter = iter+1
+if (iter&lt;imaxit) igoto newitr</pre>
+<p>If eventually the net manages to successfully recognize all four patterns during an iteration, this is where program control will be transferred to:</p>
+<pre>done:</pre>
+<p>All we have to do now, is print the number of iterations, and the result solution. This solution will consist simply of the weight values, that you can use to check for ourselves, they in fact solve the problem</p>
+<pre>;print down results
+print iter
+print i_w1_11
+print i_w1_12
+print i_w1_21
+print i_w1_22
+print i_w2_11
+print i_w2_21</pre>
+<p>And that's all (no sound on this one, sorry :))</p>
+
+<p>Here is the complete instrument.</p>
+<div class="run" data-t="1603"></div><p class="cap"><b>Figure 16.11.</b> The net learns the exclusive-or. The original was silent. Here each of the four patterns is a tone, whose pitch and brightness follow the output of the net through 11,384 epochs. All four start together at 0.5. Two of them end near 220 Hz for 0, and two near 440 Hz for 1.</p><div class="mod"><h4>Csound today</h4><p>The allowed error is 0.2 here in place of 0.4, so that the result is clear. With 0.4 and this first set of random weights, the net needs 3838 epochs. With a training coefficient of 0.5 it gets stuck and never finds the solution. Try it: change p4 of the first note.</p></div>
+</div></section>
+<section id="rprop"><div class="w"><h2>Resilient Back-Propagation</h2>
+<p>To overcome the limitations of the classical gradient descent technique, many variations on the back-prop algorithm have been proposed. Some of the most well known are Quickprop, SuperSAB and RProp. All these methods present a reduction on the number of iterations needed to complete the task, as opposed to plain back-propagation, and manage to succeed in tasks where plain backprop fails. The most effective approaches use adaptive techniques, to correct the algorithm as the training proceeds. While backprop was originally a non-evolving gradient descent technique, where all customizing was decided at the beginning and then left unchanged during the training, this made it rather stiff when dealing with situations that required a more refined treatment. Consequently, adaptive methods that dynamically corrected the learning parameters (for instance the learning rate, the neurons activation thresholds, or the error derivative size, among others), started to emerge. One of my favorites is RProp, due to its simplicity, and powerful results.</p>
+<p>As you recall, backpropagation tries to minimize the error gradient, by correcting the network weights, over consecutive iterations. At each iteration, the weight correction leaps the gradient to another value, which might close down to a minimum that solves the problem, but can also leap over the minimum, if the leap size is too big (due to the size of the error derivative being too big), and miss the solution.</p>
+<p>To solve this problem, Martin Riedmiller proposed an adaptive method, where at each iteration, only the gradient sign is taken into account to determine the direction in which the network should evolve. Furthermore, each individual weight change amount is determined dynamically, and changes as a result of the learning process. Notice that the weight change amount, is independent of the gradient value, which is only used to calculate the direction of change for that weight.</p>
+<p>I won't discuss the intricacies of the algorithm here (it's rather simple, and you can get a describing paper from Riedmiller himself through the links section), but in words, what's being done is this: at each iteration, after all patterns have been presented to the net, and the error gradient for each weight has been computed, we compare each weight's gradient, with the preceding (from the previous iteration) gradient. If the derivative has changed its sign, then this means the minimum was leaped over, due to a too big step, so we must go back to the last iteration and try again with a smaller step. If on the contrary, the derivative has not changed its sign, then this means the algorithm is going down the hill, and the weight change amount should be increased, to speed up convergence.</p>
+<h3>Computing the Gradient</h3>
+<p>Now, we'll be focusing on the gradient calculation code. In the backprop section we used a <em>delta</em> variable, since we didn't need separate <em><b>dE/do</b></em> and <em><b>dE/dw</b></em> values. For RProp we'll be needing the <em><b>dE/dw</b></em> values, which in turn need <em><b>dE/do</b></em> to be calculated, so we must compute them separately into their own arrays that you'll see below. We will also need another array for each weight's current increment value, as well as another for each weight's previous gradient value.</p>
+<p>From now on we'll be considering a network with a single hidden layer. This may seem restrictive, but I think it's a reasonable compromise, between network performance and processing time. Besides, most conventional functions do not need any extra hidden layers, so we'll be prepared for most problems.</p>
+<p>Let's use the formulas for the calculation of the partial error derivatives, to write the gradient determination code (using informal C style). We'll focus on the procedure for a single pattern, not forgetting this process must be repeated for all patterns in an epoch.</p>
+<p><em><b>Constants:</b></em></p>
+<p>These determine the network topology,</p>
+<table><tbody><tr><td>INSIZE</td><td>number of input cells</td></tr><tr><td>HIDSIZE</td><td>number of hidden cells</td></tr><tr><td>OUTSIZE</td><td>number of output cells</td></tr></tbody></table>
+<p><em><b>Arrays:</b></em></p>
+<p>These are the array variables we'll be needing to store the network values,</p>
+<table><tbody><tr><td>a[L][I]</td><td>activation of cell I in layer L</td></tr><tr><td>w[L][I][J]</td><td>weight of connection between cell I in layer L-1 (preceding layer) to cell J in layer L</td></tr><tr><td>dedo[L][I]</td><td>dE/do for cell I in layer L</td></tr><tr><td>dedw[L][I][J]</td><td>dE/dw for weight of connection between cell I in layer L-1 to cell J in layer L</td></tr><tr><td>input[I]</td><td>value number I of input pattern</td></tr><tr><td>target[I]</td><td>value number I of target pattern</td></tr></tbody></table>
+<p>For simplicity, in this code skeleton, the layer index will be 'HID' when referring to the hidden layer, and 'OUT' when referring to the output layer. Since we'll be using the zak system later on, and also for clarity, all array values will be placed in local variables prior to computing result values.</p>
+<p>One final remark, since the activation function is considered sigmoid, all the <em>f'(net)</em> terms will resolve to <em>out(1-out)</em>.</p>
+<p><em><b>Compute Gradient for output layer</b></em></p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKsAAAA7AQMAAAA+QOgZAAAABlBMVEX///8AAABVwtN+AAABS0lEQVR42s2UPU7DQBBG387GNoIIU7pC7mgj0VBEYsUJOALiBHAB2PQpKDkNGCFxCyRTUiCSLgXxUtjexMocIG529fTpm78dw/58tgrVDhRG5T0KNtcLTb2qRfV+ulUgR/LzqaiLSaOFpP7QcHGCqjaVit1a9xYNf1/Z7l52pwHI8z5B12s9wnLZmzjfXQY5GHx02wonpr8NKpGsApjCybZ69OcAzuCgR5crSNtE36Ho1W9R0LYimtjgLeRNB/IQQqgB0hTAZlAMvFML2DTd4FZtADuWTUiAdTYDmrmwGkz7WGpgkVSTYU/EAySxw10/23pSHMI04thPBzxEXCYO4HAGQhJxHRxAeIyT2x3xReY1PE9qBZuXsWrSFBqWmVOXQW40b0Z8ec3bvCom5vlcLWhxau7U9TZOe/ZbL3iI1SXBlMoWg/mt9+AH9g/jFENEwCzRIQAAAABJRU5ErkJggg==" width="171" height="59" alt="" style="max-width:100%;height:auto"></figure><figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANYAAAA9AQMAAADrrgUsAAAABlBMVEX///8AAABVwtN+AAACEElEQVR42tWVv24TQRDGf7t3PttgkYVYiSFIWIKGCidVCku5BEqEKCmNEIKSB0Bk00QguUTUeQBegCYyiEgUKSLRUR2iSccZ8ecSObcUu+fovAclEtPsaD99M9/MzezBf2P9KxkAc/W8DEjY+NoFQD19XsZCqOWWJ+J1L6Zo3bXOzbYXc5UUgHNMPN5eYwTA8kZvNp/YXbTujUfX1ayW/Mjy2Pw0m09uOXcQ42mh4/zIx0J2bC0celiOC6bLUgjgVeveDkD0ZeGQ+kmYA8LBY2N19jdTaPYaNkbFR1nqKRAQ25gluwopAkhtDWWLQYKq4CVDPp4ZXhxlC2OP9xi90vylaczrAhNOKyTcmgD0pvmMOG1m4/wIGPhaNHy7tG2Ll3PGGGOANWNMRgL6BcA7CMcCQORv46JPyXeCE9BV+UDnEAhv5jT3t98sSdR+VV8QDwVJ93Xk3UMXkLrrs5aLTsZIJP3iPgV+QOY6LoFnRbgM6EMI1NYhRFIrsDbwHiaAWZumn45xeaolq+q260e/hF0D9p7s24lrPyhhPaTY/WCVBdmghB0gyT+7RMXKnM613HJiIq9JBPLyAQCts3VvV6bSlfGwfKLsIGZRZwbLX2ZJBHB8Z5jOJkyVlgDBKFUVC7KS2HPR2z84qtvSmj993rw7O/5bgKp+ICWAdAN4oQIzDjuuIHf/HFP8BSP+dz+A3+tXfUoAgTMjAAAAAElFTkSuQmCC" width="214" height="61" alt="" style="max-width:100%;height:auto"></figure><pre>for(k=0; k&lt;OUTSIZE; ++k) {
+    tk = target[k]
+    ok = a[OUT][k]
+    dedo[OUT][k] = -(tk-ok)
+    for(j=0; j&lt;HIDSIZE; ++j) {
+        dedok = dedo[OUT][k]
+        outk = a[OUT][k]
+        oj = a[HID][j]
+        dedw[OUT][j][k] += dedok*(outk*(1-outk))*oj
+    }
+}</pre>
+<p><em><b>Compute Gradient for hidden layer</b></em></p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOsAAAA9AQMAAAB2owykAAAABlBMVEX///8AAABVwtN+AAACRElEQVR42tWVMYsTQRTHf292L1khXFavWUGOPRVLidgEOXS4wjqlYJPK+krL8awUiwObKyziZ7ARhGM9FCws/AJC1CsUm5xYJBJnLHZns8mu14pTZGby2/97k/+8t4H/d7QfOr/cvjVZgYro5hu/2fmoV3CIjLb8Zm0+qUffeuxXkoxqwdtYv+kzromT54lfvj1raurkyEvk8Co1TFaq7Y+6upeW6wc0qIPFrteAzc/SBKcbckdA2zmwmFr46+sJEJgAOfhkYBcN5B8ovl8bA1aDu7sJXMrJikFjKX78CwFi4mW8W+AgUEBM5I+Wj3ducYmQEi6rLxRzdy/s9renhNGVKl4v5pbqqDvvh7T698rgXcusNJ5QZ8DxvKoOCkdadNrnD4a0OsfVo/maiMBdPBiCGEB1nXNTAINzzmUWouk+ICGgTkQk6loEREQ0YNFkQOCDn6hFljyDwUatSm5vQ4dfnf6jibbzyYxlkR+tQdyPGPcq1xKXswIYRXCucvtpXgpBjABkMWyAYttjggzcAGeKaDEodnKshTAFGUIGsp+C0ijWyqqTAfzWkAEfMnAa8lSIc6xWSAqK/qYvi8As9a+koHiyYQpXzrx+tqTWEMphD2Am0Pn8qkqdAYUdll98qfeY2lt0etLUgkf5QQzYuI7D3E0H6Hkd26BUj5NsFdunt3Njdvl2o1fv0Mn9XK3pBplpun0fHF7WT07lQF8bcOkwpA04f2T0t1f2oldlsIICQJUvVZlOTlM3ec7l03H0j/6m/gCIEIuPhyEY/AAAAABJRU5ErkJggg==" width="235" height="61" alt="" style="max-width:100%;height:auto"></figure><figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM8AAAA9AQMAAAAwFa8OAAAABlBMVEX///8AAABVwtN+AAAB90lEQVR42tWUL28UQRiHn3d22a7YcCMqNhgu1NRxdRWXdINoEIjikBeQGPgEHdIERUJJEEhCgq+khswJ6Il+iG3A4I4EsYHrDmJ377ozPYlgzE7m2ff9vf9m4D9Y88MSQEpne+cxkp5eACj9/KCHFLJZNVbbc+uhuhIAFnMVaH3fAUBmj30SbW4BkGzv+yjJDgHI8hpPi+pbm8RXHyVxs8tSAismzVZsgHRtABhehlrSaikf/X6oDMCvDxFQUgDoJq8zB8DG6xpkCwOQhl2IngigiUOURArQqDZ4r0swREKr2yoe7I4rREofZSpTj84nyFHeOdyrWlYTFxaIllrTVbTyIgOSIAwN7s67CWhQA+ecK2HDOefMAtLqGFgMiX8KwN5pKgA51BQWqLq0p1crkxJfMtJe8COS/OmbEySzYTUgOdC5+jM13vGw+TdVYPpWCbjlXCjG7fEAqN/jDJDGgOJel62ByIJtghQDR52M7RVFDKvWFD0Eil39AICb0crsuPl8eXYOwM7+aIksgJLPs6ZXd1+uHBbt1bto6/gqGC91a9Y4+TQKBlu1Va8KH3XTKMx9h3HezNV05F+i+m1V3gf4+MMO/cdGN50ZD655ieTkaqa9C+u6ITYBWrPU6g72at8iMeut1iNn1upJq3HjGodFV8V/u/4Cm+F4CqgCtPYAAAAASUVORK5CYII=" width="207" height="61" alt="" style="max-width:100%;height:auto"></figure><pre>for(i=0; i&lt;INSIZE; i++) {
+    for(j=0; j&lt;HIDSIZE; j++) {
+        bp = 0
+        for(k=0; k&lt;OUTSIZE; ++k) {
+            dedok = dedo[OUT][k]
+            wjk = w[OUT][j][k]
+            outk = a[OUT][k]
+            bp += dedok*(outk*(1-outk))*wjk
+        }
+        dedo[HID][j] = bp
+        outj = a[HID][j]
+        oi = input[i]
+        dedoj = dedo[HID][j]
+        dedw[HID][i][j] += dedoj*(outj*(1-outj))*oi
+    }
+}</pre>
+<p>So, after this is done, the accumulated error gradient for this last pattern, is placed in the <em>dedw</em> array. We are now ready to transport this algorithm to Csound language, and apply the RProp weight correction scheme. That's what we'll do in the next section.</p>
+</div></section>
+<section id="encoder"><div class="w"><h2>Testing RProp with a Tight-encoder</h2>
+<p>A tight-encoder is a network that has the same input and output size, and a single (smaller) hidden layer to provide the coding. We train the net with the same pattern present at both the input and the output, so the net learns auto-associations of the given patterns. These will consist of binary strings, each with a single 1 and remaining zeros (first pattern is 10000, second is 01000, third is 00100, etc). We will use a network of size 10, so we'll be training ten of these patterns. Riedmiller describes his results with a 10-5-10 network (ten input cells, five hidden cells, ten output cells), but I could only get it to converge with 6 hidden neurons, so we'll use a 10-6-10 network. The initialization of the weights plays a big role, and the rnd() function is perhaps not random enough (a random generator with a seed value, would allow us to test several start weights, and then maybe we can - on average - reach the described results).</p>
+<p>This network will encode the 10 patterns using the values of its weights. Since the number of weights does not grow, this gives a way of performing data compression, which is the more effective, the fewer hidden neurons are used. Riedmiller describes 12-2-12 encoders, converging within an average 322 epochs (iterations) using RProp, where plain backprop didn't find a solution at all. You can try it with this instrument, although I admit I haven't been able to recreate exactly the published results.</p>
+<p>An interesting (and conclusive) exercise, is to compare this much more complicated problem and the speed of convergence using RProp, with our back-prop testing of the (much simpler) XOR problem. Backprop went way past 2,000 iterations, while with RProp, the average needed iterations lies well below a hundred, and if a solution doesn't appear in the, say, 500 first epochs, you might as well give up. It's this robustness of RProp, that leads me to think it can be used, in the highly demanding world of sound synthesis and processing.</p>
+<h3>The Training Code</h3>
+<p>The training process consists of two main steps:</p>
+<ul><li>a <b>forward pass</b>, where the input pattern is presented to the net, and the response from that pattern is forwarded through all layers until the output (in our example, through the hidden and then through the output layer)</li><li>a <b>backward pass</b>, where the error for each connection is determined, starting from the output layer, where the difference between the actual (from the forward pass) and the desired target values is used to calculate it, and proceeding backwards, propagating the error values through the net to the preceding layers, in a similar fashion to the way the activation was propagated forward through the net, only backwards, and using the already computed error values from the next layer.</li></ul>
+<p>Since I accepted the limitation of having just a single hidden layer, and also for clarity, I wasn't too worried in performing all layers using the same code loop. That's why I process each layer in a separate loop during this instrument. At the end, the weight-update code shows what had to be done to compact this into a single main loop, running for each individual layer. For a multiple hidden layer network, most of this code could be used, but some caution must be used in the array accessing.</p>
+<p>Let's see the code then, first of all the activation code, or forward-pass code:</p>
+<p>We start by calculating the activation of all neurons in the hidden layer. For each neuron gather all inputs (io), times their connection weights (iw); then compute the sigmoid function for this added value (inet), and store it in the activation array (the 'ziw' of the ia value).</p>
+<pre>;activation of hidden layer
+ineu1 = 0
+loop2:
+inet = 0
+ineu0 = 0
+loop3:
+io zir i_pat_i+ineu0
+iw zir (i_w)+ineu0*ihsz+ineu1
+inet = inet+iw*io
+ineu0 = ineu0+1
+if (ineu0&lt;iisz) igoto loop3
+ia = 1/(1+exp(-inet))
+ziw ia, (i_a)+ineu1
+ineu1 = ineu1+1
+if (ineu1&lt;ihsz) igoto loop2</pre>
+<p>Then we calculate the activation of all neurons in the output layer, in a similar fashion, using the activation values of the neurons in the preceding (hidden) layer as the input values (io). Again, the added activation value (inet) is computed using the sigmoid, and the result stored in the activation array. But now we also check to see how well the net is performing (I know, we just started, but remember this code will be run many times, in an iterative process). For each output neuron, we compare the actual output value we just calculated, with the target, desired value, from the output pattern. If the distance between these two values is bigger than the predefined allowed error (ierng), then the neuron is not 'hitting' the desired spot, and we have what can be called 'a miss'. We use a variable imiss to count the number of badly recognized neurons for <b>all</b> patterns. Training stops when this value reaches zero, at the end of an iteration (meaning all patterns were entirely recognized).</p>
+<pre>;activation of output layer
+ineu1 = 0
+loop4:
+inet = 0
+ineu0 = 0
+loop5:
+io zir (i_a)+ineu0
+iw zir (i_w+iisz*ihsz)+ineu0*iosz+ineu1
+inet = inet+iw*io
+ineu0 = ineu0+1
+if (ineu0&lt;ihsz) igoto loop5
+ia = 1/(1+exp(-inet))
+ziw ia, (i_a+ihsz)+ineu1
+it zir i_pat_t+ineu1
+if (abs(ia-it)&lt;ierng) igoto yes
+imiss = imiss+1
+yes:
+ineu1 = ineu1+1
+if (ineu1&lt;iosz) igoto loop4</pre>
+<p>Now that we performed the forward pass, which updated the activation values for the whole net, we need to determine the error at the output, and transfer it backwards from the output layer, to the hidden layer. This backward pass, is the calculation of the error gradient, that we'll be needing as part of the learning rule. The actual formulas were introduced in the preceding section, and you may want to compare the code with what is presented there. Basically we want to calculate the dedw values, which will require the previous knowledge of the dedo values.</p>
+<p>For the output layer, the dE/do value depends only on the difference between the desired and actual states. For each input connection of the neurons in this layer, the dE/dw value is then updated proportionally to the dE/do determined value, the derivative of the activation, and the input value on the particular connection.</p>
+<pre>;===============for the output layer=================
+ineuk = 0
+loopk0:
+it zir i_pat_t+ineuk
+ia zir (i_a+ihsz)+ineuk
+idedo = -(it-ia)
+ziw idedo, (i_dedo+ihsz)+ineuk
+ineuj = 0
+loopj0:
+io zir (i_a)+ineuj
+idedw zir (i_dedw+iisz*ihsz)+ineuj*iosz+ineuk
+idedw = idedw+idedo*(ia*(1-ia))*io
+ziw idedw, (i_dedw+iisz*ihsz)+ineuj*iosz+ineuk
+ineuj = ineuj+1
+if (ineuj&lt;ihsz) igoto loopj0
+ineuk = ineuk+1
+if (ineuk&lt;iosz) igoto loopk0</pre>
+<p>For the hidden layer, the dE/do values found for the output layer are back propagated, through their respective connections, to each hidden neuron, resulting in a combined error value. The dE/dw value for each connection of each hidden neuron, is then updated in pretty much the same way as for the output layer, using the calculated dE/do's.</p>
+<pre>;===============for the hidden layer=================
+ineui = 0
+loopi:
+io zir i_pat_i+ineui
+ineuj = 0
+loopj:
+isoma = 0
+ineuk = 0
+loopk:
+idedo zir (i_dedo+ihsz)+ineuk
+iw zir (i_w+iisz*ihsz)+ineuj*iosz+ineuk
+ia zir (i_a+ihsz)+ineuk
+isoma = isoma+idedo*(ia*(1-ia))*iw
+ineuk = ineuk+1
+if (ineuk&lt;iosz) igoto loopk
+idedo = isoma
+ziw idedo, (i_dedo)+ineuj
+ia zir (i_a)+ineuj
+idedw zir (i_dedw)+ineui*ihsz+ineuj
+idedw = idedw+idedo*(ia*(1-ia))*io
+ziw idedw, (i_dedw)+ineui*ihsz+ineuj ; this line was missing
+ineuj = ineuj+1
+if (ineuj&lt;ihsz) igoto loopj
+ineui = ineui+1
+if (ineui&lt;iisz) igoto loopi</pre>
+<div class="mod"><h4>A missing line</h4><p>One line was missing in this listing and in every instrument of the chapter that uses RProp: the sum <code>idedw</code> was calculated but never written back to the zak space. The weights between the input and the hidden layer kept their first random values, and only the output layer learned. The line is in the listing now, and in all the CSDs.</p><p>The difference is large. I trained the 10-5-10 encoder 40 times with the original code and a first step of 2. It found a solution within 1000 epochs in 21 of 40 trials, and the middle one of these took 214 epochs. With the missing line and a first step of 0.1 it found one in all 40 trials, and the middle one took 21 epochs. The author could only make it converge with six hidden cells and could not recreate the published results. This is very likely the reason.</p></div>
+<p>This completes the main processing loop for a single pattern. We will repeat these same steps for each and every pattern in the training set, and only after that we will perform any corrections to the weights. Notice the dE/dw values, which are needed for the weight changes, are being accumulated over all patterns.</p>
+<p>We increment our pattern-counting variable (ipat), and restart processing:</p>
+<pre>ipat = ipat+1
+if (ipat&lt;inump) igoto newpat</pre>
+<p>After all patterns, and if the imiss variable still is zero (meaning there were no errors), we can stop training</p>
+<pre>if (imiss==0) igoto done</pre>
+<p>Otherwise, it's time to update the weights, using the RProp algorithm (I leave the explanation of this portion to the curiosity of the readers; Riedmiller's papers are easily found on the net, and his explanations very clear).</p>
+<p>Here is the complete instrument.</p>
+<div class="run" data-t="1604"></div><p class="cap"><b>Figure 16.12.</b> A 10-5-10 encoder. For each of the ten patterns you hear first the five hidden cells as a chord, which is the code that the net has found, and then its ten outputs as notes of a scale. In the first ten patterns the allowed error is 0.49, as in the original, and many outputs sound at the same time. In the second ten it is 0.05, and you hear the scale.</p>
+</div></section>
+<section id="custom-nets"><div class="w"><h2>Building a Custom Neural Implementation</h2>
+<p>In this section I'll be showing how to use the generic RProp neural routines, we used for the tight encoder, to create a custom designed Csound neural implementation.</p>
+<p>We have to consider some design issues, prior to writing our instrument:</p>
+<ul><li>What will the training data be</li><li>How will the training data be coded</li><li>What is the minimum net morphology to deal with the training data</li></ul>
+<p>The effectiveness of the answers we give to the preceding questions, will determine the success and overall performance of our instrument.</p>
+<p>Questions #1 and #2 are intimately connected, since our coding strategy must suit the training data, in order to be effective. Since neuron's usually respond poorly to large ranges of input values, we must make an effort to present the net with data in a smaller range. For dealing with audio values, it may be better to use a logarithmic scale, which we can do very promptly with Csound using the dbamp( ) and ampdb( ) value converters. This would allow us to use values in the range 0 to 96 to describe the audio amp, obviously a much smaller range...</p>
+<p>In the end we will always need to scale the input values to a small range, possibly a symmetric range like -1.0 to +1.0. For simplicity I will be using the input range from 0.0 to 1.0, as this is also the range in which our neurons produce output. Since we'll be using the sigmoid activation function, we need to center our values around 0.5, and keep in mind that values near this center value will be easier to learn, while a value of exactly 0.0 or 1.0 will take longer to reach.</p>
+<p>Furthermore, we have the problem of neural nets having difficulty in achieving exact solutions. With our binary pattern scheme, an error of 40% would suffice, but if we need to get the response of the net inside a narrower error range to the target value, it may take many iterations. The compromise resides in using a number of steps within the [0.0:1.0] range, which will allow the encoding of more discrete values per neuron (for example, for binary inputs, two steps are defined, [0.0:0.5] and [0.5:1:0], but we may use smaller steps to encode more discrete values, packed together with increasing shorter distances). These steps (a sort of quantization), may allow us to recognize more complicated patterns, without requiring exact values (a value within the defined range, will be considered a hit). Alternatively, this number-of-steps factor can be viewed as a precision factor, if we define the admissible error range to be half the step size. Of course, a larger number of steps, while providing for more accurate results, will require more effort from the net, and will consequently demand a higher number of iterations.</p>
+<p>The answer to the third question is almost a consequence of the answers to the first two. The input and output sizes depend on the problem at hand. Most problems I've considered involve learning some specific function, or mapping, from a set of input values, to some other group of output, or target patterns. Depending on what range of values this function deals with, some sort of encoding strategy will be needed to present these values to the net, converted to (and from) the intrinsic range of values our net will operate on. The coding strategy, will determine the net's input and output layers size. The accuracy we want for the net's recognition properties (in broad sense, both how many discrete steps you want encoded per neuron - in other words, how small should the admissible error be-, and the number of patterns you want to train), will determine how large the hidden layer should be.</p>
+<p>The compromise resides in using an encoding scheme that preserves the training data's perceived characteristics but can be suitably converted to the network ideal form. And using the network's dimension that solves the problem, but is still small enough to perform fast.</p>
+<h3>Hidden Layer Size</h3>
+<p>For the hidden layer, careful design must be done. If we stick to binary patterns, we can achieve Riedmiller's described results with 10-5-10 encoders, and even 12-2-12 ones, but with a broader range of values per neuron we need bigger "intelligent" hidden layers. Since we'll be using virtually random data, as training patterns, the net's required learning time may vary widely, regarding the 'simplicity' or 'complexity' of each particular training set. Riedmiller's experiments, focused on average conclusive results, used an organized set of patterns, all different, and spanning the whole range. To be realistic (if even that), anything that goes over three or four hundred iterations, is overwhelming. In the examples we use a maximum iteration constant, when the program gives up learning, which may be set to 1000, or less. If during the execution of the instrument, we start reaching this large amount of iterations, that tells us we ain't using a satisfactory net. To have something workable with RProp, our average number of iterations must be well below 200.</p>
+<p>The hidden layer, must provide enough distributed processing power , to deal with the degree of accuracy we want from our particular implementation, and encoding scheme. I've read comments, and found some supporting evidence, that there is a "sweet spot" for hidden layer size (we are constricted to a single hidden layer in this particular implementation, but this remains the case both for hidden layer sizes and hidden layer number, in multiple-hidden-layer nets - in fact some adaptive algorithms start with a small net and grow hidden neurons or layers, as the learning process demands). With less neurons than this golden number, the net will have trouble learning the data, if it succeeds at all, but adding more hidden neurons, won't increase network performance, and most probably will start degrading it. Finding the exact required number of neurons, in this case, is achieved by the good old trial and error method, so there is need to experiment various settings, till you hit the perfect spot.</p>
+<h3>Network Testing</h3>
+<p>Finding the answers to the preceding questions, and assert the computational effort any given implementation will require, has lead me to adapt the encoder routines to a more flexible architecture, using customizable dimensions for input resolution and network size.</p>
+<p>In this example you will be able to define:</p>
+<table><tbody><tr><td><code><b>inump </b></code></td><td>The number of patterns the net will have to learn (these are randomly created)</td></tr><tr><td><code><b>istps</b></code></td><td>The definition that the input and output values will have (number of steps)</td></tr><tr><td><code><b>iisz</b></code></td><td>The input size (number of values per input pattern)</td></tr><tr><td><code><b>ihsz</b></code></td><td>The number of cells in the hidden layer</td></tr><tr><td><code><b>iosz</b></code></td><td>The output size (number of values per input pattern)</td></tr></tbody></table>
+<p>As an example, I've set the parameters to the case of a 1-16-1 network, with 4 step values (roughly, an error range of .125). If we then needed 2 input neurons instead of just one, we could get a working solution with less than twice this hidden size, but as I said, experimentation is crucial to find the perfect settings. Don't forget each iteration would take almost twice to run, then.</p>
+<p>Check it out for yourself here.</p>
+<div class="run" data-t="1605"></div><p class="cap"><b>Figure 16.13.</b> A reality check. The program trains 16 nets with 2 hidden cells, then 16 with 4, 8 and 16 cells. Every note is one net. The more epochs it needed, the lower the note.</p><div class="mod"><h4>Csound today</h4><p>This is how you hear the &ldquo;sweet spot&rdquo; of the hidden layer. On average the nets with 2 hidden cells need 91 epochs, with 4 cells 15, with 8 cells 14.5, and with 16 cells 13.6. The original chose the training values with <code>int(rnd(istps-1))</code>, which never gives the largest one. It is <code>int(rnd(istps))</code> here.</p></div>
+<p>Notice the fact that, quite awkwardly, the changes to the parameters must be made within the orchestra. While it seems that passing p-fields for each of the relevant parameters would be a more convenient way, the Zak space allocation, which is a function of the layer's sizes and the number of patterns used, could not be automatically sized from the score. We could simply allocate a huge size of Zak space, but that would consume more memory, so I decided to let those final improvements to the reader.</p>
+<h3>Discrete vs Continuous Neurons</h3>
+<p>The istps variable was intended to provide for discrete valued neurons; this way, the input and output patterns, would be composed of a sequence of digits, each digit taking one of istps possible values. Considering each digit of the pattern can take one of n possible values 0,1,...,n-1, we would have to multiply this value for the step size (1/istps) to obtain the proper value in the [0.0:1.0] range, that we would present to the net. The training takes place until all output values are less than half the step size away from their respective targets. The output of the net, can then be 'quantized' in 1/istps sized steps, to obtain the discrete resulting value.</p>
+<p>Alternatively, we can present the net with continuous values in the input range, and use the output of the net, as is, without any quantization, bearing in mind, that we are allowing an error on the output. The training process on the net will be considered successful, as soon as the activation values output by the net, are all within a distance not larger than ierng, from the target values that we supplied for the training (possibly equal to the input patterns). But this deviation from the exact result, when scaled back to whatever was the original range, may result in wide variations from the intended response.</p>
+<p>In the discrete case, the way the error affects performance, takes a different perspective, than in the continuous case. The net can be 100% exact, provided there are no recognition errors, while in the continuous case we're always allowing some degree of error. The problem with discrete, is we seldom settle for a single-input/single-output net, learning some 4 or 5 discrete values. Instead we need to encode our patterns, using a number of digits, which may be binary, but also ternary, or quaternary. Each particular encoding has its own limitations, since now a single digit recognized in error, may cause even wider deviations (the classic example of taking, say, binary 0000 and changing a single digit to obtain 1000...).</p>
+<p>These routines (all back-prop based learning rules, actually), work with discrete as well as continuous data. You just have to make sure you're using a winning network definition. The only thing that's not originally coded is the quantization of the output values from the response to the stimulus pattern, after the training has succeeded. Since this activation of the net is stored in the output array, this choice retains the freedom of reading the value and using it either in discrete or continuous form.</p>
+<h3>A Note about Zak-space Allocation</h3>
+<p>Whenever you change the network dimensions, or the number of patterns, you must update the zak space allocation size accordingly. To spare you the trouble of adding all array's sizes yourself, I provided a variable named i_end, which can be printed at the beginning of the instrument to inform you of the precise size needed. Just uncomment the print line. During the test phase, as you change net dimensions, you can just set the Zak size to a really big value that will let you run the instr, at the expense of some extra memory.</p>
+<h3>A Note about Random Generators</h3>
+<p>These results have been using the rnd( ) function to provide for the randomness required for the initial weights, and in this case, the patterns themselves. Both of these factors (start values, and data patterns) have a big influence on the outcome, and so, a different random function, and other kinds of training patterns (for instance, obtained from real audio data), may allow much finer resolution, while remaining practicable. Experimentation is the only way to find out.</p>
+<p>One little adjustment (that I've kept out for simplicity), is using a proper seeded random generator for the weight initialization. This means the weight initialization code has to be moved to the performance section, prior to the reinit, but it will allow at least, experimenting with different series of random numbers (by using different seeds), which may have a big influence on the results.</p>
+<div class="mod"><h4>Csound today</h4><p>The opcode <b>seed</b> does this now. Without it, <b>rnd</b> gives the same series of numbers every time, and so every CSD in this chapter finds the same solution each time that you play it. Write <code>seed 0</code> in the orchestra to have a new one every time.</p></div>
+<p>Now, after experimenting with this example, you will soon realize, what can be done with your network of choice, and at what expense. There's no point in going any further, until you decided on the answers to all three of the above questions, and are ready to integrate these neural routines into a complete application, confident it is a realistic approach. Unfortunately, the results you arrive here, are not conclusive. The actual data you'll be training the net with has a determining role, and only with further optimization, after the whole instrument is complete, will you reach an optimal architecture.</p>
+<h3>The Customizable Neural Routines</h3>
+<p>This set of routines implements an RProp trained neural network, capable of dealing with discrete or continuous data, and it has always been my goal to construct this code as some sort of 'black-box' that can be applied to whatever training data.</p>
+<p>You have the freedom of choosing what the training data will be, but it will be your responsibility to come up with an encoding scheme that will allow you to convert the data to the range where the net operates. After you have the data in a suitable form, you just place it in a buffer area (the pattern area, in Zak space), and then call the neural processing routines. What these routines do, need not be your concern, as you can rest assure the resulting data will at the end be placed in the buffer area, from where you can quite conveniently read it, after the training is accomplished. This resulting data will most certainly required further processing to bring it back to its original range, from the net range it was converted to.</p>
+<p>The neural routines and the program skeleton are the same ones that you find in the morpher below.</p>
+<p>To run this instrument, you will need a score. A score with a single note does the job, but at this point, you may consider passing a little more info on the instrument activation line. This will of course depend on the actual application you are constructing, and you will see an example in the particular case that is discussed for the remaining of this section. What you should consider is passing enough information from the score, that will prevent changing the orchestra, for different parameterizations of the instrument.</p>
+<h3>Calling the Neural Routines</h3>
+<p>The way I've devised it, you can use the neural routines quite simply, over your chosen data, by filling the input and output pattern arrays with the training set (you'll have to generate that training set, using a- or k-rate code), and then merely calling a neural 'subroutine', with the reinit/rireturn method. What the program does during the reinit portion (the neural processing itself) should not concern you (except for didactic purposes), as you can view these routines as a black box, that just performs some processing on the data you feed to it.</p>
+<p>The input and output patterns are placed sequentially in their Zak-space area. Space must be allocated for an additional input/output pair that serves a special purpose. The additional input pattern (after all other input patterns) is the stimulus pattern, that is, the pattern you use to test the net, after training has taken place. The additional output pattern (also after all other output patterns) is where the response from the trained net, to the stimulus pattern, will be stored, so that you can read it and use it, after the neural routines have been called.</p>
+<p>All you have to do is place a number of patterns (equal to inump), in the input array, place an equal number of patterns in the output array, and place an additional stimulus pattern after all input patterns. Then call the neural routines. You do this on the instruction:</p>
+<pre>reinit neural</pre>
+<p>This puts you in charge of exactly when you want the neural net to be built and trained. The neural routines will do their thing, and eventually they will encounter a rireturn, after which execution resumes just after the reinit instruction. You just have to read the response pattern from the end of the output array, and use it as you see fit.</p>
+<p>You must not forget, that although this net performs as some sort of black-box, it operates with values in the [0.0:1.0] range. Most of the times the training material is not in this range, and there is need to convert it to a number of values in the proper range, prior to presenting it to the net. Conversely, the response from the net must be scaled back from this net range, before it's used.</p>
+<h3>Writing to the Input and Output Pattern Area</h3>
+<p>After you've somehow generated a value in the [0.0:1.0] range, or some small symmetric range of your choice, to act as training data, it must be placed in the input/output pattern arrays, in Zak space. There is separate input and output area, where all respective patterns are stored before training begins. Constants i_in, and i_out, denote respectively input and output array starts. Each of the inump patterns, is stored sequentially, occupying either iisz (input size) or iosz (output size) chunks.</p>
+<p>To help visualize things, here is a memory map of zak space for the input array:</p>
+<table><thead><tr><th>Position</th><th>Content</th></tr></thead><tbody><tr><td>[ i_in ]</td><td>Pattern A - bit 1</td></tr><tr><td>[ i_in ] + 1</td><td>Pattern A - bit 2</td></tr><tr><td>[ i_in ] + 2</td><td>Pattern A - bit 3</td></tr><tr><td>...</td><td>...</td></tr><tr><td>[ i_in ] + ( iisz - 1 )</td><td>Pattern A - bit iisz</td></tr><tr><td>[ i_in + 1 * iisz ]</td><td>Pattern B - bit 1</td></tr><tr><td>[ i_in + 1 * iisz ] + 1</td><td>Pattern B - bit 2</td></tr><tr><td>...</td><td>...</td></tr><tr><td>[ i_in + 1 * iisz ] + ( iisz - 1 )</td><td>Pattern B - bit iisz</td></tr><tr><td>[ i_in + 2 * iisz ]</td><td>Pattern C - bit 1</td></tr><tr><td>...</td><td>...</td></tr><tr><td>[ i_in + 2 * iisz ] + ( iisz - 1 )</td><td>Pattern C - bit iisz</td></tr><tr><td>...</td><td>...</td></tr><tr><td>[ i_in + inump * iisz ]</td><td>Stimulus Pattern - bit 1</td></tr><tr><td>[ i_in + inump * iisz ] + 1</td><td>Stimulus Pattern - bit 2</td></tr><tr><td>...</td><td></td></tr><tr><td>[ i_in + inump * iisz ] + ( iisz - 1 )</td><td>Stimulus Pattern - bit iisz</td></tr></tbody></table>
+<p>The structure of the output array, is similar, with i_in substituted for i_out, iisz substituted for iosz, and the response pattern instead of the stimulus pattern.</p>
+<h3>One Possible Implementation: A Sample Recognizer</h3>
+<p>Since for the time being, I'm mostly concerned in getting the neural routines working effectively, and haven't yet considered more clever uses in sonic domain, I will continue to develop a "sample-recognizer", similar to what has been devised in the BAM section, only more powerful, using RProp training, which will allow more and more complicate patterns to be learned. Hopefully while discussing this particular case, it will be show how easy it is to adapt these neural routines to deal with generic data, generated any other way.</p>
+<p>I've dissociated the neural and performance sections of the processing, so that you can use any means of data generating at k-time, fill the input and output arrays with all the patterns, and then call the neural routines to do their thing, via the reinit/rireturn scheme. This way, all you have to do is devise the k-rate section, where audio is encoded and decoded to the appropriate neural net range, and keep the neural routines intact.</p>
+<h3>The Coding Examples</h3>
+<p>To help me consider different encoding schemes, I've devised a series of skeleton programs, only concerned with the audio encoding/decoding instructions. After experimenting with these, I can incorporate the neural routines, confident the audio scheme does work.</p>
+<p>The simplest encoding strategy we'll be using, assumes we're dealing with amp values in the range -32768 to +32767, and then offsets this range to the 0 to 65536 range, by adding 32768 to the value. This offset value, is then scaled to the [0.0:1.0] range, by dividing it by 65536. The final value will be training data.</p>
+<p>Next, and since as we've seen, 0 to 65536 is such a huge range, we may try to use a dB value instead, using the dbamp( ) and ampdb( ) value converters. We will still have to offset the initial value to the 0 to 65535 range, prior to calculating the dB equivalent, and this time we will rescale this dB value to the [0.0:1.0] range, by dividing it by 96. This is actually worse, since our 'allowed error', converted back in a logarithmic fashion, leads to much wider fluctuations, and a much noisier result.</p>
+<p>Finally, a better approach stems from the fact that we'll be using a relatively small number of values (patterns) to train the net each time (at k-rate), and so, the dynamic range the net has to deal with, is not the whole 96dB, but depends on the pattern data themselves, which may be more or less smeared. Then, to take advantage of this fact, and in order to use a less precision net, we can find out the minimum and maximum value that is trained each time (across every patterns), and with this min and max values, use a scaled value equal to ( value + min ) / ( max - min ). This will keep all values in the [0.0:1.0] range.</p>
+<p>This code supports a more advanced implementation you'll find below. As you can check later on, this is the best coding scheme, as it minimizes the inherent error.</p>
+<div class="run" data-t="1606"></div><p class="cap"><b>Figure 16.14.</b> The three encodings with the same error. First the drum with almost no error, and then with the error of a net with ten steps: linear, in decibels, and with the range of the patterns.</p>
+<h3>The 'Morpher' Instrument</h3>
+<p>Finally we're able to put all the pieces together and form a full application. I called this instrument a morpher, but it really is just an inaccurate sample recognizer, which because of its weakness, more or less scrambles the learned patterns (samples). Since we settle for some degree of error in the output, we are varying the samples amplitude, thus introducing random amp changes, which result in noise. This will show more on the worse encoding methods, and will become quite negligible on the final encoding strategy. To get better results, we may lower the admissible error, which will possibly demand more hidden neurons, but will certainly require more iterations. This instrument is too slow already, so, a number of steps (istps) larger than 10, will be impracticable.</p>
+<p>I tried the three encoding methods mentioned above; the respective instruments, are presented here just as examples. The simplest encoding scheme (a linear mapping across the amplitude range), leads to fluctuations on the output, when the admissible error is converted back to the audio dynamic range, which results in noise.</p>
+<p>Using a dB conversion of the amplitude values, in order to use a smaller range, ends up in an even noisier output. This is because our allowed error, when converted back from a logarithmic scale, yields even wider deviations.</p>
+<p>Finally, the third version uses a cleverer encoding algorithm, calculating the necessary dynamic range for each pattern set, in order to reduce the scaling factor. This will lead to best (less noisy) results, as you may verify.</p>
+<h3>Dimensioning and Monitoring the Instrument</h3>
+<p>After you have a working model, and in order to get the best of it, you may try to increase the resolution, by providing a higher value for the istps constant. You may also wish to vary the hidden layer size, so that you discover the minimum sufficient size. But as this may cause the network to diverge occasionally, you should uncomment the print instruction on the converge section,</p>
+<pre>done: ; print iter</pre>
+<p>and run the instrument for a while, making sure the average number of iterations is still small. Then you can comment the print again, and let the instrument run to completion, confident it is performing well.</p>
+<p>If the number of iterations starts getting big (and especially if it reaches the give up point of imaxit), meaning the net is having trouble finding solutions, you either have to lower the resolution, or increase the hidden layer size.</p>
+<p>What we want to find, is the minimum, less accurate network, that still performs the job. Remember that the number of patterns you use, is also a determining constraint. The net size you choose, when using, say, three patterns, may have trouble when learning five. You should perform the dimensioning, with the actual maximum number of patterns you'll be using.</p>
+<h3>The Final Version</h3>
+<p>Here I present the final version of the sampler recognizer, using a proper score file and up to four training patterns. You don't need to edit the orchestra code any more, since all relevant parameters can be set from inside the score.</p>
+<p>First you must supply soundin numbers for up to four patterns, and an additional one for a stimulus pattern. If you don't need all four patterns, just supply the leftmost ones, and set the number of patterns field to reflect the number of patterns in use. The remaining (to the right) pattern soundin numbers will be ignored. Don't forget to supply the stimulus pattern soundin number at the end.</p>
+<p>Depending on the number of patterns, we won't always be needing a hidden layer as big as 32 cells, which takes a lot of processing time. The solution will be to dynamically size the hidden layer, proportionally to the number of patterns. For that matter, a table is used, having the hidden sizes for one up to four patterns. Actually, the hidden size is also a matter of how small you want the allowed error to be. With more 'steps', you will need bigger hidden layer sizes.</p>
+<p>For commodity, the precision factor, is also passed, through the steps parameter. This will allow you to mess with several values, all directly related with performance time, in a centralized way.</p>
+<p>One of the biggest limitations of this implementation is the fact that there is absolutely no learning of the audio evolution over time. At each k-rate pass, a net is trained with up to 4 patterns, in a complete non-causal fashion. To be able to learn audio evolution, the net would need memory, making it a recurrent net. This rises all sorts of problems, and could alone be the subject to a whole new paper. It remains one of my goals for the future, nevertheless.</p>
+<p>As a consequence of the design, the output is rather noisy, as consecutive samples are not related (dependent) in value (there is no time dependency), and can seem erratic. I tried applying a moving average to the output series, which improved a lot the final sound (we can now hear the bass sounds!). The moving average calculation requires holding n previous values in memory, which is done using a function table (number iavrt). The average window is iavrw values wide. I used a table size of 128, but it can be expanded for slightly better quality (only slower performance). At each k-rate cycle, the table is flushed one position, freeing space for the current output value at the end. The effective output value is then the averaged sum of the whole table.</p>
+<p>Let's see, then, an example of the instrument activation line: To train the network with 5 steps (an error of 10%) and the whole 4 patterns, respectively soundin.1, soundin.10, soundin.20 and soundin.99, and test the trained result with stimulus pattern soundin.15, running for 1.5 seconds, you may use this score:</p>
+<pre>;   Str  Dur  Steps  NumPat  Pat1  Pat2  Pat3  Pat4  Stim
+i1  0    1.5  5      4       1     10    20    99    15</pre>
+<p>Remember this is a slow instrument, and the more patterns you use, or the higher steps (lower error) you demand from the net, the slower it will perform. I am sorry, but that's how it works.</p>
+<p>Here is the final instrument.</p>
+<div class="run" data-t="1607"></div><p class="cap"><b>Figure 16.15.</b> The morpher. It learns an 808 bass drum and a hi-hat, and pink noise is the stimulus. The three sounds play while it trains 7,000 nets, and then you hear the result.</p><div class="mod"><h4>Csound today</h4><p>In 1998 this took two or three minutes for each second of sound. A present computer trains 7,000 nets in the five seconds that the source sounds play. With the missing line in place, a hidden layer of 4 cells is enough for two patterns. The original table had 8.</p></div>
+<p>You may want to change the control rate in the orchestra, for speed reasons, although values of ksmps above 10, start degrading the output (which may be interesting, if you're looking for a grungier sound). You may also decrease the precision (by lowering the value for istps), if you wish to limit the instrument's recognition properties. This will increase performing speed a little.</p>
+<p>Fun starts when you stimulate the net with samples different from those that were trained. In theory (and you can see some evidence with this instrument) this will cause the net to respond with whichever known sample more resembles the stimulus sample (since we trained the net in auto-association). An independent net is trained for each control rate, so the result will probably oscillate between the learned patterns, depending on the stimulus at each time. This results in some mangling of the input samples, hence the 'morphing' characteristic of this instrument.</p>
+<p>I've tried several stimulus, ranging from white and pink noise, to pure waveforms (sinus, saw, square) at specific tones, trying some conventional drum, bass, piano or strings sounds on the way. One should expect the stimulus signal to have more effect on the output sound, but the truth is it doesn't, especially with few training patterns. But still there is some penetration of the stimulus, that can be clearly heard sometimes, so it's worth to suit the stimulus to your needs. Even if it's not immediately perceived, it is there. In my opinion, the best stimulus should have resemblance with the trained material, without being too similar (correlated) to any of the trained patterns.</p>
+<p>There's no reason why the stimulus signal can't be generated within Csound. We may be able to calculate the best stimulus, according to how we want the network to respond. You just provide any form of audio generation, other that soundin, for the stimulus code within the performance section, and feed that at k-rate, acting as stimulus.</p>
+<p>You can hear some sound examples, that were generated using this instrument.</p>
+<h3>Limitations</h3>
+<p>This instrument has some limitations, due to its design. First of all it's very noisy, making it more suitable for 'harsh' sounds, or unusual sound generation. Second, it runs very slow, which severely compromises the usefulness of something that should be first of all prone to experimentation. Two or three patterns, with a large allowed error of .125 (4 steps), are what most I can expect from my PC, to keep running time within few minutes (two/three minutes per second of generated audio).</p>
+<p>These results could be improved with some audio processing afterwards. Specifically, normalizing (which would require two passes through the resulting audio, one for finding the dynamic range and another to rescale the audio, so maybe we're stuck with variable amplification gain) and equalizing the resulting audio. This can be added to the end of the instrument with little effort, and is left as exercise for the reader.</p>
+<p>I'm afraid I can't think of much more that can be done, keeping the same premises. Only better encoding strategies, and audio understanding algorithms, can lead to better results.</p>
+</div></section>
+<section id="sound-example"><div class="w"><h2>Sound Example</h2>
+<p>This simple example was obtained with the morpher. It uses only two patterns (to keep it fast), an 808 bass drum, and an acoustic open hi-hat. It is stimulated with pink noise.</p>
+<p>The sample files used were:</p>
+<p>soundin.10 - 808 bass drum (2.782 sec)</p>
+<p>soundin.11 - open hi-hat (2.247 sec)</p>
+<p>soundin.99 - pink noise (2.0 sec)</p>
+<p>Here is the score line that produced it.</p>
+<pre>;   Str  Dur  Steps  NumPat  Pat1  Pat2  Pat3  Pat4  Stim
+i1  0    2    4      2       10    11    0     0     99</pre>
+<div class="run" data-t="1608"></div><p class="cap"><b>Figure 16.16.</b> The sounds of the author: the bass drum, the hi-hat, the noise, and the result of 1998. Compare it with figure 16.15.</p>
+<p>This is merely for demonstration purposes. I've had useful and unusual results when combining drum loops. Although you can't get rid of the noisy nature of this instrument, I strongly advise for instance time-stretching two different loops to the same length, and merging them together. Using something like noise to stimulate it, you can (with some luck) get positive results. There are interesting things that can be done with synth sounds, drum sounds, sound effects and even acoustic samples, as well. The more disparate the samples are, the fatter chance you have of finding something rare.</p>
+</div></section>
+<section id="what-next"><div class="w"><h2>What Next...?</h2>
+<p>At this point, some conclusions can be pointed out.</p>
+<p>The applications that were developed, were always that of feed-forward nets, with no memory. This was a way of keeping the learning task of the net, rather simple, and so, little time-consuming. As can be seen, this kind of network lacks the ability to learn audio evolution over time, with the consequence, of not displaying an audio coherent behavior on the output. The erratic nature of successive samples, results in perceived noise, severely limiting success.</p>
+<p>Nevertheless, not only weird sound generation was (slightly) accomplished, or understanding of processes and respective limitations was gained, from the development of these instruments. Much work has been done in finding plausible applications, and adequate strategies for future projects.</p>
+<p>I haven't considered recurrent nets yet, due to the complexity and computational expense of that kind of networks. To learn time evolution of audio-rate data, we need massive networks, running for ages. This is rather suicidal to attempt using Csound. One promising solution resides in compressing the audio data, by means of FFT or Wavelet transformation, in order to present the net with not so complex patterns. I'm seriously considering those possibilities. Additionally, recurrent nets have trouble when dealing with long term dependencies (the learning of temporal evolution over a wide time interval), and although some recent improvements (eg, NARX networks) have come forward, it is still a very complex matter. If we restrict to learning MIDI information, much less complicated and limited in range, maybe by using simple networks for each specific task, there are some possibilities. I don't know if we can afford to run that inside Csound, but maybe a Csound utility or a highly optimized neural ugen could unleash that power to Csound users. It is not that impracticable.</p>
+<p>We must make a compromise between big powerful nets running for ages, and smaller, simple task oriented, nets, which run fast and can be much more useful. These smaller nets, can be used to control k-rate variables, to perform slow tremolo or vibrato, or any other light-weighted task. We may for instance be able to train a net to perform physical instrument modeling, in impersonating a characteristic type of vibrato, or other slow rate features. It shouldn't be too hard to mimic a theremin, for instance, provided one has some suitable samples of the real thing to do the training... They could also be used to deal with MIDI data (since the range 0 to 127 is well within network reach). Things like algorithmic composition, where you use midi files, or even your own playing, as training material, may be possible in the future.</p>
+<p>There's also a possibility of separating the learning and testing processes. The pain resides in the training, but after we've found a solution, it reduces itself to the actual weights of the net. As we've seen, this is an array of size H*(I+O) for the single hidden layer net, which could be written to disk, after training, and later read by a simpler instrument which just had the network response routines, allowing for a much faster performance. But this can't be feasible if we're training an independent net for each k-rate cycle, since a second of audio could mean a dump of several thousands of weight values to disk, something we're not willing to endure. Again, we're faced with the audio encoding problem.</p>
+<p>Maybe the future of this line of work lies in the design of neural ugens to be used within Csound. One slow ugen could train the net and save the results, while another fast ugen read the solution and applied it to other audio sources, maybe opening the way to real-time processing. Maybe a Csound utility could be designed for this purpose as well, leaving the painful part out of Csound performance altogether. I am considering these possibilities, and you may hear from me again.</p>
+<p>This approach might allow for recurrent networks to be used, and eventually, some kind of audio learning over time to be accomplished... This remains my main ambition, as far as this line of instruments is concerned, and it will be the core of my next projects.</p>
+<div class="mod"><h4>Csound today</h4><p>Much of what the author hoped for has happened. A net can be trained outside Csound and its weights loaded into arrays, with matrix operations to run it. The modern versions on this page show how little code the net itself needs.</p></div>
+</div></section>
+<section id="references"><div class="w"><h2>Reference Section</h2>
+<p>This is a list of papers I found interesting and that were used as reference, or mentioned during the writing of this material.</p>
+<p>F. Rosenblatt. 'The Perceptron: a probabilistic model for information storage and organization in the brain'. Psychological Review. 1958.</p>
+<p>M. Minsky and S. Papert. 'Perceptrons'. MIT Press. Cambridge, 1969.</p>
+<p>D. E. Rumelhart, G. E. Hinton and R. J. Williams. 'Learning Internal Representations by Error Propagation'. Chapter 8 of Rumelhart and McClelland 'Parallel Distributed Processing'. MIT Press. Cambridge, 1986.</p>
+<p>S. E. Fahlman. 'An Empirical Study of Learning Speed in Back-Propagation Networks'. Technical Report CMU-CS-88-162, Carnegie Mellon University. Pittsburgh, 1988.</p>
+<p>S. E. Fahlman and C. Lebiere. 'The Cascade-Correlation learning architecture'. Technical Report CMU-CS-90-100, Carnegie Mellon University. Pittsburgh, 1990.</p>
+<p>E. M. Johannson, F. U. Dowla and D. M. Goodman. 'Backpropagation learning for multi-layer feed-forward neural networks using the conjugate gradient method'. Technical Report UCRL-JC-104850, Lawrence Livermore National Laboratory. 1990.</p>
+<p>M. F. Moller. 'A scaled conjugate gradient algorithm for fast supervised learning'. IEEE Transactions on Systems, Man and Cybernetics. 1991.</p>
+<p>M. Riedmiller and H. Braun. 'A Direct Adaptive Method for Faster Backpropagation Learning: The RPROP Algorithm', Proceedings of the IEEE International Conference on Neural Networks. San Francisco, 1993</p>
+<p>M. C. Mozer. 'Neural network music composition by prediction: Exploring the benefits of psychoacoustic constraints and multiscale processing'. Connection Science. 1994.</p>
+<p>J. Gibb. 'The Back Propagation Family Album'. Technical Report C/TR96-05, Macquarie University. Australia 1996.</p>
+<h3>Links section</h3>
+<p>There are vast resources on-line, for those who want to explore further. A mere web search using 'neural net' should convince you of that. Many researchers and organizations are available online, and you can download most relevant papers in postscript format.</p>
+<div class="mod"><h4>Csound today</h4><p>Most of the addresses below are from the 1990s and do not answer any more.</p></div>
+<p>Here are some of my favorite sites:</p>
+<h3>Donald Tveter's Pages</h3>
+<p>This is a very comprehensive site, put together by someone who obviously loves neural networks and knows a lot about them. His 'Backpropagator's Review' gives you links to a large number of interesting papers, concerning all sorts of back-prop-based learning schemes. There's also a short back-prop explanation written by himself, most suited for beginners. Additionally you can check Tveter's interesting book 'The Pattern Recognition Basis of AI' and download some online-only chapters. The code examples he used during the research for the book are freely available. Donald Tveter also offered some helpful comments, during the writing of this material.</p>
+<p>Be sure to check it all out at : <a href="http://www.dontveter.com/">http://www.dontveter.com</a></p>
+<h3>The comp.ai.neural-nets FAQ</h3>
+<p>This is a very interesting FAQ, from the news:comp.ai.neural-nets newsgroup. It answers most of the beginner's questions, as well as some of the advanced ones. If you want to learn more about neural nets, be sure to check this FAQ. The latest version can be found at ftp://ftp.sas.com/pub/neural/FAQ.html.</p>
+<h3>Ohio State Neuroprose Archive</h3>
+<p>Here you'll find a very large collection of neural related papers. You can access it by FTP at ftp://archive.cis.ohio-state.edu/pub/neuroprose, and it is also mirrored at ftp://ftp.funet.fi/pub/sci/neural/neuroprose. Paper names start with the author name, so it's easy to locate them if you know who the author is.</p>
+<h3>Connectionist Archive Site (Carnegie Mellon University)</h3>
+<p>The Carnegie Mellon University archive, at <a href="http://www-2.cs.cmu.edu/afs/cs.cmu.edu/project/connect/connect-archives/">http://www-2.cs.cmu.edu/afs/cs.cmu.edu/project/connect/connect-archives</a>.</p>
+<h3>Neural Information Processing Systems 1995</h3>
+<p>The papers for the NIPS'95 are found here, at <a href="http://www.cs.cmu.edu/afs/cs/project/cnbc/nips/NIPS95/Papers.html">http://www.cs.cmu.edu/afs/cs/project/cnbc/nips/NIPS95/Papers.html</a>.</p>
+<h3>Neuroscience Search Engine</h3>
+<p>This is a very useful search engine for all kinds of neural matter, <a href="http://www.quasar.org/21698/knowledge/neuro.html">http://www.quasar.org/21698/knowledge/neuro.html</a>. You may also want to check Neurosciences on the Internet, at <a href="http://www.neuroguide.com/">http://www.neuroguide.com</a>.</p>
+<h3>Dr K. Gurney's Neural Net pages</h3>
+<p>Here you'll find explanations of several network models and learning rules. This site has a good coverage of subjects, that you might find useful. The address is <a href="http://www.shef.ac.uk/psychology/gurney/notes/contents.html">http://www.shef.ac.uk/psychology/gurney/notes/contents.html</a>.</p>
+<h3>Funet's Artificial Neural Networks Archive</h3>
+<p>A collection of neural related material, at <a href="http://www.funet.fi/pub/sci/neural">http://www.funet.fi/pub/sci/neural</a></p>
+<h3>The Neural Processing Letters</h3>
+<p>Located at <a href="http://www.kluweronline.com/issn/1370-4621">http://www.kluweronline.com/issn/1370-4621</a>, this will allow you to download several interesting papers.</p>
+<h3>Neural Nets Bibliography</h3>
+<p>Available from the University of Arizona, at <a href="http://donkey.cs.arizona.edu:1994/bib/Neural/">http://donkey.cs.arizona.edu:1994/bib/Neural</a>, and another one from the OFAI Library, at <a href="http://www.ai.univie.ac.at/oefai/nn/conn_biblio.html">http://www.ai.univie.ac.at/oefai/nn/conn_biblio.html</a>.</p>
+<h3>BibTeX Archive</h3>
+<p>The BibTeX Collection, located at http://liinwww.ira.uka.de/bibliography/index.html#search has databases of journals and conference proceedings. It offers a means of locating and citing articles, but the actual papers are not available.</p>
+<h3>Conferences and Workshops</h3>
+<p>This page provides links to several conferences and workshops on the topic of neural networks. You can follow the links at <a href="http://www.ewh.ieee.org/tc/nnc/conferences/comprehensive.html">http://www.ewh.ieee.org/tc/nnc/conferences/comprehensive.html</a>.</p>
+
+<p>Pedro A. G. Batista</p><p style="color:var(--soft)">Chapter 16 of the CD-ROM of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch116-csds.js"></script>
+<script src="ch116-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#cdrom">All chapters</a>'+[['intro','Summary'],['introduction','Introduction'],['neurons','Neurons'],['networks','Networks'],['first-questions','First questions'],['hebbian-learning','Hebbian learning'],['associative-memory','Associative memory'],['back-propagation','Back-propagation'],['exclusive-or','Exclusive-or'],['rprop','RProp'],['encoder','Encoder'],['custom-nets','Custom nets'],['sound-example','Sound example'],['what-next','What next?'],['references','References']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch116-style')==='modern'?'modern':'classic';
+const key=t=>`ch116-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch116-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='1604')$('#hero-play').textContent=s==='Play'?'Hear a net that has learned ten patterns':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='1604'?stop():play('1604');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='1604')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
