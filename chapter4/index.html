@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Optimizing Your Csound Instruments</title>
+<meta name="claude:search" content="Chapter 4 of The Csound Book, by Paris Smaragdis, as an interactive page: optimizing Csound instruments, with sixteen playable CSDs in classic and modern Csound 7 style, and every tip timed in Csound 7.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Optimizing Your Csound Instruments</h1>
+<p>Chapter 4 of <i>The Csound Book</i><br>Paris Smaragdis</p>
+<p>Ways to make an instrument do less work, and how much each one gains you in Csound 7. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="416" id="hero-play">Play the last instrument</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">OSCIL</text><text x="72" y="56" font-size="14">EXPSEG</text><text x="30" y="90" font-size="16">440+a5</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">.3</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}@media print{figure[data-d="414"] svg{max-height:430px!important}}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}.refs p{margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#optimization,#checklist,#measured{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>Even though Csound is a fast and highly optimized synthesis language, inefficiencies in instrument design can force it to be slow. Since modern computer hardware allows us just barely to reach the level of performance of modern synthesizers, it is important that the code be as efficient as possible. It’s not too difficult even to double the performance of a Csound orchestra simply by rewriting the code and eliminating clutter. This chapter is about writing efficient instruments and taking full advantage of Csound’s power.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one in the printed book. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound.</p><p>The figures keep the numbers they have in <i>The Csound Book</i>. Each pair of <code>.orc</code> and <code>.sco</code> files is now one <code>.csd</code> file. The header sets <code>0dbfs = 1</code>, so an amplitude of 10000 has become 0.3, and a mono instrument ends with <code>outall</code>, which sends its signal to both speakers. <a href="https://csound-tutorials.netlify.app/chapter1/#zerodbfs">Chapter 1</a> explains why. This chapter comes in pairs: one instrument that does more work than it needs to, and one that makes the same sound with less. Play both, and check with your ears that nothing is lost.</p>
+<h3>How the Orchestra Works</h3>
+<p>In order to see how we can optimize an orchestra’s performance, it is useful to know how it will be rendered by the Csound program. In Csound, the orchestra is executed in a loop-like fashion. Every line of the orchestra that is part of an active instrument is being executed repeatedly so that it continues to generate new samples. In fact, the only parts of the orchestra that are not part of that loop are the <b>i</b>-time expressions. It should be evident that if we were to remove even one line from the instrument body, we could save the many executions of this line that would take place while the instrument was “playing.”</p>
+<div class="mod"><h4>Csound today</h4><p>This chapter was written for the computers of 1998. Today a laptop can run hundreds of these instruments at once, so it is fine to write clearly first. Optimizing still matters for a big piece, a phone, a small board such as a Raspberry Pi, or a web page like this one. Every tip was timed again in Csound 7, and the results are in <a href="#measured">Measured Today</a>. Most still hold. A few have turned around, and those are pointed out along the way.</p></div>
+</div></section>
+<section id="optimization"><div class="w"><h2>Optimization</h2>
+<p>It is important at this point to make the distinction between lines and operations. Even though the line count is a rough indication of efficiency, it is by no means sufficient. A line of code can include from one to tens of operations. Optimizing is about reducing that number of operations or replacing them with faster equivalents, not reducing the number of lines. Consider the two instruments shown in figure 4.1 and 4.2.</p>
+<figure data-d="401"><figcaption><b>Figure 4.1.</b> Block diagram of <em>instr 401</em> and <em>instr 402</em> illustrating “in-line” coding.</figcaption></figure>
+<div class="run" data-t="401"></div>
+<div class="run" data-t="402"></div><p class="cap"><b>Figure 4.2.</b> Orchestra code, two equally slow MIDI instruments. In <em>instr 401</em> <b>k</b>-rate expressions are evaluated on individual lines. In <em>instr 402,</em> expressions are evaluated in opcode arguments.</p>
+<p>Even though <em>instr 402</em> “looks” faster and more concise, it computes at the same speed as <em>instr 401.</em> That is because the number of operations remains the same, despite the fact that there are fewer lines. If we wanted to optimize this instrument we would attempt to reduce the number of operations, as shown in figures 4.3 and 4.4. In this case we have combined the two division operations into one. Taking advantage of algebraic expressions is always an excellent way of removing redundant operations.</p>
+<figure data-d="403"><figcaption><b>Figure 4.3.</b> Block diagram of <em>instr 403,</em> an optimized MIDI instrument.</figcaption></figure>
+<div class="run" data-t="403"></div><p class="cap"><b>Figure 4.4.</b> Orchestra code for <em>instr 403,</em> an optimized MIDI instrument in which the number of computations is reduced by fusing the 2 divisions into 1.</p>
+<p>These three instruments are played by a small MIDI file, <em>midi401.mid</em>. It holds one key down for eight seconds and moves the modulation wheel, which is controller 1. The flag <code>-Fmidi401.mid</code> in <code>&lt;CsOptions&gt;</code> tells Csound to play it, and <code>massign</code> sends MIDI channel 1 to the instrument. To play the instrument from your own keyboard on your own computer, replace that flag with <code>-Ma</code>. As the wheel goes down, the pitch goes up, because the instrument divides by the controller value. At the bottom of the wheel the value is 0, and you can't divide by that, so keep it above the bottom.</p>
+<p>In fact, operation reduction, as described above, is one way of optimizing code that applies to most languages. Csound, however, is a high-level language that has a lot of features “under the hood.” It is important that we know something about the internals of the code, so that we can optimize with greater success. It is often the case that there are two opcodes that do the same thing, with one being much faster than the other. Substituting the more efficient opcode will of course improve performance. This is knowledge that is not easy to gain. Furthermore, it changes as new versions of Csound and new hardware platforms become available. Tips that incorporate that knowledge will be shown in some of the following sections.</p>
+<p>The rest of the chapter will be in the form of a checklist, in no particular order, that contains some standard tips for improving performance.</p>
+</div></section>
+<section id="checklist"><div class="w"><h2>The Optimization Checklist</h2>
+<h3>Optimize the Rates</h3>
+<p>The easiest way to get better performance with minimal effort is to adjust the sampling and control rates. These two rates offer a performance/quality tradeoff. Even though expert users can select the right combination of rates on the first try, the decision may not be as clear for newer users.</p>
+<p>The sampling rate is the most important rate since this is the speed at which the orchestra will operate. If the sampling rate is high then the computer works harder; if it is lower then computation is more relaxed. This would be an easy optimization if there were not any other factor involved. But the sampling rate has to be at least twice as high as the highest audio frequency you wish to generate. If not, then unwanted effects can appear and the sound quality will not be as good.</p>
+<p>The high end of our frequency hearing range is around 20000 Hz, which would seem to require that we use a sampling rate of at least 40000. Not all sounds, however, include frequencies as high as that and we can often take advantage of information to improve performance. If you make use of instruments that do not have high-frequency content and you have performance problems, then you can afford to lower the sampling rate.</p>
+<p>If you are playing back a cymbal, then you would require almost all the range of audible frequencies in order to have an accurate rendition and the sampling rate would have to be high (such as 40000). But if you are synthesizing an acoustic bass, you can use a much lower sampling rate (22050 or even 11025), since the sound will most likely not contain higher frequencies. Many well known commercial synthesizers use sampling rates lower than the ideal 40000 and still sound great. Do not be tricked into believing that you must use a high sampling rate to get better quality; always let your ears be your guide.</p>
+<p>Just to give a feel for how the sampling rate should look: common values start from 8000 and go as high as 48000. Numbers outside that region will either produce low-quality sound or slow performance. Using a sampling rate greater than 48000 is redundant since additional quality would be inaudible. The in-between sampling rates are not always arbitrary numbers. Sound hardware usually handles the following standard sampling rates: 8000, 11025, 22050, 32000 and 44100. Using other values might result in soundfiles that are not playable from mainstream hardware and software.</p>
+<p>The control rate has a more subtle effect and a more involved explanation. In order to increase efficiency, Csound can compute more than one sample when an operation is called. It can generate more than one output sample during every iteration and gain in performance. The effect of this is impressive. If the control rate is equal to the sampling rate then we have the worst possible performance. You should never use this setting unless you have a strong reason to do so. If the control rate is set to half the sampling rate performance can improve by 60%. Usual settings have the control rate ranging from one-tenth to one-hundredth of the sampling rate. Such settings will speed up your instrument by more than 400%.</p>
+<div class="mod"><h4>Csound today</h4><p>The control rate is still the setting that matters most. In Csound 7, <em>instr 404</em> ran 3.0 times as fast with <code>ksmps = 32</code> as with <code>ksmps = 1</code>, and half the sampling rate made it 2.1 times as fast. The CSDs in this edition set <code>ksmps</code> and let Csound work out <code>kr</code>. For sound, stay at 44100 or 48000, which every modern interface expects. Above 48000 the benefit is mostly for sounds that distort or fold over, and the cost is real.</p></div>
+<h3>Avoid Interpolating Opcodes</h3>
+<p>In order to deal with memory constraints on older computers, Csound offers a set of interpolating opcodes (<b>oscili, foscili, tablei,</b> etc.). These opcodes perform additional computation so that we can use small f-tables, which usually offer low sound quality, and get the sound quality of large f-tables. In all modern computers, however, there is sufficient memory to render such opcodes useless. By using the original versions of the opcodes, instead of the interpolating versions, the performance improvements can start from 8% and go up to 30% per oscillator. The only change you need to perform in your code for this optimization is to remove the “<b>i</b>” character after <b>oscili, foscili</b> and <b>tablei.</b></p>
+<div class="mod"><h4>Csound today</h4><p>This one is still true: with a table of 4096 points, <code>oscil</code> was about 30% faster than <code>oscili</code>. But most people now choose the better sound, and use <code>oscili</code> or <code>poscil</code> unless they are short of power.</p></div>
+<h3>Use Specialized Opcodes</h3>
+<p>A common problem is that new users tend to implement certain synthesis techniques by using many simple opcodes. Even though this approach has a strong educational value, it is always inefficient. Csound is a big synthesis language that offers specialized opcodes for a variety of synthesis methods. Before you implement a synthesis method look at the manual and see if an opcode for it exists. Performance gains by using specialized opcodes can range from 20% (for simple FM instruments) to even more than 1000% (for FOF or granular synthesis).</p>
+<h3>Use the Lowest Variable Rate Possible</h3>
+<p>Csound opcodes are optimized to work with different rate variables and you always get better performance if you use the lowest rate. Consider for example, the following instrument that implements a simple vibrato, as shown in figures 4.5 and 4.6.</p>
+<figure data-d="404"><figcaption><b>Figure 4.5.</b> Block diagram of <em>instr 404</em> and <em>instr 405,</em> comparing <b>a</b>-rate with <b>k</b>-rate vibrato.</figcaption></figure>
+<div class="run" data-t="404"></div>
+<div class="run" data-t="405"></div><p class="cap"><b>Figure 4.6.</b> Orchestra code for <em>instr 404,</em> an inefficient <b>a</b>-rate vibrato instrument compared with <em>instr 405,</em> an efficient <b>k</b>-rate vibrato instrument.</p>
+<p>In this example we observed that the vibrato signal was not so fast as to be <b>a</b>-rate and we changed it to <b>k</b>-rate. Internally, the <b>oscil</b> opcode will be more efficient, since it would be using a lower rate variable. Similarly, if you have <b>k</b>-rate variables that do not change over time, you can get performance gains by changing them to <b>i</b>-rate.</p>
+<div class="mod"><h4>Csound today</h4><p>This is the biggest gain in the chapter. In Csound 7, <em>instr 405</em> runs about 5 times as fast as <em>instr 404</em>, and you cannot hear the difference.</p></div>
+<h3>Eliminate Redundant Operations</h3>
+<p>Sometimes instruments have many redundant operations. It is common to generate a signal in a certain range and then later to scale it. It is always more efficient to try and generate all signals in the form you want to use them so that they will not have to go through extra processing. For example, consider the instrument in figure 4.7.</p>
+<figure data-d="406"><figcaption><b>Figure 4.7.</b> Block diagram of <em>instr 406</em> and <em>instr 407,</em> comparing inefficient and efficient amplitude scaling.</figcaption></figure>
+<div class="run" data-t="406"></div>
+<div class="run" data-t="407"></div><p class="cap"><b>Figure 4.8.</b> Orchestra code comparing <em>instr 406,</em> an instrument with inefficiently scaled envelope to <em>instr 407,</em> an instrument with envelope scaled efficiently by setting the scale directly as an opcode argument.</p>
+<p>Now we have saved one multiplication. Of course you need to be careful when performing this optimization. If <em>k1</em> in the above example were used again with a different scaling, then it would not be possible to do this.</p>
+<div class="mod"><h4>Csound today</h4><p>The multiplication that <em>instr 407</em> saves happens once in each control period, so it hardly shows on the clock. The habit pays off when the extra work is at the audio rate.</p></div>
+<h3>Precompute Unnecessary Computations</h3>
+<p>Most synthesis methods offer more control than we want and we often do not take full advantage of an instrument. If we do not make full use of the inputs of every opcode, it suggests that we could use something more efficient. Here is a simple example using FM synthesis. If we do not use a varying modulation index and a varying frequency ratio then we are generating a constant waveform, which we can do much faster. In figure 4.9 we show a basic FM instrument in which <em>f 1</em> is a sine.</p>
+<div class="run" data-t="408"></div><p class="cap"><b>Figure 4.9.</b> Orchestra code for <em>instr 408,</em> an instrument illustrating redundant oscillator calculation.</p>
+<div class="run" data-t="409"></div><p class="cap"><b>Figure 4.10.</b> Orchestra code for <em>instr 409,</em> an optimized static FM instrument that reads a precomputed wavetable.</p>
+<p>In the instrument shown in figure 4.10, <em>f 1</em> is a frequency modulated sine wave. Thus performance improvements can start at 18% and go up very substantially.</p>
+<p>In this edition the table holds exactly one cycle of <em>instr 408</em>, worked out when the orchestra is loaded. The <code>while</code> loop that does it runs once, before the first note, and costs nothing while the instrument plays.</p>
+<h3>Use Value Converters Instead of Table Lookups</h3>
+<p>A standard optimization trick in computer science is to use table lookup instead of function calls. While in most programming languages, table lookup is faster than a function call, in Csound this is not true.</p>
+<figure data-d="410"><figcaption><b>Figure 4.11.</b> Block diagram of <em>instr 410</em> and <em>instr 411,</em> comparing efficient function calls using Csound’s value converters to Csound’s more inefficient table look-up.</figcaption></figure>
+<div class="run" data-t="410"></div>
+<div class="run" data-t="411"></div><p class="cap"><b>Figure 4.12.</b> Orchestra code for <em>instr 410</em> and <em>instr 411,</em> one using Csound’s value converters and function calls whereas the other is using inefficient table-lookup.</p>
+<p>In figure 4.12, <em>f 2</em> is a sine wave. The overhead of table lookup is much greater than the direct computation of the sine function. Performance improvement depends on the value converter but it can scale up to twice as fast.</p>
+<div class="mod"><h4>Csound today</h4><p><b>This tip has turned around.</b> In Csound 7 the table was about 2.1 times as fast as the function call, so here the older advice from computer science holds. The score now makes both instruments sound the same: the index in <em>instr 411</em> is counted in table positions, where 4096 is one full turn, and the table wraps around at its ends.</p></div>
+<h3>Use Multiplication Instead of Division</h3>
+<p>It is well known that computers are slower at performing division than multiplication. We can take advantage of that to perform a simple optimization. Expressions that divide a signal can be altered to use multiplication of the inverse as shown in figures 4.13 and 4.14.</p>
+<figure data-d="412"><figcaption><b>Figure 4.13.</b> Block diagram of <em>instr 412</em> and <em>instr 413,</em> comparing inefficient division to efficient multiplication.</figcaption></figure>
+<div class="run" data-t="412"></div>
+<div class="run" data-t="413"></div><p class="cap"><b>Figure 4.14.</b> Orchestra code for <em>instr 412</em> and <em>413,</em> comparing inefficient use of division with efficient use of multiplication.</p>
+<p>Performance improvement is not great, but when used consistently such an alteration can make a significant difference, especially if Csound is run on special purpose hardware such as digital-signal-processing (DSP) boards.</p>
+<div class="mod"><h4>Csound today</h4><p>No difference could be measured in Csound 7, at the control rate or at the audio rate. Listen to the two glides, too. They begin and end on the same pitches, but a straight line from 2 to 1 is not quite the inverse of a straight line from .5 to 1, so they travel there by different curves.</p></div>
+<h3>Use Linear Segments Instead of Exponential Segments</h3>
+<p>If there is no special reason not to do so, you can replace exponential segment opcodes such as <b>expseg</b> and <b>expon</b> with their linear counterparts <b>linseg</b> and <b>line</b>. This is a dangerous optimization, since it will change the way the instruments sound; but if sound fidelity has to be sacrificed for performance, this can be one of the first optimizations to take place. Usually the linear opcode is much faster than the exponential version.</p>
+<div class="mod"><h4>Csound today</h4><p><code>linseg</code> and <code>expseg</code> now run at nearly the same speed. The linear one was about 10% faster at the audio rate, and no faster at the control rate. Choose the one that sounds right.</p></div>
+<h3>Use Fewer Variables</h3>
+<p>Even though this seems like a memory optimization problem, it also affects performance. Consider the instruments shown in figures 4.15, 4.16, and 4.17. These compare the use of dedicated unique output variables to the reuse of many fewer output variables.</p>
+<figure data-d="414"><figcaption><b>Figure 4.15.</b> Block diagram of <em>instr 414</em> and <em>instr 415,</em> showing inefficient declaration of unique output variables versus the highly efficient reuse of the same variable.</figcaption></figure>
+<div class="run" data-t="414"></div><p class="cap"><b>Figure 4.16.</b> Orchestra code for <em>instr 414</em> illustrating the use of a unique <b>a</b>-rate variable for each output argument.</p>
+<div class="run" data-t="415"></div><p class="cap"><b>Figure 4.17.</b> Orchestra code for <em>instr 415,</em> showing the reuse of the same <b>a</b>-rate variable for each subsequent output.</p>
+<p>Every time we call <em>instr 414,</em> Csound has to allocate space for the five variables called for by this instrument design. Such allocation can be a time-consuming operation, especially in the case of audio variables. Also, since it takes place at an important point in performance, when other instrument initialization is taking place, it can cause an audible click every time we play a note. A simple way around this is to rewrite the instrument as shown in figure 4.17. This time only one allocation is requested and besides memory savings, we also reduce the risk of clicks. We also help improve data locality, which significantly helps performance on modern computers.</p>
+<p>It is important to use this tip judiciously. Constant re-use of a variable can make code hard to decipher and will certainly hinder any future debugging efforts.</p>
+<div class="mod"><h4>Csound today</h4><p>Csound 7 ran these two at the same speed. Memory is plentiful, and Csound sets aside the space for a note's variables in one piece. So give your signals names that say what they are. The square root in these instruments also leaves a steady offset in the signal, which would push your speakers out and hold them there, so a <code>dcblock</code> removes it at the end.</p></div>
+<h3>Avoid Printing and Disable Messages</h3>
+<p>A lot of users print debugging statements from their instruments and enable Csound’s runtime messages. This is useful when developing an instrument, but printing messages is one of the most inefficient operations you can ask your computer to perform. If there is no need for printed information, disable the messages using the <b>–m</b> 0 flag and remove the print statements from your code. Performance improvements can be extremely high and if you are generating audio in real-time you will also dramatically reduce the danger of audible clicks.</p>
+<h3>Be Wary of Soundfiles</h3>
+<p>On all computers, reading and writing to disk is a slow procedure. If you have an instrument that uses the <b>soundin</b> opcode you might want to consider rewriting it so that it references the sound from memory using an f-table. This is not always possible owing to memory constraints, but the efficiency gains are big. Also, the soundfile format that you use can make a big difference in performance. If you use a big-endian machine (most UNIX boxes and Macintoshes) it is best to use a big-endian format such as AIFF. For little-endian machines (x86 and DEC Alphas) it is best to use the WAVE format. If a computer has to write to a non-native byte format it will have to go through a conversion routine, which is usually slow. Disk input/output (I/O) can occupy a significant amount of the overall time of the computer’s work, so optimizing with respect to this feature is important.</p>
+<div class="mod"><h4>Csound today</h4><p>Reading from disk is much faster now, and so is changing the byte order of a sample, so this tip matters only when you play many files at once. If they are short, load them into tables with GEN1 before the piece begins.</p></div>
+</div></section>
+<section id="measured"><div class="w"><h2>Measured Today</h2>
+<p>This section is new in this edition. Each bar shows how many times as fast an instrument became with one change. A yellow bar is a real gain. A white one means that the change made no real difference, or made it slower.</p>
+<figure><svg viewBox="0 0 620 352" width="620" role="img" aria-label="How many times faster each change makes the instrument in Csound 7" class="th"><text x="322.0" y="39.0" text-anchor="end" class="sm">Control rate, not one sample at a time: ksmps 32 for 1</text><rect x="330" y="26" width="131.8" height="17" fill="var(--sun)" stroke="currentColor"/><text x="467.8" y="39.0" text-anchor="start" class="sm">3.0</text><text x="322.0" y="65.0" text-anchor="end" class="sm">Half the sampling rate: sr 22050 for 44100</text><rect x="330" y="52" width="90.4" height="17" fill="var(--sun)" stroke="currentColor"/><text x="426.4" y="65.0" text-anchor="start" class="sm">2.1</text><text x="322.0" y="91.0" text-anchor="end" class="sm">oscil for oscili</text><rect x="330" y="78" width="56.7" height="17" fill="var(--sun)" stroke="currentColor"/><text x="392.7" y="91.0" text-anchor="start" class="sm">1.3</text><text x="322.0" y="117.0" text-anchor="end" class="sm">foscili for two oscili</text><rect x="330" y="104" width="104.0" height="17" fill="var(--sun)" stroke="currentColor"/><text x="440.0" y="117.0" text-anchor="start" class="sm">2.4</text><text x="322.0" y="143.0" text-anchor="end" class="sm">k-rate vibrato for a-rate: 405 for 404</text><rect x="330" y="130" width="214.7" height="17" fill="var(--sun)" stroke="currentColor"/><text x="550.7" y="143.0" text-anchor="start" class="sm">4.9</text><text x="322.0" y="169.0" text-anchor="end" class="sm">Fused divisions: 403 for 401</text><rect x="330" y="156" width="51.2" height="17" fill="var(--sun)" stroke="currentColor"/><text x="387.2" y="169.0" text-anchor="start" class="sm">1.2</text><text x="322.0" y="195.0" text-anchor="end" class="sm">Envelope made to scale: 407 for 406</text><rect x="330" y="182" width="44.8" height="17" fill="none" stroke="currentColor"/><text x="380.8" y="195.0" text-anchor="start" class="sm">1.0</text><text x="322.0" y="221.0" text-anchor="end" class="sm">Table for steady FM: 409 for 408</text><rect x="330" y="208" width="241.2" height="17" fill="var(--sun)" stroke="currentColor"/><text x="577.2" y="221.0" text-anchor="start" class="sm">5.5</text><text x="322.0" y="247.0" text-anchor="end" class="sm">sin for table: 410 for 411</text><rect x="330" y="234" width="20.5" height="17" fill="none" stroke="currentColor"/><text x="356.5" y="247.0" text-anchor="start" class="sm">0.5</text><text x="322.0" y="273.0" text-anchor="end" class="sm">Multiply, not divide: 413 for 412</text><rect x="330" y="260" width="43.6" height="17" fill="none" stroke="currentColor"/><text x="379.6" y="273.0" text-anchor="start" class="sm">1.0</text><text x="322.0" y="299.0" text-anchor="end" class="sm">linseg for expseg</text><rect x="330" y="286" width="48.2" height="17" fill="var(--sun)" stroke="currentColor"/><text x="384.2" y="299.0" text-anchor="start" class="sm">1.1</text><text x="322.0" y="325.0" text-anchor="end" class="sm">One variable for five: 415 for 414</text><rect x="330" y="312" width="42.7" height="17" fill="none" stroke="currentColor"/><text x="378.7" y="325.0" text-anchor="start" class="sm">1.0</text><path class="da" d="M374.0 18.0L374.0 338.0"/><text x="374.0" y="13.0" text-anchor="middle" class="sm">no difference</text></svg><figcaption>The tips in this chapter, timed in Csound 7. (New in this edition.)</figcaption></figure>
+<p>Two hundred copies of each instrument were rendered for thirty seconds, without sending the sound anywhere, and each time is the best of several runs. This was the browser version of Csound 7, the same one that plays on this page, on one computer. On yours the numbers will be a little different, and in the desktop version of Csound they may be quite different. The order is what matters: first the rates, then the number of opcodes that run at the audio rate. Everything else is small.</p>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Concluding Remarks</h2>
+<p>These are some of the most common optimizations used in Csound. Be warned that Csound can behave differently on different architectures and some ways of doing things are not always faster than others. In general, on today’s general purpose computers, all of the above tips apply and it is only the performance ratio differences that vary. Also make sure you have a version optimized for your computer. If you have a Power Macintosh do not use the 68K processor version and if you have a Pentium Pro you can get much better performance from a version specifically for this CPU instead of a 486.</p>
+<p>Finally, note that, with the exception of the rates and exponential-to-linear sections, the optimizations that were presented do not alter the output of the instrument. Optimization that potentially alters the sound quality is a complicated procedure that requires strong listening and sound design abilities. This is a skill that Csound users develop slowly with experience and one that is hard to teach.</p>
+<p>To close this chapter, I will present a real-life inefficient instrument in figure 4.18 that you can use to test your optimization knowledge. If you optimize it well enough you should get a significant improvement in the speed of computation. Good luck!</p>
+<div class="run" data-t="416"></div><p class="cap"><b>Figure 4.18.</b> Highly inefficient orchestra as an assignment for user optimization.</p>
+<p>Try it yourself before you read on. Here is one answer. It makes exactly the same sound, and it runs 1.9 times as fast.</p>
+<div class="run" data-t="416a"></div>
+<p>Look at what went. Two of the three oscillators were never heard. The three divisions by 3 and the one by 10 have become one scaling factor, worked out once at the start of the note. What is left is what you hear. Can you do better?</p>
+<p>Paris Smaragdis</p><p style="color:var(--soft)">Chapter 4 of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch4-csds.js"></script>
+<script src="ch4-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#book">All chapters</a>'+[['intro','Introduction'],['optimization','Optimization'],['checklist','The Checklist'],['measured','Measured Today'],['conclusion','Concluding Remarks']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const t=(x,y,s,a='start')=>`<text x="${x}" y="${y}" class="in" text-anchor="${a}">${s}</text>`;
+const D={
+401:{v:[260,330],n:{m:['box',110,40,'MIDICTRL',{i:['1'],w:110}],a:['op',110,90,'÷',{r:'127'}],b:['box',110,133,'1 ÷ k2',{w:76}],c:['op',110,178,'×',{r:'440'}],o:['osc',95,240,'OSCIL',{i:['.3',''],s:'1',w:84}],u:['io',95,295,'']},w:[['m','a'],['a','b'],['b','c'],['c','o',21,205],['o','u']],x:t(122,72,'(k1)')+t(122,113,'(k2)')+t(122,163,'(k3)')+t(105,282,'(a1)')},
+403:{v:[260,280],n:{m:['box',110,40,'MIDICTRL',{i:['1'],w:110}],b:['op',110,85,'÷',{r:'127 ÷ k1'}],c:['op',110,125,'×',{r:'440'}],o:['osc',95,195,'OSCIL',{i:['.3',''],s:'1',w:84}],u:['io',95,250,'']},w:[['m','b'],['b','c'],['c','o',21,155],['o','u']],x:t(122,70,'(k1)')+t(122,110,'(k2)')+t(105,237,'(a1)')},
+404:{v:[520,280],n:{a:['osc',120,60,'OSCIL',{i:['5','1'],s:'1',w:84}],p:['op',120,110,'+',{r:'440'}],o:['osc',99,175,'OSCIL',{i:['.45',''],s:'1',w:84}],u:['io',99,235,''],a2:['osc',380,60,'OSCIL',{i:['5','1'],s:'1',w:84}],p2:['op',380,110,'+',{r:'440'}],o2:['osc',359,175,'OSCIL',{i:['.45',''],s:'1',w:84}],u2:['io',359,235,'']},w:[['a','p'],['p','o',21,137],['o','u'],['a2','p2'],['p2','o2',21,137],['o2','u2'],'M260 15V260'],x:t(10,20,'instr 404')+t(275,20,'instr 405')+t(130,96,'(a1)')+t(390,96,'(k1)')+t(109,218,'(a2)')+t(369,218,'(a1)')},
+406:{v:[520,270],n:{l:['env',130,55,'LINE',{i:['0','p3','1'],w:100}],m:['op',130,105,'×',{r:'.45'}],o:['osc',151,170,'OSCIL',{i:['','440'],s:'1',w:84}],u:['io',151,230,''],l2:['env',380,80,'LINE',{i:['0','p3','.45'],w:100}],o2:['osc',401,170,'OSCIL',{i:['','440'],s:'1',w:84}],u2:['io',401,230,'']},w:[['l','m'],['m','o',-21,132],['o','u'],['l2','o2',-21,125],['o2','u2'],'M260 15V255'],x:t(10,20,'instr 406')+t(275,20,'instr 407')+t(140,88,'(k1)')+t(390,113,'(k1)')+t(161,213,'(a1)')+t(411,213,'(a1)')},
+410:{v:[520,280],n:{o:['osc',110,65,'OSCIL',{i:['p5','440'],s:'1',w:84}],s:['box',110,135,'SIN',{w:70}],m:['op',110,190,'×',{r:'p4'}],u:['io',110,235,''],o2:['osc',370,65,'OSCIL',{i:['p5','440'],s:'1',w:84}],s2:['box',391,135,'TABLE',{i:['','2'],w:84}],m2:['op',391,190,'×',{r:'p4'}],u2:['io',391,235,'']},w:[['o','s'],['s','m'],['m','u'],['o2','s2',-21],['s2','m2'],['m2','u2'],'M260 15V260'],x:t(10,20,'instr 410')+t(275,20,'instr 411')+t(120,108,'(a1)')+t(330,110,'(a1)','end')+t(120,170,'(a2)')+t(401,170,'(a2)')},
+412:{v:[520,280],n:{l:['env',130,55,'LINE',{i:['.5','p3','1'],w:100}],m:['op',130,110,'÷',{r:'440 ÷ k1'}],o:['osc',109,175,'OSCIL',{i:['.6',''],s:'1',w:84}],u:['io',109,235,''],l2:['env',390,55,'LINE',{i:['2','p3','1'],w:100}],m2:['op',390,110,'×',{r:'440'}],o2:['osc',369,175,'OSCIL',{i:['.6',''],s:'1',w:84}],u2:['io',369,235,'']},w:[['l','m'],['m','o',21,137],['o','u'],['l2','m2'],['m2','o2',21,137],['o2','u2'],'M260 15V260'],x:t(10,20,'instr 412')+t(275,20,'instr 413')+t(140,93,'(k1)')+t(400,93,'(k1)')+t(119,218,'(a1)')+t(379,218,'(a1)')},
+414:{v:[520,440],n:Object.assign({},...[['',110],['2',370]].map(([k,x])=>({['o'+k]:['osc',x,60,'OSCIL',{i:['.24','p5'],s:'1',w:84}],['d'+k]:['op',x,115,'÷',{r:'2'}],['p'+k]:['op',x,160,'+',{r:'.12'}],['q'+k]:['box',x,210,'SQRT',{w:80}],['r'+k]:['box',x,275,'REVERB',{i:['','1'],w:100}],['b'+k]:['box',x,330,'DCBLOCK',{w:110}],['m'+k]:['op',x,375,'×',{r:'p4'}],['u'+k]:['io',x,412,'']}))),w:['','2'].flatMap(k=>[['o'+k,'d'+k],['d'+k,'p'+k],['p'+k,'q'+k],['q'+k,'r'+k,-25,242],['r'+k,'b'+k],['b'+k,'m'+k],['m'+k,'u'+k]]).concat('M260 15V420'),x:t(10,20,'instr 414')+t(275,20,'instr 415')+[['(a1)',99],['(a2)',142],['(a3)',186],['(a4)',238],['(a5)',306]].map(([s,y])=>t(y===238?98:122,y,s,y===238?'end':'start')+t(y===238?358:382,y,'(a1)',y===238?'end':'start')).join('')}
+};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb midictrl massign delay1 sqrt sin cos table tablew dcblock reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch4-style')==='modern'?'modern':'classic';
+const key=t=>`ch4-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch4-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='416')$('#hero-play').textContent=s==='Play'?'Play the last instrument':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='416'?stop():play('416');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='416')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
