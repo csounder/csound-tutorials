@@ -65,6 +65,8 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 14 | [Using Csound for Sonification](cd14/) | David Rossiter | [PDF](downloads/Csound-Book-CD-Chapter-14.pdf) | [Notes](cd14/NOTES.md) |
 | 15 | [An Introduction to Sound Synthesis with Wavelet Packets](cd15/) | Pedro A. G. Batista | [PDF](downloads/Csound-Book-CD-Chapter-15.pdf) | [Notes](cd15/NOTES.md) |
 | 16 | [Neural Processing in Csound](cd16/) | Pedro A. G. Batista | [PDF](downloads/Csound-Book-CD-Chapter-16.pdf) | [Notes](cd16/NOTES.md) |
+| 17 | [Tools for Heterodyne Data Manipulation](cd17/) | Fabio P. Bertolotti | [PDF](downloads/Csound-Book-CD-Chapter-17.pdf) | [Notes](cd17/NOTES.md) |
+| 18 | [NetSound: Structured Audio using Auditory Group Theory](cd18/) | Michael A. Casey | [PDF](downloads/Csound-Book-CD-Chapter-18.pdf) | [Notes](cd18/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
