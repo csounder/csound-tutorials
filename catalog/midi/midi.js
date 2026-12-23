@@ -2,15 +2,16 @@
 (()=>{
 const box=document.getElementById('midilab');if(!box||!self.MIDI)return;
 const D=self.MIDI,$=(q,r=box)=>r.querySelector(q),$$=(q,r=box)=>[...r.querySelectorAll(q)];
-const C=D.ctl.map(([ch,name,cc,v])=>({ch,name,cc,v,d:v,dcc:cc})),by=Object.fromEntries(C.map(c=>[c.ch,c]));
+const MK=D.mem||'',C=D.ctl.map(([ch,name,cc,v,fmt])=>({ch,name,cc,v,d:v,dcc:cc,fmt})),by=Object.fromEntries(C.map(c=>[c.ch,c]));
 const mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const ccs=mem.get('csound-midi-cc');if(ccs)C.forEach(c=>{if(ccs[c.ch]>=0)c.cc=ccs[c.ch]});
+const ccs=mem.get('csound-midi-cc'+MK);if(ccs)C.forEach(c=>{if(ccs[c.ch]>=0)c.cc=ccs[c.ch]});
 const pct=v=>Math.round(v*100)+'%',show={cutoff:v=>{const f=40*2**(v*8.9);return f<1000?Math.round(f)+' Hz':(f/1000).toFixed(1)+' kHz'},pan:v=>Math.abs(v-.5)<.01?'center':(v<.5?'L ':'R ')+Math.round(Math.abs(v-.5)*200),delaytime:v=>Math.round((.02+v*1.2)*1000)+' ms'};
-const G=[[['Moog filter',['cutoff','feedback']],['Output',['volume','pan']]],[['Chorus',['chorussend']],['Reverb',['reverbsend','reverbtime']]],[['Delay',['delaysend','delaytime','delayfb']]]];
-const SH={cutoff:'Cutoff',feedback:'Feedback',volume:'Volume',pan:'Pan',chorussend:'Send',reverbsend:'Send',reverbtime:'Time',delaysend:'Send',delaytime:'Time',delayfb:'Feedback'};
+const num=(v,u)=>{const a=Math.abs(v);if(u==='s'&&a<.1)return(a*1000).toFixed(a<.01?1:0)+' ms';return u==='Hz'&&a>=1000?(v/1000).toFixed(1)+' kHz':(a>=100?Math.round(v):a>=10?v.toFixed(1):v.toFixed(2).replace(/(\.\d)0$/,'$1'))+(u?' '+u:'')};for(const c of C){const f=c.fmt;if(!f)continue;if(f[0]==='opt'){c.opts=f[1];show[c.ch]=v=>f[1][Math.round(v*(f[1].length-1))]}else show[c.ch]=f[0]==='exp'?v=>num(f[1]*(f[2]/f[1])**v,f[3]):v=>num(f[1]+v*(f[2]-f[1]),f[3])}
+const G=D.groups||[[['Moog filter',['cutoff','feedback']],['Output',['volume','pan']]],[['Chorus',['chorussend']],['Reverb',['reverbsend','reverbtime']]],[['Delay',['delaysend','delaytime','delayfb']]]];
+const SH=D.short||{cutoff:'Cutoff',feedback:'Feedback',volume:'Volume',pan:'Pan',chorussend:'Send',reverbsend:'Send',reverbtime:'Time',delaysend:'Send',delaytime:'Time',delayfb:'Feedback'};
 box.innerHTML=`<div class="top"><button class="pw">Start</button><label class="f">Instrument<select class="ins">${D.list.map(v=>`<option value="${v.file}">${v.id} ${v.title}</option>`).join('')}</select></label><label class="f">MIDI keyboard<select class="inp"><option value="">Computer keys and mouse</option></select></label><button class="rec" disabled>Record audio</button><button class="sv">Save CSD</button><button class="cb">Save for Cabbage</button></div>
 <div class="scr"><div><span>Waveform</span><canvas class="wf"></canvas></div><div><span>Spectrum, 40 Hz to 16 kHz</span><canvas class="sp"></canvas></div></div>
-<div class="ct">${G.map(G=>'<div>'+G.map(([g,l])=>`<fieldset><legend>${g}</legend>${l.map(c=>`<div class="k" data-c="${c}"><span>${SH[c]}</span><input type="range" min="0" max="1" step=".001" aria-label="${g} ${SH[c]}"><output></output><button title="MIDI learn: click, then move a knob or slider on your keyboard"></button></div>`).join('')}</fieldset>`).join('')+'</div>').join('')}</div>
+<div class="ct">${G.map(G=>'<div>'+G.map(([g,l])=>`<fieldset><legend>${g}</legend>${l.map(c=>`<div class="k" data-c="${c}"><span>${SH[c]}</span>${by[c].opts?`<select aria-label="${g} ${SH[c]}">${by[c].opts.map((o,i,a)=>`<option value="${i/(a.length-1)}">${o}</option>`).join('')}</select><input type="hidden">`:`<input type="range" min="0" max="1" step=".001" aria-label="${g} ${SH[c]}">`}<output></output><button title="MIDI learn: click, then move a knob or slider on your keyboard"></button></div>`).join('')}</fieldset>`).join('')+'</div>').join('')}</div>
 <div class="ps"><label class="f">Presets<select class="pr"></select></label><label class="f">Name<input class="nm2" type="text" maxlength="40" placeholder="My keyboard" autocomplete="off"></label><button class="psv">Save preset</button><button class="pdl" disabled>Delete</button><button class="pex">Export all</button><button class="pim">Import</button><input class="pfi" type="file" accept=".json,application/json" hidden></div>
 <div class="kb" role="application" aria-label="Piano keyboard. Play with the mouse, or with the letters of the computer keyboard."></div>
 <div class="ks"><button class="od" aria-label="One octave down">Octave −</button><button class="ou" aria-label="One octave up">Octave +</button><button class="pn">All notes off</button><button class="rc">Reset the CCs</button><p>Play the lower octave with Z S X D C V G B H N J M and the upper one with Q 2 W 3 E R 5 T 6 Y 7 U. The [ and ] keys change the octave. Play near the front of a key for a louder note.</p></div>
@@ -20,29 +21,29 @@ const say=(t,e)=>{const m=$('.msg');m.textContent=t;m.classList.toggle('er',!!e)
 let cur=D.list[0],text=null,run=null,learn=null,oct=0;
 const style=()=>document.body.classList.contains('mdrn')?'modern':'classic',src=()=>text??D.csd[cur.file][style()];
 const bake=s=>{for(const c of C){s=s.replace(new RegExp(`(chnset[ (]+)[\\d.]+(, *"${c.ch}")`),`$1${+c.v.toFixed(3)}$2`).replace(new RegExp(`(chnset[ (]+)[\\d.]+(, *"cc_${c.ch}")`),`$1${c.cc}$2`)}return s};
-const fill=()=>{$('textarea').value=bake(src())};
+const fill=()=>{$('textarea').value=bake(src());if(D.groups){const s=src();for(const c of C)$(`.k[data-c=${c.ch}]`).hidden=!s.includes(`"${c.ch}"`);$$('.ct fieldset').forEach(f=>f.hidden=![...f.querySelectorAll('.k')].some(k=>!k.hidden));$$('.ct>div').forEach(d=>d.hidden=![...d.children].some(f=>!f.hidden))}};
 const file=(name,data,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
 /* ---- controllers ---- */
 const put=(ch,v)=>run?.cs?.setControlChannel(ch,v).catch(()=>{});
-function draw1(c){const k=$(`.k[data-c=${c.ch}]`),i=$('input',k);if(+i.value!==c.v)i.value=c.v;$('output',k).textContent=(show[c.ch]||pct)(c.v);const b=$('button',k);b.textContent=learn===c?'Move it…':'CC '+c.cc;b.classList.toggle('w',learn===c)}
-C.forEach(c=>{const k=$(`.k[data-c=${c.ch}]`);$('input',k).oninput=e=>{c.v=+e.target.value;recCC(c.cc,Math.round(c.v*127));put(c.ch,c.v);draw1(c)};$('input',k).ondblclick=()=>{c.v=c.d;put(c.ch,c.v);draw1(c)};
+function draw1(c){const k=$(`.k[data-c=${c.ch}]`),i=$('input',k);if(+i.value!==c.v)i.value=c.v;if(c.opts){k.classList.add('op');$('select',k).selectedIndex=Math.round(c.v*(c.opts.length-1))}$('output',k).textContent=(show[c.ch]||pct)(c.v);const b=$('button',k);b.textContent=learn===c?'Move it…':'CC '+c.cc;b.classList.toggle('w',learn===c)}
+C.forEach(c=>{const k=$(`.k[data-c=${c.ch}]`);$('input',k).oninput=e=>{c.v=+e.target.value;recCC(c.cc,Math.round(c.v*127));put(c.ch,c.v);draw1(c)};if(c.opts)$('select',k).onchange=e=>{c.v=+e.target.value;recCC(c.cc,Math.round(c.v*127));put(c.ch,c.v);draw1(c)};$('input',k).ondblclick=()=>{c.v=c.d;put(c.ch,c.v);draw1(c)};
  $('button',k).onclick=()=>{const o=learn;learn=o===c?null:c;if(o)draw1(o);draw1(c);put('learn',learn?C.indexOf(c)+2:1);say(learn?`Move a knob or slider on your MIDI keyboard to control ${c.name.toLowerCase()}. Click again to cancel.`:'')};draw1(c)});
-$('.rc').onclick=()=>{C.forEach(c=>{c.cc=c.dcc;put('cc_'+c.ch,c.cc);draw1(c)});mem.set('csound-midi-cc',null);mem.set('csound-midi-last','');say('The CC numbers are the defaults again: 1, 10 and 21 to 28.')};
-function ccIn(n,v){if(learn){const c=learn;learn=null;C.forEach(x=>{if(x!==c&&x.cc===n){x.cc=c.cc;put('cc_'+x.ch,x.cc);draw1(x)}});c.cc=n;put('cc_'+c.ch,n);put('learn',1);mem.set('csound-midi-cc',Object.fromEntries(C.map(x=>[x.ch,x.cc])));mem.set('csound-midi-last','');say(`${c.name} is now on CC ${n}. Save a preset to keep this setup.`)}
+$('.rc').onclick=()=>{C.forEach(c=>{c.cc=c.dcc;put('cc_'+c.ch,c.cc);draw1(c)});mem.set('csound-midi-cc'+MK,null);mem.set('csound-midi-last'+MK,'');say(D.groups?'The CC numbers are the defaults again.':'The CC numbers are the defaults again: 1, 10 and 21 to 28.')};
+function ccIn(n,v){if(learn){const c=learn;learn=null;C.forEach(x=>{if(x!==c&&x.cc===n){x.cc=c.cc;put('cc_'+x.ch,x.cc);draw1(x)}});c.cc=n;put('cc_'+c.ch,n);put('learn',1);mem.set('csound-midi-cc'+MK,Object.fromEntries(C.map(x=>[x.ch,x.cc])));mem.set('csound-midi-last'+MK,'');say(`${c.name} is now on CC ${n}. Save a preset to keep this setup.`)}
  C.forEach(c=>{if(c.cc===n){c.v=v/127;draw1(c)}})}
-/* ---- presets: the CC numbers and the positions of all ten controls, for every chapter of this site ---- */
-const PK='csound-midi-presets',P=()=>mem.get(PK)||{},pr=$('.pr'),nm=$('.nm2');let asked=0;
-function plist(sel=''){const p=P();pr.innerHTML='<option value="">Default (CC 1, 10, 21 to 28)</option>';Object.keys(p).sort((a,b)=>a.localeCompare(b)).forEach(k=>{const o=document.createElement('option');o.value=o.textContent=k;pr.append(o)});pr.value=k0(p,sel);nm.value=pr.value;$('.pdl').disabled=!pr.value;$('.pdl').textContent='Delete';asked=0}
+/* ---- presets: the CC numbers and the positions of all ten controls, for every chapter of this site (the design pages keep their own) ---- */
+const PK='csound-midi-presets'+MK,P=()=>mem.get(PK)||{},pr=$('.pr'),nm=$('.nm2');let asked=0;
+function plist(sel=''){const p=P();pr.innerHTML=`<option value="">${D.groups?'Default settings':'Default (CC 1, 10, 21 to 28)'}</option>`;Object.keys(p).sort((a,b)=>a.localeCompare(b)).forEach(k=>{const o=document.createElement('option');o.value=o.textContent=k;pr.append(o)});pr.value=k0(p,sel);nm.value=pr.value;$('.pdl').disabled=!pr.value;$('.pdl').textContent='Delete';asked=0}
 const k0=(p,k)=>k&&p[k]?k:'';
-function pset(x){C.forEach(c=>{const q=x?.[c.ch]||[c.dcc,c.d];if(q[0]>=0&&q[0]<128)c.cc=q[0]|0;if(q[1]>=0&&q[1]<=1)c.v=+q[1];put(c.ch,c.v);put('cc_'+c.ch,c.cc);draw1(c)});mem.set('csound-midi-cc',Object.fromEntries(C.map(c=>[c.ch,c.cc])))}
-pr.onchange=()=>{const k=pr.value;pset(P()[k]);plist(k);mem.set('csound-midi-last',k);say(k?`Preset ${k}: its CC numbers and settings are on.`:'The default CC numbers and settings are on.')};
-$('.psv').onclick=()=>{const k=nm.value.trim();if(!k){nm.focus();return say('Type a name for the preset first, such as the name of your keyboard.',1)}const p=P(),old=!!p[k];p[k]=Object.fromEntries(C.map(c=>[c.ch,[c.cc,+c.v.toFixed(3)]]));mem.set(PK,p);if(!P()[k])return say('This browser does not let the page save presets. Try a normal window, not a private one.',1);plist(k);mem.set('csound-midi-last',k);say(`${old?'Updated':'Saved'} the preset ${k}. You can use it in every chapter.`)};
+function pset(x){C.forEach(c=>{const q=x?.[c.ch]||[c.dcc,c.d];if(q[0]>=0&&q[0]<128)c.cc=q[0]|0;if(q[1]>=0&&q[1]<=1)c.v=+q[1];put(c.ch,c.v);put('cc_'+c.ch,c.cc);draw1(c)});mem.set('csound-midi-cc'+MK,Object.fromEntries(C.map(c=>[c.ch,c.cc])))}
+pr.onchange=()=>{const k=pr.value;pset(P()[k]);plist(k);mem.set('csound-midi-last'+MK,k);say(k?`Preset ${k}: its CC numbers and settings are on.`:'The default CC numbers and settings are on.')};
+$('.psv').onclick=()=>{const k=nm.value.trim();if(!k){nm.focus();return say('Type a name for the preset first, such as the name of your keyboard.',1)}const p=P(),old=!!p[k];p[k]=Object.fromEntries(C.map(c=>[c.ch,[c.cc,+c.v.toFixed(3)]]));mem.set(PK,p);if(!P()[k])return say('This browser does not let the page save presets. Try a normal window, not a private one.',1);plist(k);mem.set('csound-midi-last'+MK,k);say(`${old?'Updated':'Saved'} the preset ${k}. ${D.groups?'It works in every step.':'You can use it in every chapter.'}`)};
 nm.onkeydown=e=>{if(e.key==='Enter')$('.psv').click()};
 $('.pdl').onclick=()=>{const k=pr.value,b=$('.pdl');if(!k)return;if(!asked){asked=1;b.textContent='Really delete?';setTimeout(()=>{if(asked){asked=0;b.textContent='Delete'}},4000);return}const p=P();delete p[k];mem.set(PK,p);plist();say(`Deleted the preset ${k}. The controls stay as they are.`)};
 $('.pex').onclick=()=>{const n=Object.keys(P()).length;if(!n)return say('There are no presets to export yet.',1);file('csound-midi-presets.json',JSON.stringify(P(),null,1),'application/json');say(`Exported ${n} preset${n>1?'s':''}. Import the file on another computer or in another browser.`)};
 $('.pim').onclick=()=>$('.pfi').click();
 $('.pfi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text()),p=P();let n=0;for(const k in x){const q={};for(const c of C){const v=x[k]?.[c.ch];if(Array.isArray(v)&&v[0]>=0&&v[0]<128&&v[1]>=0&&v[1]<=1)q[c.ch]=[v[0]|0,+v[1]]}if(Object.keys(q).length){p[k.slice(0,40)]=q;n++}}if(!n)throw 0;mem.set(PK,p);plist();say(`Imported ${n} preset${n>1?'s':''}.`)}catch{say('That file has no presets in it.',1)}};
-plist(mem.get('csound-midi-last')||'');if(pr.value)pset(P()[pr.value]);
+plist(mem.get('csound-midi-last'+MK)||'');if(pr.value)pset(P()[pr.value]);
 /* ---- notes ---- */
 const held=new Map();
 const midi=(a,b,c)=>run?.on&&run.cs.midiMessage(a,b,c).catch(()=>{});
@@ -79,6 +80,7 @@ async function power(){if(run)return stop();$$('.pw').forEach(b=>b.textContent='
   const cs=me.cs=await Csound({audioContext:me.ac,useWorker:false,autoConnect:false,inputChannelCount:0,outputChannelCount:2});await up;if(run!==me)return end(me);
   cs.on('message',log);const code=text??bake(src());
   if(self.SAMPLES)for(const n in SAMPLES)if(code.includes(n))await cs.fs.writeFile(n,Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0)));
+  if(D.urls)await Promise.all(Object.keys(D.urls).filter(n=>code.includes(n)).map(async n=>{const r=await fetch(D.urls[n]);if(!r.ok)throw Error(n);await cs.fs.writeFile(n,new Uint8Array(await r.arrayBuffer()))}));
   if(D.samples)for(const n in D.samples)if(code.includes(n))await cs.fs.writeFile(n,Uint8Array.from(atob(D.samples[n]),c=>c.charCodeAt(0)));
   if(await cs.compileCSD(code,1)!==0)throw Error('Csound could not run this code. The console below has the reason.');
   try{navigator.requestMIDIAccess=async()=>({})}catch{} // this page passes the MIDI messages on, so that you can choose the input

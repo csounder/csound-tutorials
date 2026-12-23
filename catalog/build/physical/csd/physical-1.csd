@@ -1,0 +1,93 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac -Ma -m0
+</CsOptions>
+<CsInstruments>
+; physical-1.csd: One mode
+; Step 1 of 5: Build a physical model. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
+          chnset    0.7, "volume"
+          chnset    1, "cc_volume"
+          chnset    1, "learn"        ; 1 = NOT LEARNING
+
+gaL       init      0                 ; EVERY NOTE ADDS ITS SOUND TO THESE TWO
+gaR       init      0
+gkcc      init      0                 ; THE LAST CONTROLLER THAT CAME IN
+gkccval   init      0
+gknewcc   init      0
+          massign   0, 1              ; ALL MIDI CHANNELS PLAY INSTR 1
+ivolume   chnget    "volume"
+gkvolume  init      ivolume
+
+; THE FUNCTION TABLES
+; FIVE MATERIALS: THE RATIOS OF TEN MODES
+gimt      ftgen     1, 0, 8, -2, 2, 3, 4, 5, 6 ; THE NUMBERS OF THE TABLES
+giwood    ftgen     2, 0, 16, -2, 1, 2.756, 5.404, 8.933, 13.34, 18.64, 24.8, 31.9, 39.9, 48.8 ; A BAR
+giglas    ftgen     3, 0, 16, -2, 1, 2.32, 4.25, 6.63, 9.38, 12.22, 15.2, 18.4, 21.9, 25.7 ; A GLASS
+giplat    ftgen     4, 0, 16, -2, 1, 1.47, 2.09, 2.56, 3.39, 4.12, 5.07, 5.92, 6.7, 7.93 ; A PLATE
+giskin    ftgen     5, 0, 16, -2, 1, 1.594, 2.136, 2.296, 2.653, 2.918, 3.156, 3.501, 3.6, 3.652 ; A DRUM SKIN
+gistri    ftgen     6, 0, 16, -2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ; A STRING
+
+; ONE CONTROLLER: A KNOB ON THE SCREEN AND A MIDI CC SHARE ONE CHANNEL
+          opcode    Control, k, Si
+Sname, inum xin
+Scc       sprintf   "cc_%s", Sname
+kcc       chnget    Scc               ; THE CC NUMBER OF THIS CONTROL
+klearn    chnget    "learn"
+          if        gknewcc == 1 then
+          if        klearn == inum then ; MIDI LEARN: THIS CONTROL IS WAITING
+kcc       =         gkcc
+          chnset    kcc, Scc
+          chnset    k(1), "learn"
+          endif
+          if        gkcc == kcc then
+          chnset    gkccval/127, Sname
+          endif
+          endif
+kval      chnget    Sname
+isv       chnget    Sname
+kval      portk     kval, .03, isv    ; NO STEPS WHEN YOU TURN IT
+          xout      kval
+          endop
+
+          instr     1                 ; ONE NOTE OF THE KEYBOARD
+icps      cpsmidi
+iamp      ampmidi   .5
+kbend     pchbend                     ; FROM -1 TO 1
+kcps      =         icps*semitone(kbend*2) ; TWO SEMITONES UP OR DOWN
+ahit      mpulse    1, 0
+amode     mode      ahit, kcps, 400   ; FREQUENCY AND QUALITY: THE HIGHER THE Q, THE LONGER IT RINGS
+aout      =         amode*icps/sr*40
+kenv      madsr     .0001, .1, 1, .5
+gaL       =         gaL+aout*kenv*iamp
+gaR       =         gaR+aout*kenv*iamp
+          endin
+
+          instr     90                ; READS THE MIDI CONTROLLERS
+kstatus, kchan, kdata1, kdata2 midiin
+gknewcc   =         (kstatus == 176 ? 1 : 0)
+gkcc      =         kdata1
+gkccval   =         kdata2
+kvolume   Control   "volume", 2
+gkvolume  =         kvolume
+          endin
+
+          instr     95                ; THE OUTPUT FOR ALL NOTES TOGETHER
+          outs      tanh(gaL*gkvolume*gkvolume*2), tanh(gaR*gkvolume*gkvolume*2) ; TANH KEEPS A FULL CHORD FROM CLIPPING
+gaL       =         0
+gaR       =         0
+          endin
+
+</CsInstruments>
+<CsScore>
+; THE CONTROLS AND THE OUTPUT ARE ALWAYS ON
+i 90 0 z
+i 95 0 z
+</CsScore>
+</CsoundSynthesizer>

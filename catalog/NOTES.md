@@ -18,6 +18,10 @@ The pilot is made from the 129 CSD files of "Selected Instruments" on the 2011 D
 - When an amplitude could not be followed through the code, the numbers stay as they were, and the level is set at the output (`/32768`).
 - The phase vocoder files (.pvc) were made again from the sounds of the Amsterdam Catalog.
 
+## Design paths
+
+Step-by-step courses in `build/`, written for this edition. Every step is a complete MIDI instrument in classic and modern style and was played in the browser in both. The sources are named at the end of each path. The recordings are from the Csound Catalog DVD.
+
 ## Questions for Dr. B
 
 1. First names: Sumy, Brandt and Volkov are listed with their last names only.
