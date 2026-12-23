@@ -1,4 +1,4 @@
-# The Csound Catalog, CSD edition: notes on the pilot
+# The Csound Catalog, CSD edition: notes
 
 The pilot is made from the 129 CSD files of "Selected Instruments" on the 2011 DVD. Five of them are the same instrument twice, and `bellfunc` is a tool that makes a table for `endless`, so 123 entries remain.
 
@@ -9,6 +9,14 @@ The pilot is made from the 129 CSD files of "Selected Instruments" on the 2011 D
 - All 246 CSD files were played in the browser version of Csound 7.0, and also in Csound 7.1 on the desktop. The classic versions also run in Csound 6.18.
 - Corrections are described on the page of each instrument, under "What was changed".
 - "Sounds like this" and the sound map come from measurements: brightness, spread, noisiness, pitch, attack, rhythm, movement, and the shape of the spectrum.
+
+## Group 2: Risset, Dodge and Jerse, Amsterdam
+
+150 instruments from Catalog 2.5: the rest of the Risset Catalog, the rest of the Dodge and Jerse collection, and the Amsterdam Catalog by John-Philipp Gather with his texts.
+
+- Files with the same instrument under two names appear once. `bellfunc`, `88_01_1` and `88_01_2` only write a table, `risset.orc` holds several of the others, and the sample of `60_22_1c` is lost.
+- When an amplitude could not be followed through the code, the numbers stay as they were, and the level is set at the output (`/32768`).
+- The phase vocoder files (.pvc) were made again from the sounds of the Amsterdam Catalog.
 
 ## Questions for Dr. B
 
