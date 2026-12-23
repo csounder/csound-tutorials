@@ -21,6 +21,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 7 | [Designing Legato Instruments in Csound](chapter7/) | Richard Dobson | [PDF](downloads/Csound-Book-Chapter-7.pdf) | [Notes](chapter7/NOTES.md) |
 | 8 | [Contiguous-Group Wavetable Synthesis of the French Horn in Csound](chapter8/) | Andrew Horner and Lydia Ayers | [PDF](downloads/Csound-Book-Chapter-8.pdf) | [Notes](chapter8/NOTES.md) |
 | 9 | [FM Synthesis and Morphing in Csound: from Percussion to Brass](chapter9/) | Brian Evans | [PDF](downloads/Csound-Book-Chapter-9.pdf) | [Notes](chapter9/NOTES.md) |
+| 10 | [Modeling “Classic” Electronic Keyboards in Csound](chapter10/) | Hans Mikelson | [PDF](downloads/Csound-Book-Chapter-10.pdf) | [Notes](chapter10/NOTES.md) |
 | 11 | [A Survey of Classic Synthesis Techniques in Csound](chapter11/) | Rajmil Fischman | [PDF](downloads/Csound-Book-Chapter-11.pdf) | [Notes](chapter11/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
