@@ -87,6 +87,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 36 | [Composing with Csound on the Macintosh](cd36/) | Matt Ingalls | [PDF](downloads/Csound-Book-CD-Chapter-36.pdf) | [Notes](cd36/NOTES.md) |
 | 37 | [Composing With Csound: adeson TN](cd37/) | Magdalena Klapper | [PDF](downloads/Csound-Book-CD-Chapter-37.pdf) | [Notes](cd37/NOTES.md) |
 | 38 | [The Csound SuperSampler/Sequencer](cd38/) | James Mobberley | [PDF](downloads/Csound-Book-CD-Chapter-38.pdf) | [Notes](cd38/NOTES.md) |
+| 39 | [Granular Strategies](cd39/) | Jon Christopher Nelson | [PDF](downloads/Csound-Book-CD-Chapter-39.pdf) | [Notes](cd39/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 

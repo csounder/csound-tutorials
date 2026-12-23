@@ -279,7 +279,10 @@ const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js
 let lib=null,run=null;
 const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
 const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
-const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const sayQ=new Map();let sayT=0;
+const say=(r,m,err)=>{if(!sayQ.has(r))sayQ.set(r,[]);const q=sayQ.get(r);q.push([m,err]);if(q.length>4000)q.splice(200,1000);sayT||=setTimeout(sayAll,60)};
+function sayAll(){sayT=0;for(const[r,q]of sayQ){sayQ.delete(r);r.log.append(...q.map(([m,err])=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';return s}));
+ const x=r.log.childNodes.length-601;if(x>0){for(let i=0;i<x;i++)r.log.childNodes[200].remove()}r.log.scrollTop=1e9}}
 const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='2101')$('#hero-play').textContent=s==='Play'?'Make Bach follow the taps':s};
 async function play(t){
  if(run)await stop();
