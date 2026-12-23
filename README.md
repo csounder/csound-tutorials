@@ -40,6 +40,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 26 | [Convolution in Csound: Traditional and Novel Applications](chapter26/) | Erik Spjut | [PDF](downloads/Csound-Book-Chapter-26.pdf) | [Notes](chapter26/NOTES.md) |
 | 27 | [Working with Csound’s ADSYN, LPREAD, and LPRESON Opcodes](chapter27/) | Magdalena Klapper | [PDF](downloads/Csound-Book-Chapter-27.pdf) | [Notes](chapter27/NOTES.md) |
 | 28 | [Csound’s Phase Vocoder and Extensions](chapter28/) | Richard Karpen | [PDF](downloads/Csound-Book-Chapter-28.pdf) | [Notes](chapter28/NOTES.md) |
+| 29 | [Efficient Implementation of Analog Waveshaping in Csound](chapter29/) | Michael A. Pocino | [PDF](downloads/Csound-Book-Chapter-29.pdf) | [Notes](chapter29/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
