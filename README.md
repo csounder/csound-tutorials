@@ -41,6 +41,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 27 | [Working with Csound’s ADSYN, LPREAD, and LPRESON Opcodes](chapter27/) | Magdalena Klapper | [PDF](downloads/Csound-Book-Chapter-27.pdf) | [Notes](chapter27/NOTES.md) |
 | 28 | [Csound’s Phase Vocoder and Extensions](chapter28/) | Richard Karpen | [PDF](downloads/Csound-Book-Chapter-28.pdf) | [Notes](chapter28/NOTES.md) |
 | 29 | [Efficient Implementation of Analog Waveshaping in Csound](chapter29/) | Michael A. Pocino | [PDF](downloads/Csound-Book-Chapter-29.pdf) | [Notes](chapter29/NOTES.md) |
+| 30 | [Modeling a Multieffects Processor in Csound](chapter30/) | Hans Mikelson | [PDF](downloads/Csound-Book-Chapter-30.pdf) | [Notes](chapter30/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
