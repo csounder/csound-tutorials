@@ -82,6 +82,9 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 31 | [From Research to Programming to Composition](cd31/) | Michael Clarke | [PDF](downloads/Csound-Book-CD-Chapter-31.pdf) | [Notes](cd31/NOTES.md) |
 | 32 | [Composing with Digital Editing Systems and Csound](cd32/) | Robert L. Cooper | [PDF](downloads/Csound-Book-CD-Chapter-32.pdf) | [Notes](cd32/NOTES.md) |
 | 33 | [Composing Fractal Music with Csound](cd33/) | Brian Evans | [PDF](downloads/Csound-Book-CD-Chapter-33.pdf) | [Notes](cd33/NOTES.md) |
+| 34 | [Composing with Chaos](cd34/) | John ffitch | [PDF](downloads/Csound-Book-CD-Chapter-34.pdf) | [Notes](cd34/NOTES.md) |
+| 35 | [Via Creativa/Via Transformativa, Gifts, Lux Hominum, Et Vitam Venturi III](cd35/) | Arthur B. Hunkins | [PDF](downloads/Csound-Book-CD-Chapter-35.pdf) | [Notes](cd35/NOTES.md) |
+| 36 | [Composing with Csound on the Macintosh](cd36/) | Matt Ingalls | [PDF](downloads/Csound-Book-CD-Chapter-36.pdf) | [Notes](cd36/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
