@@ -119,4 +119,4 @@ The Toots and Chapter 1 are by Dr. Richard Boulanger, Berklee College of Music. 
 
 [catalog/](catalog/) has instruments of The Csound Catalog as CSD files, in classic and modern style, with recordings, block diagrams, a sound map and MIDI instruments. [catalog.json](catalog/catalog.json) holds all of it as data for Dr.C and other programs. See [the notes](catalog/NOTES.md).
 
-[catalog/build/](catalog/build/) has the design paths: 67 courses in 284 steps that build synthesizers, effects, beats, creatures, weather and Foley, each step a complete MIDI instrument. [paths.json](catalog/build/paths.json) holds them as data.
+[catalog/build/](catalog/build/) has the design paths: 99 courses in 382 steps that build synthesizers, effects, beats, creatures, weather, machines and Foley, each step a complete MIDI instrument. [paths.json](catalog/build/paths.json) holds them as data.

@@ -1,0 +1,153 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac -Ma -m0
+</CsOptions>
+<CsInstruments>
+// electricity-2-modern.csd: It sizzles
+// Step 2 of 4: Build electricity: hum, sizzle and a Tesla coil. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+// the first values of the controls, and their cc numbers
+chnset 0.7, "volume"
+chnset 1, "cc_volume"
+chnset 0.667, "act"
+chnset 21, "cc_act"
+chnset 0.6, "volts"
+chnset 22, "cc_volts"
+chnset 1, "mains"
+chnset 23, "cc_mains"
+chnset 0.5, "buzz"
+chnset 24, "cc_buzz"
+chnset 0.6, "spark"
+chnset 25, "cc_spark"
+chnset 0.5, "sizz"
+chnset 26, "cc_sizz"
+chnset 0.3, "wild"
+chnset 28, "cc_wild"
+chnset 1, "learn"                     // 1 = not learning
+
+gaL@global:a init 0                   // every note adds its sound to these two
+gaR@global:a init 0
+gkcc@global:k init 0                  // the last controller that came in
+gccval@global:k init 0
+gnewcc@global:k init 0
+massign 0, 1                          // all MIDI channels play instr 1
+volume:i = chnget:i("volume")
+gvolume@global:k init volume
+act:i = chnget:i("act")
+gact@global:k init int(act * 3 + 0.5)
+volts:i = chnget:i("volts")
+gvolts@global:k init volts
+mains:i = chnget:i("mains")
+gmains@global:k init int(mains * 1 + 0.5)
+ibuzz:i = chnget:i("buzz")
+gkbuzz@global:k init ibuzz
+spark:i = chnget:i("spark")
+gspark@global:k init spark
+sizz:i = chnget:i("sizz")
+gsizz@global:k init sizz
+wild:i = chnget:i("wild")
+gwild@global:k init wild
+
+// one controller: a knob on the screen and a midi cc share one channel
+opcode Control(Sname:S, inum:i):k
+  Scc:S = sprintf("cc_%s", Sname)
+  kcc:k = chnget:k(Scc)        // the cc number of this control
+  learn:k = chnget:k("learn")
+  if gnewcc == 1 then
+  if learn == inum then        // MIDI learn: this control is waiting
+  kcc = gkcc
+  chnset kcc, Scc
+  chnset k(1), "learn"
+  endif
+  if gkcc == kcc then
+  chnset gccval / 127, Sname
+  endif
+  endif
+  val:k = chnget:k(Sname)
+  isv:i = chnget:i(Sname)
+  val = portk(val, 0.03, isv)  // no steps when you turn it
+  xout val
+endop
+
+// a transformer
+opcode Hum():a
+  kfr:k = (gmains == 0 ? 50 : 60)
+  a1:a = poscil:a(0.35, kfr * 2)  // the iron is pulled twice in every period
+  a2:a = poscil:a(0.16, kfr * 4)
+  a3:a = poscil:a(0.1 * gkbuzz, kfr * 6)
+  ab:a = vco2(0.3 * gkbuzz * gvolts, kfr * 2, 2, 0.06)
+  ab = butterbp(ab, 1400, 1800)
+  aout:a = (a1 + a2 + a3) * (0.4 + gvolts * 0.6) + ab * 1.4
+  xout aout
+endop
+
+// the air breaks
+opcode Sparks():a
+  kmn:k = (gmains == 0 ? 100 : 120)
+  kjt:k = jspline:k(gwild * 0.8, 3, 12)
+  kon:k = portk((kjt > -0.25 ? 1 : 0), 0.003)
+  noi:a = rand:a(1, 2)
+  aph:a = phasor:a(kmn)
+  agt:a = (1 - aph)^6  // it lights up twice in every period and goes out again
+  asz:a = butterhp(noi * agt, 2800)
+  acr:a = dust2:a(1, 12 + 380 * gspark * gvolts)
+  ac2:a = butterbp(acr, 3800, 5000)
+  abg:a = dust2:a(1, 2.5 * gspark + 0.01)
+  ab2:a = reson(abg, 1500, 1200, 1)
+  aout:a = asz * gsizz * 0.6 * kon * (0.3 + gvolts) + ac2 * gspark * 3 + ab2 * gspark * 14
+  xout aout
+endop
+
+instr 1                               // one note of the keyboard
+  icps:i = cpsmidi()
+  amp:i = ampmidi(0.6)
+  bend:k = pchbend:k()                // from -1 to 1
+  kcps:k = icps * semitone(bend * 2)  // two semitones up or down
+  ahm:a = Hum()
+  asp:a = Sparks()
+  aout:a = ahm * (gact == 1 ? 0.4 : 1) + asp * (gact == 0 ? 0 : 1)
+  env:k = madsr:k(0.02, 0.1, 1, 0.05)
+  gaL = gaL + aout * env * amp
+  gaR = gaR + aout * env * amp
+endin
+
+instr 90                              // reads the MIDI controllers
+  status:k, chan:k, data1:k, data2:k midiin
+  gnewcc = (status == 176 ? 1 : 0)
+  gkcc = data1
+  gccval = data2
+  volume:k = Control("volume", 2)
+  gvolume = volume
+  act:k = Control("act", 3)
+  gact = int(act * 3 + 0.5)
+  volts:k = Control("volts", 4)
+  gvolts = volts
+  mains:k = Control("mains", 5)
+  gmains = int(mains * 1 + 0.5)
+  kbuzz:k = Control("buzz", 6)
+  gkbuzz = kbuzz
+  spark:k = Control("spark", 7)
+  gspark = spark
+  sizz:k = Control("sizz", 8)
+  gsizz = sizz
+  wild:k = Control("wild", 10)
+  gwild = wild
+endin
+
+instr 95                              // the output for all notes together
+  outs tanh(gaL * gvolume * gvolume * 2), tanh(gaR * gvolume * gvolume * 2) // tanh keeps a full chord from clipping
+  gaL = 0
+  gaR = 0
+endin
+
+</CsInstruments>
+<CsScore>
+// THE CONTROLS AND THE OUTPUT ARE ALWAYS ON
+i 90 0 z
+i 95 0 z
+</CsScore>
+</CsoundSynthesizer>
