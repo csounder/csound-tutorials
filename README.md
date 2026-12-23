@@ -73,6 +73,9 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 22 | [Multi-band Processing with Time-varying Filters](cd22/) | Rajmil Fischman | [PDF](downloads/Csound-Book-CD-Chapter-22.pdf) | [Notes](cd22/NOTES.md) |
 | 23 | [Spatialization: Stereo And Ambisonic](cd23/) | Richard W.E. Furse | [PDF](downloads/Csound-Book-CD-Chapter-23.pdf) | [Notes](cd23/NOTES.md) |
 | 24 | [Designing Digital Butterworth and Chebyshev Filters](cd24/) | Themis Katsianos | [PDF](downloads/Csound-Book-CD-Chapter-24.pdf) | [Notes](cd24/NOTES.md) |
+| 25 | [Terrain-Mapping](cd25/) | Hans Mikelson | [PDF](downloads/Csound-Book-CD-Chapter-25.pdf) | [Notes](cd25/NOTES.md) |
+| 26 | [Three Modeling Approaches to Instrument Design](cd26/) | Eduardo Reck Miranda | [PDF](downloads/Csound-Book-CD-Chapter-26.pdf) | [Notes](cd26/NOTES.md) |
+| 27 | [The Design of Equalizers and Compressors for Studio Use](cd27/) | Erez Webman | [PDF](downloads/Csound-Book-CD-Chapter-27.pdf) | [Notes](cd27/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 
