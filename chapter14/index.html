@@ -280,7 +280,7 @@ let style=store.get('ch14-style')==='modern'?'modern':'classic';
 const key=t=>`ch14-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
 const runs={};
 $$('.run').forEach(el=>{const t=el.dataset.t;
- el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Save CSD</button><button class="wv">Save WAV</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
  const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
  const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
  r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
@@ -290,6 +290,7 @@ $$('.run').forEach(el=>{const t=el.dataset.t;
  $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
  $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
  $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ $('.wv',el).onclick=()=>wavJob?.t===t?wavJob.cancel():saveWav(t);
  r.load()});
 function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch14-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
 const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
@@ -299,7 +300,7 @@ mark();
 /* downloads: through the viewer on claude.ai, directly on any other site */
 let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
 async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
 /* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
 const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
@@ -339,6 +340,38 @@ function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remov
 async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
 $('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='1417'?stop():play('1417');
 $('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- Save WAV: Csound performs the code on the page into a 24-bit file, as fast as the computer allows ---------- */
+let wavJob=null;
+async function saveWav(t){
+ if(wavJob)return;if(run)await stop();
+ const r=runs[t],b=$('.wv',r.el),src=r.ta.value,name=fileOf(t).replace(/\.csd$/,'.wav'),me=wavJob={t},t0=Date.now();
+ const gone=new Promise((_,no)=>me.cancel=()=>{me.off=1;no(new Error('Stopped. No WAV file was saved.'))});gone.catch(()=>{});
+ const tick=()=>b.textContent=`Cancel (${Math.round((Date.now()-t0)/1000)} s)`;tick();const clock=setInterval(tick,1000);
+ r.log.textContent='';say(r,'Writing '+name+' ...');
+ $$('.wv').forEach(x=>x!==b&&(x.disabled=true));
+ // the workers of this performance, so that Cancel can end one that is still busy
+ const ws=[],Wk=self.Worker;
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(src)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100});
+  const {Csound}=await Promise.race([engine(),gone]);
+  self.Worker=class extends Wk{constructor(...a){super(...a);ws.push(this)}};
+  let cs;try{cs=await Promise.race([Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false}),gone])}finally{self.Worker=Wk}
+  me.cs=cs;cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  await cs.setOption('--sample-rate=0');
+  if(typeof SAMPLES!=='undefined')for(const n in SAMPLES)if(src.includes(n))await cs.fs.writeFile(n,aif(n));
+  const opt=/(<CsOptions>)([\s\S]*?)(<\/CsOptions>)/,to=' -o out.wav -W -3 ',code=opt.test(src)?src.replace(opt,(_,a,o,z)=>a+'\n'+o.replace(/(^|\s)(-o\s*\S+|-i\s*adc\S*|-[Wf3sd]\b)/g,'$1')+to+'\n'+z):src.replace(/<CsoundSynthesizer>/,'$&\n<CsOptions>'+to+'</CsOptions>');
+  if(await Promise.race([cs.compileCSD(code,1),gone])!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  const done=new Promise(ok=>{cs.on('renderEnded',ok);cs.on('realtimePerformanceEnded',ok)});
+  if(await Promise.race([cs.start(),gone])!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  await Promise.race([done,gone]);await cs.reset();
+  const wav=await cs.fs.readFile('out.wav');if(!wav||wav.length<100)throw new Error('Csound made no sound, so there is no WAV file.');
+  await save(name,new Blob([wav],{type:'audio/wav'}));say(r,`Saved ${name}, ${(wav.length/1e6).toFixed(1)} MB.`);b.textContent='Saved';
+ }catch(e){say(r,e.message||String(e),!me.off);if(!me.off)r.det.open=true;b.textContent=me.off?'Stopped':'No file'}
+ clearInterval(clock);
+ if(me.off)ws.forEach(w=>w.terminate());else try{await me.cs?.terminateInstance()}catch{}
+ try{await me.ac?.close()}catch{}
+ wavJob=null;setTimeout(()=>{if(wavJob?.t!==t)b.textContent='Save WAV'},1600);$$('.wv').forEach(x=>x.disabled=false)}
 
 /* ---------- oscilloscope ---------- */
 const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);

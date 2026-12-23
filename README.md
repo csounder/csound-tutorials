@@ -85,8 +85,14 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 34 | [Composing with Chaos](cd34/) | John ffitch | [PDF](downloads/Csound-Book-CD-Chapter-34.pdf) | [Notes](cd34/NOTES.md) |
 | 35 | [Via Creativa/Via Transformativa, Gifts, Lux Hominum, Et Vitam Venturi III](cd35/) | Arthur B. Hunkins | [PDF](downloads/Csound-Book-CD-Chapter-35.pdf) | [Notes](cd35/NOTES.md) |
 | 36 | [Composing with Csound on the Macintosh](cd36/) | Matt Ingalls | [PDF](downloads/Csound-Book-CD-Chapter-36.pdf) | [Notes](cd36/NOTES.md) |
+| 37 | [Composing With Csound: adeson TN](cd37/) | Magdalena Klapper | [PDF](downloads/Csound-Book-CD-Chapter-37.pdf) | [Notes](cd37/NOTES.md) |
+| 38 | [The Csound SuperSampler/Sequencer](cd38/) | James Mobberley | [PDF](downloads/Csound-Book-CD-Chapter-38.pdf) | [Notes](cd38/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
+
+## Save the sound
+
+Every instrument on the pages has a **Save WAV** button. It performs the code in the editor, with your changes, into a 24-bit WAV file, usually much faster than real time.
 
 ## Run it
 
