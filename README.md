@@ -70,6 +70,9 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 19 | [Analog Dreams: Modeling Commercial Synthesizers](cd19/) | Josep M. Comajuncosas | [PDF](downloads/Csound-Book-CD-Chapter-19.pdf) | [Notes](cd19/NOTES.md) |
 | 20 | [Physical Models of Strings and Plates Using a Simplified Mass-string Method](cd20/) | Josep M. Comajuncosas | [PDF](downloads/Csound-Book-CD-Chapter-20.pdf) | [Notes](cd20/NOTES.md) |
 | 21 | [Wave-terrain Synthesis](cd21/) | Josep M. Comajuncosas | [PDF](downloads/Csound-Book-CD-Chapter-21.pdf) | [Notes](cd21/NOTES.md) |
+| 22 | [Multi-band Processing with Time-varying Filters](cd22/) | Rajmil Fischman | [PDF](downloads/Csound-Book-CD-Chapter-22.pdf) | [Notes](cd22/NOTES.md) |
+| 23 | [Spatialization: Stereo And Ambisonic](cd23/) | Richard W.E. Furse | [PDF](downloads/Csound-Book-CD-Chapter-23.pdf) | [Notes](cd23/NOTES.md) |
+| 24 | [Designing Digital Butterworth and Chebyshev Filters](cd24/) | Themis Katsianos | [PDF](downloads/Csound-Book-CD-Chapter-24.pdf) | [Notes](cd24/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.
 

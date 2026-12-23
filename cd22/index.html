@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Multi-Band Processing with Time-Varying Filters</title>
+<meta name="claude:search" content="CD-ROM Chapter 22 of The Csound Book, by Rajmil Fischman: Multi-Band Processing with Time-Varying Filters, as an interactive page with playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Multi-Band Processing with Time-Varying Filters</h1>
+<p>CD-ROM Chapter 22 of <i>The Csound Book</i><br>Rajmil Fischman</p>
+<p>From Risset's pulsating harmonics to filter banks whose center, width, pulse and position all move in time. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="2203" id="hero-play">Play a bank of fifteen pulsating filters</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">LINSEG</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}a{overflow-wrap:anywhere}figure.gif img{background:#fff;padding:6px;border-radius:4px}.refs p{overflow-wrap:anywhere;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#additive-case,#subtractive-case,#generalization,#space,#doppler-effect,#stereo,#conclusion{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>The present chapter discusses processing techniques for the dynamic shaping of spectral components using a bank of time-varying band-pass filters. This is the result of the combination and subsequent formal development of two processes originally devised by J. C. Risset. The first type of process consists of the addition of signals with fundamentals which are slightly detuned in relation to each other, which results in pulsating harmonics originating from difference tones (Dodge and Jerse, 1985:101-2). This technique was used to generate some of the sound material of <em>Inharmonique</em> (Risset, 1977). The second type consists of a subtractive method which uses resonant filters tuned to specific pitches to filter natural sounds (Risset, 1991: 32). These were used in <em>Sud</em> (Risset, 1985).</p>
+<p>At first sight, the relationship between the processes above may appear to be purely phenomenological, based on the fact that in both cases one hears pulsating harmonics. However, it will be shown below that both are realizations of the same mathematical principle. This relationship will prove useful as a basis from which a generalized process - derived from the subtractive approach in order to obtain independent control of the various parameters of each pulsating stream - may be devised. Subtractive synthesis offers an additional advantage which contributes to spectral sophistication and variety: the pulsating streams may retain the gestural characteristics of the sound source, thus creating a ‘shadow’ or ‘ghost’ of the original input. Because of this fact, a relatively simple Csound implementation is used to produce articulated morphologies resulting from the input source with spectral characteristics shaped by a filter bank. The number of filters is determined by the requirements of a particular process. Finally, the modular nature of this technique makes it ideal for use in real time, in view of the possibilities opened by the development of Extended Csound.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one of the original chapter. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound. The header sets <code>0dbfs = 1,</code> so an amplitude of 10000 has become 0.3. <a href="../chapter1/">Chapter 1</a> explains why.</p>
+</div></section>
+<section id="additive-case"><div class="w"><h2>Additive Case</h2>
+<h3>Theoretical Background</h3>
+<p>We will begin by establishing the mathematical premises for the additive case, based on the difference tones which result from adding two sinusoidals.</p>
+<p>If <em>f<sub>1</sub></em> and <em>f<sub>2</sub></em> are the frequencies of two sinewaves, addition will produce the following signal</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAAAUAQMAAABRQoZPAAAABlBMVEX///8AAABVwtN+AAAA1klEQVR42p2QPUoDURhFz7vzoS/BmYhYScARI7ZpJJbTiCuws8gqbNI8Bfdg6RLS2r1eEJcwgpUYsFAJkr/iTTobvXA5cLtz4U8JqY5U1qxAAEGUIc0JbIAoI6LAQWWcYiAEC5fBTc1MWywsqsjhavzRuc1hMoz7u3vITl6m3Tt3OPrKHgZ9O3t/Q98s/TOqxfz8Hh89aGZuOsZ2MBiy3cOjQksfaLlMOOhp07D2D1xc9o/rOfEpfy0fP4GqAgetxuOAoLVx2fC6MQRoN25HQPL95Zf/ZQVspS6yRYCyXQAAAABJRU5ErkJggg==" width="148" height="20" alt="" style="max-width:100%;height:auto"><figcaption>(1)</figcaption></figure>
+<p>Applying the trigonometric identity for the sum of two sines, we obtain</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANEAAAAgAQMAAAC2Og8QAAAABlBMVEX///8AAABVwtN+AAABYElEQVR42rWSsUoDQRRFz5vd6EY0jqmCioygjZWChaLFYIiolfgFlpaCrcgQxC/wA2zE39jSTrCy3NJyYxFCEMdix42bdIKvOjN37rzhzoP/Kw0txBkwsIk4C2qkaYQcDBgtZCOfBYMiAQdWK/TIB5xSC/RQEgAOzI0iRgD7pUgqPtP9Wdimgoo2Ub+0TSStkMK4oGUQMMtxhZZyCZJiiUCInDii4k4FLZBzBcY6j6QxGOsgbsz1cFdLH9LrUG/L3sqT9A6e6+0a0LxdHej7M3doAYmP17mzgCSg+vhE50P2p733A96R63nvfQ6oz1gGhr50d0WkzhuitkRkAVAN5ZMjrcUYAGdR1oQQ1cwQLl5O5DEDvNt4jToFAVgbjgEha2Asa5ZL2hnPk6mSZoOWWUaBhkoZ+1visl8y0S8uKan0S4uduHi8nvA1S1qr+DJgEZLihm3QlbmGYnDLgf1rfQOVCU1oAVuqngAAAABJRU5ErkJggg==" width="209" height="32" alt="" style="max-width:100%;height:auto"><figcaption>(2)</figcaption></figure>
+<p>If the (<em>f<sub>1</sub></em> - <em>f<sub>2</sub></em>)/2 is below the auditory range (&lt; ca. 20 Hz) , equation (2) will describe a sine of frequency (<em>f<sub>1</sub></em> + <em>f<sub>2</sub></em>)/2 pulsating at a rate determined by half the difference of these frequencies. The shape of each pulsation is that of a cosine. Its period is inversely proportional to its frequency, therefore, since a cosine period contains two peaks, a pulsation will last</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPQAAAAmAQMAAADJFySZAAAABlBMVEX///8AAABVwtN+AAABfklEQVR42t2Tvy8EQRTHP29uxRE/JqorJDcSxUkQiUZnBYlcFBedjkK/OiobET8ShVrlD1DwH2xEIaFQKldyhfJ0K45R7LrdPYdWTDPz5vPey5v3vgP/YPnJ7gIhgGohBUjGT6YAnBy3GR6fmzmeWzpvfuHmF+7+zOWk7aIQIQGgxScECQG6EwY4S+1dyCQD1YxAPt+7+03zDrc2Lg+AhUzsnXc74KGg7HNzPrF+NRhQB+gOAWR/ZHXPoODxoHEvJ0PF5/noadZauz1irW3a5Wf0BQhln9ri9ejKYEAljae2OzYax/vMOLWKu+kyDPBiAJTSZs6Dwj6I49Wn+/P1F47Xj05DoDf7dvHpgz5Yy84/SIwQgSIUs2MooUzsIRoFGnSaUBHxjnWJddIFFaggbos30plrXguNB3go7wSd9emAAZNKUsVFd9RGyyfJL5oun0kYR7xs/Fli3GOhCVHyDRL+luS1BgdKYNKWqHb1ikKgqDvzHpcqVFG1P/L1PwAR6VswdH9J+AAAAABJRU5ErkJggg==" width="244" height="38" alt="" style="max-width:100%;height:auto"><figcaption>(3)</figcaption></figure>
+<p class="cap"><b>Figure 22.1.</b> shows a waveform resulting from adding sinewaves of 100 Hz and 108 Hz. This produces a 104 Hz cosine pulsating 8 times in one second (8 Hz). Each pulsation lasts 0.125 seconds.</p>
+<figure class="gif"><img src="data:image/png;base64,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" width="331" height="92" alt="" style="max-width:100%;height:auto"></figure>
+<p class="cap"><b>Figure 22.1.</b>.</b> Pulsations produced by addition of 100 Hz and 108 Hz sinewaves</p>
+<p>Careful choice of frequencies allows control over the duration of the envelope. If the difference <em>f<sub>1</sub></em> - <em>f<sub>2</sub></em> is very small, a pulsation will last several seconds and the detuning of the audible frequency will be negligible. For example, 100 Hz and 100.04 Hz will produce an envelope with pulsations lasting 25 seconds each and an audible sinewave of 100.02 Hz; therefore, the latter is only detuned by 0.02%. This is well below the just noticeable difference (jnd) for human hearing, which ranges from 3% at 100 Hz to 0.5% at 2000 Hz (Dodge and Jerse, 1985: 36).</p>
+<p>The case of two sinusoidals may now be extended to more complex signals by addition of harmonics. If we add a second harmonic to each of the sinusoidals above (2<em>f<sub>1</sub></em> and 2<em>f<sub>2</sub></em>), we will obtain the following difference tones:</p>
+<pre>(f1 + f2)/2   and  (f1 - f2)/2               from the interaction of f1 and f2
+(2f1 + 2f2)/2  and  (2f1 - 2f2)/2 = f1 - f2  from the interaction of 2f1 and 2f2
+(f1 + 2f2)/2  and  (f1 - 2f2)/2              from the interaction of f1 and 2f2
+(2f1 + f2)/2  and  (2f1 - f2)/2              from the interaction of 2f1 and f2</pre>
+<p>Assuming that <em>f<sub>1</sub></em> and <em>f<sub>2</sub></em> are in the auditory range and that <em>f<sub>1</sub></em> - <em>f<sub>2</sub></em> is very small, the last two combinations will produce two frequencies which are both in the auditory range - roughly <em>f<sub>1</sub></em> (~ <em>f<sub>2</sub></em>) and 1.5<em>f<sub>1</sub></em> (~ 1.5<em>f<sub>2</sub></em>)<sup>1</sup>. This will be perceived as a modulated signal of constant amplitude. On the other hand, the first two terms will produce pulsating patterns. Furthermore, the second harmonic combination will pulsate at a rate <em>f<sub>1</sub></em> - <em>f<sub>2</sub></em> which is twice as fast as that of the combination of fundamentals, given by (<em>f<sub>1</sub></em> - <em>f<sub>2</sub></em>)/2. This means that peak amplitudes will be reached at different moments: when the fundamentals are loud, the pulsations of the second harmonics will not be heard and vice versa. This is illustrated in figure 22.2.</p>
+<p>The overall result of the combination above will be a drone - resulting from the interaction of first and second harmonics - and pulsations of pure sinusoidals resulting from the interaction of harmonics of the same order (first with first and second with second). For example, the interactions of signals with fundamentals of 100 Hz and 100.04 Hz and two harmonics will produce the following:</p>
+<pre>100.02 Hz sinusoidal with a 25 second envelope (pulsation).
+200.04 Hz sinusoidal with a 12.5 second envelope (pulsation).
+150.02 Hz modulated by 50.02 Hz (drone).
+150.04 Hz modulated by 49.98 Hz (drone).</pre>
+<div class="mod"><h4>A correction</h4><p>The original gave these envelopes as 20 and 10 seconds. By equation (3), a difference of 0.04 Hz gives pulsations of 1/0.04 = 25 seconds, and 12.5 for the second harmonic.</p></div>
+<figure class="gif"><img src="data:image/png;base64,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" width="257" height="122" alt="" style="max-width:100%;height:auto"></figure>
+<p class="cap"><b>Figure 22.2.</b>.</b> Pulsations produced by harmonics of the same order. (A) <em>f<sub>1</sub></em> and <em>f<sub>2</sub></em>. (B) 2<em>f<sub>1</sub></em> and 2<em>f<sub>2</sub></em>.</p>
+<p>It is now possible to generalize this process to <em>m</em> signals with <em>n</em> harmonics and fundamentals which are very close to each other:</p>
+<ul><li>For every pair of signals, the interactions of harmonics of different order will contribute to the drone.</li><li>For every pair of signals, the interactions of harmonics of the same order will produce pulsations of sinusoidals. If the signals have <em>n</em> harmonics, the number of pulsations of different rate will be <em>n</em>. The period of each pulsation may be obtained by replacing the appropriate frequencies in equation (3).</li><li>If <em>m</em> signals with different fundamentals are mixed the total number of pulsations will be given by the product of the total number of combined pairs multiplied by the number of pulsations for each combination.</li></ul>
+<p>The total number of possible pairs given a total of <em>m</em> signals is</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF8AAAAtAQMAAADyaCV8AAAABlBMVEX///8AAABVwtN+AAAAxElEQVR42r3RIU5DURCF4e8OQ9omiBcEjqQk1CMQyMri8GzmrgDNMlgCslhW0LADXEXTi3i0fZBUkTBq/pyZkzMZ/qvq+NAXue/j1PYALl5BBzm52kN8Tzz2Y5MpvNVe6QYGPcwqpAL384GBh4Gy23EcRqsdpeKktdbahlR+KkcMRrsDqlAqHx13S2FNucEZshTOZy9yIRR0l8+bXAmBKTkmZGUeCx1hVJUn6Xottp+Fd+l27LBkLtogUbSav//SZ/tzfQF4NyBFc39GGwAAAABJRU5ErkJggg==" width="95" height="45" alt="" style="max-width:100%;height:auto"></figure>
+<p>therefore, the total number of different pulsations for <em>m</em> signals with <em>n harmonics</em> is</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIgAAAAtAQMAAABPpbFMAAAABlBMVEX///8AAABVwtN+AAABI0lEQVR42s2SvUoDQRSFvztOyPgDGXvBFYK1hUXKEURELPQNQmoLSwtld8EineIL+Aq+QYKVpaVl8gixcYSQsdjd2WWxFm91+Thz5t4zA/+gEhXbsktCi4gLGWBIoqbzAmC4Bl2QuxPf8gFgU33URJ0C3w/nvtbo9u1ooJP3IxdwsD46M6DWdmprpzJATNRgsaWP6MYMSsaoyX2TQG8yfAPx4LGAukCSPXCkIYQQMvSw9+ou4cjHU9OFswMIpiIbkrF923T+nLN6XjIrN0mqveQABsfQXaDQGRCALUAyFCsALEzlCg+aZfEYoLv7u6ObmI8DA/M8JiaPYOUJVWf4Dv2poNOShDRxHDqhmzcSZ2w8C/tVGQtgAFv5zOTXL1Ps9Zf1AwioPJ42uqWdAAAAAElFTkSuQmCC" width="136" height="45" alt="" style="max-width:100%;height:auto"><figcaption>(4)</figcaption></figure>
+<h3>Csound Implementation</h3>
+<p>Implementation of the additive case requires a simple oscillator with an envelope. The oscillator is invoked in the score using an instrument statement. The complexity of the waveform is determined by a score function table generated with GEN10, which produces harmonic spectra. The orchestra 2201.csd consists of the following instrument and is similar to the realization of Risset’s original instrument.</p>
+<pre>instr 1
+idur  = p3   ; duration
+iamp  = p4   ; amplitude
+ifreq = p5   ; frequency
+iatt  = p6   ; attack
+idec  = p7   ; decay
+ifunc = p8   ; function table
+kenv  linen   iamp, iatt, idur, idec   ; envelope
+aout  oscili  kenv, ifreq, ifunc       ; oscillator
+      out     aout
+endin</pre>
+<p>The duration, amplitude, fundamental, attack, decay and function table of the generated signal are given by parameters <em>p3</em> to <em>p8</em>, stored respectively in variables <em>idur</em>, <em>iamp</em>, <em>ifreq</em>, <em>iatt</em>, <em>idec</em> and <em>ifunc</em>. The envelope is generated with a linen statement and the oscillator is realized using OSCILI.</p>
+<p>The score 2201.csd performs addition of 11 signals with 20 harmonics each. The fundamentals are spaced in steps of 0.025 Hz above and below 70 Hz, resulting in the following frequencies: 69.875, 69.9, 69.925, 69.95, 69.975, 70, 70.025, 70.05, 70.075, 70.1 and 70.125 Hz. Replacing 0.025 Hz (= <em>f<sub>1 </sub></em>- <em>f<sub>2</sub></em>) in equation 3, it is possible to obtain the longest pulsation period, which is 40 seconds. The generating function for a waveform with 20 harmonics is</p>
+<pre>f1 0 8192 10 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</pre>
+<p>A single oscillator requires an <em>i1</em> statement. For example, the 70 Hz oscillator is realized as follows:</p>
+<pre>;             p3   p4    p5    p6      p7     p8
+;instr start  dur  amp   fund  attack  decay  function
+i1     0      25   3000  70    0.1     3.5    1</pre>
+<p>It should be noted that the function table f1 consists of harmonics of equal amplitudes. Using different function tables one may emphasize harmonic regions, creating formants. For example, 2202.csd employ an instrument identical to <em>instr1</em> in order to synthesize the same number of signals with the same fundamentals used in example 1; however, in this case, higher harmonics are emphasized by means of the following function table.</p>
+<div class="run" data-t="2201"></div><p class="cap"><b>Figure 22.4.</b> Eleven signals with 20 harmonics between 69.875 and 70.125 Hz.</p><div class="run" data-t="2202"></div><p class="cap"><b>Figure 22.5.</b> The same with stronger high harmonics.</p>
+<pre>f1 0 8192 10 .05 .1 .15 .2 .25 .3 .35 .4 .45 .5 .55 .6 .65 .7 .75 .8 .85 .9 .95 1  </pre>
+</div></section>
+<section id="subtractive-case"><div class="w"><h2>Subtractive Realization</h2>
+<p>We will now proceed to model the same type of pulsating harmonics using a subtractive synthesis representation</p>
+<h3>Theoretical Background</h3>
+<p>In order to deduce the subtractive model, it may be useful to examine the sound produced with 2201.csd. The signals may be arranged according to their fundamentals as follows:</p>
+<pre>70.125 Hz = 70 + 0.125 = 70 + 5 x 0.025 
+70.1 Hz = 70 + 0.1 = 70 + 4 x 0.025 
+70.075 Hz = 70 + 0.075 = 70 + 3 x 0.025 
+70.05 Hz = 70 + 0.05 = 70 + 2 x 0.025 
+70.025 Hz = 70 + 0.025 = 70 + 1 x 0.025 
+70 Hz 
+69.975 Hz = 70 - 0.025 = 70 - 1 x 0.025 
+69.95 Hz = 70 - 0.05 = 70 - 2 x 0.025 
+69.925 Hz = 70 - 0.075 = 70 - 3 x 0.025 
+69.9 Hz = 70 - 0.1 = 70 - 4 x 0.025 
+69.875 Hz = 70 - 0.125 = 70 - 5 x 0.025</pre>
+<p>This may now be generalized for any number of signals with fundamentals above and below a frequency <em>f</em> with differences which are multiples of a step Δ<em>f</em>.</p>
+<p><code>f + n x Δf, ... f + 2 x Δf, f + 1 x Δf, <b>f</b>, f - 1 x Δf, f - 2 x Δf, ... f - n x Δf</code></p>
+<p>Adding only the fundamentals of the signals produces an output described by the following equation</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATEAAAAlAQMAAAAQm0wSAAAABlBMVEX///8AAABVwtN+AAAB1UlEQVR42t2TsWsUQRSHv5kdzrnkuEyRImDwBmwtUiaIxyQYS8G/wGhlkcJgYxFxDpXD7pp0KQ6t7SLYuSnSiIpaBCvd61IorBjOJcztWewGTzG4neiveo/348F773vwL2ntxIr8KXMVfScrmkxEmvyVcVtZ/PtCfDyHAgyfG6DLkgZMGRuQSFX45jKOQoymVkOxHgBTxC8zj0TmYEgw6BE4EedKBbeIwkU+V4Tl28X+DKRigcyRe2KxRg4kFmIRkwOxA1njBtHTLptXthm75n6TbJbGNfea5v68SGdpXO9sQ1STycyt4fMvK325tMvprU9nHxwsXW2+686vb4VL3ffnP17eMB8Spb8xuDvTbmF5SHIO2o/13gv9tb336oLYXNG79Y3yvrZ1x7PcEx7cENGxJRJDhHQAwoMUsRncR/Q0DuENwhqoZ1gM0lmoZziQR/4N0RP7dnHsMsHUTufRTcIopR+mdu6tJjBKxw7goiy27zVKeSzKglQScCgLSin3gz8JTB9CCh40EkjAg0GBpF+y58FkANgJfG1xeyRnJBAYoRmYY/oPJz7hoAAlz4EApABkRS8dAqRlrH7BTPAn/gqNF6rxLE0136leNZ+q2G/6Gf+7vgOUe4aDiULslgAAAABJRU5ErkJggg==" width="305" height="37" alt="" style="max-width:100%;height:auto"><figcaption>(5)</figcaption></figure>
+<p>Applying the trigonometric identity for the sum of two sines to every term in (5) we obtain</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOkAAABQAQMAAADGPMAdAAAABlBMVEX///8AAABVwtN+AAACaUlEQVR42u2Vv2sUQRzFP9/ZyWUT8mM8IgQ5dUICpgxqkSLIBBFUhNjYJ1gES5UEEcGJaSRV0MbCIqKFhUX8AyRrYyXkCiurA0VSRFlDBJW7XYvNj73kWJQUWvjYYmce+52Z9337Bv4VdO2dUE2jsJimmO77K0fyoAhSwIJHADQAzoNAIIj34OhyKPClbNveoaRCmwhRD/6s73OoUVSnguxJKJGGsBTgJWpk+iUGFFE3zL6s9S6c8lTjoy/Ggi9XH9+Ijs/3TYOSqZkPceWRGpx911Nbk/ZPXHg4V7L6HOvPQQk0TBVd02zYTbWJ3DL4avh6/n4mqg7iZcIyBup6HWm7B8tmCCwoRlXDeMpCCGGHRblxvB+S85EBlY78hCvPjpxgLcV0H74WXHyV3r58emLCVwFC70DACDjA4RwKsCrfULclYCZopjN6p8cG5K4AuAgy8bc132pJ0qIlvw9bTJeKrThW/PXG3omgadSxUlRcvvEf+5BXPIj2iari3fe0VmuVLf3F0WMOkEwwXEwvH6R4e9Ka9pnr68FWsDZbWiBQFsSDQTNiXO5rTQWFMLfigFrd2KbidUqkRiGTSyAjEPs8/Xmq1rswnZBQ7bm+Sr3/6WiuO1+HHuiTemCgPXb95YXJwaHh8XB37UbvErqm4cei+56k7piuuNzaQTxJWMaCeEMajdudhFBA4xCUBQNirVKy2HkGnz/16vuxS+HAoA8i33Xzyce3yVzo9shilAWRLGRokmU7mVANmlJFNftEJ9vF9l0W2ubuOuuKg8e1tIMrdsubYvpOIS1xYSaKKtyazPzRH/ofLfELco6QB9Mfgc4AAAAASUVORK5CYII=" width="233" height="80" alt="" style="max-width:100%;height:auto"><figcaption>(6)</figcaption></figure>
+<p>Equation (6) represents a sinewave of frequency <em>f</em> which is modulated by a sum of cosines with frequencies Δ<em>f</em>, 2 Δ<em>f</em>, ... <em>n Δf</em>Hz - indicated by the expression in square brackets - and a constant. If Δ<em>f</em> is very small so that <em>n Δf</em>is below the auditory range - (e.g. 0.025 Hz in the example above) the effect of the cosine sum is that of an envelope.</p>
+<p>In a similar fashion, adding second harmonics will produce the expression</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOsAAAA2AQMAAAAcZPxnAAAABlBMVEX///8AAABVwtN+AAABk0lEQVR42u2TsW4TQRCGvxkv8QLBWSQXiRKJzRtYog3SuIiUMo9ASQmijZx10tDhB0CKH4GCgo7rKAkSSu0KgkRxQgRZlu2j8EXyKeSkUFHkL3b17z+a2dn5F27xX2OnwtagUTnQfJlNQK9kWK3EX5F9vUy93L4+OFaY3Dx5o6iwcg9jQNdywDI3B6CfAbgARFbZlAhk4NGnrGRdUHBjsEaaPm9BstEQGM2/OZfK2gaZZKyPvSCdU5AOkuYKKB0Z0jrbkjztPz6k4Lz14iO98Ur7wQiU9eabnnvJ7r5/+4XG+/DLbaSHbUk/LgDF4GiCHBAizPbidF7YI5WmL/uW1PuNqEUCYJ4i6w4UHKDcT3YUUIt7eJBBUJXBHfc6La72qTDuvTveHT3jXCw7jZPv9vlJ84TJ4sFeecDw9BkCKRHAiLYNIN4DEa99iSAFeDCG1gVF0+X8EoAWy8NVZgelfWaL9XKGVjY2zYEch0qpTCFCsr+5Jda75Wu9FXfqrfhzOXn1E4Uc7n6oqy0XN/iht/gX/AHLAGE1IsMj+QAAAABJRU5ErkJggg==" width="235" height="54" alt="" style="max-width:100%;height:auto"><figcaption>(7)</figcaption></figure>
+<p>which represents the second harmonic of <em>f</em> multiplied by an envelope of the same shape and a period which is half of the duration of the period resulting from addition of the fundamentals.</p>
+<p>Finally, generalizing for the addition of harmonics of order <em>j</em>, we obtain</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOsAAAAuAQMAAADz4XyRAAAABlBMVEX///8AAABVwtN+AAABd0lEQVR42u2Tu04cQRBFT/WMRC2P9cgCsQRIHTlGRCvZEo0E+X4CIWR8AFoVS+KQwIEzfoCPGAJyQkjQyIHtgKAtbbC8dghml4cMI3CIXEFLt253VXXf2/A/SPKXEeCewvBXBshrDoBYLV3bDiS8dm94e/GV+Bztx8tZC8J9yoF6wDOdnUagP4DAJ5XvcURHsMRu/myjafMKaHI+2I3j4gYmOeSWkdwCCYAZ4FhKAouHXyQu77UjcWi/FrcnioXjpA04Ws12d+In653zbuDzbrm6+lU+hng9DIAjQK+P7CDAcY+86Lvo5cf4YkL3AnEhEyAV4yJtoEhFK9bzuODBoCF436DjItVoJyvG3FayXlDa7M2MKw++zcyeJEU5UnY/Awxd00lAFYHUq+ojSXIkQ4H535QG5lHAPdhjrXrpShKvAKTIoBUByk0FOPIjrbWafDgogIKULLvv5HhAT9R19W4ZbtS6Ja33+VS91y7r6Q+df/2h7ynuALG+YDb89S8iAAAAAElFTkSuQmCC" width="235" height="46" alt="" style="max-width:100%;height:auto"><figcaption>(8)</figcaption></figure>
+<p>which represents the <em>j</em>th harmonic of <em>f</em> , multiplied by an envelope which has the same shape and 1/<em>j</em>th of the fundamental period.</p>
+<p>The overall output consists of the sum of terms <em>o<sub>j</sub>(t)</em></p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAScAAAAuAQMAAABQ7E1+AAAABlBMVEX///8AAABVwtN+AAAB8klEQVR42u2UsW4TQRRFz3s7tscoIusoBQVSJkL0RoqiFBSTKB9gpURCmIqCH6BIsXZDSb4AuUHiF6iy/AAE+QNYRAoLUThgCcfYWood7AUDiUQJt7jSG92n90b3zsA/ikd/qBbwP1QWFIBqiQOa5aJQmRIHuGXVRShUV0oc0Lqw9TfbX2qi5AlAni7OV6dllQHIX6YA91PMtBjBlyrEw8XN3ym0oQtNsERm23iIAEe9y7ZaQNYEmojANZzNlAOzJ1Engc1UcAdqQQULA7AwIpMmDJ1Bjj1IGxjGxfZbMIrYgkntYY3Dld6rKVN6198/lXG12XsAqGr/STqRTv9xNtMXSWN93G5xNfMn9VvcbE1pPwcM8cczbwycO53BBviUT5u5kzzZe83O5G0xMV5NDcS1TL/C7pHBg+CYdbpeC9sVZ8+8lcSeO2ORIwsO1HtjxK3LITGguR9APDMDsJU7/s0O9Cp5tJt87neejRhzUngk4H1dwDlitKHqQRU8YkVl7vaxB7jXYwz7KFCZQAbOIHO3SSyQpACNIi6F21aC36IArhuypKjx30MtoGqXgmSIqNqgipGEqpmr4hKHrCblrIapyYKDamU50RslDn3j5Td0u8RBlS2rTkv8q1dbpPrujQWH7g9rP99fSnz5P+c//hLfAChscIkqYhdMAAAAAElFTkSuQmCC" width="295" height="46" alt="" style="max-width:100%;height:auto"><figcaption>(9)</figcaption></figure>
+<p>Equation (9) represents a set of sinewaves, each with an envelope given by the expression in square brackets. The sum of cosines contributes to the pulsations while the constant contributes to the drone.</p>
+<h3>Csound Implementation</h3>
+<p>The waveform in equation (9) may be realized by means of a filter bank in which the gain of each filter is a function of time. The source for this process must be rich in harmonics; therefore, the present implementation uses a train of pulses which contains harmonics within the band-pass of the filters. Since the fundamental of a train of pulses determines the spectral spacing of the harmonics, this requisite may be met using a fundamental frequency which is equal to or less than the desired spacing between harmonics.</p>
+<p>The envelope of each filter may be generated in the score using GEN09, which represents a sum of sinusoidals with any harmonic ratio, amplitude and phase. Setting the phase to 90<sup>o</sup> produces cosines; setting the frequency ratio to 0 produces a constant. For example, the following function will produce an envelope resulting from adding 3 harmonics:</p>
+<pre>;# start size GEN9  1 + cos(2πΔf t) + cos(2π 2Δf t) + cos(2π 3Δf t)
+f1 0 2048 9  0 1 90  1 2 90  2 2 90  3 2 90</pre>
+<p>The following instrument, included in 2203.csd, implements a single time-varying filter with a train of pulses as input.</p>
+<pre>instr 3
+;-----------------------------;INITIALIZATION BLOCK
+idur = p3 ;duration
+iampf = p4 ;scaling amplitude factor
+iatt = p5 ;overall attack
+idec = p6 ;overall decay
+itpamp = 20000 ;pulse amplitude
+itpfreq = p7 ;pulse fundamental
+itpharm = p8 ;pulse number of harmonics
+itpfunc = p9 ;pulse function table
+ipeamp = 1.00 ;pulsation normalized amplitude
+ipefreq = p10 ;pulsation frequency
+ipefunc = p11 ;pulsation envelope function table
+icfreq = p12 ;filter center frequency
+ibw = p13 ;filter bandwidth
+iampbal = 1 ;filter power balancing
+;----------------------------------------------------
+kpenv oscil ipeamp,ipefreq,ipefunc ;pulsation envelope
+kenv linen iampf,iatt,idur,idec ;overall envelope
+kenv = kenv*kpenv ;multiply envelopes
+ain buzz itpamp,itpfreq,itpharm,itpfunc ;train of pulses
+afilt reson ain,icfreq,ibw,iampbal ;filter
+out kenv*afilt ;output
+endin</pre>
+<p>The center frequency and bandwidth are given by <em>p12</em> and <em>p13</em> and stored in <em>icfreq</em> and <em>ibw</em>. The variable <em>iampbal</em> indicates the type of scaling used in the filter: a value of 1 scales the peak amplitude of the output so that it matches the peak amplitude of the input. This is not always enough, because RESON assumes that all frequencies are physically present, which is only true in the case of white noise. Therefore, the orchestra contains an additional scaling factor controlled by <em>p4</em> and stored in <em>iampf</em>. The actual value of <em>iampf</em> depends on the spectral content of the input and the filter frequency and bandwidth, requiring some experimentation and fine tuning. The overall duration, attack and decay of the output are given by <em>p3</em>, <em>p5</em> and <em>p6</em>, and stored respectively in variables <em>idur</em>, <em>iatt</em> and <em>idec</em>. These produce a LINEN envelope with amplitude determined by <em>iampf</em>. The filter envelope is produced with OSCIL, creating the control signal <em>kpenv</em>, which is subsequently multiplied by the output of the LINEN statement (<em>kenv</em>) in order to avoid clicks. Its amplitude is normalized to 1.00 and given by <em>ipeamp</em>. The pulsation frequency (number of pulsations per second) and function table number are stored in <em>ipefreq</em> and <em>ipefunc</em>. The former is given by <em>p10</em>; the latter by <em>p11</em>.</p>
+<p>The train of pulses is generated using a BUZZ statement with <em>itpamp</em>, <em>itpfreq</em>, <em>itpharm</em> and <em>itpfunc</em> storing the pulse amplitude (set arbitrarily to an amplitude of 20000), fundamental frequency (<em>p7</em>), number of harmonics (<em>p8</em>) and the function table (<em>p9</em>). Finally, the output of BUZZ, <em>ain</em>, is fed to a RESON band-pass filter, with center frequency given by <em>p12</em> and stored in <em>icfreq</em>, and bandwidth given by <em>p13</em> and stored in <em>ibw</em>. The output of the filter is multiplied by the overall envelope.</p>
+<p>The score 2203.csd implements a bank of 15 filters (each filter is represented by an instrument statement) with center frequencies ranging from 100 Hz to 1500 Hz in steps of 100 Hz. The bandwidth is always 1 Hz. The envelope of each filter is implemented in function 4, which is generated with GEN09 and corresponds to equation (8), when <em>n</em>=15.</p>
+<pre>f4 0 2048 9 0 1 90 1 2 90 2 2 90 3 2 90 4 2 90 5 2 90 6 2 90 7 2 90 8 2 90 9 2 90 10 2 90 11 2 90 12 2 90 13 2 90 14 2 90 15 2 90</pre>
+<p>It should be noticed that the number of pulsations per second, determined by the frequency of the filter envelope, becomes faster for higher frequencies - ranging from 0.03 Hz (<em>T<sub>p</sub></em> = 33.33 sec.) to 0.45 Hz (<em>T<sub>p</sub></em> = 2.22 sec.)</p>
+<p>The generating function for the train of pulses is a sinewave, implemented in function 3.</p>
+<pre>f3 0 8192 10 1 </pre>
+<p>Each filter in the bank is invoked by means of an <em>i3</em> statement. For example, the statement below invokes a filter which starts processing a train of pulses at time 0 and lasts 25 beats. Its center frequency (<em>p12</em>) is 100 Hz and the bandwidth (<em>p13</em>) is 1 Hz. Its output is shaped with an envelope produced at a rate (<em>p10</em>) of 0.03 Hz with its shape determined by function 4 (<em>p11</em>).</p>
+<pre>;            p3   p4  p5   p6   p7  p8   p9  p10   p11  p12  p13
+i3     0     25   25  0.1  3.5  10  250  3   0.03  4    100  1</pre>
+<div class="run" data-t="2203"></div><p class="cap"><b>Figure 22.6.</b> Fifteen filters from 100 to 1500 Hz. The higher the filter, the faster it pulsates.</p>
+</div></section>
+<section id="generalization"><div class="w"><h2>Generalization of Subtractive Case</h2>
+<p>The subtractive method offers possibilities which would otherwise be restricted by an additive procedure. While the latter depends on manipulation of sinewaves with specific relations between their frequencies, the former only requires the existence of the desired output components in the source. The actual spectrum of the output and characteristics of the pulsations may be determined at will by setting the appropriate filter and envelope parameters. We will now proceed to generalize the instrument described in the previous section in order to achieve more versatile and sophisticated processes.</p>
+<h3>Filtering of a Sampled Sound</h3>
+<p>In the first place, it is possible to take advantage of the morphologies of sounds derived from natural sources. In order to implement an instrument which filters an existing set of samples, it is possible to replace the BUZZ generator in 2203.csd with the Csound statement SOUNDIN. The latter requires a soundfile code, which is either the name of the soundfile containing samples or, alternatively, a three digit number <em>nnn</em>, as long as the name of the soundfile is <em>soundin.nnn</em>. SOUNDIN also allows an optional parameter which indicates how many seconds to skip from the beginning of the soundfile. Therefore, the following line may be used to replace the buzz generator</p>
+<pre>ain soundin isfcode,isfskip </pre>
+<p>where <em>isfcode</em> is the soundfile <em>nnn</em> code and <em>isfskip</em> is the number of seconds skipped.</p>
+<h3>Time-Varying Center Frequency and Bandwidth</h3>
+<p>The center frequency and bandwidth of the filters may become a function of time. Filters with time-varying center frequency may be implemented specifying its maximum and minimum values, as well as a function table which describes the time dependency of the fluctuations between maximum and minimum. For example, if the parameters <em>p13</em>, <em>p14</em> represent respectively the minimum and maximum frequencies, the maximum frequency fluctuation will be given by</p>
+<pre>icffluc = p14-p13 </pre>
+<p>Assuming that the function table number is stored in <em>icffunc</em>, the time-varying fluctuation may be realized with an OSCIL1 statement, which sweeps through <em>icffunc</em> exactly one time throughout the duration of the sound.</p>
+<pre>kcf oscil1 0,icffluc,idur,icffunc</pre>
+<p>Also, if the minimum frequency is stored in <em>icfmin</em>, we may add the fluctuation to this variable to obtain the time-varying center frequency.</p>
+<pre>kcf = icfmin+kcf </pre>
+<p>The bandwidth may be expressed as a percentage of the center frequency, which allows a simpler implementation of filter banks with constant Q (Δf/f = constant). The following set of statements is similar to the set used in the case of the center frequency, and produces a time-varying bandwidth.</p>
+<pre>ibwmin  = p16                    ; minimum bandwidth as % of center frequency
+ibwfluc = p17-p16                ; filter bandwidth fluctuation (% of center freq)
+ibwfunc = p18                    ; filter bandwidth function
+:
+:
+kbw     oscil1  0, ibwfluc, idur, ibwfunc   ; filter bandwidth
+kbw     = (ibwmin+kbw)*kcf/100.0</pre>
+<h3>Pulsation Envelope and Frequency</h3>
+<p>Since the envelope of the pulsation is generated independently from the filter, it is possible to substitute the function in equation (8) by any other shape, specified by a function table in the score. Also, in contrast to the additive case, the frequency of the pulsations (number of pulsations per second) is not dependent on other parameters and may become a function of time. The following lines are used to produce pulsations with any envelope and time-varying frequency.</p>
+<pre>ipfmin = p9 ;minimum pulsation frequency
+ipffluc = p10-p9 ;pulsation frequency fluctuation
+ipffunc = p11 ;pulsation frequency fluctuation function
+ipefunc = p12 ;pulsation envelope function
+:
+:
+kpfreq oscil1 0,ipffluc,idur,ipffunc ;pulsation frequency variation
+kpfreq = ipfmin+kpfreq
+kpenv oscil ipeamp,kpfreq,ipefunc ;pulsation envelope</pre>
+<p>2204.csd consists of an instrument which filters a soundfile, implementing a filter with time-varying frequency and bandwidth. It also allows configuration of the pulsation envelope and frequency. The score 2204.csd uses this orchestra in order to process a sampled sound stored in soundfile <em>soundin.1</em> with a bank comprising 11 filters. The center frequency and bandwidth of each filter are time-varying, fluctuating according to functions 7 and 8.</p>
+<pre>f7 0 4096 7  0 1024 1 1024 0.3 1024 0.8 1024 0.4
+f8 0 4096 7  1 1024 0 1024 0.3 1024 0.4 1024 0</pre>
+<p>The pulsation envelope frequency fluctuates according to function 5 and its envelope is defined by function 6.</p>
+<pre>f5 0 4096 7  1 4096 0
+f6 0 4096 19  1 1 270 1</pre>
+<p>The frequencies of the filters in the score have inharmonic ratios. Each of the filters is invoked using an instrument statement. For example, the following is a filter with center frequency between 2000 Hz (<em>p13</em>) and 2020 Hz (<em>p14</em>), bandwidth is between 0.1% (<em>p16</em>) and 0.3% (<em>p17</em>) of the instantaneous center frequency and pulsations which oscillate with a minimum frequency (<em>p9</em>) of 0.11 Hz and a maximum (<em>p10</em>) of 0.12 Hz.</p>
+<pre>;     p3     p4  p5    p6    p7  p8  p9   p10  p11  p12  p13   p14   p15  p16  p17  p18
+i4 0  8.547  70  .001  .005  1   0   .11  .12  5    6    2000  2020  7    .1   .3   8</pre>
+<div class="run" data-t="2204"></div><p class="cap"><b>Figure 22.7.</b> Eleven filters with a soundfile.</p>
+<h3>Balanced Output</h3>
+<p>The cases above used an amplitude factor to compensate for power loss due to filtering. It is possible to use an alternative method provided by BALANCE. This statement compares the root mean square (RMS)<sup>2</sup> of the output with that of a reference signal; usually the input source. The amplitude factor may still be kept in order to fine-tune the final gain. 2205.csd contains an instrument which is a modified version of 2204.csd carried out by replacing the output statement with the following lines</p>
+<pre>aout balance afilt,ain ;balance
+
+out kenv*aout ;output</pre>
+<p>Although BALANCE does not affect the frequency content of the output, in some cases, the temporal characteristics of the latter may be affected so drastically that it begins to resemble the source. This is particularly noticeable in sources with fast transients or quick changing spectra. The effects of balancing an input with fast transients may be appreciated by comparing the sounds generated with 2204.csd with those obtained with 2205.csd (both use <em>soundin.1</em> as their input). The only difference between the scores consists of the use of faster pulsation frequencies in 2205.csd: these are in the region of 5 Hz to 7.6 Hz, whereas 2204.csd uses frequencies ranging from 0.11 Hz to 1.32 Hz.</p>
+<div class="run" data-t="2205"></div><p class="cap"><b>Figure 22.8.</b> With faster pulsations and a balanced output.</p><div class="mod"><h4>Csound today</h4><p><b>balance2</b> does the work of balance here. It compares the two signals sample by sample and not once in each control period.</p></div>
+</div></section>
+<section id="space"><div class="w"><h2>Spatial Articulation</h2>
+<p>A further enhancement of the process consists of spatialization of the output of each individual filter.</p>
+<p>The panning algorithm employed here has been used in various pieces of software, notably in the PAN program from the <em>Composers’ Desktop Project Groucho Sound Processing Programs</em> - originally produced by Bentley (Atkins, Bentley, Endrich, Fischman, Malham, Orton and Wishart 1987; Dobson and Endrich 1994). It assumes a stereo image and uses normalized values to represent panning positions. A value of 1 represents the position of the right speaker, -1 that of the left speaker and 0 is the center. Panning values which are larger than 1 or smaller than -1 are respectively beside the right and left speakers. As a result, the speaker distance is normalized to a value of 2. The listener is located along a line perpendicular to the center and at a distance which is half of the speakers’ separation, equivalent to a normalized value of 1.</p>
+<p>Let's assume that the amplitude of a signal in the center (pan = 0) is <em>A<sub>0</sub></em>. At this point, the distance from the listener is 1. When the position is displaced by <em>x</em> the distance from the listener becomes</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAASAQMAAAAE854sAAAABlBMVEX///8AAABVwtN+AAAAPklEQVR42nXKsQ1AUAAFwPOIQqkiGqP80YxiGKtYQiRfo+Tq40db600gzaZIA2HYRXetsi5IOXvMx4jpPZ8e5NAIBW0M41UAAAAASUVORK5CYII=" width="34" height="18" alt="" style="max-width:100%;height:auto"></figure>
+<p>, and the amplitude, <em>A<sub>x</sub></em>, is given by the inverse square law</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAAAZAQMAAAAbudJMAAAABlBMVEX///8AAABVwtN+AAAAj0lEQVR42rWOIQ7CQBRE3/+t2CDISgyhkiC5AL8YDHeAm7AHQXCU5QbIOhaPaOogJIsgQA8Az8y8jBn4GTnn+LXQn+TT9BWjt1dIxIERgS1iOIgYcHDLWveI+Ugh7fXm0/zcbZpTQuKiWx2hCLsEan5Wa5iUoTIYJre+lIFx6xMwoARgCij33isFHgA4/sMTOiIhciZT3DgAAAAASUVORK5CYII=" width="97" height="25" alt="" style="max-width:100%;height:auto"></figure>
+<p>therefore</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEsAAAAgAQMAAABgsxcwAAAABlBMVEX///8AAABVwtN+AAAAi0lEQVR42o2OMQrCQBBFXxIhGwm4BLH2KHuEHCmtN7K0EcEzWAgeQNIZWJwUmcwqCPEXw2P4zBv4K7kNVj9xndAlrDrbPAOQ44EGQwIAbXmaPfshGJYXEXkDxfHjlY6NSATIVKY2RQEHepAdBC3E1Grc9m5YAwXAoX/EqZv5a6135YyfFcPr9m1bzAhBBBtI2zMGJQAAAABJRU5ErkJggg==" width="75" height="32" alt="" style="max-width:100%;height:auto"></figure>
+<p>(10) <b>Figure 3</b></p>
+<h3>Panning Algorithm Setup</h3>
+<p>In order to normalize the maximum value of the amplitude to 1, we may remember that the energy of a signal is proportional to the square of the amplitude</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAASAQMAAAAez36iAAAABlBMVEX///8AAABVwtN+AAAAQklEQVR42mNgIADYGJgYHzCU8TAw/T/AsEmBgYlxAYOGKgMTQ/MDAU8GJsa9CgwODMyMTPs/ZnxgYrVV9AtgIB4AABmHC97wLQRiAAAAAElFTkSuQmCC" width="46" height="18" alt="" style="max-width:100%;height:auto"></figure>
+<p>Assuming no losses, the law of conservation states that the total energy remains constant. Therefore, the sum of energies produced by each speaker must remain constant.</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGUAAAAjAQMAAAC3s1b9AAAABlBMVEX///8AAABVwtN+AAAA10lEQVR42q3PPUoDUQBF4e+9yc9kGCdTBG0sLCymtBQCErC1SOECXEIWkGIK07sFO0vdwSCCYOESZBYg0SqWWjxXIF64xSkO3Msfk3WyjlUCfa/vfb5DDIsYFhxJRDDumuQNTTdYJBq0cdCOuzbRNMZpJrxua7DPAZPmBtGOHUKNgSwZt1v/mCtCmxrp+JYasweqJ6pHCOcrw73OcNwhbuTFjKKArJCXjXU5g6xyVp5SHiKG6/xlVJ+sR5PnnOrrLp+/3Zt/HDewJCwJlyuR8ndTffFP534AJaYneD0Hg34AAAAASUVORK5CYII=" width="101" height="35" alt="" style="max-width:100%;height:auto"><figcaption>(11)</figcaption></figure>
+<p>When the signal is in the middle, both speakers produce the same amount of energy, due to the amplitude <em>A<sub>0</sub></em>. Making <em>A<sub>TOTAL</sub></em>=1 and replacing in equation (11), we have</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGUAAAAWAQMAAADjBMDjAAAABlBMVEX///8AAABVwtN+AAAAjklEQVR42rWPMQrCQBRE3/+yYQlBgpWNsFgEbUQ8QMDeIuAFvIpFrL2CN5EtBG9g6QEU0gUFicW3s7Jwuscwwwz8Ub4AlB4wB38DdLRDLhv6JwC97+nO0K5egKaDrRwmOB4Aw0qkpszGHlBCclSiFWsWnstImRitZ7jFNU5rcx1QQbDcR42RAPnXzvDTrTcDBhYywQR9rgAAAABJRU5ErkJggg==" width="101" height="22" alt="" style="max-width:100%;height:auto"></figure>
+<p>therefore</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAeAQMAAABUn9+/AAAABlBMVEX///8AAABVwtN+AAAAZElEQVR42n3PsQmAQAyF4d8oV4la2HsjOMFxQziAozqKOMGVgoUWiaDCmeaDpHgv8DPDonYgT2vTmcn0qohaOhA8xwRChM0EKGJQLUNiaM8Vmt3Ce10DzCBUMPLuw6fXfU/5ly5cCwu6z+jYywAAAABJRU5ErkJggg==" width="50" height="30" alt="" style="max-width:100%;height:auto"><figcaption>(12)</figcaption></figure>
+<p>The distribution between the speakers depends on the position with respect to the center. If the pan value is positive, the signal will be situated at a distance <em>x</em> to the right of the center, otherwise, the position will be to the left of the center. Therefore, if <em>x</em> is the pan value, the relative weight of each speaker will be</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE0AAAAoAQMAAACB/uUaAAAABlBMVEX///8AAABVwtN+AAAAoUlEQVR42qXQMVLCUBQF0PPfD/hxxvEXLIClxI6Sxn24AzMDC8PaLbCIMDZUiQXBFFbird7c6rzLPxJsZJAHLqHSpA5hQ8lcppMFYZf6NQOhHWv1/E6kNvXVeY+Hty6dVsdVwaKTthRkHKiC42/D35Nmeow3esz0Jv3QG3GjP8704ulK/+iLrz2xfB3r50vbQG45UAQYrl9M3jq1I/Xe6b8BGuQhW8yYdSgAAAAASUVORK5CYII=" width="77" height="40" alt="" style="max-width:100%;height:auto"></figure>
+<p>where <em>A<sub>xL</sub></em> and <em>A<sub>xR</sub></em> are, respectively, the left and right speaker amplitudes. As expected, when <em>x</em> is positive we have <em>A<sub>xR</sub></em> &gt; <em>A<sub>xL</sub></em> and when it is negative <em>A<sub>xL</sub></em> &gt; <em>A<sub>xR</sub></em>. Using this relation and equations (10) and (12), we obtain</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABFAQMAAAAFGOi/AAAABlBMVEX///8AAABVwtN+AAABMUlEQVR42qWRv0oDQRCHv929O05J4iEWAS2uVGwEK7sN+AA+gvogZknA2jdysfIxEqtAmkSbK/TWYv/cSRrFqX7MDDPzmw9+HRI0EkA1EhZeu1IYXwRlFGy8Fhb2Q74FPoPO4OAhaK3ZPgZ9Z4Uuw6ZLW0IF1FCRQY1E9w7RsKGFGoRWi1gQFuG+nHPOICddfrQGUM45oICBXykRhuKHwwxuo84NdWx0RI8FyPzG6yOgfUIBbLk/uXqOk1azPE09e9lLepzm/C8k8TbVyPTzPgthFDShxyLzHou2u2E4jVrzMQ96aYXOQsO5LaH0LMZkUO2yWNFCtcOia5rMl5HLaG1S+v04cZEAA5wQwhcPkXDR41LFmzuPEgenPS6vkUudPL5xPZx2/5/lyXvnMXD5a3wD8hlOHQZM3kkAAAAASUVORK5CYII=" width="87" height="69" alt="" style="max-width:100%;height:auto"><figcaption>(13)</figcaption></figure>
+<p>Similar calculations provide the formulas for positions beside the left speaker</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFEAAAA1AQMAAAADJJU5AAAABlBMVEX///8AAABVwtN+AAAAsklEQVR42q2QMQ7CMAxFn1MKVAIpY8eMjD0KC/fgBhROFjFxC3qEsiPMkCYuEhPCi5/sL3/rw0/1AqgSSwRcwoHCdCYXb3PB2M/m7Uy/GVP3wGLSh7JN/Jx4L2PZDKCq2gMSznnulgf1RVOBqGryjSAidtiedsndAUhvPyvsMjtX3zKHlIkD6LanYtde6sLNtSm85g/lIWbukMCXrD7zyRokyCPz6hjtTh0tKbkPFsff6w0kDyJiUG27iQAAAABJRU5ErkJggg==" width="81" height="53" alt="" style="max-width:100%;height:auto"><figcaption>(x<-1) (14)</figcaption></figure>
+<p>and beside the right speaker</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFEAAAA1AQMAAAADJJU5AAAABlBMVEX///8AAABVwtN+AAAAuUlEQVR42rWRMQoCMRBFX9ZFRLdQ2MJG2Eosg5Xdaret4AE8ggcQ3KPpDbyAsFhZphQEY5FNMggWgk71MiR//vzAt5WCdpTQg7FgPOfsw2kBle8Pi9BXl63XAY5igOE/VdaRC+cHgEzwVLARTOQkiZx2Iz82jlOA63smkH/Op7TWGoBKi3x24vEZDtY2OHVOqp2r/QLOw5J7YC08N/TjLqu55wwbMpmMTE2rfxusrb/znKngovPbD3kB+QYfhbifrbQAAAAASUVORK5CYII=" width="81" height="53" alt="" style="max-width:100%;height:auto"><figcaption>(x>1) (15)</figcaption></figure>
+<p>Equations (13) to (15) may be implemented in a Csound orchestra as follows:</p>
+<pre>imaxpan = p19 ;maximum pan
+ipfreq = p20 ;pan frequency
+ipanfunc= p21 ;pan function table
+isr2 = sqrt(2.0) ;square root of 2
+isr2b2 = isr2/2.0 ;half of square root of 2
+kpan oscili imaxpan,ipfreq,ipanfunc ;panning trajectory
+if kpan&lt;-1 kgoto beyondl ;pan beyond left speaker?
+if kpan&gt;1 kgoto beyondr ;pan beyond right speaker?
+;-------------------------------------;pan between speakers, eqs. (13)
+ktemp = sqrt(1+kpan*kpan)
+kpleft = isr2b2*(1-kpan)/ktemp
+kpright = isr2b2*(1+kpan)/ktemp
+kgoto donepan
+beyondl: ;pan beyond left speaker, eqs. (14)
+kpleft = 2.0/(1+kpan*kpan)
+kpright = 0
+kgoto donepan
+beyondr: ;pan beyond right speaker, eqs. (15)
+kpleft = 0
+kpright = 2.0/(1+kpan*kpan)
+donepan:</pre>
+<p>The spatial trajectory is implemented using an oscillator with output <em>kpan</em>, which is driven by a function indicating its shape (<em>ipanfunc</em>=<em>p21</em>). The oscillator has a maximum amplitude given by <em>p19</em> and stored in <em>imaxpan</em>, corresponding to the maximum panning value. The panning trajectory may be repeated several times throughout the duration of the event depending on the value of the panning frequency, given by <em>p20</em> and stored in <em>ipanfreq</em> (in order to obtain only one trajectory throughout the event, <em>ipanfreq</em> must be 1/<em>idur</em>, where <em>idur</em> is the duration of the event). The IF ... KGOTO statements test the value of <em>kpan</em> and determine which set of equations should be applied. The variables <em>isr2</em> and <em>isr2b2</em> respectively store the square root of two and half of this value for use with equation (13) to (15).</p>
+<p>In order to output stereo, the header variable <em>nchnls</em> must be set to 2. In addition, the output line should use OUTS instead of OUT.</p>
+<pre>outs kenv*kpleft*aout,kenv*kpright*aout
+
+</pre>
+</div></section>
+<section id="doppler-effect"><div class="w"><h2>Doppler Effect</h2>
+<p>The algorithm used here is based on that shown in the Csound manual (Vercoe, 1986), which employs a delay line in order to implement Doppler shift according to the following principle: if the signal is at a distance <em>d</em> from the listener, the time it takes a sample to reach the listener is</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFEAAAAeAQMAAABuT2DMAAAABlBMVEX///8AAABVwtN+AAAAa0lEQVR42mNgIBJIILE5IBQTAwMDQwYSWwGhhNEASfwDkjiMzYgQY2JqQFLAj+Agq2Hkb////z+Ew4zTlYwMbEg8JrgxbOkGkl5QoT83OVLg0vfUK2CqWVZ6LYGx2U7+t0AySAHJOAcGcgAA2RUQP/oFlnAAAAAASUVORK5CYII=" width="81" height="30" alt="" style="max-width:100%;height:auto"></figure>
+<p>where <em>isndsp</em> is the speed of sound in air. Now, if the period of the signal is <em>T</em> (the frequency is <em>f</em> = 1/<em>T</em>) and the first sample of a cycle occurs at time <em>τ</em>, the last sample will occur at time ™ +<em>T</em>. If the signal is stationary, the first and last samples will respectively reach the listener at times</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOkAAAApAQMAAADqEZwUAAAABlBMVEX///8AAABVwtN+AAAA+UlEQVR42u2SPU7DMBSAP7tRWqlLJJg6QDogRZWQMjAwdLC4QSsGxh6BA2TIWHEEbsAtMnRkZGFBmZkQA4pERRhih+cYsbEg3ubv0/vxs+GPR/wz0YHWEs8CPZN6EuiJ1FmgM6n3gd5Lfea7wpFgZANw6U5jYGmEruEoTS3R79A8yOwNxbN/+/mLXzxpHNEamvGqbdu610WUHTsSH8JG9t5BntY9WV77k0+vvMW/5oBRpSOj866HKoGIDwNUXwmqq9sRhalA3d7HB6VsYYmmAtq3i0d/AkvsTpubp8FuJVGL9Z1vLbHZ29OTQfaAfP9d+vdMAp3wH78Sn0kCNz24nkCXAAAAAElFTkSuQmCC" width="233" height="41" alt="" style="max-width:100%;height:auto"></figure>
+<p>and the frequency the listener perceives is</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAAApAQMAAADd31MgAAAABlBMVEX///8AAABVwtN+AAAAuklEQVR42s3QPU4CURSG4eeOZKKBBAoLymtC4TJuYkPJEliCC9BkrNyBtUugsHAX7sBYsICpDFbXwpnhAqUNb3fefCfnh/NmjtCAqlMtsgNV8A81AdcIyXwoBm5RWZRqCWbswLQJbezVnojKjF3OOeeP558uFTX7VMLI0+frYMLfXjffsRetBC4e1yKJsCoG3fOF8l8b1idnPxwfn2i6eX1qwR1VsaCrd/XLYeN4pd4eqVb9dvLeS+fOL9bPID5kwuY8AAAAAElFTkSuQmCC" width="140" height="41" alt="" style="max-width:100%;height:auto"></figure>
+<p>However, if the source moves at a speed <em>v</em>, the distance from the listener when the last sample in the cycle occurs will be <em>d</em>+<em>vT</em>, which means that the last sample will arrive at time</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAAApAQMAAADd31MgAAAABlBMVEX///8AAABVwtN+AAAAwklEQVR42mNgGNmAjYH5AYTFBBP6w/D/AJoqGYGLUBYzTEjs28MbEBYLTEjD4CkDullTGFGF7BhMGJ7CzVVgYGBg0EKyiIkhgIGBX+CZArLQBga7r2gOUmBg4KgR+IEs5MBgxyWgoPD///8fMI1KDIf4GAIYGBkZOWCqWO6gmcTEwHiGgYGBgUGAAeFr1h9wQyEA5guGdB9mLgdUE1SuLHZAC4l/R3+ih5fV9u9mB1BVKX2ZLIkRISzoQcjAwEGfpAAAv6slFOiQNUkAAAAASUVORK5CYII=" width="140" height="41" alt="" style="max-width:100%;height:auto"></figure>
+<p>therefore, the frequency perceived by the listener will be</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQEAAAA7AQMAAABBtK3BAAAABlBMVEX///8AAABVwtN+AAAB6UlEQVR42u2VPW/UQBCGH683sIJL4ouujGChQkIRSIgCCu7o6HABBR09PyDpsFAKCkp+BkIpKVB0FJEokx6BiRBNpMh0RrJuKdazsX3OJaJETDU38958vDOzhv/iZQCAkp9BMbS14NCiJAFRtRGVKEVA3Ggn7cmStB09cjaCcyMueGVJLKM5RN3mb7H8CD5bI2anhY8kxujUCiYn/cdFhzXGc10755wrGTsvM1ZrLQMS1HlidOiZQHbiTA423tCZsJVGDCiG2xvrdOgqhMAKFBn7C1nXXHvMFkmBroDSW0vhUehM2YIrUllsMb6gz2GwOZaxEUQUEI9QdXsW+ERnYrJuKhjNYOEGrSn0yLCaNyfWIvP6N8z9iuFta4nAoI2BSagDDvco199S5BNw4f/TRpaogNmUyBtbZ1Mjlp7A0xSIvohns71qgl9JyAFTak0JqFnnGhTw0jlfyVXn3LQbQw/OinGJNJc9KBedqsyFBh8t0EAWI+6/20KWpPLb8Te3f+fd3a/+oTta3swaz1eQ7z+HL/yt39tmpy/GSjb2w4mfJzu9Wdzaxdde23t1SF+Wm89+fQTgcv7w1vGub7khFcMPyw92Sxz6fZymc6+LfyptUmc3eq6OSnh14Y47CB80tbgMYGT+rW/ZHy+QfPyHsGDYAAAAAElFTkSuQmCC" width="257" height="59" alt="" style="max-width:100%;height:auto"><figcaption>(16)</figcaption></figure>
+<p>If the signal approaches the listener, <em>v</em> will be negative and, from equation (16), the resulting frequency will be higher than <em>f</em>. Similarly, if the signal departs from the listener, <em>v</em> will be positive and the resulting frequency will be lower than <em>f</em>.</p>
+<p>The time it takes a sample to reach the listener may be simulated using a delay line. Also, since the distance from the listener to the line of the speakers is constant, it is only necessary to account for movement along the latter, which is determined by <em>x</em>. If the signal is in the middle position (<em>x</em>=0), the delay should be 0; any other position should generate a delay which is proportional to the absolute value of <em>x</em>. When the signal moves, <em>x</em> changes and, as a result, the delay changes in proportion to the absolute value of <em>x</em>, producing a smooth change in frequency.</p>
+<p>The relationship between the delay value and panning may be found as follows: if <em>ihspeakd</em> is the distance between the speakers and the center (half of the speaker distance), and <em>isndsp</em> the speed of sound in air, the time it takes a sample to travel from one speaker to the center is</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAAArAQMAAAB1pfUCAAAABlBMVEX///8AAABVwtN+AAAAu0lEQVR42mNgGBbAgoFBApnPwcDAgcy/dtvwGgMDAwMDM4T//vPnI1cYGBgYmCD8H3smQRhQfjDngiCo1gYGHgOG53OeP4EbxiLAwCAAZTMx5/w2ncDAoADj/ztpJMj4geECTDGjmuZ8BYRDmBhVNL8afvz/////BoiDij//T0B2qgOa1w4wMDAwsDAYoAkLoPCkc95uQOZzmWpcQPbP/482B5D9L6j7b90HJPVy/j8PoJrPiBIeSIyBBQD9nCy8qkv0NgAAAABJRU5ErkJggg==" width="113" height="43" alt="" style="max-width:100%;height:auto"></figure>
+<p>This happens when the absolute value of <em>x</em> is 1. Any other value of <em>x</em> represents a scaling of the distance from the speaker to the center, therefore, the delay is also scaled by <em>x</em> and we have</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAAArAQMAAAB1pfUCAAAABlBMVEX///8AAABVwtN+AAAAy0lEQVR42mNgGCFgAwNDAjJfgIFBgYGBgRnKZVZZwCN6hYGBCcr/x5HixMGA4DO8r9RgQOIzqgk5ejAwMDAxNDDwGDAwMLJOOfsCKsciwMAAMZ2BgYk557fpBIaAFgYHqEZTXa+FHwzh5jKqac5XYFD+D+UyMapofjX8oMfy////fwwMDCyMmg08ZwQmGDPCNDigeewAzD8JaBIKKLy0m/cOMDAwsMD4+1hevkX2379H5cj+Y9DweOSArF6J2zsE1XwWFPUMDBz0iEYArmQm9TPF7+AAAAAASUVORK5CYII=" width="113" height="43" alt="" style="max-width:100%;height:auto"><figcaption>(17)</figcaption></figure>
+<p>Finally, if <em>x</em> changes according to a control signal such as <em>kpan</em>, the delay time <em>kpdel</em> will change according to</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAAArAQMAAAB1pfUCAAAABlBMVEX///8AAABVwtN+AAAA4klEQVR42mNgGCmggIHBAJkvwMAgwMDACOMyruFc6xnCwATj/+dIcWRhQPAZ3leqMDAwMMPV/zAP/nGNgYHBgJmHwYCBgfG85fkTDAwMDAKMLAwCDAwMDAoMDAwMTAxyZ1MY5NNvODE4MDAwMDAzyFzy1rgTu0LnwAUIX1LVMU7yyN9ZjAcYGBgYGBlCAvMzbv2x+1jHwMDAyMDC8HvWEQ3vkJ+bYC5lYUB2FRMDB1SMgyEBzccKKDyzm7cTkNzP8PPLeo8NSPJCPicVkE2W8HiIwhfi9nRANZ8JxSUQV9AaAABsUCyZ0Bfy+gAAAABJRU5ErkJggg==" width="113" height="43" alt="" style="max-width:100%;height:auto"><figcaption>(18)</figcaption></figure>
+<p>A Csound implementation of the Doppler delay line is listed below.</p>
+<pre>ihspeakd= 5.0 ;half of the distance between speakers (m)
+isndsp = 331.45 ;sound speed in air (m/sec)
+impandel= imaxpan*ihspeakd/isndsp ;maximum pan delay
+kpdel = kpan*ihspeakd/isndsp ;find pan delay
+adump delayr impandel ;set maximum
+aout deltapi abs(kpdel) ;tap delay according to pan
+delayw afilt ;delay signal</pre>
+<p>The maximum delay is directly proportional to the maximum panning value; therefore, <em>impandel</em> is calculated by direct replacement of <em>imaxpan</em> in equation (17). The time-varying delay is calculated using equation (18). Next, a delay line with a maximum delay time equal to <em>impandel</em> is opened using DELAYR. This line is connected to <em>aout</em> using the statement DELTAPI, which sends each sample after a duration equal to the absolute value of <em>kpdel</em>. Finally, the output of the filter, <em>afilt</em> is fed to the delay line.</p>
+<p>2206.csd consists of an instrument which implements spatial articulation and Doppler shift using the techniques discussed above. 2206.csd, processes the soundfile <em>soundin.1</em> with the same filters and envelope parameters used in 2204.csd. In addition parameters <em>p19</em>, <em>p20</em> and <em>p21</em> determine respectively the maximum pan value, pan frequency (number of repetitions of the panning trajectory) and panning function. All the filter outputs are panned with function table 9; however, the frequency of the panning oscillator is different for each filter.</p>
+<div class="run" data-t="2206"></div><p class="cap"><b>Figure 22.9.</b> The filters of figure 22.7 move from side to side, with the Doppler shift.</p>
+</div></section>
+<section id="stereo"><div class="w"><h2>Processing of Stereo Soundfiles</h2>
+<p>Instruments 4 and 5 may be extended so that they process stereo files. In the first place, <em>nchnls</em> must be set to 2 in the header. Next, the SOUNDIN statement must have two outputs</p>
+<pre>al,ar soundin isfcode,isfskip </pre>
+<p>Each of these inputs must be filtered and, if required, balanced</p>
+<pre>afiltl reson al,kcf,kbw,iampbal ;filter left channel
+afiltr reson ar,kcf,kbw,iampbal ;filter right channel
+aball balance afiltl,al ;balance left channel
+abalr balance afiltr,ar ;balance right channel</pre>
+<p>Finally, the output must use OUTS.</p>
+<pre>outs kenv*aoutl,kenv*aoutr
+
+</pre>
+<h3>Cross-Fade of Balanced and Unbalanced Filter Outputs</h3>
+<p>We saw above that carrying out an RMS balance of the output may alter its morphology. It is therefore possible to produce several cross-fades between balanced and the unbalanced versions, achieving more timbral variety. A time-varying cross-fade may be implemented using a function table which drives a single cycle oscillator such as OSCIL1. A high value of the function table may favor one of the states - for instance, the balanced output - whereas a low value may favor the other. The following lines assume that <em>p19</em> determines the function table number, which is subsequently stored in <em>ixfunc</em>. The variable <em>inenv</em> is a normalized amplitude.</p>
+<pre>inenv = 1.00
+
+ixfunc = p19
+
+kxf oscil1 0,inenv,idur,ixfunc</pre>
+<p>Assuming that <em>aball</em> and <em>abalr</em> are the stereo outputs of BALANCE and that <em>afiltl</em> and <em>afiltr</em> are the unbalanced outputs of the filters, the cross-fade will be generated multiplying the balanced pair by <em>kxf</em> and the unbalanced pair by (1-<em>kxf</em>).</p>
+<pre>aoutl = kxf*aball+(1-kxf)*afiltl*iampf
+
+aoutr = kxf*abalr+(1-kxf)*afiltr*iampf</pre>
+<p>2207.csd demonstrates a cross-fade process applied to stereo input <em>soundin.2</em>. Because of the nature of the input, the balanced process will generate signals with more prominent attacks, while the unbalanced process will resemble more the ‘thinner’ harmonics.</p>
+<div class="run" data-t="2207"></div><p class="cap"><b>Figure 22.10.</b> Fifteen filters with a stereo soundfile and a cross-fade between the balanced and the scaled output.</p>
+<h3>A Final Example</h3>
+<p>As a final example, a process used in the tape part of the piece <em>The Day After...</em>, for string quartet and tape (Fischman, 1995) will be examined. The input is the sound of a recorded airplane flying past the listener. This sound is followed by the output of a stereo process using 15 filters with center frequencies ranging from 100 Hz to 4731 Hz and bandwidth from 0.5 Hz to 3 Hz. The frequency of the pulsations is in the range of 0.1 Hz to 6.9 Hz, with a frequency fluctuation function which favors the upper range when the airplane approaches the listener. The pulsation envelope is a raised cosine bell.</p>
+<p>The next example is the output of a process using similar parameters, except for the shape of the pulsation envelope, which is a short exponential trapezoid. The resulting pulsations tend towards discrete percussive beats. The final example consists of a passage of <em>The Day After...</em>, which uses the sounds above and their transpositions.</p>
+<div class="mod"><h4>Csound today</h4><p>The soundfiles of this last section, the airplane and the passage of <em>The Day After...</em>, are not on the CD-ROM.</p></div>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion and Further Possibilities</h2>
+<p>The use of multiple time-varying filters which shape synthesized and sampled signals has been discussed in detail. The point of departure consisted of models developed by J. C. Risset for use in his compositional work. Initially, an additive model was simulated using a set of filters with constant center frequency and bandwidth. This was then realized using a subtractive model, which was extended to include time-varying center frequency and bandwidth, time-varying pulsation frequency, balanced output, spatial articulation, Doppler effect, treatment of stereo soundfiles and cross-fades between balanced and unbalanced versions.</p>
+<p>The techniques above offer a great range of possibilities which are greatly enhanced by the fact that they take full advantage of the characteristics of the input source; different sounds fed to the same bank of filters will produce different results. Therefore, proper manipulation of the filter parameters may allow the composer to keep interesting properties of the original source and employ these for the creation of new sonorities.</p>
+<p>The processes described in this chapter may be developed further. For example, the panning algorithms may be extended to cope with more than one dimension. In a quadraphonic system, it is possible to use Csound’s PAN statement. If three-dimensional spatialization is required, equations (13) to (15) may also be applied to the movement between rear and front and top and bottom set of speakers using different variables to represent each dimension. It is also possible to generate depth information using two speakers: if <em>y</em> is the normalized distance from a sound behind the speakers to the line of the speakers, equations (13) to (15) may be modified as follows:</p>
+<p>equations (13) become</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQMAAAAxAQMAAADk2l6aAAAABlBMVEX///8AAABVwtN+AAABsUlEQVR42u2TsU7cQBCGv13vHRY5kBVdgXQSWFSUV0WpwOUVFBeJB7hHoKNkEeI9oKfgAVJsTcUbxImU/qQ0LoyXYm3P2qJMhZhuZ/75d+afGfhollSQo8VxZtGQi0MDBUocORjIuliwgxGvspINiYUl3vbh75BAJQjlANZCMAP0JOJoACgFUYo3qr/aDgvZu44QmwJIl9KbAf7dRog7B3OKHmHOQRWme2awcGAh9KJA/YQU0haxDFr0iiVBi0ixHKIaCzT4Yc33SRmEbvva5VRyxzIAsD+eq8qT3/7VB3PAV06P/K/wrgF2Lm2c4LiajUl2LZCEHEsBjwBn3nvvKwAmMEPnbWEWLmDDcaemBhxT6dm2Go161hjLNJUtyjiBjVV2MNt6oFwODo/8pZ6glnjGF8DJbKdQMoE5/awaWKP6cR8yyYoXc9M7tvwwe6zmPcef0IWscgZUYZW7So16Itm4qL8FfKvjPfXr7PUhRvxVPM8ihDuhjI9uX9umXaHWVlbZNHqbFQdBXy1LMhhxU4SLE0TqPDEHNVs14KAc/kpDW1Z3E+V2uI6+eecqP+0/2RuWOHbBtpQmxwAAAABJRU5ErkJggg==" width="259" height="49" alt="" style="max-width:100%;height:auto"><figcaption>(20)</figcaption></figure>
+<p>equations (14) and (15) become</p>
+<figure class="gif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAABVAQMAAADXIHs4AAAABlBMVEX///8AAABVwtN+AAACZ0lEQVR42u2VP4vUQBjGfzOZzYWwXnLrFoscmOKKQyy2uMJKo4hcpVf4ARYLW+3EbjwErQ8/wGJlYSF+gRuwEgS1s8yKhZXkOuXCxiLJJbsXdlIciOLTzsMz79/nhf/40wiSLixv5avs9FPFWu/Ecjqxfp5BXCXEQRcteb7lzQEmhjFACMCDShT6FUsBG+CBJALgqNZ2234sWAaAeCEbdd9Tv9b2M4Cp02yhz9XBSddG403fu60AFtu8DjUrfPfU54YCROTM8gIGGDS1wrHynX0FrD3UtZLhUb/O0Rt7yldSAfgap9DSxPC6Ef0HLm4EH58D9EBGFKlquNtgNeqFgQjSktVADtwxbFdF07geI0sfJWSlWjscAOfHd5HPVWaZiYQeDK2TE7/nyZZ9VjW5trHEG5yJsUXfM6PPgUlWayXbJAjbbtzUQnvW7fi23Jv26E2OXYukWqVVGHX1nH8D10wXVnQGHl3hcieW24mVnl1cUnZhqVuLO+H2ERokYWmqEcBxc3UFHCtyU7ivmBTOC/C19UdF9AkIU+JpaUb1270LZvKFVyDZEymkiGmglx3s7UzT75czLyJAnG6zF47iqVIRSBGLFEDo4Fnp1TVvF3Z2AOnuHQZTxvRfHj0WBeoBicArVtA3xcm6BEGe53k+rz1aHIVZFgP04qJYQ/D0QvgKRAjxSe0TcEDo6mxVHt3LEPFSUj6MouJqruijB+ny+TrNkmaln5cYxmyGXLFNjnC2pNy1ztd8qeGtLNdwTmtbXNeFHkgLS7yYCQbKpnWA224BC3GFzDts2iFZB61cV0uyCpO/zaN/A3RpkEDfKLYmAAAAAElFTkSuQmCC" width="290" height="85" alt="" style="max-width:100%;height:auto"></figure>
+<p>Other processes may include the use of non-linear filters, manipulation of spectral regions using Csound’s phase vocoder (PVOC) and associated statements and the application of temporal procedures using the Csound module sndwarp.</p>
+<p>Finally, the modularity and relative simplicity of the filter bank technique makes it ideal for real time implementation, especially in view of the possibilities offered by Extended Csound. It is therefore feasible to envisage the application of a set of filters to the output of a microphone (or any other signal) during a live performance. The parameters may be controlled using faders, mice, joysticks, etc. via MIDI or any other protocol. The number of filters used in real-time is directly dependent on the processing power of the hardware and may therefore be reduced or increased in a modular way, making the process easily adaptable to the capabilities of a particular system.</p>
+<h3>Notes</h3>
+<ul><li>From the trigonometric identity cos(a)=cos(-a), one may conclude that negative frequencies reflect as positive frequencies with no change of phase.</li><li>RMS is the square root of the average of samples raised to the square.</li></ul>
+</div></section>
+<section id="references"><div class="w"><h2>References</h2>
+<p>Atkins, M., Bentley, A., Endrich, T., Fischman, R., Malham, D., Orton, R. and Wishart, T. 1987. The Composers’ Desktop Project. In S. Tipei and J. Beauchamp (eds.) <em>Proc. Int. Computer Music Conf</em>. San Francisco: Computer Music Association, pp. 146-50</p>
+<p>Dobson, R. and Endrich, T. J. 1994. CDP ‘Groucho’ Sound Processing Programs. In T. J. Endrich (ed.) <em>Composers’ Desktop Project (CDP). Professional Computer Music System User Guide</em>, <em>Release 2</em>. York: CDP Ltd.</p>
+<p>Dodge, C., Jerse, T. A. 1985. <em>Computer Music. Synthesis, Composition and Performance</em>. New York: Schirmer Books.</p>
+<p>Fischman, R. 1991. <em>Musical Applications of Digital Synthesis and Processing Techniques. Realisation using Csound and the Phase Vocoder</em>. Unpublished addendum to DPhil composition folio. York University. UK.</p>
+<p>Fischman, R. 1994. Sound Processing in Los Dados Eternos. In N. Osborne, P. Nelson, S. Emmerson (eds.) <em>Contemporary Music Review. Timbre Composition in Electroacoustic Music</em>. 10(2): 181-9. Switzerland: Harwood.</p>
+<p>Fischman, R. 1995. <em>The Day After</em>. Piece for string quartet and tape.</p>
+<p>Risset J. C. 1969. <em>Introductory Catalogue of Computer-Synthesized Sounds</em>. Murray Hill, N. J.: Bell Telephone Laboratories.</p>
+<p>Risset J. C. 1977. <em>Inharmonique</em>. In compact disc INA C003.</p>
+<p>Risset J. C. 1985. <em>Sud</em>. In compact disc INA C003.</p>
+<p>Risset J. C. 1991. Timbre analysis by Synthesis. Representations, Imitations, and Variants for Musical Composition. In G. De Poli, A. Picciali and C. Roads (eds.) <em>Representations of Musical Signals</em>, pp. 7-43. Cambridge, MA: MIT Press.</p>
+<p>Vercoe, B. 1986. <em>Csound. A Manual for the Audio Processing System and Supporting Programs with Tutorials</em>. Cambridge, MA: MIT Media Lab.</p>
+<p>Rajmil Fischman</p><p style="color:var(--soft)">Chapter 22 of the CD-ROM of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch122-csds.js"></script>
+<script src="ch122-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#cdrom">All chapters</a>'+[['intro','Introduction'],['additive-case','Additive case'],['subtractive-case','Subtractive case'],['generalization','Generalization'],['space','Space'],['doppler-effect','Doppler effect'],['stereo','Stereo'],['conclusion','Conclusion'],['references','References']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const D={};$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch122-style')==='modern'?'modern':'classic';
+const key=t=>`ch122-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch122-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='2203')$('#hero-play').textContent=s==='Play'?'Play a bank of fifteen pulsating filters':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='2203'?stop():play('2203');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='2203')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
