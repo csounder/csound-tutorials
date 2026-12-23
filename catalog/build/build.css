@@ -7,3 +7,7 @@ body:not(.mdrn) .m-modern,body.mdrn .m-classic{display:none}.nx{display:flex;fle
 #about-plugins{border-top:1px solid var(--line);margin-top:40px}#about-plugins pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .w.hero{padding-inline:20px}
 #pf{width:100%;max-width:620px;min-height:54px;font-size:18px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 16px;margin-top:8px}.gj{flex-wrap:wrap;gap:8px;overflow:visible;margin-top:6px}.gj a{border:1px solid var(--line);border-radius:20px;padding:8px 14px}.gs{scroll-margin-top:80px}.gs .pc[hidden]{display:none}
+.fl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin:.6em 0 1em}.fl figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-width:100%;box-sizing:border-box;overflow-x:auto}.fl figure.big{flex:0 1 auto}.fl figcaption{font:700 15px/1.4 Archivo,Arial;margin:0 0 8px;color:var(--ink)}.fl .md{min-width:0;max-width:100%;max-height:none}
+.lg{font:600 15px/1.5 Archivo,Arial;color:var(--soft);margin:1.4em 0 .4em}
+.md .own polygon{fill:light-dark(#dfe6ff,#27305f);stroke:var(--blue)}.md .sel polygon{fill:var(--bg);stroke:currentColor}.fl .md .src path{fill:light-dark(#14162a,#e9ebfa);stroke:none}.fl .md .src text{fill:light-dark(#fff,#14162a)}
+.fl .md .nu polygon,.fl .md .nu ellipse{fill:var(--sun);stroke:light-dark(#14162a,#fff)}.fl .md .nu text{fill:#14162a}figure svg.md .own text:first-of-type,figure svg.md .sel text:first-of-type{font-weight:700!important;font-size:12.5px!important}
