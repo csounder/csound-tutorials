@@ -1,0 +1,12 @@
+; my_clarinet: call it with the instrument number you want
+#define CLARINET(I) #
+          instr     $I.
+ipanl     =         sqrt(p6)
+ipanr     =         sqrt(1-p6)
+ka        linen     1, .01, p3, .1
+kv        linseg    0, .5, 0, 1, 1, p3-.5, 1
+a1        wgclar    p4, p5, -.2, .15, .1, .25, 5.735, kv*.01, 1
+a1        =         a1*ka
+          outch     1, a1*ipanl, 2, a1*ipanr
+          $REVERB(a1)
+          endin #

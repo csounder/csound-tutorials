@@ -1,0 +1,2 @@
+// my_orc_macros_modern: the effect sends
+#define REVERB(A) #Reverb += $A. * 0.2#

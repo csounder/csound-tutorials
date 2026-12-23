@@ -1,0 +1,12 @@
+// my_orc_header_modern: the header, the tables, and the empty global signals
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+Sine@global:i   = ftgen(1, 0, 4096, 10, 1)
+Hollow@global:i = ftgen(2, 0, 4096, 10, 10, 0, 5, 0, 2, 0, 1)
+Saw@global:i    = ftgen(3, 0, 4096, 10, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1)
+Buzzy@global:i  = ftgen(4, 0, 4096, 10, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+Reverb@global:a = init(0)

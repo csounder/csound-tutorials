@@ -1,0 +1,7 @@
+// my_guitar_modern: call it with the instrument number you want
+#define GUITAR(I) #
+instr $I.
+  sig:a = wgpluck2(p8, p4, p5, p6, p7)
+  outall(sig)
+  $REVERB(sig)
+endin #

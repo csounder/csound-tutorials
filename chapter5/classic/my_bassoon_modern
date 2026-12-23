@@ -1,0 +1,12 @@
+// my_bassoon_modern: call it with the instrument number you want
+#define BASSOON(I) #
+instr $I.
+  amp:i = p4
+  freq:i = p5
+  table:i = p6
+
+  env:k = linen(amp, 0.01, p3, 0.1)
+  sig:a = oscil(env, freq, table)
+  outall(sig)
+  $REVERB(sig)
+endin #

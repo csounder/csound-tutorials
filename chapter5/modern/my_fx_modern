@@ -1,0 +1,5 @@
+// my_fx_modern: the reverb
+instr 599
+  outall(nreverb(Reverb * 0.2, 2.6, 0.8))
+  clear(Reverb)
+endin

@@ -1,0 +1,2 @@
+; my_orc_macros: the effect sends
+#define REVERB(A) #garvb = garvb+($A.*.2)#

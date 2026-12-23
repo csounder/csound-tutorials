@@ -16,6 +16,7 @@ See them at [csound-tutorials.netlify.app](https://csound-tutorials.netlify.app)
 | 2 | [Understanding and Using Csound’s GEN Routines](chapter2/) | Jon Christopher Nelson | [PDF](downloads/Csound-Book-Chapter-2.pdf) | [Notes](chapter2/NOTES.md) |
 | 3 | [What Happens When You Run Csound](chapter3/) | John ffitch | [PDF](downloads/Csound-Book-Chapter-3.pdf) | [Notes](chapter3/NOTES.md) |
 | 4 | [Optimizing Your Csound Instruments](chapter4/) | Paris Smaragdis | [PDF](downloads/Csound-Book-Chapter-4.pdf) | [Notes](chapter4/NOTES.md) |
+| 5 | [Using Csound’s Macro Language Extensions](chapter5/) | John ffitch | [PDF](downloads/Csound-Book-Chapter-5.pdf) | [Notes](chapter5/NOTES.md) |
 | 11 | [A Survey of Classic Synthesis Techniques in Csound](chapter11/) | Rajmil Fischman | [PDF](downloads/Csound-Book-Chapter-11.pdf) | [Notes](chapter11/NOTES.md) |
 
 The review notes list every change to the instruments and the text, and the questions that are still open.

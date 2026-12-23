@@ -1,0 +1,6 @@
+; my_fx: the reverb
+          instr     599
+a1        nreverb   garvb*.2, 2.6, .8
+          outall    a1
+garvb     =         0
+          endin

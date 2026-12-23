@@ -1,0 +1,13 @@
+// my_clarinet_modern: call it with the instrument number you want
+#define CLARINET(I) #
+instr $I.
+  amp:i = p4
+  freq:i = p5
+  pan:i = p6
+
+  env:k = linen(1, 0.01, p3, 0.1)
+  vib:k = linseg(0, 0.5, 0, 1, 1, p3 - 0.5, 1)
+  sig:a = env * wgclar(amp, freq, -0.2, 0.15, 0.1, 0.25, 5.735, vib * 0.01, Sine)
+  outch(1, sig * sqrt(pan), 2, sig * sqrt(1 - pan))
+  $REVERB(sig)
+endin #

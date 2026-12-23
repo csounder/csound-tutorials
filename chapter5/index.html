@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Using Csound’s Macro Language Extensions</title>
+<meta name="claude:search" content="Chapter 5 of The Csound Book, by John ffitch, as an interactive page: macros, include files, repeated and marked sections, expressions, canons and phase music in the Csound score, and macros in the orchestra, as playable CSDs in classic and modern Csound 7 style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1022);--ink:light-dark(#14162a,#e9ebfa);--soft:light-dark(#555a78,#a9afd0);--code:light-dark(#f3f5ff,#151a35);--line:light-dark(#c9cff2,#343c6e);--blue:light-dark(#1f3bd6,#8fa2ff);--field:#1f3bd6;--sun:#ffd21f;--str:light-dark(#a3301a,#ffa98f);--num:light-dark(#8a4b00,#ffc97a);--com:light-dark(#5c6387,#929ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,nav,figcaption,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.w{max-width:980px;margin:auto;padding:0 20px}
+.w>p,.w>ul,.w>ol,.w>dl{max-width:43em}
+h2{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 .5em}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:1.9em 0 .4em}
+a{color:var(--blue)}code,pre,textarea{font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+code{font-size:.88em;overflow-wrap:anywhere;background:var(--code);padding:.08em .3em;border-radius:3px}
+pre{background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;overflow-x:auto;margin:1em 0;border-radius:6px}
+button{font-size:15px;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #14162a}
+section{padding:64px 0 20px}section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:16px;margin:1em 0}th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line)}th{font:600 14px Archivo,Arial,sans-serif;color:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){body{font-size:16px}section{padding-top:44px}th,td{padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding:54px 0 46px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;margin:0 0 18px}
+.hero p{margin:0 0 14px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;color:#fff}
+.go{background:var(--sun);color:#14162a;border:0;font-size:17px;padding:0 24px;min-height:50px;margin-top:8px}
+@media(max-width:760px){.hero{padding:34px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Using Csound’s Macro Language Extensions</h1>
+<p>Chapter 5 of <i>The Csound Book</i><br>John ffitch</p>
+<p>Shortcuts for scores and orchestras: macros, repeats, verses and choruses, canons, and a library of instruments. Every instrument is a complete CSD file that you can play, change and hear on this page, with nothing to install.</p>
+<button class="go" data-play="511" id="hero-play">Play the verse and chorus</button>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Block diagram: a foscil unit whose modulation index is swept, feeding an oscilloscope">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M10 122H134V170H10Z"/><path d="M32 122V96M72 122V74"/><path d="M24 70L40 30H104L120 70Z"/><path d="M72 170V226H150"/><rect x="150" y="20" width="350" height="260" rx="10" fill="#14162a"/></g>
+<g stroke="#46507f" stroke-width="1"><path d="M150 150H500M325 20V280"/></g>
+<path id="herotrace" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linejoin="round"/>
+<g fill="currentColor" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="72" y="153" font-size="20">FOSCIL</text><text x="72" y="56" font-size="14">EXPON</text><text x="30" y="90" font-size="16">ifreq</text><text x="82" y="96" font-size="15" text-anchor="start" font-weight="400">index</text></g>
+</svg>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:16px;align-items:center}
+nav .scroll{display:flex;flex:1;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 9px;white-space:nowrap}nav a:hover{color:var(--blue);text-decoration:underline}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--field);color:#fff}
+@media(min-width:901px){nav{position:sticky;top:0}}@media(max-width:600px){nav .seg{display:none}}
+</style>
+<nav aria-label="Sections of the chapter"><div class="w"><div class="scroll" id="links"></div><div class="seg ui" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div></nav>
+
+<main>
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;margin:1.4em 0;max-width:none}
+.parts pre{margin:0;border-radius:0;white-space:pre-wrap;padding:10px 16px}.parts p{margin:0;padding:10px 0;font-size:16px;line-height:1.45}
+.parts>*{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}.parts pre{border-bottom:0}}
+.meter td:first-child{width:9em}.bar{display:block;height:16px;background:var(--field);min-width:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 15px Archivo,Arial,sans-serif;margin:.8em 0 0}
+</style>
+<style>
+.run{border:1px solid var(--line);border-radius:8px;margin:1.5em 0;overflow:hidden;background:var(--code)}
+.run.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .pl{background:var(--sun);color:#14162a;border-color:transparent;min-width:92px}
+.bar2 .nm{font:600 15px "IBM Plex Mono",monospace;margin:0 auto 0 6px;overflow-wrap:anywhere}
+.ed{position:relative;max-height:600px;overflow:auto}
+.ed pre,.ed textarea{margin:0;padding:14px 16px;font-size:14px;line-height:21px;white-space:pre;tab-size:8;border:0;letter-spacing:0;overflow:hidden;background:none;font-variant-ligatures:none}
+.ed .in{position:relative;width:max-content;min-width:100%}
+.ed pre{border-radius:0;min-height:100%}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--ink);outline-offset:-3px}
+.ed textarea::selection{background:light-dark(#b9c4ff,#3f4fa8);color:transparent}
+.c{color:var(--com)}.t{color:var(--soft)}.s{color:var(--str)}.n{color:var(--num)}.o{color:var(--blue);font-weight:600}.k{font-weight:600}
+.run details{border-top:1px solid var(--line);background:var(--bg);font:15px Archivo,Arial,sans-serif}.run summary{padding:11px 14px;cursor:pointer;min-height:44px}
+.run details pre{border-radius:0;margin:0;max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:var(--str);font-weight:600}
+figure{margin:1.6em 0}figure svg{display:block;max-width:100%;height:auto}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.bar2 button{padding:0 12px}.bar2 .nm{flex-basis:100%;order:-1}}
+@media print{nav,.go,.seg,.bar2 button,.run details,.dock,.hero button,.noprint{display:none!important}.ed{max-height:none;overflow:visible}.ed textarea{display:none}.ed .in{width:auto}.ed pre{white-space:pre-wrap;font-size:9.5px;line-height:13px;padding:8px 10px}body{font-size:11pt;line-height:1.45}section{padding:14px 0 0}h2{font-size:26px}h3{font-size:17px;margin-top:1.2em}.bar2{break-after:avoid;padding:6px 10px}.run{margin:1em 0}figure{margin:1em 0}figure[data-d] svg{width:auto;max-height:185px}.w>p{orphans:3;widows:3}section+section{border:0}.run{break-inside:auto}figure,table,h2,h3{break-inside:avoid;break-after:auto}h2,h3{break-after:avoid}.hero{padding:30px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}pre{white-space:pre-wrap;font-size:10.5px}a{color:inherit}}
+
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:-.7em 0 1.6em}pre+.cap{margin-top:-.2em}.cap b,figcaption b{color:var(--ink);font-family:Archivo,Arial,sans-serif}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:1.6em 0;max-width:46em}.mod h4{margin:0 0 .2em;font:600 15px Archivo,Arial,sans-serif;color:var(--blue)}.mod p{margin:0}
+h4{font:600 17px/1.3 Archivo,Arial,sans-serif;margin:1.6em 0 .3em}
+li{margin:.25em 0}.eq{display:flex;align-items:center;gap:18px;margin:1.1em 0;overflow-x:auto;padding:.3em 0;font-size:1.08em}.eq math{margin:0}.eq span{color:var(--soft);font-size:.85em;margin-left:auto}.eqs{line-height:2}.draft{border:1px solid var(--line);border-radius:8px;padding:10px 16px;max-width:46em}figure.plots svg{max-width:100%}.refs p{margin:.3em 0;padding-left:1.6em;text-indent:-1.6em}
+svg.th{width:100%}.th .sig{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round}.th .en{fill:none;stroke:currentColor;stroke-width:2.2}.th .ax{fill:none;stroke:currentColor;stroke-width:1.2}.th .da{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}.th .da2{fill:none;stroke:var(--str);stroke-width:1.6;stroke-dasharray:4 3}
+.th .st{stroke:var(--line);stroke-width:1.5}.th .step{fill:none;stroke:var(--soft);stroke-width:1.5}.th .sp{stroke:var(--blue);stroke-width:3}.th .sd{stroke:var(--soft);stroke-width:2;stroke-dasharray:3 3}.th .dot{fill:var(--sun);stroke:currentColor;stroke-width:1.5}.th .bx{fill:var(--bg);stroke:currentColor;stroke-width:2}.th .ar{fill:none;stroke:currentColor;stroke-width:1.5;marker-end:url(#ar)}
+.th text{font:600 14px Archivo,Arial,sans-serif;fill:currentColor}.th text.sm{font-weight:400;font-size:13px}
+@media(max-width:600px){figure{overflow-x:auto}svg.th{min-width:460px}}
+@media print{.toot,#simple,#arguments,#files,#expressions,#marks,#time,#orchestra{break-before:page}.mod{break-inside:avoid}svg.th{max-height:230px}.cap{margin-top:-.4em}}
+</style>
+<section id="intro"><div class="w"><h2>Introduction</h2>
+<p>Since version 3.48 of Csound, the system has been enhanced by two macro facilities, one for the score language and one for the orchestra file. Of course, these are similar, but their uses are quite different. A <em>macro</em> is a string that gets replaced by some other text, but this simple description does not give any indication of how complex macros can be. Their power is deceptive. These macros can be used to make the writing of scores and orchestras easier and more tuned to an individual’s style and taste. In the description here, I present a number of examples showing how macros can be used in Csound, but there will surely be a large number of uses that you will imagine and that will ultimately find a place in your personal world.</p>
+<h3 id="page">Playing the instruments on this page</h3><p>Every instrument in this chapter is a complete CSD file that you can play, change and hear right here. Press Play and Csound runs inside your browser. The first time, it takes a moment to load. The code is live: click in it, change a number, and press Play again. Reset brings back the original. The strip at the bottom shows the waveform and the spectrum of what you are hearing.</p><p>Each one comes in two styles, and the Classic and Modern buttons switch the whole page. The classic style is the one in the printed book. The modern style uses the Csound 7 syntax, with named and typed variables, and it builds the function tables in the orchestra. Both make the same sound.</p><p>The figures keep the numbers they have in <i>The Csound Book</i>. Each pair of <code>.orc</code> and <code>.sco</code> files is now one <code>.csd</code> file. The header sets <code>0dbfs = 1</code>, so an amplitude of 10000 has become 0.3, and a mono instrument ends with <code>outall</code>, which sends its signal to both speakers. <a href="https://csound-tutorials.netlify.app/chapter1/#zerodbfs">Chapter 1</a> explains why. This chapter is mostly about scores, so look at the score part of each CSD, between <code>&lt;CsScore&gt;</code> and <code>&lt;/CsScore&gt;</code>. Open the Csound console under any of them to see what a macro became: the <b>B</b> lines give the time of every note.</p>
+</div></section>
+<section id="simple"><div class="w"><h2>Simple Macros in the Score</h2>
+<p>In the score, macros are textual replacements that are made as the score is being read—even before score sorting. The macro system in Csound is a simple one and uses two special characters to indicate the presence of macros, the characters <b>#</b> and <b>$</b>. To define a macro, one uses the <b>#</b> character, at the start of a line.</p>
+<pre>#define NAME #replacement text#</pre>
+<p>The <em>NAME</em> of the macro can be anything made from letters, upper or lower case and digits, though digits may not be used as the first character of the name. The replacement text is any character string (not containing a <b>#</b>) and can extend over more than one line. The exact text used for the replacement is enclosed within two further <b>#</b> characters, which ensures that additional characters are not inadvertently captured and there is complete control over spaces. Remember that the replacing is exact text and takes no account of complete words.</p>
+<p>To use a macro after it has been defined, the <em>NAME</em> must follow a <b>$</b> character and must be terminated by a period. If the period is omitted, then the next nonletter or nondigit terminates the name, but this can be ambiguous and so its use is not encouraged. The complete string <b>$</b><em>NAME.</em> is replaced by the replacement text from the definition. Of course the replacement text can also include macro calls, as long as they are defined by the time of expansion.</p>
+<p>If a macro is not required any longer it can be removed with:</p>
+<pre>#undef NAME</pre>
+<p>A simple example of this could be when a note-event has a set of p-fields that are repeated in all, or nearly all occurrences. We can define a macro for this set of values: 1.01, 1.99 and 138 as shown in figure 5.1. This will get expanded before sorting into the score shown in figure 5.2. This can save typing and is easier to change if, for example, one needed to change one of the parameters. If there were two sets of p-fields one could have a second macro, as there is no real limit on the number of macros one can define.</p>
+<div class="run" data-t="501"></div><p class="cap"><b>Figure 5.1.</b> Definition and use of a p-field macro to replace <em>p6, p7</em> and <em>p8</em> in the score.</p>
+<pre>i 501  0     1    0.09  7.00  1.01  1.99  138
+i 501  1     1    0.14  7.02  1.01  1.99  138
+i 501  2     1    0.16  7.04  1.01  1.99  138
+i 501  3     1    0.22  7.05  1.01  1.99  138</pre><p class="cap"><b>Figure 5.2.</b> Macro expansion of score in figure 5.1.</p>
+<div class="run" data-t="502"></div><p class="cap"><b>Figure 5.3.</b> Definition and use of multiple macros.</p>
+<p>Another simple use for a macro might be to assist in remembering the relationship between the traditional note names and the decimal notation used in connection with the <b>cpspch</b> opcode by defining a set of macros as in figure 5.4.</p>
+<div class="run" data-t="503"></div><p class="cap"><b>Figure 5.4.</b> Macros that convert <b>cpspch</b> values into actual note names. <b>Figure 5.5.</b> A simple note-list employing the <b>cpspch</b> macro from figure 5.4.</p>
+<p>Clearly this use of the macro facility makes the traditional Csound score easier to read and write. But do note that care is needed with textual macros as they can sometimes do strange things. They take no notice of any meaning and so spaces are significant, which is why the definition has the replacement text surrounded by “<b>#</b>” characters. Used carefully, simple macros are a powerful concept, but they can be abused.</p>
+</div></section>
+<section id="arguments"><div class="w"><h2>Macros with Arguments</h2>
+<p>Macros can also be defined with parameters. This can be used in more complex situations, where there are a number of repeats of a string with minor differences. To define a macro with arguments, the syntax is:</p>
+<pre>#define NAME(A#B#C) #replacement text#</pre>
+<p>Within the replacement text the arguments can be substituted by the form <b>$A</b>. In fact, the implementation defines the arguments as simple macros. There may be a few arguments, currently up to 5 and their names can be any choice of letters exactly as with macro names.</p>
+<p>In use, the argument form is a macro and so has the same rules as the other macros. The score with macros and an argument shown in figure 5.6 expands to the notelist shown in figure 5.7. As with the simple macros, these macros can also be undefined with:</p>
+<div class="run" data-t="504"></div><p class="cap"><b>Figure 5.6.</b> Definition and use of a macro with an argument.</p>
+<pre>i 504  0     1    0.69  8.00  6.345  1.03  2.0  234.9
+i 504  +     4    0.72  8.04  6.345  1.03  5.0  234.9</pre><p class="cap"><b>Figure 5.7.</b> Macro expansion of score in figure 5.6.</p>
+<pre>#undef NAME</pre>
+<p>Note that the arguments are not required when undefining a macro.</p>
+<p>Another use for macros is when writing a complex score with many instruments, where it is sometimes all too easy to forget to what the various instrument numbers refer. One can use macros to give names to the instrument numbers. An example is shown in figure 5.8.</p>
+<div class="run" data-t="505"></div><p class="cap"><b>Figure 5.8.</b> Macros that convert instrument numbers to instrument names.</p>
+<div class="mod"><h4>Csound today</h4><p>Csound now has a direct way to do this. An instrument can have a name, as in <code>instr Flute</code>, and the score can call it by that name: <code>i "Flute" 0 5 0.3 440</code>.</p></div>
+</div></section>
+<section id="files"><div class="w"><h2>Multiple File Scores and Repeats</h2>
+<p>It is sometimes convenient to have the score in more than one file. This use is supported by the <b>#include</b> facility, which is part of the macro system. A line containing the text:</p>
+<pre>#include "filename"</pre>
+<p>where the double-quote character, ", causes the text from the named file to be inserted into the score at this point and when input is finished, to revert to the previous input. There is currently a limit of 20 on the depth of included files and macros.</p>
+<p>One suggested use of <b>#include</b> would be to define a set of macros that are part of the composer’s style. Another would be to use <b>#include</b> to provide repeated sections.</p>
+<div class="run" data-t="507"></div><p class="cap"><b>Figure 5.9.</b> Using the include facility to read a section of score from another file and repeat it.</p>
+<p>The file <em>section1</em> comes with the CSDs. It holds four short notes. On this page it is already in place, and on your own computer it goes in the same folder as the CSD.</p>
+<h3>Repeated Sections</h3>
+<p>Originally, the way to repeat sections in Csound was to copy and paste the text in the score file. As was previously shown, a newer method would be to employ the <b>#include</b> facility. A third alternative would be to use the new <b>r</b> directive introduced into the score language in version 3.48.</p>
+<pre>r4    NN</pre>
+<p>The directive above (<b>r</b>4 <em>NN</em>) starts a repeated section, which lasts until the next <b>s</b>, <b>r</b> or <b>e</b> directive. The section is repeated 4 times in this example. In order that the sections may be more flexible than a simple “copy-and-paste” repetition, the macro <em>NN</em> is given the value of 1 for the first time through the section, 2 for the second, 3 for the third and 4 for the fourth. This can be used to change p-field parameters, or indeed ignored. But a macro name must be given even if it is not used. (It should be noted that because of serious problems of interaction with macro expansion, sections must start and end in the same file and not in a macro).</p>
+<div class="run" data-t="508"></div><p class="cap">Four notes, played four times with the <b>r</b> directive. Change <code>r4</code> to <code>r8</code>, or put <code>$NN.</code> in place of one of the last numbers so that each repeat is different.</p>
+<div class="mod"><h4>Csound today</h4><p>A CSD holds everything in one file, so the <b>r</b> directive is now the easiest way to repeat a section. Csound also has loops that can be nested, and that do not need a section of their own: put <code>{4 NN</code> on a line before the notes and <code>}</code> on a line after them.</p></div>
+</div></section>
+<section id="expressions"><div class="w"><h2>Evaluation of Expressions</h2>
+<p>In earlier versions of Csound the numbers presented in a score were used as given, but this could be an irksome restriction. There are occasions when some simple arithmetic evaluation would make the construction of the score easier. This need is increased when there are macros. On the accompanying CD-ROM significant score generation techniques are described and for handling real complexity this is the best approach. However for some simpler cases, the syntax of an arithmetic expression, within square brackets <b>[ ]</b>, has been introduced to the score language. Expressions built from the four arithmetic operations +, <b>-</b>, <b>*</b> and <b>/</b> are allowed, together with <b>( )</b> grouping. The expressions can include numbers and, naturally, macros whose values are numeric or strings that are arithmetic expressions. All calculations are made in floating-point numbers. (Note that unary minus is not yet supported.)</p>
+<p>As an example of this syntax use, consider a short section that is to be repeated three times, but with differences in the lengths of notes (see figure 5.10). As the three copies of the section have the macro <em>$CNT.</em> set with different values of 1, 2, and 3, this expands to the notelist shown in figure 5.11. The changes from section to section here are fairly major, but the evaluation system could also be used to ensure that repeated sections are subtly different, through the introduction of small changes in amplitude or speed.</p>
+<div class="run" data-t="509"></div><p class="cap"><b>Figure 5.10.</b> The repeat directive with expression evaluation in a macro.</p>
+<pre>s
+i 509   0       0.3
+i 509   0.3     0.533333
+s
+i 509   0       0.6
+i 509   0.6     0.866667
+s
+i 509   0       0.9
+i 509   0.9     1.2
+e</pre><p class="cap"><b>Figure 5.11.</b> Macro expansion of score in figure 5.10.</p>
+<p>One could also use the evaluation mechanism in conjunction with macros to provide alternative ways of describing pitches. If, instead of the macros $C. $Csharp. <em>etc.,</em> which we introduced earlier, we used one set of macros for the pitch-class and another for the octave, we could have a system as shown in figure 5.12. Note the use of the + inside the definitions. This allows a score like the one in figure 5.13. Surely you will be able to think of similar and possibly more readable uses.</p>
+<div class="run" data-t="510"></div><p class="cap"><b>Figure 5.12.</b> Macros that convert cpspch to pitch class and octave. <b>Figure 5.13.</b> Score file employing the pitch class and octave macro from figure 5.12 plus the argument macro from figure 5.3.</p>
+</div></section>
+<section id="marks"><div class="w"><h2>Marking and Reusing Note Lists</h2>
+<p>Another alternative to using either <b>#include</b> or repeated sections for reusing parts of a score is provided by the marking and insertion of named sections. The score statement below introduces a marked location in the score.</p>
+<pre>m     Name</pre>
+<p>The mark need not be at the start of a section but it usually will be. Csound will remember this source position and file, then associate it with the given name so it can be used later in an <b>n</b> statement. For internal reasons, this statement can only be used in a file and not as part of a macro expansion.</p>
+<p>The related <b>n</b> statement will include the score from a previously marked location, referred to by name, until the end of the section. The expected use of these two statements is for verse and chorus structure, or a simple <em>rondo.</em> The start of the first chorus is marked with the <b>m</b> statement. Then subsequent choruses can use the <b>n</b> statement. This use is demonstrated in the simple score shown in figure 5.14. Of course, for a chorus as simple as this, a macro might have been simpler to use, but for lengthy repeated loops or grooves, this will prove a useful addition to your repertoire of shortcuts.</p>
+<div class="run" data-t="511"></div><p class="cap"><b>Figure 5.14.</b> Score that employs the marking and naming statement to conveniently intersperse, reorder, and repeat sections.</p>
+</div></section>
+<section id="time"><div class="w"><h2>Modifying Time</h2>
+<p>The basic Csound score language has had a facility for varying the rate at which time passes with the <b>t</b> “time-warping” statement. Sometimes, however, this is not sufficient for what one really wants. There are two “local” score statements that can be used for organizing components of the score, one that changes the base from which time is counted and another that changes the rate at which time passes for part of a score. The score statements are <b>b</b> and <b>v</b>.</p>
+<p>The <b>b</b> score statement sets the internal base-clock, so that all subsequent note-ons have this new base-time added. The effect is textual and lasts until the end of a section or the next <b>b</b> directive.</p>
+<p>A typical use for this command would be when you have a phrase or theme that you want to repeat without waiting for all the sound to cease, as in a section end, you could reset the base-time and repeat the actual event list, possibly even with a <b>#include</b>.</p>
+<p>Using <em>instr 511</em> and <em>512</em> from an earlier example, one could use the <b>b</b> statement to overlap two copies of the motif and form a strict canon. This exact repeat can subsequently be moved to a different starting time by changing the base time-rather than having to modify each event where time is mentioned explicitly.</p>
+<div class="run" data-t="511a"></div><p class="cap"><b>Figure 5.15.</b> Score that employs the resetting of the base-time to create a canon. In the second section there are four copies.</p>
+<figure><svg viewBox="0 0 620 244" width="620" role="img" aria-label="The canon: each copy of the tune starts a little later" class="th"><text x="62.0" y="37.0" text-anchor="end" class="sm">b 0</text><rect x="70.0" y="24" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="115.0" y="24" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="160.0" y="24" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="205.0" y="24" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="250.0" y="24" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="295.0" y="24" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="340.0" y="24" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="385.0" y="24" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><text x="62.0" y="61.0" text-anchor="end" class="sm">b 1.05</text><rect x="164.5" y="48" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="209.5" y="48" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="254.5" y="48" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="299.5" y="48" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="344.5" y="48" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="389.5" y="48" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="434.5" y="48" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="479.5" y="48" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><path class="ax" d="M70.0 74.0L610.0 74.0"/><path class="ax" d="M70.0 74.0L70.0 79.0"/><text x="70.0" y="93.0" text-anchor="middle" class="sm">0</text><path class="ax" d="M160.0 74.0L160.0 79.0"/><text x="160.0" y="93.0" text-anchor="middle" class="sm">1</text><path class="ax" d="M250.0 74.0L250.0 79.0"/><text x="250.0" y="93.0" text-anchor="middle" class="sm">2</text><path class="ax" d="M340.0 74.0L340.0 79.0"/><text x="340.0" y="93.0" text-anchor="middle" class="sm">3</text><path class="ax" d="M430.0 74.0L430.0 79.0"/><text x="430.0" y="93.0" text-anchor="middle" class="sm">4</text><path class="ax" d="M520.0 74.0L520.0 79.0"/><text x="520.0" y="93.0" text-anchor="middle" class="sm">5</text><path class="ax" d="M610.0 74.0L610.0 79.0"/><text x="610.0" y="93.0" text-anchor="middle" class="sm">6</text><text x="62.0" y="127.0" text-anchor="end" class="sm">b 0</text><rect x="70.0" y="114" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="115.0" y="114" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="160.0" y="114" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="205.0" y="114" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="250.0" y="114" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="295.0" y="114" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="340.0" y="114" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="385.0" y="114" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><text x="62.0" y="151.0" text-anchor="end" class="sm">b 1.25</text><rect x="182.5" y="138" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="227.5" y="138" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="272.5" y="138" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="317.5" y="138" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="362.5" y="138" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="407.5" y="138" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="452.5" y="138" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="497.5" y="138" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><text x="62.0" y="175.0" text-anchor="end" class="sm">b 1.5</text><rect x="205.0" y="162" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="250.0" y="162" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="295.0" y="162" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="340.0" y="162" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="385.0" y="162" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="430.0" y="162" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="475.0" y="162" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="520.0" y="162" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><text x="62.0" y="199.0" text-anchor="end" class="sm">b 1.75</text><rect x="227.5" y="186" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="272.5" y="186" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="317.5" y="186" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="362.5" y="186" width="43.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="407.5" y="186" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="452.5" y="186" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="497.5" y="186" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="542.5" y="186" width="43.5" height="18" fill="var(--field)" stroke="currentColor"/><path class="ax" d="M70.0 212.0L610.0 212.0"/><path class="ax" d="M70.0 212.0L70.0 217.0"/><text x="70.0" y="231.0" text-anchor="middle" class="sm">0</text><path class="ax" d="M160.0 212.0L160.0 217.0"/><text x="160.0" y="231.0" text-anchor="middle" class="sm">1</text><path class="ax" d="M250.0 212.0L250.0 217.0"/><text x="250.0" y="231.0" text-anchor="middle" class="sm">2</text><path class="ax" d="M340.0 212.0L340.0 217.0"/><text x="340.0" y="231.0" text-anchor="middle" class="sm">3</text><path class="ax" d="M430.0 212.0L430.0 217.0"/><text x="430.0" y="231.0" text-anchor="middle" class="sm">4</text><path class="ax" d="M520.0 212.0L520.0 217.0"/><text x="520.0" y="231.0" text-anchor="middle" class="sm">5</text><path class="ax" d="M610.0 212.0L610.0 217.0"/><text x="610.0" y="231.0" text-anchor="middle" class="sm">6</text></svg><figcaption>The canons in <em>511a.csd</em>, drawn from the score. <em>Instr 511</em> is yellow and <em>instr 512</em> is blue. In each section the <b>b</b> statement moves a copy of the same eight notes. (New in this edition.)</figcaption></figure>
+<p>If the motif is long and complex this is a significant saving in score editing time. Used with the <b>#include</b> facility it could make for an interesting use of scores with overlapping repeats. But since the expansion takes place prior to the score sorting, the <em>score.srt</em> file will have no indication of this operation.</p>
+<p>There is one other way in which sounds, associated in the score, can be organized into higher level structures. As you know, the <em>p2</em> field is used to set the start time of a “note.” It is possible to use the + statement as a shorthand way of having the current note’s start-time be immediately following the end of the previous event. The following sequence of notes:</p>
+<pre>i 511   0        .5    9500      8.00
+i 511   +        .     9000      8.02
+i 511   +        .     8000      8.04
+i 511   +        .     7000      8.00</pre>
+<p>translates as follows:</p>
+<pre>i 511   0        .5    9500      8.00
+i 511   .5       .     9000      8.02
+i 511   1        .     8000      8.04
+i 511   1.5      .     7000      8.00</pre>
+<p>As you can see, when a + statement is placed in <em>p2,</em> that note event’s start-time is equal to the sum of the previous note’s <em>p2</em>+<em>p3</em> (the start + duration). This wonderful shorthand has one serious limitation, however: it applies only to lists of notes played on the same instrument. To address this limitation, a new version of the + statement has been added—<b>^</b>+. In its purest form, the <b>^</b>+ directive will set the start-time of the current note-event equal to the sum of <em>p2</em>+<em>p3</em> from the “previous” note-event. The form <b>^</b>+<b>1</b> indicates 1 time unit after the <em>start</em> of the previous note-event. This (with the + directive) provides a way of grouping a small set of events together. Incidentally, the number following a <b>^</b> can be negative, so one could arrange to write a motif backward, provided time does not go negative!</p>
+<div class="run" data-t="511b"></div><p class="cap"><b>Figure 5.16.</b> Score that employs the local relative positioning of events. The sorted score is shown below.</p>
+<pre>; the first section
+w 0 60
+i 511  0      0      0.5   0.5   0.285 8.00
+i 511  0.5    0.5    0.5   0.5   0.27  8.02
+i 511  1      1      0.5   0.5   0.24  8.04
+i 511  1.5    1.5    0.5   0.5   0.21  8.00
+i 512  2      2      0.5   0.5   0.18  8.07
+i 512  2.5    2.5    0.5   0.5   0.21  8.09
+i 512  3      3      0.5   0.5   0.24  8.07
+i 512  3.5    3.5    0.5   0.5   0.27  8.05
+
+; the second section
+w 0 60
+i 511  0      0      0.5   0.5   0.285 8.00
+i 511  0.5    0.5    0.5   0.5   0.27  8.02
+i 511  0.75   0.75   0.5   0.5   0.24  8.04
+i 512  1      1      0.5   0.5   0.21  8.09
+i 511  1.25   1.25   0.5   0.5   0.21  8.00
+i 512  1.5    1.5    0.5   0.5   0.24  8.07
+i 512  2      2      0.5   0.5   0.18  8.07
+i 512  2      2      0.5   0.5   0.27  8.05</pre><p class="cap">The two sections of <em>511b.csd</em> after sorting. The second and third numbers are the starting time in beats and in seconds, and the fourth and fifth are the duration.</p>
+<figure><svg viewBox="0 0 620 148" width="620" role="img" aria-label="The same eight notes, plain and with relative starting times" class="th"><text x="62.0" y="37.0" text-anchor="end" class="sm">+</text><rect x="70.0" y="24" width="52.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="124.0" y="24" width="52.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="178.0" y="24" width="52.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="232.0" y="24" width="52.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="286.0" y="24" width="52.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="340.0" y="24" width="52.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="394.0" y="24" width="52.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="448.0" y="24" width="52.5" height="18" fill="var(--field)" stroke="currentColor"/><path class="ax" d="M70.0 50.0L610.0 50.0"/><path class="ax" d="M70.0 50.0L70.0 55.0"/><text x="70.0" y="69.0" text-anchor="middle" class="sm">0</text><path class="ax" d="M178.0 50.0L178.0 55.0"/><text x="178.0" y="69.0" text-anchor="middle" class="sm">1</text><path class="ax" d="M286.0 50.0L286.0 55.0"/><text x="286.0" y="69.0" text-anchor="middle" class="sm">2</text><path class="ax" d="M394.0 50.0L394.0 55.0"/><text x="394.0" y="69.0" text-anchor="middle" class="sm">3</text><path class="ax" d="M502.0 50.0L502.0 55.0"/><text x="502.0" y="69.0" text-anchor="middle" class="sm">4</text><path class="ax" d="M610.0 50.0L610.0 55.0"/><text x="610.0" y="69.0" text-anchor="middle" class="sm">5</text><text x="62.0" y="103.0" text-anchor="end" class="sm">^+</text><rect x="70.0" y="90" width="52.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="124.0" y="90" width="52.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="151.0" y="90" width="52.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="205.0" y="90" width="52.5" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="286.0" y="90" width="52.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="178.0" y="90" width="52.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="232.0" y="90" width="52.5" height="18" fill="var(--field)" stroke="currentColor"/><rect x="286.0" y="90" width="52.5" height="18" fill="var(--field)" stroke="currentColor"/><path class="ax" d="M70.0 116.0L610.0 116.0"/><path class="ax" d="M70.0 116.0L70.0 121.0"/><text x="70.0" y="135.0" text-anchor="middle" class="sm">0</text><path class="ax" d="M178.0 116.0L178.0 121.0"/><text x="178.0" y="135.0" text-anchor="middle" class="sm">1</text><path class="ax" d="M286.0 116.0L286.0 121.0"/><text x="286.0" y="135.0" text-anchor="middle" class="sm">2</text><path class="ax" d="M394.0 116.0L394.0 121.0"/><text x="394.0" y="135.0" text-anchor="middle" class="sm">3</text><path class="ax" d="M502.0 116.0L502.0 121.0"/><text x="502.0" y="135.0" text-anchor="middle" class="sm">4</text><path class="ax" d="M610.0 116.0L610.0 121.0"/><text x="610.0" y="135.0" text-anchor="middle" class="sm">5</text></svg><figcaption>The two sections of <em>511b.csd</em>. The same eight notes are in both. (New in this edition.)</figcaption></figure>
+<p>The other local-textual operation is to treat all time as passing at a different rate—to allow independent simultaneous tempo control. It is now possible, using the <b>v</b> directive, to modify the speed of a number of lines before the global time warping is computed by the <b>t</b> directive. A simple use of this would be to generate some phase shifting of themes, in ways often used in minimal music.</p>
+<p>Another suggested use is to have independent time scales for two melodic ideas, but played simultaneously, as employed in many of the works of Charles Ives. As with all these score operations, the real use is for you, the composer, to determine. These operations are not supposed to provide all possible facilities, for which one of the specialized score generation languages is a better approach, but it provides just another small collection of potentially time-saving facilities.</p>
+<div class="run" data-t="511c"></div><p class="cap"><b>Figure 5.17.</b> Score that employs the local time variation to generate “phase music.”</p>
+<figure><svg viewBox="0 0 620 130" width="620" role="img" aria-label="Three copies of the same music at three speeds" class="th"><text x="62.0" y="37.0" text-anchor="end" class="sm">v 1</text><rect x="70.0" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="82.9" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="95.7" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="108.6" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="121.4" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="134.3" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="147.1" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="160.0" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="172.9" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="185.7" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="198.6" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="211.4" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="224.3" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="237.1" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="250.0" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="262.9" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="275.7" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="288.6" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="301.4" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="314.3" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="327.1" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="340.0" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="352.9" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="365.7" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="378.6" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="391.4" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="404.3" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="417.1" y="24" width="11.4" height="18" fill="var(--field)" stroke="currentColor"/><rect x="430.0" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="442.9" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="455.7" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="468.6" y="24" width="11.4" height="18" fill="var(--sun)" stroke="currentColor"/><text x="62.0" y="61.0" text-anchor="end" class="sm">v 1.5</text><rect x="70.0" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="89.3" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="108.6" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="127.9" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="147.1" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="166.4" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="185.7" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="205.0" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="224.3" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="243.6" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="262.9" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="282.1" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="301.4" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="320.7" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="340.0" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="359.3" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="378.6" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="397.9" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="417.1" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="436.4" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="455.7" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="475.0" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="494.3" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="513.6" y="48" width="17.8" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="532.9" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="552.1" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="571.4" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><rect x="590.7" y="48" width="17.8" height="18" fill="var(--field)" stroke="currentColor"/><text x="62.0" y="85.0" text-anchor="end" class="sm">v 2.5</text><rect x="70.0" y="72" width="30.6" height="18" fill="var(--field)" stroke="currentColor"/><rect x="102.1" y="72" width="30.6" height="18" fill="var(--field)" stroke="currentColor"/><rect x="134.3" y="72" width="30.6" height="18" fill="var(--field)" stroke="currentColor"/><rect x="166.4" y="72" width="30.6" height="18" fill="var(--field)" stroke="currentColor"/><rect x="198.6" y="72" width="30.6" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="230.7" y="72" width="30.6" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="262.9" y="72" width="30.6" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="295.0" y="72" width="30.6" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="327.1" y="72" width="30.6" height="18" fill="var(--field)" stroke="currentColor"/><rect x="359.3" y="72" width="30.6" height="18" fill="var(--field)" stroke="currentColor"/><rect x="391.4" y="72" width="30.6" height="18" fill="var(--field)" stroke="currentColor"/><rect x="423.6" y="72" width="30.6" height="18" fill="var(--field)" stroke="currentColor"/><rect x="455.7" y="72" width="30.6" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="487.9" y="72" width="30.6" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="520.0" y="72" width="30.6" height="18" fill="var(--sun)" stroke="currentColor"/><rect x="552.1" y="72" width="30.6" height="18" fill="var(--sun)" stroke="currentColor"/><path class="ax" d="M70.0 98.0L610.0 98.0"/><path class="ax" d="M70.0 98.0L70.0 103.0"/><text x="70.0" y="117.0" text-anchor="middle" class="sm">0</text><path class="ax" d="M95.7 98.0L95.7 103.0"/><text x="95.7" y="117.0" text-anchor="middle" class="sm">1</text><path class="ax" d="M121.4 98.0L121.4 103.0"/><text x="121.4" y="117.0" text-anchor="middle" class="sm">2</text><path class="ax" d="M147.1 98.0L147.1 103.0"/><text x="147.1" y="117.0" text-anchor="middle" class="sm">3</text><path class="ax" d="M172.9 98.0L172.9 103.0"/><text x="172.9" y="117.0" text-anchor="middle" class="sm">4</text><path class="ax" d="M198.6 98.0L198.6 103.0"/><text x="198.6" y="117.0" text-anchor="middle" class="sm">5</text><path class="ax" d="M224.3 98.0L224.3 103.0"/><text x="224.3" y="117.0" text-anchor="middle" class="sm">6</text><path class="ax" d="M250.0 98.0L250.0 103.0"/><text x="250.0" y="117.0" text-anchor="middle" class="sm">7</text><path class="ax" d="M275.7 98.0L275.7 103.0"/><text x="275.7" y="117.0" text-anchor="middle" class="sm">8</text><path class="ax" d="M301.4 98.0L301.4 103.0"/><text x="301.4" y="117.0" text-anchor="middle" class="sm">9</text><path class="ax" d="M327.1 98.0L327.1 103.0"/><text x="327.1" y="117.0" text-anchor="middle" class="sm">10</text><path class="ax" d="M352.9 98.0L352.9 103.0"/><text x="352.9" y="117.0" text-anchor="middle" class="sm">11</text><path class="ax" d="M378.6 98.0L378.6 103.0"/><text x="378.6" y="117.0" text-anchor="middle" class="sm">12</text><path class="ax" d="M404.3 98.0L404.3 103.0"/><text x="404.3" y="117.0" text-anchor="middle" class="sm">13</text><path class="ax" d="M430.0 98.0L430.0 103.0"/><text x="430.0" y="117.0" text-anchor="middle" class="sm">14</text><path class="ax" d="M455.7 98.0L455.7 103.0"/><text x="455.7" y="117.0" text-anchor="middle" class="sm">15</text><path class="ax" d="M481.4 98.0L481.4 103.0"/><text x="481.4" y="117.0" text-anchor="middle" class="sm">16</text><path class="ax" d="M507.1 98.0L507.1 103.0"/><text x="507.1" y="117.0" text-anchor="middle" class="sm">17</text><path class="ax" d="M532.9 98.0L532.9 103.0"/><text x="532.9" y="117.0" text-anchor="middle" class="sm">18</text><path class="ax" d="M558.6 98.0L558.6 103.0"/><text x="558.6" y="117.0" text-anchor="middle" class="sm">19</text><path class="ax" d="M584.3 98.0L584.3 103.0"/><text x="584.3" y="117.0" text-anchor="middle" class="sm">20</text><path class="ax" d="M610.0 98.0L610.0 103.0"/><text x="610.0" y="117.0" text-anchor="middle" class="sm">21</text></svg><figcaption>The three copies in <em>511c.csd</em>. The <b>v</b> statement stretches the second copy by 1.5 and the third by 2.5. (New in this edition.)</figcaption></figure>
+</div></section>
+<section id="orchestra"><div class="w"><h2>Simple Macros in the Orchestra</h2>
+<p>The same style of macro facilities are available as part of the orchestra reading. These macros are also textual and are independent of the score macros. The syntax for a simple macro is:</p>
+<pre>#define   NAME   #replacement text#
+#undef    NAME</pre>
+<p>This could be used, for example, to provide a standard reverberation scheme as shown in figure 5.18. This will get expanded before compilation into the orchestra shown in figure 5.19.</p>
+<div class="run" data-t="512"></div><p class="cap"><b>Figure 5.18.</b> Macro used in orchestra to substitute for several lines of code.</p>
+<pre>instr        513          ; EXPANDED MACRO 1
+a1     oscil        p4, p5, p6
+garvb  =            garvb+a1
+       outall       a1
+       endin</pre>
+<pre>instr        514          ; EXPANDED MACRO 2
+a1     wgpluck2     p8, p4, p5, p6, p7
+garvb  =            garvb+a1
+       outall       a1
+       endin</pre><p class="cap"><b>Figure 5.19.</b> Expansion of reverb macro from figure 5.18 into two different instruments.</p>
+<p>Unlike the score, however, with its translated <em>score.srt</em> file, in the case of the orchestra, one does not see the text of the expansion in a file. Still, orchestra macros can save typing and, in the case for example of a general fx-processing sequence of global instruments, it can lead to a coherent and consistent use.</p>
+<p>As in the score, macros in the orchestra can have arguments:</p>
+<pre>#define NAME(A#B#C) #replacement text#</pre>
+<p>We could use this form, for instance, to extend the reverberation system and allow different audio-rate variables to be sent to the reverberation instrument as illustrated in figure 5.20. This expands to the orchestra shown in figure 5.21.</p>
+<div class="run" data-t="513"></div><p class="cap"><b>Figure 5.20.</b> Orchestra macro with unique argument substitutions per instrument.</p>
+<pre>instr         515         ; EXPANDED REVERB MACRO
+a1      oscil         p4, p5, p6
+garvb   =             garvb+a1
+        outall        a1
+        endin</pre>
+<pre>instr         516         ; EXPANDED REVERB MACRO
+a2      wgpluck2      p8, p4, p5, p6, p7
+garvb   =             garvb+a2
+        outall        a2
+        endin</pre><p class="cap"><b>Figure 5.21.</b> Expansion of macros as defined in the orchestra in figure 5.20.</p>
+<div class="mod"><h4>Csound today</h4><p>For most jobs like these, Csound 7 has something better than a macro: the user-defined opcode. A macro pastes text into your orchestra, and when something goes wrong, the error message is about text you never see. A user-defined opcode has its own variables and its own inputs and outputs, and Csound checks them.</p></div>
+<p>A rather extreme, but practical, use of macros in the orchestra would be to have each instrument defined as a macro, with the instrument number as a parameter. Figure 5.22 shows what one would write in the file <em>clarinet.</em> So now we have a clarinet instrument whose number is a macro argument. If we have similar files for other instruments, an entire orchestra could be constructed from a number of <b>#include</b> statements followed by macro calls, as in figure 5.23, to give them specific instrument numbers for the piece—it’s just like having your own Csound librarian program. This shows also that the <b>#include</b> syntax is allowed in orchestras as well as in scores. It should be noted, however, that there is no evaluation system in the orchestra as it is not needed to the same extent.</p>
+<pre>; my_clarinet: call it with the instrument number you want
+#define CLARINET(I) #
+          instr     $I.
+ipanl     =         sqrt(p6)
+ipanr     =         sqrt(1-p6)
+ka        linen     1, .01, p3, .1
+kv        linseg    0, .5, 0, 1, 1, p3-.5, 1
+a1        wgclar    p4, p5, -.2, .15, .1, .25, 5.735, kv*.01, 1
+a1        =         a1*ka
+          outch     1, a1*ipanl, 2, a1*ipanr
+          $REVERB(a1)
+          endin #</pre><p class="cap"><b>Figure 5.22.</b> Defining an entire instrument as a macro.</p>
+<div class="mod"><h4>In the modern version</h4><p>The library files have modern versions too, with names that end in <code>_modern</code>. The macros work in the same way, but the code inside them uses named and typed variables.</p></div>
+</div></section>
+<section id="conclusion"><div class="w"><h2>Conclusion</h2>
+<p>The Csound score language is essentially just a list of events. The system allows the user to write the events in any order; there are time-warping controls for tempo; and there are sections for organization. In this chapter we have seen that macros are a useful way in which this simplicity can be extended, in an individual fashion. Clearly, macros and the additional score shortcuts do not take the place of the more general score-writing language described on the CD-ROM, but they can make the task of constructing a score a little easier. In addition, the extensions for repeated and marked sections, together with base-time setting and local variation of time are aimed at facilitating the entry of traditional and popular groove-based structures. These both provide another simple tool for beginners who often complain about the tedium of typing a score.</p>
+<div class="run" data-t="514"></div><p class="cap"><b>Figure 5.23.</b> Using <b>#include</b> and macros to load a “library” of Csound instruments into the orchestra by name and assign their instrument numbers as macro arguments.</p>
+<p>All six library files are in the folder with the CSDs. Open them in any text editor. To build your own library, copy one, change the macro's name, and put your own instrument inside. The breath of the clarinet is steady here, and its envelope comes after the <b>wgclar</b> opcode, because in Csound 7 the reed does not start to sound when the breath begins at zero.</p>
+<p>It was also shown that macros could be used in the orchestra, mainly to customize and personalize the orchestra language a little. Again, there are a number of powerful and intuitive graphical tools for designing Csound instruments, but in many cases, a few macros can simplify the most straightforward and direct way of doing the work and make the code more readable. Finally, using included instrument files, is just another approach that can help you to organize your instrument collection. Over time you will no doubt construct your own library of macros and include them in your scores and orchestras, with the <b>#include</b> facility, as a matter of course.</p>
+<p>John ffitch</p><p style="color:var(--soft)">Chapter 5 of <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming</em>, edited by Richard Boulanger, MIT Press, 2000. Shared online with the permission of MIT Press. CSD edition, in classic and modern style, December 2026.</p>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--field);color:#fff;z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#spec{margin-left:-6px}@media(max-width:480px){#spec{display:none}}
+.dock.on{transform:none;visibility:visible}
+.dock .w{display:flex;gap:16px;align-items:center;height:72px}
+.dock b{font:600 15px "IBM Plex Mono",monospace;flex:none}.dock canvas{flex:1;height:56px;width:0;background:#14162a;border-radius:4px}
+.dock label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}.dock input{accent-color:var(--sun);width:110px;height:44px}
+.dock button{background:var(--sun);color:#14162a;border:0}
+@media(max-width:700px){.dock label{display:none}.dock .w{gap:10px}.dock b{font-size:13px;max-width:8em;overflow-wrap:anywhere;flex:none}}
+body.playing{padding-bottom:72px}
+</style>
+<div class="dock ui" id="dock"><div class="w"><b id="now"></b><canvas id="scope" aria-label="Oscilloscope"></canvas><canvas id="spec" aria-label="Spectrum"></canvas><label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label><button id="stop">Stop</button></div></div>
+
+<script src="ch5-csds.js"></script>
+<script src="ch5-samples.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- navigation ---------- */
+$('#links').innerHTML='<a href="../#book">All chapters</a>'+[['intro','Introduction'],['simple','Score Macros'],['arguments','Arguments'],['files','Files and Repeats'],['expressions','Expressions'],['marks','Verse and Chorus'],['time','Modifying Time'],['orchestra','Orchestra Macros'],['conclusion','Conclusion']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- block diagrams, drawn in the notation of the original Toots ---------- */
+// node: [kind, x, y, label, {i:[input labels], s:sub label, r:label at right}]
+const W={osc:58,env:70};
+const wOf=n=>n[0]==='op'||n[0]==='io'?18:n[4]?.w||W[n[0]]||Math.max(54,n[3].length*9.5+18);
+const hOf=n=>n[0]==='op'?18:n[0]==='io'?12:n[0]==='osc'?42:30;
+function shape(n){const[k,x,y,l,o={}]=n,w=wOf(n),h=hOf(n),a=x-w/2,b=y-h/2;let s='';
+ if(o.i)o.i.forEach((t,j)=>{if(!t)return;const px=a+w*(j+.5)/o.i.length;s+=`<path d="M${px} ${b}V${b-9}"/><text x="${px}" y="${b-13}" class="in">${t}</text>`});
+ if(o.st)s+=`<g transform="translate(6 -6)">${k==='osc'?`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/>`:`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/>`}</g>`;
+ if(k==='osc')s+=`<path class="f" d="M${a} ${b}h${w}v12a${w/2} 30 0 0 1 ${-w} 0z"/><text x="${x}" y="${b+17}">${l}</text><text x="${x}" y="${b+32}" class="in">${o.s||''}</text>`;
+ else if(k==='env')s+=`<path class="f" d="M${a} ${b+h}l11 ${-h}h${w-22}l11 ${h}z"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='op')s+=`<circle class="f" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+5}">${l}</text>`;
+ else if(k==='io')s+=`<circle class="${o.g?'g':'f'}" cx="${x}" cy="${y}" r="6"/>`;
+ else s+=`<rect class="f" x="${a}" y="${b}" width="${w}" height="${h}"/><text x="${x}" y="${y+5}">${l}</text>`;
+ if(o.r)s+=`<text x="${x+w/2+(o.st?12:5)}" y="${y+5}" class="in" text-anchor="start">${o.r}</text>`;
+ return s}
+// wire: [from, to, port offset or 'L'/'R', height of the horizontal run], or a raw path
+function wire(N,w){if(typeof w==='string')return`<path d="${w}"/>`;const A=N[w[0]],B=N[w[1]],ax=A[1],ay=A[2]+hOf(A)/2,by=B[2]-hOf(B)/2;
+ if(w[2]==='L'||w[2]==='R')return`<path marker-end="url(#ar)" d="M${ax} ${ay}V${B[2]}H${B[1]+(w[2]==='L'?-1:1)*(wOf(B)/2+1)}"/>`;
+ const bx=B[1]+(w[2]||0),m=w[3]||(ay+by)/2;return`<path marker-end="url(#ar)" d="M${ax} ${ay}${ax===bx?'':`V${m}H${bx}`}V${by-1}"/>`}
+const t=(x,y,s,a='start')=>`<text x="${x}" y="${y}" class="in" text-anchor="${a}">${s}</text>`;
+const D={};
+$$('figure[data-d]').forEach(f=>{const d=D[f.dataset.d],[w,h]=d.v;const cap=$('figcaption',f);
+ cap.insertAdjacentHTML('beforebegin',`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*1.3)}" role="img" aria-label="Block diagram. ${cap.textContent}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs><style>svg .f{fill:var(--bg);stroke:currentColor;stroke-width:2}svg .g{fill:var(--sun);stroke:currentColor;stroke-width:2}figure svg path:not(.f),figure svg line{fill:none;stroke:currentColor;stroke-width:1.5}figure svg marker path{fill:currentColor!important;stroke:none!important}figure svg text{font:600 13px Archivo,Arial,sans-serif;fill:currentColor;text-anchor:middle}figure svg text.in{font-weight:400;font-size:13px}figure svg text[text-anchor=start]{text-anchor:start}figure svg text[text-anchor=end]{text-anchor:end}</style>${d.w.map(x=>wire(d.n,x)).join('')}${Object.values(d.n).map(shape).join('')}${d.x||''}</svg>`)});
+
+/* ---------- code coloring ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OPS='oscil1 oscil1i randi randh balance foscili foscil delayr delayw deltapi tab zaw zar zawm zacl zkw zkr rezzy moogladder vco2 biquad nreverb dcblock cpspch cpsmidinn buzz grain loscil line reson tone butterbp butterlp comb vdelay envlpx transeg dispfft display upsamp limit betarand linrand oscil oscili poscil poscil3 linen linseg line outall out init soundin diskin reverb nreverb wgpluck2 wgclar butterbp clear schedule reverbsc rand reson pan2 pluck foscil foscili fof table phasor randh lfo ftgen cpspch ampdbfs ampdb interp int abs lenarray xout print expon expseg'.split(' ');
+const RE=/(;.*|\/\/.*)|(<\/?Cs\w+>)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|elseif|else|endif|igoto|kgoto|goto|sr|ksmps|nchnls)\b|(\b0dbfs\b)|(\bp\d+\b)|([A-Za-z_]\w*)|((?<![\w])-?(?:\d+\.?\d*|\.\d+))/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RE)){o+=esc(s.slice(i,m.index));i=m.index+m[0].length;const c=m[1]?'c':m[2]?'t':m[3]?'s':m[4]||m[5]?'k':m[6]?'n':m[7]?(OPS.includes(m[7])||[].includes(m[7])?'o':''):'n';o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}return o+esc(s.slice(i))+'\n'};
+
+/* ---------- the runners ---------- */
+let style=store.get('ch5-style')==='modern'?'modern':'classic';
+const key=t=>`ch5-${t}-${style}`,fileOf=t=>style==='modern'?`${t}-modern.csd`:`${t}.csd`;
+const runs={};
+$$('.run').forEach(el=>{const t=el.dataset.t;
+ el.innerHTML=`<div class="bar2 ui"><button class="pl">Play</button><span class="nm"></span><button class="rs" hidden>Reset</button><button class="cp">Copy</button><button class="dl">Download</button><div class="seg" data-seg><button data-style="classic">Classic</button><button data-style="modern">Modern</button></div></div><div class="ed"><div class="in"><pre aria-hidden="true"></pre><textarea id="ed-${t}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><details><summary>Csound console</summary><pre class="log">Press Play to see what Csound reports.</pre></details>`;
+ const r=runs[t]={t,el,ta:$('textarea',el),pre:$('.ed pre',el),log:$('.log',el),det:$('details',el)};
+ const sync=()=>{r.pre.innerHTML=paint(r.ta.value);const dirty=r.ta.value!==CSDS[t][style];$('.rs',el).hidden=!dirty;store.set(key(t),dirty?r.ta.value:null)};
+ r.load=()=>{r.ta.value=store.get(key(t))??CSDS[t][style];$('.nm',el).textContent=fileOf(t);r.ta.setAttribute('aria-label','Code of '+fileOf(t));sync()};
+ r.ta.addEventListener('input',sync);
+ r.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();play(t)}});
+ $('.rs',el).onclick=()=>{r.ta.value=CSDS[t][style];sync()};
+ $('.pl',el).onclick=()=>run&&run.t===t?stop():play(t);
+ $('.cp',el).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(r.ta.value);b.textContent='Copied'}catch{r.ta.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1400)};
+ $('.dl',el).onclick=()=>save(fileOf(t),r.ta.value);
+ r.load()});
+function setStyle(s,from){const y=from?.getBoundingClientRect().top;style=s;store.set('ch5-style',s);Object.values(runs).forEach(r=>r.load());mark();if(from)scrollBy(0,from.getBoundingClientRect().top-y)}
+const mark=()=>$$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style===style));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(b)setStyle(b.dataset.style,b)});
+mark();
+
+/* downloads: through the viewer on claude.ai, directly on any other site */
+let dls=null;if(self.claude?.use)claude.use('downloads').then(d=>dls=d).catch(()=>{});
+async function save(filename,text){if(dls){try{await dls.save({filename,data:text})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- Csound in the browser (same engine and settings as the FLOSS Manual) ---------- */
+const ENGINE=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
+// Csound hands its audio processor to the browser as a data: address. claude.ai allows only a blob: address, and a page opened from disk allows only data:, so try one and then the other.
+{const add=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=function(u,o){u=String(u);const m=/^data:[^,]*;base64,/.exec(u);if(!m)return add.call(this,u,o);
+ return add.call(this,u,o).catch(()=>{const b=URL.createObjectURL(new Blob([Uint8Array.from(atob(u.slice(m[0].length)),c=>c.charCodeAt(0))],{type:'application/javascript'}));return add.call(this,b,o).finally(()=>URL.revokeObjectURL(b))})}}
+let lib=null,run=null;
+const engine=()=>lib||=import(ENGINE[0]).catch(()=>import(ENGINE[1])).catch(e=>{lib=null;throw new Error('Csound could not be loaded. Check your internet connection and press Play again. ('+e.message+')')});
+const aif=n=>Uint8Array.from(atob(SAMPLES[n]),c=>c.charCodeAt(0));
+const say=(r,m,err)=>{const s=document.createElement('span');if(err)s.className='err';s.textContent=m.endsWith('\n')?m:m+'\n';r.log.append(s);r.log.scrollTop=1e9};
+const label=(t,s)=>{const b=$('.pl',runs[t].el);b.textContent=s;if(t==='511')$('#hero-play').textContent=s==='Play'?'Play the verse and chorus':s};
+async function play(t){
+ if(run)await stop();
+ const r=runs[t],me=run={t};r.log.textContent='';r.el.classList.add('on');label(t,'Loading');
+ try{
+  const sr=+(/^\s*sr\s*=\s*(\d+)/m.exec(r.ta.value)||[])[1];me.ac=new AudioContext({sampleRate:sr>=8000&&sr<=96000?sr:44100,latencyHint:'playback'});const resumed=me.ac.resume();
+  const {Csound}=await engine();if(me.dead)return;
+  me.cs=await Csound({audioContext:me.ac,useWorker:true,useSAB:false,autoConnect:false});
+  if(me.dead)return close(me);
+  await resumed;const cs=me.cs;
+  cs.on('message',m=>say(r,m,/error|unexpected|cannot|failed/i.test(m)&&!/\b0 (errors|init errors)/i.test(m)));
+  const ended=()=>{if(run===me)stop()};cs.on('realtimePerformanceEnded',ended);cs.on('renderEnded',ended);
+  await cs.setOption('-odac');
+  for(const n in SAMPLES)if(r.ta.value.includes(n))await cs.fs.writeFile(n,aif(n));
+  if(await cs.compileCSD(r.ta.value,1)!==0)throw new Error('Csound could not run this code. Look for the first error above.');
+  if(me.dead)return close(me);
+  const connect=n=>{if(!n||me.gain)return;me.gain=me.ac.createGain();me.gain.gain.value=+$('#vol').value;me.an=me.ac.createAnalyser();me.an.fftSize=4096;n.connect(me.an);n.connect(me.gain);me.gain.connect(me.ac.destination)};
+  cs.on('onAudioNodeCreated',connect);
+  if(await cs.start()!==0)throw new Error('Csound could not start this code. Look for the first error above.');
+  me.on=1;connect(await cs.getNode());
+  if(me.dead)return close(me);
+  label(t,'Stop');$('#now').textContent=fileOf(t);$('#dock').classList.add('on');document.body.classList.add('playing');draw();
+ }catch(e){if(!me.dead){say(r,e.message||String(e),1);r.det.open=true;finish(me)}close(me)}
+}
+async function close(me){if(me.closed)return;me.closed=1;try{me.cs?.removeAllListeners?.();await me.cs?.terminateInstance()}catch{}try{if(me.ac.state!=='closed')await me.ac.close()}catch{}}
+function finish(me){me.dead=1;if(run===me)run=null;runs[me.t].el.classList.remove('on');label(me.t,'Play');$('#dock').classList.remove('on');document.body.classList.remove('playing')}
+async function stop(){const me=run;if(!me)return;finish(me);if(me.gain)me.gain.gain.setTargetAtTime(0,me.ac.currentTime,.01);if(me.cs){if(me.on)try{await me.cs.stop()}catch{}await close(me)}else if(me.ac)close(me)}
+$('#stop').onclick=stop;$('#hero-play').onclick=()=>run?.t==='511'?stop():play('511');
+$('#vol').oninput=e=>{if(run?.gain)run.gain.gain.value=+e.target.value};
+
+/* ---------- oscilloscope ---------- */
+const ht=$('#herotrace'),rest='M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-105*Math.sin(i/175*Math.PI*6+3*Math.sin(i/175*Math.PI*6))).toFixed(1)).join('L');ht.setAttribute('d',rest);
+function draw(){const me=run,cv=$('#scope'),buf=new Float32Array(2048),fb=new Float32Array(2048);
+ const step=()=>{if(run!==me||!me.an){ht.setAttribute('d',rest);return}
+  const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio,g=cv.getContext('2d');me.an.getFloatTimeDomainData(buf);
+  let s=0;while(s<1000&&!(buf[s]<=0&&buf[s+1]>0))s++;if(s===1000)s=0;
+  g.strokeStyle='#ffd21f';g.lineWidth=2*devicePixelRatio;g.beginPath();for(let i=0;i<900;i++)g.lineTo(i/899*w,h/2-buf[s+i]*h*.46);g.stroke();
+  const cs=$('#spec'),W=cs.width=cs.clientWidth*devicePixelRatio,Hh=cs.height=cs.clientHeight*devicePixelRatio,c=cs.getContext('2d'),N=me.an.frequencyBinCount,top=me.ac.sampleRate/2;me.an.getFloatFrequencyData(fb);
+  c.fillStyle='#ffd21f';for(let x=0;x<W;x+=3*devicePixelRatio){const f=q=>40*Math.pow(16000/40,q),a=Math.floor(f(x/W)/top*N),e=Math.max(a+1,Math.ceil(f((x+3*devicePixelRatio)/W)/top*N));let m=-200;for(let k=a;k<e&&k<N;k++)m=Math.max(m,fb[k]);const y=Math.max(0,(m+95)/85);c.fillRect(x,Hh-y*Hh,2*devicePixelRatio,y*Hh)}
+  if(me.t==='511')ht.setAttribute('d','M'+[...Array(176)].map((_,i)=>(150+i*2)+' '+(150-Math.max(-1,Math.min(1,buf[s+Math.round(i*1.8)]))*125).toFixed(1)).join('L'));
+  requestAnimationFrame(step)};step()}
+
+/* fetch the engine quietly once the page is idle, so the first Play is quick */
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>engine().catch(()=>{}));
+
+/* printing: show both versions of every Toot */
+self.chapterPrint=()=>{Object.values(runs).forEach(r=>{if(r.done)return;r.done=1;const mk=s=>`<div class="run pr"><div class="bar2"><span class="nm">${s==='modern'?r.t+'-modern.csd':r.t+'.csd'}</span></div><div class="ed"><div class="in"><pre>${paint(CSDS[r.t][s])}</pre></div></div></div>`;r.el.insertAdjacentHTML('afterend',/^etude/.test(r.t)?`<p class="pr">The complete file is <code>${r.t}.csd</code> (and <code>${r.t}-modern.csd</code>).</p>`:mk('classic')+mk('modern'));r.el.classList.add('noprint')})};
+addEventListener('beforeprint',chapterPrint);addEventListener('afterprint',()=>{$$('.pr').forEach(e=>e.remove());Object.values(runs).forEach(r=>{r.done=0;r.el.classList.remove('noprint')})});
+}
+</script>
+</body></html>
