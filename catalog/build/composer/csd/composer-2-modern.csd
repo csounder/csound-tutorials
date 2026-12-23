@@ -1,0 +1,193 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac -Ma -m0
+</CsOptions>
+<CsInstruments>
+// composer-2-modern.csd: A melody walks
+// Step 2 of 4: Build an algorithmic composer. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+// the first values of the controls, and their cc numbers
+chnset 0.7, "volume"
+chnset 1, "cc_volume"
+chnset 0.35, "bpm"
+chnset 21, "cc_bpm"
+chnset 0.25, "scale"
+chnset 22, "cc_scale"
+chnset 0.389, "range"
+chnset 23, "cc_range"
+chnset 0.25, "leap"
+chnset 24, "cc_leap"
+chnset 0.2, "rest"
+chnset 25, "cc_rest"
+chnset 0.4, "rhythm"
+chnset 26, "cc_rhythm"
+chnset 0, "inst"
+chnset 15, "cc_inst"
+chnset 1, "learn"                                         // 1 = not learning
+
+gaL@global:a init 0                                       // every note adds its sound to these two
+gaR@global:a init 0
+gkcc@global:k init 0                                      // the last controller that came in
+gccval@global:k init 0
+gnewcc@global:k init 0
+massign 0, 1                                              // all MIDI channels play instr 1
+volume:i = chnget:i("volume")
+gvolume@global:k init volume
+bpm:i = chnget:i("bpm")
+gbpm@global:k init 40 + bpm * 160
+iscale:i = chnget:i("scale")
+gscale@global:k init int(iscale * 4 + 0.5)
+range:i = chnget:i("range")
+grange@global:k init 3 + range * 18
+leap:i = chnget:i("leap")
+gleap@global:k init leap
+rest:i = chnget:i("rest")
+grest@global:k init rest
+rhythm:i = chnget:i("rhythm")
+grhythm@global:k init rhythm
+inst:i = chnget:i("inst")
+ginst@global:k init int(inst * 3 + 0.5)
+
+// the function tables
+gsca@global:i = ftgen(20, 0, 128, -2,
+  0, 2, 4, 5, 7, 9, 11, 0, 7, 0, 0, 0, 0, 0, 0, 0,
+  0, 2, 3, 5, 7, 8, 10, 0, 7, 0, 0, 0, 0, 0, 0, 0,
+  0, 2, 4, 7, 9, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0,
+  0, 2, 4, 6, 8, 10, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0,
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 0, 0, 0) // the notes, and how many there are
+
+// one controller: a knob on the screen and a midi cc share one channel
+opcode Control(Sname:S, inum:i):k
+  Scc:S = sprintf("cc_%s", Sname)
+  kcc:k = chnget:k(Scc)        // the cc number of this control
+  learn:k = chnget:k("learn")
+  if gnewcc == 1 then
+  if learn == inum then        // MIDI learn: this control is waiting
+  kcc = gkcc
+  chnset kcc, Scc
+  chnset k(1), "learn"
+  endif
+  if gkcc == kcc then
+  chnset gccval / 127, Sname
+  endif
+  endif
+  val:k = chnget:k(Sname)
+  isv:i = chnget:i(Sname)
+  val = portk(val, 0.03, isv)  // no steps when you turn it
+  xout val
+endop
+
+// one note. p4 level, p5 number of the key, p6 place
+instr 10
+  ifr:i = cpsmidinn(p5)
+  iin:i = i(ginst)
+  if iin == 0 then                                        // piano: a soft hammer on two sines and their harmonics
+  env:a = expon:a(1, 1.2 + 200 / ifr * 2, 0.01)
+  a1:a = poscil:a(env, ifr)
+  a2:a = poscil:a(env * env * 0.5, ifr * 2.002)
+  a3:a = poscil:a(env * env * env * 0.3, ifr * 3.006)
+  a4:a = poscil:a(env * env * env * 0.15, ifr * 5.02)
+  aout:a = (a1 + a2 + a3 + a4) * 0.6
+  elseif iin == 1 then                                    // flute
+  env = linseg:a(0, 0.06, 1, p3 - 0.16, 0.8, 0.1, 0)
+  vib:k = linseg:k(0, 0.3, 0, 0.4, 1, 1, 1)
+  vib = poscil:k(vib * 0.006, 5)
+  a1 = poscil:a(env, ifr * (1 + vib))
+  a2 = poscil:a(env * 0.25, ifr * 2 * (1 + vib))
+  noi:a = rand:a(env * 0.3, 2)
+  abr:a = reson(noi, ifr * 2, 200, 1)
+  aout = (a1 + a2 + abr * 0.4) * 0.55
+  elseif iin == 2 then                                    // pluck
+  aout = pluck(0.8, ifr, ifr, 0, 1)
+  else                                                    // glass
+  env = expon:a(1, 2.5, 0.005)
+  a1 = poscil:a(env, ifr)
+  a2 = poscil:a(env * env * 0.4, ifr * 2.76)
+  a3 = poscil:a(env * env * env * 0.2, ifr * 5.4)
+  aout = (a1 + a2 + a3) * 0.6
+  endif
+  end:a = linseg:a(1, p3 - 0.03, 1, 0.03, 0)
+  aout = aout * end * p4
+  gaL = gaL + aout * sqrt(1 - p6)
+  gaR = gaR + aout * sqrt(p6)
+endin
+
+// the note of the scale with this number, in any octave
+opcode Degree(kdeg:k):k
+  num:k = table:k(gscale * 16 + 8, 20)
+  kdg:k = kdeg + num * 20
+  oct:k = int(kdg / num) - 20
+  kin:k = kdg % num
+  kst:k = table:k(gscale * 16 + kin, 20)
+  note:k = oct * 12 + kst
+  xout note
+endop
+
+instr 1                                                   // one note of the keyboard
+  icps:i = cpsmidi()
+  amp:i = ampmidi(0.5)
+  bend:k = pchbend:k()                                    // from -1 to 1
+  kcps:k = icps * semitone(bend * 2)                      // two semitones up or down
+  root:i = int(12 * (octcps(icps) - 8) + 60.5)
+  deg:k init 3
+  wait:k init 0
+  wait = wait - ksmps / sr * gbpm / 60
+  if wait <= 0 then
+  kd1:k = random:k(0, 1)
+  kd2:k = random:k(0, 1)
+  kd3:k = random:k(0, 1)
+  kd4:k = random:k(0, 1)
+  stp:k = (kd1 < gleap ? 2 + int(kd2 * 4) : 1)            // a leap or a step
+  dir:k = (kd3 < 0.5 + (grange * 0.45 - deg) / grange ? 1 : -1) // when you are high, you want to go down
+  deg = limit:k(deg + stp * dir, 0, grange)
+  len:k = (kd4 > grhythm ? 0.5 : (kd2 < 0.4 ? 0.25 : (kd2 < 0.75 ? 1 : 1.5)))
+  krs:k = random:k(0, 1)
+  if krs > grest then
+  kn:k = Degree(int(deg))
+  kv:k = random:k(0.6, 1)
+  event "i", 10, 0, len * 60 / gbpm * 1.6 + 0.15, amp * kv, root + kn, 0.45
+  endif
+  wait = wait + len
+  endif
+endin
+
+instr 90                                                  // reads the MIDI controllers
+  status:k, chan:k, data1:k, data2:k midiin
+  gnewcc = (status == 176 ? 1 : 0)
+  gkcc = data1
+  gccval = data2
+  volume:k = Control("volume", 2)
+  gvolume = volume
+  bpm:k = Control("bpm", 3)
+  gbpm = 40 + bpm * 160
+  kscale:k = Control("scale", 4)
+  gscale = int(kscale * 4 + 0.5)
+  range:k = Control("range", 5)
+  grange = 3 + range * 18
+  leap:k = Control("leap", 6)
+  gleap = leap
+  rest:k = Control("rest", 7)
+  grest = rest
+  rhythm:k = Control("rhythm", 8)
+  grhythm = rhythm
+  inst:k = Control("inst", 12)
+  ginst = int(inst * 3 + 0.5)
+endin
+
+instr 95                                                  // the output for all notes together
+  outs tanh(gaL * gvolume * gvolume * 2), tanh(gaR * gvolume * gvolume * 2) // tanh keeps a full chord from clipping
+  gaL = 0
+  gaR = 0
+endin
+
+</CsInstruments>
+<CsScore>
+// THE CONTROLS AND THE OUTPUT ARE ALWAYS ON
+i 90 0 z
+i 95 0 z
+</CsScore>
+</CsoundSynthesizer>

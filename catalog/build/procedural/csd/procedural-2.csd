@@ -1,0 +1,228 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac -Ma -m0
+</CsOptions>
+<CsInstruments>
+; procedural-2.csd: Categories
+; Step 2 of 3: Build a sound effect generator. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
+          chnset    0.7, "volume"
+          chnset    1, "cc_volume"
+          chnset    0, "cat"
+          chnset    21, "cc_cat"
+          chnset    0.008, "seed"
+          chnset    22, "cc_seed"
+          chnset    0.4, "wild"
+          chnset    23, "cc_wild"
+          chnset    0.5, "long"
+          chnset    24, "cc_long"
+          chnset    0.5, "high"
+          chnset    25, "cc_high"
+          chnset    0, "again"
+          chnset    27, "cc_again"
+          chnset    1, "learn"        ; 1 = NOT LEARNING
+
+gaL       init      0                 ; EVERY NOTE ADDS ITS SOUND TO THESE TWO
+gaR       init      0
+gkcc      init      0                 ; THE LAST CONTROLLER THAT CAME IN
+gkccval   init      0
+gknewcc   init      0
+          massign   0, 1              ; ALL MIDI CHANNELS PLAY INSTR 1
+ivolume   chnget    "volume"
+gkvolume  init      ivolume
+icat      chnget    "cat"
+gkcat     init      int(icat*8+.5)
+iseed     chnget    "seed"
+gkseed    init      iseed*127
+iwild     chnget    "wild"
+gkwild    init      iwild
+ilong     chnget    "long"
+gklong    init      0.2*25^ilong
+ihigh     chnget    "high"
+gkhigh    init      -24+ihigh*48
+iagain    chnget    "again"
+gkagain   init      iagain
+
+; ONE CONTROLLER: A KNOB ON THE SCREEN AND A MIDI CC SHARE ONE CHANNEL
+          opcode    Control, k, Si
+Sname, inum xin
+Scc       sprintf   "cc_%s", Sname
+kcc       chnget    Scc               ; THE CC NUMBER OF THIS CONTROL
+klearn    chnget    "learn"
+          if        gknewcc == 1 then
+          if        klearn == inum then ; MIDI LEARN: THIS CONTROL IS WAITING
+kcc       =         gkcc
+          chnset    kcc, Scc
+          chnset    k(1), "learn"
+          endif
+          if        gkcc == kcc then
+          chnset    gkccval/127, Sname
+          endif
+          endif
+kval      chnget    Sname
+isv       chnget    Sname
+kval      portk     kval, .03, isv    ; NO STEPS WHEN YOU TURN IT
+          xout      kval
+          endop
+
+; A NUMBER BETWEEN 0 AND 1 THAT DEPENDS ONLY ON THE SEED AND ON ITS PLACE IN THE LIST
+          opcode    Dice, i, ii
+iseed, iwhich xin
+ix        =         frac(sin(iseed*12.9898+iwhich*78.233)*43758.5453)
+ix        =         abs(ix)
+          xout      ix
+          endop
+
+; THE SYNTHESIZER THAT CAN DO EVERYTHING
+          opcode    Anything, a, iiiiiiiii
+ifr, iend, ilen, iwav, ivib, ivra, inoi, ijmp, isus xin
+kfr       expseg    ifr, ilen, iend, 1, iend
+kvb       poscil    ivib, ivra
+kjp       linseg    1, ilen*.33, 1, .001, ijmp, ilen, ijmp ; A JUMP AFTER ONE THIRD
+kfr       limit     kfr*(1+kvb)*kjp, 20, 14000
+          if        iwav == 0 then
+aosc      vco2      1, kfr, 10
+          elseif    iwav == 1 then
+aosc      vco2      1, kfr
+          elseif    iwav == 2 then
+aosc      poscil    1, kfr
+          else
+aosc      vco2      1, kfr, 2, .2
+          endif
+anoi      randh     1, limit(kfr*12, 200, 22000), 2
+aenv      linseg    0, .002, 1, ilen*isus, .8, ilen*(1-isus), 0, 1, 0
+aout      =         (aosc*(1-inoi)+anoi*inoi*1.2)*aenv
+          xout      aout
+          endop
+
+          instr     1                 ; ONE NOTE OF THE KEYBOARD
+icps      cpsmidi
+iamp      ampmidi   .7
+kbend     pchbend                     ; FROM -1 TO 1
+kcps      =         icps*semitone(kbend*2) ; TWO SEMITONES UP OR DOWN
+inote     =         int(12*(octcps(icps)-8)+60.5)
+ichg      random    0, 1000
+iseed     =         inote+int(i(gkseed))*128+int(ichg*i(gkagain))
+id1       Dice      iseed, 1
+id2       Dice      iseed, 2
+id3       Dice      iseed, 3
+id4       Dice      iseed, 4
+id5       Dice      iseed, 5
+id6       Dice      iseed, 6
+id7       Dice      iseed, 7
+id8       Dice      iseed, 8
+icat      =         i(gkcat)
+iw        =         i(gkwild)
+ifr       =         80*powoftwo(id1*5.5) ; ANYTHING
+iend      =         ifr*powoftwo((id2-.5)*6)
+ilen      =         .06+id3*id3*.9
+iwav      =         int(id4*3.99)
+ivib      =         id5*id5*.8*iw
+ivra      =         3+id6*35
+inoi      =         (id7 > .6 ? id7-.3 : 0)
+ijmp      =         (id8 > .65 ? 1.5 : 1)
+isus      =         .3
+          if        icat == 1 then    ; COIN: TWO NOTES, THE SECOND ONE HIGHER
+ifr       =         700+id1*700
+iend      =         ifr
+ilen      =         .25+id3*.25
+iwav      =         (id4 < .6 ? 0 : 2)
+ivib      =         0
+inoi      =         0
+ijmp      =         (id8 < .5 ? 1.335 : 1.498)
+          elseif    icat == 2 then    ; LASER: IT FALLS
+ifr       =         1200+id1*3000
+iend      =         ifr*(.05+id2*.2)
+ilen      =         .12+id3*.25
+inoi      =         id7*.25*iw
+ijmp      =         1
+          elseif    icat == 3 then    ; JUMP: IT RISES
+ifr       =         150+id1*250
+iend      =         ifr*(2+id2*2.5)
+ilen      =         .12+id3*.2
+iwav      =         0
+ivib      =         0
+inoi      =         0
+ijmp      =         1
+          elseif    icat == 4 then    ; HIT: SHORT NOISE THAT FALLS
+ifr       =         300+id1*500
+iend      =         40+id2*60
+ilen      =         .06+id3*.14
+inoi      =         .4+id7*.6
+ijmp      =         1
+isus      =         .05
+          elseif    icat == 5 then    ; EXPLOSION
+ifr       =         200+id1*300
+iend      =         20+id2*15
+ilen      =         .6+id3*1.2
+inoi      =         .9+id7*.1
+ijmp      =         1
+isus      =         .1
+          elseif    icat == 6 then    ; POWER UP: IT CLIMBS AND TREMBLES
+ifr       =         200+id1*300
+iend      =         ifr*(3+id2*3)
+ilen      =         .5+id3*.7
+ivib      =         .15+id5*.3
+ivra      =         8+id6*14
+inoi      =         0
+isus      =         .7
+          elseif    icat == 8 then    ; CREATURE: A SMALL THROAT
+ifr       =         200+id1*900
+iend      =         ifr*(.5+id2*1.4)
+ilen      =         .15+id3*.5
+iwav      =         1
+ivib      =         .05+id5*.25
+ivra      =         18+id6*40
+inoi      =         id7*.2
+ijmp      =         .7+id8*.7
+isus      =         .4
+          endif
+ilen      =         ilen*i(gklong)
+ifr       =         ifr*semitone(i(gkhigh))
+iend      =         iend*semitone(i(gkhigh))
+aout      Anything  ifr, iend, ilen, iwav, ivib, ivra, inoi, ijmp, isus
+          xtratim   ilen+.1
+gaL       =         gaL+aout*.6*iamp
+gaR       =         gaR+aout*.6*iamp
+          endin
+
+          instr     90                ; READS THE MIDI CONTROLLERS
+kstatus, kchan, kdata1, kdata2 midiin
+gknewcc   =         (kstatus == 176 ? 1 : 0)
+gkcc      =         kdata1
+gkccval   =         kdata2
+kvolume   Control   "volume", 2
+gkvolume  =         kvolume
+kcat      Control   "cat", 3
+gkcat     =         int(kcat*8+.5)
+kseed     Control   "seed", 4
+gkseed    =         kseed*127
+kwild     Control   "wild", 5
+gkwild    =         kwild
+klong     Control   "long", 6
+gklong    =         0.2*25^klong
+khigh     Control   "high", 7
+gkhigh    =         -24+khigh*48
+kagain    Control   "again", 9
+gkagain   =         kagain
+          endin
+
+          instr     95                ; THE OUTPUT FOR ALL NOTES TOGETHER
+          outs      tanh(gaL*gkvolume*gkvolume*2), tanh(gaR*gkvolume*gkvolume*2) ; TANH KEEPS A FULL CHORD FROM CLIPPING
+gaL       =         0
+gaR       =         0
+          endin
+
+</CsInstruments>
+<CsScore>
+; THE CONTROLS AND THE OUTPUT ARE ALWAYS ON
+i 90 0 z
+i 95 0 z
+</CsScore>
+</CsoundSynthesizer>

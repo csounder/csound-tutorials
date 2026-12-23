@@ -1,0 +1,157 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac -Ma -m0
+</CsOptions>
+<CsInstruments>
+; swords-2.csd: The swing
+; Step 2 of 4: Build a sword fight. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
+          chnset    0.7, "volume"
+          chnset    1, "cc_volume"
+          chnset    0.286, "size"
+          chnset    21, "cc_size"
+          chnset    0.696, "ring"
+          chnset    22, "cc_ring"
+          chnset    0.6, "edge"
+          chnset    23, "cc_edge"
+          chnset    0.6, "swing"
+          chnset    24, "cc_swing"
+          chnset    0.435, "swt"
+          chnset    25, "cc_swt"
+          chnset    1, "learn"        ; 1 = NOT LEARNING
+
+gaL       init      0                 ; EVERY NOTE ADDS ITS SOUND TO THESE TWO
+gaR       init      0
+gkcc      init      0                 ; THE LAST CONTROLLER THAT CAME IN
+gkccval   init      0
+gknewcc   init      0
+          massign   0, 1              ; ALL MIDI CHANNELS PLAY INSTR 1
+ivolume   chnget    "volume"
+gkvolume  init      ivolume
+isize     chnget    "size"
+gksize    init      0.4+isize*2.1
+iring     chnget    "ring"
+gkring    init      0.05*120^iring
+iedge     chnget    "edge"
+gkedge    init      iedge
+iswing    chnget    "swing"
+gkswing   init      iswing
+iswt      chnget    "swt"
+gkswt     init      0.08*12.5^iswt
+
+; THE FUNCTION TABLES
+; THE MODES OF A BAR THAT IS THINNER AT ONE END
+giblad    ftgen     20, 0, 16, -2, 1, 2.67, 3.94, 5.31, 7.12, 8.86, 10.9, 13.3, 15.1, 17.8, 20.4, 22.7
+
+; ONE CONTROLLER: A KNOB ON THE SCREEN AND A MIDI CC SHARE ONE CHANNEL
+          opcode    Control, k, Si
+Sname, inum xin
+Scc       sprintf   "cc_%s", Sname
+kcc       chnget    Scc               ; THE CC NUMBER OF THIS CONTROL
+klearn    chnget    "learn"
+          if        gknewcc == 1 then
+          if        klearn == inum then ; MIDI LEARN: THIS CONTROL IS WAITING
+kcc       =         gkcc
+          chnset    kcc, Scc
+          chnset    k(1), "learn"
+          endif
+          if        gkcc == kcc then
+          chnset    gkccval/127, Sname
+          endif
+          endif
+kval      chnget    Sname
+isv       chnget    Sname
+kval      portk     kval, .03, isv    ; NO STEPS WHEN YOU TURN IT
+          xout      kval
+          endop
+
+; TEN MODES OF A THIN BLADE. P4 LEVEL, P5 SIZE, P6 PLACE
+          opcode    Blade, a, akii
+aex, ksz, inum, iring xin
+irat      table     inum, 20
+kf        limit     640*irat/ksz, 60, 15000
+kq        =         kf*iring*.4546/(1+inum*.25)
+amod      mode      aex, kf, kq
+aout      =         amod*kf/sr*4*(inum < 3 ? 1 : .45+i(gkedge)*.9)
+          if        inum < 11 then
+anx       Blade     aex, ksz, inum+1, iring
+aout      =         aout+anx
+          endif
+          xout      aout
+          endop
+
+; TWO BLADES MEET
+          instr     10
+aclk      linseg    0, .0003, 1, .0012, 0, 1, 0
+anoi      rand      1, 2
+aex       =         aclk+aclk*anoi*.6
+ijt       random    .97, 1.03
+a1        Blade     aex, p5, 0, i(gkring)
+a2        Blade     aex, p5*1.17*ijt, 0, i(gkring)*.8 ; THE OTHER ONE IS NOT THE SAME
+aend      linseg    1, p3-.05, 1, .05, 0
+aout      =         ((a1+a2*.8)*.2+aex*.25)*p4*aend
+gaL       =         gaL+aout*sqrt(1-p6)
+gaR       =         gaR+aout*sqrt(p6)
+          endin
+
+; THE BLADE CUTS THE AIR. P4 LEVEL, P5 SIZE, P6 PLACE
+          instr     11
+kx        linseg    0, p3, 1
+kfast     =         sin(kx*3.14159)^3 ; SLOW, FAST, SLOW
+anoi      rand      1, 2
+a1        butterbp  anoi, (500+2600*kfast)/p5, 500+900*kfast
+aout      =         a1*kfast*p4*1.3
+kpan      =         p6+(kx-.5)*.6
+kpan      limit     kpan, 0, 1
+gaL       =         gaL+aout*sqrt(1-kpan)
+gaR       =         gaR+aout*sqrt(kpan)
+          endin
+
+          instr     1                 ; ONE NOTE OF THE KEYBOARD
+icps      cpsmidi
+iamp      ampmidi   .7
+kbend     pchbend                     ; FROM -1 TO 1
+kcps      =         icps*semitone(kbend*2) ; TWO SEMITONES UP OR DOWN
+isz       =         i(gksize)*261.626/icps
+          event_i   "i", 11, 0, i(gkswt), iamp*i(gkswing), isz, .4
+          event_i   "i", 10, i(gkswt)*.55, i(gkring)*1.5+.2, iamp, isz, .5
+          endin
+
+          instr     90                ; READS THE MIDI CONTROLLERS
+kstatus, kchan, kdata1, kdata2 midiin
+gknewcc   =         (kstatus == 176 ? 1 : 0)
+gkcc      =         kdata1
+gkccval   =         kdata2
+kvolume   Control   "volume", 2
+gkvolume  =         kvolume
+ksize     Control   "size", 3
+gksize    =         0.4+ksize*2.1
+kring     Control   "ring", 4
+gkring    =         0.05*120^kring
+kedge     Control   "edge", 5
+gkedge    =         kedge
+kswing    Control   "swing", 6
+gkswing   =         kswing
+kswt      Control   "swt", 7
+gkswt     =         0.08*12.5^kswt
+          endin
+
+          instr     95                ; THE OUTPUT FOR ALL NOTES TOGETHER
+          outs      tanh(gaL*gkvolume*gkvolume*2), tanh(gaR*gkvolume*gkvolume*2) ; TANH KEEPS A FULL CHORD FROM CLIPPING
+gaL       =         0
+gaR       =         0
+          endin
+
+</CsInstruments>
+<CsScore>
+; THE CONTROLS AND THE OUTPUT ARE ALWAYS ON
+i 90 0 z
+i 95 0 z
+</CsScore>
+</CsoundSynthesizer>
