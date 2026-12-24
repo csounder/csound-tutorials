@@ -1,0 +1,30 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// net-week10_4-modern.csd: Lesson 10: Read a Part, Slowly
+// Keith Hamel. From The Csound Catalog: Internet Collections. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+// function tables
+Tab1@global:i = ftgen(1, 0, 65536, -1, "hellorcb.aif", 0, 4, 0)  // GEN-01 STATEMENT (ACCESSES 2 SEC FILE "TSE-U")
+
+instr 1
+
+  index:a = line:a(p6, 2, p7)        // read from p6 to p7 (between 0 and 1)
+  sig:a = table:a(index * 32768, 1)  // read table 1 (with raw values)
+  outall sig                         // output
+
+endin
+</CsInstruments>
+<CsScore>
+//        st      dur
+
+i 1 0 2 0 0 .1 .9
+</CsScore>
+</CsoundSynthesizer>

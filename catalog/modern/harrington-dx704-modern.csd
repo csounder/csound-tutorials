@@ -68,10 +68,10 @@ Tab17@global:i = ftgen(17, 0, 32, -2, 74, 7, 34, 22, 16, 4, 88, 1, 0, 0, 0, 0, 1
 // p18 = rsfn      p19 = devfn     p20 = erisfn    p21 = edecfn
 // p22 = vsfn      p23 = velfn     p24 = feedfn    p25 = feedbk
 // Credits:
-// Original by: Jeff Harrington (idealord@dorsai.org)
+// Original by: Jeff Harrington
 // Revised 10-12-93 RFP
-// Modified by: Doug Walter (walter.doug@ic.gc.ca) (01-1997)
-// Modified by: Sylvain Marchand (sm@labri.u-bordeaux.fr) (04-1997)
+// Modified by: Doug Walter (01-1997)
+// Modified by: Sylvain Marchand (04-1997)
 // Revised 04-21-97 Sylvain Marchand
 
 instr 1

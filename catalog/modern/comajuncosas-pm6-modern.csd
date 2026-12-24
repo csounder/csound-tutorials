@@ -13,7 +13,7 @@ nchnls = 2
 
 // """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 instr 1                        // square (4 masses) plate, all masses grounded
-  // coded by Josep M Comajuncosas / gelida@intercom.es
+  // coded by Josep M Comajuncosas /
   // """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
   // set initial position and velocity of the mass

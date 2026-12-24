@@ -16,7 +16,6 @@ Tab1@global:i = ftgen(1, 0, 16384, 10, 1)
 
 // frequencyshifter.orc
 // Sean Costello
-// costello@seanet.com
 // March 24, 1999
 // an implementation of single-sideband (ssb) amplitude modulation.
 // essentially similar to the bode/moog implementation, but using

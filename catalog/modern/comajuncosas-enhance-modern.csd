@@ -18,7 +18,6 @@ Tab3@global:i = ftgen(3, 0, 8193, 10, 8, 0, 4, 0, 2, 0, 1)  // A SIMPLE WAVEFORM
 
 // josep m comajuncosas
 // csound activist
-// gelida@lix.intercom.es
 
 // orc:
 

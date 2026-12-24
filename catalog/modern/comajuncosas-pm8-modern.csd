@@ -27,7 +27,6 @@ zakinit 1, 4 * gmaxn        // we should need a 4-dimensional array here
 instr 1                     // AS pm5 WITH A HAMMER ACTION LINK (THE LAST ONE)
   setksmps 1
   // coded by Josep M Comajuncosas / Barcelona - jan.´98
-  // gelida@intercom.es
   // variables to play with : inm (<=gimaxn), k (0 to 1), z
   // """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
   inm:i = 20                // 98 effective masses (both grounds act like infinite masses)

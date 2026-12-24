@@ -22,7 +22,6 @@ gimaxn    =         20               ; THE MAXIMUM NUMBER OF DISCRETE MASSES YOU
 ; strange plucked string. 20 masses! (be patient)
           instr     1                ; AS pm4 WITH ARBITRARY MASSES AND POSITIONS
 ; coded by Josep M Comajuncosas / Barcelona - jan.´98
-; gelida@intercom.es
 ; variables to play with : inm (<=gimaxn), k (0 to 1), z
 ; """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 inm       =         20               ; 98 EFFECTIVE MASSES (BOTH GROUNDS ACT LIKE INFINITE MASSES)

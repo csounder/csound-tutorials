@@ -34,7 +34,7 @@ Tab36@global:i = ftgen(36, 0, 16, -2, 5, 2.5, 1)
 Tab37@global:i = ftgen(37, 0, 16, -2, 0.3)
 Tab38@global:i = ftgen(38, 0, 16, -2, 1, 2, 3, 4)
 
-// from: e.g.newton@iti.salford.ac.uk
+// from:
 // here is a csound example i wrote a fe days ago to allow note patterns to be
 // generated from within csound. it uses F2 to store parameter lists which are
 // then transfered into settings for pitch, duration volume and gating speed.

@@ -13,7 +13,6 @@ nchnls    =         2
 
 ; JOSEP M COMAJUNCOSAS
 ; CSOUND ACTIVIST
-; gelida@lix.intercom.es
 
 ; ORC:
 

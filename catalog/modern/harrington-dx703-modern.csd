@@ -68,10 +68,10 @@ Tab17@global:i = ftgen(17, 0, 32, -2, 78, 0, 61, 38, 25, 32, 99, 72, 72, 0, 0, 0
 // p18 = rsfn      p19 = devfn     p20 = erisfn    p21 = edecfn
 // p22 = vsfn      p23 = velfn     p24 = feedfn    p25 = feedbk
 // Credits:
-// Original by: Jeff Harrington (idealord@dorsai.org)
+// Original by: Jeff Harrington
 // Revised 10-12-93 RFP
-// Modified by: Doug Walter (walter.doug@ic.gc.ca) (01-1997)
-// Modified by: Sylvain Marchand (sm@labri.u-bordeaux.fr) (04-1997)
+// Modified by: Doug Walter (01-1997)
+// Modified by: Sylvain Marchand (04-1997)
 // Revised 04-21-97 Sylvain Marchand
 
 instr 1
@@ -332,7 +332,7 @@ endin
 <CsScore>
 // Test score for DX7 alg 03 orc
 //        (imitates the ORCH.JH    voice...sorta)
-//        DX72Csound by Jeff Harrington  idealord@dorsai.org
+// DX72Csound by Jeff Harrington
 // After Models by Russell Pinkston
 // Thanks to T. Suzuki of Yamaha Corp. for the DX7 frequency tables
 // operator fpoutput level to amp scale function (data from Chowning/Bristow)

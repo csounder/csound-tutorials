@@ -31,7 +31,7 @@ instr 1
   // roland tb-303 bassline emulator
   // coded by josep m comajuncosas , sept 1997 to oct 1998
   // please send your comments, scores (and money ;-)) to
-  // to gelida@intercom.es
+  // TO
 
   // initial settings; control the overall character of the sound
   maxfreq:i = 5000                            // max.filter cutoff freq. when ienvmod = 0

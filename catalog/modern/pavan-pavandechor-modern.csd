@@ -74,7 +74,7 @@ endin
 //  start dur amp pan att dec lev
 i 1 0     1.8 1   .5  .05 .05 1
 
-// Luca Pavan                              e-mail: pavan@panservice.it
+// Luca Pavan                              e-mail:
 // Latina - Italy                          http://people.panservice.it/pa2278
 </CsScore>
 </CsoundSynthesizer>

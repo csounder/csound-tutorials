@@ -13,7 +13,7 @@ nchnls    =         2
 
 ; DISTRIBUTION OF SOUNDS IN CIRCLES
 ; FM BELLS (FOSCIL)
-; PETER ESCH (PESCH@PRATIQUE.FR), JULY 1998
+; PETER ESCH, JULY 1998
 
 gal       init      0
 gar       init      0

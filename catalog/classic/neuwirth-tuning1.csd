@@ -95,7 +95,7 @@ kenv      =         (kdectime > 0 ? kenvlong : kenvshort)
           endin
 </CsInstruments>
 <CsScore>
-; Erich Neuwirth <neuwirth@smc.univie.ac.at>
+; Erich Neuwirth
 ; Computer Supported Didactics Working Group, Univ. Vienna
 ; Visit our SunSITE at http://sunsite.univie.ac.at
 ; tuning.sco

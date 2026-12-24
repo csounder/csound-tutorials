@@ -18,7 +18,7 @@ endin
 
 // """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 instr 1                        // mass linked to ground (damped sine wave)
-  // coded by Josep M Comajuncosas / gelida@intercom.es
+  // coded by Josep M Comajuncosas /
   // """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
   i2pi2:i = 39.47841760436     // (2pi)^2

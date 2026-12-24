@@ -23,7 +23,6 @@ gimaxn    =         20               ; THE MAXIMUM NUMBER OF DISCRETE MASSES YOU
           instr     1                ; AS pm5 WITH A HAMMER ACTION LINK (THE LAST ONE)
           setksmps  1
 ; coded by Josep M Comajuncosas / Barcelona - jan.´98
-; gelida@intercom.es
 ; variables to play with : inm (<=gimaxn), k (0 to 1), z
 ; """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 inm       =         20               ; 98 EFFECTIVE MASSES (BOTH GROUNDS ACT LIKE INFINITE MASSES)

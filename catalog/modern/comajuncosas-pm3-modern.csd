@@ -13,7 +13,7 @@ nchnls = 2
 
 // """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 instr 1                        // Two masses, both ends. Scheme : (grnd)<-->m2<-->m3<-->(grnd)
-  // coded by Josep M Comajuncosas / gelida@intercom.es
+  // coded by Josep M Comajuncosas /
   // """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
   // set initial position and velocity of the mass

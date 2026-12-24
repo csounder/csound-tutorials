@@ -18,7 +18,7 @@ asig      oscil     .854, 440, 3
 
 ; """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
           instr     1                   ; MASS LINKED TO GROUND (DAMPED SINE WAVE)
-; coded by Josep M Comajuncosas / gelida@intercom.es
+; coded by Josep M Comajuncosas /
 ; """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 i2pi2     =         39.47841760436      ; (2pi)^2

@@ -26,7 +26,6 @@ zakinit 1, 4 * gmaxn    // we should need a 4-dimensional array here
 // strange plucked string. 20 masses! (be patient)
 instr 1                 // AS pm4 WITH ARBITRARY MASSES AND POSITIONS
   // coded by Josep M Comajuncosas / Barcelona - jan.´98
-  // gelida@intercom.es
   // variables to play with : inm (<=gimaxn), k (0 to 1), z
   // """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
   inm:i = 20            // 98 effective masses (both grounds act like infinite masses)

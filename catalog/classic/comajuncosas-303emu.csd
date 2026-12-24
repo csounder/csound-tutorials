@@ -16,7 +16,7 @@ nchnls    =         2
 ; ROLAND TB-303 BASSLINE EMULATOR
 ; CODED BY JOSEP M COMAJUNCOSAS , SEPT 1997 TO OCT 1998
 ; PLEASE SEND YOUR COMMENTS, SCORES (AND MONEY ;-)) TO
-; TO GELIDA@INTERCOM.ES
+; TO
 
 ; INITIAL SETTINGS; CONTROL THE OVERALL CHARACTER OF THE SOUND
 imaxfreq  =         5000                             ; max.filter cutoff freq. when ienvmod = 0

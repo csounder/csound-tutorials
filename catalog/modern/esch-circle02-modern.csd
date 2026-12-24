@@ -16,7 +16,7 @@ Tab1@global:i = ftgen(1, 0, 8193, 10, 1)
 
 // distribution of sounds in circles
 // FM bells (foscil)
-// peter esch (pesch@pratique.fr), july 1998
+// peter esch, july 1998
 
 gal@global:a init 0
 gar@global:a init 0

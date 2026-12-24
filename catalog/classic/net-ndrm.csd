@@ -1,0 +1,59 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; net-ndrm.csd: Noisy Drum
+; Garth Molyneux. From The Csound Catalog: Internet Collections. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+; noisy  drum orchestra file
+; p3 = duration
+; p4 = amplitude
+; p5 = pitch in pch
+; p6 = pitch bend in oct
+
+          instr     1
+ipitch    =         cpspch(p5)
+kpchg     oscil1i   0.41, p6, (p3-0.41), 3
+kpitch    =         cpsoct(kpchg + (octpch(p5)))
+kamp      envlpx    p4, .03, p3, (p3 *.96), 2, .86, .005
+kbwchg    oscil1i   0.00, (ipitch * 0.6), p3, 2
+kbw       =         kbwchg + (ipitch * 0.1)
+arnd      rand      kamp, -1
+aflt11    reson     (arnd*.6), kpitch, kbw, 2
+aflt12    reson     (arnd*.8), (kpitch * 1.5), (kbw*1.2), 2
+aflt13    reson     (arnd*1.0), (kpitch * 3), (kbw*1.9), 2
+aflt21    reson     aflt11, kpitch, kbw, 1
+aflt22    reson     aflt12, (kpitch * 1.5), (kbw*1.2), 1
+aflt23    reson     aflt13, (kpitch * 3), (kbw*1.9), 1
+abal      balance   aflt21+aflt22+aflt23, arnd
+aplk      pluck     p4, kpitch, ipitch, 0, 4, 0.5, 1.11
+asig      =         (abal * .68) + (aplk * .39)
+          outall    asig
+          endin
+</CsInstruments>
+<CsScore>
+;        score for  noisy  drum orchestra file
+; P3 = DURATION
+; P4 = AMPLITUDE
+; P5 = PITCH IN PCH
+; SINE WAVE
+f 1 0.00 512 10 1
+; LINEAR RISE
+f 2 0.00 513 7 0 512 1 1 1
+; LINEAR DECAY
+f 3 0.00 513 7 1 512 0 1 0
+; EXPONENTIAL RISE
+f 4 0.00 513 5 0.001 512 1 1 1
+; EXPONENTIAL DECAY
+f 5 0.00 513 5 1 512 0.001 1 0.001
+; INSTRUMENT CARDS
+i 1 0.00 5.00 .488 12.00 -1.00
+e
+</CsScore>
+</CsoundSynthesizer>

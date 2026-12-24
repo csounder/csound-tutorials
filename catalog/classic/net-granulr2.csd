@@ -1,0 +1,116 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; net-granulr2.csd: Basic Granular Synthesis
+; Unknown author. From The Csound Catalog: Internet Collections. Classic style.
+
+sr        =         44100
+ksmps     =         10
+nchnls    =         2
+0dbfs     =         1
+
+; YOUR BASIC GRANULAR SYNTHESIS
+          instr     1
+
+idur      =         p3
+iamp      =         p4
+ifqc      =         cpspch(p5)
+igrtab    =         p6
+iwintab   =         p7
+ifrng     =         p8
+idens     =         p9
+ifade     =         p10
+igdur     =         .2
+
+kamp      linseg    0, ifade, 1, idur-2*ifade, 1, ifade, 0
+
+; AMP FQC  DENSE  AMPOFF PITCHOFF   GRDUR  GRTABLE   WINTABLE  MAXGRDUR
+aoutl     grain     p4, ifqc, idens, 100, ifqc*ifrng, igdur, igrtab, iwintab, 5
+aoutr     grain     p4, ifqc, idens, 100, ifqc*ifrng, igdur, igrtab, iwintab, 5
+
+          outs      (aoutl*kamp)/32768, (aoutr*kamp)/32768
+
+          endin
+
+; GRANULAR SYNTHESIS v. 2
+          instr     2
+
+idur      =         p3
+iamp      =         p4
+ifqc      =         cpspch(p5)
+igrtab    =         p6
+iwintab   =         p7
+ifrngtab  =         p8
+idens     =         p9
+ifade     =         p10
+ibndtab   =         p11
+igdur     =         .2
+
+kamp      linseg    0, ifade, 1, idur-2*ifade, 1, ifade, 0
+kbend     oscil     1, 1/idur, ibndtab
+kfrng     oscil     1, 1/idur, ifrngtab
+
+; AMP FQC    DENSE  AMPOFF PITCHOFF    GRDUR GRTABLE WINTABLE MAXGRDUR
+aoutl     grain     p4, ifqc*kbend, idens, 100, ifqc*kfrng, igdur, igrtab, iwintab, 5
+aoutr     grain     p4, ifqc*kbend, idens, 100, ifqc*kfrng, igdur, igrtab, iwintab, 5
+
+          outs      (aoutl*kamp)/32768, (aoutr*kamp)/32768
+
+          endin
+
+; YOUR BASIC GRANULAR SYNTHESIS
+          instr     3
+
+idur      =         p3
+iamp      =         p4
+ifqc      =         cpspch(p5)
+igrtab    =         p6
+iwintab   =         p7
+ifrng     =         p8
+idens     =         p9
+ifade     =         p10
+igdur     =         p11
+
+kamp      linseg    0, ifade, 1, idur-2*ifade, 1, ifade, 0
+
+; AMP FQC  DENSE  AMPOFF PITCHOFF   GRDUR  GRTABLE   WINTABLE  MAXGRDUR
+aoutl     grain     p4, ifqc, idens, 100, ifqc*ifrng, igdur, igrtab, iwintab, 5
+aoutr     grain     p4, ifqc, idens, 100, ifqc*ifrng, igdur, igrtab, iwintab, 5
+
+          outs      (aoutl*kamp)/32768, (aoutr*kamp)/32768
+
+          endin
+</CsInstruments>
+<CsScore>
+; f1 0 65536 1 "hahaha.aif" 0 4 0
+f 2 0 1024 7 0 224 1 800 0
+f 3 0 8192 7 1 8192 -1
+f 4 0 1024 7 0 512 1 512 0
+f 5 0 1024 10 1 .3 .1 0 .2 .02 0 .1 .04
+f 6 0 1024 10 1 0 .5 0 .33 0 .25 0 .2 0 .167
+
+; a0 14 50
+
+;   Start Dur  Amp  Freq  GrTab WinTab FqcRng Dens Fade
+i 1 0.0   6.5  700  9.00  5     4      .210   200  1.8
+i 1 3.2   3.5  800  7.08  .     4      .042   100  0.8
+i 1 5.1   5.2  600  7.10  .     4      .032   100  0.9
+i 1 7.2   6.6  900  8.03  .     4      .021   150  1.6
+i 1 21.3  4.5  1000 9.00  .     4      .031   150  1.2
+i 1 26.5  13.5 1100 6.09  .     4      .121   150  1.5
+i 1 30.7  9.3  900  8.05  .     4      .014   150  2.5
+i 1 34.2  8.8  700  10.02 .     4      .14    150  1.6
+
+;   Start Dur  Amp  Freq  GrTab WinTab FqcRng Dens Fade
+i 1 8.0   6.7  700  8.02  6     4      .140   200  1.8
+i 1 10.2  5.5  800  9.08  .     4      .010   100  0.8
+i 1 12.1  5.2  600  7.11  .     4      .112   100  0.9
+i 1 15.2  6.6  900  8.02  .     4      .21    150  1.6
+i 1 22.3  8.5  1000 9.02  .     4      .031   150  1.2
+i 1 30.5  8.5  1100 10.01 .     4      .121   150  1.5
+i 1 31.7  12.3 900  8.05  .     4      .014   150  2.5
+i 1 36.2  3.8  700  9.02  .     4      .34    150  1.6
+</CsScore>
+</CsoundSynthesizer>
