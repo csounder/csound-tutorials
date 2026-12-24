@@ -1,0 +1,66 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; jou-phrase-14.csd: Phrase Loops 4: Tables and a Metronome
+; Jim Aiken. From The Csound Catalog: The Csound Journal. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+giSine    ftgen     0, 0, 4096, 10, 1
+giPitches ftgen     0, 0, 8, -2, 9.00, 9.00, 9.04, 9.04, 9.07, 9.07, 9.04, 8.00
+giStepLen ftgen     0, 0, 8, -2, 1, 1, 1, 1, 1, 1, 2, 4
+giDurations ftgen     0, 0, 8, -2, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1
+gkMetro   init      0
+
+; a metronome:
+          instr     1
+gkMetro   metro     p4
+          endin
+
+; a phrase player:
+          instr     2
+iseqlength =         p4
+kstepnum  init      0
+ksteplen  init      1
+kpitch    init      9.00
+kdur      init      0.5
+kwait     init      1
+          if (gkMetro == 1) then
+          if (kwait == 0) then
+kpitch    table     kstepnum, giPitches
+kdur      table     kstepnum, giDurations
+          event     "i", 11, 0, kdur, 0.25, kpitch
+ksteplen  table     kstepnum, giStepLen
+kwait     =         ksteplen - 1
+kstepnum  =         kstepnum + 1
+          if (kstepnum >= iseqlength) then
+kstepnum  =         0
+          endif
+          else
+kwait     =         kwait - 1
+          endif
+          endif
+          endin
+
+; a sine wave with a plucked envelope:
+          instr     11
+idur      =         p3
+iamp      =         p4
+ifrq      cps2pch   p5, 12
+kamp      linsegr   iamp, idur, 0.1, 0.5, 0
+asig      oscili    kamp, ifrq, giSine
+          outs      asig*2.4, asig*2.4
+          endin
+</CsInstruments>
+<CsScore>
+; run the metronome for 16 seconds
+i 1 0 16 2
+;   play the sequence:
+i 2 0    16  7
+</CsScore>
+</CsoundSynthesizer>
