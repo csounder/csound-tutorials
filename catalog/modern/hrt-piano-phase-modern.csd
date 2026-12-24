@@ -1,0 +1,100 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// hrt-piano-phase-modern.csd: An Electric Piano for Phase Music
+// Iain McCurdy. From The Csound Catalog: Dr.B's Models: Triggers, Toggles and Tools. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+// function tables
+Tab1@global:i = ftgen(1, 0, 65537, 10, 1)
+
+instr 1                        // gui
+  gndxatt@global:k init 0.002  // Index1_Attack
+  gndxdec@global:k init 5      // Index1_Decay, 0 to 15
+  gndxslev@global:k init 0     // Index1_Sustain, 0 to 1
+  gndxrel@global:k init 0.1    // Index1_Release, 0 to 15
+  gndxatt2@global:k init 0.002 // Index2_Attack, 0.001 to 8
+  gndxdec2@global:k init 5     // Index2_Decay
+  gndxslev2@global:k init 0    // Index2_Sustain
+  gndxrel2@global:k init 0.1   // Index2_Release
+  gampatt@global:k init 0.002  // Amp_Attack, 0.001 to 8
+  gampdec@global:k init 6      // Amp_Decay
+  gampslev@global:k init 0     // Amp_Sustain
+  gamprel@global:k init 0.1    // Amp_Release
+  gcutoff@global:k init 6000   // Filter_Cutoff
+  greson@global:k init 1       // Filter_Reso, 1 to 100
+  gpan@global:k init 0.5       // Pan, 0 to 1
+  gchorus@global:k init 0.333  // Chorus, 0 to 1
+  gvol@global:k init 1         // Volume
+  gmodratio@global:k init 1    // Mod_ratio1, 0.005 to 20
+  gmodratio2@global:k init 2   // Mod_ratio2, 0.005 to 20
+  gindex@global:k init 3       // Mod_index1, 0.005 to 20
+  gindex2@global:k init 2      // Mod_index2, 0.005 to 20
+endin
+
+instr 2                        // FM (PM)
+  cps:i = cpsmidinn(p4)
+  amp:i = 1 * p5 / 127
+
+  i1div2pi:i = 0.1592
+  panR:i = i(gpan)
+  panL:i = 1 - panR
+
+  vol:k = 0.61 * gvol
+  peakdev:k = amp * gindex * i1div2pi
+  peakdev2:k = amp * gindex2 * i1div2pi
+
+  // envelopes
+  ndxenv:k = madsr:k(i(gndxatt), i(gndxdec), i(gndxslev) + 0.0000001, i(gndxrel))
+  ndxenv2:k = madsr:k(i(gndxatt2), i(gndxdec2), i(gndxslev2) + 0.0000001, i(gndxrel2))
+  ampenv:k = madsr:k(i(gampatt), i(gampdec), i(gampslev) + 0.0000001, i(gamprel))
+
+  // stereo "chorus" enrichment using jitter
+  jitL:k = jitter(i(gchorus) * 3, 2, 5.3)
+  jitR:k = jitter(i(gchorus) * 3, 1.5, 5)
+
+  // modulators
+  Modulator:a = oscil:a(peakdev * ndxenv, cps * gmodratio, 1)
+  Modulator2:a = oscil:a(peakdev2 * ndxenv2, cps * gmodratio2, 1)
+  CarrierL:a = phasor:a(cps + jitL)
+  CarrierR:a = phasor:a(cps + jitR)
+  CarrierL = table:a(CarrierL + Modulator + Modulator2, 1, 1, 0, 1)
+  CarrierR = table:a(CarrierR + Modulator + Modulator2, 1, 1, 0, 1)
+  SigL:a = CarrierL * amp * ampenv
+  SigR:a = CarrierR * amp * ampenv
+
+  FilterL:a = bqrez(SigL, gcutoff, greson)
+  FilterR:a = bqrez(SigR, gcutoff, greson)
+  FilterL = balance(FilterL, SigL)
+  FilterR = balance(FilterR, SigR)
+  outs FilterL * vol * panL, FilterR * vol * panR
+endin
+
+instr 3                        // init
+
+endin
+</CsInstruments>
+<CsScore>
+i 1 0 14  // gui
+i 3 1 0  // init
+// a phrase for the keyboard: p4 = MIDI key, p5 = velocity
+i 2 0   0.66 48 100
+i 2 0.6 0.66 55 80
+i 2 1.2 0.66 60 90
+i 2 1.8 0.66 63 85
+i 2 2.4 0.66 67 95
+i 2 3   0.66 72 110
+i 2 3.6 0.66 70 90
+i 2 4.2 1.32 67 80
+i 2 5.4 3    48 85
+i 2 5.4 3    60 85
+i 2 5.4 3    63 85
+i 2 5.4 3    67 85
+</CsScore>
+</CsoundSynthesizer>

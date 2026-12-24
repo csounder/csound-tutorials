@@ -66,7 +66,6 @@ endin
 
 schedule("modulation", 0, -1)
 schedule("player", 0, 0.1, 0)
-event_i("e", 0, 0.1 * 12)
 </CsInstruments>
 <CsScore>
 i 1999 0 36  // stops after 36 seconds
