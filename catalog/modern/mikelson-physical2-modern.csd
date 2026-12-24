@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // mikelson-physical2-modern.csd: Whistle from a Mouth without Teeth
-// Author not named. From The Csound Catalog: Mikelson Collection. Modern (Csound 7) style.
+// Hans Mikelson. From The Csound Catalog: Mikelson Collection. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

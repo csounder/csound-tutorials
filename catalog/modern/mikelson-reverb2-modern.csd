@@ -1,0 +1,189 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// mikelson-reverb2-modern.csd: Drums and the Reverb Opcode
+// Hans Mikelson. From The Csound Catalog: Mikelson Collection. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+// function tables
+Tab1@global:i = ftgen(1, 0, 16384, 10, 1)  // SINE
+
+// 1. noise click
+// 2. disk input
+
+zakinit 30, 30
+
+// noise click for testing the decay curve of the reverb.
+instr 1
+
+  dur:i = p3
+  iamp:i = p4
+  ioutch:i = p5
+  fco:i = p6
+
+  kamp:k = linseg:k(0, 0.002, iamp, 0.002, 0, dur - 0.004, 0)
+  aout:a = rand:a(kamp)
+
+  filt:a = butterlp(aout, fco)
+  zaw filt, ioutch
+  outs aout, aout
+
+endin
+
+// disk input
+instr 2
+
+  amp:i = p4
+  rate:i = p5
+  sndin:i = p6
+  ioutch:i = p7
+
+  ain:a = diskin:a("dl_break1.aif", rate)
+  zaw ain * amp, ioutch
+  outs ain * amp, ain * amp
+
+endin
+
+// reverb
+instr 10
+
+  dur:i = p3
+  revtime:i = p4
+  igain:i = p5
+  iinch:i = p6
+  ioutch:i = p7
+
+  ain:a = zar(iinch)             // read the channel
+  aout:a = reverb(ain, revtime)  // delay for time
+  outs aout, -aout
+
+endin
+</CsInstruments>
+<CsScore>
+// 1. NOISE CLICK
+// 2. DISK INPUT
+// 3. BAND-LIMITED IMPULSE
+// 8. SIMPLE SUM
+// 9. FEEDBACK FILTER
+// 10. DELAY
+// 11. SIMPLE ALL-PASS FILTER
+// 12. NESTED ALL-PASS FILTER
+// 13. DOUBLE NESTED ALL-PASS FILTER
+// 15. OUTPUT
+
+// NO REVERB
+//  STA DUR AMP PITCH SOUNDIN OUTCH FCO
+i 2 0.0 4.0 .8  1     11      1     10000
+
+// SMALL ROOM
+//    sta   dur       amp       pitch          outch
+// i1 4.5  .01        30000     1
+
+//  STA DUR AMP PITCH SOUNDIN OUTCH FCO
+i 2 4.5 4.0 0.5 1     11      1     6000
+
+//  STA DUR FCO  GAIN INCH1 INCH2 OUTCH
+i 9 4.5 4.5 1600 .5   1     5     2
+
+//   STA DUR TIME GAIN INCH OUTCH
+i 10 4.5 4.5 24   1.0  2    3
+
+//   STA DUR TIME1 GAIN1 TIME2 GAIN2 TIME3 GAIN3 INCH OUTCH
+i 13 4.5 4.5 35    .15   22    .25   8.3   .30   3    4
+
+//   STA DUR GAIN INCH
+i 15 4.5 4.5 .6   4
+
+//   STA DUR TIME1 GAIN1 TIME2 GAIN2 INCH OUTCH
+i 12 4.5 4.5 66    .08   30    .3    4    5
+
+//   STA DUR GAIN INCH
+i 15 4.5 4.5 .6   5
+
+// MEDIUM ROOM
+//  STA DUR AMP PITCH SOUNDIN OUTCH FCO
+i 2 9.0 4.0 0.5 1     11      1     6000
+
+//  STA DUR FCO  GAIN INCH1 INCH2 OUTCH
+i 9 9.0 4.5 1000 .4   1     10    2
+
+//   STA DUR TIME1 GAIN1 TIME2 GAIN2 TIME3 GAIN3 INCH OUTCH
+i 13 9.0 4.5 35    .25   8.3   .35   22    .45   2    3
+
+//   STA DUR GAIN INCH
+i 15 9.0 4.5 .5   3
+
+//   STA DUR TIME GAIN INCH OUTCH
+i 10 9.0 4.5 5    1.0  3    4
+
+//   STA DUR TIME1 GAIN1 INCH OUTCH
+i 11 9.0 4.5 30    .45   4    5
+
+//   STA DUR TIME GAIN INCH OUTCH
+i 10 9.0 4.5 67   1.0  5    6
+
+//   STA DUR GAIN INCH
+i 15 9.0 4.5 .5   6
+
+//   STA DUR TIME GAIN INCH OUTCH
+i 10 9.0 4.5 15   .4   6    7
+
+//  STA DUR INCH1 INCH2 OUTCH
+i 8 9.0 4.5 1.2   7     8
+
+//   STA DUR TIME1 GAIN1 TIME2 GAIN2 INCH OUTCH
+i 12 9.0 4.5 39    .25   9.8   .35   8    9
+
+//   STA DUR GAIN INCH
+i 15 9.0 4.5 .5   9
+
+//   STA DUR TIME GAIN INCH OUTCH
+i 10 9.0 4.5 108  1.0  9    10
+
+// LARGE ROOM
+//  STA  DUR AMP PITCH SOUNDIN OUTCH FCO
+i 2 13.5 4.0 0.5 1     11      1     4000
+
+//  STA  DUR FCO  GAIN INCH1 INCH2 OUTCH
+i 9 13.5 5.0 1000 .5   1     10    2
+
+//   STA  DUR TIME1 GAIN1 INCH OUTCH
+i 11 13.5 5.0 8     .3    2    3
+
+//   STA  DUR TIME1 GAIN1 INCH OUTCH
+i 11 13.5 5.0 12    .3    3    4
+
+//   STA  DUR TIME GAIN INCH OUTCH
+i 10 13.5 5.0 4    1.0  4    5
+
+//   STA  DUR GAIN INCH
+i 15 13.5 5.0 1.5  5
+
+//   STA  DUR TIME GAIN INCH OUTCH
+i 10 13.5 5.0 17   1.0  5    6
+
+//   STA  DUR TIME1 GAIN1 TIME2 GAIN2 INCH OUTCH
+i 12 13.5 5.0 87    .5    62    .25   6    7
+
+//   STA  DUR TIME GAIN INCH OUTCH
+i 10 13.5 5.0 31   1.0  7    8
+
+//   STA  DUR GAIN INCH
+i 15 13.5 5.0 .8   8
+
+//   STA  DUR TIME GAIN INCH OUTCH
+i 10 13.5 5.0 3    1.0  8    9
+
+//   STA  DUR TIME1 GAIN1 TIME2 GAIN2 TIME3 GAIN3 INCH OUTCH
+i 13 13.5 5.0 120   .5    76    .25   30    .25   9    10
+
+//   STA  DUR GAIN INCH
+i 15 13.5 5.0 .8   10
+</CsScore>
+</CsoundSynthesizer>

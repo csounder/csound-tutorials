@@ -1,0 +1,145 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; mikelson-franken.csd: Frankenstein's Blender
+; Hans Mikelson. From The Csound Catalog: Mikelson Collection. Classic style.
+
+sr        =         44100
+ksmps     =         10
+nchnls    =         2
+0dbfs     =         1
+
+          zakinit   50, 50
+
+; FRANKENSTEIN'S BLENDER
+          instr     10
+
+idur      =         p3
+isndin    =         p4
+ilptim    =         p5
+ioffst    =         p6
+
+klptim    oscili    1, 1/idur, ilptim
+koffs     rand      ioffst
+kdclick   linseg    0, .002, 1, idur-.004, 1, .002, 0
+
+loop1:
+
+iloop     =         rnd(i(klptim))
+
+kamp      linseg    0, iloop/2, 1, iloop/2, 0
+
+a1        diskin    "hamlet.aif", 1, i(koffs)+ioffst+.01
+
+a2        =         a1
+aout1     =         a1*kamp
+aout2     =         a2*kamp
+
+; WHEN THE TIME RUNS OUT REINITIALIZE
+          timout    0, iloop, cont1
+          reinit    loop1
+cont1:
+          outs      aout1*kdclick, aout2*kdclick
+
+          endin
+
+; FRANKENSTEIN'S BLENDER STEREO
+          instr     11
+
+idur      =         p3
+isndin    =         p4
+ilptimtab =         p5
+ioffst    =         p6
+ichan     =         p7
+azero     init      0
+icount    init      0
+icntp1    init      1
+
+koffs     rand      ioffst
+kdclick   linseg    0, .002, 1, idur-.004, 1, .002, 0
+icount    =         frac((icount+1)/256)*256
+icntp1    =         frac((icntp1+1)/256)*256
+
+loop1:
+; iloop    =         i(rnd(klptim))
+ilptim1   table     icount, ilptimtab
+ilptim    =         (ilptim1+1)/2
+ilptmp11  table     icntp1, ilptimtab
+ilptmp1   =         (ilptmp11+1)/2
+iloop     =         ilptim
+kamp      linseg    0, .01, 1, iloop-.02, 1, .01, 0
+
+a1        diskin    "hamlet.aif", 1, i(koffs)+ioffst+.01
+
+a2        =         a1
+a1        =         (ichan=0 ? a1 : azero)
+a2        =         (ichan=1 ? a2 : azero)
+aout1     =         a1*kamp
+aout2     =         a2*kamp
+
+; WHEN THE TIME RUNS OUT REINITIALIZE
+          timout    0, ilptmp1, cont1
+          reinit    loop1
+cont1:
+
+          outs      aout1*kdclick, aout2*kdclick
+
+          endin
+
+; SAMPLER EFFECTS
+          instr     7
+
+idur      =         p3
+iamp      =         p4
+ifqc      =         p5
+irattab   =         p6
+iratrat   =         p7
+ipantab   =         p8
+imixtab   =         p9
+ilptab    =         p10
+isndin    =         p11
+
+kpan      oscil     1, 1/idur, ipantab                          ; Panning
+kmix      oscil     1, 1/idur, imixtab                          ; Fading
+kloop     oscil     1, 1/idur, ilptab                           ; Looping
+
+loop1:
+kprate    oscil     1, iratrat/kloop, irattab                   ; Pulse Rate
+kamp      linseg    0, .01, 1, i(kloop)-.02, 1, .01, 0
+
+; Amp     Fqc
+; a1, a2   diskin      isndin, ifqc
+a1        soundin   "hamlet.aif"
+a2        =         a1
+aout      =         (a1+a2)/2*kamp
+
+; WHEN THE TIME RUNS OUT REINITIALIZE
+          timout    0, i(kloop), cont1
+          reinit    loop1
+cont1:
+
+          outs      aout*sqrt(kpan)*kmix, aout*sqrt(1-kpan)*kmix ; Output pan & fade
+
+          endin
+</CsInstruments>
+<CsScore>
+f 1 0 8192 10 1
+
+f 10 0 1024 -5 .6 256 .01 0 .6 128 .6 128 .025 256 .3 256 .4
+f 11 0 1024 -5 .6 1024 .6
+
+;    Sta Dur SoundFile    LoopTime OffSet Channel
+i 11 0   8   "hamlet.aif" 11       9      0
+i 11 0   8   "hamlet.aif" 10       9      1
+; I11  0    24   5          10        100     1
+; I11  8    24   4          10        100     1
+; I11  8    24   5          10        100     0
+
+; I11  4    4    4          10        1       0
+; I11  12   4    5          10        100     1
+; I11  16   4    4          10        100     1
+; I11  20   4    5          10        100     0
+</CsScore>
+</CsoundSynthesizer>
