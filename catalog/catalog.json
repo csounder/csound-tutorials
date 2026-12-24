@@ -98729,7 +98729,10 @@
     "pinkish"
    ],
    "parameters": [],
-   "soundfiles": [],
+   "soundfiles": [
+    "hrtf-44100-left.dat",
+    "hrtf-44100-right.dat"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/floss-05b03",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/floss-05b03.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/floss-05b03.csd",
