@@ -1,0 +1,207 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; sumy-pulsationthreshold.csd: The Tone Behind the Noise
+; Sumy. From The Csound Catalog: Psychoacoustics: Rossing. Classic style.
+
+sr        =         44100
+ksmps     =         10
+nchnls    =         2
+0dbfs     =         1
+
+; PULSATION THRESHOLD
+
+; PERCEPTION IS AN INTERPRETIVE PROCESS. OCACASIONALLY, SUCH INTERPRETIVE PROCESSES CAN BE FOOLED.
+; THIS CAN BE DEMONSTRATED AUDITORILY BY ALTERNATING A SINUSOIDAL SIGNAL WITH BURSTS OF NOISE. WHE
+; THER THE SIGNAL IS PERCEIVED AS PULSATING OR CONTINUOS DEPENDS UPON THE RELATIVE INTENSITIES OF
+; THE SIGNAL AND NOISE.
+; IN THIS DEMONSTRATION, 125MS BURSTS OF A 2000HZ TONE ALTERNATE WITH 125MS BURSTS OF NOISE. THE
+; NOISE LEVEL REMAINS CONSTANT, WHILE THE TONE LEVEL DECREASES IN 15 STEPS OF -1DB AFTER EACH 4
+; TONES.
+
+; HEADER
+
+          instr     1
+
+iamp      =         ampdb(p4)
+
+k1        linen     iamp, .02, p3, .02
+a1        oscili    k1, 2000, 1
+          outall    a1/7620
+          endin
+
+          instr     2
+
+iamp      =         ampdb(p4)
+ifc       =         p5
+
+k1        linen     iamp, .02, p3, .02
+anoise    randi     k1, .25 * ifc  ; NOISE WITH A BANDWIDTH FROM 1500HZ - 2500HZ
+a1        oscil     anoise, ifc, 1
+          outall    a1/7620
+          endin
+</CsInstruments>
+<CsScore>
+f 1 0 512 10 1
+
+; PULSATION THRESHOLD SC
+
+;    p1      p2      p3      p4       p5
+; inst strt  dur  iamp ifc
+i 2    0.250 .125 76   2000
+i 1    0.375 .125 76
+i 2    0.500 .125 76   2000
+i 1    0.625 .125 76
+i 2    0.750 .125 76   2000
+i 1    0.875 .125 76
+i 2    1.000 .125 76   2000
+i 1    1.125 .125 76
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 75
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 75
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 75
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 75
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 74
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 74
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 74
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 74
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 73
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 73
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 73
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 73
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 72
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 72
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 72
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 72
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 71
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 71
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 71
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 71
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 70
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 70
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 70
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 70
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 69
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 69
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 69
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 69
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 68
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 68
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 68
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 68
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 67
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 67
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 67
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 67
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 66
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 66
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 66
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 66
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 65
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 65
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 65
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 65
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 64
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 64
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 64
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 64
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 63
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 63
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 63
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 63
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 62
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 62
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 62
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 62
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 61
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 61
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 61
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 61
+s
+i 2 0.250 .125 76 2000
+i 1 0.375 .125 60
+i 2 0.500 .125 76 2000
+i 1 0.625 .125 60
+i 2 0.750 .125 76 2000
+i 1 0.875 .125 60
+i 2 1.000 .125 76 2000
+i 1 1.125 .125 60
+e
+</CsScore>
+</CsoundSynthesizer>

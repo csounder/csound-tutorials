@@ -3,7 +3,7 @@
 -odac
 </CsOptions>
 <CsInstruments>
-// mikelson-fscore-modern.csd: Tones from a Fractal Score
+// mikelson-fscore-modern.csd: Ten Notes a Second
 // Hans Mikelson. From The Csound Catalog: Mikelson Collection. Modern (Csound 7) style.
 
 sr = 44100

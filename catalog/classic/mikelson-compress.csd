@@ -3,7 +3,7 @@
 -odac
 </CsOptions>
 <CsInstruments>
-; mikelson-compress.csd: Compressor from a Table
+; mikelson-compress.csd: Plucks Multiplied with Themselves
 ; Hans Mikelson. From The Csound Catalog: Mikelson Collection. Classic style.
 
 sr        =         44100

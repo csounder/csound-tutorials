@@ -3,7 +3,7 @@
 -odac
 </CsOptions>
 <CsInstruments>
-; mikelson-fscore.csd: Tones from a Fractal Score
+; mikelson-fscore.csd: Ten Notes a Second
 ; Hans Mikelson. From The Csound Catalog: Mikelson Collection. Classic style.
 
 sr        =         44100
