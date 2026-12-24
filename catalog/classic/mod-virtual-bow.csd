@@ -17,9 +17,9 @@ gareverb  init      0
 
           instr     1
 
-gkbowscale init      63.5                               ; controller 18, 0 to 127
-gkbow1    init      63.5                                ; controller 16, 0 to 127
-gkbows1   init      63.5                                ; controller 16, 0 to 127
+gkbowscale =         63.5                               ; controller 18, 0 to 127
+gkbow1    =         63.5                                ; controller 16, 0 to 127
+gkbows1   =         63.5                                ; controller 16, 0 to 127
 gkbows1   port      gkbows1, 0.05
 gkbow1    =         gkbow1 - gkbows1
 gkbow1    =         abs(gkbow1)*30

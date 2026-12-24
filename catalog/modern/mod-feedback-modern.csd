@@ -31,11 +31,11 @@ instr 91
   ain:a = diskin2:a("fox.wav", 1, 0, 1)                   // the live input
 
   Wet:k init 0.25                                         // aDryWet, 0 to 1
-  RefLevel:k init -9                                      // RefLevel, -96 to 0
+  RefLevel:k = -9                                         // RefLevel, -96 to 0
   RefLevel = ampdbfs(RefLevel) * 0.66
   LevelRate:k = 2                                         // how fast can the level adjustments happen
   MaxLevelFact:k init 12                                  // MaxFact, 1 to 20
-  LowThreshold:k init -50                                 // LowThresh, -96 to 0
+  LowThreshold:k = -50                                    // LowThresh, -96 to 0
   LowThreshold = ampdbfs(LowThreshold)
 
   rmsOut:k init 1
@@ -199,7 +199,7 @@ instr 97
   kvol = tonek(ampdbfs(kvol), 10)
   avol:a = interp(kvol)
   avol = butterlp(avol, 20)
-  outch 1, a1 * avol, 2, a1 * avol
+  outs (a1 * avol) * 0.22, (a1 * avol) * 0.22
 endin
 </CsInstruments>
 <CsScore>

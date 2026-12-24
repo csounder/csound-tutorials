@@ -20,9 +20,9 @@ greverb@global:a init 0
 
 instr 1
 
-  gbowscale@global:k init 63.5                     // controller 18, 0 to 127
-  gbow1@global:k init 63.5                         // controller 16, 0 to 127
-  gbows1@global:k init 63.5                        // controller 16, 0 to 127
+  gbowscale@global:k = 63.5                        // controller 18, 0 to 127
+  gbow1@global:k = 63.5                            // controller 16, 0 to 127
+  gbows1@global:k = 63.5                           // controller 16, 0 to 127
   gbows1 = port(gbows1, 0.05)
   gbow1 = gbow1 - gbows1
   gbow1 = abs(gbow1) * 30

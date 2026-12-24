@@ -35,24 +35,27 @@ gji_12@global:i = ftgen(2, 0, 32, -2, 12, 2, 256, 60, 1, 16 / 15, 9 / 8, 6 / 5, 
 maxalloc 1, 6
 
 turnon 20
+instr 1999          // the end
+  event_i "e", 0, 11
+endin
 
 instr 1
-  vol:k init 0.737795  // controller 7, .1 to 1
+  vol:k = 0.737795  // controller 7, .1 to 1
   vol = port(vol, 0.1)
 
-  flt:k init 3         // controller 9, 1 to 5
+  flt:k = 3         // controller 9, 1 to 5
   flt = port(flt, 0.06)
 
-  kpan:k init 0.496063 // controller 10, 1 to 0
+  kpan:k = 0.496063 // controller 10, 1 to 0
   kpan = port(kpan, 0.1)
 
   frq:i = cpstuni(p4, gji_12)
   amp:i = 2000 * p5 / 127
 
-  ivibr:i = 4          // Vibrato rate
-  vibd:i = 10          // Vibrato depth
-  rate:i = 0.5         // Random vowel rate
-  det:i = 0.5          // Detune
+  ivibr:i = 4       // Vibrato rate
+  vibd:i = 10       // Vibrato depth
+  rate:i = 0.5      // Random vowel rate
+  det:i = 0.5       // Detune
   leng:i = 10
 
   gate:k = madsr:k(0.02, 0.2, 0.9, 0.2)
@@ -89,7 +92,7 @@ instr 1
   aR:a = sig * sqrt(1 - kpan)
   ga1 = ga1 + aL * 0.53
   ga2 = ga2 + aR * 0.53
-  outs aL / 1092, aR / 1092
+  outs aL / 16384, aR / 16384
 endin
 
 instr 20
@@ -99,12 +102,14 @@ instr 20
   aL:a, aR:a reverbsc Lin, Rin, 0.850, 12000, sr, 0.5, 1
   aL = clip(aL, 1, 30000)
   aR = clip(aR, 1, 30000)
-  outs aL / 1092, aR / 1092
+  outs aL / 16384, aR / 16384
   ga1 = 0
   ga2 = 0
 endin
 </CsInstruments>
 <CsScore>
+i 1999 0 11  // stops after 11 seconds
+
 // a phrase for the keyboard: p4 = MIDI key, p5 = velocity
 i 1 0   0.66 48 100
 i 1 0.6 0.66 55 80
@@ -118,6 +123,5 @@ i 1 5.4 3    48 85
 i 1 5.4 3    60 85
 i 1 5.4 3    63 85
 i 1 5.4 3    67 85
-e
 </CsScore>
 </CsoundSynthesizer>

@@ -1,0 +1,58 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; fxm-buffer-spectrum.csd: Play a Spectrum from Memory
+; Joachim Heintz. From The Csound Catalog: Dr.B's Models: Effects and Space. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+; Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·
+
+; Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·Ã·
+
+          opcode    FileToPvsBuf, iik, Siiii
+
+; [writes an audio file at the first k-cycle to a fft-buffer (via pvsbuffer)]
+Sfile, ifftsize, ioverlap, iwinsize, iwinshape xin
+ktimek    timeinstk
+
+          if ktimek == 1 then
+ilen      filelen   Sfile
+kcycles   =         ilen * kr    ; number of k-cycles to write the fft-buffer
+kcount    init      0
+
+loop:
+ain       soundin   Sfile
+fftin     pvsanal   ain, ifftsize, ioverlap, iwinsize, iwinshape
+ibuf, ktim pvsbuffer fftin, ilen + (ifftsize / sr)
+          loop_lt   kcount, 1, kcycles, loop
+          xout      ibuf, ilen, ktim
+
+          endif
+
+          endop
+
+          instr     1
+
+ifftsize  =         1024
+ioverlap  =         ifftsize / 4
+iwinsize  =         ifftsize
+iwinshape =         1            ; von-Hann window
+ibuffer, ilen, k0 FileToPvsBuf "fox.wav", ifftsize, ioverlap, iwinsize, iwinshape
+ktmpnt    linseg    ilen, p3, 0  ; reads the buffer backwards in p3 seconds
+fread     pvsbufread ktmpnt, ibuffer
+aout      pvsynth   fread
+          outall    aout
+
+          endin
+</CsInstruments>
+<CsScore>
+i 1 0 5
+e
+</CsScore>
+</CsoundSynthesizer>

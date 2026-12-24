@@ -31,11 +31,11 @@ gifnaMorf ftgen     0, 0, 4, -2, gifnaMod2, gifnaMod1, gifnaMod2, gifnaMod1
 ain       diskin2   "fox.wav", 1, 0, 1                         ; the live input
 
 kWet      init      0.25                                       ; aDryWet, 0 to 1
-kRefLevel init      -9                                         ; RefLevel, -96 to 0
+kRefLevel =         -9                                         ; RefLevel, -96 to 0
 kRefLevel =         ampdbfs(kRefLevel)*0.66
 kLevelRate =         2                                         ; how fast can the level adjustments happen
 kMaxLevelFact init      12                                     ; MaxFact, 1 to 20
-kLowThreshold init      -50                                    ; LowThresh, -96 to 0
+kLowThreshold =         -50                                    ; LowThresh, -96 to 0
 kLowThreshold =         ampdbfs(kLowThreshold)
 
 krmsOut   init      1
@@ -199,7 +199,7 @@ kvol      init      -5                                         ; Master, -10 to 
 kvol      tonek     ampdbfs(kvol), 10
 avol      interp    kvol
 avol      butterlp  avol, 20
-          outch     1, a1*avol, 2, a1*avol
+          outs      (a1*avol)*.22, (a1*avol)*.22
           endin
 </CsInstruments>
 <CsScore>

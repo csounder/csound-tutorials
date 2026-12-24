@@ -21,15 +21,18 @@ giji_12   ftgen     2, 0, 32, -2, 12, 2, 256, 60, 1, 16/15, 9/8, 6/5, 5/4, 4/3, 
           maxalloc  1, 6
 
           turnon    20
+          instr     1999      ; the end
+          event_i   "e", 0, 11
+          endin
 
           instr     1
-kvol      init      0.737795  ; controller 7, .1 to 1
+kvol      =         0.737795  ; controller 7, .1 to 1
 kvol      port      kvol, .1
 
-kflt      init      3         ; controller 9, 1 to 5
+kflt      =         3         ; controller 9, 1 to 5
 kflt      port      kflt, .06
 
-kpan      init      0.496063  ; controller 10, 1 to 0
+kpan      =         0.496063  ; controller 10, 1 to 0
 kpan      port      kpan, .1
 
 ifrq      cpstuni   p4, giji_12
@@ -75,7 +78,7 @@ aL        =         asig*sqrt(kpan)
 aR        =         asig*sqrt(1-kpan)
 ga1       =         ga1 + aL*.53
 ga2       =         ga2 + aR*.53
-          outs      aL/1092, aR/1092
+          outs      aL/16384, aR/16384
           endin
 
           instr     20
@@ -85,12 +88,13 @@ aRin      buthp     ga2, 111
 aL, aR    reverbsc  aLin, aRin, 0.850, 12000, sr, 0.5, 1
 aL        clip      aL, 1, 30000
 aR        clip      aR, 1, 30000
-          outs      aL/1092, aR/1092
+          outs      aL/16384, aR/16384
 ga1       =         0
 ga2       =         0
           endin
 </CsInstruments>
 <CsScore>
+i 1999 0 11  ; stops after 11 seconds
 f 1 0 4096 10 1  ; Sine
 f 32 0 1024 19 .5 .5 270 .5  ; Rising sigmoid
 f 11 0 1024 -7 600 256 400 256 250 256 400 256 350
@@ -117,6 +121,5 @@ i 1 5.4 3    48 85
 i 1 5.4 3    60 85
 i 1 5.4 3    63 85
 i 1 5.4 3    67 85
-e
 </CsScore>
 </CsoundSynthesizer>

@@ -1,0 +1,83 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// fxm-comb-mccurdy-modern.csd: A Comb You Can Sweep
+// Iain McCurdy. From The Csound Catalog: Dr.B's Models: Effects and Space. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+gExp1@global:i = ftgen(0, 0, 129, -25, 0, 0.0001, 128, 0.1) // table for exp slider
+gExp2@global:i = ftgen(0, 0, 129, -25, 0, 0.0001, 128, 10.0) // table for exp slider
+
+opcode FilePlay2, aa, Skoo                // Credit to Joachim Heintz
+  // gives stereo output regardless your soundfile is mono or stereo
+  Sfil:S, kspeed:k, iskip:i, iloop:i xin
+  chn:i = filenchnls(Sfil)
+  if chn == 1 then
+  aL:a = diskin2:a(Sfil, kspeed, iskip, iloop)
+  aR:a = aL
+  else
+  aL, aR diskin2 Sfil, kspeed, iskip, iloop
+  endif
+  xout aL, aR
+endop
+
+instr 10                                  // gui
+  trig:k = metro(10)
+  if (trig == 1) then
+  gingain@global:k init 0.04              // LiveGain, 0 to 1
+  lpt:k init 0.45                         // LoopTime, 0 to 1
+  glpt@global:k = tablei:k(lpt, gExp1, 1)
+
+  rvt:k init 0.66                         // RvbTime, 0 to 1
+  grvt@global:k = tablei:k(rvt, gExp2, 1)
+
+  gamp@global:k init 0.7                  // Amplitude, 0 to 1
+  ginput@global:k init 0                  // Input
+  endif
+endin
+
+instr 1                                   // plays file and outputs global variables
+
+  if ginput == 0 then                     // if file input is selected...
+  Sfile:S = "Seashore.wav"                // _Browse1
+  gsigL@global:a, gsigR@global:a FilePlay2 Sfile, 1, 0, 1 // generate 2 audio signals from a sound file (note the use of global variables)
+  else                                    // otherwise
+  sigL:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
+  sigR:a = sigL
+  gsigL = sigL * gingain                  // SCALE USING 'Input Gain' SLIDER
+  gsigR = sigR * gingain                  // SCALE USING 'Input Gain' SLIDER
+  endif                                   // end of conditional branching
+endin
+
+instr 2                                   // reverb - always on
+  kSwitch:k = changed(glpt)               // GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)
+  if kSwitch=1 then                       // IF kSwitch=1 THEN
+  reinit UPDATE                           // begin a reinitialization pass from label 'update'
+  endif                                   // end of conditional branching
+UPDATE:                                   // a label
+  // output opcode | input | reverb_time | loop_time_(delay_time)
+  resL:a = comb(gsigL, grvt, i(glpt))
+  resR:a = comb(gsigR, grvt, i(glpt))
+  rireturn                                // return to performance time passes
+  outs (resL * gamp) * 0.56, (resR * gamp) * 0.56 // SEND comb OUTPUT TO THE AUDIO OUTPUTS AND SCALE USING THE GUI SLIDER VARIABLE gkamp
+  clear gsigL, gsigR                      // clear global audio variables
+endin
+
+instr 11                                  // init
+
+endin
+</CsInstruments>
+<CsScore>
+// INSTR | START | DURATION
+i 10 0.0 30  // GUI
+i 2  0.5 30  // REVERB INSTRUMENT PLAYS FOR 1 HOUR (AND KEEPS PERFORMANCE GOING)
+i 11 0.0 0.1  // INIT
+i 1  0   12
+</CsScore>
+</CsoundSynthesizer>
