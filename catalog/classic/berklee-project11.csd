@@ -23,7 +23,7 @@ k5        expseg    p80, p81, p82, p83, p84, p85, p86, p87, p88, p89, p90 ; vib 
 k6        oscil     k4, k5, 1                                   ; vib oscillator
 kscale    =         k2 * .066
 a1        oscili    kscale, k1 + k6, 1                          ; oscillator
-          outs      a1 * k3, a1 * (1 - k3)                      ; output
+          outs      (a1 * k3)/10240, (a1 * (1 - k3))/10240      ; output
           endin
 </CsInstruments>
 <CsScore>
@@ -31,7 +31,7 @@ a1        oscili    kscale, k1 + k6, 1                          ; oscillator
 f 1 0 1024 10 1  ; USE GEN10 TO COMPUTE A SINE WAVE
 ;     p1        p2        p3        p4        p5        p6        p7        p8        p9        p10       p11       p12       p13       p14       p15       p16       p17       p18       p19       p20       p21       p22       p23       p24       p25       p26       p27       p28       p29       p30       p31       p32       p33       p34       p35       p36       p37       p38       p39       p40       p41       p42       p43       p44       p45       p46       p47       p48       p49       p50       p51       p52       p53       p54       p55       p56       p57       p58       p59       p60       p61       p62       p63       p64       p65       p66       p67       p68       p69       p70       p71       p72       p73       p74       p75       p76       p77       p78       p79       p80       p81       p82       p83       p84       p85       p86       p87       p88       p89       p90       p91       p92       p93       p94       p95       p96       p97       p98
 ; instr start dur freq1 time1 freq2 time2 freq3 time3 freq4 time4 freq5 time5 freq6 time6 freq7 time7 freq8 time8 freq9 time9 freq10 amp1 time1 amp2 time2 amp3 time3 amp4 time4 amp5 time5 amp6 time6 amp7 time7 amp8 time8 amp9 time9 amp10 pan1 time1 pan2 time2 pan3 time3 pan4 time4 pan5 time5 pan6 time6 pan7 time7 pan8 time8 pan9 time9 pan10 vamp1 vtime1 vamp2 vtime2 vamp3 vtime3 vamp4 vtime4 vamp5 vtime5 vamp6 vtime6 vamp7 vtime7 vamp8 vtime8 vamp9 vtime9 vamp10 vrate1 vtime1 vrate2 vtime2 vrate3 vtime3 vrate4 vtime4 vrate5 vtime5 vrate6 vtime6 vrate7 vtime7 vrate8 vtime8 vrate9 vtime9 vrate10
-i 1 0 255 440 27 500 48 600 36 800 7.5 1200 18 1200 7.5 800 36 600 48 500 27 440 0 15 .781 225 .781
+i 1 0 255 440 27 500 48 600 36 800 7.5 1200 18 1200 7.5 800 36 600 48 500 27 440 0 15 8000 225 8000
     15 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 27 0 48 1 34.5 0 9.75 0 16.5 0 9.75 0 34.5 1 48 0 27 .5 0 30 0
     45 15 36 56 9 165 15 165 9 56 36 15 45 0 30 0 6 75 6 40.5 30 24 30 40.5 6 75 6 0 0 0 0 0 6 25 6
 i 1 . . . . . . . 34.5 550 9 775 . 775 9 550 34.5 . . . . . . . . . . . 0 0 0 0 0 0 0 0 0 0 0 0 0 .
@@ -40,9 +40,9 @@ i 1 . . . . . . . 34.5 550 9 775 . 775 9 550 34.5 . . . . . . . . . . . 0 0 0 0 
 i 1 . . . . . . . 33 700 10.5 550 . 550 10.5 700 33 . . . . . . . . . . . 0 0 0 0 0 0 0 0 0 0 0 0 0
     . . . . . 30 . 14.25 .14 . .14 14.25 . 30 . . . . . . . . . . 31.5 44 13.5 147 . 147 13.5 44
     31.5 . . . . . . . . 42 20 21 20 42 . . . 0 0 0 0 0 . . .
-i 1 . . . 30 . 45 500 30 450 12 650 21 650 12 450 30 500 45 . 30 . . . .977 . .977 . 0 0 0 0 0 0 0 0
-    0 0 0 0 0 . 28.5 . 46.5 . 25.5 .25 18.75 .21 . .21 18.75 .25 25.5 . 46.5 . 28.5 . . . . . 13 21
-    16 24 135 . 135 24 16 21 13 . . . . . . . 42.75 15 19.5 15 42.75 . . . 0 0 0 0 0 . . .
+i 1 . . . 30 . 45 500 30 450 12 650 21 650 12 450 30 500 45 . 30 . . . 10000 . 10000 . 0 0 0 0 0 0 0
+    0 0 0 0 0 0 . 28.5 . 46.5 . 25.5 .25 18.75 .21 . .21 18.75 .25 25.5 . 46.5 . 28.5 . . . . . 13
+    21 16 24 135 . 135 24 16 21 13 . . . . . . . 42.75 15 19.5 15 42.75 . . . 0 0 0 0 0 . . .
 i 1 . . . . . . . 27 700 15 900 . 900 15 450 27 . . . . . . . . . . . 0 0 0 0 0 0 0 0 0 0 0 0 0 . .
     . . . 27.75 . 16.5 .28 . .28 16.5 . 27.75 . . . . . . . . . . 16.5 4 28.5 126 . 126 28.5 4 16.5
     . . . . . . . . 43.5 12 18 12 43.5 . . . 0 0 0 0 0 . . .

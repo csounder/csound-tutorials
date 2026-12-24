@@ -68,4 +68,4 @@ Repairs in anyfix.py. E-mail addresses, phone numbers and mail headers are remov
 
 ## Catalog 3.0 (from 24 December 2026)
 `/tmp/sim.json` lists every file of Catalog 3.0 with its nearest relative (4-token overlap of the orchestra; .85 and more counts as the same). `b3/inv30.py KEY PREFIX` runs the new ones, `b3/prep.py KEY` writes `orig/` (macros written out, repairs in `b3/fix30.py`, notes in `b3/fixnotes.json`, short names in `b3/alias.json`), `b3/run.sh ids` verifies and renders in the browser, `b3/panels.sh ids` tests the panels (silent ones go to `b3/nolive.json`). Files written for 0dbfs = 1 are in `b3/unit.json`: only the output level changes. User-defined opcodes are converted to the new style of Csound 7. Listening paths: `b3/paths.json`. `b3/landing.py` writes `library/index.html` and counts everything itself. Logos: `brand/`, and inside `donate.js` for all other pages and web apps.
-Groups: mathews (8), hist (6), syn (first 72).
+Groups: mathews (8), hist (6), syn (first 72), floss (137; the examples that only print numbers, need live input or more than two speakers are left out).
