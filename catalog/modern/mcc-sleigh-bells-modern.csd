@@ -1,0 +1,51 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// mcc-sleigh-bells-modern.csd: Sleighbells
+// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+// fltk interface code
+// label        | width | height | x | y
+
+// on | off | type | width | height | x | y | opcode | ins | starttim | dur
+gOnOff@global:k init 0       // Jingle!
+// value display boxes label  | width | height | x |  y
+
+// sliders                     min | max   | exp | type |   disp     | width | height | x   | y
+gamp@global:k init 0.6       // Amplitude, 0 to 1
+gdettack@global:k init 0.01  // idettack (i-rate), .001 to 1
+gnum@global:k init 23        // Number of Bells (i-rate), .0001 to 100
+gdamp@global:k init 0.17     // Damping (i-rate), 0 to .3
+gmaxshake@global:k init 0    // Energy Feedback (i-rate), 0 to 1
+gfreq@global:k init 2500     // Main Resonant Frequency (i-rate), 200 to 8000
+gfreq1@global:k init 5300    // 1st Resonant Frequency (i-rate), 200 to 8000
+gfreq2@global:k init 6500    // 2nd Resonant Frequency (i-rate), 200 to 8000
+// set initial values of fltk valuators
+// value | handle
+
+// instructions and info panel
+// text boxes            type | font | size | width | height | x | y
+
+// end of fltk interface code
+instr 1
+  kSwitch:k = changed(gamp, gdettack, gnum, gdamp, gmaxshake, gfreq, gfreq1, gfreq2) // GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)
+  if kSwitch=1 then
+  reinit BEGIN
+  endif
+BEGIN:
+  asleighbells:a = sleighbells(gamp, i(gdettack), i(gnum), i(gdamp), i(gmaxshake), i(gfreq), i(gfreq1), i(gfreq2))
+  rireturn
+  outs asleighbells, asleighbells
+endin
+</CsInstruments>
+<CsScore>
+i 1 0 10
+</CsScore>
+</CsoundSynthesizer>

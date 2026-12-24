@@ -1,0 +1,116 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; mcc-lava-lamp.csd: Sonic Lava Lamp
+; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+; Author: Iain McCurdy (2012)
+
+gisine    ftgen     0, 0, 4096, 10, 1        ; SINE WAVE
+giSawUp   ftgen     0, 0, 4096, -7, -1, 4096, 1
+giTri     ftgen     0, 0, 4096, -7, -1, 2048, 1, 2048, -1
+giSawDn   ftgen     0, 0, 4096, -7, 1, 4096, -1
+giSq      ftgen     0, 0, 4096, -7, 1, 2048, 1, 0, -1, 2048, -1
+giMorfTab ftgen     0, 0, 4096, -7, 1, 2048, 1, 0, -1, 2048, -1
+giTabs4Morf ftgen     0, 0, 8, -2, giSq, giSawUp, giTri, giSawDn, giSq, giSq, giSq, giSq
+giAmpCurve ftgen     0, 0, 16, -16, 1, 6, 0, 1, 5, -4, 0.2, 5, 0, 0.2
+giEnv     ftgen     0, 0, 4096, 20, 3, 1     ; 9, 0.5, 1, 0
+
+          opcode    PingPongDelay, aa, aakk
+ainL, ainR, ktime, kfeedback xin
+atime     interp    ktime                    ; INTERPOLATED A-RATE VERSION OF DELAY TIME
+aL_OS     vdelay    ainL, (atime*1000)/2, (10*1000)/2 ; DELAYED OFFSET OF LEFT CHANNEL (FIRST 'PING')
+; LEFT CHANNEL
+abuf      delayr    10                       ; ESTABLISH DELAY BUFFER
+aDelL     deltapi   atime                    ; TAP BUFFER
+          delayw    aL_OS+(aDelL*kfeedback)  ; WRITE INPUT AUDIO INTO BUFFER
+; RIGHT CHANNEL
+abuf      delayr    10                       ; ESTABLISH DELAY BUFFER
+aDelR     deltapi   atime                    ; TAP BUFFER
+          delayw    ainR+(aDelR*kfeedback)   ; WRITE INPUT AUDIO INTO BUFFER
+          xout      aDelL+aL_OS, aDelR
+          endop
+
+          instr     InitialiseXYpads
+; xypads output zeroes until they are moved (regardless of any initialisation done within the widget)
+; a workaround is to initialise the xypad using chnset within an instrument
+; here I have used a macro so cut down on code repetition
+
+kval      =         0.01
+          chnset    kval, "LFOspeed"
+kval      =         8
+          chnset    kval, "LFO_OS"
+kval      =         0.7
+          chnset    kval, "LFOshape"
+kval      =         2
+          chnset    kval, "LFOdepth"
+kval      =         0.5
+          chnset    kval, "pan"
+kval      =         0.8
+          chnset    kval, "amp"
+kval      =         0.5
+          chnset    kval, "DelTim"
+kval      =         0.5
+          chnset    kval, "DelSnd"
+          endin
+
+          instr     1
+kLFOspeed init      0                        ; LFOspeed
+kLFO_OS   init      0                        ; LFO_OS
+kLFOshape init      0                        ; LFOshape
+kLFOdepth init      0                        ; LFOdepth
+kamp      init      0                        ; amp
+kpan      init      0                        ; pan
+kDelTim   init      0                        ; DelTim
+kDelSnd   init      0                        ; DelSnd
+
+kLFOspeed expcurve  kLFOspeed, 6
+kLFOspeed scale     kLFOspeed, 40, 0.01
+kDelTim   expcurve  kDelTim, 6
+kDelTim   scale     kDelTim, 0.5, 0.01
+
+kporttime linseg    0, 0.01, 0.03
+kDelSnd   portk     kDelSnd, kporttime*3
+kLFOdepth portk     kLFOdepth, kporttime
+kLFO_OS   portk     kLFO_OS, kporttime
+kLFOshape portk     kLFOshape, kporttime
+kamp      portk     kamp, kporttime
+kamp      expcurve  kamp, 2
+kpan      portk     kpan, kporttime
+          ftmorf    kLFOshape*5, giTabs4Morf, giMorfTab
+aoctLFO   oscili    kLFOdepth, kLFOspeed, giMorfTab
+aoct      =         aoctLFO+kLFO_OS
+koct      downsamp  aoct
+kAmpCurve tablei    koct, giAmpCurve
+kcps      =         cpsoct(koct)
+aamp      interp    kAmpCurve/3
+asig      oscili    aamp, kcps, gisine       ; AUDIO OSCILLATOR
+aenv      oscili    1, kLFOspeed, giEnv
+kEnvXFade jspline   1, 0.2, 0.6
+kEnvXFade limit     kEnvXFade, 0, 1
+asig      ntrpol    asig*aenv, asig, kEnvXFade
+
+aL, aR    pan2      asig, kpan
+aRvbL, aRvbR reverbsc  aL, aR, 0.8, 4000
+aL        sum       (aL*kamp), (aRvbL*0.1)
+aR        sum       (aR*kamp), (aRvbR*0.1)
+kDelTim   portk     kDelTim, kporttime*10
+aDlyL, aDlyR PingPongDelay aL*kDelSnd, aR*kDelSnd, 2*kDelTim, 0.6
+aL        sum       aL, (aDlyL*0.5)
+aR        sum       aR, (aDlyR*0.5)
+
+          outs      aL*16, aR*16
+          endin
+</CsInstruments>
+<CsScore>
+i "InitialiseXYpads" 0.1 0.01
+i 1                  0.2 39.8
+</CsScore>
+</CsoundSynthesizer>
