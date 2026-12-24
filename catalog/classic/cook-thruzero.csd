@@ -1,0 +1,52 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; cook-thruzero.csd: Through-Zero Flanger
+; Steven Cook. From The Csound Catalog: Cook Collection. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+          instr     1                            ; Stereo 'Through Zero' Flanger
+
+ilevl     =         p4*0.72                      ; Output level
+idepth    =         p5/1000                      ; LFO depth in ms
+idelay    =         p6/1000                      ; Delay before sweep in ms
+isweep    =         p7/1000 - idelay             ; Sweep length in ms
+imin      =         1/kr                         ; Minimum delay
+
+a1        soundin   "dl_break1.aif"
+a2        =         a1
+
+kfade     oscil1    idelay, 1, isweep, 1         ; Generate sweep after delay
+afade     upsamp    kfade                        ; Convert to sr
+alfo1     =         (1 - afade)*idepth           ; Invert and scale sweep
+atemp     delayr    2*idepth + .002
+adel1     deltapi   imin                         ; Delay L input 1 sample
+adel2     deltapi   alfo1 + imin                 ; Create moving delay tap
+          delayw    a1                           ; Write L input to delay
+atemp     delayr    2*idepth + .002
+adel3     deltapi   imin                         ; Delay R input 1 sample
+adel4     deltapi   alfo1 + imin                 ; Create moving delay tap
+          delayw    a2                           ; Write L input to delay
+          outs1     (adel1 + adel2*afade)*ilevl  ; Level, sum L signals and output
+          outs2     (adel3 + adel4*afade)*ilevl  ; Level, sum R signals and output
+
+          endin
+</CsInstruments>
+<CsScore>
+f 1 0 8193 9 .5 1 0  ; 1/2 Sine
+
+; Depth in ms
+; Delay=Sweep Delay in ms
+; Time=Sweep Time in ms
+
+;   Strt Leng Levl Depth Delay Time
+i 1 0.00 1.47 0.80 5.00  0.00  2940
+e
+</CsScore>
+</CsoundSynthesizer>

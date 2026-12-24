@@ -1,0 +1,45 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; cook-rndfwdrev.csd: Forward and Backward by Chance
+; Steven Cook. From The Csound Catalog: Cook Collection. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+          instr     1              ; Constant pitch random forward / reverse Sample indexer
+          setksmps  1
+
+ilevl     =         p4             ; Output level
+istart    =         p5             ; Initial position
+irate     =         p6/kr          ; Replay rate: 1=Original Pitch
+irev      =         p7             ; Reversing rate
+kramp     init      istart         ; Initialise ramp
+
+iseed     =         rnd(1)         ; Generate random seed value
+krnd      randi     1, irev, iseed ; Generate random numbers
+          if krnd > 0 goto up      ; Goto 'up' 50% of the time, if not...
+kramp     =         kramp + irate  ; ...Decrement ramp
+          goto out
+up:
+kramp     =         kramp - irate  ; Increment ramp
+          goto out
+out:
+kind      mirror    kramp, 0, 1    ; Constrain ramp 0 < 1
+ain       tablei    kind, 1, 1     ; Index Sample table
+          outall    ain*ilevl      ; Output and level
+
+          endin
+</CsInstruments>
+<CsScore>
+f 1 0 524288 1 "perotin.aif" 0 4 0  ; Sample1
+
+;   Strt Leng Levl Init Rate Reverse
+i 1 0.00 8.00 1.00 0.50 1.00 3.21
+e
+</CsScore>
+</CsoundSynthesizer>
