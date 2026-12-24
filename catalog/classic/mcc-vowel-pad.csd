@@ -116,7 +116,7 @@ gkf3      init      1                                           ; f3, 0 to 1
 gkf4      init      1                                           ; f4, 0 to 1
 gkf5      init      1                                           ; f5, 0 to 1
 gkvoice   init      1                                           ; voice
-gkvoice   init      1
+
 gkBWMlt   init      1                                           ; BWMlt, 0.01 to 4
 gkFrqMlt  init      1                                           ; FrqMlt, 0.25 to 4
 gkmix     init      1                                           ; mix, 0 to 1
@@ -124,7 +124,7 @@ gkgain    init      1                                           ; gain, 0 to 5
 gkfilter  init      1                                           ; filter
 gkbalance init      0                                           ; balance
 gkinput   init      1                                           ; input
-gkinput   init      1
+
           endin
 
           instr     2

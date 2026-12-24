@@ -125,7 +125,6 @@ gkph8     init      0                   ; ph8, 0 to 360
 gkbase    init      1                   ; base, 0 to 200
 gkint     init      2                   ; int, 0 to 200
 gkopcode  init      3                   ; opcode
-gkopcode  init      3                   ; init pass value for gkopcode
 
 ; if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
 ktrig     changed   gkpn1, gkpn2, gkpn3, gkpn4, gkpn5, gkpn6, gkpn7, gkpn8, gkstr1, gkstr2, gkstr3, gkstr4, gkstr5, \
@@ -225,8 +224,7 @@ gktabsize init      9                   ; init pass value for gktabsize
 
           instr     3                   ; sound producing instrument
 
-gktabsize init      8                   ; tabsize
-gktabsize init      9                   ; init pass value for gktabsize
+gktabsize init      9                   ; tabsize
 
 icps      =         cpsmidinn(p4)       ; CPS from midi note played
 iamp      =         0.3*p5/127          ; amplitude from midi note velocity

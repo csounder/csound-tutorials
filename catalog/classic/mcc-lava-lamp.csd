@@ -62,14 +62,14 @@ kval      =         0.5
           endin
 
           instr     1
-kLFOspeed init      0                        ; LFOspeed
-kLFO_OS   init      0                        ; LFO_OS
-kLFOshape init      0                        ; LFOshape
-kLFOdepth init      0                        ; LFOdepth
-kamp      init      0                        ; amp
-kpan      init      0                        ; pan
-kDelTim   init      0                        ; DelTim
-kDelSnd   init      0                        ; DelSnd
+kLFOspeed =         0                        ; LFOspeed
+kLFO_OS   =         0                        ; LFO_OS
+kLFOshape =         0                        ; LFOshape
+kLFOdepth =         0                        ; LFOdepth
+kamp      =         0                        ; amp
+kpan      =         0                        ; pan
+kDelTim   =         0                        ; DelTim
+kDelSnd   =         0                        ; DelSnd
 
 kLFOspeed expcurve  kLFOspeed, 6
 kLFOspeed scale     kLFOspeed, 40, 0.01

@@ -24,7 +24,6 @@ gkdur1    init      0                                 ; dur1, 0 to 4096
 gkdur2    init      4096                              ; dur2, 0 to 4096
 
 gkoffset  init      0.001                             ; offset, 0.0001 to 0.1
-gkoffset  init      0.001
 
 ; if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
 ktrig     changed   gkval1, gkval2, gkval3, gkdur1, gkdur2, gkoffset

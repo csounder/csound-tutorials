@@ -39,10 +39,17 @@ kSwitch   changed   gkamp, gkdettack, gknum, gkdamp, gkmaxshake ; GENERATE A MOM
 BEGIN:
 acabasa   cabasa    i(gkamp), i(gkdettack), i(gknum), i(gkdamp), i(gkmaxshake)
           rireturn
-          outs      acabasa*2.4, acabasa*2.4
+          outs      acabasa*2, acabasa*2
           endin
 </CsInstruments>
 <CsScore>
-i 1 0 10
+i 1 0 1
+i 1 1 1
+i 1 2 1
+i 1 3 1
+i 1 4 1
+i 1 5 1
+i 1 6 1
+i 1 7 1
 </CsScore>
 </CsoundSynthesizer>

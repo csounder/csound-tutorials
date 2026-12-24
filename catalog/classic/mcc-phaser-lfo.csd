@@ -69,7 +69,6 @@ kstages   init      8                                           ; stages, 1 to 6
 klevel    init      1                                           ; level, 0 to 1
 kmix      init      0.5                                         ; mix, 0 to 1
 kshape    init      1                                           ; shape
-kshape    init      1
 
 ; INPUT
 kinput    init      1                                           ; input

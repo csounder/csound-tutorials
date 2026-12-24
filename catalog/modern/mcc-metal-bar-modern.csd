@@ -23,7 +23,6 @@ nchnls = 2
 
 // buttons      on | off | type | width | height | x | y | opcode | ins | starttim | dur
 gOnOff@global:k init 1      // Note On/Off
-gOnOff init 1               // Re-Strike
 gHoldT30@global:k init 0    // Hold
 gHoldHF@global:k init 0     // Hold
 gx100@global:k init 1       // *100

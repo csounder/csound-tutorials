@@ -67,14 +67,14 @@ endop
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
   rate:k init 0.5                                // rate, 0.001 to 7
-  dereg:k init 0                                 // dereg, 0 to 4
+  dereg:k = 0                                    // dereg, 0 to 4
   depth:k init 0.2                               // depth, 0 to 1
   koffset:k = 0.001                              // offset, 0.0001 to 0.1
   width:k init 0.75                              // width, 0 to 1
   level:k = 1                                    // level, 0 to 1
   mix:k = 0.5                                    // mix, 0 to 1
   type:k init 1                                  // type
-  type init 1
+
   mix = portk(mix, porttime)
   level = portk(level, porttime)
   koffset = portk(koffset, porttime * 0.5)

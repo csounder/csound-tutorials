@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-finaltest2.csd: One Long FM Gesture
-; Yevgen. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Yevgen Stupka. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

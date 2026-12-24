@@ -15,7 +15,7 @@ gisine    ftgen     0, 0, 131072, 10, 1
 
           instr     1
 gkinput   init      1                             ; input
-kfreq     init      0.2                           ; freq, -10 to 10
+kfreq     =         0.2                           ; freq, -10 to 10
 kAmpDepth init      0.7                           ; AmpDepth, 0 to 1
 kAmpPhase =         0.5                           ; AmpPhase, 0 to 1
 kPanDepth init      1                             ; PanDepth, 0 to 1

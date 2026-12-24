@@ -57,25 +57,20 @@ instr 1
   inR:a = inL
   // ainL,ainR diskin "SynthPad.wav",1,0,1 ;USE FOR TESTING
   speed:k init 1                                  // speed, 0 to 4
-  buflen:k init 5                                 // buflen, 0.1 to 20
+  buflen:k init 1                                 // buflen, 0.1 to 20
   semis:k init 0                                  // semis, -24 to 24
   cents:k init 0                                  // cents, -100 to 100
-  semis init 0
-  cents init 0
+
   kscale:k = semitone(semis) * cent(cents)
   kscale init 1
-  buflen init 1
-  speed init 1
+
   mix:k init 1                                    // mix, 0 to 1
   feedback:k init 0                               // FB, 0 to 1.5
   lev:k init 0.5                                  // lev, 0 to 1
-  mix init 1
-  feedback init 0
-  lev init 0.5
 
   // set FFT attributes
   att_table:k init 5                              // att_table, 1 to 8
-  att_table init 5
+
   trig:k = changed(att_table)
   if trig == 1 then
   reinit update

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-j403.csd: Study 4.3: A Phasor as Drummer
-; Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Jacob Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

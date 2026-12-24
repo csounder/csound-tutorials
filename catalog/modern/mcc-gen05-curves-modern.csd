@@ -27,7 +27,6 @@ instr 1
   gdur2@global:k init 4096              // dur2, 0 to 4096
 
   goffset@global:k init 0.001           // offset, 0.0001 to 0.1
-  goffset init 0.001
 
   // if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
   trig:k = changed(gval1, gval2, gval3, gdur1, gdur2, goffset)

@@ -136,7 +136,6 @@ instr 1
   gbase@global:k init 1     // base, 0 to 200
   gint@global:k init 2      // int, 0 to 200
   gopcode@global:k init 3   // opcode
-  gopcode init 3            // init pass value for gkopcode
 
   // if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
   trig:k = changed(gpn1, gpn2, gpn3, gpn4, gpn5, gpn6, gpn7, gpn8, gstr1, gstr2, gstr3, gstr4, gstr5, gstr6, gstr7, gstr8, status1, status2, status3, status4, status5, status6, status7, status8, gph1, gph2, gph3, gph4, gph5, gph6, gph7, gph8, gbase, gint)
@@ -180,8 +179,7 @@ endin
 
 instr 3                     // sound producing instrument
 
-  gtabsize init 8           // tabsize
-  gtabsize init 9           // init pass value for gktabsize
+  gtabsize init 9           // tabsize
 
   cps:i = cpsmidinn(p4)     // CPS from midi note played
   amp:i = 0.3 * p5 / 127    // amplitude from midi note velocity

@@ -92,14 +92,13 @@ gkMonoPoly init      0
 
 ; TEXT BOXES            TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
-gkamp     init      0                                ; INITIALISE GLOBAL VARIABLES
 gkcps     init      0                                ; INITIALISE GLOBAL VARIABLES
 gkNumInstr1 init      0                              ; INITIALISE GLOBAL VARIABLES
 gkvib     init      0                                ; INITIALISE GLOBAL VARIABLES
 gaSend    init      0                                ; INITIALISE GLOBAL VARIABLES
 gaRvbSndL init      0
 gaRvbSndR init      0
-gkamp     init      0.2                              ; INITIALISE GLOBAL VARIABLES
+
 gisine    ftgen     0, 0, 4096, 10, 1                ; SINE WAVE (USED BY VCO AND VIBRATO AND TREMOLO FUNCTION)
 gicos     ftgen     0, 0, 65536, 9, 1, 1, 90         ; COSINE WAVE (USED BY GBUZZ)
 giChoShape ftgen     0, 0, 131072, 19, 0.5, 1, 180, 1 ; U-SHAPE PARABOLA

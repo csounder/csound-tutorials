@@ -22,7 +22,6 @@ gOnOff@global:k init 1                      // On/Off
 // sliders                   min  |  max | exp | type |   disp     | width | height | x | y
 gbasefreq@global:k init 100                 // Base Frequency, 20 to 20000
 // xy panels          minx | maxx | miny | maxy | expx | expy |   dispx   | dispy  | width | height | x | y
-gbasefreq init 100
 gindex@global:k init 3
 // sliders                   min  |   max | exp | type |   disp     | width | height | x | y
 gCarAmp@global:k init 0.2                   // Carrier Amplitude, 0 to 1

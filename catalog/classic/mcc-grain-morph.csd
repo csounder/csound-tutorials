@@ -52,11 +52,6 @@ gkwfn     init      1                                 ; Grain Envelope, 1 to 6
 
 ; SWITCHES                                 ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR | 4
 gknull    init      0                                 ;
-gknull    init      0                                 ;
-gknull    init      0                                 ;
-gknull    init      0                                 ;
-gknull    init      0                                 ; Load
-gknull    init      0                                 ; Save
 
 ; OUTX,OUTY,IHANDLEX,IHANDLEY FLJOY LABEL | MINX | MAXX | MINY | MAXY | EXPX | EXPY | DISPX | DISPY | WIDTH | HEIGHT | X |  Y
 gkx       init      0

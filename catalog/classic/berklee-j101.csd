@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-j101.csd: Study 1.1: DC Offset
-; Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Jacob Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

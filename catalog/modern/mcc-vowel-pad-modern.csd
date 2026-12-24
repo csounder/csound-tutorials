@@ -116,7 +116,7 @@ instr 1
   gkf4@global:k init 1                                    // f4, 0 to 1
   gkf5@global:k init 1                                    // f5, 0 to 1
   gvoice@global:k init 1                                  // voice
-  gvoice init 1
+
   gBWMlt@global:k init 1                                  // BWMlt, 0.01 to 4
   gFrqMlt@global:k init 1                                 // FrqMlt, 0.25 to 4
   gmix@global:k init 1                                    // mix, 0 to 1
@@ -124,7 +124,7 @@ instr 1
   gfilter@global:k init 1                                 // filter
   gbalance@global:k init 0                                // balance
   ginput@global:k init 1                                  // input
-  ginput init 1
+
 endin
 
 instr 2

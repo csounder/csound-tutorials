@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-djamesfmfilt.csd: FM through Two Resonators
-; D. James. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; David James. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

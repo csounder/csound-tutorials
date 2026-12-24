@@ -1,0 +1,146 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; cbg-loscil-player.csd: Sample Player with Loops
+; Iain McCurdy. From The Csound Catalog: Cabbage Collection. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+; sr set by host
+
+gichans   init      0
+giReady   init      0
+gSfilepath =         "808loop.wav"
+gkTabLen  init      2
+
+          instr     1
+gkloop    init      1                              ; loop
+kLoopStart init      0                             ; LoopStart, 0 to 1
+kLoopEnd  =         1                              ; LoopEnd, 0 to 1
+kLoopEnd  limit     kLoopEnd, kLoopStart+0.01, 1   ; limit loop end to prevent crashes
+kbeg      init      0                              ; beg
+klen      init      0                              ; len
+
+; loop points defined by sliders or click and drag...
+kTrigSlid changed   kLoopStart, kLoopEnd
+kTrigCAD  changed   kbeg, klen
+          if kTrigSlid==1 then
+gkLoopStart =         kLoopStart
+gkLoopEnd =         kLoopEnd
+          elseif kTrigCAD==1 then
+gkLoopStart =         kbeg/gkTabLen
+gkLoopEnd =         (kbeg+klen)/gkTabLen
+          endif
+
+gkPlayStop init      0                             ; PlayStop
+gktranspose init      0                            ; transpose, -24 to 24
+gkspeed   init      1                              ; speed, 0 to 4
+gklevel   init      1                              ; level, 0 to 3
+
+gSfilepath =         "808loop.wav"
+kNewFileTrg changed   gSfilepath                   ; if a new file is loaded generate a trigger
+          if kNewFileTrg==1 then                   ; if a new file has been loaded...
+          event     "i", 99, 0, 0                  ; call instrument to update sample storage function table
+          endif
+
+ktrig     trigger   gkPlayStop, 0.5, 0             ; if play button changes to 'play', generate a trigger
+          schedkwhen ktrig, 0, 0, 2, 0, -1         ; start instr 2 playing a held note
+
+ktrig1    changed   gktranspose                    ; if 'transpose' button is changed generate a '1' trigger
+ktrig2    changed   gkspeed                        ; if 'speed' button is changed generate a '1' trigger
+
+          if ktrig1==1 then                        ; if transpose control has been changed...
+          chnset    semitone(gktranspose), "speed" ; set speed according to transpose value
+          elseif ktrig2==1 then                    ; if speed control has been changed...
+          chnset    log2(gkspeed)*12, "transpose"  ; set transpose control according to speed value
+          endif
+
+          endin
+
+          instr     99                             ; load sound file
+gitable   ftgen     1, 0, 0, 1, gSfilepath, 0, 0, 0 ; load sound file into a GEN 01 function table
+gichans   filenchnls gSfilepath                    ; derive the number of channels (mono=1,stereo=2) in the sound file
+giReady   =         1                              ; if no string has yet been loaded giReady will be zero
+gkTabLen  init      ftlen(gitable)/gichans         ; table length in sample frames
+
+          endin
+
+          instr     2                              ; sample triggered by 'play/stop' button
+          if gkPlayStop==0 then
+          turnoff
+          endif
+ktrig     changed   gkloop, gkLoopStart, gkLoopEnd
+          if ktrig==1 then
+          reinit    RESTART
+          endif
+RESTART:
+          if giReady = 1 then                      ; i.e. if a file has been loaded
+iAttTim   =         0                              ; AttTim, 0 to 5
+iRelTim   =         0.05                           ; RelTim, 0.01 to 5
+          if iAttTim>0 then                        ; is amplitude envelope attack time is greater than zero...
+kenv      linsegr   0, iAttTim, 1, iRelTim, 0      ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
+          else
+kenv      linsegr   1, iRelTim, 0                  ; create an amplitude envelope with a sustain and a release segment (senses realtime release)
+          endif
+kenv      expcurve  kenv, 8                        ; remap amplitude value with a more natural curve
+aenv      interp    kenv                           ; interpolate and create a-rate envelope
+kporttime linseg    0, 0.001, 0.05                 ; portamento time function. (Rises quickly from zero to a held value.)
+kspeed    portk     gkspeed, kporttime             ; apply portamento smoothing to changes in speed
+klevel    portk     gklevel, kporttime             ; apply portamento smoothing to changes in level
+          if gichans==1 then                       ; if mono...
+a1        loscil3   klevel, kspeed, gitable, 1, i(gkloop)-1, nsamp(gitable)*i(gkLoopStart), nsamp(gitable)*i(gkLoopEnd) ; use a mono loscil3
+          outs      a1*aenv, a1*aenv               ; send mono audio to both outputs
+          elseif gichans==2 then                   ; otherwise, if stereo...
+a1, a2    loscil3   klevel, kspeed, gitable, 1, i(gkloop)-1, nsamp(gitable)*i(gkLoopStart), nsamp(gitable)*i(gkLoopEnd) ; use stereo loscil3
+          outs      a1*aenv, a2*aenv               ; send stereo signal to outputs
+          endif
+          endif
+          endin
+
+          instr     3                              ; sample triggered by midi note
+icps      =         cpsmidinn(p4)                  ; read in midi note data as cycles per second
+iamp      =         1*p5/127                       ; read in midi velocity (as a value within the range 0 - 1)
+iMidiRef  =         60                             ; MidiRef, 0 to 127
+
+          if giReady = 1 then                      ; i.e. if a file has been loaded
+iAttTim   =         0                              ; AttTim, 0 to 5
+iRelTim   =         0.05                           ; RelTim, 0.01 to 5
+          if iAttTim>0 then                        ; is amplitude envelope attack time is greater than zero...
+kenv      linsegr   0, iAttTim, 1, iRelTim, 0      ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
+          else
+kenv      linsegr   1, iRelTim, 0                  ; create an amplitude envelope with a sustain and a release segment (senses realtime release)
+          endif
+kenv      expcurve  kenv, 8                        ; remap amplitude value with a more natural curve
+aenv      interp    kenv                           ; interpolate and create a-rate envelope
+kporttime linseg    0, 0.001, 0.05                 ; portamento time function. (Rises quickly from zero to a held value.)
+ispeed    =         icps/cpsmidinn(iMidiRef)       ; derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
+klevel    portk     gklevel, kporttime             ; apply portamento smoothing to changes in level
+          if gichans==1 then                       ; if mono...
+a1        loscil3   klevel*aenv*iamp, ispeed, gitable, 1, i(gkloop)-1, nsamp(gitable)*i(gkLoopStart), nsamp(gitable)*i(gkLoopEnd) ; use a mono loscil3
+          outs      a1, a1                         ; send mono audio to both outputs
+          elseif gichans==2 then                   ; otherwise, if stereo...
+a1, a2    loscil3   klevel*aenv*iamp, ispeed, gitable, 1, i(gkloop)-1, nsamp(gitable)*i(gkLoopStart), nsamp(gitable)*i(gkLoopEnd) ; use stereo loscil3
+          outs      a1, a2                         ; send stereo signal to outputs
+          endif
+          endif
+          endin
+</CsInstruments>
+<CsScore>
+i 99 0 0  ; read the sound file
+i 1  0 36
+; a phrase for the keyboard: p4 = MIDI key, p5 = velocity
+i 3 0   0.57 48 100
+i 3 0.6 0.57 55 80
+i 3 1.2 0.57 60 90
+i 3 1.8 0.57 63 85
+i 3 2.4 0.57 67 95
+i 3 3   0.57 72 110
+i 3 3.6 0.57 70 90
+i 3 4.2 1.14 67 80
+</CsScore>
+</CsoundSynthesizer>

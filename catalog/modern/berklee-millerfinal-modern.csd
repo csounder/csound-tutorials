@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-millerfinal-modern.csd: Final Project for Five Instruments
-// Miller. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Scott Miller. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

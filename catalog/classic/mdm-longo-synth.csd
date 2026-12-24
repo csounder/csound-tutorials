@@ -26,7 +26,7 @@ iamp      =         10000*p5/127
           if (icps<=440) kgoto b
 
 a:
-kresom    init      0        ; controller 71, 0 to 200
+kresom    init      40       ; controller 71, 0 to 200
 kharmm    init      1.46457  ; controller 72, 1 to 60
 kcutoffm  init      5000     ; controller 74, 30 to 6000
 kpanfrqm  init      0.01     ; controller 73, .01 to 100
@@ -50,15 +50,13 @@ abp3      butterbp  abp2, kcutoffm, kcutoffm*.5
 amix      =         alowp3+(abp3*kresom)
 abal      balance   amix, a5
 a6        linenr    abal, .01, .4, .5
-          outs      (kpanlfo*a6)/21845, ((1-kpanlfo)*a6)/21845
+          outs      (kpanlfo*a6)/35617, ((1-kpanlfo)*a6)/35617
           kgoto contin
 
 b:
-kcutoffm  init      5000     ; controller 74, 30 to 5000
-kresom    init      40       ; controller 71, 40 to 200
-kpanfrqm  init      0.01     ; controller 73, .01 to 50
+
 kdepthm   init      4.03622  ; controller 72, 0.1 to 500
-klevel    init      127      ; controller 7, 0 to 127
+
 iratem    =         10
 k1        randh     kdepthm, iratem
 klfo      oscil     kdepthm*.5, iratem*.5, 1
@@ -72,7 +70,7 @@ a5        butterlp  a4, kcutoffm + k1
 a6        rezzy     a5, kcutoffm + k1, kresom
 a7        rezzy     a6, kcutoffm + k1, kresom
 amix      linenr    a7+a3*3.35, .1, .4, .2
-          outs      (amix*kpanlfo)/21845, (amix*(1-kpanlfo))/21845
+          outs      (amix*kpanlfo)/35617, (amix*(1-kpanlfo))/35617
           kgoto contin
 
 contin:
@@ -125,7 +123,7 @@ abp3      butterbp  abp2, kcutoffm, kcutoffm*.5
 amix      =         alowp3+(abp3*kreson)
 abal      balance   amix, a5
 a2        linenr    abal, .01, .4, .5
-          outs      a2/21845, a2/21845
+          outs      a2/35617, a2/35617
 
           endin
 
@@ -147,7 +145,7 @@ amix      =         (avco1 + avco2)*(1-kringm) + aring*kringm
 avcf      rezzy     amix, kcutoffm, kresom
 amix1     balance   avcf, avco2
 a2        linenr    amix1, .01, .2, .1
-          outs      a2/21845, a2/21845
+          outs      a2/35617, a2/35617
 
           if (krev>=1) kgoto Rev
           if (krev==0) kgoto Cont
@@ -163,7 +161,7 @@ Cont:
           instr     109
 
 arvb      nreverb   garvb, 6, 0.1
-          outs      arvb/21845, arvb/21845
+          outs      arvb/35617, arvb/35617
 garvb     =         0
 
           endin

@@ -301,7 +301,7 @@ khilbert_sine init      0                        ; hilbert_sine
 khilbert_cosine init      0                      ; hilbert_cosine
 asig      poscil    1, icps
 aCosOut, aSineOut hilbert   asig
-khilbert_sine init      0                        ; hilbert_sine
+
           if khilbert_sine==1 then
 asig      =         aSineOut
           elseif khilbert_cosine==1 then
@@ -322,7 +322,7 @@ asig      distort1  asig, kpregain, kpostgain, kshape1, kshape2, imode
 ; GRAIN
           elseif i(gksrc)==16 then
 kAmp      init      0.3                          ; GAmp, 0 to 1
-kPitch    init      1                            ; GPitch, 0.1 to 500
+kPitch    =         1                            ; GPitch, 0.1 to 500
 kPitch    *=        icps
 kDens     init      icps
 kAmpOff   =         0
@@ -376,11 +376,11 @@ klaunch   =         1
 asig      chnget    "send"
           chnclear  "send"
 kperiod   init      0.01                         ; period, 0.01 to 0.5
-kperiod   init      0.01
+
 kwsize    init      2                            ; wsize
-kwsize    init      2
+
 kmaxbin   init      2                            ; maxbin
-kmaxbin   init      2
+
 kminbin   init      0                            ; minbin, 0 to 511
 ; kFFTGain chnget "FFTGain"
           if changed(kperiod,kwsize,kmaxbin,kminbin)==1 then

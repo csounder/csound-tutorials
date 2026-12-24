@@ -19,9 +19,8 @@ geq4@global:k init 50  // 5, 50 to 0
 geq5@global:k init 50  // 6, 50 to 0
 geq6@global:k init 50  // 7, 50 to 0
 geq7@global:k init 50  // 8, 50 to 0
-gmix@global:k init 0   // Mix, 0 to 1
+gmix@global:k init 1   // Mix, 0 to 1
 
-gmix init 1
 instr 99
 
   nbins:i = 512

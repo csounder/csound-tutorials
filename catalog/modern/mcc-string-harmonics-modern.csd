@@ -46,7 +46,7 @@ instr 1                                          // read in widgets
   gRvbSize@global:k init 0.55                    // RvbSize, 0.4 to 0.999
   gRvbLPF@global:k init 3000                     // RvbLPF, 50 to 20000
   gStWidth@global:k init 0.01                    // StWidth, 0.0001 to 0.1
-  gStWidth init 0.01                             // (can't be zero at i-time)
+
   gStMix@global:k init 0.5                       // StMix, 0 to 1
   gfeedback@global:k init 1                      // feedback, 0 to 1
   gcutoff@global:k init 1                        // cutoff, 0.001 to 1

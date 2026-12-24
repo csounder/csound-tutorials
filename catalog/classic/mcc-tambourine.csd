@@ -42,10 +42,17 @@ kSwitch   changed   gkamp, gkdettack, gknum, gkdamp, gkmaxshake, gkfreq, gkfreq1
 BEGIN:
 atambourine tambourine gkamp, i(gkdettack), i(gknum), i(gkdamp), i(gkmaxshake), i(gkfreq), i(gkfreq1), i(gkfreq2)
           rireturn
-          outs      atambourine, atambourine
+          outs      atambourine*.67, atambourine*.67
           endin
 </CsInstruments>
 <CsScore>
-i 1 0 10
+i 1 0 1
+i 1 1 1
+i 1 2 1
+i 1 3 1
+i 1 4 1
+i 1 5 1
+i 1 6 1
+i 1 7 1
 </CsScore>
 </CsoundSynthesizer>

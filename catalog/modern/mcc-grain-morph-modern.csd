@@ -65,11 +65,6 @@ gwfn@global:k init 1                      // Grain Envelope, 1 to 6
 
 // switches                                 on | off | type | width | height | x | y | opcode | ins | starttim | dur | 4
 gnull@global:k init 0
-gnull init 0
-gnull init 0
-gnull init 0
-gnull init 0                              // Load
-gnull init 0                              // Save
 
 // outx,outy,ihandlex,ihandley fljoy label | minx | maxx | miny | maxy | expx | expy | dispx | dispy | width | height | x |  y
 gkx@global:k init 0

@@ -83,14 +83,14 @@ instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
   TotTim:k = 1.7                         // TotalTime, 0.01 to 4
   TotTim = portk(TotTim, porttime)
-  kNumber:k init 20                      // Number, 1 to 32
-  kNumber init 10
-  Warp:k init -0.5                       // Warp, -3 to 3
+  kNumber:k init 10                      // Number, 1 to 32
+
+  Warp:k init 1                          // Warp, -3 to 3
   Warp = portk(octave(Warp), porttime)
-  Warp init 1
+
   Feedback:k init 0                      // Feedback, 0 to 1
-  kAmpCurve:k init -0.7                  // AmpCurve, -1 to 1
-  kAmpCurve init 0
+  kAmpCurve:k init 0                     // AmpCurve, -1 to 1
+
   LPFCurve:k init -0.8                   // LPFCurve, -1 to 1
   LPFType:k init 2                       // LPFType
   HPFCurve:k init 0                      // HPFCurve, -1 to 1

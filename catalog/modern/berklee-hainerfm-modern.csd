@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-hainerfm-modern.csd: FM Beyond All Limits
-// Hainer. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Greg Hainer. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

@@ -12,14 +12,10 @@ nchnls = 2
 0dbfs = 1
 
 // fltk interface code
-
 // label       | width | height | x | y
 
 // buttons      on | off | type | width | height |  x | y | opcode | ins | starttim | dur
-gInput@global:k init 1                     // Noise Burst
-gInput init 0                              // Sound File
-gInput init 3                              // Sine Burst
-gInput init 0                              // Sine Tone
+gInput@global:k init 0                     // Noise Burst
 
 // value display boxes label  | width | height | x |  y
 
@@ -35,29 +31,22 @@ gcps@global:k init 300                     // Pitch in CPS, 5 to 7000
 gamp@global:k init 0.1                     // Amplitude, 0 to 1
 gImplsGain@global:k init 0.15              // Impulse Gain, 0 to 1
 gOutGain@global:k init 0.7                 // Output Gain, 0 to 1
-
 // set initial values of fltk valuators
 // value | handle
 
 // instructions and info panel
-
 // text boxes            type | font | size | width | height | x | y
 
 // end of fltk interface code
-
 gsine@global:i = ftgen(0, 0, 1024, 10, 1)  // a sine wave
-
 instr 1
   porttime:k = linseg:k(0, 0.01, 0.05)     // portamento time ramps up quickly from zero
-
   MIDIActiveValue:i = 1                    // if MIDI activated
   MIDIflag:i = 0                           // if fltk activated
   MIDIflag = MIDIActiveValue               // IF NOTE IS MIDI ACTIVATED REPLACE iMIDIflag WITH iMIDIActiveValue
-
   if gInput == 0 && MIDIflag == 0 then     // sense fltk on/off switch & whether this is a MIDI note its status will be ignored
   turnoff                                  // turn off this instrument immediately
   endif                                    // end of this conditional branch
-
   if MIDIflag == 1 then                    // if this is a MIDI activated note...
   icps:i = cpsmidinn(p4)                   // read MIDI pitch values - this value can be mapped to grain density and/or pitch depending on the setting of the MIDI mapping switches
   kcps:k = icps
@@ -67,10 +56,8 @@ instr 1
   kcps = portk(gcps, porttime)             // smooth variable changes with portk
   amp = portk(gamp, porttime)              // apply portamento smoothing
   endif                                    // end of this conditional branch
-
   pick:k = portk(gpick, porttime)          // apply portamento to 'pick-up position' variable (prevents 'zip' noise)
   SineTFrq:k = portk(gSineTFrq, porttime)  // apply portamento to 'sine tone frequency' variable (makes modulation smoother)
-
   if i(gInput) == 2 then                   // IF gkinput=2, I.E. IF 'SOUND FILE' IS SELECTED...
   xcite:a, aR:a diskin2 "Songpan.wav", 1, 0, 1 // create an audio signal from a file stored on disk. right channel will be ignored. sound will play from the beginning and will loop continuously
   elseif i(gInput) == 3 then               // IF gkinput=3, I.E. IF 'SINE TONE' IS SELECTED...
@@ -85,17 +72,15 @@ instr 1
   kenv = expseg:k(1, i(gNseDur), 0.00001, 1, 0.00001) // create an amplitude envelope for the noise burst
   xcite = pinkish(kenv)                    // create a pink noise signal
   endif
-
   kSwitch:k = changed(gcps, gplk)          // GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)
   if kSwitch=1 then
   reinit START
   endif
 START:
-
   res:a = repluck(i(gplk), amp, icps, pick, grefl, xcite * gImplsGain) // REPLUCK. NOTE EXCITATION SIGNAL SCALED BY gkImplsGain WHICH IS CREATED BY AN FLTK SLIDER
   rireturn
   aenv:a = linsegr:a(1, 0.1, 0)            // create an amplitude envelope. this will be used to prevent clicks.
-  outall (res * aenv * gOutGain) * 15      // SEND AUDIO TO OUTPUTS, SCALE OUTPUT BY gkOutGain WHICH IS CREATED BY AN FLTK SLIDER
+  outall (res * aenv * gOutGain) * 13      // SEND AUDIO TO OUTPUTS, SCALE OUTPUT BY gkOutGain WHICH IS CREATED BY AN FLTK SLIDER
 endin
 </CsInstruments>
 <CsScore>

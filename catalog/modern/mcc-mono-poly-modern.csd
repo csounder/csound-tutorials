@@ -92,14 +92,13 @@ gMonoPoly@global:k init 0
 
 // text boxes            type | font | size | width | height | x | y
 
-gamp init 0                              // initialise global variables
 gcps@global:k init 0                     // initialise global variables
 gNumInstr1@global:k init 0               // initialise global variables
 gvib@global:k init 0                     // initialise global variables
 gSend@global:a init 0                    // initialise global variables
 gRvbSndL@global:a init 0
 gRvbSndR@global:a init 0
-gamp init 0.2                            // initialise global variables
+
 gsine@global:i = ftgen(0, 0, 4096, 10, 1) // sine wave (used by VCO and vibrato and tremolo function)
 gcos@global:i = ftgen(0, 0, 65536, 9, 1, 1, 90) // cosine wave (used by gbuzz)
 gChoShape@global:i = ftgen(0, 0, 131072, 19, 0.5, 1, 180, 1) // u-shape parabola

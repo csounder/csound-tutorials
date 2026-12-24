@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-vowelchor-modern.csd: Vowels in Chorus
-// DeGruttola. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Jennifer DeGruttola. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

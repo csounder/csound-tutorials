@@ -48,7 +48,7 @@ gkModMix  init      1                                   ; ModMix, 0 to 1
 gkSustain init      1                                   ; Sustain
 gkCarKyb  init      0                                   ; CarKyb, -4 to 4
 gkStWidth init      0.01                                ; StWidth, 0 to 0.2
-gkStWidth init      0.01
+
 gkStMix   init      0.5                                 ; StMix, 0 to 1
 gkDryWet  init      0.3                                 ; RvbDryWet, 0 to 1
 gkDry     table     gkDryWet, giDryMap, 1               ; map dry/wet control

@@ -19,9 +19,8 @@ gkeq4     init      50  ; 5, 50 to 0
 gkeq5     init      50  ; 6, 50 to 0
 gkeq6     init      50  ; 7, 50 to 0
 gkeq7     init      50  ; 8, 50 to 0
-gkmix     init      0   ; Mix, 0 to 1
+gkmix     init      1   ; Mix, 0 to 1
 
-gkmix     init      1   ;
           instr     99
 
 inbins    =         512

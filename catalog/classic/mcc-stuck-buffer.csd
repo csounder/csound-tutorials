@@ -23,7 +23,7 @@ aInL      diskin2   "fox.wav", 1, 0, 1         ; the live input
 aInR      =         aInL
 
 kporttime linseg    0, 0.01, 0.05              ; portamento time
-kthresh   init      0.4                        ; thresh, 0 to 1
+kthresh   =         0.4                        ; thresh, 0 to 1
 khold     init      0                          ; hold
 kthresh   +=        khold                      ; add hold value to threshold value
 kFreqMin  init      0.5                        ; FreqMin, 0.1 to 100

@@ -12,14 +12,10 @@ nchnls    =         2
 0dbfs     =         1
 
 ; FLTK INTERFACE CODE
-
 ; LABEL       | WIDTH | HEIGHT | X | Y
 
 ; BUTTONS      ON | OFF | TYPE | WIDTH | HEIGHT |  X | Y | OPCODE | INS | STARTTIM | DUR
-gkInput   init      1                             ; Noise Burst
-gkInput   init      0                             ; Sound File
-gkInput   init      3                             ; Sine Burst
-gkInput   init      0                             ; Sine Tone
+gkInput   init      0                             ; Noise Burst
 
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
@@ -35,29 +31,22 @@ gkcps     init      300                           ; Pitch in CPS, 5 to 7000
 gkamp     init      0.1                           ; Amplitude, 0 to 1
 gkImplsGain init      0.15                        ; Impulse Gain, 0 to 1
 gkOutGain init      0.7                           ; Output Gain, 0 to 1
-
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL
-
 ; TEXT BOXES            TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; END OF FLTK INTERFACE CODE
-
 gisine    ftgen     0, 0, 1024, 10, 1             ; A SINE WAVE
-
           instr     1
 kporttime linseg    0, 0.01, 0.05                 ; PORTAMENTO TIME RAMPS UP QUICKLY FROM ZERO
-
 iMIDIActiveValue =         1                      ; IF MIDI ACTIVATED
 iMIDIflag =         0                             ; IF FLTK ACTIVATED
 iMIDIflag =         iMIDIActiveValue              ; IF NOTE IS MIDI ACTIVATED REPLACE iMIDIflag WITH iMIDIActiveValue
-
           if gkInput==0&&iMIDIflag==0 then        ; SENSE FLTK ON/OFF SWITCH & WHETHER THIS IS A MIDI NOTE ITS STATUS WILL BE IGNORED
           turnoff                                 ; TURN OFF THIS INSTRUMENT IMMEDIATELY
           endif                                   ; END OF THIS CONDITIONAL BRANCH
-
           if iMIDIflag==1 then                    ; IF THIS IS A MIDI ACTIVATED NOTE...
 icps      =         cpsmidinn(p4)                 ; READ MIDI PITCH VALUES - THIS VALUE CAN BE MAPPED TO GRAIN DENSITY AND/OR PITCH DEPENDING ON THE SETTING OF THE MIDI MAPPING SWITCHES
 kcps      =         icps
@@ -67,10 +56,8 @@ kamp      =         gkamp * ivel
 kcps      portk     gkcps, kporttime              ; SMOOTH VARIABLE CHANGES WITH PORTK
 kamp      portk     gkamp, kporttime              ; APPLY PORTAMENTO SMOOTHING
           endif                                   ; END OF THIS CONDITIONAL BRANCH
-
 kpick     portk     gkpick, kporttime             ; APPLY PORTAMENTO TO 'PICK-UP POSITION' VARIABLE (PREVENTS 'ZIP' NOISE)
 kSineTFrq portk     gkSineTFrq, kporttime         ; APPLY PORTAMENTO TO 'SINE TONE FREQUENCY' VARIABLE (MAKES MODULATION SMOOTHER)
-
           if i(gkInput)==2 then                   ; IF gkinput=2, I.E. IF 'SOUND FILE' IS SELECTED...
 axcite, aR diskin2   "Songpan.wav", 1, 0, 1       ; CREATE AN AUDIO SIGNAL FROM A FILE STORED ON DISK. RIGHT CHANNEL WILL BE IGNORED. SOUND WILL PLAY FROM THE BEGINNING AND WILL LOOP CONTINUOUSLY
           elseif i(gkInput)==3 then               ; IF gkinput=3, I.E. IF 'SINE TONE' IS SELECTED...
@@ -85,17 +72,15 @@ axcite    pinkish   kenv                          ; CREATE A PINK NOISE SIGNAL
 kenv      expseg    1, i(gkNseDur), .00001, 1, .00001 ; CREATE AN AMPLITUDE ENVELOPE FOR THE NOISE BURST
 axcite    pinkish   kenv                          ; CREATE A PINK NOISE SIGNAL
           endif
-
 kSwitch   changed   gkcps, gkplk                  ; GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)
           if kSwitch=1 then
           reinit    START
           endif
 START:
-
 ares      repluck   i(gkplk), kamp, icps, kpick, gkrefl, axcite * gkImplsGain ; REPLUCK. NOTE EXCITATION SIGNAL SCALED BY gkImplsGain WHICH IS CREATED BY AN FLTK SLIDER
           rireturn
 aenv      linsegr   1, 0.1, 0                     ; CREATE AN AMPLITUDE ENVELOPE. THIS WILL BE USED TO PREVENT CLICKS.
-          outall    (ares * aenv * gkOutGain)*15  ; SEND AUDIO TO OUTPUTS, SCALE OUTPUT BY gkOutGain WHICH IS CREATED BY AN FLTK SLIDER
+          outall    (ares * aenv * gkOutGain)*13  ; SEND AUDIO TO OUTPUTS, SCALE OUTPUT BY gkOutGain WHICH IS CREATED BY AN FLTK SLIDER
           endin
 </CsInstruments>
 <CsScore>

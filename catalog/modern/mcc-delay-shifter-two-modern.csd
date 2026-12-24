@@ -35,7 +35,7 @@ gFB2@global:k init 0                      // Feedback (Type 2), 0 to 0.99
 gDryGain@global:k init 0                  // Dry Gain, 0 to 1
 gWetGain@global:k init 1                  // Wet Gain, 0 to 1
 // counters      min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gtrans init 0                             // Transposition, -24 to 24
+
 // set_initial_values  value | handle
 
 // instructions and info panel

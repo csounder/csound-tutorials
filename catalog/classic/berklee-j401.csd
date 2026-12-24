@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-j401.csd: Study 4.1: An Oscillator from Two Opcodes
-; Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Jacob Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -73,7 +73,6 @@ instr 1
   reinit UPDATE_PLANET                     // begin a reinitialisation pass
   endif                                    // end of conditional branch
 UPDATE_PLANET:                             // label called 'update_planet'. reinitialisation begins from here
-  greset init 0
   delta:i = (i(gdelta)^6) * (1 - 0.00001) + 0.00001 // CREATE idelta VALUE FROM 0 - 1 INPUT VALUE (THIS IS DONE IN THIS WAY DUE TO PROBLEMS WITH EXPONENTIALLY SCALED FLTK VALUATORS WITH VERY LOW MINIMUM VALUES)
   ax:a, ay:a, az:a planet gmass1, gmass2, gsep, i(gkx), i(gky), i(gkz), i(gkvx), i(gkvy), i(gkvz), delta, i(gfric) // ] [, iskip]
   rireturn                                 // return from reinitialisation

@@ -35,7 +35,7 @@ gisine    ftgen     0, 0, 131072, 10, 1
 
 kbpm      chnget    "HOST_BPM"
 kClockSource init      1             ; ClockSource
-kClockSource init      1
+
           if kClockSource==1 then    ; if internal clock source has been chosen...
 ktempo    =         60               ; Tempo, 20 to 500
           else

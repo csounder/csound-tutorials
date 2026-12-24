@@ -52,7 +52,7 @@ instr 1
   // ga1,ga2 diskin2 "808loop.wav",1,0,1
 
   ginput@global:k init 1                        // input
-  ginput init 1
+
   if changed(ginput) == 1 && ginput == 1 then
   event "i", 2, 0, -1
   endif

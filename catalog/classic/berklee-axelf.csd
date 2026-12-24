@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-axelf.csd: Axel F, Two Ways
-; Chen. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Juno Chen. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

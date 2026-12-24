@@ -46,7 +46,6 @@ gkingain  init      0                               ; Live Input Gain, 0 to 1
 ; COUNTERS             MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT |  X | Y  | OPCODE
 gkmax     init      14                              ; Num. wguide1s, 1 to 100
 gkmin     init      1                               ; Lowest, 1 to 100
-gkinterval init      0.25                           ; Interval, -24 to 24
 
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE

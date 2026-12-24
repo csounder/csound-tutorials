@@ -35,7 +35,7 @@ instr 1
 
   bpm:k = chnget:k("HOST_BPM")
   ClockSource:k init 1          // ClockSource
-  ClockSource init 1
+
   if ClockSource == 1 then      // if internal clock source has been chosen...
   ktempo:k = 60                 // Tempo, 20 to 500
   else

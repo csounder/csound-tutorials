@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-vowel2.csd: One Long Vowel That Changes
-; DeGruttola. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Jennifer DeGruttola. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         10

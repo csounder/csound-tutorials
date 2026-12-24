@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-j205.csd: Study 2.5: Phase in Two Ears
-; Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Jacob Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

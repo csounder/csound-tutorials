@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-project11.csd: Fifteen Layers from One Point
-; Monahan. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Michael Monahan. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

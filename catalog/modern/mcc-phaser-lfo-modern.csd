@@ -69,7 +69,6 @@ instr 1
   level:k init 1                                          // level, 0 to 1
   mix:k init 0.5                                          // mix, 0 to 1
   shape:k init 1                                          // shape
-  shape init 1
 
   // input
   input:k init 1                                          // input

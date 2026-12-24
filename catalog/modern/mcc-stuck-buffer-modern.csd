@@ -23,7 +23,7 @@ instr 1
   InR:a = InL
 
   porttime:k = linseg:k(0, 0.01, 0.05)    // portamento time
-  thresh:k init 0.4                       // thresh, 0 to 1
+  thresh:k = 0.4                          // thresh, 0 to 1
   hold:k init 0                           // hold
   thresh += hold                          // add hold value to threshold value
   FreqMin:k init 0.5                      // FreqMin, 0.1 to 100

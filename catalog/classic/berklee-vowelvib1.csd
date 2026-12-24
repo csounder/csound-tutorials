@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-vowelvib1.csd: Drawn Vowels
-; DeGruttola. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Jennifer DeGruttola. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -54,8 +54,8 @@ skip:                                                     ; LABEL - SKIP TO HERE
 
           instr     1
 gkInSigMode init      1                                   ; InSigMode
-gkinput   init      0                                     ; input
-gkinput   init      1
+gkinput   init      1                                     ; input
+
           if gkInSigMode==1 then
 gasigL    diskin2   "fox.wav", 1, 0, 1                    ; the live input
 gasigR    =         gasigL
@@ -88,7 +88,7 @@ gkinterval init      0.25                                 ; interval, -12 to 12
 gkmax     init      11                                    ; max, 1 to 100
 gkmin     init      1                                     ; min, 1 to 100
 ktype     init      2                                     ; type
-ktype     init      2
+
 gktype    =         ktype - 1                             ; COMBOBOX TO 0-1
 gkAtt     init      0.05                                  ; Att, 0.05 to 10
 gkDec     init      0.05                                  ; Dec, 0.05 to 2
@@ -100,7 +100,7 @@ gkdual    init      0                                     ; dual
 gkLowCut  init      0                                     ; LowCut
 gkStWidth init      0                                     ; StWidth, -0.5 to 0.5
 gkRndFactor init      0                                   ; RndFactor, 0 to 5
-gkTune    init      0                                     ; Tune, -100 to 100
+gkTune    =         0                                     ; Tune, -100 to 100
 gkTune    *=        0.01                                  ; CONVERT FROM CENTS TO SEMITONES
 gkLDiff   =         semitone(-gkStWidth+gkTune)
 gkRDiff   =         semitone(gkStWidth+gkTune)

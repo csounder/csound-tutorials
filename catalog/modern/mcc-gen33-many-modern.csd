@@ -44,7 +44,6 @@ instr 1                                             // manual instrument
   gfrq@global:k = 10                                // frq, 0.5 to 100
   gManualOnOff@global:k init 0                      // ManualOnOff
   gksource@global:k init 1                          // source
-  gksource init 1
 
   porttime:k = linseg:k(0, 0.001, 0.05)
   gfrq = portk(gfrq, porttime)

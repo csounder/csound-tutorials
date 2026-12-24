@@ -15,10 +15,7 @@ nchnls    =         2
 ; LABEL       | WIDTH | HEIGHT | X | Y
 
 ; BUTTONS       ON | OFF | TYPE | WIDTH | HEIGHT |  X | Y | OPCODE | INS | STARTTIM | DUR
-gkInput   init      1                                  ; Noise Burst
-gkInput   init      0                                  ; Sound File
-gkInput   init      3                                  ; Sine Burst
-gkInput   init      0                                  ; Sine Tone
+gkInput   init      0                                  ; Noise Burst
 
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 

@@ -49,8 +49,8 @@ ksens     init      0.65                           ; sens, 0 to 1
 katt      init      0.01                           ; att, 0.001 to 0.5
 krel      init      0.2                            ; rel, 0.001 to 0.5
 kfreq     init      1000                           ; freq, 10 to 10000
-ktype     init      0                              ; type
-ktype     init      1
+ktype     init      1                              ; type
+
 kres      init      0.75                           ; res, 0 to 1
 kdist     init      0                              ; dist, 0 to 1
 klevel    init      1                              ; level, 0 to 1

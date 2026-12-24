@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-nasc.csd: Tuning Systems of Your Own
-; Vynios. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Nassos Vynios. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         10

@@ -43,10 +43,17 @@ instr 1
 BEGIN:
   ashaker:a = shaker(gamp, gfreq, gbeans, gdamp, gtimes, i(gdecay))
   rireturn
-  outs (ashaker * goutgain) * 3.6, (ashaker * goutgain) * 3.6
+  outs (ashaker * goutgain) * 2.3, (ashaker * goutgain) * 2.3
 endin
 </CsInstruments>
 <CsScore>
-i 1 0 10
+i 1 0 1
+i 1 1 1
+i 1 2 1
+i 1 3 1
+i 1 4 1
+i 1 5 1
+i 1 6 1
+i 1 7 1
 </CsScore>
 </CsoundSynthesizer>

@@ -301,7 +301,7 @@ CLIP_INIT:                        // label
   hilbert_cosine:k init 0         // hilbert_cosine
   sig = poscil:a(1, cps)
   CosOut:a, SineOut:a hilbert sig
-  hilbert_sine init 0             // hilbert_sine
+
   if hilbert_sine == 1 then
   sig = SineOut
   elseif hilbert_cosine == 1 then
@@ -322,7 +322,7 @@ CLIP_INIT:                        // label
   // grain
   elseif i(gsrc) == 16 then
   Amp:k init 0.3                  // GAmp, 0 to 1
-  kPitch:k init 1                 // GPitch, 0.1 to 500
+  kPitch:k = 1                    // GPitch, 0.1 to 500
   kPitch *= cps
   Dens:k init cps
   AmpOff:k = 0
@@ -376,11 +376,11 @@ instr 1000                        // launches plant popups
   sig:a = chnget:a("send")
   chnclear "send"
   period:k init 0.01              // period, 0.01 to 0.5
-  period init 0.01
+
   kwsize:k init 2                 // wsize
-  kwsize init 2
+
   maxbin:k init 2                 // maxbin
-  maxbin init 2
+
   minbin:k init 0                 // minbin, 0 to 511
   // kFFTGain chnget "FFTGain"
   if changed(period, kwsize, maxbin, minbin) == 1 then

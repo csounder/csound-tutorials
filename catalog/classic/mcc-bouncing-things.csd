@@ -30,7 +30,7 @@ gkGestureTrigger init      0      ; GestureTrigger
 gkdur     init      4             ; dur, 0.1 to 20
 gkinput   init      2             ; input
 gkFiltType init      1            ; FiltType
-gkFiltType init      1
+
 gkbandwidth init      0.1         ; bandwidth, 0.05 to 2
 
 gkTimeS   init      0.5           ; TimeS, 0.01 to 1

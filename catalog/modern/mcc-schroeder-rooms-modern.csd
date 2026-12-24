@@ -25,7 +25,7 @@ gingain@global:k init 0                    // Live Input Gain, 0 to 1
 gLHall@global:k init 0                     // Large Hall
 gHall@global:k init 0                      // Med. Hall
 gRoom@global:k init 0                      // Med. Room
-gHall init 0                               // Sm. Room
+
 // text input boxes     min   | max  | step  | type | width | height | x   |  y
 glpt1@global:k init p4                     // Loop Time 1, 0.0001 to 0.5
 glpt2@global:k init p5                     // Loop Time 2, 0.0001 to 0.5

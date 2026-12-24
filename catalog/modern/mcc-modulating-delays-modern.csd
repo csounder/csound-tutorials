@@ -91,8 +91,7 @@ instr 1
   MinTone:k init 11    // MinTone, 4 to 14
   MaxTone:k init 11    // MaxTone, 4 to 14
   res:k = chnget:k("res")
-  layers:k init 8      // layers, 1 to 22
-  layers init 1
+  layers:k init 1      // layers, 1 to 22
 
   dry:k init 0         // dry, 0 to 4
   wet:k init 1         // wet, 0 to 4

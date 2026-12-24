@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-effect.csd: Four Alarms
-; Chen. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Juno Chen. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

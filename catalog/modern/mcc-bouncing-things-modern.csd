@@ -30,7 +30,7 @@ instr 1
   gdur@global:k init 4             // dur, 0.1 to 20
   ginput@global:k init 2           // input
   gFiltType@global:k init 1        // FiltType
-  gFiltType init 1
+
   gbandwidth@global:k init 0.1     // bandwidth, 0.05 to 2
 
   gkTimeS@global:k init 0.5        // TimeS, 0.01 to 1

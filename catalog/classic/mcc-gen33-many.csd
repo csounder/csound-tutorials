@@ -58,7 +58,6 @@ gkamp     =         0.1                                    ; amp, 0 to 1
 gkfrq     =         10                                     ; frq, 0.5 to 100
 gkManualOnOff init      0                                  ; ManualOnOff
 gksource  init      1                                      ; source
-gksource  init      1
 
 kporttime linseg    0, 0.001, 0.05
 gkfrq     portk     gkfrq, kporttime

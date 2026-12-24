@@ -23,7 +23,6 @@ nchnls    =         2
 
 ; BUTTONS      ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
 gkOnOff   init      1                   ; Note On/Off
-gkOnOff   init      1                   ; Re-Strike
 gkHoldT30 init      0                   ; Hold
 gkHoldHF  init      0                   ; Hold
 gkx100    init      1                   ; *100

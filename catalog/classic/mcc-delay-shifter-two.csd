@@ -35,7 +35,7 @@ gkFB2     init      0                          ; Feedback (Type 2), 0 to 0.99
 gkDryGain init      0                          ; Dry Gain, 0 to 1
 gkWetGain init      1                          ; Wet Gain, 0 to 1
 ; COUNTERS      MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gktrans   init      0                          ; Transposition, -24 to 24
+
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL

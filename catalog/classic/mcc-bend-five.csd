@@ -44,7 +44,7 @@ asig      diskin    "AndItsAll.wav", kbend, 0, 1            ; CREATE AUDIO FROM 
           outs      asig, asig                              ; SEND AUDIO TO OUPUTS
 
           elseif gkmode=2 then                              ; IF 'DISKIN PLAYER 2' EXAMPLE IS CHOSEN (OPTION 2). HALF-SPEED -> NORMAL-SPEED -> DOUBLE-SPEED
-kbend     init      0                                       ; PITCH BEND OUTPUTS VALUES IN THE RANGE -1 TO 1. EQUILIBRIUM POSITION = 0
+
 kbend     portk     kbend, kporttime                        ; APPLY PORTAMENTO SMOOTHING TO PITCH BEND CHANGES
           if gksource=1 then                                ; IF SOURCE IS 'DRUMS'...
 asig      diskin2   "808loopMono.wav", octave(kbend), 0, 1  ; CREATE AUDIO FROM DISKIN PLAYER USING FILE 1
@@ -54,7 +54,7 @@ asig      diskin    "AndItsAll.wav", octave(kbend), 0, 1    ; CREATE AUDIO FROM 
           outs      asig, asig                              ; SEND AUDIO TO OUPUTS
 
           elseif gkmode=3 then                              ; IF 'TIME-STRETCH 1' EXAMPLE IS CHOSEN (OPTION 3). REVERSE_NORMAL_SPEED -> STOP -> NORMAL_SPEED
-kbend     init      0                                       ; PITCH BEND OUTPUTS VALUES IN THE RANGE -1 TO 1. EQUILIBRIUM POSITION = 0
+
 icps      =         cpsmidinn(p4)                           ; READ IN MIDI PITCH
 irtio     =         icps/cpsoct(8)                          ; CREATE A TRANSPOSITION RATIO (MIDDLE C WILL BE UNISON)
 kbend     portk     kbend, kporttime                        ; APPLY PORTAMENTO SMOOTHING TO PITCH BEND CHANGES
@@ -70,7 +70,7 @@ asig      mincer    aptr2*(ilen2/sr), 1, irtio, gifile2, 0  ; TIME STRETCHING OF
           outs      asig, asig                              ; SEND AUDIO TO OUTPUTS AND CONTROL OUTPUT AMPLITUDE
 
           elseif gkmode=4 then                              ; IF 'TIME-STRETCH 2' EXAMPLE IS CHOSEN (OPTION 4). HALF_SPEED -> NORMAL_SPEED -> DOUBLE_SPEED
-kbend     init      0                                       ; PITCH BEND OUTPUTS VALUES IN THE RANGE -1 TO 1. EQUILIBRIUM POSITION = 0
+
 icps      =         cpsmidinn(p4)                           ; READ IN MIDI PITCH
 irtio     =         icps/cpsoct(8)                          ; CREATE A TRANSPOSITION RATIO (MIDDLE C WILL BE UNISON)
 kbend     =         octave(kbend)                           ; NOW WITHIN THE RANGE 0.5 - 2. EQUILIBRIUM POSITION = 1.
@@ -87,7 +87,7 @@ asig      mincer    aptr2*(ilen2/sr), 1, irtio, gifile2, 0  ; TIME STRETCHING OF
           outs      asig, asig                              ; SEND AUDIO TO OUTPUTS AND CONTROL OUTPUT AMPLITUDE
 
           elseif gkmode=5 then                              ; IF 'PANNING' EXAMPLE IS CHOSEN (OPTION 5). PAN_TO_LEFT -> CENTRE -> PAN_TO_RIGHT
-kbend     init      0                                       ; PITCH BEND OUTPUTS VALUES IN THE RANGE 0 - 1. EQUILIBRIUM POSITION = 0.5
+
 kbend     portk     kbend, kporttime                        ; APPLY PORTAMENTO SMOOTHING TO PITCH BEND CHANGES
 icps      =         cpsmidinn(p4)                           ; READ IN MIDI PITCH
 irtio     =         icps/cpsoct(8)                          ; CREATE A TRANSPOSITION RATIO (MIDDLE C WILL BE UNISON)

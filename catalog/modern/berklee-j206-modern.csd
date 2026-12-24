@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-j206-modern.csd: Study 2.6: Odd and Even
-// Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Jacob Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 10

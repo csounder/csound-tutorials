@@ -83,14 +83,14 @@ aMixR     =         0
 kporttime linseg    0, 0.001, 0.05
 kTotTim   =         1.7                                         ; TotalTime, 0.01 to 4
 kTotTim   portk     kTotTim, kporttime
-kNumber   init      20                                          ; Number, 1 to 32
-kNumber   init      10
-kWarp     init      -0.5                                        ; Warp, -3 to 3
+kNumber   init      10                                          ; Number, 1 to 32
+
+kWarp     init      1                                           ; Warp, -3 to 3
 kWarp     portk     octave(kWarp), kporttime
-kWarp     init      1
+
 kFeedback init      0                                           ; Feedback, 0 to 1
-kAmpCurve init      -0.7                                        ; AmpCurve, -1 to 1
-kAmpCurve init      0
+kAmpCurve init      0                                           ; AmpCurve, -1 to 1
+
 kLPFCurve init      -0.8                                        ; LPFCurve, -1 to 1
 kLPFType  init      2                                           ; LPFType
 kHPFCurve init      0                                           ; HPFCurve, -1 to 1

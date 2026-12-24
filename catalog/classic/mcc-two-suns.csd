@@ -73,7 +73,6 @@ ktrig     changed   gkdelta, gkvx, gkvy, gkvz, gkfric, gkx, gky, gkz, gkreset ; 
           reinit    UPDATE_PLANET                   ; BEGIN A REINITIALISATION PASS
           endif                                     ; END OF CONDITIONAL BRANCH
 UPDATE_PLANET:                                      ; LABEL CALLED 'UPDATE_PLANET'. REINITIALISATION BEGINS FROM HERE
-gkreset   init      0
 idelta    =         (i(gkdelta)^6)*(1-0.00001) + 0.00001 ; CREATE idelta VALUE FROM 0 - 1 INPUT VALUE (THIS IS DONE IN THIS WAY DUE TO PROBLEMS WITH EXPONENTIALLY SCALED FLTK VALUATORS WITH VERY LOW MINIMUM VALUES)
 ax, ay, az planet    gkmass1, gkmass2, gksep, i(gkx), i(gky), i(gkz), i(gkvx), i(gkvy), i(gkvz), idelta, i(gkfric) ; ] [, iskip]
           rireturn                                  ; RETURN FROM REINITIALISATION

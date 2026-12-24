@@ -39,11 +39,11 @@ ktrig     +=        kAutoTrig                      ; add metronome triggers to m
           endif
 
 kRuleLen  init      8                              ; RuleLen, 1 to 27
-kRuleLen  init      8                              ; initial value for rule length (zero would cause a crash)
-kradius   init      2                              ; radius, 1 to 2
-kradius   init      1                              ; initial value for radius (zero would cause a crash)
+
+kradius   init      1                              ; radius, 1 to 2
+
 kelements init      32                             ; elements, 1 to 64
-kelements init      32                             ; initial value for number of elements (zero would cause a crash)
+
 kiter     init      0                              ; number of iterations we are away from the initial state
 
           if changed(kelements)==1 then            ; if number of elements counter has been changed...
@@ -86,7 +86,7 @@ girnd     ftgen     999, 0, 128, 21, 1             ; set random distribution (32
 
           rireturn
 ksync     init      2                              ; sync
-ksync     init      2
+
           if changed(ksync)==1 then
           if ksync==1 then
           chnset    "visible(1)", "NRateID"

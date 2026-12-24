@@ -94,8 +94,7 @@ kwidth    init      0.5      ; width, 0 to 0.5
 kMinTone  init      11       ; MinTone, 4 to 14
 kMaxTone  init      11       ; MaxTone, 4 to 14
 kres      chnget    "res"
-klayers   init      8        ; layers, 1 to 22
-klayers   init      1
+klayers   init      1        ; layers, 1 to 22
 
 kdry      init      0        ; dry, 0 to 4
 kwet      init      1        ; wet, 0 to 4

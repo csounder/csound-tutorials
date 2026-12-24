@@ -22,7 +22,6 @@ gkOnOff   init      1                                           ; On/Off
 ; SLIDERS                   MIN  |  MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
 gkbasefreq init      100                                        ; Base Frequency, 20 to 20000
 ; XY PANELS          MINX | MAXX | MINY | MAXY | EXPX | EXPY |   DISPX   | DISPY  | WIDTH | HEIGHT | X | Y
-gkbasefreq init      100
 gkindex   init      3
 ; SLIDERS                   MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
 gkCarAmp  init      0.2                                         ; Carrier Amplitude, 0 to 1

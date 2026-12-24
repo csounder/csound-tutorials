@@ -43,10 +43,17 @@ kSwitch   changed   gkdecay  ; GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch
 BEGIN:
 ashaker   shaker    gkamp, gkfreq, gkbeans, gkdamp, gktimes, i(gkdecay)
           rireturn
-          outs      (ashaker * gkoutgain)*3.6, (ashaker * gkoutgain)*3.6
+          outs      (ashaker * gkoutgain)*2.3, (ashaker * gkoutgain)*2.3
           endin
 </CsInstruments>
 <CsScore>
-i 1 0 10
+i 1 0 1
+i 1 1 1
+i 1 2 1
+i 1 3 1
+i 1 4 1
+i 1 5 1
+i 1 6 1
+i 1 7 1
 </CsScore>
 </CsoundSynthesizer>

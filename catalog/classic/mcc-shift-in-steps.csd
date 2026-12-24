@@ -229,8 +229,8 @@ aInR      =         aInL
 ; aInR  = aInL
 
 kFeedback init      0.9                           ; Feedback, 0 to 1
-kNIter    init      3                             ; NIter, 1 to 10
-kNIter    init      1
+kNIter    init      1                             ; NIter, 1 to 10
+
 kDelay    =         0.1                           ; Delay, 0.01 to 4
 kSmooth   init      0                             ; Smooth, 0 to 99
 kMode     init      1                             ; Mode
@@ -284,7 +284,7 @@ kSemitones =         log2(kRatio)*12
 
 iMaxDelay =         4
 kWindow   init      1                             ; Window
-kWindow   init      1
+
           if changed(kWindow)==1 then
           reinit    UPDATE
           endif
@@ -293,7 +293,7 @@ iWfn      =         giHanning + i(kWindow) - 1
 
           if kMode==1 then
 kFBMethod init      1                             ; FBMethod
-kFBMethod init      1
+
           if kFBMethod==1 then
 aPS_L, aPS_R pitchshifter aInL, aInR, kRatio, kFeedback, kDelay, kSmooth, iMaxDelay, iWfn
           elseif kFBMethod==2 then

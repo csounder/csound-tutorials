@@ -34,11 +34,11 @@ instr 1
   if (cps <= 440) kgoto b
 
 a:
-  resom:k init 0        // controller 71, 0 to 200
-  harmm:k init 1.46457  // controller 72, 1 to 60
-  cutoffm:k init 5000   // controller 74, 30 to 6000
-  panfrqm:k init 0.01   // controller 73, .01 to 100
-  level:k init 127      // controller 7, 0 to 127
+  resom:k init 40        // controller 71, 0 to 200
+  harmm:k init 1.46457   // controller 72, 1 to 60
+  cutoffm:k init 5000    // controller 74, 30 to 6000
+  panfrqm:k init 0.01    // controller 73, .01 to 100
+  level:k init 127       // controller 7, 0 to 127
   kpan:k = oscil:k(0.5, panfrqm, 1)
   panlfo:k = kpan + 0.5
 
@@ -58,15 +58,13 @@ a:
   mix:a = lowp3 + (bp3 * resom)
   bal:a = balance(mix, a5)
   a6:a = linenr:a(bal, 0.01, 0.4, 0.5)
-  outs (panlfo * a6) / 21845, ((1 - panlfo) * a6) / 21845
+  outs (panlfo * a6) / 35617, ((1 - panlfo) * a6) / 35617
   kgoto contin
 
 b:
-  cutoffm init 5000     // controller 74, 30 to 5000
-  resom init 40         // controller 71, 40 to 200
-  panfrqm init 0.01     // controller 73, .01 to 50
-  depthm:k init 4.03622 // controller 72, 0.1 to 500
-  level init 127        // controller 7, 0 to 127
+
+  depthm:k init 4.03622  // controller 72, 0.1 to 500
+
   ratem:i = 10
   k1:k = randh:k(depthm, ratem)
   klfo:k = oscil:k(depthm * 0.5, ratem * 0.5, 1)
@@ -80,7 +78,7 @@ b:
   a6 = rezzy(a5, cutoffm + k1, resom)
   a7:a = rezzy(a6, cutoffm + k1, resom)
   mix = linenr:a(a7 + a3 * 3.35, 0.1, 0.4, 0.2)
-  outs (mix * panlfo) / 21845, (mix * (1 - panlfo)) / 21845
+  outs (mix * panlfo) / 35617, (mix * (1 - panlfo)) / 35617
   kgoto contin
 
 contin:
@@ -92,11 +90,11 @@ instr 2
   cps:i = cpsmidinn(p4)
   amp:i = 10000 * p5 / 127
 
-  index:k init 0        // controller 71, 0 to 8
+  index:k init 0         // controller 71, 0 to 8
   lforate:k init 1.11811 // controller 72, 1 to 16
-  cutoffm:k init 5000   // controller 74, 30 to 6000
-  method:k init 0       // controller 73, 0 to 127
-  level:k init 127      // controller 7, 0 to 127
+  cutoffm:k init 5000    // controller 74, 30 to 6000
+  method:k init 0        // controller 73, 0 to 127
+  level:k init 127       // controller 7, 0 to 127
 
   if (method == 0) kgoto direct
   if (method < 127) kgoto lfo
@@ -133,21 +131,21 @@ contin:
   mix:a = lowp3 + (bp3 * kreson)
   bal:a = balance(mix, a5)
   a2 = linenr:a(bal, 0.01, 0.4, 0.5)
-  outs a2 / 21845, a2 / 21845
+  outs a2 / 35617, a2 / 35617
 
 endin
 
-instr 3                 // Synth With 2 VCO's, 2 LFO's And Ringmod. Created by Cook. MIDIfied by Ignacio Longo on 04/09/02.
+instr 3                  // Synth With 2 VCO's, 2 LFO's And Ringmod. Created by Cook. MIDIfied by Ignacio Longo on 04/09/02.
 
   cps:i = cpsmidinn(p4)
   amp:i = 10000 * p5 / 127
 
   ringm:k init 0.0551181 // controller 72, 0 to 7
-  resom:k init 20       // controller 71, 20 to 150
-  cutoffm:k init 5000   // controller 74, 30 to 5000
-  cpsm:k init 0         // controller 73, 0 to 30
-  rev:k init 0          // controller 1, 0 to 127
-  level:k init 127      // controller 7, 0 to 127
+  resom:k init 20        // controller 71, 20 to 150
+  cutoffm:k init 5000    // controller 74, 30 to 5000
+  cpsm:k init 0          // controller 73, 0 to 30
+  rev:k init 0           // controller 1, 0 to 127
+  level:k init 127       // controller 7, 0 to 127
   vco1:a = vco(level * 2, cps + cpsm, 1, 1, 3, 1)
   avco2:a = vco(level * 2, cps + cpsm, 1, 4, 4, 1)
   ring:a = vco1 * avco2 / 32767
@@ -155,7 +153,7 @@ instr 3                 // Synth With 2 VCO's, 2 LFO's And Ringmod. Created by C
   vcf:a = rezzy(mix, cutoffm, resom)
   mix1:a = balance(vcf, avco2)
   a2:a = linenr:a(mix1, 0.01, 0.2, 0.1)
-  outs a2 / 21845, a2 / 21845
+  outs a2 / 35617, a2 / 35617
 
   if (rev >= 1) kgoto Rev
   if (rev == 0) kgoto Cont
@@ -171,7 +169,7 @@ endin
 instr 109
 
   rvb:a = nreverb(grvb, 6, 0.1)
-  outs rvb / 21845, rvb / 21845
+  outs rvb / 35617, rvb / 35617
   grvb = 0
 
 endin

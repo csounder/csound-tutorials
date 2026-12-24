@@ -46,7 +46,6 @@ gingain@global:k init 0                  // Live Input Gain, 0 to 1
 // counters             min | max | STEP1 | STEP2 | type | width | height |  x | y  | opcode
 gmax@global:k init 14                    // Num. wguide1s, 1 to 100
 gmin@global:k init 1                     // Lowest, 1 to 100
-ginterval init 0.25                      // Interval, -24 to 24
 
 // set initial values of fltk valuators
 // value | handle

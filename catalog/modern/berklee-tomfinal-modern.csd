@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-tomfinal-modern.csd: Final Project with Percussion
-// Tom. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Tom Owen. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

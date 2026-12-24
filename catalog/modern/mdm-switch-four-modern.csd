@@ -34,8 +34,8 @@ instr 1
   // 3=instr3
   // 4=instr4
   // //////////////////////////////////////////////////////////////////////
-  ctr1:k init 0.5                       // controller 22, 0 to 1
-  ctr2:k init 0.5                       // controller 23, 0 to 1
+  ctr1:k init 32                        // controller 22, 0 to 1
+  ctr2:k init 32                        // controller 23, 0 to 1
   // //////////////////////////////////////////////////////////////////////
   if jump > 1 goto two                  // IMIDIC7 dependent jump
   // instrument 1 (simple oscillator plus amp envelope)
@@ -45,8 +45,7 @@ instr 1
 two:
   if jump > 2 goto three
   // instrument 2 (FM synthesis)
-  ctr1 init 32
-  ctr2 init 32
+
   kmp = linenr:k(amp, 0.04, 0.2, 0.03)  // ampenv
   ndx:k = oscil1i(0, 30, 0.6, 10)       // mod index control
   a1 = foscili(kmp, cps, 1, ctr1 * 8, ndx * ctr2, 1)
@@ -55,8 +54,7 @@ three:
   if jump > 3 goto four
   // instrument 3 (ring modulation )
   kmp = linenr:k(amp, 0.04, 0.2, 0.03)  // ampenv
-  ctr1 init 32
-  ctr2 init 32
+
   am1:a = oscili:a(kmp, cps, 1)         // carrier
   am2:a = oscili:a(cps, cps * ctr2 * 2, 1) // modulator
   a1 = am1 * 4 + (ctr1 * am1 * am2 * 0.5) // ring modulation

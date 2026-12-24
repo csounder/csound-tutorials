@@ -25,7 +25,7 @@ gkingain  init      0                        ; Live Input Gain, 0 to 1
 gkLHall   init      0                        ; Large Hall
 gkHall    init      0                        ; Med. Hall
 gkRoom    init      0                        ; Med. Room
-gkHall    init      0                        ; Sm. Room
+
 ; TEXT INPUT BOXES     MIN   | MAX  | STEP  | TYPE | WIDTH | HEIGHT | X   |  Y
 gklpt1    init      p4                       ; Loop Time 1, 0.0001 to 0.5
 gklpt2    init      p5                       ; Loop Time 2, 0.0001 to 0.5

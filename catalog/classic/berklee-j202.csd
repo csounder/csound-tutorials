@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-j202.csd: Study 2.2: Phase of a Pan
-; Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Jacob Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -39,10 +39,17 @@ instr 1
 BEGIN:
   asekere:a = sekere(i(gamp), i(gdettack), i(gnum), i(gdamp), i(gmaxshake))
   rireturn
-  outs asekere * 1.6, asekere * 1.6
+  outs asekere * 1.2, asekere * 1.2
 endin
 </CsInstruments>
 <CsScore>
-i 1 0 10
+i 1 0 1
+i 1 1 1
+i 1 2 1
+i 1 3 1
+i 1 4 1
+i 1 5 1
+i 1 6 1
+i 1 7 1
 </CsScore>
 </CsoundSynthesizer>

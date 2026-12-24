@@ -54,8 +54,8 @@ endop                                          // end of udo
 
 instr 1
   gInSigMode@global:k init 1                   // InSigMode
-  ginput@global:k init 0                       // input
-  ginput init 1
+  ginput@global:k init 1                       // input
+
   if gInSigMode == 1 then
   gsigL@global:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   gsigR@global:a = gsigL
@@ -88,7 +88,7 @@ instr 1
   gmax@global:k init 11                        // max, 1 to 100
   gmin@global:k init 1                         // min, 1 to 100
   type:k init 2                                // type
-  type init 2
+
   gtype@global:k = type - 1                    // combobox to 0-1
   gAtt@global:k init 0.05                      // Att, 0.05 to 10
   gDec@global:k init 0.05                      // Dec, 0.05 to 2
@@ -100,7 +100,7 @@ instr 1
   gLowCut@global:k init 0                      // LowCut
   gStWidth@global:k init 0                     // StWidth, -0.5 to 0.5
   gRndFactor@global:k init 0                   // RndFactor, 0 to 5
-  gTune@global:k init 0                        // Tune, -100 to 100
+  gTune@global:k = 0                           // Tune, -100 to 100
   gTune *= 0.01                                // convert from cents to semitones
   gLDiff@global:k = semitone(-gStWidth + gTune)
   gRDiff@global:k = semitone(gStWidth + gTune)

@@ -227,8 +227,8 @@ instr 1
   // aInR  = aInL
 
   Feedback:k init 0.9                   // Feedback, 0 to 1
-  NIter:k init 3                        // NIter, 1 to 10
-  NIter init 1
+  NIter:k init 1                        // NIter, 1 to 10
+
   kDelay:k = 0.1                        // Delay, 0.01 to 4
   Smooth:k init 0                       // Smooth, 0 to 99
   kMode:k init 1                        // Mode
@@ -282,7 +282,7 @@ instr 1
 
   MaxDelay:i = 4
   kWindow:k init 1                      // Window
-  kWindow init 1
+
   if changed(kWindow) == 1 then
   reinit UPDATE
   endif
@@ -291,7 +291,7 @@ UPDATE:
 
   if kMode == 1 then
   FBMethod:k init 1                     // FBMethod
-  FBMethod init 1
+
   if FBMethod == 1 then
   PS_L:a, PS_R:a pitchshifter InL, InR, Ratio, Feedback, kDelay, Smooth, MaxDelay, Wfn
   elseif FBMethod == 2 then

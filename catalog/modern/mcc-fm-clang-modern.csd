@@ -47,7 +47,7 @@ instr 1                                         // Read in widgets
   gSustain@global:k init 1                      // Sustain
   gCarKyb@global:k init 0                       // CarKyb, -4 to 4
   gStWidth@global:k init 0.01                   // StWidth, 0 to 0.2
-  gStWidth init 0.01
+
   gStMix@global:k init 0.5                      // StMix, 0 to 1
   gDryWet@global:k init 0.3                     // RvbDryWet, 0 to 1
   gDry@global:k = table:k(gDryWet, gDryMap, 1)  // map dry/wet control

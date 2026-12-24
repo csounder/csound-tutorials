@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-j402-modern.csd: Study 4.2: Sync with a Phasor
-// Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Jacob Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

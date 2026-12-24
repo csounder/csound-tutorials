@@ -48,8 +48,8 @@ instr 1
   att:k init 0.01                           // att, 0.001 to 0.5
   rel:k init 0.2                            // rel, 0.001 to 0.5
   freq:k init 1000                          // freq, 10 to 10000
-  type:k init 0                             // type
-  type init 1
+  type:k init 1                             // type
+
   res:k init 0.75                           // res, 0 to 1
   dist:k init 0                             // dist, 0 to 1
   level:k init 1                            // level, 0 to 1

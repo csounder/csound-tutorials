@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-j103.csd: Study 1.3: Bias on a Vibrato
-; Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Jacob Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         10

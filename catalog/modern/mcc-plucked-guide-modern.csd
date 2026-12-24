@@ -15,10 +15,7 @@ nchnls = 2
 // label       | width | height | x | y
 
 // buttons       on | off | type | width | height |  x | y | opcode | ins | starttim | dur
-gInput@global:k init 1                               // Noise Burst
-gInput init 0                                        // Sound File
-gInput init 3                                        // Sine Burst
-gInput init 0                                        // Sine Tone
+gInput@global:k init 0                               // Noise Burst
 
 // value display boxes label  | width | height | x |  y
 

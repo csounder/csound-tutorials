@@ -52,7 +52,7 @@ ga2       =         ga1
 ; ga1,ga2 diskin2 "808loop.wav",1,0,1
 
 gkinput   init      1                              ; input
-gkinput   init      1
+
           if changed(gkinput)==1&&gkinput==1 then
           event     "i", 2, 0, -1
           endif

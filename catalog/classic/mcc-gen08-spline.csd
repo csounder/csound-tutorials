@@ -22,9 +22,9 @@ giwave    ftgen     1, 0, 512, 8, 0, 512/16, rnd(2)-1, 512/16, rnd(2)-1, 512/16,
           instr     1
 ; read in widgets
 gknodes   init      16                                          ; nodes, 1 to 16
-gknodes   init      16
+
 kwrap     init      16                                          ; wrap, 2 to 16
-kwrap     init      16
+
 kspeed    init      1                                           ; speed, 1 to 5
 gklevel   init      0.1                                         ; level, 0 to 1
 gkreverb  init      0.1                                         ; reverb, 0 to 1

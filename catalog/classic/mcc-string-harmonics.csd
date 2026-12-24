@@ -47,7 +47,7 @@ gkWet     table     gkDryWet, giWetMap, 1     ;
 gkRvbSize init      0.55                      ; RvbSize, 0.4 to 0.999
 gkRvbLPF  init      3000                      ; RvbLPF, 50 to 20000
 gkStWidth init      0.01                      ; StWidth, 0.0001 to 0.1
-gkStWidth init      0.01                      ; (can't be zero at i-time)
+
 gkStMix   init      0.5                       ; StMix, 0 to 1
 gkfeedback init      1                        ; feedback, 0 to 1
 gkcutoff  init      1                         ; cutoff, 0.001 to 1

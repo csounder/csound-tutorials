@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-j503-modern.csd: Study 5.3: Sequencer with Envelopes
-// Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Jacob Joaquin. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

@@ -27,8 +27,8 @@ ijump     =         2                      ; controller 21, 0 to 4
 ; 3=instr3
 ; 4=instr4
 ; //////////////////////////////////////////////////////////////////////
-kctr1     init      0.5                    ; controller 22, 0 to 1
-kctr2     init      0.5                    ; controller 23, 0 to 1
+kctr1     init      32                     ; controller 22, 0 to 1
+kctr2     init      32                     ; controller 23, 0 to 1
 ; //////////////////////////////////////////////////////////////////////
           if ijump > 1 goto two            ; IMIDIC7 DEPENDENT JUMP
 ; instrument 1 (simple oscillator plus amp envelope)
@@ -38,8 +38,7 @@ a1        oscili    kmp, icps, 2           ; AUDIO OSCILLATOR
 two:
           if ijump > 2 goto three
 ; iNSTRUMENT 2 (FM SYNTHESIS)
-kctr1     init      32
-kctr2     init      32
+
 kmp       linenr    iamp, .04, .2, .03     ; AMPENV
 kndx      oscil1i   0, 30, .6, 10          ; MOD INDEX CONTROL
 a1        foscili   kmp, icps, 1, kctr1*8, kndx*kctr2, 1
@@ -48,8 +47,7 @@ three:
           if ijump > 3 goto four
 ; iNSTRUMENT 3 (RING MODULATION )
 kmp       linenr    iamp, .04, .2, .03     ; AMPENV
-kctr1     init      32
-kctr2     init      32
+
 am1       oscili    kmp, icps, 1           ; CARRIER
 am2       oscili    icps, icps*kctr2*2, 1  ; MODULATOR
 a1        =         am1*4+(kctr1*am1*am2*.5) ; RING MODULATION

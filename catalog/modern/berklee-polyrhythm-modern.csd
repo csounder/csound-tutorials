@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-polyrhythm-modern.csd: Polyrhythm with FM Drums
-// Chen. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Juno Chen. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 10
