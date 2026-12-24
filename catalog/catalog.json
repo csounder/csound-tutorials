@@ -72672,7 +72672,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "soundin.5"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/net-brreverb1",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/net-brreverb1.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/net-brreverb1.csd",
@@ -85457,7 +85459,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "soundin.5"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/book-grainin",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/book-grainin.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/book-grainin.csd",
@@ -87448,7 +87452,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "soundin.5"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/book-mb4",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/book-mb4.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/book-mb4.csd",
@@ -87577,7 +87583,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "soundin.5"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/book-mb5",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/book-mb5.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/book-mb5.csd",
@@ -87716,7 +87724,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "soundin.5"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/book-mb6",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/book-mb6.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/book-mb6.csd",
@@ -102577,7 +102587,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "Kick"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-drum",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-drum.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-drum.csd",
@@ -105978,7 +105990,10 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "Kick",
+    "snare"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-genjam-75",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-genjam-75.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-genjam-75.csd",
@@ -106522,7 +106537,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "Kick"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-genjam-1a",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-genjam-1a.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-genjam-1a.csd",
@@ -108353,7 +108370,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "phaser"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-whales",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-whales.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-whales.csd",
@@ -109846,7 +109865,9 @@
     "table"
    ],
    "parameters": [],
-   "soundfiles": [],
+   "soundfiles": [
+    "snare"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-triads",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-triads.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-triads.csd",
@@ -110143,7 +110164,10 @@
     "table"
    ],
    "parameters": [],
-   "soundfiles": [],
+   "soundfiles": [
+    "Kick",
+    "snare"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-drum-sequence2",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-drum-sequence2.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-drum-sequence2.csd",
@@ -110669,7 +110693,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-stringcircular"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot00",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot00.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-toot00.csd",
@@ -110746,7 +110772,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-stringcircular"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot01",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot01.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-toot01.csd",
@@ -110828,7 +110856,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-string"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot02",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot02.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-toot02.csd",
@@ -110915,7 +110945,13 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-string",
+    "128-stringcircular",
+    "128x8-cylinder",
+    "128x8-grid",
+    "128x8-torus"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot03",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot03.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-toot03.csd",
@@ -111007,7 +111043,13 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-string",
+    "128-stringcircular",
+    "128x8-cylinder",
+    "128x8-grid",
+    "128x8-torus"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot04",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot04.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-toot04.csd",
@@ -111135,7 +111177,13 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-string",
+    "128-stringcircular",
+    "128x8-cylinder",
+    "128x8-grid",
+    "128x8-torus"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot08",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot08.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-toot08.csd",
@@ -111268,7 +111316,13 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-string",
+    "128-stringcircular",
+    "128x8-cylinder",
+    "128x8-grid",
+    "128x8-torus"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot09",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot09.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-toot09.csd",
@@ -111401,7 +111455,13 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-string",
+    "128-stringcircular",
+    "128x8-cylinder",
+    "128x8-grid",
+    "128x8-torus"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot10",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot10.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-toot10.csd",
@@ -111539,6 +111599,9 @@
     }
    ],
    "soundfiles": [
+    "128-string",
+    "128-stringcircular",
+    "128x8-cylinder",
     "samp_fox.aif",
     "samp_hellorcb.aif",
     "samp_whiteNoise.aif"
@@ -111606,6 +111669,9 @@
     }
    ],
    "soundfiles": [
+    "128-spiral-8x16x128x2x1over2",
+    "128-string",
+    "128x8-cylinder",
     "samp_hellorcb.aif"
    ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot13b",
@@ -111667,7 +111733,14 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-spiral-8x16x128x2x1over2",
+    "128-string",
+    "128-stringcircular",
+    "128x8-cylinder",
+    "128x8-grid",
+    "128x8-torus"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot15",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot15.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-toot15.csd",
@@ -111752,7 +111825,14 @@
     }
    ],
    "soundfiles": [
-    "fox.wav"
+    "circstr_128",
+    "cyl_128x8",
+    "fox.wav",
+    "grid_128x8",
+    "left_right",
+    "spiral-8x16x128x2x1over2",
+    "str_128",
+    "tor_128x8"
    ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot16",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot16.mp3",
@@ -111820,7 +111900,14 @@
     }
    ],
    "soundfiles": [
-    "samp_120_BT_Fast_Satellite.wav"
+    "128-left_rightX",
+    "128-stringX",
+    "128-stringcircularX",
+    "128x8-cylinderX",
+    "128x8-gridX",
+    "128x8-torusX",
+    "samp_120_BT_Fast_Satellite.wav",
+    "spiral-8x16x128x2x1over2"
    ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-toot18",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-toot18.mp3",
@@ -111933,7 +112020,12 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "circularstring-128",
+    "cylinder-128x8",
+    "spiral-8x16x128x2x1over2",
+    "string-128"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-midi-adsr",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-midi-adsr.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-midi-adsr.csd",
@@ -111995,7 +112087,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "torus-128x8"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-midi-lfo",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-midi-lfo.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-midi-lfo.csd",
@@ -112055,7 +112149,10 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "spiral-8x16x128x2x1over2",
+    "string-128"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-midi-path",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-midi-path.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-midi-path.csd",
@@ -112123,7 +112220,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "string-128"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-midi-verb",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-midi-verb.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-midi-verb.csd",
@@ -112185,7 +112284,11 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "circularstring-128",
+    "grid-128x8",
+    "spiral-8x16x128x2x1over2"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-midi-layer",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-midi-layer.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-midi-layer.csd",
@@ -112251,7 +112354,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "string-128"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-bass",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-bass.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-scan-bass.csd",
@@ -112314,6 +112419,7 @@
     }
    ],
    "soundfiles": [
+    "circularstring-128",
     "fox.wav"
    ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-resonator",
@@ -112379,7 +112485,9 @@
     }
    ],
    "soundfiles": [
-    "sp_hamlet.aif"
+    "cylinder-128x8",
+    "sp_hamlet.aif",
+    "spiral-8x16x128x2x1over2"
    ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-scan-hamlet",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-scan-hamlet.mp3",
@@ -112441,7 +112549,9 @@
     }
    ],
    "soundfiles": [
-    "13eat3.aiff"
+    "13eat3.aiff",
+    "circularstring-128",
+    "cylinder-128x8"
    ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-swarm",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-swarm.mp3",
@@ -112578,7 +112688,11 @@
     }
    ],
    "soundfiles": [
+    "circularstring-128",
+    "cylinder-128x8",
+    "grid-128x8",
     "string-128.matrix",
+    "torus-128x8",
     "voice.wav"
    ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-reznik-scanpiece",
@@ -112716,7 +112830,10 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "circularstring-128",
+    "string-128"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-markley",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-markley.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-markley.csd",
@@ -112853,7 +112970,10 @@
     }
    ],
    "soundfiles": [
-    "fm4.wav"
+    "cylinder-128x8",
+    "fm4.wav",
+    "spiral-8x16x128x2x1over2",
+    "string-128"
    ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-rice-bowl",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-rice-bowl.mp3",
@@ -113002,7 +113122,10 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "128-string",
+    "128-stringcircular"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-pendulum-clock",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-pendulum-clock.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-pendulum-clock.csd",
@@ -113206,7 +113329,9 @@
      "unit": ""
     }
    ],
-   "soundfiles": [],
+   "soundfiles": [
+    "LANGHOF.WAV"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-virtual-bow",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-virtual-bow.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-virtual-bow.csd",
@@ -114022,6 +114147,7 @@
    ],
    "parameters": [],
    "soundfiles": [
+    "bass",
     "hihat1.aif",
     "kick1.aif"
    ],
@@ -114465,7 +114591,9 @@
     "table"
    ],
    "parameters": [],
-   "soundfiles": [],
+   "soundfiles": [
+    "snare"
+   ],
    "page": "https://richardboulanger.com/csound-book/catalog/#/i/mod-drums-triads",
    "audio": "https://richardboulanger.com/csound-book/catalog/audio/mod-drums-triads.mp3",
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mod-drums-triads.csd",
