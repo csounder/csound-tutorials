@@ -2173,7 +2173,7 @@ kbright   portk     kbright, kporttime                          ; SMOOTH MOVEMEN
 afreq     interp    cpsoct((kenv*4*kbright)+8+ktonemod)
 asig      butlpsr   asig, afreq                                 ; LOWPASS FILTER THE SOUND (CALL UDO)
 aL, aR    pan2      asig*gklevel, gkpan                         ; scale amplitude level and create stereo panned signal
-          outs      aL*30, aR*30                                ; SEND AUDIO TO THE OUTPUTS
+          outs      aL*15, aR*15                                ; SEND AUDIO TO THE OUTPUTS
 gasendL   =         gasendL+aL*gkRvbMix
 gasendR   =         gasendR+aR*gkRvbMix
 gkNoteTrig =         0                                          ; reset new-note trigger (in case it was '1')
@@ -2182,7 +2182,7 @@ gkNoteTrig =         0                                          ; reset new-note
           instr     5                                           ; reverb
           if gkRvbMix==0 kgoto SKIP_REVERB
 aL, aR    reverbsc  gasendL, gasendR, gkRvbSize, 12000
-          outs      aL*30, aR*30
+          outs      aL*15, aR*15
           clear     gasendL, gasendR
 SKIP_REVERB:
           endin

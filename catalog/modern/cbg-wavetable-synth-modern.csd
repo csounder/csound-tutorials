@@ -553,7 +553,7 @@ RESTART_ENVELOPE:
   freq:a = interp(cpsoct((kenv * 4 * bright) + 8 + tonemod))
   sig = butlpsr(sig, freq)                    // lowpass filter the sound (call udo)
   aL:a, aR:a pan2 sig * glevel, gpan          // scale amplitude level and create stereo panned signal
-  outs aL * 30, aR * 30                       // send audio to the outputs
+  outs aL * 15, aR * 15                       // send audio to the outputs
   gsendL = gsendL + aL * gRvbMix
   gsendR = gsendR + aR * gRvbMix
   gNoteTrig = 0                               // reset new-note trigger (in case it was '1')
@@ -562,7 +562,7 @@ endin
 instr 5                                       // reverb
   if gRvbMix == 0 kgoto SKIP_REVERB
   aL:a, aR:a reverbsc gsendL, gsendR, gRvbSize, 12000
-  outs aL * 30, aR * 30
+  outs aL * 15, aR * 15
   clear gsendL, gsendR
 SKIP_REVERB:
 endin
