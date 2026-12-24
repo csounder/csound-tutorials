@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-sean1-modern.csd: Three Oscillators Cross the Room
-// Sean. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Sean Meagher. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // net-flare-modern.csd: Flare
-// Miller. From The Csound Catalog: Internet Collections. Modern (Csound 7) style.
+// Dennis Miller. From The Csound Catalog: Internet Collections. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 10

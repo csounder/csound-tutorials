@@ -1,0 +1,96 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// man-squinewave-modern.csd: Squinewave
+// Csound Reference Manual. From The Csound Catalog: Csound Reference Manual. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+// aSyncin, FMod for instr 2
+gafmod@global:a init 0
+gsync@global:a init 0
+
+// Modulator squinewave
+instr 1
+  // freq start, end
+  cps:a = line:a(p4, p3, p5)
+  // shape start, end
+  aclip:a = line:a(p6, p3, p7)
+  skew:a = line:a(p8, p3, p9)
+
+  // ar, async   squinewave   aFreq , aclip, askew [, asyncin, iMinSweep, iphase]
+  out1:a, gsync squinewave cpsoct(cps), aclip, skew, 0, 17
+
+  outs1 out1 * 0.85
+
+  gaFMod@global:a = out1
+endin
+
+// squinewave using gaFMod and gasync input from i1
+instr 2
+  // freq & shape start, end
+  cps:a = line:a(p4, p3, p5)
+  aclip:a = line:a(p6, p3, p7)
+  skew:a = line:a(p8, p3, p9)
+
+  FMindex:a = line:a(p10, p3, p11)
+  syncin:a = gsync * p12
+  freq:a = cpsoct(cps + FMindex * gaFMod)
+
+  // ar  squinewave   aFreq, aclip, askew [, asyncin, iMinSweep, iphase]
+  out2:a = squinewave(freq, aclip, skew, syncin)
+
+  outs2 out2 * 0.85
+endin
+</CsInstruments>
+<CsScore>
+// First part instr 1 hardsyncs instr 2 (p12)
+
+//           p4=fund   clip     skew
+i 1 0 1.  6.11 6.06 0   1  -1  +1
+i 1 + 1.  pp5  2.03 pp7 0  pp9 0
+i 1 + 1.  pp5  7.11 pp7 .8 pp9 -.8
+i 1 + 2.  pp5  8.11 pp7 .2 pp9 1
+i 1 + .5  pp5  6.05 pp7 .5 pp9 -.6
+i 1 + 2.5 pp5  6.05 pp7 1  pp9 1
+
+//           p4=fund   clip     skew      p10=FM    p12=sync
+i 2 0 .5 1.08 2.06 0   .3 -.5 +.5 0    0 1
+i 2 + .5 pp5  4.03 pp7 .5 pp9 -.6 pp11 . .
+i 2 + .5 pp5  5.11 pp7 1  pp9 .5  pp11 . .
+i 2 + .5 pp5  6.01 pp7 .8 pp9 -.5 pp11 . .
+i 2 + .5 pp5  2.11 pp7 .1 pp9 .3  pp11 . .
+i 2 + .5 pp5  3.11 pp7 .8 pp9 -.8 pp11 . .
+i 2 + 2. pp5  4.00 pp7 0  pp9 0   pp11 . .
+i 2 + 3. pp5  3.00 pp7 .3 pp9 1   pp11 . .
+
+s  // End section, reset clock
+
+// Second part instr 1 outputs FM for instr 2 (p10, p11)
+
+//           p4=fund   clip     skew
+i 1 0 1.  6.11 6.06 0   1  -.3 +.3
+i 1 + 1.  pp5  2.03 pp7 0  pp9 0
+i 1 + 1.  pp5  7.11 pp7 .8 pp9 .8
+i 1 + 2.  pp5  8.11 pp7 0  pp9 .4
+i 1 + .5  pp5  6.05 pp7 .5 pp9 -.6
+i 1 + 2.5 pp5  6.05 pp7 .4 pp9 .8
+
+//           p4=fund   clip     skew      p10=FM    p12=sync
+i 2 0 .5 8.08 6.06 0   .3 -.5 +.5 0    3  0
+i 2 + .5 pp5  6.03 pp7 .5 pp9 -.6 pp11 2  .
+i 2 + .5 pp5  5.11 pp7 1  pp9 .5  pp11 <  .
+i 2 + .5 pp5  6.01 pp7 .8 pp9 -.5 pp11 1  .
+i 2 + .5 pp5  5.11 pp7 .5 pp9 .3  pp11 <  .
+i 2 + .5 pp5  9.04 pp7 .1 pp9 -.3 pp11 .5 .
+i 2 + 2. pp5  8.11 pp7 .4 pp9 .4  pp11 2  .
+i 2 + 3. pp5  8.11 pp7 0  pp9 0   pp11 3  .
+
+e
+</CsScore>
+</CsoundSynthesizer>

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; net-fmsweep.csd: FM Sweeps
-; Miller. From The Csound Catalog: Internet Collections. Classic style.
+; Dennis Miller. From The Csound Catalog: Internet Collections. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; net-gensond.csd: A Bell Read by Two Oscillators
-; Miller. From The Csound Catalog: Internet Collections. Classic style.
+; Dennis Miller. From The Csound Catalog: Internet Collections. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -1,0 +1,118 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// man-vosim-modern.csd: VOSIM
+// Rasmus Ekman. From The Csound Catalog: Csound Reference Manual. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+// function tables
+Tab1@global:i = ftgen(1, 0, 32768, 9, 1, 1, 0)  // sine wave
+Tab17@global:i = ftgen(17, 0, 32768, 9, 0.5, 1, 0)  // half sine wave
+
+// By Rasmus Ekman 2008
+
+// Square each point in table #p4. This should only be run once in the performance.
+instr 10
+
+  ndex:i = tableng:i(p4)
+  ndex = ndex - 1                            // start from last point
+loop:
+  val:i = table:i(ndex, p4)
+  val = val * val
+  tablew val, ndex, p4
+  ndex = ndex - 1
+  if ndex < 0 igoto endloop
+  igoto loop
+endloop:
+endin
+
+// vosim instrument. Sweeps kfund and kform between start-end values.
+// Attempts to smooth spectral transitions as pulse count changes
+// p4:     amp
+// p5, p6: fund beg-end
+// p7, p8: form beg-end
+// p9:     amp decay (ignored)
+// p10:    pulse count (ignored - calc internally)
+// p11:    pulse length mod
+// p12:    skip (for tied events)
+// p13:    don't fade out (if followed by tied note)
+instr 1
+  kamp:k init p4
+  // freq start, end
+  fund:k = line:k(p5, p3, p6)
+  // formant start, end
+  form:k = line:k(p7, p3, p8)
+
+  // Get many pulses as we can fit
+  PulseCount:k = (form / fund)               // init p10
+
+  // Attempt to smooth steps between formant bandwidth,
+  // matching decay to the current pulse count and remaining silent part
+  PulseREM:k = PulseCount - int(PulseCount)  // Pulse remainder (empty samples after last pulse)
+  Droprate:k = PulseREM / (PulseCount - 1)   // Decay per pulse (after the 1st)
+  Decay:k = kamp - Droprate
+  // Guard against kamp going negative (since kDecay is subtracted from each pulse)
+  if (Decay * (PulseCount - 1)) > kamp then
+  Decay = kamp / PulseCount
+  endif
+
+  // Try this to get more bumpy spectral changes when pulse count changes
+  // kDecay = p9
+
+  PulseFactor:k init p11
+
+  // ar vosim kamp, kFund, kForm, kDecay, kPulseCount, kPulseFactor, ifn [, iskip]
+  ar1:a = vosim(kamp, fund, form, Decay, PulseCount, PulseFactor, 17, p12)
+
+  // scale amplitude for 16-bit files, with quick fade out
+  amp:a init 0.61
+  if (p13 != 0) goto nofade
+  amp = linseg:a(0.61, p3 - 0.02, 0.61, 0.02, 0)
+nofade:
+  outall ar1 * amp
+endin
+</CsInstruments>
+<CsScore>
+i 10 0 0 17  // init run only, square table 17
+
+// Vosim score
+
+// Picking some formants from the table in Csound manual
+
+//       p4=amp  fund     form      decay pulses pulsemod [skip] nofade
+// tenor a -> e
+i 1 0 .5 .5  280 240 650  400  .03 5 1 0 0
+i 1 . .  .3  .   .   1080 1700 .03 5 . . .
+i 1 . .  .2  .   .   2650 2600 .03 5 . . .
+i 1 . .  .15 .   .   2900 3200 .03 5 . . .
+
+// tenor a -> o
+i 1 0.6 .2 .5  300 210 650  400  .03 5 1 0 1
+i 1 .   .  .3  .   .   1080 800  .03 5 . . .
+i 1 .   .  .2  .   .   2650 2600 .03 5 . . .
+i 1 .   .  .15 .   .   2900 2800 .03 5 . . .
+// tenor o -> aah
+i 1 .8 .3 .5  210 180 400  650  .03 5 1 1 1
+i 1 .  .  .3  .   .   800  1080 .03 5 . . .
+i 1 .  .  .2  .   .   2600 2650 .03 5 . . .
+i 1 .  .  .15 .   .   2800 2900 .03 5 . . .
+// tenor aa -> i
+i 1 1.1 .2 .5  180 250 650  290  .03 5 1 1 1
+i 1 .   .  .3  .   .   1080 1870 .03 5 . . .
+i 1 .   .  .2  .   .   2650 2800 .03 5 . . .
+i 1 .   .  .15 .   .   2900 3250 .03 5 . . .
+// tenor i -> u
+i 1 1.3 .3 .5  250 270 290  350  .03 5 1 1 0
+i 1 .   .  .3  .   .   1870 600  .03 5 . . .
+i 1 .   .  .2  .   .   2800 2700 .03 5 . . .
+i 1 .   .  .15 .   .   3250 2900 .03 5 . . .
+
+e
+</CsScore>
+</CsoundSynthesizer>

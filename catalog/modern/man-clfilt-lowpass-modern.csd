@@ -1,0 +1,36 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// man-clfilt-lowpass-modern.csd: Classic Filters: Low-Pass
+// Csound Reference Manual. From The Csound Catalog: Csound Reference Manual. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+instr 1  // white noise
+
+  sig:a = rand:a(0.5)
+  outs sig, sig
+
+endin
+
+instr 2  // filtered noise
+
+  sig:a = rand:a(0.9)
+  // Lowpass filter signal asig with a
+  // 10-pole Butterworth at 500 Hz.
+  a1:a = clfilt(sig, 500, 0, 10)
+  outs a1, a1
+
+endin
+</CsInstruments>
+<CsScore>
+i 1 0 2
+i 2 2 2
+e
+</CsScore>
+</CsoundSynthesizer>

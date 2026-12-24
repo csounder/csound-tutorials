@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; net-blast2.csd: Blast in Cycles per Second
-; Miller. From The Csound Catalog: Internet Collections. Classic style.
+; Dennis Miller. From The Csound Catalog: Internet Collections. Classic style.
 
 sr        =         44100
 ksmps     =         32
