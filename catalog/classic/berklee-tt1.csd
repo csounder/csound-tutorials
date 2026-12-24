@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-tt1.csd: The Third Toot, First Homework
-; Thunder. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Larry Shurtzor (Big Thunder). From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

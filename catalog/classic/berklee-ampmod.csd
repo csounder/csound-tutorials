@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-ampmod.csd: Amplitude Modulation, 0 to 200 Percent
-; Ciarcia. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Joe Ciarcia. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

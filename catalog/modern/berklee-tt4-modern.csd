@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-tt4-modern.csd: The Fourth Toot, Chorus
-// Thunder. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Larry Shurtzor (Big Thunder). From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

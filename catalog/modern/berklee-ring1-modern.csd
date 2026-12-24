@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-ring1-modern.csd: Rings
-// Mariano. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Matt Mariano. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

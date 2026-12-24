@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-midterm4-modern.csd: Midterm: FM on the Move
-// Ciarcia. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Joe Ciarcia. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

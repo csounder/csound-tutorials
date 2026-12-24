@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-tt6a.csd: The Sixth Toot, Choose a Wave
-; Thunder. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Larry Shurtzor (Big Thunder). From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

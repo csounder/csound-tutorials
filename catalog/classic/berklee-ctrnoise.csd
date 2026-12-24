@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; berklee-ctrnoise.csd: Noise around a Center
-; Ciarcia. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
+; Joe Ciarcia. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
 ksmps     =         32

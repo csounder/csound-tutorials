@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-tt6d-modern.csd: The Sixth Toot, a Longer Piece
-// Thunder. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Larry Shurtzor (Big Thunder). From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

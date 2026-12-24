@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // berklee-subtract2-modern.csd: Subtraction with Pan
-// Ciarcia. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
+// Joe Ciarcia. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32
