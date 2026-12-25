@@ -1,4 +1,4 @@
-const TOTAL=4431,AUTH=384;
+const TOTAL=4479,AUTH=386;
 /* The Csound Catalogue: browse, listen, compare, change and play */
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],app=$('#app');
 const es=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
