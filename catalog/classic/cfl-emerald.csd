@@ -1,0 +1,190 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; cfl-emerald.csd: Emerald
+; Richard Boulanger, Colman O'Reilly. From The Csound Catalog: Csound for Live. Classic style.
+
+sr        =         44100
+ksmps     =         32
+nchnls    =         2
+0dbfs     =         1
+
+; ;  Emerald
+; ; A real-time adaptation of "Green"
+; ;  by Richard Boulanger
+; ;  from "Trapped in Convert - 1979"
+; ; Adapted for CsoundForLive by Colman O'Reilly
+; ; www.csoundforlive.com
+gkcenttmp init      0     ; Cents, -100 to 100
+gksemi    init      0     ; Semitones, -12 to 12
+gkvoices  init      12    ; Num Of Voices, 1 to 24
+gkp11     init      5     ; Mod Index, 1 to 20
+gkp9      init      0.24  ; Carrier Gliss, 0 to 2
+gkp3      init      2.7   ; Mod Attack, 0.5 to 10
+gkp10     init      3.5   ; Mod Sustain, 1 to 20
+gkp8      init      0.5   ; Pan Direction, 0 to 1
+gkrev     init      0.23  ; Reverb Time, 0 to 1
+gkpan     init      2.02  ; Reverb Pan Rate, 0 to 5
+gkatt     init      0.37  ; Attack, 0.001 to 10
+gkdec     init      1     ; Decay, 0 to 1
+gksus     init      0.74  ; Sustain, 0 to 1
+gkrel     init      1     ; Release, 0 to 10
+gkspread  init      0.5   ; Spread, -1 to 1
+gkdetune  init      -0.02 ; Detune, -0.5 to 0.5
+
+; Native migration: original GUI defaults; host reapplies current state before prime.
+          seed      0
+
+garvb     init      0
+          turnon    2
+
+; ctrlinit  1, 7,100, 3,64, 13,64, 14,90, 15,64, 16,30
+
+; ; Voice "Stealing" Instrument
+          instr     1999  ; the end
+          event_i   "e", 0, 12
+          endin
+
+          instr     2
+kinstr    init      3
+kactive   active    kinstr
+          if kactive > gkvoices then
+          turnoff2  kinstr, 1, 0
+          endif
+          endin
+
+          instr     3
+
+; p6 = AMP
+; p7 = REVERB SEND FACTOR
+; p8 = PAN DIRECTION
+; ... (1.0 = L -> R, 0.1 = R -> L)
+; p9 = CARRIER FREQ
+; p10 = MODULATOR FREQ
+; p11 = MODULATION INDEX
+; p12 = RAND FREQ
+
+; ip3            = 1 ;midic7    16, 1,10
+
+; Tuning Block:
+gkbend    init      0     ; pitch bend
+imidinn   =         p4
+kcent     =         gkcenttmp * 0.01
+kfrq1     =         cpsmidinn(imidinn + gksemi + kcent + gkbend)
+kfrq2     =         cpsmidinn(imidinn + gksemi + kcent + gkdetune + gkbend)
+iamp      =         1*p5/127
+iamp      =         iamp*.15
+
+ip6       =         1     ; midic7 7, 0, 2000
+; kp7            midic7    9, 0, 1
+ip8       =         1     ; midic7 10, .1, 1
+ip9       =         4     ; midic7 11, 1, 10
+ip9       =         int(ip9)
+; ip10      = 2;     midic7    12, 1, 10
+; ip10           =         int(ip10)
+; kp11      = 1;     midic7    13, 1, 10
+ip12      =         1     ; midic7 14, 1, 10
+
+; k1             line      ip9, i(gkp3), 1
+k1        linsegr   i(gkp9), i(gkp3), 1, 1, 1, 0, 0.001
+
+k2        madsr     i(gkp3), .1, i(gkp10), 1
+; k2             line      1, i(gkp3), i(gkp10)
+
+k4        expsegr   2, i(gkp3), ip12, i(gkp3), 2, 0, 0.001
+k5        linsegr   0, i(gkp3) * .8, 8, i(gkp3) * .2, 8, 0, 0.001
+k7        randh     gkp11, k4
+k6        oscil     k4, k5, 1, .3
+
+kenv1     madsr     i(gkatt), i(gkdec), i(gksus), i(gkrel)
+; xamp, xcps,       xcar, xmod, kndx, ifn [,iphs]
+a1        foscil    kenv1, kfrq1 + k6, k1, k2, k7, 1
+a2        foscil    kenv1, kfrq2 + k6, k1, k2, k7, 1
+
+kpan      linsegr   int(i(gkp8)), i(gkp3) * .7, frac(i(gkp8)), p3 * .3, int(i(gkp8)), 0, 0.001
+
+kmgate    =         1     ; linsegr 0, .1, 1, 1, 0
+
+aout1     =         a1 * kpan * kmgate
+aout2     =         a2 * (1 - kpan) * kmgate
+
+; ;Spread Section:
+aoutL     =         ((aout1 * gkspread) + (aout2 * (1 - gkspread))) *.5
+aoutR     =         ((aout2 * (1-gkspread)) + (aout2 * gkspread))   *.5
+
+          outs      aoutL*iamp, aoutR*iamp
+garvb     =         garvb + (a1 * .5)
+          endin
+
+          instr     99    ; P4 = PANRATE
+iamp      =         .5
+k1        oscil     .5, gkpan, 1
+k2        =         .5 + k1
+k3        =         1 - k2
+asig      reverb    garvb, 2.1
+asig      dcblock2  asig
+          outs      asig*k2*gkrev*iamp, asig*k3*(-1)*gkrev*iamp
+          clear     garvb
+          endin
+
+; Host Off/queue recovery: clear held notes and reset the original reverb.
+</CsInstruments>
+<CsScore>
+i 1999 0 12  ; stops after 12 seconds
+; TRAPPED IN CONVERT
+; Richard Boulanger
+; i1: p6=amp,p7=vibrat,p8=glisdeltime (default < 1),p9=frqdrop
+; i2: p6=amp,p7=rvbsnd,p8=lfofrq,p9=num of harmonics,p10=sweeprate
+; i3: p6=amp,p7=rvbsnd,p8=rndfrq
+; i4: p6=amp,p7=fltrswp:strtval,p8=fltrswp:endval,p9=bdwth,p10=rvbsnd
+; i5: p6=amp,p7=rvbatn,p8=pan:1.0,p9=carfrq,p10=modfrq,p11=modndx,p12=rndfrq
+; i6: p5=swpfrq:strt,p6=swpfrq:end,p7=bndwth,p8=rvbsnd,p9=amp
+; i7: p4=amp,p5=frq,p6=strtphse,p7=endphse,p8=ctrlamp(.1-1),p9=ctrlfnc
+; p10=audfnc(f2,f3,f14,p11=rvbsnd
+; i8: p4=amp,p5=swpstrt,p6=swpend,p7=bndwt,p8=rnd1:cps,p9=rnd2:cps,p10=rvbsnd
+; i9: p4=delsnd,p5=frq,p6=amp,p7=rvbsnd,p8=rndamp,p9=rndfrq
+; i10: p4=0,p5=frq,p6=amp,p7=rvbsnd,p8=rndamp,p9=rndfrq
+; i11: p4=delsnd,p5=frq,p6=amp,p7=rvbsnd
+; i12: p6=amp,p7=swpstrt,p8=swppeak,p9=bndwth,p10=rvbsnd
+; i13: p6=amp,p7=vibrat,p8=dropfrq
+; i98: p2=strt,p3=dur
+; i99: p4=pancps
+; FUNCTIONS
+f 1 0 8192 10 1
+f 2 0 512 10 10 8 0 6 0 4 0 1
+f 3 0 512 10 10 0 5 5 0 4 3 0 1
+f 4 0 2048 10 10 0 9 0 0 8 0 7 0 4 0 2 0 1
+f 5 0 2048 10 5 3 2 1 0
+f 6 0 2048 10 8 10 7 4 3 1
+f 7 0 2048 10 7 9 11 4 2 0 1 1
+f 8 0 2048 10 0 0 0 0 7 0 0 0 0 2 0 0 0 1 1
+f 9 0 2048 10 10 9 8 7 6 5 4 3 2 1
+f 10 0 2048 10 10 0 9 0 8 0 7 0 6 0 5
+f 11 0 2048 10 10 10 9 0 0 0 3 2 0 0 1
+f 12 0 2048 10 10 0 0 0 5 0 0 0 0 0 3
+f 13 0 2048 10 10 0 0 0 0 3 1
+f 14 0 512 9 1 3 0 3 1 0 9 .333 180
+f 15 0 8192 9 1 1 90
+f 16 0 2048 9 1 3 0 3 1 0 6 1 0
+f 17 0 9 5 .1 8 1
+f 18 0 17 5 .1 10 1 6 .4
+f 19 0 16 2 1 7 10 7 6 5 4 2 1 1 1 1 1 1 1 1
+f 20 0 16 -2 0 30 40 45 50 40 30 20 10 5 4 3 2 1 0 0 0
+f 21 0 16 -2 0 20 15 10 9 8 7 6 5 4 3 2 1 0 0
+f 22 0 9 -2 .001 .004 .007 .003 .002 .005 .009 .006
+
+i 99 0 9.5 32
+
+; a phrase for the keyboard: p4 = MIDI key, p5 = velocity
+i 3 0   0.57 48 100
+i 3 0.6 0.57 55 80
+i 3 1.2 0.57 60 90
+i 3 1.8 0.57 63 85
+i 3 2.4 0.57 67 95
+i 3 3   0.57 72 110
+i 3 3.6 0.57 70 90
+i 3 4.2 1.14 67 80
+</CsScore>
+</CsoundSynthesizer>
