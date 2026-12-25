@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // rcb-no-future-modern.csd: No Future
-// Matthew J. Thies. From The Csound Catalog: Processing Studies. Modern (Csound 7) style.
+// Matthew Thies. From The Csound Catalog: Processing Studies. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

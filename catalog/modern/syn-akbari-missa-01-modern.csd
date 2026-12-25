@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // syn-akbari-missa-01-modern.csd: A Choir a Fifth Above Itself
-// Dave Akbari. From The Csound Catalog: Catalog 3.0: Synthesis. Modern (Csound 7) style.
+// David Akbari. From The Csound Catalog: Catalog 3.0: Synthesis. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

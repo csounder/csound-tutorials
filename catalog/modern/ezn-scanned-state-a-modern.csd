@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // ezn-scanned-state-a-modern.csd: A State: Scanned Strings
-// Matthew J. Thies. From The Csound Catalog: The Csound Ezine. Modern (Csound 7) style.
+// Matthew Thies. From The Csound Catalog: The Csound Ezine. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

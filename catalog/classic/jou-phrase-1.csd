@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; jou-phrase-1.csd: Phrase Loops 1: a Phrase in the Score
-; Jim Aiken. From The Csound Catalog: The Csound Journal. Classic style.
+; Jim Aikin. From The Csound Catalog: The Csound Journal. Classic style.
 
 sr        =         44100
 ksmps     =         32

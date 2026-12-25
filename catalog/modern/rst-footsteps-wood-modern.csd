@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // rst-footsteps-wood-modern.csd: Footsteps on Wood
-// Sarah, with Dr.C. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
+// Richard Boulanger, with Dr.C. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

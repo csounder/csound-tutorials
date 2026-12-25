@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; ppl-long-morph.csd: Particles: a Long Morph
-; Oeyvind Brandtsegg. From The Csound Catalog: Dr.B's Models: Friends and Colleagues. Classic style.
+; Øyvind Brandtsegg. From The Csound Catalog: Dr.B's Models: Friends and Colleagues. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; jou-phrase-14.csd: Phrase Loops 4: Tables and a Metronome
-; Jim Aiken. From The Csound Catalog: The Csound Journal. Classic style.
+; Jim Aikin. From The Csound Catalog: The Csound Journal. Classic style.
 
 sr        =         44100
 ksmps     =         32

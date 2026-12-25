@@ -5,6 +5,7 @@
 <CsInstruments>
 // syn-bass-clarinet-modern.csd: Bass Clarinet
 // After Andrew Horner and Lydia Ayers. From The Csound Catalog: Catalog 3.0: Synthesis. Modern (Csound 7) style.
+// After the book Cooking with Csound by Horner and Ayers (A-R Editions): https://www.areditions.com/horner-cooking-with-csound-das018.html
 
 sr = 44100
 ksmps = 32

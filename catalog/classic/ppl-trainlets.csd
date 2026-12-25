@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; ppl-trainlets.csd: Particles: Trainlets
-; Oeyvind Brandtsegg. From The Csound Catalog: Dr.B's Models: Friends and Colleagues. Classic style.
+; Øyvind Brandtsegg. From The Csound Catalog: Dr.B's Models: Friends and Colleagues. Classic style.
 
 sr        =         44100
 ksmps     =         32

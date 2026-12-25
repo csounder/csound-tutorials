@@ -5,6 +5,7 @@
 <CsInstruments>
 ; mod-flute1.csd: A Flute from Groups of Harmonics
 ; After Andrew Horner and Lydia Ayers. From The Csound Catalog: Dr.B's Models: Synthesis and Generative. Classic style.
+; After the book Cooking with Csound by Horner and Ayers (A-R Editions): https://www.areditions.com/horner-cooking-with-csound-das018.html
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // jou-phrase-19-modern.csd: Phrase Loops 5: a Filter that Follows
-// Jim Aiken. From The Csound Catalog: The Csound Journal. Modern (Csound 7) style.
+// Jim Aikin. From The Csound Catalog: The Csound Journal. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

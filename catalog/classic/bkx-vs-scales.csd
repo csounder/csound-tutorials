@@ -4,7 +4,8 @@
 </CsOptions>
 <CsInstruments>
 ; bkx-vs-scales.csd: Virtual Sound: A Scale in a Table
-; Riccardo Bianchini and Alessandro Cipriani. From The Csound Catalog: Books, Concerts and Workshops. Classic style.
+; Riccardo Bianchini and Alessandro Cipriani. From The Csound Catalog: Virtual Sound, by Bianchini and Cipriani. Classic style.
+; From the book Virtual Sound by Bianchini and Cipriani (ConTempoNet): https://contemponet.com/titolo/virtual-sound/
 
 sr        =         44100
 ksmps     =         32

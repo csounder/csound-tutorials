@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // mod-feedback-modern.csd: An Instrument Made of Feedback
-// Oeyvind Brandtsegg. From The Csound Catalog: Dr.B's Models: Synthesis and Generative. Modern (Csound 7) style.
+// Øyvind Brandtsegg. From The Csound Catalog: Dr.B's Models: Synthesis and Generative. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

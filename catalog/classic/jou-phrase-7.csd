@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; jou-phrase-7.csd: Phrase Loops 2: an Instrument that Plays a Phrase
-; Jim Aiken. From The Csound Catalog: The Csound Journal. Classic style.
+; Jim Aikin. From The Csound Catalog: The Csound Journal. Classic style.
 
 sr        =         44100
 ksmps     =         32

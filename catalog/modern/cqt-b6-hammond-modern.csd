@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // cqt-b6-hammond-modern.csd: B6: A Tone Wheel Organ
-// Josep M Comajuncosas. From The Csound Catalog: CsoundQt Examples. Modern (Csound 7) style.
+// Josep M. Comajuncosas. From The Csound Catalog: CsoundQt Examples. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

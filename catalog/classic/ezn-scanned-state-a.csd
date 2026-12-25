@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; ezn-scanned-state-a.csd: A State: Scanned Strings
-; Matthew J. Thies. From The Csound Catalog: The Csound Ezine. Classic style.
+; Matthew Thies. From The Csound Catalog: The Csound Ezine. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // syn-akbari-138-drum-simple-modern.csd: Drums and an FM Lead
-// Dave Akbari. From The Csound Catalog: Catalog 3.0: Synthesis. Modern (Csound 7) style.
+// David Akbari. From The Csound Catalog: Catalog 3.0: Synthesis. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

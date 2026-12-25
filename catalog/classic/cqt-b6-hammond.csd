@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; cqt-b6-hammond.csd: B6: A Tone Wheel Organ
-; Josep M Comajuncosas. From The Csound Catalog: CsoundQt Examples. Classic style.
+; Josep M. Comajuncosas. From The Csound Catalog: CsoundQt Examples. Classic style.
 
 sr        =         44100
 ksmps     =         32

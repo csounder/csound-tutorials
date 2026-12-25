@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // syn-akbari-moog-am-modern.csd: Moog Voice, Sequenced
-// Dave Akbari. From The Csound Catalog: Catalog 3.0: Synthesis. Modern (Csound 7) style.
+// David Akbari. From The Csound Catalog: Catalog 3.0: Synthesis. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

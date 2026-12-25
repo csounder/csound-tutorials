@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // ppl-asynchronous-modern.csd: Particles: Asynchronous
-// Oeyvind Brandtsegg. From The Csound Catalog: Dr.B's Models: Friends and Colleagues. Modern (Csound 7) style.
+// Øyvind Brandtsegg. From The Csound Catalog: Dr.B's Models: Friends and Colleagues. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 10

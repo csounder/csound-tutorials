@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // jou-phrase-10-modern.csd: Phrase Loops 3: Transpose the Phrase
-// Jim Aiken. From The Csound Catalog: The Csound Journal. Modern (Csound 7) style.
+// Jim Aikin. From The Csound Catalog: The Csound Journal. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

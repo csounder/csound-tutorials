@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; ezn-scanned-state-d.csd: D State: Fof Clouds
-; Matthew J. Thies. From The Csound Catalog: The Csound Ezine. Classic style.
+; Matthew Thies. From The Csound Catalog: The Csound Ezine. Classic style.
 
 sr        =         44100
 ksmps     =         32

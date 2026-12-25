@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; ct3-dorian-gray.csd: Dorian Gray
-; Anthony M. Kozar Jr. From The Csound Catalog: Catalog 3.0: MIDI, Opcode Tricks and Collections. Classic style.
+; Anthony Kozar. From The Csound Catalog: Catalog 3.0: MIDI, Opcode Tricks and Collections. Classic style.
 
 sr        =         44100
 ksmps     =         32

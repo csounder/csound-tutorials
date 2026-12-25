@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // rst-wolf-modern.csd: A Wolf Howls
-// Sarah, with Dr.C. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
+// Richard Boulanger, with Dr.C. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

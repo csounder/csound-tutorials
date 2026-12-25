@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; rcb-river.csd: Now He Sits by the River
-; Matthew J. Thies. From The Csound Catalog: Processing Studies. Classic style.
+; Matthew Thies. From The Csound Catalog: Processing Studies. Classic style.
 
 sr        =         44100
 ksmps     =         10

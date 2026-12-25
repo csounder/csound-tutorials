@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; jou-phrase-10.csd: Phrase Loops 3: Transpose the Phrase
-; Jim Aiken. From The Csound Catalog: The Csound Journal. Classic style.
+; Jim Aikin. From The Csound Catalog: The Csound Journal. Classic style.
 
 sr        =         44100
 ksmps     =         32

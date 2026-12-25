@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; man-fof2.csd: FOF with a Moving Grain
-; Andres Cabrera. From The Csound Catalog: Csound Reference Manual. Classic style.
+; Andrés Cabrera. From The Csound Catalog: Csound Reference Manual. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -5,6 +5,7 @@
 <CsInstruments>
 // mod-french-horn-modern.csd: A French Horn
 // After Andrew Horner and Lydia Ayers. From The Csound Catalog: Dr.B's Models: Synthesis and Generative. Modern (Csound 7) style.
+// After the book Cooking with Csound by Horner and Ayers (A-R Editions): https://www.areditions.com/horner-cooking-with-csound-das018.html
 
 sr = 44100
 ksmps = 32

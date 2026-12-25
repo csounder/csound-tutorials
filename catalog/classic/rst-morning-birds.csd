@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; rst-morning-birds.csd: Birds in the Morning
-; Sarah, with Dr.C. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
+; Richard Boulanger, with Dr.C. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
 
 sr        =         44100
 ksmps     =         32

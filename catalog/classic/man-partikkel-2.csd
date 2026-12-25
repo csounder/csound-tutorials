@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; man-partikkel-2.csd: Partikkel, Second Example
-; Joachim Heintz, Oeyvind Brandtsegg. From The Csound Catalog: Csound Reference Manual. Classic style.
+; Joachim Heintz, Øyvind Brandtsegg. From The Csound Catalog: Csound Reference Manual. Classic style.
 
 sr        =         44100
 ksmps     =         20

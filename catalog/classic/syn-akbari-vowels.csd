@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; syn-akbari-vowels.csd: Ten Vowels
-; Dave Akbari. From The Csound Catalog: Catalog 3.0: Synthesis. Classic style.
+; David Akbari. From The Csound Catalog: Catalog 3.0: Synthesis. Classic style.
 
 sr        =         44100
 ksmps     =         32

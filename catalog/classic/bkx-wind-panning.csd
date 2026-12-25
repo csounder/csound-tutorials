@@ -4,7 +4,8 @@
 </CsOptions>
 <CsInstruments>
 ; bkx-wind-panning.csd: Four Ways to Pan
-; Andrew Horner and Lydia Ayers. From The Csound Catalog: Books, Concerts and Workshops. Classic style.
+; Andrew Horner and Lydia Ayers. From The Csound Catalog: Cooking with Csound, by Horner and Ayers. Classic style.
+; From the book Cooking with Csound by Horner and Ayers (A-R Editions): https://www.areditions.com/horner-cooking-with-csound-das018.html
 
 sr        =         44100
 ksmps     =         32
