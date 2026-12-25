@@ -98623,7 +98623,7 @@
     "spatial"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An opcode calls itself to start many voices. They wander at random, and then they all slide to octaves of the same note, as in a famous sound from the cinema.",
    "after": "",
    "notes_from_source": "",
@@ -101951,7 +101951,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two oscillators with their own wave, width and tuning go through a filter and an envelope, as in a simple hardware synthesizer. The score plays it with twenty settings per note.",
    "after": "",
    "notes_from_source": "",
@@ -102097,7 +102097,7 @@
     "modal"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Noise and small pulses go through twelve narrow filters at partials of one pitch, and the width of every filter drifts. It sounds like wind that has learned to sing.",
    "after": "",
    "notes_from_source": "",
@@ -102164,7 +102164,7 @@
     "formant"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Five filters turn noise and pulses into a voice. Tables hold the vowels of five singers, from bass to soprano, and each note glides from one vowel to another.",
    "after": "",
    "notes_from_source": "",
@@ -103023,7 +103023,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Every grain is a note of its own. The rate climbs from 1 to 100 per second, then the length of the grains shrinks, and then their pitch rises.",
    "after": "",
    "notes_from_source": "",
@@ -103113,7 +103113,7 @@
     "granular"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Five streams of tiny grains make the five formants of a voice. The same tables and the same score as in the filter version, and a much more human sound.",
    "after": "",
    "notes_from_source": "",
@@ -103209,7 +103209,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "200 equal grains per second make a clear tone. In the first half their timing becomes random, and in the second half their pitch, until only a cloud is left.",
    "after": "",
    "notes_from_source": "",
@@ -103286,7 +103286,7 @@
     "granular"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Pitch, length and density of the grains wander on smooth random curves, and every few seconds the wave inside the grains changes.",
    "after": "",
    "notes_from_source": "",
@@ -103344,7 +103344,7 @@
     "granular"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Twenty long grains per second play together as one tone. Then random phase makes a chorus of them, and random pitch makes a swarm.",
    "after": "",
    "notes_from_source": "",
@@ -103400,7 +103400,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A tone starts at once and fades to nothing in two seconds.",
    "after": "",
    "notes_from_source": "",
@@ -103455,7 +103455,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "p3 is the length of the note, and if the envelope uses it, the fade ends exactly with the note.",
    "after": "",
    "notes_from_source": "",
@@ -103510,7 +103510,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Four segments in one linseg. Only the sustain gets longer with the note.",
    "after": "",
    "notes_from_source": "",
@@ -103565,7 +103565,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The envelope rises for half of the note and falls for the other half, in a tenth of a second as well as in five seconds.",
    "after": "",
    "notes_from_source": "",
@@ -103620,7 +103620,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Both slide from 300 to 600 Hz in one second. Then linseg waits, and line keeps climbing.",
    "after": "",
    "notes_from_source": "",
@@ -103676,7 +103676,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "line and expon take the same tone away. The straight one sounds late and sudden, and the curved one sounds natural.",
    "after": "",
    "notes_from_source": "",
@@ -103732,7 +103732,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "expon can never reach zero. The three notes stop at a thousandth, a millionth and far less, and the smaller the number, the faster the sound seems to vanish.",
    "after": "",
    "notes_from_source": "",
@@ -103794,7 +103794,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Half a sine wave is read once during each note. The notes get shorter and shorter until they are only clicks.",
    "after": "",
    "notes_from_source": "",
@@ -103850,7 +103850,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "lpshold holds the notes and loopseg draws the envelopes, both at the same clock of 90 beats a minute. Everything else drifts: the filter, the resonance, the decay and the distortion.",
    "after": "",
    "notes_from_source": "",
@@ -103919,7 +103919,7 @@
     "spatial"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A band of noise swings from left to right four times. The first way is simple and leaves a hole in the middle, and the others fill it with roots and sines.",
    "after": "",
    "notes_from_source": "",
@@ -103984,7 +103984,7 @@
     "spatial"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same swing with the opcode pan2, which knows three of the panning laws.",
    "after": "",
    "notes_from_source": "",
@@ -104046,7 +104046,7 @@
     "spatial"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Put on headphones. Pulses of noise walk around you once and then climb over your head. The measured ears of a dummy head do the work.",
    "after": "",
    "notes_from_source": "",
@@ -104106,7 +104106,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same sawtooth is closed by tone, butlp and moogladder. The first is gentle, the second is steeper and the third adds a resonance.",
    "after": "",
    "notes_from_source": "",
@@ -104164,7 +104164,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "atone, buthp and bqrez take away the low end of a sawtooth.",
    "after": "",
    "notes_from_source": "",
@@ -104222,7 +104222,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "reson and butbp glide across a sawtooth, and then they close in on noise until it is a whistle.",
    "after": "",
    "notes_from_source": "",
@@ -104281,7 +104281,7 @@
     "modal"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A click of noise once a second goes through a comb filter. The echoes get closer until they melt into a pitch, and the pitch climbs.",
    "after": "",
    "notes_from_source": "",
@@ -104338,7 +104338,7 @@
     "delay"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A short tone every two seconds, and one quiet echo after .3 seconds.",
    "after": "",
    "notes_from_source": "",
@@ -104396,7 +104396,7 @@
     "delay"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Half of the echo goes back into the delay, so each echo has an echo of its own.",
    "after": "",
    "notes_from_source": "",
@@ -104454,7 +104454,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The delay time wanders between .05 and .2 seconds. The tone bends up and down with it, as it does when a wall comes closer.",
    "after": "",
    "notes_from_source": "",
@@ -104513,7 +104513,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Three echoes at uneven times come out of the same line, and the last one is fed back. The rhythm feels random and is not.",
    "after": "",
    "notes_from_source": "",
@@ -104572,7 +104572,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Pink noise and a copy of it that is delayed by less than a hundredth of a second. The delay swings slowly, and you hear the jet.",
    "after": "",
    "notes_from_source": "",
@@ -104629,7 +104629,7 @@
     "reverb"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Short clicks of noise go through a global signal into the reverb freeverb.",
    "after": "",
    "notes_from_source": "",
@@ -104683,7 +104683,7 @@
     "reverb"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same clicks travel over the zak patch bay to reverbsc, the reverb of Sean Costello.",
    "after": "",
    "notes_from_source": "",
@@ -104740,7 +104740,7 @@
     "reverb"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same clicks once more. This time they use a named channel to get to nreverb.",
    "after": "",
    "notes_from_source": "",
@@ -104799,7 +104799,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Schroeder's reverb from the sixties, written out: four combs and two allpass filters. Random drums play in four rooms, from a tight box to a cave.",
    "after": "",
    "notes_from_source": "",
@@ -105041,7 +105041,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A guitar piece at normal speed, then twice as slow, then up to twenty times as slow, and then with another pitch at the same speed. sndwarp does both and keeps them apart.",
    "after": "",
    "notes_from_source": "",
@@ -105127,7 +105127,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Every twelve seconds a new layer starts at a random place in the recording, almost frozen, at a random transposition of up to two octaves. The layers last forty seconds and swim in reverb.",
    "after": "",
    "notes_from_source": "",
@@ -105191,7 +105191,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "granule splits the recording into 64 streams of grains. The gaps and the grains grow and shrink, and the streams stand in octaves or in other chords.",
    "after": "",
    "notes_from_source": "",
@@ -105587,7 +105587,7 @@
     "sampling"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One line reads a sound file from the disk and plays it.",
    "after": "",
    "notes_from_source": "",
@@ -105643,7 +105643,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two broken chords of sines. In the manual they are written to a WAV file and not to the speakers.",
    "after": "",
    "notes_from_source": "",
@@ -105705,7 +105705,7 @@
     "sampling"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The drum loop is loaded into a table, and flooper2 repeats it. Start, end and crossfade can all move while it plays.",
    "after": "",
    "notes_from_source": "",
@@ -110763,7 +110763,7 @@
     "effects"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The level tells when a drum is hit, the spectrum tells which one it was, and a new sound is played in its place.",
    "after": "",
    "notes_from_source": "",
@@ -113692,7 +113692,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A trigger lasts for one moment. This opcode keeps it open for as long as you say.",
    "after": "",
    "notes_from_source": "",
@@ -119790,7 +119790,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The keys only tell where to go. A second instrument is always on and slides there.",
    "after": "",
    "notes_from_source": "",
@@ -121874,7 +121874,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The analysis of a guitar stops at one moment, and the amplitudes or the frequencies stay as they are.",
    "after": "",
    "notes_from_source": "",
@@ -121942,7 +121942,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A pointer moves through a recording, at any speed and in any direction. The pitch has a control of its own.",
    "after": "",
    "notes_from_source": "",
@@ -123368,7 +123368,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvscale multiplies all frequencies and keeps the harmony. pvshift adds the same number to all of them and breaks it.",
    "after": "",
    "notes_from_source": "",
@@ -123841,7 +123841,7 @@
     "effects"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The pitch opcode finds the frequency and the loudness of the fox, and an oscillator sings along.",
    "after": "",
    "notes_from_source": "",
@@ -124704,7 +124704,7 @@
     "reverb"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Every bin of the spectrum gets a delay of its own, and that is the chirp of a spring in a guitar amplifier.",
    "after": "",
    "notes_from_source": "",
@@ -125817,7 +125817,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An envelope follower with its own attack and release opens a gate when the voice is louder than the threshold.",
    "after": "",
    "notes_from_source": "",
@@ -125882,7 +125882,7 @@
     "reverb"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Many effects, each with an instrument of its own that is started when you switch it on.",
    "after": "",
    "notes_from_source": "",
@@ -126339,7 +126339,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "From a noisy echo to a tuned ring, with one slider for the loop time.",
    "after": "",
    "notes_from_source": "",
@@ -129599,7 +129599,7 @@
     "reverb"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The two controls of reverbsc on a guitar: feedback for the length and cutoff for the warmth.",
    "after": "",
    "notes_from_source": "",
@@ -132297,7 +132297,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A pitch shifter whose interval comes from the key that you press.",
    "after": "",
    "notes_from_source": "",
@@ -132630,7 +132630,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "cpstuni reads the frequency of each key from a table, so you can change the whole tuning with one number.",
    "after": "",
    "notes_from_source": "",
@@ -133225,7 +133225,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "New notes slide from the last one, and the envelope starts again only when all keys were up.",
    "after": "",
    "notes_from_source": "",
@@ -134135,7 +134135,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The time between two taps becomes the time of a delay.",
    "after": "",
    "notes_from_source": "",
@@ -136741,7 +136741,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The wheel sends 0 to 1, and one number decides how many semitones that means.",
    "after": "",
    "notes_from_source": "",
@@ -142389,7 +142389,7 @@
     "spatial"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Equal power, square root, simple linear and another version of equal power. In the middle you hear the difference.",
    "after": "",
    "notes_from_source": "",
@@ -142444,7 +142444,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two tuned delay lines share their feedback, and a guitar loop sounds like a plate or a drum.",
    "after": "",
    "notes_from_source": "",
@@ -142521,7 +142521,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A delay line with a filter inside: with much feedback, it is a string that listens.",
    "after": "",
    "notes_from_source": "",
@@ -142596,7 +142596,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "streson with a fractional delay, so it is always in tune.",
    "after": "",
    "notes_from_source": "",
@@ -142669,7 +142669,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Loudness, panning and a changing delay time together make a circle: louder in front, and higher when it comes nearer.",
    "after": "",
    "notes_from_source": "",
@@ -142732,7 +142732,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Low-pass, high-pass and band-pass come out of one filter at the same time.",
    "after": "",
    "notes_from_source": "",
@@ -142800,7 +142800,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The start, the end, the crossfade and the direction of a loop can change while it plays.",
    "after": "",
    "notes_from_source": "",
@@ -142934,7 +142934,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "White noise has the same energy in each hertz, and pink noise has the same energy in each octave.",
    "after": "",
    "notes_from_source": "",
@@ -143042,7 +143042,7 @@
     "spatial"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One LFO for the left and the same one a quarter turn later for the right.",
    "after": "",
    "notes_from_source": "",
@@ -143106,7 +143106,7 @@
     "fm"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An FM piano with its own envelopes, filter, chorus and tuning, made for playing Steve Reich.",
    "after": "",
    "notes_from_source": "",
@@ -143230,7 +143230,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "reson, resonr and resonz do the same job, and differ when the pitch is very low or very high.",
    "after": "",
    "notes_from_source": "",
@@ -143300,7 +143300,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The delay goes to zero and past it, as with two tape machines. At zero, everything cancels.",
    "after": "",
    "notes_from_source": "",
@@ -143371,7 +143371,7 @@
     "granular"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One grain a second is a rhythm, a hundred are a tone. The score walks along the whole way.",
    "after": "",
    "notes_from_source": "",
@@ -143515,7 +143515,7 @@
     "granular"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Many windows, many waveforms, and a random part for each control.",
    "after": "",
    "notes_from_source": "",
@@ -143585,7 +143585,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The sample rate goes down inside of one opcode, and new frequencies fold back from above.",
    "after": "",
    "notes_from_source": "",
@@ -143649,7 +143649,7 @@
     "waveshaping"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Bram de Jong, sine and tanh: three curves that keep a signal within its limits.",
    "after": "",
    "notes_from_source": "",
@@ -143714,7 +143714,7 @@
     "reverb"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A small ellipse moves over a landscape of two waves, and the height is the sound.",
    "after": "",
    "notes_from_source": "",
@@ -143912,7 +143912,7 @@
     "waveshaping"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The loudness of the sound decides how much of the table is used, so a quiet note stays clean.",
    "after": "",
    "notes_from_source": "",
@@ -143977,7 +143977,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Every two seconds, three notes fall somewhere within half a second.",
    "after": "",
    "notes_from_source": "",
@@ -144035,7 +144035,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A trigger lasts one cycle. A delay and a sample-and-hold turn it into a gate as long as you need.",
    "after": "",
    "notes_from_source": "",
@@ -144099,7 +144099,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same idea, with a length that can move while it runs.",
    "after": "",
    "notes_from_source": "",
@@ -144158,7 +144158,7 @@
     "formant"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Six voices with their own chorus, vibrato and vowels.",
    "after": "",
    "notes_from_source": "",
@@ -144307,7 +144307,7 @@
     "waveshaping"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Every sample is raised to a power. Below 1 it gets fat, above 1 it gets thin.",
    "after": "",
    "notes_from_source": "",
@@ -144371,7 +144371,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Jean-Claude Risset's endless accelerando: loops at double speeds fade in and out while all of them speed up.",
    "after": "",
    "notes_from_source": "",
@@ -144993,7 +144993,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Every wave is repeated, up to many times.",
    "after": "",
    "notes_from_source": "",
@@ -145271,7 +145271,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "From sixteen bits to less than two, without steps between them.",
    "after": "",
    "notes_from_source": "",
@@ -145338,7 +145338,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A clock starts notes, and a table of notes keeps them in the scale.",
    "after": "",
    "notes_from_source": "",
@@ -145742,7 +145742,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Six trombone-like gbuzz voices hold long notes, and each one bends slowly to a new pitch once a minute. Nothing repeats.",
    "after": "",
    "notes_from_source": "",
@@ -145805,7 +145805,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Short bell and wood tones from seven inharmonic GEN09 waves. A rhythm table is read from a different place, and at a different speed, for every new layer.",
    "after": "",
    "notes_from_source": "",
@@ -145880,7 +145880,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An impulse strikes a double waveguide (wguide2) whose two pitches slide at the start of each note. The clock itself speeds up and slows down.",
    "after": "",
    "notes_from_source": "",
@@ -145950,7 +145950,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Four soft hsboscil notes at a time, each with a little ring modulation in its attack. The whole chord moves up or down between groups.",
    "after": "",
    "notes_from_source": "",
@@ -146023,7 +146023,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Single sine cycles ring through long phaser2 chains. Four interlocking pulses keep time while slower layers come and go above them.",
    "after": "",
    "notes_from_source": "",
@@ -146094,7 +146094,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Six strings tuned like a guitar are strummed by a burst of pink noise. Each string hears the burst a little later, so the strum changes speed.",
    "after": "",
    "notes_from_source": "",
@@ -146161,7 +146161,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Long bells sink slowly in pitch and give way to a buzzing gbuzz drone. One slow random curve crossfades the two.",
    "after": "",
    "notes_from_source": "",
@@ -146236,7 +146236,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Three layers of short gbuzz notes with gaps from an eighth of a second to half a minute. One note in ten bends; one in five gets a frequency shift.",
    "after": "",
    "notes_from_source": "",
@@ -146307,7 +146307,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Arpeggios walk up and down the harmonic series of a low note. Sometimes several arpeggios overlap, sometimes there is almost silence.",
    "after": "",
    "notes_from_source": "",
@@ -146374,7 +146374,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The keyboard starts instrument 1, which only passes on the pitch. A single voice in instrument 2 plays and glides until the last key is up.",
    "after": "",
    "notes_from_source": "",
@@ -146441,7 +146441,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same idea with a sine: keys send pitches, and one voice glides between them. A controller sets the glide time.",
    "after": "",
    "notes_from_source": "",
@@ -146514,7 +146514,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The orchestra works out how long it is until the next beat and delays each MIDI note by that amount. A metronome shows the grid.",
    "after": "",
    "notes_from_source": "",
@@ -146586,7 +146586,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Without initc7 a MIDI controller starts at its lowest value until somebody moves it. Here the volume starts where the composer wants it.",
    "after": "",
    "notes_from_source": "",
@@ -146655,7 +146655,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "linsegr holds its last level while the key is down and starts its final segment when the key comes up.",
    "after": "",
    "notes_from_source": "",
@@ -146722,7 +146722,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One MIDI controller moves the frequencies of two oscillators over different ranges, so the interval between them changes as well.",
    "after": "",
    "notes_from_source": "",
@@ -146777,7 +146777,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pchbend reads the wheel, and the instrument multiplies its frequency by the bend. The range is set in semitones.",
    "after": "",
    "notes_from_source": "",
@@ -146845,7 +146845,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "cpsmidi gives the pitch and ampmidi the loudness: the shortest useful MIDI instrument.",
    "after": "",
    "notes_from_source": "",
@@ -146911,7 +146911,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "ctrl7 can look its value up in a table. A straight fader then becomes a melody: one octave up, two octaves down.",
    "after": "",
    "notes_from_source": "",
@@ -146966,7 +146966,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The MIDI instrument makes no sound of its own. It starts one other instrument that does, so only one voice can ever play.",
    "after": "",
    "notes_from_source": "",
@@ -147042,7 +147042,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "cpstmid reads a scale from a GEN02 table: how many steps, where the scale repeats, the base pitch, then the ratios.",
    "after": "",
    "notes_from_source": "",
@@ -147111,7 +147111,7 @@
     "effects"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The compress opcode: low knee, high knee, ratio, attack, release and look-ahead, with a separate signal for the detector.",
    "after": "",
    "notes_from_source": "",
@@ -147180,7 +147180,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "dam has one ratio for what lies above the threshold and another for what lies below it. The pair can compress, expand, or do both.",
    "after": "",
    "notes_from_source": "",
@@ -147248,7 +147248,7 @@
     "spectral"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvadd reads a pvanal file and plays it with one oscillator per bin. The oscillators can use any wave you like.",
    "after": "",
    "notes_from_source": "",
@@ -147315,7 +147315,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The classic phase vocoder. The analysis lies ready in a file, and pvoc reads it at any speed and any pitch.",
    "after": "",
    "notes_from_source": "",
@@ -147382,7 +147382,7 @@
     "spectral"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvscross keeps the frequencies of one sound and takes its amplitudes from both. The two amplitude controls set the balance.",
    "after": "",
    "notes_from_source": "",
@@ -147449,7 +147449,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "temposcal plays a sound from a table with pitch and speed independent, and can lock the phases for a clearer result.",
    "after": "",
    "notes_from_source": "",
@@ -147516,7 +147516,7 @@
     "am"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "hilbert makes two copies a quarter cycle apart. Multiplied by sine and cosine they give an upward and a downward shift, here with feedback.",
    "after": "",
    "notes_from_source": "",
@@ -147590,7 +147590,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "statevar returns highpass, lowpass, bandpass and band reject together. More oversampling gives a steeper slope.",
    "after": "",
    "notes_from_source": "",
@@ -147659,7 +147659,7 @@
     "granular"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Six fof generators sing the vowels from bass to soprano, with legato, portamento, vibrato and octaviation.",
    "after": "",
    "notes_from_source": "",
@@ -147752,7 +147752,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "sndloop samples the input, then loops it with a crossfade and with control over the pitch.",
    "after": "",
    "notes_from_source": "",
@@ -147824,7 +147824,7 @@
     "fm"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two modulators side by side act on the same carrier, each with its own ratio and index.",
    "after": "",
    "notes_from_source": "",
@@ -147886,7 +147886,7 @@
     "fm"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Three modulators in parallel add their sidebands to one carrier.",
    "after": "",
    "notes_from_source": "",
@@ -147948,7 +147948,7 @@
     "fm"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A single modulator drives two carriers with their own ratios, so two formants move together.",
    "after": "",
    "notes_from_source": "",
@@ -148011,7 +148011,7 @@
     "fm"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two complete modulator and carrier pairs. The fine tuning of each pair makes the sum beat.",
    "after": "",
    "notes_from_source": "",
@@ -148074,7 +148074,7 @@
     "fm"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Three oscillators in a chain. The second index also decides how much of the first one is heard.",
    "after": "",
    "notes_from_source": "",
@@ -148136,7 +148136,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A struck bar with a turning fan. Stick hardness and strike position change the colour, and doubles and triples let the stick bounce.",
    "after": "",
    "notes_from_source": "",
@@ -148211,7 +148211,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "buzz stacks harmonic sines of equal strength. The slider changes how many there are.",
    "after": "",
    "notes_from_source": "",
@@ -148282,7 +148282,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "gbuzz adds two controls to buzz: the lowest harmonic, and a multiplier that makes the upper ones louder or softer.",
    "after": "",
    "notes_from_source": "",
@@ -148355,7 +148355,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "hsboscil builds its tone from octaves only. Tone moves them, brightness shifts the weight, and the pitch seems to have no octave.",
    "after": "",
    "notes_from_source": "",
@@ -148428,7 +148428,7 @@
     "modal"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Each mode filter rings at one frequency. A set of ratios turns the row of filters into wood, metal or glass.",
    "after": "",
    "notes_from_source": "",
@@ -148518,7 +148518,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "vco2 prepares its band-limited tables beforehand and needs little work afterwards. Saw, square, pulse, triangle and more, with phase modulation.",
    "after": "",
    "notes_from_source": "",
@@ -148592,7 +148592,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "lposcilsa reads a stereo table with interpolation, and both loop points can move while it plays.",
    "after": "",
    "notes_from_source": "",
@@ -148654,7 +148654,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The first lesson of additive synthesis: ten sines in whole-number ratios and one level for each.",
    "after": "",
    "notes_from_source": "",
@@ -148728,7 +148728,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Thirty harmonics with an envelope, tremolo and vibrato. Moving together is what makes the partials fuse into one tone.",
    "after": "",
    "notes_from_source": "",
@@ -148800,7 +148800,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Here the partials leave the harmonic series, and each one can be tuned freely. The result is closer to bells and metal.",
    "after": "",
    "notes_from_source": "",
@@ -148870,7 +148870,7 @@
     "modal"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Additive synthesis from measured frequency ratios. Damping makes high partials die sooner, and velocity changes the brightness.",
    "after": "",
    "notes_from_source": "",
@@ -148950,7 +148950,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A single moving envelope sets the strength of a whole row of partials, so three controls do the work of dozens.",
    "after": "",
    "notes_from_source": "",
@@ -149009,7 +149009,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The partials of a stiff string lie a little higher than they should. The stretch factor exaggerates that until the string becomes a bell.",
    "after": "",
    "notes_from_source": "",
@@ -149084,7 +149084,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "adsynt takes its frequencies and amplitudes from tables. adsynt2 does the same and smooths the changes in level.",
    "after": "",
    "notes_from_source": "",
@@ -149157,7 +149157,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The wave fades between tables that hold the spectrum of an instrument at different moments.",
    "after": "",
    "notes_from_source": "",
@@ -149242,7 +149242,7 @@
     "effects"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Fewer bits and a lower sampling rate, with one knob for each.",
    "after": "",
    "notes_from_source": "",
@@ -149304,7 +149304,7 @@
     "effects"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The transfer function is written into a table and read by the level of the input: threshold, amount, curve and ceiling.",
    "after": "",
    "notes_from_source": "",
@@ -149371,7 +149371,7 @@
     "effects"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Separate thresholds for opening and closing stop the gate from fluttering. A lowpass filter can close together with the level.",
    "after": "",
    "notes_from_source": "",
@@ -149441,7 +149441,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Levels above the threshold are pushed down hard. A short delay lets the limiter see a peak before it arrives.",
    "after": "",
    "notes_from_source": "",
@@ -149503,7 +149503,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The loudness of the input moves a resonant filter: an automatic wah for a drum loop.",
    "after": "",
    "notes_from_source": "",
@@ -149576,7 +149576,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Random splines move a lowpass, a highpass, the panning and the level, each on its own path.",
    "after": "",
    "notes_from_source": "",
@@ -149646,7 +149646,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Five bandpass filters form a vowel, and a point on a square glides between A, E, I, O and U.",
    "after": "",
    "notes_from_source": "",
@@ -149715,7 +149715,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A stack of tuned waveguides answers whatever sound goes in, like the open strings of a harp. Feedback near 1 rings very long.",
    "after": "",
    "notes_from_source": "",
@@ -149805,7 +149805,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A highpass filter with a choice of slope, and a resonant version.",
    "after": "",
    "notes_from_source": "",
@@ -149869,7 +149869,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The companion to the highpass: slope, resonance and mix.",
    "after": "",
    "notes_from_source": "",
@@ -149934,7 +149934,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two rows of bandpass filters: one measures the voice, the other shapes the synthesizer. The number, spacing and width of the bands are free.",
    "after": "",
    "notes_from_source": "",
@@ -150014,7 +150014,7 @@
     "spatial"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A sound placed around the listener with the hrtf opcodes. Listen with headphones.",
    "after": "",
    "notes_from_source": "",
@@ -150079,7 +150079,7 @@
     "spatial"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One LFO moves the level or the position. Sine, triangle, random and a user shape are available.",
    "after": "",
    "notes_from_source": "",
@@ -150153,7 +150153,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Level, position, pitch and a filter all follow one rotation. The distance from the middle of the circle sets how strong the effect is.",
    "after": "",
    "notes_from_source": "",
@@ -150217,7 +150217,7 @@
     "delay"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A very short, moving delay. The switch adds a second delay so that the effect can pass through zero.",
    "after": "",
    "notes_from_source": "",
@@ -150283,7 +150283,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Horn and drum turn at different speeds and need different times to speed up. The crossover, both speeds and both inertias can be set.",
    "after": "",
    "notes_from_source": "",
@@ -150364,7 +150364,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Eight allpass stages and a moving cutoff.",
    "after": "",
    "notes_from_source": "",
@@ -150431,7 +150431,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Deregulation adds small random changes to the rate and the depth, so that the chorus never cycles exactly.",
    "after": "",
    "notes_from_source": "",
@@ -150500,7 +150500,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "babo models a sound bouncing inside a box. Size, source and listener are all given in metres.",
    "after": "",
    "notes_from_source": "",
@@ -150559,7 +150559,7 @@
     "reverb"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Distance made from three things: less level, more reverb and fewer high frequencies.",
    "after": "",
    "notes_from_source": "",
@@ -150621,7 +150621,7 @@
     "reverb"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two reverbs in one instrument, for comparison.",
    "after": "",
    "notes_from_source": "",
@@ -150684,7 +150684,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The input runs into a buffer. When freeze is on, the last moment is held for as long as you like.",
    "after": "",
    "notes_from_source": "",
@@ -150750,7 +150750,7 @@
     "am"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A Hilbert shifter with feedback, so that each repeat moves further. Dual mode adds the shift up and the shift down.",
    "after": "",
    "notes_from_source": "",
@@ -150827,7 +150827,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two overlapping delay buffers shift the pitch, and feedback shifts it once more each time: a staircase of fifths.",
    "after": "",
    "notes_from_source": "",
@@ -150900,7 +150900,7 @@
     "am"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The modulator is not only a sine: harmonics can be added to it, or the lowest ones left out.",
    "after": "",
    "notes_from_source": "",
@@ -150987,7 +150987,7 @@
     "spectral"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The analysis is written into a ring buffer and read at another speed and pitch.",
    "after": "",
    "notes_from_source": "",
@@ -151061,7 +151061,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Twenty delays whose times shrink like those of a ball coming to rest. Level and filters follow their own curves.",
    "after": "",
    "notes_from_source": "",
@@ -151135,7 +151135,7 @@
     "am"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The left echo feeds the right one and the other way round. Each channel has its own ring modulator, so the echoes change as they cross.",
    "after": "",
    "notes_from_source": "",
@@ -151199,7 +151199,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The input is cut into grains, and each grain gets a random size, delay, transposition and position.",
    "after": "",
    "notes_from_source": "",
@@ -151276,7 +151276,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Many delays with random times, rates and filters. The feedback is close to 1, so the texture keeps moving for a long time.",
    "after": "",
    "notes_from_source": "",
@@ -151352,7 +151352,7 @@
     "delay"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One delay in several versions, with a filter in the loop.",
    "after": "",
    "notes_from_source": "",
@@ -151417,7 +151417,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Four taps with their own time, tone, position and level. The feedback can come from the last tap only or from all of them.",
    "after": "",
    "notes_from_source": "",
@@ -151480,7 +151480,7 @@
     "reverb"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Eight delays in geometric proportion with high feedback sound like a spring that somebody has struck. The name describes the result.",
    "after": "",
    "notes_from_source": "",
@@ -151557,7 +151557,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The sound is stored in small pieces and each one is played in reverse.",
    "after": "",
    "notes_from_source": "",
@@ -151628,7 +151628,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Now and then the audio buffer sticks and repeats, as when a computer cannot keep up. Probability and length are yours to set.",
    "after": "",
    "notes_from_source": "",
@@ -151697,7 +151697,7 @@
     "delay"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The delay time follows the tempo: choose a beat value instead of seconds. Simple or ping-pong.",
    "after": "",
    "notes_from_source": "",
@@ -151762,7 +151762,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "When the level crosses the threshold, the delay jumps to a new random time and feedback. Best with short, sharp sounds.",
    "after": "",
    "notes_from_source": "",
@@ -151833,7 +151833,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A ball is thrown at five blocks, and each block rings when it is hit. In the original they can be moved with the mouse; thin blocks sound more harmonic than thick ones.",
    "after": "",
    "notes_from_source": "",
@@ -151912,7 +151912,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A swarm of ten flies, each with its own path, pitch and position.",
    "after": "",
    "notes_from_source": "",
@@ -151991,7 +151991,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A slow, warm sound that changes its shape without any hurry.",
    "after": "",
    "notes_from_source": "",
@@ -152064,7 +152064,7 @@
     "algorithmic"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN02 writes the numbers you give it, nothing more. Here they are eight notes, read forward, backward, both ways or at random.",
    "after": "",
    "notes_from_source": "",
@@ -152141,7 +152141,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN05 joins points with exponential curves, which suit pitch and loudness. No point may be zero.",
    "after": "",
    "notes_from_source": "",
@@ -152199,7 +152199,7 @@
     "nonstandard"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN08 draws a spline through the points. The points wander here, and the changing curve is also the sound you hear.",
    "after": "",
    "notes_from_source": "",
@@ -152275,7 +152275,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Eight partials with number, strength and phase. The numbers need not be neighbours, so a table can imitate inharmonic sounds.",
    "after": "",
    "notes_from_source": "",
@@ -152352,7 +152352,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Give the strength of each harmonic and play the wave on the keyboard. A negative strength turns the harmonic upside down.",
    "after": "",
    "notes_from_source": "",
@@ -152420,7 +152420,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Each segment of a GEN16 table has its own curvature, from a hard bend to a straight line. The table is used as an envelope.",
    "after": "",
    "notes_from_source": "",
@@ -152481,7 +152481,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN33 reads strength, partial and phase from another table, so a program can write rich waves itself.",
    "after": "",
    "notes_from_source": "",
@@ -152557,7 +152557,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The envelope is a UDO that writes itself into a table. Take it out and use it in your own instruments.",
    "after": "",
    "notes_from_source": "",
@@ -152637,7 +152637,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The Roland drum machine rebuilt from oscillators, noise and filters, with a pattern to play it.",
    "after": "",
    "notes_from_source": "",
@@ -152743,7 +152743,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Repeated hits come closer and closer together. Time, pitch and level each follow their own curve; the key transposes the whole gesture.",
    "after": "",
    "notes_from_source": "",
@@ -152833,7 +152833,7 @@
     "nonstandard"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Every cell looks at its neighbours and decides its next state. vcella runs the rule, and the row of cells becomes a row of oscillators.",
    "after": "",
    "notes_from_source": "",
@@ -152902,7 +152902,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A finger touches the string and only the harmonic speaks. Every note uses two strings, and the harmonic is chosen at random within a range.",
    "after": "",
    "notes_from_source": "",
@@ -152987,7 +152987,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "wgbowedbar pushed far beyond a bowed bar: with these pressures it honks. Sometimes it overloads and sometimes it stays silent.",
    "after": "",
    "notes_from_source": "",
@@ -153065,7 +153065,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Perry Cook's brass model in the hands of a beginner. Lip tension wobbles at random and the notes do not always speak.",
    "after": "",
    "notes_from_source": "",
@@ -153146,7 +153146,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Stefan Bilbao's prepiano: strings with a rattling bolt and a piece of rubber, each with its position, mass and length.",
    "after": "",
    "notes_from_source": "",
@@ -153220,7 +153220,7 @@
     "modal"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Mode filters excited by a stack of sines with jitter, tuned to the filters. They sound as if a finger ran round the rim.",
    "after": "",
    "notes_from_source": "",
@@ -153316,7 +153316,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "wgbow with a short, precise envelope for the bow pressure: the string is touched and released at once.",
    "after": "",
    "notes_from_source": "",
@@ -153402,7 +153402,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Part of the output goes back into the string, through distortion and a filter, until it sings by itself.",
    "after": "",
    "notes_from_source": "",
@@ -153484,7 +153484,7 @@
     "fm"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A modulator at 2.29 times the carrier: long metal sounds whose brightness follows the velocity.",
    "after": "",
    "notes_from_source": "",
@@ -153573,7 +153573,7 @@
     "nonstandard"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A master oscillator forces a second one to start again. Sweep the second one and its edges cut through the sound.",
    "after": "",
    "notes_from_source": "",
@@ -153668,7 +153668,7 @@
     "modal"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Lists of modal frequencies are written into GEN09 tables, so a whole object rings with only a few oscillators.",
    "after": "",
    "notes_from_source": "",
@@ -153754,7 +153754,7 @@
     "am"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two decaying sines and a third that multiplies them. The higher parts always fade sooner, which makes it sound struck.",
    "after": "",
    "notes_from_source": "",
@@ -153838,7 +153838,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A source, a choice of filters, and an FFT table that shows the result. The original draws it as a graph.",
    "after": "",
    "notes_from_source": "",
@@ -153917,7 +153917,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "vco2, buzz, FM, hsboscil and phase distortion take turns, and their wave is written into a table for display.",
    "after": "",
    "notes_from_source": "",
@@ -154014,7 +154014,7 @@
     "reverb"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "dconv convolves directly and is best with very short impulses. The impulse is a recording of a mug.",
    "after": "",
    "notes_from_source": "",
@@ -154077,7 +154077,7 @@
     "reverb"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pconvolve cuts the impulse response into partitions and can manage long rooms in real time.",
    "after": "",
    "notes_from_source": "",
@@ -154140,7 +154140,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The shifter sits inside the feedback, so each echo is a whole tone higher than the last.",
    "after": "",
    "notes_from_source": "",
@@ -154211,7 +154211,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A user-defined opcode calls itself once for every tap. Curves set the times, the levels and the filters.",
    "after": "",
    "notes_from_source": "",
@@ -154280,7 +154280,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two overlapping taps, each with an envelope, hide the jump of the sawtooth. Now the shift is smooth.",
    "after": "",
    "notes_from_source": "",
@@ -154348,7 +154348,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Move a delay with a sawtooth and the pitch shifts, but each jump of the saw clicks. The next instrument repairs it.",
    "after": "",
    "notes_from_source": "",
@@ -154411,7 +154411,7 @@
     "delay"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Part of the tap goes back into the buffer, and one echo becomes many.",
    "after": "",
    "notes_from_source": "",
@@ -154473,7 +154473,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A highpass and a lowpass in the feedback path narrow the sound with every echo.",
    "after": "",
    "notes_from_source": "",
@@ -154537,7 +154537,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A delay of a few milliseconds, moved by an LFO, compared with the flanger opcode.",
    "after": "",
    "notes_from_source": "",
@@ -154603,7 +154603,7 @@
     "delay"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Portamento on the delay time turns clicks into slides of pitch.",
    "after": "",
    "notes_from_source": "",
@@ -154664,7 +154664,7 @@
     "delay"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The three opcodes of a delay line in the right order: open the buffer, read a tap, write the input.",
    "after": "",
    "notes_from_source": "",
@@ -154724,7 +154724,7 @@
     "delay"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same delay with feedback, except that a spectral signal is stored in place of audio.",
    "after": "",
    "notes_from_source": "",
@@ -154787,7 +154787,7 @@
     "waveshaping"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A modified tanh curve with its own shape for the positive and the negative half.",
    "after": "",
    "notes_from_source": "",
@@ -154844,7 +154844,7 @@
     "waveshaping"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pdclip flattens part of the wave and rescales the rest, so the peak stays the same. Off-centre settings add even harmonics.",
    "after": "",
    "notes_from_source": "",
@@ -154906,7 +154906,7 @@
     "waveshaping"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Harmonics are made from the top of the spectrum and added again. A mastering tool, used in small amounts.",
    "after": "",
    "notes_from_source": "",
@@ -154966,7 +154966,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "ATSadd plays the tracked partials of an analysis made with Juan Pampin's ATS. You choose which partials and how fast.",
    "after": "",
    "notes_from_source": "",
@@ -155027,7 +155027,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvsadsyn uses oscillators in place of an inverse FFT, so you can skip bins, choose a range or scale the frequencies.",
    "after": "",
    "notes_from_source": "",
@@ -155092,7 +155092,7 @@
     "spectral"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvsanal and pvsynth with nothing between them. Every spectral instrument starts from here.",
    "after": "",
    "notes_from_source": "",
@@ -155150,7 +155150,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvsarp makes one bin louder and all others softer. An LFO moves the chosen bin through the spectrum.",
    "after": "",
    "notes_from_source": "",
@@ -155216,7 +155216,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Four frequencies draw the band: where it starts, where it is full, and the same on the other side.",
    "after": "",
    "notes_from_source": "",
@@ -155279,7 +155279,7 @@
     "spectral"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvsblur averages the analysis over time, and attacks dissolve.",
    "after": "",
    "notes_from_source": "",
@@ -155343,7 +155343,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The input is written into a circular spectral buffer, and an independent pointer reads it, stops in it or runs backwards.",
    "after": "",
    "notes_from_source": "",
@@ -155411,7 +155411,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvsbufread2 takes two tables with a delay for the amplitude and the frequency of each bin.",
    "after": "",
    "notes_from_source": "",
@@ -155478,7 +155478,7 @@
     "spectral"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvsfilter multiplies the amplitudes of two signals. A row of sines acts as the template, so the drum loop rings in tune.",
    "after": "",
    "notes_from_source": "",
@@ -155552,7 +155552,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvsifd, partials and resyn: find the peaks, follow them as tracks and play the tracks with oscillators.",
    "after": "",
    "notes_from_source": "",
@@ -155613,7 +155613,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A lowpass filter on the changes of each bin. Amplitudes and frequencies have separate cutoffs.",
    "after": "",
    "notes_from_source": "",
@@ -155677,7 +155677,7 @@
     "spectral"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Bins that lie below the level of a stored spectrum are turned down. It can take a steady noise out of a recording.",
    "after": "",
    "notes_from_source": "",
@@ -155739,7 +155739,7 @@
     "spectral"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvsvoc takes the envelope of a voice or drum loop and the fine structure of a pad.",
    "after": "",
    "notes_from_source": "",
@@ -155809,7 +155809,7 @@
     "formant"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvswarp stretches or moves the spectral envelope and leaves the pitch alone. The voice becomes smaller or larger.",
    "after": "",
    "notes_from_source": "",
@@ -155875,7 +155875,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two random functions move the horizontal and the vertical position, with a choice between gliding and jumping.",
    "after": "",
    "notes_from_source": "",
@@ -155935,7 +155935,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A single slider reads three tables, and each table sends its oscillator along a different path of notes.",
    "after": "",
    "notes_from_source": "",
@@ -156002,7 +156002,7 @@
     "fm"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two modulators with separate index envelopes, so the attack and the body of the note have different colours.",
    "after": "",
    "notes_from_source": "",
@@ -156071,7 +156071,7 @@
     "fm"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Vibrato gets faster and deeper until the ear stops following it and hears a new timbre. That is FM.",
    "after": "",
    "notes_from_source": "",
@@ -156128,7 +156128,7 @@
     "fm"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The usual way to control FM: a ratio for the harmony of the sidebands and an index for their number.",
    "after": "",
    "notes_from_source": "",
@@ -156187,7 +156187,7 @@
     "fm"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An envelope for the index and one for the level. Presets: metal plate, clarinet, trumpet and bassoon.",
    "after": "",
    "notes_from_source": "",
@@ -156255,7 +156255,7 @@
     "fm"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The oscillator modulates itself, and the sine turns into a sawtooth as the feedback grows.",
    "after": "",
    "notes_from_source": "",
@@ -156327,7 +156327,7 @@
     "fm"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The carrier's output returns to the modulator, so the loop covers both oscillators.",
    "after": "",
    "notes_from_source": "",
@@ -156399,7 +156399,7 @@
     "fm"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Modulator into modulator into carrier, with a chorus at the end.",
    "after": "",
    "notes_from_source": "",
@@ -156467,7 +156467,7 @@
     "fm"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Three modulators in a row before the carrier. Small changes in the first index already have large results.",
    "after": "",
    "notes_from_source": "",
@@ -156535,7 +156535,7 @@
     "fm"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The modulator feeds back into itself before it reaches the carrier, as in one of the classic DX7 operators.",
    "after": "",
    "notes_from_source": "",
@@ -156609,7 +156609,7 @@
     "fm"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two oscillators. One adds itself to the frequency of the other, and that is all.",
    "after": "",
    "notes_from_source": "",
@@ -156667,7 +156667,7 @@
     "fm"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Rhodes, Wurlitzer, organ, bell, flute, voice and heavy metal: John ffitch's opcodes after presets of the Yamaha TX81Z.",
    "after": "",
    "notes_from_source": "",
@@ -156747,7 +156747,7 @@
     "fm"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The Chowning pair as one opcode, next to the same thing built from two oscillators.",
    "after": "",
    "notes_from_source": "",
@@ -156820,7 +156820,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The complement of reson: it removes the band around the centre frequency.",
    "after": "",
    "notes_from_source": "",
@@ -156879,7 +156879,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A first-order highpass, 6 dB per octave.",
    "after": "",
    "notes_from_source": "",
@@ -156939,7 +156939,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Several atone filters in series: each layer adds 6 dB per octave.",
    "after": "",
    "notes_from_source": "",
@@ -156998,7 +156998,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Butterworth bandpass, once or twice in series, with balance to restore the level.",
    "after": "",
    "notes_from_source": "",
@@ -157078,7 +157078,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Lowpass, highpass, bandpass, band reject and allpass with resonance, chosen by a number.",
    "after": "",
    "notes_from_source": "",
@@ -157136,7 +157136,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A second-order bandpass with a flat top.",
    "after": "",
    "notes_from_source": "",
@@ -157195,7 +157195,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A second-order filter that removes a band.",
    "after": "",
    "notes_from_source": "",
@@ -157254,7 +157254,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A second-order highpass, 12 dB per octave, flat above the cutoff.",
    "after": "",
    "notes_from_source": "",
@@ -157313,7 +157313,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A second-order lowpass, 12 dB per octave, flat below the cutoff.",
    "after": "",
    "notes_from_source": "",
@@ -157372,7 +157372,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Butterworth, Chebyshev I and II and elliptical, as lowpass or highpass and with any even number of poles.",
    "after": "",
    "notes_from_source": "",
@@ -157430,7 +157430,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Centre, bandwidth and gain. Below 1 the band is cut, above 1 it is raised.",
    "after": "",
    "notes_from_source": "",
@@ -157489,7 +157489,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A second-order lowpass whose Q goes from 1 to 500.",
    "after": "",
    "notes_from_source": "",
@@ -157548,7 +157548,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A resonant lowpass whose cutoff is not given in hertz: trust the ear.",
    "after": "",
    "notes_from_source": "",
@@ -157607,7 +157607,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Several lowres filters in series.",
    "after": "",
    "notes_from_source": "",
@@ -157667,7 +157667,7 @@
     "waveshaping"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A lowpass with 18 dB per octave, with resonance and distortion built in.",
    "after": "",
    "notes_from_source": "",
@@ -157725,7 +157725,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Saw, square or noise through the ladder, and the cutoff can follow the key.",
    "after": "",
    "notes_from_source": "",
@@ -157795,7 +157795,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An older model of the Moog ladder. Near resonance 1 it whistles.",
    "after": "",
    "notes_from_source": "",
@@ -157854,7 +157854,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Zoelzer's parametric equalizer as peaking filter, low shelf or high shelf.",
    "after": "",
    "notes_from_source": "",
@@ -157913,7 +157913,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Three ways to scale the level of the same bandpass. Without scaling, a narrow band can become very loud.",
    "after": "",
    "notes_from_source": "",
@@ -157972,7 +157972,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Many bandpass filters with one opcode, spread over octaves or in hertz.",
    "after": "",
    "notes_from_source": "",
@@ -158031,7 +158031,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A resonant lowpass or highpass with one switch.",
    "after": "",
    "notes_from_source": "",
@@ -158092,7 +158092,7 @@
     "waveshaping"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Resonance, distortion and an asymmetry of the resonance, after the Roland bassline machine.",
    "after": "",
    "notes_from_source": "",
@@ -158151,7 +158151,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A first-order lowpass, 6 dB per octave.",
    "after": "",
    "notes_from_source": "",
@@ -158210,7 +158210,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Several tone filters in series: each layer adds 6 dB per octave.",
    "after": "",
    "notes_from_source": "",
@@ -158269,7 +158269,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Up to ten resonant lowpass filters whose cutoffs are spread apart.",
    "after": "",
    "notes_from_source": "",
@@ -158329,7 +158329,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The input is written into a table, and sndwarp reads grains just behind the writing point.",
    "after": "",
    "notes_from_source": "",
@@ -158399,7 +158399,7 @@
     "granular"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Four complete settings for grain3 lie in the corners of a square. The position in the square mixes all of them.",
    "after": "",
    "notes_from_source": "",
@@ -158467,7 +158467,7 @@
     "nonstandard"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The recording is cut at its zero crossings and silence is put between the pieces. The sound falls apart without a click.",
    "after": "",
    "notes_from_source": "",
@@ -158535,7 +158535,7 @@
     "granular"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Short sine bursts, repeated at the pitch of the note, make a formant. Octaviation removes every second burst.",
    "after": "",
    "notes_from_source": "",
@@ -158606,7 +158606,7 @@
     "granular"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "fof2 can change the starting phase of each grain and let its pitch glide.",
    "after": "",
    "notes_from_source": "",
@@ -158682,7 +158682,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The method of fof with a sound file in the grains in place of a sine.",
    "after": "",
    "notes_from_source": "",
@@ -158763,7 +158763,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The first grain opcode of Csound: pitch, density, size and a random amount for each.",
    "after": "",
    "notes_from_source": "",
@@ -158843,7 +158843,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "grain3 with its pointer, its random values and all its switches. Seven grain shapes can be compared.",
    "after": "",
    "notes_from_source": "",
@@ -158924,7 +158924,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One opcode makes a cloud from many parallel streams, with random size, gap and position.",
    "after": "",
    "notes_from_source": "",
@@ -159002,7 +159002,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Overlapping windows read a sound at any speed and any pitch. It works as time scaling or with a pointer.",
    "after": "",
    "notes_from_source": "",
@@ -159081,7 +159081,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Grains in a steady stream. At high density the stream itself has a pitch.",
    "after": "",
    "notes_from_source": "",
@@ -159158,7 +159158,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "syncgrain with loop points, so the stream stays inside a chosen part of the sound.",
    "after": "",
    "notes_from_source": "",
@@ -159236,7 +159236,7 @@
     "granular"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Every grain is made of complete cycles of a wave and starts and ends at zero, so it needs no envelope.",
    "after": "",
    "notes_from_source": "",
@@ -159299,7 +159299,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "follow2 measures the input with separate attack and release times, and the result opens a filter.",
    "after": "",
    "notes_from_source": "",
@@ -159361,7 +159361,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One voice with portamento, filter and amplitude envelopes. This is the version in which a new phrase may start over the end of the last one.",
    "after": "",
    "notes_from_source": "",
@@ -159436,7 +159436,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two envelopes with a release stage side by side: one with straight lines, one with exponential curves.",
    "after": "",
    "notes_from_source": "",
@@ -159504,7 +159504,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A MIDI channel starts the instrument with the same number. massign can change the plan.",
    "after": "",
    "notes_from_source": "",
@@ -159558,7 +159558,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Choose the table through which the controller passes, and the same movement gives different results.",
    "after": "",
    "notes_from_source": "",
@@ -159629,7 +159629,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A complete synthesizer with VCO, buzz, filter, chorus, delay and reverb. One switch changes from many voices to one.",
    "after": "",
    "notes_from_source": "",
@@ -159719,7 +159719,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "When the limit is passed, the oldest note is turned off, but its release is still allowed to sound.",
    "after": "",
    "notes_from_source": "",
@@ -159789,7 +159789,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A curve between the key and the loudness suits the instrument to a light or a heavy hand.",
    "after": "",
    "notes_from_source": "",
@@ -159859,7 +159859,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pchbend with a range that can be changed while playing.",
    "after": "",
    "notes_from_source": "",
@@ -159931,7 +159931,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The wheel changes the speed of a sound file, a filter and other things besides pitch.",
    "after": "",
    "notes_from_source": "",
@@ -160007,7 +160007,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pchbend needs a MIDI note. midiin reads the raw messages, and any instrument can use the wheel.",
    "after": "",
    "notes_from_source": "",
@@ -160065,7 +160065,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "portk, lineto and two s-shaped curves glide between the same notes. The difference is easy to hear.",
    "after": "",
    "notes_from_source": "",
@@ -160141,7 +160141,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Fifty bands with their own envelope followers. A synthesizer speaks with the rhythm and the vowels of a voice.",
    "after": "",
    "notes_from_source": "",
@@ -160221,7 +160221,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An emulation of the Hohner Clavinet D6 with its two pickups, their phase switches and the four tone filters.",
    "after": "",
    "notes_from_source": "",
@@ -160303,7 +160303,7 @@
     "nonstandard"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The zero crossings of the input switch a square wave on and off: one octave lower, as in a guitar pedal.",
    "after": "",
    "notes_from_source": "",
@@ -160366,7 +160366,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Leon Theremin built it for Henry Cowell: the third harmonic repeats three times as often as the first, the fifth five times.",
    "after": "",
    "notes_from_source": "",
@@ -160438,7 +160438,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same notes in three tunings, one after the other or together, to hear the difference.",
    "after": "",
    "notes_from_source": "",
@@ -160511,7 +160511,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two tones that lie close together pulse at the difference of their frequencies. Mixed, in stereo, or one in each ear.",
    "after": "",
    "notes_from_source": "",
@@ -160571,7 +160571,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "vibr, vibrato, jitter, jitter2, jspline and gauss: opcodes that take the machine out of a held tone.",
    "after": "",
    "notes_from_source": "",
@@ -160637,7 +160637,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A row of notes and a row of durations of different length repeat side by side. The medieval technique takes a long time to come round.",
    "after": "",
    "notes_from_source": "",
@@ -160704,7 +160704,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "planet calculates an orbit around two stars. Its coordinates can move a sound or be the sound.",
    "after": "",
    "notes_from_source": "",
@@ -160769,7 +160769,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A smooth curve is measured at regular moments and each value is held: the stepped sound of early synthesizers.",
    "after": "",
    "notes_from_source": "",
@@ -160835,7 +160835,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A curve that starts slowly, moves quickly and arrives slowly. It suits any change of parameter.",
    "after": "",
    "notes_from_source": "",
@@ -160898,7 +160898,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Stefan Bilbao's model of a prepared string, ported by John ffitch. Rattle, rubber and the ends of the string can all be changed.",
    "after": "",
    "notes_from_source": "",
@@ -160972,7 +160972,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One of the PhISEM percussion models: random collisions excite a few resonances. Here bamboo sticks knock together.",
    "after": "",
    "notes_from_source": "",
@@ -161026,7 +161026,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Stefan Bilbao's barmodel: stiffness, strike position and the way the two ends are held.",
    "after": "",
    "notes_from_source": "",
@@ -161084,7 +161084,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A PhISEM model of a cabasa with a few hundred beads.",
    "after": "",
    "notes_from_source": "",
@@ -161138,7 +161138,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A PhISEM model of small things that break, or of steps in snow.",
    "after": "",
    "notes_from_source": "",
@@ -161192,7 +161192,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A PhISEM model of drops, one by one or from an open tap.",
    "after": "",
    "notes_from_source": "",
@@ -161247,7 +161247,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "gogobel, a model of an agogo or cow bell. Hardness and position change the tone slightly.",
    "after": "",
    "notes_from_source": "",
@@ -161317,7 +161317,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A PhISEM model of a stick drawn over a notched gourd.",
    "after": "",
    "notes_from_source": "",
@@ -161369,7 +161369,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Pairs of strings with a little detuning, and a control for the size of the body.",
    "after": "",
    "notes_from_source": "",
@@ -161438,7 +161438,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A struck wooden bar with optional doubles and triples of the stick.",
    "after": "",
    "notes_from_source": "",
@@ -161509,7 +161509,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A small model of a Moog tone from the STK family, with filter rate, resonance and vibrato.",
    "after": "",
    "notes_from_source": "",
@@ -161583,7 +161583,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Karplus-Strong with its six decay methods, from a plain string to a drum.",
    "after": "",
    "notes_from_source": "",
@@ -161652,7 +161652,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A PhISEM model of two rough surfaces.",
    "after": "",
    "notes_from_source": "",
@@ -161706,7 +161706,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A PhISEM model of the West African gourd with its net of beads.",
    "after": "",
    "notes_from_source": "",
@@ -161760,7 +161760,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A maraca whose beans, damping and number of shakes can be set.",
    "after": "",
    "notes_from_source": "",
@@ -161814,7 +161814,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A PhISEM model of a handful of small bells.",
    "after": "",
    "notes_from_source": "",
@@ -161868,7 +161868,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A PhISEM model of a bundle of sticks.",
    "after": "",
    "notes_from_source": "",
@@ -161922,7 +161922,7 @@
     "physical"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A PhISEM model of jingles and a frame.",
    "after": "",
    "notes_from_source": "",
@@ -161976,7 +161976,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "wgbow with bow pressure and position, vibrato and reverb.",
    "after": "",
    "notes_from_source": "",
@@ -162055,7 +162055,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A waveguide bar under a bow. The level is hard to predict, so a limiter stands at the end.",
    "after": "",
    "notes_from_source": "",
@@ -162123,7 +162123,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Perry Cook's brass model. Frequency, lip tension and amplitude have to agree, or no tone comes.",
    "after": "",
    "notes_from_source": "",
@@ -162181,7 +162181,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Reed stiffness, breath noise and vibrato of a waveguide clarinet.",
    "after": "",
    "notes_from_source": "",
@@ -162250,7 +162250,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The jet of air decides whether the flute speaks or overblows.",
    "after": "",
    "notes_from_source": "",
@@ -162326,7 +162326,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A noise burst, a sine or a sound file sets the string going. Damping and pickup are separate.",
    "after": "",
    "notes_from_source": "",
@@ -162400,7 +162400,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pitch returns the note and the level of the input, and an oscillator sings along.",
    "after": "",
    "notes_from_source": "",
@@ -162461,7 +162461,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pitchamdf compares the wave with a shifted copy of itself. Tell it the range where the pitch will lie.",
    "after": "",
    "notes_from_source": "",
@@ -162525,7 +162525,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "plltrack locks an oscillator onto the input, as radio receivers do.",
    "after": "",
    "notes_from_source": "",
@@ -162589,7 +162589,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvscent finds the centre of gravity of the spectrum, and a tone follows it. Consonants jump up, vowels sink.",
    "after": "",
    "notes_from_source": "",
@@ -162655,7 +162655,7 @@
     "algorithmic"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "From each note the melody takes one step up or down a pentatonic scale, and at the edges it turns around.",
    "after": "",
    "notes_from_source": "",
@@ -162717,7 +162717,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Small groups of notes with a common centre. Spread, density, range and duration are chosen for the whole group.",
    "after": "",
    "notes_from_source": "",
@@ -162776,7 +162776,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A metronome steps through a table and starts one note for every step.",
    "after": "",
    "notes_from_source": "",
@@ -162843,7 +162843,7 @@
     "algorithmic"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "schedkwhen starts notes at random moments, but their pitches all come from one table.",
    "after": "",
    "notes_from_source": "",
@@ -162904,7 +162904,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "timedseq reads notes with their times from a table or a text file, so a piece can jump between several scores at any tempo.",
    "after": "",
    "notes_from_source": "",
@@ -162975,7 +162975,7 @@
     "reverb"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A gate cuts the end of the reverb off when the drum stops.",
    "after": "",
    "notes_from_source": "",
@@ -163039,7 +163039,7 @@
     "reverb"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Combs and allpass filters after Manfred Schroeder, with settings for a large hall, a medium hall, a medium and a small room.",
    "after": "",
    "notes_from_source": "",
@@ -163101,7 +163101,7 @@
     "reverb"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An allpass filter colours the attack and leaves the spectrum of long sounds alone.",
    "after": "",
    "notes_from_source": "",
@@ -163161,7 +163161,7 @@
     "reverb"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "comb makes the resonance and combinv takes it away again.",
    "after": "",
    "notes_from_source": "",
@@ -163221,7 +163221,7 @@
     "reverb"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Room size, high-frequency damping and a mix.",
    "after": "",
    "notes_from_source": "",
@@ -163278,7 +163278,7 @@
     "reverb"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A reverb with separate decay for high frequencies.",
    "after": "",
    "notes_from_source": "",
@@ -163335,7 +163335,7 @@
     "reverb"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The first reverb opcode of Csound: four combs, two allpass filters and one number.",
    "after": "",
    "notes_from_source": "",
@@ -163392,7 +163392,7 @@
     "reverb"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An allpass filter whose loop time can change while the sound goes through.",
    "after": "",
    "notes_from_source": "",
@@ -163455,7 +163455,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "No grain opcode at all: schedkwhen starts one short note for every grain, and each may have its own filter and ring modulation.",
    "after": "",
    "notes_from_source": "",
@@ -163541,7 +163541,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The automatic cut-up in the style of Squarepusher: subdivision, phrase, repeats and stutters.",
    "after": "",
    "notes_from_source": "",
@@ -163607,7 +163607,7 @@
     "sampling"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A sample with a sustain loop and a release loop, with linear or cubic interpolation.",
    "after": "",
    "notes_from_source": "",
@@ -163668,7 +163668,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "lposcil, lposcil3, lposcila, lposcilsa and lposcilsa2 with the same sound and the same loop.",
    "after": "",
    "notes_from_source": "",
@@ -163731,7 +163731,7 @@
     "sampling"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Three players that read from disk. diskin2 lets you choose the interpolation.",
    "after": "",
    "notes_from_source": "",
@@ -163794,7 +163794,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "phasor counts, table reads. With these two you can build any player, forward, backward or both ways.",
    "after": "",
    "notes_from_source": "",
@@ -163863,7 +163863,7 @@
     "modal"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Mode filters with a jittery excitation tuned to them: the bell is rubbed, not struck.",
    "after": "",
    "notes_from_source": "",
@@ -163948,7 +163948,7 @@
     "waveshaping"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The oscillator hurries through one half of its wave and takes its time over the other. A sine becomes bright without a filter.",
    "after": "",
    "notes_from_source": "",
@@ -164028,7 +164028,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A pulse whose width moves with an LFO, through a Moog lowpass.",
    "after": "",
    "notes_from_source": "",
@@ -164107,7 +164107,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A chain of first-order allpass filters with feedback. Fifty stages are far more than any pedal had.",
    "after": "",
    "notes_from_source": "",
@@ -164183,7 +164183,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Second-order stages. Their notches can lie in equal steps or in a geometric series.",
    "after": "",
    "notes_from_source": "",
@@ -164259,7 +164259,7 @@
     "algorithmic"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A small UDO pulls any value to the nearest point of a grid.",
    "after": "",
    "notes_from_source": "",
@@ -164328,7 +164328,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "SwitchPort is a portamento with one time for rising and another for falling values.",
    "after": "",
    "notes_from_source": "",
@@ -164384,7 +164384,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "cpstuni2 does for the score what cpstmid does for the keyboard: the notes come from a table of ratios.",
    "after": "",
    "notes_from_source": "",
@@ -164451,7 +164451,7 @@
     "granular"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "fofx5 packs five fof generators into one opcode. Give it a vowel and a voice type, and it sings.",
    "after": "",
    "notes_from_source": "",
@@ -164527,7 +164527,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "ftmorphi mixes two neighbouring tables at the start of the note, according to the key.",
    "after": "",
    "notes_from_source": "",
@@ -164597,7 +164597,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A UDO that glides in the same time over every distance and may be interrupted on the way.",
    "after": "",
    "notes_from_source": "",
@@ -164668,7 +164668,7 @@
     "modal"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Dahina, banyan, xylophone, Tibetan bowls, pot lid, wine glass, clock bell and more, each as its own UDO.",
    "after": "",
    "notes_from_source": "",
@@ -164740,7 +164740,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "x and y choose a place between the vowels, and the voice type runs from bass to soprano.",
    "after": "",
    "notes_from_source": "",
@@ -164803,7 +164803,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A stack of wguide1 filters whose tunings follow a geometric or an arithmetic series.",
    "after": "",
    "notes_from_source": "",
@@ -164887,7 +164887,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One input and all the standard filters behind one switch: butlp, buthp, tone, reson, moogladder, lpf18, bqrez and more.",
    "after": "",
    "notes_from_source": "",
@@ -164975,7 +164975,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Tied notes with instrument numbers such as 10.1 and 10.2 allow several independent legato lines.",
    "after": "",
    "notes_from_source": "",
@@ -165037,7 +165037,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "wgflute for a ROLI keyboard: pressure controls level and filter, sliding the finger overblows.",
    "after": "",
    "notes_from_source": "",
@@ -165116,7 +165116,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A synthesized piano for a ROLI keyboard. When a note slides, its timbre follows, so it stays a piano at every pitch.",
    "after": "",
    "notes_from_source": "",
@@ -165197,7 +165197,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Set the three sides of the room and the place of the sound. Csound works out the reflections.",
    "after": "",
    "notes_from_source": "",
@@ -165258,7 +165258,7 @@
     "reverb"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A delay with feedback whose loop time can change: from an echo to a pitch.",
    "after": "",
    "notes_from_source": "",
@@ -165322,7 +165322,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN11 stacks cosines: how many, from which harmonic, and how fast they get weaker. gbuzz uses the same recipe.",
    "after": "",
    "notes_from_source": "",
@@ -165379,7 +165379,7 @@
     "nonstandard"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN06 joins its points with cubic curves. The table is heard here as a wave.",
    "after": "",
    "notes_from_source": "",
@@ -165436,7 +165436,7 @@
     "algorithmic"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN17 holds each value until the next x position. Pitches, choices and key maps are often written this way.",
    "after": "",
    "notes_from_source": "",
@@ -165498,7 +165498,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN18 writes parts of other tables into one new table, each at its own place and strength.",
    "after": "",
    "notes_from_source": "",
@@ -165556,7 +165556,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN30 takes a wave and copies only a range of its harmonics: band limiting done beforehand.",
    "after": "",
    "notes_from_source": "",
@@ -165612,7 +165612,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN31 reads a wave and writes it back at several multiples, with strength and phase for each.",
    "after": "",
    "notes_from_source": "",
@@ -165669,7 +165669,7 @@
     "granular"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Hamming, Hanning, Bartlett, Blackman, Gaussian and the others. These shapes are used around grains and FFT frames.",
    "after": "",
    "notes_from_source": "",
@@ -165727,7 +165727,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Each value in the table has its own probability. A random reader then finds some notes more often than others.",
    "after": "",
    "notes_from_source": "",
@@ -165788,7 +165788,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Like GEN41, but with ranges in place of single values.",
    "after": "",
    "notes_from_source": "",
@@ -165849,7 +165849,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "vco makes saw, pulse and triangle from band-limited impulses. The leak changes the shape of the wave.",
    "after": "",
    "notes_from_source": "",
@@ -165925,7 +165925,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A plucked string that also takes an audio signal and rings in sympathy with it.",
    "after": "",
    "notes_from_source": "",
@@ -165998,7 +165998,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Four strings tuned like a violin, plucked one after the other. In the original, a fingerboard on the screen chose the notes.",
    "after": "",
    "notes_from_source": "",
@@ -166066,7 +166066,7 @@
     "nonstandard"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Single impulses at random moments, spread between the speakers. Every one can have its own tone.",
    "after": "",
    "notes_from_source": "",
@@ -166127,7 +166127,7 @@
     "nonstandard"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "gendy, gendyc and gendyx after Iannis Xenakis: the points of the wave take random walks, so pitch and timbre drift.",
    "after": "",
    "notes_from_source": "",
@@ -166197,7 +166197,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The TB-303 with its sequencer: random patterns with accents and slides through a resonant filter.",
    "after": "",
    "notes_from_source": "",
@@ -166281,7 +166281,7 @@
     "algorithmic"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A clock with accents for the first beat of the bar, for practice and for click tracks.",
    "after": "",
    "notes_from_source": "",
@@ -166351,7 +166351,7 @@
     "nonstandard"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "fractalnoise with a free exponent: 0 is white noise, 1 is pink, 2 is brown.",
    "after": "",
    "notes_from_source": "",
@@ -166418,7 +166418,7 @@
     "nonstandard"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The noise opcode with its beta filter, which takes away the highs or the lows.",
    "after": "",
    "notes_from_source": "",
@@ -166473,7 +166473,7 @@
     "sampling"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Plays a file from disk with speed, direction, start point and loop.",
    "after": "",
    "notes_from_source": "",
@@ -166563,7 +166563,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Robert Bristow-Johnson's equalizer formulas: lowpass, highpass, bandpass, band reject, peak and shelves.",
    "after": "",
    "notes_from_source": "",
@@ -166622,7 +166622,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Whenever the pointer crosses a string, the string sounds. The original followed the mouse; here a slow LFO moves up and down.",
    "after": "",
    "notes_from_source": "",
@@ -166693,7 +166693,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Three voices, each moved by its own Lorenz system. x, y and z control pitch, filter and position.",
    "after": "",
    "notes_from_source": "",
@@ -166769,7 +166769,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The monophonic flute for a ROLI keyboard: a new note takes over from the old one without a new breath.",
    "after": "",
    "notes_from_source": "",
@@ -166853,7 +166853,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A single voice that slides like a trombone, with pressure for the loudness.",
    "after": "",
    "notes_from_source": "",
@@ -166942,7 +166942,7 @@
     "effects"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The powershape opcode raises every sample to a power. Below 1 the quiet parts come up and the sound gets thick, above 1 only the peaks remain.",
    "after": "",
    "notes_from_source": "",
@@ -167008,7 +167008,7 @@
     "effects"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The clip opcode with its three methods: hard, sine and tanh. The same limit gives three different edges to the distortion.",
    "after": "",
    "notes_from_source": "",
@@ -167071,7 +167071,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A compressor on compress2: threshold, low and high knee, ratio, attack, release and look-ahead, with make-up gain at the end.",
    "after": "",
    "notes_from_source": "",
@@ -167137,7 +167137,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The compressor reduces one sound when another one is loud, the familiar pumping of dance music.",
    "after": "",
    "notes_from_source": "",
@@ -167196,7 +167196,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One slider moves the band, another sets how wide it is. Six types of high-pass and low-pass filter can be combined, and pass can be turned into reject.",
    "after": "",
    "notes_from_source": "",
@@ -167266,7 +167266,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Five wguide1 combs in parallel, each with its own pitch, damping and feedback. Speech or drums going in come out as a chord.",
    "after": "",
    "notes_from_source": "",
@@ -167333,7 +167333,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A low-frequency oscillator moves a low-pass and a high-pass filter. Shape, rate and depth of the movement are on the panel.",
    "after": "",
    "notes_from_source": "",
@@ -167414,7 +167414,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A sound passes through a group of resonators stacked at a fixed interval. The filter bank sings its own chord whatever goes in.",
    "after": "",
    "notes_from_source": "",
@@ -167507,7 +167507,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "wguide1 is a delay line with a low-pass filter in its feedback. It puts resonances on a harmonic series and can color a sound or ring by itself.",
    "after": "",
    "notes_from_source": "",
@@ -167613,7 +167613,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "wguide2 runs two delay lines that share their feedback. With frequencies that do not fit together, the sound turns to metal and wood.",
    "after": "",
    "notes_from_source": "",
@@ -167677,7 +167677,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Doppler shift, panning, loss of level, loss of high frequencies and reverb all follow the distance. The listener is two microphones or a head.",
    "after": "",
    "notes_from_source": "",
@@ -167751,7 +167751,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A delay in which every repeat is bent in pitch and level a little more than the last. The longer the echo lives, the more it wobbles.",
    "after": "",
    "notes_from_source": "",
@@ -167819,7 +167819,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An impulse file colors the input by convolution. The file can be shortened, reversed, delayed, and shaped by a curve. Here a recording from the DVD takes the place of the impulse.",
    "after": "",
    "notes_from_source": "",
@@ -167895,7 +167895,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A feedback delay network with a pitch shifter in the loop: each pass through the reverb rises by the chosen interval.",
    "after": "",
    "notes_from_source": "",
@@ -167965,7 +167965,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Three springs in parallel, each a delay with dispersion, give the bouncing reverb of a guitar amplifier.",
    "after": "",
    "notes_from_source": "",
@@ -168035,7 +168035,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An FFT delay whose delay time jumps by a random sample and hold. Level and transposition can jump with it, and the sound falls to shreds.",
    "after": "",
    "notes_from_source": "",
@@ -168106,7 +168106,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvscale transposes a sound by semitones and cents or by a ratio, and three kinds of feedback can turn one shift into a rising staircase.",
    "after": "",
    "notes_from_source": "",
@@ -168179,7 +168179,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvshift adds the same number of hertz to every partial. The harmonics lose their ratios and the voice becomes a bell.",
    "after": "",
    "notes_from_source": "",
@@ -168247,7 +168247,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The amplitudes or the frequencies of an FFT stream can be frozen, separately or together, by hand or whenever the input gets loud.",
    "after": "",
    "notes_from_source": "",
@@ -168312,7 +168312,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The delay happens in the spectrum, so its time can be changed while it runs without a glitch or a slide in pitch.",
    "after": "",
    "notes_from_source": "",
@@ -168379,7 +168379,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "waveset repeats every cycle of a sound a number of times. Speech is stretched into buzzing, with tiny loops in place of the vowels.",
    "after": "",
    "notes_from_source": "",
@@ -168441,7 +168441,7 @@
     "spectral"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Attack and release play at normal speed and only the middle is stretched, so the sound keeps its character.",
    "after": "",
    "notes_from_source": "",
@@ -168538,7 +168538,7 @@
     "sampling"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "flooper2 repeats part of a recording and crossfades each pass into the next. Loop start, length, fade and speed are on the panel.",
    "after": "",
    "notes_from_source": "",
@@ -168626,7 +168626,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The fog opcode reads grains from a recording. Density, size, pitch and position can be set and made random, and a second voice can be added.",
    "after": "",
    "notes_from_source": "",
@@ -168734,7 +168734,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Grain3 takes a cloud of grains from a recording, with speed and pitch independent of each other.",
    "after": "",
    "notes_from_source": "",
@@ -168834,7 +168834,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The granule opcode plays many streams of grains at once, up to 128 voices, with gaps, random size and four pitches.",
    "after": "",
    "notes_from_source": "",
@@ -168916,7 +168916,7 @@
     "sampling"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "loscil3 plays a recording from a table, forward, back and forth, or once, at any speed.",
    "after": "",
    "notes_from_source": "",
@@ -168999,7 +168999,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "mincer reads a recording from any point at any pitch. The pointer can be moved by hand or loop over a region.",
    "after": "",
    "notes_from_source": "",
@@ -169096,7 +169096,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "sndwarp stretches and transposes a recording with overlapping windows. Window size and overlap decide whether the result is smooth or grainy.",
    "after": "",
    "notes_from_source": "",
@@ -169180,7 +169180,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "syncgrain fires grains in time with each other, so density turns into pitch when it is high enough.",
    "after": "",
    "notes_from_source": "",
@@ -169262,7 +169262,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A phasor reads the recording, so loop start and end, speed and direction are free at any moment.",
    "after": "",
    "notes_from_source": "",
@@ -169359,7 +169359,7 @@
     "sampling"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "temposcal changes the speed of a recording without its pitch, or the pitch without its speed.",
    "after": "",
    "notes_from_source": "",
@@ -169448,7 +169448,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One curve drawn over a short sample can drive its speed, its stretch, its pitch, or a filter.",
    "after": "",
    "notes_from_source": "",
@@ -169545,7 +169545,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A river made of three layers: low gulps, a dense roar of filtered noise, and a burble in between. No recordings are used.",
    "after": "",
    "notes_from_source": "",
@@ -169612,7 +169612,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Thousands of small drips, each a short tone of random pitch, add up to a shower.",
    "after": "",
    "notes_from_source": "",
@@ -169693,7 +169693,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two pulse waves in a fixed ratio rise and fall at the speed of a heavy rotor, then pass through a short pipe.",
    "after": "",
    "notes_from_source": "",
@@ -169768,7 +169768,7 @@
     "granular"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Wind is noise with moving resonances, rain is a cloud of drips, and thunder waits for its button.",
    "after": "",
    "notes_from_source": "",
@@ -169846,7 +169846,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Noise scrapes through two waveguides, and a set of long resonances lets the blade ring. The whole sound is computed, not sampled.",
    "after": "",
    "notes_from_source": "",
@@ -169981,7 +169981,7 @@
     "additive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN07 joins points with straight lines. The table is read again and again as an amplitude envelope.",
    "after": "",
    "notes_from_source": "",
@@ -170039,7 +170039,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "GEN19 draws a landscape from partials, and a ball rolls through it under gravity. The movement of the ball makes the sound.",
    "after": "",
    "notes_from_source": "",
@@ -170107,7 +170107,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The Korg Mini Pops 7, a preset rhythm box from the time before programmable drum machines, with its drum sounds rebuilt in Csound.",
    "after": "",
    "notes_from_source": "",
@@ -170281,7 +170281,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The pinkish opcode has three methods for pink noise. The Gardner method can use more or fewer bands.",
    "after": "",
    "notes_from_source": "",
@@ -170337,7 +170337,7 @@
     "algorithmic"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "gausstrig puts impulses around a regular pulse. With no deviation it ticks like a clock, with more it becomes dust.",
    "after": "",
    "notes_from_source": "",
@@ -170401,7 +170401,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A physical model of the steel bars, with the hardness of the beater and the way it is held against the bar.",
    "after": "",
    "notes_from_source": "",
@@ -170483,7 +170483,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Eleven modes per bar, a mallet, the noise of the damper pedal, and the motor that opens and closes the tubes.",
    "after": "",
    "notes_from_source": "",
@@ -170571,7 +170571,7 @@
     "physical"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Each string is a wgpluck2 model with a pickup that moves a little. In Cabbage you put the fingers on the fretboard, here the score strums the chords.",
    "after": "",
    "notes_from_source": "",
@@ -170643,7 +170643,7 @@
     "physical"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A plucked string built from a delay line, with a pickup point and a band-pass filter in the loop that can bring out single harmonics.",
    "after": "",
    "notes_from_source": "",
@@ -170726,7 +170726,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The flute tape of a Mellotron without the tape: the tone, the wow, the hum, the noise and the crackle are all computed.",
    "after": "",
    "notes_from_source": "",
@@ -170813,7 +170813,7 @@
     "formant"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Fof formants sing vowels in up to several voices per key. Velocity also sets the attack, and the modulation wheel brings in vibrato.",
    "after": "",
    "notes_from_source": "",
@@ -170909,7 +170909,7 @@
     "formant"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The padsynth GEN routine writes long tables of blurred partials in the shape of sung vowels. One table is enough for a whole choir.",
    "after": "",
    "notes_from_source": "",
@@ -171002,7 +171002,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The spectrum morphs from note to note, so an imitated instrument stays believable across its range and in glides.",
    "after": "",
    "notes_from_source": "",
@@ -171102,7 +171102,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "gbuzz gives a stack of harmonics, an envelope shifts their balance, and two filters follow the key. Reverb, detune and a mono mode are on the panel.",
    "after": "",
    "notes_from_source": "",
@@ -171194,7 +171194,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "hsboscil stacks sines in octaves and shifts their balance up or down. Tremolo, brightness and pitch each have their own modulation.",
    "after": "",
    "notes_from_source": "",
@@ -171276,7 +171276,7 @@
     "subtractive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "oscbnk piles many detuned copies of a wave into one note, and each copy can have its own equalizer and LFO.",
    "after": "",
    "notes_from_source": "",
@@ -171620,7 +171620,7 @@
     "fm"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Seven families of oscillator in one instrument, from a plain sine to FM, ring modulation and phase distortion. Written to be watched on an oscilloscope.",
    "after": "",
    "notes_from_source": "",
@@ -175736,7 +175736,7 @@
     "granular"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Grains of a synthetic wave, first in strict order, then scattered.",
    "after": "",
    "notes_from_source": "",
@@ -176002,7 +176002,7 @@
     "effects"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A short delay whose time moves slowly, added to the dry sound, with feedback.",
    "after": "",
    "notes_from_source": "",
@@ -176065,7 +176065,7 @@
     "effects"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same effect with another shape for the moving delay time.",
    "after": "",
    "notes_from_source": "",
@@ -176456,7 +176456,7 @@
     "sampling"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A recording is stretched and compressed while its pitch wanders by itself.",
    "after": "",
    "notes_from_source": "",
@@ -176768,7 +176768,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "ftconv reads its impulse from a table: first forward, then backward, so the room comes before the sound.",
    "after": "",
    "notes_from_source": "",
@@ -177946,7 +177946,7 @@
     "subtractive"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A synth that listens to the bend wheel and to the pressure of the key.",
    "after": "",
    "notes_from_source": "",
@@ -178014,7 +178014,7 @@
     "subtractive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Controllers are read once in an instrument that is always on, smoothed, and shared by all notes.",
    "after": "",
    "notes_from_source": "",
@@ -178085,7 +178085,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A MIDI controller has only 128 steps. A little portamento turns the stairs into a ramp.",
    "after": "",
    "notes_from_source": "",
@@ -178155,7 +178155,7 @@
     "effects"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The level is tracked, and everything softer than the threshold is closed off.",
    "after": "",
    "notes_from_source": "",
@@ -178213,7 +178213,7 @@
     "effects"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Each time the drum loop gets louder than the threshold, a new note starts.",
    "after": "",
    "notes_from_source": "",
@@ -184568,7 +184568,7 @@
     "effects"
    ],
    "level": 1,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Peak, low shelf or high shelf.",
    "after": "",
    "notes_from_source": "",
@@ -195406,7 +195406,7 @@
     "sampling"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The first section of Piano Phase. Two pianos play the same twelve notes; the second moves ahead by one sixteenth note, waits, and moves again, until after twelve moves they are together. The pianos are phase vocoder recordings, so tempo, pitch and position can each be changed without touching the others.",
    "after": "",
    "notes_from_source": "",
@@ -203307,7 +203307,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A Shepard tone made with hsboscil. Seven octaves glide up together, the highest fades out and the lowest fades in, so it rises for ever and arrives nowhere.",
    "after": "",
    "notes_from_source": "",
@@ -203363,7 +203363,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Twelve notes climb the chromatic scale, and the next one is the first again.",
    "after": "",
    "notes_from_source": "",
@@ -203425,7 +203425,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The endless scale changes direction, speed and the size of its steps by chance.",
    "after": "",
    "notes_from_source": "",
@@ -203484,7 +203484,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "An opcode for the endless glissando with a free number of layers and any interval between them, not only the octave.",
    "after": "",
    "notes_from_source": "",
@@ -203579,7 +203579,7 @@
     "delay"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The illusion in a filter: tuned comb filters glide upwards under a sound and are exchanged without being noticed.",
    "after": "",
    "notes_from_source": "",
@@ -203646,7 +203646,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The endless scale with free steps, layers and arpeggios.",
    "after": "",
    "notes_from_source": "",
@@ -203748,7 +203748,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Play an endless scale yourself: after twelve keys you are where you began.",
    "after": "",
    "notes_from_source": "",
@@ -203822,7 +203822,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Layers of a rhythm get faster together. The fastest fades away while a slow one comes in, so the tempo rises for ever.",
    "after": "",
    "notes_from_source": "",
@@ -203888,7 +203888,7 @@
     "nonstandard"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A fast ramp of pitch is photographed six times a second. As with a wheel in a film, the result seems to stand still, or to turn backwards.",
    "after": "",
    "notes_from_source": "",
@@ -203946,7 +203946,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "A row of pendulums, each tuned to swing once more per minute than its neighbour. They start together, fall apart into patterns and meet again after one minute.",
    "after": "",
    "notes_from_source": "",
@@ -204022,7 +204022,7 @@
     "algorithmic"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The same row of pendulums from one array of frequencies.",
    "after": "",
    "notes_from_source": "",
@@ -210679,7 +210679,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Thirty sine waves on the harmonic series, each with its own level, with a delayed vibrato and tremolo that belong to all of them.",
    "after": "",
    "notes_from_source": "",
@@ -210754,7 +210754,7 @@
     "additive"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Ten oscillators, each with its own level. Rand and Spacing move them away from the harmonic series, so the organ becomes a bell.",
    "after": "",
    "notes_from_source": "",
@@ -210828,7 +210828,7 @@
     "additive"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "The thirty partials of Additive as a monophonic lead. A note that is still held passes its pitch on to the next one, and the glide does the rest.",
    "after": "",
    "notes_from_source": "",
@@ -213606,7 +213606,7 @@
     "modal"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "One impulse and a bank of mode filters. A menu of measured objects, from tubular bells to wooden plates, sets the frequencies.",
    "after": "",
    "notes_from_source": "",
@@ -215915,7 +215915,7 @@
     "nonstandard"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Two waves form a landscape, and an ellipse travels over it at the speed of the key. The heights along the way are the sound.",
    "after": "",
    "notes_from_source": "",
@@ -215995,7 +215995,7 @@
     "nonstandard"
    ],
    "level": 3,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Wave Terrain as a monophonic lead with glide.",
    "after": "",
    "notes_from_source": "",
@@ -295822,7 +295822,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "pvsadsyn plays only some of the bins of the analysis: from the fourth on, every third one, eighty in all.",
    "after": "",
    "notes_from_source": "",
@@ -295885,7 +295885,7 @@
     "spectral"
    ],
    "level": 2,
-   "dr_b_favorite": false,
+   "dr_b_favorite": true,
    "description": "Adding a number to all frequencies breaks the harmony, multiplying keeps it. This device does both, one after the other.",
    "after": "",
    "notes_from_source": "",

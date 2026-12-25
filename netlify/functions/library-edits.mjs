@@ -1024,7 +1024,7 @@ var purgeCache2 = purgeCache;
 // library-edits.src.mjs
 var SITE = "https://csound-tutorials.netlify.app";
 var ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$/;
-var LIM = { w: 60, k: 60, r: 120, p: 8e3, t: 200, by: 300, s: 600, about: 8e3, tryit: 4e3, note: 2e4, noteBy: 300, classic: 6e5, modern: 6e5 };
+var LIM = { f: 1, w: 60, k: 60, r: 120, p: 8e3, t: 200, by: 300, s: 600, about: 8e3, tryit: 4e3, note: 2e4, noteBy: 300, classic: 6e5, modern: 6e5 };
 var J = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...h } });
 var store = () => getStore({ name: "library-edits", consistency: "strong" });
 async function manager(req) {
@@ -1104,6 +1104,7 @@ var library_edits_src_default = async (req, context) => {
       continue;
     }
     if (typeof v !== "string" || v.length > LIM[k]) return J({ error: `The field ${k} is too long.` }, 400);
+    if (k === "f" && v !== "0" && v !== "1") return J({ error: "Bad request" }, 400);
     if (["t", "by", "s", "w", "k", "r"].includes(k) && !v.trim()) return J({ error: "Title, author, short description and categories cannot be empty." }, 400);
     if (["w", "k", "r"].includes(k) && /[<>"\\]/.test(v)) return J({ error: 'Please use a name without < > " or \\.' }, 400);
     if (k === "p") {
