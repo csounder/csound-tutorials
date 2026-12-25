@@ -4,10 +4,10 @@
 </CsOptions>
 <CsInstruments>
 ; bkx-bp-moog.csd: Bohlen-Pierce: Moog Filter
-; Unknown author. From The Csound Catalog: Books, Concerts and Workshops. Classic style.
+; Richard Boulanger. From The Csound Catalog: Books, Concerts and Workshops. Classic style.
 
 sr        =         44100
-ksmps     =         10
+ksmps     =         32
 nchnls    =         2
 0dbfs     =         1
 
@@ -33,15 +33,15 @@ gipierce  ftgen     22, 0, 32, -2, 13, 3, 261.625565, 60, 1/1, 4825/4434, 5794/4
           endin
 
           instr     1
-kvol      init      0.5   ; controller 73, 0 to 1
+kvol      =         0.5   ; controller 73, 0 to 1
 kvol      port      kvol, .01
-kpan      init      0.5   ; controller 75, 0 to 1
+kpan      =         0.5   ; controller 75, 0 to 1
 kpan      port      kpan, .01
-kvrb      init      0.5   ; controller 79, 0 to 1
+kvrb      =         0.5   ; controller 79, 0 to 1
 kvrb      port      kvrb, .01
-kflt      init      6010  ; controller 72, 20 to 12000
+kflt      =         6010  ; controller 72, 20 to 12000
 kflt      port      kflt, .01
-kres      init      0.5   ; controller 80, .1 to .9
+kres      =         0.5   ; controller 80, .1 to .9
 kres      port      kres, .01
 
 icps      cpstuni   p4, gipierce
@@ -62,7 +62,7 @@ asig      =         afilt*kvol*iamp
 
 aL, aR    pan2      asig, kpan
 
-          outs      aL*330, aR*330
+          outs      aL*3.3, aR*3.3
 
 aLverb    =         aL * kvrb
 aRverb    =         aR * kvrb
@@ -73,7 +73,7 @@ aRverb    =         aR * kvrb
           instr     20
           denorm    ga1, ga2
 aL, aR    reverbsc  ga1, ga2, 0.850, 12000, sr, 0.5, 1
-          outs      aL*330, aR*330
+          outs      aL*3.3, aR*3.3
           clear     ga1, ga2
           endin
 </CsInstruments>

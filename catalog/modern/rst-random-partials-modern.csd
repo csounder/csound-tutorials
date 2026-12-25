@@ -7,7 +7,7 @@
 // Victor Lazzarini. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
 
 sr = 44100
-ksmps = 10
+ksmps = 32
 nchnls = 2
 0dbfs = 1
 
@@ -37,7 +37,7 @@ ii        +=        1
           instr     1
 asig[]    init      4
 kamp      init      0.2125      // amp, 0 to 1
-kfreq     init      162.25      // freq, 55 to 220
+kfreq     =         162.25      // freq, 55 to 220
 kh        init      0.51072961  // horz, 0 to 1
 kv        init      0.41643059  // vert, 0 to 1
 

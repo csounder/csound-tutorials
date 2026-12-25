@@ -16,13 +16,13 @@ gCos@global:i = ftgen(0, 0, 2^12, 11, 1) // a cosine wave
 instr 1
   Num:i = p4                             // read in midi note number
   Amp:i = 0.1 * p5 / 127                 // read in note velocity - range 0 to 0.2
-  kVol:k init 1                          // controller 1, 0 to 1
+  kVol:k = 1                             // controller 1, 0 to 1
   PortTime:k = linseg:k(0, 0.001, 0.01)  // create a value that quickly ramps up to 0.01
   kVol = portk(kVol, PortTime)           // create filtered version of kVol
   aVol:a = interp(kVol)                  // create an a-rate version of kVol.
   Range:i = 2                            // pitch bend range in semitones
   iMin:i = 0                             // equilibrium position
-  PchBnd:k init 0                        // pitch bend in semitones (range -2 to 2)
+  PchBnd:k = 0                           // pitch bend in semitones (range -2 to 2)
   PchBnd = portk(PchBnd, PortTime)       // create a filtered version of kPchBnd
   Env:a = linsegr:a(0, 0.005, 1, 0.1, 0) // amplitude envelope with release stage
   Mul:k init 0                           // read in aftertouch

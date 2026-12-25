@@ -7,7 +7,7 @@
 // Unknown author. From The Csound Catalog: Catalog 3.0: Models. Modern (Csound 7) style.
 
 sr = 44100
-ksmps = 10
+ksmps = 32
 nchnls = 2
 0dbfs = 1
 
@@ -17,11 +17,11 @@ Tab1@global:i = ftgen(1, 0, 1024, 7, -1, 1024, 1)
 gsin@global:i = ftgen(2, 0, 4096, 10, 1)
 
 instr 1
-  amp:i = 0.632 * p5 / 127
+  amp:i = 0.467 * p5 / 127
   cps:i = cpsmidinn(p4)
   filtfrq:k init 5039.37  // controller 12, 0 to 10000
   filtres:k init 0.50315  // controller 13, .1 to .9
-  pwm:k init 0.508898     // controller 10, .01 to 1
+  pwm:k = 0.508898        // controller 10, .01 to 1
   pwm = port(pwm, 0.1)
   ampenv:k = madsr:k(0.01, 0.2, 0.6, 0.5)
   osc:a = vco(ampenv, cps, 2, pwm, 2, 0.1)
@@ -31,7 +31,7 @@ endin
 
 instr 2
   cps:i = cpsmidinn(p4)
-  vol:i = 0.171           // controller 7, 500 to 10000
+  vol:i = 0.126           // controller 7, 500 to 10000
   iamp:i = vol * p5 / 127
 
   atk:i = rnd(0.02) + 0.003

@@ -16,7 +16,7 @@ giSine    ftgen     0, 0, 2^12, 10, 1
           instr     1
 iCps      =         cpsmidinn(p4)    ; read in midi pitch in cycles-per-second
 iAmp      =         1*p5/127         ; read in note velocity - re-range 0 to 1
-kVol      init      1                ; controller 1, 0 to 1
+kVol      =         1                ; controller 1, 0 to 1
 kPortTime linseg    0, 0.001, 0.01   ; create a value that quickly ramps up to .01
 kVol      portk     kVol, kPortTime  ; create a filtered version of kVol
 aVol      interp    kVol             ; create an a-rate version of kVol

@@ -17,7 +17,7 @@ giftsnd   ftgen     0, 0, 0, 1, gSnd, 0, 0, 1
           instr     1
 ; receive the widget values
 kloopstart init      0.4                   ; loopstart, 0 to 1e+12
-kloopend  init      1.5                    ; loopend, 0 to 1e+12
+kloopend  =         1.5                    ; loopend, 0 to 1e+12
 kloop     init      0                      ; loop
 
 ; setting general values

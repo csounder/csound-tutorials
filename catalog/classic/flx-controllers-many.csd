@@ -16,13 +16,13 @@ giCos     ftgen     0, 0, 2^12, 11, 1   ; a cosine wave
           instr     1
 iNum      =         p4                  ; read in midi note number
 iAmp      =         0.1*p5/127          ; read in note velocity - range 0 to 0.2
-kVol      init      1                   ; controller 1, 0 to 1
+kVol      =         1                   ; controller 1, 0 to 1
 kPortTime linseg    0, 0.001, 0.01      ; create a value that quickly ramps up to 0.01
 kVol      portk     kVol, kPortTime     ; create filtered version of kVol
 aVol      interp    kVol                ; create an a-rate version of kVol.
 iRange    =         2                   ; pitch bend range in semitones
 iMin      =         0                   ; equilibrium position
-kPchBnd   init      0                   ; pitch bend in semitones (range -2 to 2)
+kPchBnd   =         0                   ; pitch bend in semitones (range -2 to 2)
 kPchBnd   portk     kPchBnd, kPortTime  ; create a filtered version of kPchBnd
 aEnv      linsegr   0, 0.005, 1, 0.1, 0 ; amplitude envelope with release stage
 kMul      init      0                   ; read in aftertouch

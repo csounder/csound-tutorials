@@ -7,7 +7,7 @@
 // Unknown author. From The Csound Catalog: Books, Concerts and Workshops. Modern (Csound 7) style.
 
 sr = 44100
-ksmps = 10
+ksmps = 32
 nchnls = 2
 0dbfs = 1
 
@@ -28,7 +28,7 @@ instr 1
   amp:i = 1 * p5 / 127
 
   kgain:k init 0.5                 // controller 21, 0 to 1
-  modIndex:k init 10               // controller 22, 0 to 20
+  modIndex:k = 10                  // controller 22, 0 to 20
   modIndex = port(modIndex, 0.1)
   kpan:k init 0.5                  // controller 23, 0 to 1
 

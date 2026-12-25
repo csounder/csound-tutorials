@@ -29,7 +29,7 @@ klfocps   init      2                                   ; lfocps, 0.1 to 20
 gkmodr    init      1                                   ; modratio, 0 to 10
 kmaxrate  init      2                                   ; maxrate, 0.1 to 20
 krandon   init      0                                   ; rand
-kindex    init      1                                   ; index, 0 to 10
+kindex    =         1                                   ; index, 0 to 10
 
 kEnv      madsr     i(katk), i(kdec), i(ksus), i(krel)  ; amp envelope
 kiEnv     madsr     i(kiatk), i(kidec), i(kisus), i(kirel) ; index envelope

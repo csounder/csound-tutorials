@@ -4,10 +4,10 @@
 </CsOptions>
 <CsInstruments>
 ; bkx-bp-random-timbre.csd: Bohlen-Pierce: A New Timbre on Each Key
-; Unknown author. From The Csound Catalog: Books, Concerts and Workshops. Classic style.
+; Richard Boulanger. From The Csound Catalog: Books, Concerts and Workshops. Classic style.
 
 sr        =         44100
-ksmps     =         10
+ksmps     =         32
 nchnls    =         2
 0dbfs     =         1
 
@@ -32,7 +32,7 @@ gipierce  ftgen     22, 0, 32, -2, 13, 3, 261.625565, 60, 1/1, 4825/4434, 5794/4
           endin
 
           instr     1
-kvol      init      0.5   ; controller 73, 0 to 1
+kvol      =         0.5   ; controller 73, 0 to 1
 kvol      port      kvol, .1
 
 kvrb      init      0.5   ; controller 75, 0 to 1
@@ -58,7 +58,7 @@ asig      =         amix * iveloc * kvol * kgate
 
 aL, aR    pan2      asig, ipan
 
-          outs      aL*690, aR*690
+          outs      aL*1.6, aR*1.6
 aLverb    =         aL * kvrb
 aRverb    =         aR * kvrb
           vincr     ga1, aLverb
@@ -70,7 +70,7 @@ aRverb    =         aR * kvrb
 aLin      buthp     ga1, 111
 aRin      buthp     ga2, 111
 aL, aR    reverbsc  aLin, aRin, 0.850, 12000, sr, 0.5, 1
-          outs      aL*690, aR*690
+          outs      aL*1.6, aR*1.6
           clear     ga1, ga2
           endin
 </CsInstruments>

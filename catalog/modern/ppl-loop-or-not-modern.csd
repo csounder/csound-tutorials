@@ -17,7 +17,7 @@ gftsnd@global:i = ftgen(0, 0, 0, 1, gSnd, 0, 0, 1)
 instr 1
   // receive the widget values
   loopstart:k init 0.4              // loopstart, 0 to 1e+12
-  loopend:k init 1.5                // loopend, 0 to 1e+12
+  loopend:k = 1.5                   // loopend, 0 to 1e+12
   loop:k init 0                     // loop
 
   // setting general values

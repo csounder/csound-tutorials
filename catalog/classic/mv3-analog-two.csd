@@ -7,18 +7,18 @@
 ; Unknown author. From The Csound Catalog: Catalog 3.0: Models. Classic style.
 
 sr        =         44100
-ksmps     =         10
+ksmps     =         32
 nchnls    =         2
 0dbfs     =         1
 
 gisin     ftgen     2, 0, 4096, 10, 1
 
           instr     1
-iamp      =         .632*p5/127
+iamp      =         .467*p5/127
 icps      =         cpsmidinn(p4)
 kfiltfrq  init      5039.37   ; controller 12, 0 to 10000
 kfiltres  init      0.50315   ; controller 13, .1 to .9
-kpwm      init      0.508898  ; controller 10, .01 to 1
+kpwm      =         0.508898  ; controller 10, .01 to 1
 kpwm      port      kpwm, .1
 kampenv   madsr     .01, .2, .6, .5
 aosc      vco       kampenv, icps, 2, kpwm, 2, .1
@@ -28,7 +28,7 @@ afilt     moogvcf   aosc, 100+kfiltfrq, kfiltres
 
           instr     2
 icps      =         cpsmidinn(p4)
-ivol      =         .171      ; controller 7, 500 to 10000
+ivol      =         .126      ; controller 7, 500 to 10000
 iamp      =         ivol*p5/127
 
 iatk      init      rnd(.02)+.003

@@ -711,7 +711,7 @@ aout2     balance   aout, asig
 
 a1        diskin2   "fox.wav", 1, 0, 1 ; the live input
 a2        =         a1
-kreso     init      19     ; Object: 0 membrane to 21 bowls, 0 to 21
+kreso     =         19     ; Object: 0 membrane to 21 bowls, 0 to 21
 kreso     =         int(kreso)
 kdamp     init      300    ; Resonance, 10 to 2000
 

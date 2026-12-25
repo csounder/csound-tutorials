@@ -4,10 +4,10 @@
 </CsOptions>
 <CsInstruments>
 // bkx-bp-moog-modern.csd: Bohlen-Pierce: Moog Filter
-// Unknown author. From The Csound Catalog: Books, Concerts and Workshops. Modern (Csound 7) style.
+// Richard Boulanger. From The Csound Catalog: Books, Concerts and Workshops. Modern (Csound 7) style.
 
 sr = 44100
-ksmps = 10
+ksmps = 32
 nchnls = 2
 0dbfs = 1
 
@@ -27,20 +27,20 @@ turnon 20
 // Define MIDI controllers
 
 // Initialize MIDI controllers
-instr 1999         // the end
+instr 1999      // the end
   event_i "e", 0, 11
 endin
 
 instr 1
-  vol:k init 0.5   // controller 73, 0 to 1
+  vol:k = 0.5   // controller 73, 0 to 1
   vol = port(vol, 0.01)
-  kpan:k init 0.5  // controller 75, 0 to 1
+  kpan:k = 0.5  // controller 75, 0 to 1
   kpan = port(kpan, 0.01)
-  vrb:k init 0.5   // controller 79, 0 to 1
+  vrb:k = 0.5   // controller 79, 0 to 1
   vrb = port(vrb, 0.01)
-  flt:k init 6010  // controller 72, 20 to 12000
+  flt:k = 6010  // controller 72, 20 to 12000
   flt = port(flt, 0.01)
-  res:k init 0.5   // controller 80, .1 to .9
+  res:k = 0.5   // controller 80, .1 to .9
   res = port(res, 0.01)
 
   cps:i = cpstuni(p4, gpierce)
@@ -61,7 +61,7 @@ instr 1
 
   aL:a, aR:a pan2 sig, kpan
 
-  outs aL * 330, aR * 330
+  outs aL * 3.3, aR * 3.3
 
   Lverb:a = aL * vrb
   Rverb:a = aR * vrb
@@ -72,7 +72,7 @@ endin
 instr 20
   denorm ga1, ga2
   aL:a, aR:a reverbsc ga1, ga2, 0.850, 12000, sr, 0.5, 1
-  outs aL * 330, aR * 330
+  outs aL * 3.3, aR * 3.3
   clear ga1, ga2
 endin
 </CsInstruments>

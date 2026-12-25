@@ -37,7 +37,7 @@ asigR     limit     asigR, -1*icliplev, icliplev
 
 // read widget inputs
 ktest     init      0                   // test
-kdelay    init      0                   // amount, 0 to 1
+kdelay    =         0                   // amount, 0 to 1
 kspread   init      0                   // spread, -1 to 1
 kdrywet   init      1                   // drywet, -1 to 1
 kbalance  init      0                   // balance, -1 to 1

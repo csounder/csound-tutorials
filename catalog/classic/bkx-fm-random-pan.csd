@@ -31,7 +31,7 @@ kgain     init      0.5             ; controller 21, 0 to 1
 kcarRatio init      5.5             ; controller 22, 1 to 10
 kmodRatio init      5.5             ; controller 23, 1 to 10
 
-kmodIndex init      15.5            ; controller 24, 1 to 30
+kmodIndex =         15.5            ; controller 24, 1 to 30
 kmodIndex port      kmodIndex, .01  ; smoothing the controller
 
 iatk      =         0.505           ; controller 25, .01 to 1

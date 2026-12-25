@@ -29,7 +29,7 @@ instr 1                                              // FM synth
   gmodr@global:k init 1                              // modratio, 0 to 10
   maxrate:k init 2                                   // maxrate, 0.1 to 20
   randon:k init 0                                    // rand
-  index:k init 1                                     // index, 0 to 10
+  index:k = 1                                        // index, 0 to 10
 
   Env:k = madsr:k(i(atk), i(dec), i(sus), i(rel))    // amp envelope
   iEnv:k = madsr:k(i(iatk), i(idec), i(isus), i(irel)) // index envelope

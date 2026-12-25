@@ -29,20 +29,20 @@ instr 1
 
   ipan:i = rnd(1)
 
-  kgain:k init 0.5      // controller 21, 0 to 1
+  kgain:k init 0.5     // controller 21, 0 to 1
 
-  carRatio:k init 5.5   // controller 22, 1 to 10
-  modRatio:k init 5.5   // controller 23, 1 to 10
+  carRatio:k init 5.5  // controller 22, 1 to 10
+  modRatio:k init 5.5  // controller 23, 1 to 10
 
-  modIndex:k init 15.5  // controller 24, 1 to 30
+  modIndex:k = 15.5    // controller 24, 1 to 30
   modIndex = port(modIndex, 0.01) // smoothing the controller
 
-  atk:i = 0.505         // controller 25, .01 to 1
-  lfodepth:k init 4     // controller 26, 1 to 7
+  atk:i = 0.505        // controller 25, .01 to 1
+  lfodepth:k init 4    // controller 26, 1 to 7
 
-  lforate:k init 5.05   // controller 27, .1 to 10
+  lforate:k init 5.05  // controller 27, .1 to 10
 
-  rev:k init 0.25       // controller 28, 0 to .5
+  rev:k init 0.25      // controller 28, 0 to .5
 
   klfo:k = lfo:k(5, lforate, 1)
 

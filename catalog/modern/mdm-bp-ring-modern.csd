@@ -24,24 +24,24 @@ gi53@global:i = ftgen(53, 0, 512, 9, 0, 42, 1, 172, 1, 84, -1, 172, -1, 42, 0)
 // maxalloc 1, 12
 
 turnon 20
-instr 1999                                 // the end
+instr 1999                              // the end
   event_i "e", 0, 15
 endin
 
 instr 1
 
-  vol:k = 0.944882                         // controller 7, 0 to 1
+  vol:k = 0.944882                      // controller 7, 0 to 1
   vol = port(vol, 0.1)
 
-  kpan:k = 0.496063                        // controller 6, 1 to 0
+  kpan:k = 0.496063                     // controller 6, 1 to 0
   kpan = port(kpan, 0.1)
 
   i3:i = pow:i(3, 1 / 13)
   range:i = i3 * 6
-  frq:k init 1 + (range - (1)) * 64 / 127  // controller 8, 1 to irange
+  frq:k = 1 + (range - (1)) * 64 / 127  // controller 8, 1 to irange
   frq = port(frq, 0.1)
 
-  mod:k = 15.6142                          // controller 9, 1 to 30
+  mod:k = 15.6142                       // controller 9, 1 to 30
   mod = port(mod, 0.1)
 
   note:i = cpstuni(p4, gpierce)

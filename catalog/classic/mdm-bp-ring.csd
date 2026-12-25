@@ -39,7 +39,7 @@ kpan      port      kpan, .1
 
 i3        pow       3, 1/13
 irange    =         i3 * 6
-kfrq      init      1+(irange-(1))*64/127  ; controller 8, 1 to irange
+kfrq      =         1+(irange-(1))*64/127  ; controller 8, 1 to irange
 kfrq      port      kfrq, .1
 
 kmod      =         15.6142                ; controller 9, 1 to 30

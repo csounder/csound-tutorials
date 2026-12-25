@@ -14,11 +14,11 @@ nchnls = 2
 gsin@global:i = ftgen(1, 0, 4096, 10, 1)
 
 instr 1
-  amp:i = 0.61 * p5 / 127
+  amp:i = 0.47 * p5 / 127
   cps:i = cpsmidinn(p4)
   filtfrq:k init 5039.37  // controller 72, 0 to 10000
   filtres:k init 0.50315  // controller 71, .1 to .9
-  pwm:k init 0.508898     // controller 70, .01 to 1
+  pwm:k = 0.508898        // controller 70, .01 to 1
   pwm = port(pwm, 0.1)
   ampenv:k = madsr:k(0.01, 0.2, 0.6, 0.5)
   osc:a = vco(ampenv, cps, 2, pwm, 1, 0.1)

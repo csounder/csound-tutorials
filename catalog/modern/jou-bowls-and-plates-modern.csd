@@ -663,7 +663,7 @@ instr 1
 
   a1:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   a2:a = a1
-  reso:k init 19 // Object: 0 membrane to 21 bowls, 0 to 21
+  reso:k = 19 // Object: 0 membrane to 21 bowls, 0 to 21
   reso = int(reso)
   damp:k init 300 // Resonance, 10 to 2000
 

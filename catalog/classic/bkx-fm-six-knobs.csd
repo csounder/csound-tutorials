@@ -7,7 +7,7 @@
 ; Unknown author. From The Csound Catalog: Books, Concerts and Workshops. Classic style.
 
 sr        =         44100
-ksmps     =         10
+ksmps     =         32
 nchnls    =         2
 0dbfs     =         1
 
@@ -27,7 +27,7 @@ iamp      =         1*p5/127
 kgain     init      0.5             ; controller 21, 0 to 1
 kcarRatio init      5.5             ; controller 22, 1 to 10
 kmodRatio init      5.25            ; controller 23, .5 to 10
-kmodIndex init      15.5            ; controller 24, 1 to 30
+kmodIndex =         15.5            ; controller 24, 1 to 30
 kmodIndex port      kmodIndex, .01  ; smoothing the controller
 iatk      =         0.2505          ; controller 25, .001 to .5
 irel      =         1.0005          ; controller 26, .001 to 2

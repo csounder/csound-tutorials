@@ -4,10 +4,10 @@
 </CsOptions>
 <CsInstruments>
 // bkx-bp-random-timbre-modern.csd: Bohlen-Pierce: A New Timbre on Each Key
-// Unknown author. From The Csound Catalog: Books, Concerts and Workshops. Modern (Csound 7) style.
+// Richard Boulanger. From The Csound Catalog: Books, Concerts and Workshops. Modern (Csound 7) style.
 
 sr = 44100
-ksmps = 10
+ksmps = 32
 nchnls = 2
 0dbfs = 1
 
@@ -43,7 +43,7 @@ instr 1999        // the end
 endin
 
 instr 1
-  vol:k init 0.5  // controller 73, 0 to 1
+  vol:k = 0.5     // controller 73, 0 to 1
   vol = port(vol, 0.1)
 
   vrb:k init 0.5  // controller 75, 0 to 1
@@ -69,7 +69,7 @@ instr 1
 
   aL:a, aR:a pan2 sig, ipan
 
-  outs aL * 690, aR * 690
+  outs aL * 1.6, aR * 1.6
   Lverb:a = aL * vrb
   Rverb:a = aR * vrb
   vincr ga1, Lverb
@@ -81,7 +81,7 @@ instr 20
   Lin:a = buthp(ga1, 111)
   Rin:a = buthp(ga2, 111)
   aL:a, aR:a reverbsc Lin, Rin, 0.850, 12000, sr, 0.5, 1
-  outs aL * 690, aR * 690
+  outs aL * 1.6, aR * 1.6
   clear ga1, ga2
 endin
 </CsInstruments>
