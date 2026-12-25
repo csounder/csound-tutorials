@@ -1,0 +1,75 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// bkx-vs-scales-modern.csd: Virtual Sound: A Scale in a Table
+// Riccardo Bianchini and Alessandro Cipriani. From The Csound Catalog: Books, Concerts and Workshops. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+
+// function tables
+Tab1@global:i = ftgen(1, 0, 4097, 10, 1)  // (sine for oscili)
+Tab2@global:i = ftgen(2, 0, 17, -2, 0, .015, .02, .035, .04, .055, .06, .075, .08, .095, .10, .115, 0, 0, 0, 0, 0)
+
+// scale.orc
+
+instr 1
+
+  // first separate the integer part (octaves) from the fractional part
+  // (semitones) of p5
+
+  oct:i = int(p5)              // octaves
+  sem:i = frac(p5) * 100       // semitones, multiplied by 100 (hence 8.01 yields 1, ;8.11 yields 11 etc). These numbers are used, then, ;as index to function table n.2, returning new ;pitch values: each tempered pitch is ;replaced by some non-tempered pitch stored in the ;table
+
+  sem1:i = table:i(sem, 2, 0)  // takes a value from function table 2, at the
+  // position specified by isem
+  // (3rd argument = 0, i.e no index scaling:      ;therefore, isem=0 takes the first value,      ;isem =1 takes the second, isem =3 the      ;fourth, etc.)
+
+  frq:i = cpspch(oct + sem1)   // convert octave+chroma to Hertz
+  amp:i = ampdb(p4)
+  a1:a = oscili:a(amp, frq, 1)
+  outall a1 / 11703
+endin
+
+instr 2
+
+  // use table to build a non-equally tempered tuning system, with interpolation
+
+  oct:i = int(p5)              // octave
+  sem:i = frac(p5) * 100       // semitone, multiplied by 100
+
+  sem1:i = tablei:i(sem, 2, 0) // same as instr 1, but interpolated table ;read, isem1 can be fractional.
+  frq:i = cpspch(oct + sem1)   // convert octave+chroma to Hertz
+  amp:i = ampdb(p4)            // convert dB values to absolute amplitude
+  a1:a = oscil:a(amp, frq, 1)
+  outall a1 / 11703
+endin
+</CsInstruments>
+<CsScore>
+// scale.sco
+// the above GEN02 is negative, i.e. normalization is omitted
+// new pitches replace the traditional pitches C-C#-D-D#...B.
+// As the table has 17 locations(= a-power-of-two-plus-1), 5 void p-fields
+// must be appended to the utilizable locations
+
+i 1 0 .5 80 8  // instrument 1 has a non-interpolated table ;read, therefore only integer numbers ;(semitones) can be used as index to the ;function table
+i 1 + .5 80 8.04
+i 1 + .5 80 8.07
+i 1 + .5 80 8.10
+
+i 2 3 .5 80 8  // instrument 2 has an interpolated table read ;(tablei), therefore it is possible to use ;non-integer values (smaller than semitones) ;to index the function table (in this ;example quarter-tones are used)
+i . + .  80 8.005
+i . + .  80 8.01
+i . + .  80 8.015
+i . + .  80 8.02
+i . + .  80 8.025
+i . + .  80 8.03
+i . + .  80 8.035
+i . + .  80 8.04
+i . + .  80 8.045
+</CsScore>
+</CsoundSynthesizer>

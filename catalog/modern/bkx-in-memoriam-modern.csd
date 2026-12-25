@@ -1,0 +1,140 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+// bkx-in-memoriam-modern.csd: In Memoriam
+// John ffitch. From The Csound Catalog: Books, Concerts and Workshops. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 10
+nchnls = 2
+0dbfs = 1
+
+genv@global:i = ftgen(1, 0, 64, -7, 0, 20, 0.7, 3, 0.2, 18, 1.55, 20, 2)
+
+instr 1, 2, 3, 4
+  iI:i = p1 * 10
+  schedule iI, rnd(0.1), 1.1 * p3, p4, cpspch(p5)
+  ii:i = p2 < 40 ? 11 : 0
+  iN:i = p2 > 370 ? 15 : 20
+  if (p2 > 350) then
+  if (p2 < 365) then
+  iN = 25
+  endif
+  endif
+  while (ii < iN) do
+  when:i = p3 * ii / 18 + birnd(p3 / 30)
+  long:i = 0.1 * p3 + birnd(p3 / 20)
+  // ; iend = iwhen+ilong
+  // ; print iwhen
+  // ; print iend
+  schedule iI, when, long, p4 - 4, cpspch(p5) + birnd(15)
+  ii += 1
+  od
+  turnoff
+endin
+
+instr 10
+  // ; Description of Arguments:
+  amp:i = ampdbfs(p4)
+  att:i = 0.1 + birnd(0.005)
+  datt:i = 0.1 + birnd(0.05)
+  jet:i = 0.3 + birnd(0.02)
+  a1:a = wgflute(amp, p5, jet, att, datt, 0.2, 6, 0.04, -1)
+  // ;a1        oscil3      iamp, p5
+  a2:a = linseg:a(0, p3 / 10, 1, p3 * 0.8, 1, 0.08 * p3, 0, 0.02 * p3, 0)
+  k3:k = ptablei(p2 / 10, 1)
+  all:a = dcblock2(a1 * a2 * k3 / 5)
+  // ;;al, ar    pan2        all,(p1/10-1)/3
+  al:a, ar:a hrtfstat all, 0 + rnd(90), 0, "hrtf-44100-left.dat", "hrtf-44100-right.dat", 9, 44100
+  outs al * 8.2, (1.15 * ar) * 8.2
+endin
+
+instr 20
+  // ; Description of Arguments:
+  amp:i = ampdbfs(p4)
+  att:i = 0.1 + birnd(0.005)
+  datt:i = 0.1 + birnd(0.05)
+  jet:i = 0.31  // +birnd(0.02)
+  a1:a = wgflute(amp, p5, jet, att, datt, 0.2, 6, 0.04, -1)
+  a2:a = linseg:a(0, p3 / 10, 1, p3 * 0.8, 1, 0.08 * p3, 0, 0.02 * p3, 0)
+  k3:k = ptablei(p2 / 10, 1)
+  all:a = dcblock2(a1 * a2 * k3 / 5)
+  // ;al, ar    pan2        all,(p1/10-1)/3
+  al:a, ar:a hrtfstat all, 90 + rnd(90), 0, "hrtf-44100-left.dat", "hrtf-44100-right.dat", 9, 44100
+  outs al * 8.2, (1.15 * ar) * 8.2
+endin
+
+instr 30
+  // ; Description of Arguments:
+  amp:i = ampdbfs(p4)
+  att:i = 0.1 + birnd(0.005)
+  datt:i = 0.1 + birnd(0.05)
+  jet:i = 0.32  // +birnd(0.02)
+  a1:a = wgflute(amp, (p5), 0.3, 0.1, 0.1, 0.2, 6, 0.04, -1)
+  a2:a = linseg:a(0, 0.1 * p3, 1, 0.8 * p3, 1, 0.08 * p3, 0, 0.02 * p3, 0)
+  k3:k = ptablei(p2 / 10, 1)
+  all:a = dcblock2(a1 * a2 * k3 / 5)
+  // ;al, ar    pan2        all,(p1/10-1)/3
+  al:a, ar:a hrtfstat all, 180 + rnd(90), 0, "hrtf-44100-left.dat", "hrtf-44100-right.dat", 9, 44100
+  outs al * 8.2, (1.15 * ar) * 8.2
+endin
+
+instr 40
+  amp:i = ampdbfs(p4)
+  att:i = 0.1 + birnd(0.005)
+  datt:i = 0.1 + birnd(0.05)
+  jet:i = 0.33  // +birnd(0.02)
+  a1:a = wgflute(amp, p5, 0.3, 0.1, 0.1, 0.2, 6, 0.04, -1)
+  a2:a = linseg:a(0, 0.1 * p3, 1, 0.8 * p3, 1, 0.08 * p3, 0, 0.02 * p3, 0)
+  a3:a = wgflute(amp, p5 / 2, 0.3, 0.1, 0.1, 0.2, 6, 0.04, -1)
+  k4:k = ptablei(p2 / 10, 1)
+  all:a = dcblock2((a1 + 0.2 * a3) * a2 * k4 / 5)
+  // ;al, ar    pan2        all,(p1/10-1)/3
+  al:a, ar:a hrtfstat all, 270 + rnd(90), 0, "hrtf-44100-left.dat", "hrtf-44100-right.dat", 9, 44100
+  outs al * 8.2, (1.15 * ar) * 8.2
+endin
+</CsInstruments>
+<CsScore>
+// Tempo changes
+t 0.000000 10
+// f1 0 4096 10 1
+a0 0 3
+
+i 1 3.000000 1.000000 -0.5 8.07  // G
+i 1 4.000000 1.000000 -0.4 8.07  // G
+i 1 5.000000 1.000000 -0.5 8.06  // F#
+i 1 6.000000 1.000000 -0.5 8.04  // E
+// second time
+// End of Track. ( -0.4.00)
+// Track Name: Staff 2
+// Set Time Signature. 4/4 ( 0.00)
+// Set Key Signature. G Maj ( 0.00)
+i 2 3.000000 1.000000 -0.5 8.02  // D
+i 2 4.000000 1.000000 -0.4 8.02  // D
+i 2 5.000000 1.000000 -0.5 8.02  // D
+i 2 6.000000 1.000000 -0.5 7.11  // B
+// second time
+// End of Track. ( -0.4.00)
+// Track Name: Staff 3
+// Set Time Signature. 4/4 ( 0.00)
+// Set Key Signature. G Maj ( 0.00)
+i 3 3.000000 1.000000 -0.5 7.11  // B
+i 3 4.000000 1.000000 -0.4 7.11  // B
+i 3 5.000000 1.000000 -0.5 7.09  // A
+i 3 6.000000 1.000000 -0.5 7.07  // G
+// second time
+// End of Track. ( -0.4.00)
+// Track Name: Staff 4
+// Set Time Signature. 4/4 ( 0.00)
+// Set Key Signature. G Maj ( 0.00)
+i 4 3.000000 1.000000 -0.5 7.07  // G
+i 4 4.000000 1.000000 -0.4 7.07  // G
+i 4 5.000000 1.000000 -0.5 7.02  // D
+i 4 6.000000 1.000000 -0.5 7.04  // E
+// second time
+// End of Track. ( 68.00)
+e
+</CsScore>
+</CsoundSynthesizer>
