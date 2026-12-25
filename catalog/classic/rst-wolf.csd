@@ -3,7 +3,7 @@
 -odac
 </CsOptions>
 <CsInstruments>
-; rst-wolf.csd: A Wolf Howls
+; rst-wolf.csd: A Ghost Wails
 ; Richard Boulanger, with Dr.C. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
 
 sr        =         44100

@@ -115,10 +115,10 @@ All the files use the header of the Csound Reference Manual: `sr = 44100`, `ksmp
 
 The Toots and Chapter 1 are by Dr. Richard Boulanger, Berklee College of Music. The other chapters are by the authors listed above. *The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming* is edited by Richard Boulanger, MIT Press, and is shared online with the permission of MIT Press.
 
-**Count: 4,507 instruments by 378 authors, 589 of them in the Book and the Toots.**
+**Count: 4,506 instruments by 378 authors, 589 of them in the Book and the Toots.**
 
 ## The Csound Catalog (pilot)
 
-[catalog/](catalog/) has 3,918 instruments of The Csound Catalog as CSD files, in classic and modern style, with recordings, block diagrams, a sound map and MIDI instruments. [catalog.json](catalog/catalog.json) holds all of it as data for Dr.C and other programs. See [the notes](catalog/NOTES.md).
+[catalog/](catalog/) has 3,917 instruments of The Csound Catalog as CSD files, in classic and modern style, with recordings, block diagrams, a sound map and MIDI instruments. [catalog.json](catalog/catalog.json) holds all of it as data for Dr.C and other programs. See [the notes](catalog/NOTES.md).
 
 [catalog/build/](catalog/build/) has the design paths: 99 courses in 382 steps that build synthesizers, effects, beats, creatures, weather, machines and Foley, each step a complete MIDI instrument. [paths.json](catalog/build/paths.json) holds them as data.
