@@ -25,32 +25,32 @@ kpolyphony init      8     ; Polyphony, 1 to 18
           turnoff
           endif
 
-ktabsize  init      4096   ; Table Size, 8 to 4096
-ipdtype   =         0      ; PD Type, 0 to 1
+ktabsize  init      4096   ; Table size, 8 to 4096
+ipdtype   =         0      ; PD type, 0 to 1
 
-kgain_    init      -12    ; Amp Gain, -96 to 0
+kgain_    init      -12    ; Amplitude: Gain, -96 to 0
 kgain     =         kgain_
 kgain     =         ampdbfs(kgain)
 iampvel   =         1*p5/127
-iatk      =         0.002  ; Amp Attack, 0.002 to 8
-idcy      =         0.002  ; Amp Decay, 0.002 to 8
-isus      =         1      ; Amp Sustain, 0 to 1
-irel      =         0.008  ; Amp Release, 0.008 to 8
+iatk      =         0.002  ; Amplitude: Attack, 0.002 to 8
+idcy      =         0.002  ; Amplitude: Decay, 0.002 to 8
+isus      =         1      ; Amplitude: Sustain, 0 to 1
+irel      =         0.008  ; Amplitude: Release, 0.008 to 8
 aampenv   madsr     iatk, idcy, isus, irel
 aamp      =         kgain * aampenv * iampvel
 
 ifrq      =         cpsmidinn(p4)
 kpchbnd   init      0
 
-ipbrng    =         2      ; Pitchbend Range, 0 to 12
+ipbrng    =         2      ; Pitchbend range, 0 to 12
 kfrq      =         ifrq * powoftwo(kpchbnd * ipbrng / 12)
 
-kpdamt_   init      -0.5   ; Phase Distortion, -1 to 1
+kpdamt_   init      -0.5   ; Phase distortion, -1 to 1
 kpdamt    =         kpdamt_
 kpdamt    port      kpdamt, .01
-kLFOamt   init      0.3    ; LFO Amount, -2 to 2
-kLFOfrq   init      0.4    ; LFO Freq, 0.01 to 20000
-iLFOshp   =         0      ; LFO Shape, 0 to 5
+kLFOamt   init      0.3    ; LFO: Amount, -2 to 2
+kLFOfrq   init      0.4    ; LFO: Frequency, 0.01 to 20000
+iLFOshp   =         0      ; LFO: Shape, 0 to 5
 klfo      lfo       kLFOamt, kLFOfrq, iLFOshp
 kpdamt    =         kpdamt + klfo
 
@@ -174,13 +174,13 @@ asigL     =         asig1L + asig2L + asig3L + asig4L
 asigR     =         asig1R + asig2R + asig3R + asig4R
           endif
 
-kLPFfrq_  init      22000  ; LPF Freq, 200 to 22000
+kLPFfrq_  init      22000  ; Lowpass frequency, 200 to 22000
 kLPFfrq   =         kLPFfrq_
 kLPFfrq   portk     kLPFfrq, .01, -1
 asigL     butlp     asigL, kLPFfrq
 asigR     butlp     asigR, kLPFfrq
 
-iDCswitch =         0      ; DCremoval, 0 to 1
+iDCswitch =         0      ; D cremoval, 0 to 1
           if iDCswitch == 1 then
 asigL     dcblock   asigL
 asigR     dcblock   asigR

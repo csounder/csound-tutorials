@@ -33,18 +33,18 @@ gktype    init      1
 
 ; SLIDERS                    MIN   | MAX | EXP | TYPE |  DISP     | WIDTH | HEIGHT | X   | Y
 gkfreq    init      150                             ; Frequency, 20 to 10000
-gkcutoff  init      8000                            ; LPF Cutoff Frequency, 20 to 20000
+gkcutoff  init      8000                            ; Lowpass cutoff frequency, 20 to 20000
 gkfeedback init      .99                            ; Feedback, -0.999 to 0.999
 gkinterval init      0.25                           ; Interval, -12 to 12
 gkHPF     init      20                              ; Highpass Filter, 20 to sr/2
 gkLPF     init      sr/2                            ; Lowpass Filter, 20 to sr/2
-gkAtt     init      0.05                            ; Attack Time, 0.05 to 10
-gkRel     init      2                               ; Release Time, 0.05 to 10
-gkamp     init      0.05                            ; Output Amplitude Scaling, 0.0001 to 1
+gkAtt     init      0.05                            ; Attack time, 0.05 to 10
+gkRel     init      2                               ; Release time, 0.05 to 10
+gkamp     init      0.05                            ; Output amplitude scaling, 0.0001 to 1
 gkingain  init      0                               ; Live Input Gain, 0 to 1
 
 ; COUNTERS             MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT |  X | Y  | OPCODE
-gkmax     init      14                              ; Num. wguide1s, 1 to 100
+gkmax     init      14                              ; Number of wguide 1s, 1 to 100
 gkmin     init      1                               ; Lowest, 1 to 100
 
 ; SET INITIAL VALUES OF FLTK VALUATORS

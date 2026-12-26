@@ -62,7 +62,7 @@ nchnls    =         2
           endif
 skipinit:
 
-kreset    init      0         ; reset
+kreset    init      0         ; Reset
 kresettrig changed   kreset
 
           if kresettrig == 1 then
@@ -71,33 +71,33 @@ kresettrig changed   kreset
           endif
           endif
 
-kamp1     init      1         ; amp1, 0 to 1
-kamp2     init      0.5       ; amp2, 0 to 1
-kamp3     init      0.333333  ; amp3, 0 to 1
-kamp4     init      0.25      ; amp4, 0 to 1
-kamp5     init      0.2       ; amp5, 0 to 1
-kamp6     init      0.166667  ; amp6, 0 to 1
-kamp7     init      0.142857  ; amp7, 0 to 1
-kamp8     init      0.125     ; amp8, 0 to 1
-kamp9     init      0.111111  ; amp9, 0 to 1
-kamp10    init      0.1       ; amp10, 0 to 1
-kamp11    init      0.090909  ; amp11, 0 to 1
-kamp12    init      0.083333  ; amp12, 0 to 1
+kamp1     init      1         ; Amplitude: 1, 0 to 1
+kamp2     init      0.5       ; Amplitude: 2, 0 to 1
+kamp3     init      0.333333  ; Amplitude: 3, 0 to 1
+kamp4     init      0.25      ; Amplitude: 4, 0 to 1
+kamp5     init      0.2       ; Amplitude: 5, 0 to 1
+kamp6     init      0.166667  ; Amplitude: 6, 0 to 1
+kamp7     init      0.142857  ; Amplitude: 7, 0 to 1
+kamp8     init      0.125     ; Amplitude: 8, 0 to 1
+kamp9     init      0.111111  ; Amplitude: 9, 0 to 1
+kamp10    init      0.1       ; Amplitude: 10, 0 to 1
+kamp11    init      0.090909  ; Amplitude: 11, 0 to 1
+kamp12    init      0.083333  ; Amplitude: 12, 0 to 1
 
-kfactor1  init      1         ; fac1, 0 to 24
-kfactor2  init      2         ; fac2, 0 to 24
-kfactor3  init      3         ; fac3, 0 to 24
-kfactor4  init      4         ; fac4, 0 to 24
-kfactor5  init      5         ; fac5, 0 to 24
-kfactor6  init      6         ; fac6, 0 to 24
-kfactor7  init      7         ; fac7, 0 to 24
-kfactor8  init      8         ; fac8, 0 to 24
-kfactor9  init      9         ; fac9, 0 to 24
-kfactor10 init      10        ; fac10, 0 to 24
-kfactor11 init      11        ; fac11, 0 to 24
-kfactor12 init      12        ; fac12, 0 to 24
+kfactor1  init      1         ; Frequency factor: 1, 0 to 24
+kfactor2  init      2         ; Frequency factor: 2, 0 to 24
+kfactor3  init      3         ; Frequency factor: 3, 0 to 24
+kfactor4  init      4         ; Frequency factor: 4, 0 to 24
+kfactor5  init      5         ; Frequency factor: 5, 0 to 24
+kfactor6  init      6         ; Frequency factor: 6, 0 to 24
+kfactor7  init      7         ; Frequency factor: 7, 0 to 24
+kfactor8  init      8         ; Frequency factor: 8, 0 to 24
+kfactor9  init      9         ; Frequency factor: 9, 0 to 24
+kfactor10 init      10        ; Frequency factor: 10, 0 to 24
+kfactor11 init      11        ; Frequency factor: 11, 0 to 24
+kfactor12 init      12        ; Frequency factor: 12, 0 to 24
 
-kfreq     =         440       ; freq, 100 to 1500
+kfreq     =         440       ; Base frequency, 100 to 1500
 kfreq     portk     kfreq, 0.02, i(kfreq) ; Smooth frequency values
 
 kfreq1    =         kfreq * kfactor1
@@ -141,14 +141,14 @@ aosc12    poscil3   kamp12, kfreq12, 1, 0
 
 asig      =         aosc1 + aosc2 + aosc3 + aosc4 + aosc5 + aosc6 + aosc7 + aosc8 + aosc9 + aosc10 + aosc11 + aosc12
 
-klevel    init      0.09      ; level, 0 to 0.5
+klevel    init      0.09      ; Level, 0 to 0.5
           outs      (asig*klevel)*5.5, (asig*klevel)*5.5
           endin
 
           instr     99        ; Always on
 krel      init      -1
-krel      init      0         ; rel, 0 to 4: all harmonics | even harmonics | inharmonic1 | inharmonic2 | inharmonic3
-kfreq     init      440       ; freq, 100 to 1500
+krel      init      0         ; Partial relationship release, 0 to 4: all harmonics | even harmonics | inharmonic1 | inharmonic2 | inharmonic3
+kfreq     init      440       ; Base frequency, 100 to 1500
 
 ktrig     changed   krel
 

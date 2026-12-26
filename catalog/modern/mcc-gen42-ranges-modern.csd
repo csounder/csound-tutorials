@@ -19,20 +19,20 @@ nchnls = 2
 gOnOff@global:k init 1                           // On/Off
 
 // value input boxes      min | max | step | type | width | height | x  | y
-gmin1@global:k init 59.8                         // Min 1, 0 to 127
-gmax1@global:k init 60.2                         // Max 1, 0 to 127
-gmin2@global:k init 63.8                         // Min 2, 0 to 127
-gmax2@global:k init 64.2                         // Max 2, 0 to 127
-gmin3@global:k init 69.8                         // Min 3, 0 to 127
-gmax3@global:k init 70.2                         // Max 3, 0 to 127
+gmin1@global:k init 59.8                         // Set 1: Minimum, 0 to 127
+gmax1@global:k init 60.2                         // Set 1: Maximum, 0 to 127
+gmin2@global:k init 63.8                         // Set 2: Minimum, 0 to 127
+gmax2@global:k init 64.2                         // Set 2: Maximum, 0 to 127
+gmin3@global:k init 69.8                         // Set 3: Minimum, 0 to 127
+gmax3@global:k init 70.2                         // Set 3: Maximum, 0 to 127
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gprob1@global:k init 95                          // Prob 1, 0 to 200
-gprob2@global:k init 25                          // Prob 2, 0 to 200
-gprob3@global:k init 80                          // Prob 3, 0 to 200
+gprob1@global:k init 95                          // Set 1: Probability, 0 to 200
+gprob2@global:k init 25                          // Set 2: Probability, 0 to 200
+gprob3@global:k init 80                          // Set 3: Probability, 0 to 200
 // number display boxes   width | height | x | y
 
 // sliders             min  | max | exp | type |  disp  | width | height | x  | y
-grate@global:k init 4                            // Note Rate, 0.2 to 10
+grate@global:k init 4                            // Note rate, 0.2 to 10
 // initialisation of valuators value | handle
 
 // ;////////////////////////////////////////////// instructions and info panel ///////////////////////////////////////////////////////

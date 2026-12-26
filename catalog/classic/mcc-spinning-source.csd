@@ -14,19 +14,19 @@ nchnls    =         2
 gisine    ftgen     0, 0, 131072, 10, 1
 
           instr     1
-gkinput   init      1                             ; input, 1 to 4: left | right | mixed | test
-kfreq     =         0.2                           ; freq, -10 to 10
-kAmpDepth init      0.7                           ; AmpDepth, 0 to 1
-kAmpPhase =         0.5                           ; AmpPhase, 0 to 1
-kPanDepth init      1                             ; PanDepth, 0 to 1
-kDopDep   =         0.003                         ; DopDep, 0 to 0.03
-kRvbScaling init      0.3                         ; RvbScaling, 0 to 1
-kRvbTime  init      0.7                           ; RvbTime, 0.3 to 0.99
-kRvbFilt  init      4000                          ; RvbFilt, 20 to 20000
-kmix      init      1                             ; mix, 0 to 1
-kOutGain  init      0.7                           ; OutGain, 0 to 1
+gkinput   init      1                             ; Input, 1 to 4: left | right | mixed | test
+kfreq     =         0.2                           ; Speed, -10 to 10
+kAmpDepth init      0.7                           ; Loc, 0 to 1
+kAmpPhase =         0.5                           ; Orient, 0 to 1
+kPanDepth init      1                             ; Width, 0 to 1
+kDopDep   =         0.003                         ; Depth, 0 to 0.03
+kRvbScaling init      0.3                         ; Scaling, 0 to 1
+kRvbTime  init      0.7                           ; Time, 0.3 to 0.99
+kRvbFilt  init      4000                          ; Damping, 20 to 20000
+kmix      init      1                             ; Mix, 0 to 1
+kOutGain  init      0.7                           ; Level, 0 to 1
 kRvbOnOff init      1                             ; RvbOnOff
-kRandSpeed init      0                            ; RandSpeed
+kRandSpeed init      0                            ; Random speed
 
 ; INPUT
 aL        diskin2   "fox.wav", 1, 0, 1            ; the live input

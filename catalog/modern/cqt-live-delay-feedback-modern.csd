@@ -64,22 +64,22 @@ instr 1                               // master instrument
   // ;get live input
   inchnl:k init 1                     // inchnl, 1 to 1e+12
   LiveInPre:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
-  ingaindb:k init 0                   // ingaindb, -40 to 12
+  ingaindb:k init 0                   // Input gain, -40 to 12
   LiveInGain:k = ampdb(ingaindb)
   LiveInPost:a = LiveInPre * LiveInGain
 
   // ;show live input
   gTrigDisp@global:k = metro(10)
-  gshowdb@global:k init 1             // showdb, 0 to 1: raw amps | dB
-  gdbrange@global:k init 0            // dbrange, 1 to 1e+12
+  gshowdb@global:k init 1             // Range, 0 to 1: raw amps | dB
+  gdbrange@global:k init 0            // Range in dB, 1 to 1e+12
   ShowLED_a "LiveInPre", LiveInPre, gTrigDisp, gshowdb, gdbrange
   ShowOver_a "LiveInPreOver", LiveInPre, gTrigDisp, 2
   ShowLED_a "LiveInPost", LiveInPost, gTrigDisp, gshowdb, gdbrange
   ShowOver_a "LiveInPostOver", LiveInPost, gTrigDisp, 2
 
   // ;delay and feedback amount
-  kdeltim:k init 0                    // deltim, 0 to 10
-  fbamnt:k init 0                     // fbamnt, 0 to 1
+  kdeltim:k init 0                    // Delay and feedback: Time, 0 to 10
+  fbamnt:k init 0                     // Delay and feedback: Feedback amount, 0 to 1
   adeltim:a = kdeltim
   del:a init 0
   delin:a = LiveInPost + del * fbamnt
@@ -87,7 +87,7 @@ instr 1                               // master instrument
 
   // ;mix and output
   kmix:k init 0                       // mix, 0 to 1
-  outgaindb:k init 0                  // outgaindb, -40 to 12
+  outgaindb:k init 0                  // Output gain, -40 to 12
   kgain:k = ampdb(outgaindb)
   amix:a = del * kmix + LiveInPost * (1 - kmix)
   aout:a = amix * kgain

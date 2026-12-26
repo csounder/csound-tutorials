@@ -17,7 +17,7 @@ gk1       init      0                         ; Play
 gk2       init      0                         ; Stop
 gk4       init      0                         ; Exit
 
-gkfreq    init      2000                      ; Freq, 100 to 20000
+gkfreq    init      2000                      ; Frequency, 100 to 20000
 gklayer   init      4                         ; Layer stack, 1 to 20
 
 ; valori iniziali

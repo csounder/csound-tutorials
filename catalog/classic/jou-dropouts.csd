@@ -17,7 +17,7 @@ nchnls    =         2
 
 ktinstr   timeinsts
 
-kin       init      0                                           ; in
+kin       init      0                                           ; In
 
           if kin == 0 then
 aSIG      soundin   "demo.wav"

@@ -21,8 +21,8 @@ gdivider@global:k init 2       // Divider, 1 to 400
 // value display boxes   label  | width | height | x | y
 
 // sliders            min   |  max | exp | type |  disp     | width | height | x | y
-gToneFilt@global:k init 1000   // Tone Filter, 20 to 20000
-gInputFilt@global:k init 300   // Input High-cut, 20 to 20000
+gToneFilt@global:k init 1000   // Tone filter, 20 to 20000
+gInputFilt@global:k init 300   // Input high-cut, 20 to 20000
 gdry@global:k init 0.1         // Dry, 0 to 1
 gwet@global:k init 0.7         // Wet, 0 to 1
 // GENERAL_TEXT_SETTINGS   isize, ifont, ialign, ired, igreen, iblue

@@ -18,16 +18,16 @@ nchnls    =         2
 ; VALUE_DISPLAY_BOXES    WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN  | MAX | EXP | TYPE | DISP | WIDTH | HEIGHT | X | Y
-gkfrq     init      50                                       ; Oscillator Frequency, 20 to 5000
-gkamp     init      0.1                                      ; Oscillator Amplitude, 0 to 1
+gkfrq     init      50                                       ; Oscillator frequency, 20 to 5000
+gkamp     init      0.1                                      ; Oscillator amplitude, 0 to 1
 
 ; TEXT BOXES       TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; VALUE_DISPLAY_BOXES    WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN  | MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X | Y
-gkphase   init      0                                        ; Envelope Phase, -1 to 2
-gkshape   init      2                                        ; Envelope Shape, 0.001 to 20
+gkphase   init      0                                        ; Envelope phase, -1 to 2
+gkshape   init      2                                        ; Envelope shape, 0.001 to 20
 
 ; TEXT BOXES       TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 

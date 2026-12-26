@@ -16,18 +16,18 @@ nchnls = 2
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
   // read in widgets
-  kcf:k = 1500        // cf, 20 to 20000
-  res:k init 0        // res, 0 to 1
-  mix:k init 1        // mix, 0 to 1
-  steepness:k init 0  // steepness
-  ResType:k init 0    // ResType
-  klevel:k = 1        // level, 0 to 1
+  kcf:k = 1500        // Frequency, 20 to 20000
+  res:k init 0        // Resonance, 0 to 1
+  mix:k init 1        // Mix, 0 to 1
+  steepness:k init 0  // 12d b/oct
+  ResType:k init 0    // Resonant
+  klevel:k = 1        // Level, 0 to 1
   klevel = portk(klevel, porttime)
   alevel:a = interp(klevel)
   kcf = portk(kcf, porttime)
   acf:a = interp(kcf)
   // input
-  input:k init 1      // input, 1 to 3: Live | Tone | Noise
+  input:k init 1      // Input, 1 to 3: Live | Tone | Noise
   if input=1 then
   aL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   aR:a = aL

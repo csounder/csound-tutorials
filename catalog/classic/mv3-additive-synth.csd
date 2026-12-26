@@ -17,16 +17,16 @@ garev     init      0
           instr     1
 
 ; channel
-kspeed    init      2                               ; speed, 1 to 10
-ksemi1    init      0                               ; semi, -12 to 12
-ktable    init      4                               ; partials, 3 to 8
-iatt      =         .5                              ; att, 0.01 to 3
-idec      =         .5                              ; dec, 0 to 1
-isus      =         .8                              ; sus, 0 to 1
-irel      =         .2                              ; rel, 0.01 to 3
-klfoamp   init      0                               ; lfoamp, 0 to 20
-klforate  init      0                               ; lforate, 0 to 20
-kcutoff   init      1000                            ; cutoff, 200 to 8000
+kspeed    init      2                               ; Speed, 1 to 10
+ksemi1    init      0                               ; Semitones, -12 to 12
+ktable    init      4                               ; Partials, 3 to 8
+iatt      =         .5                              ; ADSR amplitude: Attack, 0.01 to 3
+idec      =         .5                              ; ADSR amplitude: Decay, 0 to 1
+isus      =         .8                              ; ADSR amplitude: Sustain, 0 to 1
+irel      =         .2                              ; ADSR amplitude: Release, 0.01 to 3
+klfoamp   init      0                               ; LFO amplitude, 0 to 20
+klforate  init      0                               ; LFO rate, 0 to 20
+kcutoff   init      1000                            ; Filter/reverb: Cutoff, 200 to 8000
 
 ; midi
 imidinn   =         p4
@@ -96,9 +96,9 @@ kenv      mxadsr    iatt, idec, isus, irel
           endin
 
           instr     3                               ; reverb
-ktrig     init      0                               ; onoff
-klevel    init      .7                              ; level, 0 to 1
-ksize     init      .8                              ; size, 0.1 to 0.99
+ktrig     init      0                               ; Filter/reverb: On
+klevel    init      .7                              ; Filter/reverb: Level, 0 to 1
+ksize     init      .8                              ; Filter/reverb: Size, 0.1 to 0.99
           if ktrig = 1 then
 
 al, ar    reverbsc  garev, garev, ksize, 16000, sr, 0

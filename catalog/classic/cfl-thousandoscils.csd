@@ -24,7 +24,7 @@ iraw      =         60  ; Raw, 1 to 1000
 inum      =         limit:i(int(iraw), 1, 1000)
 ktrig     init      1
 kcnt      init      1
-knoteoff  init      0   ; knoteoff
+knoteoff  init      0   ; Knoteoff
 inote     =         p4
 ifrq      =         cpsmidinn(inote)
 kramp     metro     88.2

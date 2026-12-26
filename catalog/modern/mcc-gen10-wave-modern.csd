@@ -15,32 +15,32 @@ gwave@global:i = ftgen(1, 0, 4096, 10, 0) // GEN10 generated wave
 
 instr 1
   // read in widgets
-  gstr1@global:k init 1   // str1, -1 to 1
-  gstr2@global:k init 0   // str2, -1 to 1
-  gstr3@global:k init 0   // str3, -1 to 1
-  gstr4@global:k init 0   // str4, -1 to 1
-  gstr5@global:k init 0   // str5, -1 to 1
-  gstr6@global:k init 0   // str6, -1 to 1
-  gstr7@global:k init 0   // str7, -1 to 1
-  gstr8@global:k init 0   // str8, -1 to 1
+  gstr1@global:k init 1   // Strengths: 1, -1 to 1
+  gstr2@global:k init 0   // Strengths: 2, -1 to 1
+  gstr3@global:k init 0   // Strengths: 3, -1 to 1
+  gstr4@global:k init 0   // Strengths: 4, -1 to 1
+  gstr5@global:k init 0   // Strengths: 5, -1 to 1
+  gstr6@global:k init 0   // Strengths: 6, -1 to 1
+  gstr7@global:k init 0   // Strengths: 7, -1 to 1
+  gstr8@global:k init 0   // Strengths: 8, -1 to 1
 
-  gmute1@global:k init 0  // mute1
-  gmute2@global:k init 0  // mute2
-  gmute3@global:k init 0  // mute3
-  gmute4@global:k init 0  // mute4
-  gmute5@global:k init 0  // mute5
-  gmute6@global:k init 0  // mute6
-  gmute7@global:k init 0  // mute7
-  gmute8@global:k init 0  // mute8
+  gmute1@global:k init 0  // Mutes: 1
+  gmute2@global:k init 0  // Mutes: 2
+  gmute3@global:k init 0  // Mutes: 3
+  gmute4@global:k init 0  // Mutes: 4
+  gmute5@global:k init 0  // Mutes: 5
+  gmute6@global:k init 0  // Mutes: 6
+  gmute7@global:k init 0  // Mutes: 7
+  gmute8@global:k init 0  // Mutes: 8
 
-  gsolo1@global:k init 0  // solo1
-  gsolo2@global:k init 0  // solo2
-  gsolo3@global:k init 0  // solo3
-  gsolo4@global:k init 0  // solo4
-  gsolo5@global:k init 0  // solo5
-  gsolo6@global:k init 0  // solo6
-  gsolo7@global:k init 0  // solo7
-  gsolo8@global:k init 0  // solo8
+  gsolo1@global:k init 0  // Solos: 1
+  gsolo2@global:k init 0  // Solos: 2
+  gsolo3@global:k init 0  // Solos: 3
+  gsolo4@global:k init 0  // Solos: 4
+  gsolo5@global:k init 0  // Solos: 5
+  gsolo6@global:k init 0  // Solos: 6
+  gsolo7@global:k init 0  // Solos: 7
+  gsolo8@global:k init 0  // Solos: 8
 
   SoloSum:k = gsolo1 + gsolo2 + gsolo3 + gsolo4 + gsolo5 + gsolo6 + gsolo7 + gsolo8 // sum of all solo buttons
 

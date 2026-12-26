@@ -36,18 +36,18 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
           instr     10                                          ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkshift   init      300                                         ; Frequency_Shift, -5000 to 5000
-gkgain    init      2.088                                       ; Gain_Rescale, 0 to 4
-klowest   init      0.406                                       ; Lowest_Frequency, 0 to 1
+gkshift   init      300                                         ; Frequency shift, -5000 to 5000
+gkgain    init      2.088                                       ; Gain rescale, 0 to 4
+klowest   init      0.406                                       ; Lowest frequency, 0 to 1
 gklowest  tablei    klowest, giExp20000, 1
 
-kscal     init      0.538                                       ; Frequency_Rescale, 0 to 1
+kscal     init      0.538                                       ; Frequency rescale, 0 to 1
 gkscal    tablei    kscal, giExp8, 1
 
-gkOutGain init      0.452                                       ; Output_Gain, 0 to 1
-gkkeepform init      0                                          ; Keepform, 0 to 2: Do not preserve formants | Impose original amplitudes | Keep original spectral envelope
+gkOutGain init      0.452                                       ; Output gain, 0 to 1
+gkkeepform init      0                                          ; Mode, 0 to 2: Do not preserve formants | Impose original amplitudes | Keep original spectral envelope
 gkinput   init      2                                           ; Input, 0 to 2: Live Input | Voice | Drum Loop
-gkFFTattributes init      0                                     ; FFTattributes, 0 to 3: 512 256 1024 1 | 1024 256 1024 1 | 2048 128 2048 1 | 4096 128 4096 1
+gkFFTattributes init      0                                     ; FFT attributes, 0 to 3: 512 256 1024 1 | 1024 256 1024 1 | 2048 128 2048 1 | 4096 128 4096 1
           endif
           endin
 

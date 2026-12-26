@@ -30,8 +30,8 @@ dur:i = 3600
 
 // FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk1@global:k init 0                             // C
-gk2@global:k init 0                             // C
+gk1@global:k init 0                             // Partial strengths: C
+gk2@global:k init 0                             // Partial strengths: C 2
 gk3@global:k init 0                             // C
 ix = ix + width
 
@@ -44,8 +44,8 @@ gk6@global:k init 0
 // FLlabel isize, ifont, ialign, ired, igreen, iblue
 
 ix = ix + width
-gk7@global:k init 0                             // D
-gk8@global:k init 0                             // D 9/8
+gk7@global:k init 0                             // Partial strengths: D
+gk8@global:k init 0                             // Partial strengths: D 9/8
 gk9@global:k init 0                             // D 9/8
 ix = ix + width
 
@@ -58,12 +58,12 @@ ix = ix + width
 
 // FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk13@global:k init 0                            // E
-gk14@global:k init 0                            // E 5/4
+gk13@global:k init 0                            // Partial strengths: E
+gk14@global:k init 0                            // Partial strengths: E 5/4
 gk15@global:k init 0                            // E 81/64
 ix = ix + width
-gk16@global:k init 0                            // F
-gk17@global:k init 0                            // F 4/3
+gk16@global:k init 0                            // Partial strengths: F
+gk17@global:k init 0                            // Partial strengths: F 4/3
 gk18@global:k init 0                            // F 4/3
 ix = ix + width
 
@@ -76,8 +76,8 @@ ix = ix + width
 
 // FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk22@global:k init 0                            // G
-gk23@global:k init 0                            // G 3/2
+gk22@global:k init 0                            // Partial strengths: G
+gk23@global:k init 0                            // Partial strengths: G 3/2
 gk24@global:k init 0                            // G 3/2
 ix = ix + width
 
@@ -90,8 +90,8 @@ ix = ix + width
 
 // FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk28@global:k init 0                            // A
-gk29@global:k init 0                            // A 5/3
+gk28@global:k init 0                            // Partial strengths: A
+gk29@global:k init 0                            // Partial strengths: A 5/3
 gk30@global:k init 0                            // A 27/16
 ix = ix + width
 
@@ -104,12 +104,12 @@ ix = ix + width
 
 // FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk34@global:k init 0                            // B
-gk35@global:k init 0                            // B 15/8
+gk34@global:k init 0                            // Partial strengths: B
+gk35@global:k init 0                            // Partial strengths: B 15/8
 gk36@global:k init 0                            // B 243/128
 ix = ix + width
-gk37@global:k init 0                            // C
-gk38@global:k init 0                            // C 2
+gk37@global:k init 0                            // Partial strengths: C 3
+gk38@global:k init 0                            // Partial strengths: C 4
 gk39@global:k init 0                            // C 2
 
 // borders    itype, ifont, isize, iwidth, iheight, ix, iy
@@ -185,7 +185,7 @@ gamp16@global:k init 1 / 16
 ix = ix + width
 
 // sliders       min  |   max | exp | type | disp | width | height | x | y
-gGlobAmp@global:k init 0.7                      // Global Amplitude, 0 to 1
+gGlobAmp@global:k init 0.7                      // Global amplitude, 0 to 1
 
 // instructions and info panel
 

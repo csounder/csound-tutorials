@@ -11,23 +11,23 @@ ksmps     =         32
 nchnls    =         2
 0dbfs     =         1
 
-gksound   init      0                ; Sound Menu, 0 to 3
-gkenv     init      1                ; Envelope Menu, 0 to 6
-gknoisefilt_ init      10000         ; Noise Filter Cutoff, 200 to 17000
+gksound   init      0                ; Sound menu, 0 to 3
+gkenv     init      1                ; Envelope menu, 0 to 6
+gknoisefilt_ init      10000         ; Noise filter cutoff, 200 to 17000
 gknoisefilt init      10000
-gknoisepanfreq_ init      6.5        ; Noise Pan Frequency, 0.5 to 300
+gknoisepanfreq_ init      6.5        ; Noise pan frequency, 0.5 to 300
 gknoisepanfreq init      6.5
-gkchordpitch_ init      140          ; Chord Root Pitch, 10 to 5000
+gkchordpitch_ init      140          ; Chord root pitch, 10 to 5000
 gkchordpitch init      140
-gkchordphs_ init      100            ; Chord Phase Offset Frequency, 0.5 to 1000
+gkchordphs_ init      100            ; Chord phase offset frequency, 0.5 to 1000
 gkchordphs init      100
-gkcompindex_ init      1             ; Composite FM Index, 0.1 to 50
+gkcompindex_ init      1             ; Composite FM index, 0.1 to 50
 gkcompindex init      1
-gkcompcarrier_ init      620         ; Composite FM Carrier, 100 to 800
+gkcompcarrier_ init      620         ; Composite FM carrier, 100 to 800
 gkcompcarrier init      620
-gkrissetfreq_ init      0.02         ; Glissando Frequency, 0.001 to 7
+gkrissetfreq_ init      0.02         ; Glissando frequency, 0.001 to 7
 gkrissetfreq init      0.02
-gkrissetosc_ init      1000          ; Glissando Root, 400 to 2000
+gkrissetosc_ init      1000          ; Glissando root, 400 to 2000
 gkrissetosc init      1000
 
 ; Original GUI channel defaults; native owner reapplies current state before prime.
@@ -46,31 +46,31 @@ kActive   =         active(1)
 
           if(gksound==0)then
 
-gks1      =         1                ; noise
-gks2      =         0                ; chord
-gks3      =         0                ; composite
-gks4      =         0                ; glissando
+gks1      =         1                ; Noise
+gks2      =         0                ; Chord
+gks3      =         0                ; Composite
+gks4      =         0                ; Glissando
 
           elseif(gksound==1)then
 
-gks1      =         0                ; noise
-gks2      =         1                ; chord
-gks3      =         0                ; composite
-gks4      =         0                ; glissando
+gks1      =         0                ; Noise 2
+gks2      =         1                ; Chord 2
+gks3      =         0                ; Composite
+gks4      =         0                ; Glissando
 
           elseif(gksound==2)then
 
-gks1      =         0                ; noise
-gks2      =         0                ; chord
-gks3      =         1                ; composite
-gks4      =         0                ; glissando
+gks1      =         0                ; Noise 2
+gks2      =         0                ; Chord
+gks3      =         1                ; Composite 2
+gks4      =         0                ; Glissando
 
           elseif(gksound==3)then
 
-gks1      =         0                ; noise
-gks2      =         0                ; chord
-gks3      =         0                ; composite
-gks4      =         1                ; glissando
+gks1      =         0                ; Noise 2
+gks2      =         0                ; Chord
+gks3      =         0                ; Composite
+gks4      =         1                ; Glissando 2
 
           endif
 

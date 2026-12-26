@@ -108,7 +108,7 @@ kMix      init      0.6                           ; Mix, 0 to 1
 kRate     init      0.5                           ; Rate, 0 to 1
 
 ; Use analog input 2 to control Res
-kRes      init      0.5                           ; Res, 0 to 1
+kRes      init      0.5                           ; Resonance, 0 to 1
 
 ; Use analog input 3 to control Notch
 kNotch    init      0.5                           ; Notch, 0 to 1

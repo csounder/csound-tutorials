@@ -29,25 +29,25 @@ giwfn6    ftgen     0, 0, 131072, 5, .001, 128000, 1, 3072, .001 ; REVERSE PERCU
 
           instr     1
 gkloop    chnget    "loop"
-gkPlayStop init      0                              ; PlayStop
-gkfreeze  =         0                               ; freeze
+gkPlayStop init      0                              ; Play/stop
+gkfreeze  =         0                               ; Freeze
 gkfreeze  =         1-gkfreeze
-gktranspose =         0                             ; transpose, -48 to 48
-gkoverlap init      100                             ; overlap, 1 to 500
-gkgrsize  init      1600                            ; grsize, 1 to 40000
-gkgrsizeOS init      0.5                            ; grsizeOS, 0 to 5
-gkshape   init      1                               ; shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
-gkmode    init      1                               ; mode, 1 to 3: Speed | Pointer | Region
+gktranspose =         0                             ; Transpose, -48 to 48
+gkoverlap init      100                             ; Overlaps, 1 to 500
+gkgrsize  init      1600                            ; Size, 1 to 40000
+gkgrsizeOS init      0.5                            ; Size offset, 0 to 5
+gkshape   init      1                               ; Shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
+gkmode    init      1                               ; Mode, 1 to 3: Speed | Pointer | Region
 
-gkspeed   init      1                               ; speed, 0 to 5
-gkptrOS   init      0                               ; ptrOS, 0 to 1
-gkport    init      0.01                            ; port, 0 to 30
+gkspeed   init      1                               ; Speed, 0 to 5
+gkptrOS   init      0                               ; Ptr offset, 0 to 1
+gkport    init      0.01                            ; Portamento, 0 to 30
 kporttime linseg    0, 0.001, 1
-gkinskip  init      0                               ; inskip, 0 to 1
-gklevel   init      0.4                             ; level, 0 to 1
-gkLoopStart init      0                             ; beg
-gkLoopLen init      0                               ; len
-gkPchBndRng init      2                             ; PchBnd, 0 to 24
+gkinskip  init      0                               ; Start in the file, 0 to 1
+gklevel   init      0.4                             ; Level, 0 to 1
+gkLoopStart init      0                             ; Beginning
+gkLoopLen init      0                               ; Length
+gkPchBndRng init      2                             ; Pitch bend, 0 to 24
 
 ; SHOW OR HIDE WIDGETS
 kchange   changed   gkmode
@@ -93,7 +93,7 @@ gklevel   limit     kMOUSE_Y^2, 0, 1
 gktranspose =         ((kMOUSE_Y*2)-1)*gktranspose  ; , -gktranspose, gktranspose
           schedkwhen kStartScrub, 0, 0, 2, 0, -1
           else
-kptr      init      0.5                             ; ptr, 0 to 1
+kptr      init      0.5                             ; Pointer, 0 to 1
 gkptr     portk     kptr, gkport * kporttime
 
           endif
@@ -116,8 +116,8 @@ giReady   =         1                               ; if no string has yet been 
           turnoff
           endif
           if giReady = 1 then                       ; i.e. if a file has been loaded
-iAttTim   =         0.01                            ; AttTim, 0 to 5
-iRelTim   =         0.05                            ; RelTim, 0.01 to 5
+iAttTim   =         0.01                            ; Attack time, 0 to 5
+iRelTim   =         0.05                            ; Release time, 0.01 to 5
           if iAttTim>0 then                         ; is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0       ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else
@@ -193,16 +193,16 @@ a2        sndwarp   klevel, kwarp, apch, gitableR, ibeg, i(gkgrsize) - (i(gkgrsi
           instr     3                               ; MIDI triggered instrument
 icps      =         cpsmidinn(p4)                   ; read in midi note data as cycles per second
 iamp      =         1*p5/127                        ; read in midi velocity (as a value within the range 0 - 1)
-kPchBnd   =         0                               ; read in pitch bend
+kPchBnd   =         0                               ; Read in pitch bend
 kPchBnd   *=        gkPchBndRng
-iAttTim   =         0.01                            ; AttTim, 0 to 5
-iRelTim   =         0.05                            ; RelTim, 0.01 to 5
+iAttTim   =         0.01                            ; Attack time, 0 to 5
+iRelTim   =         0.05                            ; Release time, 0.01 to 5
 iMidiRef  =         60                              ; MidiRef, 0 to 127
 iFrqRatio =         icps/cpsmidinn(iMidiRef)        ; derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
 
           if giReady = 1 then                       ; i.e. if a file has been loaded
-iAttTim   =         0.01                            ; AttTim, 0 to 5
-iRelTim   =         0.05                            ; RelTim, 0.01 to 5
+iAttTim   =         0.01                            ; Attack time, 0 to 5
+iRelTim   =         0.05                            ; Release time, 0.01 to 5
           if iAttTim>0 then                         ; is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0       ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else

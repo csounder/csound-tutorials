@@ -97,11 +97,11 @@ endop
 instr 1                                       // master instrument
   // ;get live input and write to buffer (ftable) giLiveBuf
   LiveInPre:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
-  ingaindb:k init -7.47692                    // ingaindb, -40 to 12
+  ingaindb:k init -7.47692                    // Input gain, -40 to 12
   LiveInGain:k = ampdb(ingaindb)
   LiveInPost:a = LiveInPre * LiveInGain
   iphasfreq:i = 1 / (ftlen(gLiveBuf) / sr)    // phasor frequency
-  freeze:k init 0                             // freeze
+  freeze:k init 0                             // Granular: On
   kphasfreq:k = (freeze == 1 ? 0 : iphasfreq)
   writpnt:a = phasor:a(kphasfreq)
   tablew LiveInPost, writpnt, gLiveBuf, 1, 0, 1
@@ -111,7 +111,7 @@ instr 1                                       // master instrument
 
   // ;show live input
   gTrigDisp@global:k = metro(10)
-  gshowdb@global:k init 1                     // showdb, 0 to 1: raw amps | dB
+  gshowdb@global:k init 1                     // Range, 0 to 1: raw amps | dB
   gdbrange@global:k init 50                   // dbrange, 1 to 1e+12
   ShowLED_a "LiveInPre", LiveInPre, gTrigDisp, gshowdb, gdbrange
   ShowOver_a "LiveInPreOver", LiveInPre, gTrigDisp, 2
@@ -119,7 +119,7 @@ instr 1                                       // master instrument
   ShowOver_a "LiveInPostOver", LiveInPost, gTrigDisp, 2
 
   // ;select shape of the grain envelope and show it
-  winshape:k init 8                           // winshape, 0 to 8: Hamming | von Hann | Triangle | Blackman | Blackman-Harris | Gauss | Kaiser | Rectangle | Sync
+  winshape:k init 8                           // Granular: Select window function, 0 to 8: Hamming | von Hann | Triangle | Blackman | Blackman-Harris | Gauss | Kaiser | Rectangle | Sync
   // 5=Gauss, 6=Kaiser, 7=Rectangle, 8=Sync
   event_i "i", 10, 0, -1, i(winshape) + 1
 
@@ -133,7 +133,7 @@ endin
 
 instr 2                                       // creates the pointer for reading the buffer giLiveBuf
   iphasfreq:i = p4                            // usual phasor frequency (calculated and sent by instr 1)
-  freeze:k init 0                             // freeze
+  freeze:k init 0                             // Granular: On
   kphasfreq:k = (freeze == 1 ? 0 : iphasfreq) // otherwise use kphasfreq
   readpnt:a = phasor:a(kphasfreq)
   chnset readpnt, "readpnt"                   // sends areadpnt to the channel 'readpnt'
@@ -144,14 +144,14 @@ instr 10                                      // performs granular synthesis
   win:i = p4                                  // shape of the grain window
   filtab:i = gLiveBuf                         // buffer to read
   pnt:a init 0                                // initializing the read pointer
-  grainrate:k init 151.829                    // grainrate, 1 to 1000
-  grainsize:k init 100                        // grainsize, 1 to 1000
-  kcent:k init 0                              // transp, -10000 to 10000
-  graindb:k init -2.55484                     // outgaindb, -40 to 12
+  grainrate:k init 151.829                    // Granular: Grain rate, 1 to 1000
+  grainsize:k init 100                        // Granular: Grain size, 1 to 1000
+  kcent:k init 0                              // Granular: Transposition, -10000 to 10000
+  graindb:k init -2.55484                     // Output gain, -40 to 12
   grainamp:k = ampdb(graindb)
-  dist:k init 1                               // dist, 0 to 1
-  posrand:k init 1.88679                      // posrand, 0 to 1000
-  centrand:k init 0                           // centrand, 0 to 1000
+  dist:k init 1                               // Granular: Periodic, 0 to 1
+  posrand:k init 1.88679                      // Granular: Position random, 0 to 1000
+  centrand:k init 0                           // Granular: Cents random, 0 to 1000
   cosintab:i = gCosine                        // ftable with a cosine waveform
   disttab:i = gDisttab                        // ftable with values for scattered distribution
   pnt = chnget:a("readpnt")                   // pointer generated

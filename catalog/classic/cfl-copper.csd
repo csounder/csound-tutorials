@@ -16,19 +16,19 @@ nchnls    =         2
 ; ;  from "Trapped in Convert - 1979"
 ; ; Adapted for CsoundForLive by Colman O'Reilly
 ; ; www.csoundforlive.com
-gkcenttmp init      0    ; cents
-gksemi    init      0    ; semitones
-gkvoices  init      12   ; Num Of Voices, 1 to 24
-gkp4      init      5    ; Phasor Speed, 0 to 20
-gkp3      init      20   ; Sweep Start, 20 to 500
-gkp6      init      5000 ; Sweep End, 500 to 8000
+gkcenttmp init      0    ; Cents
+gksemi    init      0    ; Semitones
+gkvoices  init      12   ; Number of voices, 1 to 24
+gkp4      init      5    ; Phasor speed, 0 to 20
+gkp3      init      20   ; Sweep start, 20 to 500
+gkp6      init      5000 ; Sweep end, 500 to 8000
 gkp7      init      0.1  ; Bandwidth, 0.01 to 1
-gkp8      init      0.5  ; Reverb Time, 0 to 3
-gkpan     init      3    ; Reverb Pan Rate, 0 to 5
-gkatt     init      1.2  ; Attack, 0.02 to 6
-gkdec     init      1    ; Decay, 0 to 1
-gksus     init      1    ; Sustain, 0 to 1
-gkrel     init      1.5  ; Release, 1.5 to 6
+gkp8      init      0.5  ; Reverb: Time, 0 to 3
+gkpan     init      3    ; Reverb: Pan rate, 0 to 5
+gkatt     init      1.2  ; Envelope: Attack, 0.02 to 6
+gkdec     init      1    ; Envelope: Decay, 0 to 1
+gksus     init      1    ; Envelope: Sustain, 0 to 1
+gkrel     init      1.5  ; Envelope: Release, 1.5 to 6
 
 garvb     init      0
 

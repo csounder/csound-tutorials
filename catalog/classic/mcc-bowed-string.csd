@@ -21,16 +21,16 @@ gkOnOff   init      1                        ; Bow / Off (MIDI)
 
 gklegato  init      0                        ; Legato (MIDI)
 ; SLIDERS                 MIN |   MAX   | EXP | TYPE | DISP | WIDTH | HEIGHT | X  | Y
-gkporttime init      0.1                     ; Port.Time, 0.01 to 3
+gkporttime init      0.1                     ; Portamento time, 0.01 to 3
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                      MIN |   MAX   | EXP | TYPE |   DISP    | WIDTH | HEIGHT | X  | Y
 gkamp     init      0.3                      ; Amplitude, 0 to 1
 gkfreq    init      170                      ; Frequency, 20 to 4000
-gkpres    init      3                        ; Bow Pressure, 0.01 to 90
+gkpres    init      3                        ; Bow pressure, 0.01 to 90
 gkminfreq init      20                       ; Minimum Frequency (i-rate and optional), 20 to 20000
-gkRvbSend init      0.2                      ; Reverb Send, 0 to 1
-gkRvbSize init      0.8                      ; Reverb Size, 0.5 to 0.99
+gkRvbSend init      0.2                      ; Reverb send, 0 to 1
+gkRvbSize init      0.8                      ; Reverb size, 0.5 to 0.99
 
 ; BORDERS    TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
@@ -42,13 +42,13 @@ gkPresEnv init      0                        ; On / Off
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; KNOBS       MIN    |   MAX | EXP|  TYPE |  DISP    | WIDTH | X |  Y
-gkPlev1   init      90                       ; Lev.1, 0.01 to 90
-gkPtim1   init      0.1                      ; Time.1, 0.001 to 5
-gkPlev2   init      1                        ; Lev.2, 0.01 to 90
-gkPtim2   init      0.1                      ; Time.2, 0.001 to 5
-gkPSusLev init      90                       ; Sus.Lev., 0.01 to 90
-gkPRelTim init      0.1                      ; Rel.Time, 0.001 to 5
-gkPRelLev init      90                       ; Rel.Lev, 0.01 to 90
+gkPlev1   init      90                       ; Bow pressure envelope: Level 1, 0.01 to 90
+gkPtim1   init      0.1                      ; Bow pressure envelope: Time 1, 0.001 to 5
+gkPlev2   init      1                        ; Bow pressure envelope: Level 2, 0.01 to 90
+gkPtim2   init      0.1                      ; Bow pressure envelope: Time 2, 0.001 to 5
+gkPSusLev init      90                       ; Bow pressure envelope: Sustain level, 0.01 to 90
+gkPRelTim init      0.1                      ; Bow pressure envelope: Release time, 0.001 to 5
+gkPRelLev init      90                       ; Bow pressure envelope: Release level, 0.01 to 90
 
 ; BORDERS    TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
@@ -57,10 +57,10 @@ gkPRelLev init      90                       ; Rel.Lev, 0.01 to 90
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; KNOBS        MIN   | MAX | EXP|  TYPE |  DISP    | WIDTH | X |  Y
-gkrat     init      .127236                  ; Position, 0.006 to 0.988
-gkPosA    init      0                        ; Mod.Amp, 0 to 1
-gkPosF    init      0.5                      ; Mod.Freq., 0.1 to 50
-gkPosIRnd init      0                        ; Init.Rand., 0 to 1
+gkrat     init      .127236                  ; Bow position: Position, 0.006 to 0.988
+gkPosA    init      0                        ; Bow position: Modulation amplitude, 0 to 1
+gkPosF    init      0.5                      ; Bow position: Modulation frequency, 0.1 to 50
+gkPosIRnd init      0                        ; Bow position: Initial random, 0 to 1
 
 ; BORDERS    TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
@@ -69,11 +69,11 @@ gkPosIRnd init      0                        ; Init.Rand., 0 to 1
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; KNOBS       MIN | MAX | EXP|  TYPE |   DISP  | WIDTH | X | Y
-gkvibf    init      4.5                      ; Vib.Freq., 0 to 30
-gkvibamp  init      .008                     ; Vib.Amp., 0 to 0.1
-gkVibDel  init      1.5                      ; Delay, 0 to 7
-gkDeReg   init      0                        ; Dereg., 0 to 1
-gkTriSq   init      0.2                      ; Tri/Sq., 0 to 1
+gkvibf    init      4.5                      ; Vibrato: Frequency, 0 to 30
+gkvibamp  init      .008                     ; Vibrato: Amplitude, 0 to 0.1
+gkVibDel  init      1.5                      ; Vibrato: Delay, 0 to 7
+gkDeReg   init      0                        ; Vibrato: Deregulate, 0 to 1
+gkTriSq   init      0.2                      ; Vibrato: Tri/sq, 0 to 1
 
 ; SET INITIAL VALUES FOR VALUATORS
 

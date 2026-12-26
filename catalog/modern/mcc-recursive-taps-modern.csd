@@ -14,27 +14,27 @@ nchnls = 2
 // fltk interface code
 // label     | width | height | x | y
 // counters       min | max | STEP1 | STEP2 | type | width | height | x  | y | opcode
-gNTaps@global:k init 30                                  // No. of Taps, 1 to 128
+gNTaps@global:k init 30                                  // No of taps, 1 to 128
 // borders    type | font | size | width | height | x | y
 
 // switches                           on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gFiltOnOff@global:k init 1                               // Filter
+gFiltOnOff@global:k init 1                               // Filter: On
 
 // value display boxes    width | height |  x  |  y
 
 // sliders                   min  | max | exp | type |   disp    | width | height | x | y
-gTotTime@global:k init 2.5                               // Total Time, 0.1 to 10
-gTimeCurve@global:k init -3                              // Time Curve, -8 to 8
-gAmpEnv@global:k init 0.3                                // Amp. Env., 0 to 1
-gAmpCurve@global:k init -3                               // Amp. Curve, -8 to 8
-gLPFEnv@global:k init 0.15                               // LPF Env., 0 to 1
-gLPFCurve@global:k init -3                               // LPF Curve, -8 to 8
-gLPFOffset@global:k init 20                              // LPF Offset, 0 to 20
-gLPFRes@global:k init 0.5                                // LPF Resonance, 0 to 0.9
-gPanDep@global:k init 0.5                                // Pan Depth, 0 to 1
-gDryGain@global:k init 0                                 // Dry Gain, 0 to 1
-gDelaysGain@global:k init 1                              // Delays Gain, 0 to 1
-gInGain@global:k init 0.5                                // Input Gain, 0 to 1
+gTotTime@global:k init 2.5                               // Total time, 0.1 to 10
+gTimeCurve@global:k init -3                              // Time curve, -8 to 8
+gAmpEnv@global:k init 0.3                                // Amplitude: Envelope, 0 to 1
+gAmpCurve@global:k init -3                               // Amplitude: Curve, -8 to 8
+gLPFEnv@global:k init 0.15                               // Filter: Lowpass envelope, 0 to 1
+gLPFCurve@global:k init -3                               // Filter: Lowpass curve, -8 to 8
+gLPFOffset@global:k init 20                              // Filter: Lowpass offset, 0 to 20
+gLPFRes@global:k init 0.5                                // Filter: Lowpass resonance, 0 to 0.9
+gPanDep@global:k init 0.5                                // Pan depth, 0 to 1
+gDryGain@global:k init 0                                 // Dry gain, 0 to 1
+gDelaysGain@global:k init 1                              // Delays gain, 0 to 1
+gInGain@global:k init 0.5                                // Input gain, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks     type | numx | numy | width | height | x | y | opcode | ins | starttim | dur

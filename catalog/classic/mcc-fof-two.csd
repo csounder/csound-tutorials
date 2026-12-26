@@ -24,8 +24,8 @@ gkamp     init      0.05                            ; Amplitude, 0 to 1
 gkoct     init      0.5
 gkband    init      5.4                             ; Bandwidth, 0 to 100
 gkdur     init      0.13                            ; Duration, 0.017 to 1
-gkris     init      .003                            ; Rise Time, 0.001 to 0.05
-gkdec     init      .007                            ; Decay Time, 0.001 to 0.05
+gkris     init      .003                            ; Rise time, 0.001 to 0.05
+gkdec     init      .007                            ; Decay time, 0.001 to 0.05
 gkphs     init      0                               ; Phase, 0 to 1
 gkgliss   init      3
 ; NUMBER DISPLAY BOXES   WIDTH | HEIGHT | X | Y

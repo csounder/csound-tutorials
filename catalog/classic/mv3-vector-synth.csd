@@ -77,22 +77,22 @@ aR        =         (ar1l+ar2l+ar3l+ar4l)/2
 
           instr     1
 
-iatt      =         .5                                          ; att, 0.01 to 3
-idec      =         .5                                          ; dec, 0 to 1
-isus      =         .8                                          ; sus, 0 to 1
-irel      =         .2                                          ; rel, 0.01 to 3
-kdet1     init      0                                           ; det1, -24 to 12
-kdet2     init      -5                                          ; det2, -24 to 12
-kdet3     init      0                                           ; det3, -24 to 12
-kdet4     init      -12                                         ; det4, -24 to 12
-klfoamp   init      0                                           ; lfoamp, 0 to 50
-klforate  init      0                                           ; lforate, 0 to 20
+iatt      =         .5                                          ; Adsr: Attack, 0.01 to 3
+idec      =         .5                                          ; Adsr: Decay, 0 to 1
+isus      =         .8                                          ; Adsr: Sustain, 0 to 1
+irel      =         .2                                          ; Adsr: Release, 0.01 to 3
+kdet1     init      0                                           ; Tune: Detune 1, -24 to 12
+kdet2     init      -5                                          ; Tune: Detune 2, -24 to 12
+kdet3     init      0                                           ; Tune: Detune 3, -24 to 12
+kdet4     init      -12                                         ; Tune: Detune 4, -24 to 12
+klfoamp   init      0                                           ; Stereo chorus: LFO amplitude, 0 to 50
+klforate  init      0                                           ; Stereo chorus: LFO rate, 0 to 20
 kindex    chnget    "fmamp"
 kfmrate   chnget    "fmrate"
 kcutoff   chnget    "cutoff"
 kreso     chnget    "resonance"
-kx        init      0                                           ; chanx
-ky        init      0                                           ; chany
+kx        init      0                                           ; X
+ky        init      0                                           ; Y
 ; midi
 
 imidinn   =         p4
@@ -157,8 +157,8 @@ al, ar    pan2      aclip, kpan
 ; stereo chorus
           instr     10
 
-k1        init      0                                           ; chdepth, 0 to 10
-k2        init      0                                           ; chrate, 0 to 10
+k1        init      0                                           ; Stereo chorus: Depth, 0 to 10
+k2        init      0                                           ; Stereo chorus: Rate, 0 to 10
 kfxdepth  portk     k1, .01
 kfxrate   portk     k2, .01
 
@@ -169,9 +169,9 @@ acho1, acho2 StChorus  ga1, ga2, kfxdepth, kfxdepth*.8, kfxrate, kfxrate*.8
           endin
 
           instr     12                                          ; reverb
-ktrig     init      0                                           ; onoff
-klevel    init      0                                           ; level, 0 to 1
-ksize     init      .5                                          ; size, 0.1 to 0.99
+ktrig     init      0                                           ; Reverb: On
+klevel    init      0                                           ; Reverb: Level, 0 to 1
+ksize     init      .5                                          ; Reverb: Size, 0.1 to 0.99
           if ktrig = 1 then
 
 al, ar    reverbsc  garev1, garev2, ksize, 16000, sr, 0

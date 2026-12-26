@@ -21,7 +21,7 @@ instr 1
 
   cps:k = 110                  // frequenza
   knh:k = 80                   // numero di armoniche
-  klh:k = 1                    // armonica piË bassa
+  klh:k = 1                    // Armonica piË bassa
   mul:k = randomi:k(0, 1, 10)  // incrementa l'ampiezza delle parziali
 
   vib:k = lfo:k(2, 5)

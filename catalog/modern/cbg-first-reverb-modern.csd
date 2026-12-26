@@ -17,9 +17,9 @@ Tab1@global:i = ftgen(1, 0, 4096, 10, 1)
 // sr is set by the host
 
 instr 1
-  FDBack:k init 0.2                      // size, 0 to 1
-  Fco:k init 10000                       // fco, 0 to 22000
-  kGain:k init 0.5                       // gain, 0 to 1
+  FDBack:k init 0.2                      // Size, 0 to 1
+  Fco:k init 10000                       // Cutoff, 0 to 22000
+  kGain:k init 0.5                       // Gain, 0 to 1
   InL:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   InR:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   OutL:a, OutR:a reverbsc InL, InR, FDBack, Fco

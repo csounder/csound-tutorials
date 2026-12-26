@@ -24,10 +24,10 @@ gOnOff@global:k init 1                           // On/Off
 // sliders        min | max | exp | type |     disp   | width | height | x  | y
 gscal@global:k init 0.75                         // Scale, 0.01 to 10
 gshift@global:k init 0                           // Shift, 0 to 5000
-glowest@global:k init 1                          // Lowest Frequency, 1 to 20000
+glowest@global:k init 1                          // Lowest frequency, 1 to 20000
 ggain@global:k init 0.5                          // Gain, 0 to 2
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gcoefs@global:k init 80                          // Num. Coefs., 1 to 200
+gcoefs@global:k init 80                          // Number of coefficients, 1 to 200
 // general_text_settings   size | font |  align | red | green | blue
 
 // flbutbank  type | numx | numy | width | height | x | y | opcode

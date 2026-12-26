@@ -19,16 +19,16 @@ nchnls = 2
 gOnOff@global:k init 1                             // On/Off
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gval1@global:k init 60                             // Val. 1, 0 to 127
-gval2@global:k init 64                             // Val. 2, 0 to 127
-gval3@global:k init 70                             // Val. 3, 0 to 127
-gprob1@global:k init 75                            // Prob 1, 0 to 100
-gprob2@global:k init 5                             // Prob 2, 0 to 100
-gprob3@global:k init 20                            // Prob 3, 0 to 100
+gval1@global:k init 60                             // Val 1, 0 to 127
+gval2@global:k init 64                             // Val 2, 0 to 127
+gval3@global:k init 70                             // Val 3, 0 to 127
+gprob1@global:k init 75                            // Probability 1, 0 to 100
+gprob2@global:k init 5                             // Probability 2, 0 to 100
+gprob3@global:k init 20                            // Probability 3, 0 to 100
 // number display boxes   width | height | x | y
 
 // sliders             min  | max | exp | type |  disp  | width | height | x  | y
-grate@global:k init 4                              // Note Rate, 0.2 to 10
+grate@global:k init 4                              // Note rate, 0.2 to 10
 // initialisation of valuators value | handle
 
 // ;////////////////////////////////////////////// instructions and info panel ///////////////////////////////////////////////////////

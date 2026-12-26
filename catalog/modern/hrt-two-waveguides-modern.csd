@@ -33,21 +33,21 @@ instr 1                             // gui & input
   trig:k = metro(10)
   if (trig == 1) then
   ingain:k init 0.502               // InputGain, 0 to 1
-  freq1:k init 0.18                 // Freq1, 0 to 1
+  freq1:k init 0.18                 // Frequency 1, 0 to 1
   gfreq1@global:k = tablei:k(freq1, gExp1, 1)
 
-  freq2:k init 0.216                // Freq2, 0 to 1
+  freq2:k init 0.216                // Frequency 2, 0 to 1
   gfreq2@global:k = tablei:k(freq2, gExp1, 1)
 
-  cutoff1:k init 0.606              // Cutoff1, 0 to 1
+  cutoff1:k init 0.606              // Lowpass cutoff frequency 1, 0 to 1
   gcutoff1@global:k = tablei:k(cutoff1, gExp2, 1)
 
-  cutoff2:k init 0.316              // Cutoff2, 0 to 1
+  cutoff2:k init 0.316              // Lowpass cutoff frequency 2, 0 to 1
   gcutoff2@global:k = tablei:k(cutoff2, gExp2, 1)
 
-  gfeedback1@global:k init 0.176    // Feedback1, 0 to 0.999
-  gfeedback2@global:k init 0.292    // Feedback2, 0 to 0.999
-  gamp@global:k init 0.7            // Amplitude, 0 to 1
+  gfeedback1@global:k init 0.176    // Feedback 1, 0 to 0.999
+  gfeedback2@global:k init 0.292    // Feedback 2, 0 to 0.999
+  gamp@global:k init 0.7            // Output amplitude scaling, 0 to 1
   input:k init 0                    // Input, 0 to 2: Audio File | Live Input | Impulses
 
   Sfile_new:S = strcpy("")          // init to empty string

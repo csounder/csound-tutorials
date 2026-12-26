@@ -36,10 +36,10 @@ instr 1
   fun2:i = 3                        // inviluppo grano
   olaps:i = 100                     // numero di sovrapposizioni
 
-  kstart:k = 1                      // sezione per il loop
+  kstart:k = 1                      // Sezione per il loop
   end:k = 2
 
-  prate:k = 1                       // timescale
+  prate:k = 1                       // Timescale
 
   al:a = syncloop(amp, freq, kpitch, grsize, prate, kstart, end, fun1, fun2, olaps)
   ar:a = syncloop(amp, freq, kpitch, grsize, prate, kstart + 0.2, end - 0.2, fun1, fun2, olaps)

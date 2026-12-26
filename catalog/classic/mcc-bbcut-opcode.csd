@@ -19,20 +19,20 @@ gkOnOff   init      1                           ; On/Off
 
 ; COUNTERS      MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gksubdiv  init      8                           ; Sub-division, 1 to 512
-gkbarlen  init      2                           ; Bar Length, 1 to 16
+gkbarlen  init      2                           ; Bar length, 1 to 16
 gkphrase  init      8                           ; Phrase, .1 to 512
 gkrepeats init      2                           ; Repeats, 1 to 32
-gkstutspd init      4                           ; Stutter Speed, 1 to 32
-gkstutchnc init      1                          ; Stutter Chance, 0 to 1
+gkstutspd init      4                           ; Stutter speed, 1 to 32
+gkstutchnc init      1                          ; Stutter chance, 0 to 1
 gkBPM     init      110                         ; BPM, 20 to 500
-gkfltdiv  init      1                           ; Filter Div., 1 to 16
+gkfltdiv  init      1                           ; Filter division, 1 to 16
 ; SLIDERS                  MIN | MAX | EXP | TYPE | DISP  | WIDTH | HEIGHT | X   | Y
-gkDry     init      0.5                         ; Dry Signal Gain, 0 to 1
-gkWet     init      0.5                         ; BBCut Signal Gain, 0 to 1
-gkFltMix  init      0.9                         ; Filter Mix, 0 to 1
+gkDry     init      0.5                         ; Dry signal gain, 0 to 1
+gkWet     init      0.5                         ; BB cut signal gain, 0 to 1
+gkFltMix  init      0.9                         ; Filter mix, 0 to 1
 gkbw      init      0.3                         ; Bandwidth, 0.01 to 10
 gkcfmin   init      400                         ; , 50 to 10000
-gkcfmax   init      5000                        ; Cutoff Freq., 50 to 10000
+gkcfmax   init      5000                        ; Cutoff frequency, 50 to 10000
 gki_h     init      1                           ; Interpolate<=>S&H, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 ; FLBUTBANK  TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE

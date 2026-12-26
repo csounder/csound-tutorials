@@ -20,7 +20,7 @@ instr ts_pvstanal
 
   // we use the opcode pvstanal to read the sound in the buffer
   Timescale:k = 0.1  // ten times slower
-  OnsetDetect:k = 0  // try 1 instead
+  OnsetDetect:k = 0  // Try 1 instead
   FFTsize:i = 2048
   HopRatio:i = 4     // try 8 instead
   Hopsize:i = FFTsize / HopRatio
@@ -41,7 +41,7 @@ instr ts_mincer
   TimePointer:a = line:a(0, 10, 1)
 
   // the mincer opcode
-  Lock:k = 0         // try 1
+  Lock:k = 0         // Try 1
   FFTsize:i = 2048   // try 1024 and 512
   Decimator:i = 4    // try 8
   aOut:a = mincer:a(TimePointer, 1, 1, gFox, Lock, FFTsize, Decimator)

@@ -14,11 +14,11 @@ nchnls = 2
 // fltk interface code
 
 // flcounters      min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gTabNum@global:k init 1                            // Table Number, 1 to 5
+gTabNum@global:k init 1                            // Table number, 1 to 5
 // value display boxes   label  | width | height | x | y
 
 // sliders      min | max | exp | type |   disp    | width | height | x | y
-gporttime@global:k init 0.01                       // Portamento Time, 0 to 0.1
+gporttime@global:k init 0.01                       // Portamento time, 0 to 0.1
 // initialise valuators  value | handle
 
 // instructions and info panel                 width | height | x | y

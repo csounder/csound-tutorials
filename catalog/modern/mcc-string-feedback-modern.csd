@@ -24,31 +24,31 @@ instr 1
   cps:i = cpsmidinn(p4)                        // midi note played (in cycles-per-second)
   num:i = p4                                   // midi note number
   fbscl:i = table:i(num, gfbscl)               // Feedback scaling. Higher notes need higher levels of feedback. This scaling function is defined earlier in a function table.
-  sustain:k init 1                             // sustain, 0.0001 to 1
+  sustain:k init 1                             // String: Sustain, 0.0001 to 1
   // krefl = 1-ksustain  ; string damping (derived from sustain value). Higher values = more damping. Range 0 - 1
   refl:k = 1 - sustain
   del:a init 0                                 // feedback signal from the modulating delay (initial value for the first pass)
 
   // pick-up position
-  auto:k init 0                                // auto
+  auto:k init 0                                // Pick-up: Auto
   if (auto == 0) then                          // if 'auto' button is off pick-up position is set manually
-  pick:k = 0.1                                 // PickPos, 0 to 1
+  pick:k = 0.1                                 // Pick-up: Position, 0 to 1
   pick = portk(pick, porttime)                 // smooth changes made to the value to prevent glitches
   else                                         // other 'Auto' pick-up position modulation mode is used
-  PickposSpeed:k init 1                        // PickPosSpeed, 0.001 to 8
+  PickposSpeed:k init 1                        // Pick-up: Speed, 0.001 to 8
   pick = rspline:k(0.01, 0.99, PickposSpeed, PickposSpeed * 2) // pick-up position created using a random spline method
   pick = limit:k(pick, 0.01, 0.99)             // contain possible values. (N.b. rspline will generate values beyond its given limits.)
   endif
 
-  rel:i = 0.01                                 // rel, 0.01 to 8
+  rel:i = 0.01                                 // Output: Release, 0.01 to 8
   InRel:a = linsegr:a(1, 0.001, 1, rel, 0)     // feedback signal release envelope
   adust:a = dust:a(0.1, 1)                     // generate a sparse crackle signal. This is used to help keep the string vibrating.
 
-  fback:k init 0.8                             // fback, 0 to 8
+  fback:k init 0.8                             // String: Feedback, 0 to 8
   sig:a = repluck(plk, amp, cps, pick, refl, ((del * fback * fbscl) + ((grvbL + grvbR) * 0.1) + adust) * InRel) // vibrating string model
 
   // overdrive
-  Drive:k init 0.25                            // drive, 0 to 1
+  Drive:k init 0.25                            // String: Drive, 0 to 1
   trig:k = changed(Drive)                      // if 'Drive' knob is moved generate a trigger. Reinitialisation will be needed to refresh the 'clip' opcode.
   if (trig == 1) then                          // if 'Drive' knob has been moved...
   reinit UPDATE                                // reinitialise from 'UPDATE' label
@@ -61,22 +61,22 @@ UPDATE:                                        // a label. Reinitialise from her
   rireturn
 
   // filtering
-  LPF:k = 16                                   // LPF, 1 to 32
+  LPF:k = 16                                   // String: Brightness, 1 to 32
   LPF = portk(LPF, porttime)                   // smooth changes
   LPF = limit:k(cps * LPF, 20, sr / 2)         // derive cycles-per-second filter cutoff value (and protect against out of range values which would cause the filter to 'blow up')
   sig = butlp(sig, LPF)                        // lowpass filter the signal
-  HPF:k = 1                                    // HPF, 0 to 32
+  HPF:k = 1                                    // String: Cut, 0 to 32
   HPF = portk(HPF, porttime)
   HPF = limit:k(cps * HPF, 1, sr / 2)
   sig = buthp(sig, HPF)
 
   // amplitude enveloping
-  StrRel:i = 5                                 // StrRel, 0.1 to 15
+  StrRel:i = 5                                 // Output: Str release, 0.1 to 15
   AmpEnv:a = expsegr:a(0.001, 0.1, 1, rel + StrRel, 0.001) // amplitude envelope (extend note duration a little beyond the when the feedback signal envelope ends)
   sig = sig * AmpEnv                           // apply amplitude envelope
 
   // delay (this controls how different harmonics are accentuated in the feedback process)
-  speed:k init 0.1                             // speed, 0.001 to 1
+  speed:k init 0.1                             // Movement speed, 0.001 to 1
   DelMin:i = ksmps / sr                        // delay minimum...
   DelMax:i = 0.05                              // ...and maximum. These could maybe be brought out as GUI controls
   kdeltim:k = rspline:k(DelMin, DelMax, speed, speed * 2) // random spline for delay time (k-rate)
@@ -95,24 +95,24 @@ UPDATE:                                        // a label. Reinitialise from her
   aR:a = vdelay(del, adelR * 1000, 10)         // delay signal right channel
 
   // create reverb send signals (stereo)
-  level:k init 0.5                             // level, 0 to 1
+  level:k init 0.5                             // Output: Level, 0 to 1
   gsendL = gsendL + (aL * level)               // left channel reverb send signal accumulated with audio from this note
   gsendR = gsendR + (aR * level)               // right channel reverb send signal accumulated with audio from this note
 endin
 
 instr Reverb
   iComp:i = ftgen(0, 0, 1024, -16, 1, 1024, -6, 0.3)
-  kGain:k init 1                               // Gain, 1 to 10
+  kGain:k init 1                               // Output: Gain, 1 to 10
   if kGain > 0 then
   kComp:k = table:k(((kGain - 1) / 9), iComp, 1)
   gsendL = tanh(gsendL * kGain) * kComp
   gsendR = tanh(gsendR * kGain) * kComp
   endif
 
-  room:k init 0.85                             // room, 0.5 to 0.99
+  room:k init 0.85                             // Reverb: Room, 0.5 to 0.99
   grvbL, grvbR reverbsc gsendL, gsendR, room, 7000 // apply reverb
   DryLev:i = 0.1                               // dry signal level
-  RvbLev:k init 0.1                            // distance, 0 to 1
+  RvbLev:k init 0.1                            // Reverb: Distance, 0 to 1
   outs ((grvbL * RvbLev * 0.2) + (gsendL * DryLev * (1 - RvbLev))) * 13, ((grvbR * RvbLev * 0.2) + (gsendR * DryLev * (1 - RvbLev))) * 13
   clear gsendL, gsendR
 endin

@@ -101,70 +101,70 @@ gExp100_8000@global:i = ftgen(203, 0, 129, -25, 0, 100.0, 128, 8000.0) // table 
 instr 10                          // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gOctave@global:k init 7         // Octave, 4 to 12
-  gSemiStep@global:k init 0       // SemiStep, 0 to 12
-  gIPmode@global:k init 0         // IPmode, 0 to 2: Sliders or MIDI | XY Panel | Counters
+  gOctave@global:k init 7         // Fundamental and vowel input mode: Octave, 4 to 12
+  gSemiStep@global:k init 0       // Fundamental and vowel input mode: Semitones, 0 to 12
+  gIPmode@global:k init 0         // Fundamental and vowel input mode: Mode, 0 to 2: Sliders or MIDI | XY Panel | Counters
   gvoice@global:k init 0          // Voice, 0 to 4: Bass | Tenor | Counter-Tenor | Alto | Soprano
-  gLFOmode@global:k init 0        // LFOmode, 0 to 5: Sine | Triangle | Bipolar Square | Unipolar Square | Sawtooth Up | Sawtooth Down
+  gLFOmode@global:k init 0        // Vowel LFO: Mode, 0 to 5: Sine | Triangle | Bipolar Square | Unipolar Square | Sawtooth Up | Sawtooth Down
 
-  gndx@global:k init 0            // A_E_I_O_U, 0 to 1
+  gndx@global:k init 0            // A, 0 to 1
   fund:k init 0.576               // Fundamental, 0 to 1
   gfund@global:k = tablei:k(fund, gExp1_3000, 1)
 
-  goct@global:k init 0            // Octaviation, 0 to 8
+  goct@global:k init 0            // Octaviation factor, 0 to 8
   goutamp@global:k init 0.3       // Amplitude, 0 to 1
-  gporttime1@global:k init 0.036  // Porta_Fund, 0 to 1
-  gporttime2@global:k init 0.052  // Porta_Formant, 0 to 1
-  gVlRndType@global:k init 0      // Voxel_RndType, 0 to 1
-  gFundRndType@global:k init 0.00454545 // Fund_RndType, 0 to 1
+  gporttime1@global:k init 0.036  // Portamento on fundamental, 0 to 1
+  gporttime2@global:k init 0.052  // Portamento on formant, 0 to 1
+  gVlRndType@global:k init 0      // Vowel randomization: Random type, 0 to 1
+  gFundRndType@global:k init 0.00454545 // Fundamental randomization: Interpolation, 0 to 1
 
-  gmoddep@global:k init 0.22      // ModDep, 0 to 1
-  gmodfrq@global:k init 5.3       // ModFrq, 0 to 10
-  gvibdep@global:k init 0.03      // VibDep, 0 to 0.1
-  gtrmdep@global:k init 0.15      // TrmDep, 0 to 1
-  gmoddly@global:k init 0.51      // ModDly, 0 to 3
-  gmodris@global:k init 0.51      // ModRis, 0 to 3
-  gamprand@global:k init 0        // AmpOS, 0 to 1
-  gamprandF@global:k init 1       // AmpOSF, 0 to 10
-  gfrqrand@global:k init 0.5      // FrqOS, 0 to 5
-  gfrqrandF@global:k init 10      // FrqOSF, 0 to 10
-  gFundRndA@global:k init 0.02    // RandAmp, 0 to 2
-  gFundRndF@global:k init 0       // RandFrq, 1e-05 to 30
-  gris@global:k init 0.004        // Rise, 0.001 to 0.05
-  gdur@global:k init 0.017        // Dur, 0.017 to 1
-  gdec@global:k init 0.00541      // Dec, 0.001 to 0.05
-  grndfund@global:k init 0        // Random_Fund, 0 to 0.1
-  gVlLFOAmp@global:k init 0       // Depth, 0 to 1
-  gVlLFOFrq@global:k init 1       // Rate, 0 to 20
-  gVlRndAmp@global:k init 0       // RndAmt, 0 to 1
-  gVlRndFrq@global:k init 1       // RndFrq, 0 to 50
-  HPF:k init 0                    // EQ_HPF, 0 to 1
+  gmoddep@global:k init 0.22      // Fundamental and amplitude LFO: Modulation depth, 0 to 1
+  gmodfrq@global:k init 5.3       // Fundamental and amplitude LFO: Modulation frequency, 0 to 10
+  gvibdep@global:k init 0.03      // Fundamental and amplitude LFO: Vibrato depth, 0 to 0.1
+  gtrmdep@global:k init 0.15      // Fundamental and amplitude LFO: Tremolo depth, 0 to 1
+  gmoddly@global:k init 0.51      // Fundamental and amplitude LFO: Modulation delay, 0 to 3
+  gmodris@global:k init 0.51      // Fundamental and amplitude LFO: Modulation rise, 0 to 3
+  gamprand@global:k init 0        // LFO variability: Amplitude offset, 0 to 1
+  gamprandF@global:k init 1       // LFO variability: Amplitude offset frequency, 0 to 10
+  gfrqrand@global:k init 0.5      // LFO variability: Frequency offset, 0 to 5
+  gfrqrandF@global:k init 10      // LFO variability: Frequency offset frequency, 0 to 10
+  gFundRndA@global:k init 0.02    // Fundamental randomization: Random amplitude, 0 to 2
+  gFundRndF@global:k init 0       // Fundamental randomization: Random frequency, 1e-05 to 30
+  gris@global:k init 0.004        // Grain envelope: Rise, 0.001 to 0.05
+  gdur@global:k init 0.017        // Grain envelope: Duration, 0.017 to 1
+  gdec@global:k init 0.00541      // Grain envelope: Decay, 0.001 to 0.05
+  grndfund@global:k init 0        // Random fundamental, 0 to 0.1
+  gVlLFOAmp@global:k init 0       // Vowel LFO: Depth, 0 to 1
+  gVlLFOFrq@global:k init 1       // Vowel LFO: Rate, 0 to 20
+  gVlRndAmp@global:k init 0       // Vowel randomization: Random amount, 0 to 1
+  gVlRndFrq@global:k init 1       // Vowel randomization: Random frequency, 0 to 50
+  HPF:k init 0                    // EQ: Highpass, 0 to 1
   gHPF@global:k = tablei:k(HPF, gExp20_20000, 1)
 
-  kcf:k init 0.23                 // EQ_Cutoff, 0 to 1
+  kcf:k init 0.23                 // EQ: Cutoff, 0 to 1
   gkcf@global:k = tablei:k(kcf, gExp100_8000, 1)
 
-  ggain@global:k init 1.5         // EQ_Gain, 0 to 15
-  gkq@global:k init 2.101         // EQ_Res, 0.707 to 10
-  LPF:k init 0.98                 // EQ_LPF, 0 to 1
+  ggain@global:k init 1.5         // EQ: Gain, 0 to 15
+  gkq@global:k init 2.101         // EQ: Resonance, 0.707 to 10
+  LPF:k init 0.98                 // EQ: Lowpass, 0 to 1
   gLPF@global:k = tablei:k(LPF, gExp20_20000, 1)
 
-  gEQlev@global:k init 0.96       // EQ_Level, 0 to 3
-  gChoRate@global:k init 0.181    // Cho_Rate, 0.001 to 2
-  gChoDep@global:k init 0.48      // Cho_Depth, 0 to 1
-  grvbmix@global:k init 0.49      // REV_Mix, 0 to 1
-  grvbtim@global:k init 0.49      // REV_Size, 0 to 1
-  ghfdiff@global:k init 0.11      // REV_HFDiff, 0 to 1
-  gDlyMix@global:k init 0.48      // DEL_Mix, 0 to 1
-  gDlyTim@global:k init 0.94053   // DEL_Time, 0.001 to 2
-  gDlyFB@global:k init 0.2565     // DEL_FB, 0 to 0.95
-  gDlyModDep@global:k init 0.02   // DEL_ModDep, 0 to 1
-  gDlyModFrq@global:k init 0.1    // DEL_ModFrq, 0 to 10
+  gEQlev@global:k init 0.96       // EQ: Level, 0 to 3
+  gChoRate@global:k init 0.181    // Chorus: Rate, 0.001 to 2
+  gChoDep@global:k init 0.48      // Chorus: Depth, 0 to 1
+  grvbmix@global:k init 0.49      // Reverb: Mix, 0 to 1
+  grvbtim@global:k init 0.49      // Reverb: Size, 0 to 1
+  ghfdiff@global:k init 0.11      // Reverb: High frequency diffusion, 0 to 1
+  gDlyMix@global:k init 0.48      // Delay: Mix, 0 to 1
+  gDlyTim@global:k init 0.94053   // Delay: Time, 0.001 to 2
+  gDlyFB@global:k init 0.2565     // Delay: Feedback, 0 to 0.95
+  gDlyModDep@global:k init 0.02   // Delay: Modulation depth, 0 to 1
+  gDlyModFrq@global:k init 0.1    // Delay: Modulation frequency, 0 to 10
 
-  fund2:k init 0.88214286         // X_Fund, 0 to 1
+  fund2:k init 0.88214286         // X fundamental, 0 to 1
   gfund2@global:k = tablei:k(fund2, gExp10_2000, 1)
 
-  gndx2@global:k init 0.882       // Y_Vowel, 0 to 1
+  gndx2@global:k init 0.882       // Y vowel, 0 to 1
   endif
 endin
 

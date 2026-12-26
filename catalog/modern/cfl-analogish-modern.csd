@@ -17,33 +17,33 @@ Tab1@global:i = ftgen(1, 0, 16384, 10, 1)
 // ; Analogish
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
-gatt@global:k init 0.03    // Attack, 0.001 to 6
-gdec@global:k init 1       // Decay, 0 to 1
-gsus@global:k init 1       // Sustain, 0 to 1
-grel@global:k init 0.5     // Release, 0.001 to 6
-gfqtime@global:k init 0    // fqtime
-gfqend@global:k init 0     // fqend
-glfotype@global:k init 1   // LFO Shape, 0 to 5
+gatt@global:k init 0.03    // Envelope: Attack, 0.001 to 6
+gdec@global:k init 1       // Envelope: Decay, 0 to 1
+gsus@global:k init 1       // Envelope: Sustain, 0 to 1
+grel@global:k init 0.5     // Envelope: Release, 0.001 to 6
+gfqtime@global:k init 0    // Frequency time
+gfqend@global:k init 0     // End frequency
+glfotype@global:k init 1   // LFO: Shape, 0 to 5
 gleak@global:k init 0.881  // Leak, 0.001 to 1.001
 gnyx@global:k init 0.5     // Saturation, 0 to 1
-gwave@global:k init 1      // Recall Wave Shape, 1 to 3
-gkpw@global:k init 0.5     // PW, 0.01 to 0.99
+gwave@global:k init 1      // Recall wave shape, 1 to 3
+gkpw@global:k init 0.5     // Pulse width, 0.01 to 0.99
 gspread@global:k init 0.5  // Spread, 0 to 1
 gdetune@global:k init 0    // Detune, -0.5 to 0.5
-glfoamp@global:k init 0    // Lfo Amp, 0 to 50
-glforate@global:k init 4.7 // Lfo Rate, 0 to 20
+glfoamp@global:k init 0    // LFO: Amplitude, 0 to 50
+glforate@global:k init 4.7 // LFO: Rate, 0 to 20
 gkq@global:k init 0        // Resonance, 0 to 1
 gcenttmp@global:k init 0   // Cents, -100 to 100
 gsemi@global:k init 0      // Semitones, -12 to 12
-gvoices@global:k init 12   // Num Of Voices, 1 to 24
-gdelfo@global:k init 0.5   // Lfo Onset Delay, 0 to 30
-gfco@global:k init 20000   // Filter Cutoff Freq, 20 to 20000
-gfiltatt@global:k init 1   // Filter Attack, 0.001 to 6
-gfiltdec@global:k init 1   // Filter Decay, 0 to 1
-gfiltsus@global:k init 1   // Filter Sustain, 0 to 1
-gfiltrel@global:k init 0.5 // Filter Release, 0.001 to 6
-gfqstart@global:k init 0   // fqstart
-gfiltadsrbypass@global:k init 0 // Filtadsrbypass, 0 to 1
+gvoices@global:k init 12   // Number of voices, 1 to 24
+gdelfo@global:k init 0.5   // LFO: Onset delay, 0 to 30
+gfco@global:k init 20000   // Filter: Cutoff frequency, 20 to 20000
+gfiltatt@global:k init 1   // Filter: Attack, 0.001 to 6
+gfiltdec@global:k init 1   // Filter: Decay, 0 to 1
+gfiltsus@global:k init 1   // Filter: Sustain, 0 to 1
+gfiltrel@global:k init 0.5 // Filter: Release, 0.001 to 6
+gfqstart@global:k init 0   // Start frequency
+gfiltadsrbypass@global:k init 0 // Filter: ADSR bypass, 0 to 1
 
 // Original effective GUI defaults in native channel units.
 

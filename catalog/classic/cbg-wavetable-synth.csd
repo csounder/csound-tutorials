@@ -1958,14 +1958,14 @@ kptr      limit     kptr+((ftlen(isspline)/(i(kporttime)*kr))*kspd), 0, ftlen(is
 
           instr     UpdateTableNumbers                          ; SET VALUES FOR INSTRUMENT PRESETS ACCORDING TO BUTTON BANK CHOICE
 kporttime linseg    0, 0.001, 0.1
-gkmonopoly init      1                                          ; monopoly
-gkLegTim  init      0.002                                       ; LegTim, 0.001 to 2
-gkModRte  init      4.25                                        ; ModRte, 0 to 16
-gkshift   =         0                                           ; shift, -36 to 36
+gkmonopoly init      1                                          ; Polyphony: On
+gkLegTim  init      0.002                                       ; Polyphony: Legato time, 0.001 to 2
+gkModRte  init      4.25                                        ; Modulation: Rate, 0 to 16
+gkshift   =         0                                           ; Output: Shift, -36 to 36
 gkshift   portk     gkshift, kporttime
-gkNoiseAmp init      0.01                                       ; NoiseAmp, 0 to 5
-gkEQ_Lo   init      2000                                        ; EQ_Lo, 500 to 10000
-gkEQ_Hi   init      200                                         ; EQ_Hi, 20 to 5000
+gkNoiseAmp init      0.01                                       ; Quality: Noise, 0 to 5
+gkEQ_Lo   init      2000                                        ; Quality: EQ low, 500 to 10000
+gkEQ_Hi   init      200                                         ; Quality: EQ high, 20 to 5000
 
 gkPBend   init      0                                           ; PBend, -1 to 1
 kMOUSE_DOWN_LEFT chnget    "MOUSE_DOWN_LEFT"
@@ -1976,12 +1976,12 @@ kOff      init      0
 gkBendRange chnget    "BendRange"
 gkBend    portk     (gkPBend)*gkBendRange, kporttime
 
-gkpan     init      0.5                                         ; pan, 0 to 1
-gklevel   init      1                                           ; level, 0 to 2
-gkRvbMix  init      1                                           ; RvbMix, 0 to 1
-gkRvbSize init      0.4                                         ; RvbSize, 0.3 to 1
+gkpan     init      0.5                                         ; Output: Pan, 0 to 1
+gklevel   init      1                                           ; Output: Level, 0 to 2
+gkRvbMix  init      1                                           ; Reverb: Mix, 0 to 1
+gkRvbSize init      0.4                                         ; Reverb: Size, 0.3 to 1
 
-kInstr    init      1                                           ; Instr, 1 to 18: Clarinet | Bass Clarinet | C.bass Clarinet | Oboe | Bassoon | C.bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Horn P | Horn F | B.Trb.Harmon Mute | B.Trb.Cup Mute | B.Trb.Open
+kInstr    init      1                                           ; Instrument, 1 to 18: Clarinet | Bass Clarinet | C.bass Clarinet | Oboe | Bassoon | C.bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Horn P | Horn F | B.Trb.Harmon Mute | B.Trb.Cup Mute | B.Trb.Open
 ktrig     changed   kInstr
           if ktrig==1 then
           reinit    UPDATE
@@ -2048,7 +2048,7 @@ gitabs4morf init      gitabs4morfUnmuted
 
           instr     2                                           ; triggered via MIDI
 gkNoteTrig init      1                                          ; at the beginning of a new note set note trigger flag to '1'
-ijitter   =         0.4                                         ; jitter, 0 to 1
+ijitter   =         0.4                                         ; Output: Jitter, 0 to 1
 inum      =         p4                                          ; read in midi note number
 inum      =         inum+ijitter*0.2                            ; random fixed pitch offset
 givel     veloc     0, 1                                        ; read in midi note velocity
@@ -2087,15 +2087,15 @@ knum      =         p4                                          ; pitch equal to
           endif
 ivel      init      givel
 
-kvibdep   init      0.15                                        ; vibdep, 0 to 1
-ktremdep  init      0.4                                         ; tremdep, 0 to 1
-ktonedep  init      2                                           ; tonedep, 0 to 4
+kvibdep   init      0.15                                        ; Modulation: Vibrato, 0 to 1
+ktremdep  init      0.4                                         ; Modulation: Tremolo, 0 to 1
+ktonedep  init      2                                           ; Modulation: Tone, 0 to 4
 kporttime linseg    0, 0.001, 0.02                              ; CREATE A FUNCTION THAT RISES RAPIDLY FROM ZERO TO A FIXED VALUE THAT WILL BE USED FOR PORTAMENTO TIME
-kjitter   init      0.4                                         ; jitter, 0 to 1
-iNAttAmp  =         0.5                                         ; NAttAmp, 0 to 4
-iNAttTim  =         0.05                                        ; NAttTim, 0.001 to 0.5
-idrop     =         0.05                                        ; drop, 0 to 0.5
-iModDly   =         1                                           ; ModDly, 0.01 to 3
+kjitter   init      0.4                                         ; Output: Jitter 2, 0 to 1
+iNAttAmp  =         0.5                                         ; Attack: Amplitude, 0 to 4
+iNAttTim  =         0.05                                        ; Attack: Time, 0.001 to 0.5
+idrop     =         0.05                                        ; Quality: Drop, 0 to 0.5
+iModDly   =         1                                           ; Modulation: Delay, 0.01 to 3
 
 ; AMPLITUDE MODULATION (TREMOLO), VIBRATO AND TONE MODULATION
           if gkNoteTrig==1&&gkmonopoly==1 then                  ; if a new note is beginning and if we are in monophonic mode...
@@ -2103,7 +2103,7 @@ iModDly   =         1                                           ; ModDly, 0.01 t
           endif
 RESTART_ENVELOPE:
 iphs      random    0, 1                                        ; RANDOM INITIAL PHASE FOR EACH NOTE
-kmoddep   =         0.4                                         ; moddep, 0 to 1
+kmoddep   =         0.4                                         ; Modulation: Modulation, 0 to 1
 kmodenv   expseg    0.01, iModDly, 1, 1, 1                      ; MODULATION ENVELOPE. MODULATION WILL RISE FROM NEAR ZERO TO ITS REQUIRED VALUE OVER THE DURATION OF 'irisetime' FOR EACH NEW NOTE
           rireturn
 kmodenv   portk     kmodenv, 0.05                               ; smooth changes in modulation envelope. This is needed if the envelope is restarted in monophonic mode
@@ -2146,7 +2146,7 @@ kftndx    tablei    ktabndx, giwavemap                          ; ftndx REMAPPED
           endif
 
 iatt      table     ivel, giattscl, 1                           ; READ A VALUE MAPPED FROM KEY VELOCITY TO ATTACK TIME. (SEE TABLE giattscl)
-ibuild    =         0.001                                       ; build, 0.001 to 0.5
+ibuild    =         0.001                                       ; Attack: Build, 0.001 to 0.5
 iatt      limit     iatt, ibuild, 10
 aenv      linsegr   0, iatt, 1, 0.05, 0                         ; AMPLITUDE ENVELOPE
 kenv      linsegr   0, iatt, 1, 0.05, 0                         ; K-RATE VERSION OF THE ABOVE
@@ -2168,7 +2168,7 @@ aAmpNoise butlp     aAmpNoise, gkEQ_Lo
 aAmpNoise buthp     aAmpNoise, gkEQ_Hi
 
 asig      poscil    (aenv*ktrem*kAmpJit*0.1)*(1+aAmpNoise), acps, imorphtab ; CREATE THE AUDIO OSCILLATOR FROM THE MORPHED FUNCTION TABLE (IF MULTI-TABLE MODE IS SELECTED)
-kbright   =         1                                           ; bright, 0 to 1
+kbright   =         1                                           ; Output: Tone, 0 to 1
 kbright   portk     kbright, kporttime                          ; SMOOTH MOVEMENTS OF THE BRIGHTNESS CONTROL
 afreq     interp    cpsoct((kenv*4*kbright)+8+ktonemod)
 asig      butlpsr   asig, afreq                                 ; LOWPASS FILTER THE SOUND (CALL UDO)

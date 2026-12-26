@@ -25,7 +25,7 @@ instr 1
   if Gate > 0.5 then            // if kGate is larger than 0.5
   Vol = ampdb(kdB)              // open gate
   else
-  Vol = 0                       // otherwise close gate
+  Vol = 0                       // Otherwise close gate
   endif
   Vol = port(Vol, 0.02)         // smooth volume curve to avoid clicks
   aOut:a = Sig * Vol

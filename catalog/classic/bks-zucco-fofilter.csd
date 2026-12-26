@@ -18,7 +18,7 @@ nchnls    =         2
 
 kcps      =         110           ; frequenza
 knh       =         80            ; numero di armoniche
-klh       =         1             ; armonica piË bassa
+klh       =         1             ; Armonica piË bassa
 kmul      randomi   0, 1, 10      ; incrementa l'ampiezza delle parziali
 
 kvib      lfo       2, 5

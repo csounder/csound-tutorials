@@ -24,7 +24,7 @@ gkpitch   tablei    kpitch, giExp1, 1
 gkcrossfade init      0.322                            ; Crossfade
 gkstart   init      0.268                              ; StartPos
 gkamp     init      0.5                                ; Amplitude
-gkmode    init      1                                  ; LoopMode
+gkmode    init      1                                  ; Loop mode
           endif
           endin
 

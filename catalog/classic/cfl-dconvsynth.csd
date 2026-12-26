@@ -28,26 +28,26 @@ kpolyphony init      8     ; Polyphony, 1 to 18
           turnoff
           endif
 
-kgain_    init      -12    ; Amp Gain, -96 to 0
+kgain_    init      -12    ; Amplitude gain, -96 to 0
 kgain     =         kgain_
 kgain     =         ampdbfs(kgain)
 iampvel   =         1*p5/127
-iatk      =         0.05   ; Amp Attack, 0.002 to 8
-idcy      =         0.002  ; Amp Decay, 0.002 to 8
-isus      =         1      ; Amp Sustain, 0 to 1
-irel      =         0.5    ; Amp Release, 0.008 to 8
+iatk      =         0.05   ; Amplitude attack, 0.002 to 8
+idcy      =         0.002  ; Amplitude decay, 0.002 to 8
+isus      =         1      ; Amplitude sustain, 0 to 1
+irel      =         0.5    ; Amplitude release, 0.008 to 8
 aampenv   madsr     iatk, idcy, isus, irel
 kamp      =         kgain * iampvel * .06
 
 ifrq      =         cpsmidinn(p4)
 kpchbnd   init      0
 
-ipbrng    =         2      ; Pitchbend Range, 0 to 12
+ipbrng    =         2      ; Pitchbend range, 0 to 12
 kfrq      =         ifrq * powoftwo(kpchbnd * ipbrng / 12)
 
-istereo   =         0      ; toggle 3, 0 to 1
-iLPFswitch =         0     ; toggle, 0 to 1
-kbandwidth init      10    ; BPF Bandwidth, 1 to 20000
+istereo   =         0      ; Toggle 3, 0 to 1
+iLPFswitch =         0     ; Toggle, 0 to 1
+kbandwidth init      10    ; Bandpass bandwidth, 1 to 20000
 
           if istereo == 0 then
 asig      rand      kamp

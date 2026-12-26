@@ -16,13 +16,13 @@ nchnls    =         2
 ; DISPLAY FLTK VALUES   WIDTH | HEIGHT | X  | Y
 
 ; KNOBS       MIN | MAX | EXP|  TYPE |  DISP    | WIDTH | X | Y
-gkIniLev  init      0                                           ; Ini.Lev., 0 to 1
-gkAttTim  init      0.3                                         ; Att.Tim., 0.001 to 8
-gkAttLev  init      1                                           ; Att.Lev., 0 to 1
-gkDecTim  init      0.3                                         ; Dec.Tim., 0.001 to 8
-gkSusLev  init      0.5                                         ; Sus.Lev., 0 to 1
-gkRelTim  init      2                                           ; Rel.Tim., 0.001 to 8
-gkRelLev  init      0                                           ; Rel.Lev., 0 to 1
+gkIniLev  init      0                                           ; Ini level, 0 to 1
+gkAttTim  init      0.3                                         ; Attack time, 0.001 to 8
+gkAttLev  init      1                                           ; Attack level, 0 to 1
+gkDecTim  init      0.3                                         ; Decay time, 0.001 to 8
+gkSusLev  init      0.5                                         ; Sustain level, 0 to 1
+gkRelTim  init      2                                           ; Release time, 0.001 to 8
+gkRelLev  init      0                                           ; Release level, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 ; BUTTON BANKS    TYPE | NUMX | NUMY | WIDTH | HEIGHT | X   | Y  | OPCODE | INS | STARTTIM | DUR
 gkEnvType init      0

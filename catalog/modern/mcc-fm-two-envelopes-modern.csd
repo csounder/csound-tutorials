@@ -28,26 +28,26 @@ gFLTK_MIDI@global:k init 0
 // value display boxes     width | height | x |  y
 
 // sliders                    min  |   max | exp | type |   disp     | width | height | x | y
-gbasefreq@global:k init 325                     // Base Frequency, 20 to 20000
-gindex@global:k init 5                          // Modulation Index 1, 0 to 20
-gindex2@global:k init 0.702                     // Modulation Index 2, 0 to 20
-gCarAmp@global:k init 0.61                      // Carrier Amplitude, 0 to 30000
+gbasefreq@global:k init 325                     // Base frequency, 20 to 20000
+gindex@global:k init 5                          // Modulator: Modulation index 1, 0 to 20
+gindex2@global:k init 0.702                     // Modulator: Modulation index 2, 0 to 20
+gCarAmp@global:k init 0.61                      // Carrier: Amplitude, 0 to 30000
 // knobs        min  | max | exp | type |  disp    | width | x  | y
-gndxatt@global:k init 0.002                     // Attack, .001 to 8
-gndxdec@global:k init 3                         // Decay, 0 to 15
-gndxslev@global:k init 0                        // Sustain, 0 to 1
-gndxrel@global:k init 0.5                       // Release, 0 to 15
-gndxdel@global:k init 0                         // Delay, 0 to 8
-gndxatt2@global:k init 0.002                    // Attack, .001 to 8
-gndxdec2@global:k init 3                        // Decay, 0 to 15
-gndxslev2@global:k init 0                       // Sustain, 0 to 1
-gndxrel2@global:k init 0.5                      // Release, 0 to 15
-gndxdel2@global:k init 0                        // Delay, 0 to 8
-gampatt@global:k init 0.002                     // Attack, .001 to 8
-gampdec@global:k init 7                         // Decay, 0 to 15
-gampslev@global:k init 0                        // Sustain, 0 to 1
-gamprel@global:k init 0.5                       // Release, 0 to 15
-gampdel@global:k init 0                         // Delay, 0 to 8
+gndxatt@global:k init 0.002                     // Envelope: Attack, .001 to 8
+gndxdec@global:k init 3                         // Envelope: Decay, 0 to 15
+gndxslev@global:k init 0                        // Envelope: Sustain, 0 to 1
+gndxrel@global:k init 0.5                       // Envelope: Release, 0 to 15
+gndxdel@global:k init 0                         // Delay: Delay, 0 to 8
+gndxatt2@global:k init 0.002                    // Envelope 2: Attack, .001 to 8
+gndxdec2@global:k init 3                        // Envelope 2: Decay, 0 to 15
+gndxslev2@global:k init 0                       // Envelope 2: Sustain, 0 to 1
+gndxrel2@global:k init 0.5                      // Envelope 2: Release, 0 to 15
+gndxdel2@global:k init 0                        // Delay: Delay 2, 0 to 8
+gampatt@global:k init 0.002                     // Envelope 3: Attack, .001 to 8
+gampdec@global:k init 7                         // Envelope 3: Decay, 0 to 15
+gampslev@global:k init 0                        // Envelope 3: Sustain, 0 to 1
+gamprel@global:k init 0.5                       // Envelope 3: Release, 0 to 15
+gampdel@global:k init 0                         // Delay: Delay 3, 0 to 8
 // value boxes         min | max | step | type | width | height | x  | y
 gCarRatio@global:k init 1                       // , .125 to 8
 gModRatio@global:k init 1.377                   // , .125 to 8

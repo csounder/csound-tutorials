@@ -115,36 +115,36 @@ k2        chnget    SStr2
           instr     1
 kPortTime linseg    0, 0.01, 0.001
 gkloop    chnget    "loop"
-gkPlayStop init      0                                          ; PlayStop
+gkPlayStop init      0                                          ; Play/stop
 
-gkPhsMode init      2                                           ; PhsMode, 1 to 2: Manual | Speed
+gkPhsMode init      2                                           ; Ptr mode, 1 to 2: Manual | Speed
 
-gklevel   =         0.7                                         ; level, 0 to 3
+gklevel   =         0.7                                         ; Control level, 0 to 3
 gklevel   port      gklevel, 0.05
-gkdur     init      0.15                                        ; dur, 0.01 to 5
-gkpch     =         1                                           ; pch, -2 to 2
+gkdur     init      0.15                                        ; Size, 0.01 to 5
+gkpch     =         1                                           ; Transpose, -2 to 2
 gkpch     portk     gkpch, kPortTime
-gkLPF     init      0                                           ; LPF
+gkLPF     init      0                                           ; Lowpass
 
-gkwfn     init      1                                           ; wfn, 1 to 8: Hanning | Perc. 1 | Perc. 2 | Perc. 3 | Gate | Rev Perc. 1 | Rev.Perc 2 | Rev.Perc 3
+gkwfn     init      1                                           ; Window, 1 to 8: Hanning | Perc. 1 | Perc. 2 | Perc. 3 | Gate | Rev Perc. 1 | Rev.Perc 2 | Rev.Perc 3
 
-gkspd     init      1                                           ; spd, -2 to 2
-gkfreeze  init      0                                           ; freeze
-gkrange   init      1                                           ; range, 0.01 to 1
-gkshape   init      1                                           ; shape, 1 to 2: phasor | tri.
-gkfmd     init      0                                           ; fmd, 0 to 0.3
-gkpmd     init      0                                           ; pmd, 0 to 1
-gkDensRnd init      0                                           ; DensRnd, 0 to 2
-gkSizeRnd init      0                                           ; SizeRnd, 0 to 8
-gkDensLFODep init      0                                        ; DensLFODep, -4 to 4
-gkAmpLFODep init      0                                         ; AmpLFODep, -1 to 1
-gkSizeLFODep init      0                                        ; SizeLFODep, -2 to 2
-gkLFORte  init      0.1                                         ; LFORte, 0.01 to 8
-gkDualOnOff init      0                                         ; DualOnOff
+gkspd     init      1                                           ; Speed, -2 to 2
+gkfreeze  init      0                                           ; Freeze
+gkrange   init      1                                           ; Range, 0.01 to 1
+gkshape   init      1                                           ; Shape, 1 to 2: phasor | tri.
+gkfmd     init      0                                           ; Randomize: Transposition modulation, 0 to 0.3
+gkpmd     init      0                                           ; Randomize: Ptr modulation, 0 to 1
+gkDensRnd init      0                                           ; Randomize: Density modulation, 0 to 2
+gkSizeRnd init      0                                           ; Randomize: Size modulation, 0 to 8
+gkDensLFODep init      0                                        ; LFO: Density, -4 to 4
+gkAmpLFODep init      0                                         ; LFO: Amplitude, -1 to 1
+gkSizeLFODep init      0                                        ; LFO: Size, -2 to 2
+gkLFORte  init      0.1                                         ; LFO: Rate, 0.01 to 8
+gkDualOnOff init      0                                         ; Voice 2: On
 gkDensRatio ParallelWidgets "DensRatio", "DensRatioN"
 gkPtrDiff ParallelWidgets "PtrDiff", "PtrDiffN"
 gkTransDiff ParallelWidgets "TransDiff", "TransDiffN"
-gkDelay   =         0                                           ; Delay, 0 to 1
+gkDelay   =         0                                           ; Voice 2: Delay, 0 to 1
 gkDelay   port      gkDelay, 0.1
 
           if changed(gkPhsMode)==1 then
@@ -183,8 +183,8 @@ gkphs     limit     kMOUSE_X, 0, 1
 gkdens    limit     ((kMOUSE_Y^3) * 499) + 1, 1, 500
           schedkwhen kStartScrub, 0, 0, 2, 0, -1
           else
-gkphs     init      0                                           ; phs, 0 to 1
-gkdens    init      20                                          ; dens, 0.2 to 500
+gkphs     init      0                                           ; Manual, 0 to 1
+gkdens    init      20                                          ; Density, 0.2 to 500
           endif
 
           endin
@@ -211,8 +211,8 @@ Sname     FileNameFromPath gSfilepath                           ; Call UDO to ex
           if giReady = 1 then                                   ; i.e. if a file has been loaded
 
 ; ENVELOPE
-iAttTim   =         0                                           ; AttTim, 0 to 5
-iRelTim   =         0.05                                        ; RelTim, 0.01 to 5
+iAttTim   =         0                                           ; Envelope: Attack, 0 to 5
+iRelTim   =         0.05                                        ; Envelope: Release, 0.01 to 5
           if iAttTim>0 then                                     ; is amplitude envelope attack time is greater than zero...
 aenv      cossegr   0, iAttTim, 1, iRelTim, 0                   ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else
@@ -287,13 +287,13 @@ a2        butlp     a2, (sr/2) * a(kcf)
 icps      =         cpsmidinn(p4)                               ; read in midi note data as cycles per second
 iamp      =         1*p5/127                                    ; read in midi velocity (as a value within the range 0 - 1)
 kBend     init      0
-iAttTim   =         0                                           ; AttTim, 0 to 5
-iRelTim   =         0.05                                        ; RelTim, 0.01 to 5
+iAttTim   =         0                                           ; Envelope: Attack, 0 to 5
+iRelTim   =         0.05                                        ; Envelope: Release, 0.01 to 5
 iMidiRef  =         60                                          ; MidiRef, 0 to 127
 
           if giReady = 1 then                                   ; i.e. if a file has been loaded
-iAttTim   =         0                                           ; AttTim, 0 to 5
-iRelTim   =         0.05                                        ; RelTim, 0.01 to 5
+iAttTim   =         0                                           ; Envelope: Attack, 0 to 5
+iRelTim   =         0.05                                        ; Envelope: Release, 0.01 to 5
           if iAttTim>0 then                                     ; is amplitude envelope attack time is greater than zero...
 aenv      cossegr   0, iAttTim, 1, iRelTim, 0                   ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else

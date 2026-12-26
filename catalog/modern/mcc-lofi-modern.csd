@@ -35,9 +35,9 @@ loop:
   loop_le icount, 1, 23, loop           // row loop
   loop_le count0, 1, 12, loop0          // column loop
 
-  bits:k init 6                         // bits, 1 to 16
-  kfold:k = 6                           // fold, 1 to 1024
-  level:k init 1                        // level, 0 to 1
+  bits:k init 6                         // Bits, 1 to 16
+  kfold:k = 6                           // Foldover, 1 to 1024
+  level:k init 1                        // Level, 0 to 1
   a1:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   a2:a = a1
   porttime:k = linseg:k(0, 0.001, 0.01)

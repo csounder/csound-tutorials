@@ -16,11 +16,11 @@ Tab1@global:i = ftgen(1, 0, 4096, 10, 1)
 
 // Esempio Cap.10.2_wgpluck.csd
 
-gk1@global:k init 0.5         // kpick, .1 to 2
+gk1@global:k init 0.5         // Kpick, .1 to 2
 
-gk2@global:k init 1           // iplk(point-plucked), 0.1 to 1
+gk2@global:k init 1           // Iplk(point-plucked), 0.1 to 1
 
-gk3@global:k init 10          // damping, 1 to 100
+gk3@global:k init 10          // Damping, 1 to 100
 
 gk4@global:k init 1000        // Filter, 1 to 10000
 // settings init

@@ -33,11 +33,11 @@ Sname     strsub    Ssrc, icnt+1, -1    // Create a new string of just the file 
           endop
 
           instr     1
-gkmode    init      1                   // mode, 1 to 3: Forward | Backward | Fwd./Bwd.
-kLoopStart init      0                  // LoopStart, 0 to 1
-kLoopEnd  init      1                   // LoopEnd, 0 to 1
-kbeg      init      0                   // beg
-klen      init      0                   // len
+gkmode    init      1                   // Looping mode, 1 to 3: Forward | Backward | Fwd./Bwd.
+kLoopStart init      0                  // Start, 0 to 1
+kLoopEnd  init      1                   // End, 0 to 1
+kbeg      init      0                   // Beginning
+klen      init      0                   // Length
 kTrigSlid changed   kLoopStart, kLoopEnd
 kTrigCAD  changed   kbeg, klen
           if kTrigSlid==1 then
@@ -49,13 +49,13 @@ gkLoopEnd =         (kbeg+klen)/gkTabLen
           endif
 
 gkLoopEnd limit     gkLoopEnd, gkLoopStart+0.01, 1 // limit loop end to prevent crashes
-gkcrossfade init      0.01              // crossfade, 0 to 1
-gkinskip  init      0                   // inskip, 0 to 1
-gkPlayStop init      0                  // PlayStop
-gktranspose init      0                 // transpose, -24 to 24
-gkspeed   init      1                   // speed, 0 to 4
-gkPchBndRng init      2                 // PchBnd, 0 to 24
-gklevel   init      1                   // level, 0 to 3
+gkcrossfade init      0.01              // Fade, 0 to 1
+gkinskip  init      0                   // Start in the file, 0 to 1
+gkPlayStop init      0                  // Play/stop
+gktranspose init      0                 // Transpose, -24 to 24
+gkspeed   init      1                   // Speed, 0 to 4
+gkPchBndRng init      2                 // Pitch bend, 0 to 24
+gklevel   init      1                   // Level, 0 to 3
 
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath        // if a new file is loaded generate a trigger
@@ -101,8 +101,8 @@ ktrig     changed   gkmode
           endif
 RESTART:
           if giReady = 1 then           // i.e. if a file has been loaded
-iAttTim   =         0                   // AttTim, 0 to 5
-iRelTim   =         0.05                // RelTim, 0.01 to 5
+iAttTim   =         0                   // Attack time, 0 to 5
+iRelTim   =         0.05                // Release time, 0.01 to 5
           if iAttTim>0 then             // is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0 // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else
@@ -134,13 +134,13 @@ a2        flooper2  klevel, kspeed, gkLoopStart*giFileLen, gkLoopEnd*giFileLen, 
           instr     3                   // sample triggered by midi note
 icps      =         cpsmidinn(p4)       // read in midi note data as cycles per second
 iamp      =         1*p5/127            // read in midi velocity (as a value within the range 0 - 1)
-kPchBnd   =         0                   // read in pitch bend
+kPchBnd   =         0                   // Read in pitch bend
 kPchBnd   *=        gkPchBndRng
 iMidiRef  =         60                  // MidiRef, 0 to 127
 
           if giReady = 1 then           // i.e. if a file has been loaded
-iAttTim   =         0                   // AttTim, 0 to 5
-iRelTim   =         0.05                // RelTim, 0.01 to 5
+iAttTim   =         0                   // Attack time, 0 to 5
+iRelTim   =         0.05                // Release time, 0.01 to 5
           if iAttTim>0 then             // is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0 // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else

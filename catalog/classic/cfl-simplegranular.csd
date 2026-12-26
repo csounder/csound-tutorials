@@ -18,9 +18,9 @@ nchnls    =         2
 ; ; And influenced by the examples of Ãyvind Brandtsegg
 ; ;    Adapted for CsoundForLive by Colman O'Reilly
 ; ;    www.csoundforlive.com
-gkgrs1    init      100                   ; Grain Size, 1 to 100
-gkgrr1    init      200                   ; Grain Rate, 0 to 200
-gkspeed1  init      1                     ; Speed1, -5 to 5
+gkgrs1    init      100                   ; Grain size, 1 to 100
+gkgrr1    init      200                   ; Grain rate, 0 to 200
+gkspeed1  init      1                     ; Speed 1, -5 to 5
 
           turnon    1
 gksamplepos init      0
@@ -47,7 +47,7 @@ giWin9    ftgen     9, 0, 4096, 20, 9, 1
 ktrig     metro     100
           if (ktrig == 1) then
 
-kchange   init      0                     ; change
+kchange   init      0                     ; Change
 
           endif
 

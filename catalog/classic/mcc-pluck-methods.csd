@@ -21,12 +21,12 @@ gkOnOff   init      0                       ; Pluck!
 ; SLIDERS                   MIN |  MAX  | EXP | TYPE |   DISP    | WIDTH | HEIGHT | X  | Y
 gkamp     init      0.2                     ; Amplitude, 0 to 1
 gkcps     init      400                     ; Frequency, 1 to 20000
-gkantcps  init      400                     ; Frequency (Buffer) (i-rate), 1 to 20000
-gkparm1   init      0                       ; Smoothing Parameter 1, 0 to 1
-gkparm2   init      0                       ; Smoothing Parameter 2, 0 to 1
+gkantcps  init      400                     ; Frequency buffer, 1 to 20000
+gkparm1   init      0                       ; Smoothing parameter 1, 0 to 1
+gkparm2   init      0                       ; Smoothing parameter 2, 0 to 1
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkmeth    init      1                       ; Decay Type (i-rate), 1 to 6
-gkfn      init      0                       ; Initial Buffer, 0 to 1
+gkmeth    init      1                       ; Decay type, 1 to 6
+gkfn      init      0                       ; Initial buffer, 0 to 1
 ; TEXT BOXES                    TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; SET INITIAL VALUES OF FLTK VALUATORS

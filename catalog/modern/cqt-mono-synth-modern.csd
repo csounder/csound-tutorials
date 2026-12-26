@@ -42,8 +42,8 @@ instr ToneGenerator
   vel = gVel * 0.76 + 0.2
   endif
 
-  att:k init 1         // att, 1 to 80
-  rel:k init 47.06     // rel, 1 to 50
+  att:k init 1         // Attack, 1 to 80
+  rel:k init 47.06     // Release, 1 to 50
   // amplitude control
   ampraw:k init 0
   if kon != 0 then
@@ -55,7 +55,7 @@ instr ToneGenerator
   endif
   amp:k = tonek(ampraw, envramp)
 
-  kpitchglide:k init 16.68 // pitchglide, 1 to 50
+  kpitchglide:k init 16.68 // Glide, 1 to 50
   ipitchglide:i = 4    // higher numbers cause faster glide
   kpitch:k = tonek(gPitch, kpitchglide)
 

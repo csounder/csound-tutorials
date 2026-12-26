@@ -22,14 +22,14 @@ gibarlett ftgen     300, 0, 8192, -20, 3  ; Bartlett (Triangle)
 
           instr     1
 
-gkfn1     init      14                    ; func1, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
-gkfn2     init      5                     ; func2, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
+gkfn1     init      14                    ; Func 1, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
+gkfn2     init      5                     ; Func 2, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
 ; grain
 kcps      =         p5*.5                 ; grain freq
-kfmd      init      200                   ; random, 1 to 2000
-kgdur     init      .02                   ; size, 0.005 to 0.2
-iovrlp    =         1                     ; density, 1 to 10
-kfreq     init      0                     ; freq, 0 to 30
+kfmd      init      200                   ; Random, 1 to 2000
+kgdur     init      .02                   ; Size, 0.005 to 0.2
+iovrlp    =         1                     ; Density, 1 to 10
+kfreq     init      0                     ; Frequency, 0 to 30
 
 iwfn1     =         200                   ; inviluppo a1
 iwfn2     =         300                   ; inviluppo a2
@@ -61,7 +61,7 @@ aright    clip      (a2+afl2)*.1, 2, .8
           endin
 
           instr     3
-klevel    init      0                     ; reverb, 0 to 1
+klevel    init      0                     ; Reverb, 0 to 1
 al, ar    reverbsc  gasig1*.5, gasig2*.5, .85, 16000, sr, 0
 kpan1     randomi   0, 1, 4
 kpan2     randomi   0, 1, 8

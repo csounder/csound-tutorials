@@ -57,18 +57,18 @@ instr 1
   PortTime:k = linseg:k(0, 0.001, 0.1)
 
   // read in widgets
-  InputGain:k init 0.95                 // InputGain, 0 to 1
-  RvbTime:k init 7                      // RvbTime, 0.1 to 18
-  Interval:k = 12                       // Interval, -24 to 24
-  DelTime:k = 0.5                       // DelTime, 0.05 to 5
-  PitchMix:k init 1                     // PitchMix, 0 to 1
-  Damping:k init 18000                  // Damping, 200 to 18000
-  DryWet:k init 0.5                     // DryWet, 0 to 1
-  PreDelay:k init 0.01                  // PreDelay, 0.01 to 1
-  Smear:k init 1                        // Smear, 0.01 to 3
-  ModRate:k init 1                      // ModRate, 0.1 to 6
-  ModDep:k init 1                       // ModDep, 0 to 10
-  Size:k = 1                            // Size, 0.1 to 10
+  InputGain:k init 0.95                 // Mix: Input gain, 0 to 1
+  RvbTime:k init 7                      // Reverb: Time, 0.1 to 18
+  Interval:k = 12                       // Pitch shift: Interval, -24 to 24
+  DelTime:k = 0.5                       // Pitch shift: Delay time, 0.05 to 5
+  PitchMix:k init 1                     // Mix: Pitch mix, 0 to 1
+  Damping:k init 18000                  // Reverb: Damping, 200 to 18000
+  DryWet:k init 0.5                     // Mix: Dry/wet, 0 to 1
+  PreDelay:k init 0.01                  // Reverb: Pre delay, 0.01 to 1
+  Smear:k init 1                        // Reverb: Smear, 0.01 to 3
+  ModRate:k init 1                      // Reverb: Modulation rate, 0.1 to 6
+  ModDep:k init 1                       // Reverb: Modulation depth, 0 to 10
+  Size:k = 1                            // Reverb: Size, 0.1 to 10
 
   // smooth changes in selected variables
   Interval = portk(Interval, PortTime)

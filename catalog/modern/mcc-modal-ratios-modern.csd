@@ -26,16 +26,16 @@ gChoOnOff@global:k init 1                                 // Chorus On/Off
 // value display boxes     width | height |  x  |  y
 
 // sliders                   min  | max | exp | type | disp      | width | height | x | y
-gatt@global:k init 0.002                                  // Attack Time, 0.001 to 50
-gdec@global:k init 12                                     // Decay Time, 0.1 to 20
+gatt@global:k init 0.002                                  // Attack time, 0.001 to 50
+gdec@global:k init 12                                     // Decay time, 0.1 to 20
 gdamping@global:k init 5.4                                // Damping, 0.1 to 100
 gbrite@global:k init -10                                  // Brightness, -20 to 20
 gvelocity@global:k init 0.1                               // Velocity to Brightness, 0 to 1
-gampvar@global:k init 0.5                                 // Timbral Variation, 0 to 1
+gampvar@global:k init 0.5                                 // Timbral variation, 0 to 1
 gspeed@global:k init 0.5                                  // Speed, 0.1 to 2
 gwidth@global:k init 1                                    // Width, 1 to 0
 gchomix@global:k init 1                                   // Mix, 0 to 1
-gGlobGain@global:k init 0.3                               // Global Amplitude, 0 to 1
+gGlobGain@global:k init 0.3                               // Global amplitude, 0 to 1
 
 // set initial values
 

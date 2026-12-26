@@ -24,29 +24,29 @@ idamp     ftgentmp  0, 0, 64, 7, 0, 64, 0
 
 iBase     =         cpsmidinn(p4)
 iAmp      =         (p5/127*0dbfs)
-iVexp     =         1    ; vexp, 0 to 2
-iPbrange  =         2    ; pbend, 0 to 12
-kVib      init      0    ; vib, 0 to 1
-kFvib     init      5    ; fvib, 0.1 to 20
-kTrem     init      0    ; trem, 0 to 5
-kFtrem    init      5    ; ftrem, 0.1 to 20
-iDim      =         8    ; dim, 2 to 8
+iVexp     =         1    ; Velocity exp, 0 to 2
+iPbrange  =         2    ; P bend range, 0 to 12
+kVib      init      0    ; Vibrato, 0 to 1
+kFvib     init      5    ; Frequency vibrato, 0.1 to 20
+kTrem     init      0    ; Tremolo, 0 to 5
+kFtrem    init      5    ; Frequency tremolo, 0.1 to 20
+iDim      =         8    ; Dimension, 2 to 8
 iSeq1     =         4    ; seq1
-iSeq2     =         3    ; seq2, 1 to 3: all | 0 | odd
-iFexp     =         1    ; fexp, 0 to 3
-iXmode    =         0    ; xmode, 0 to 1: off | on
-iXarat    =         0    ; xarat, -0.99 to 0.99
-iArat     =         1    ; arat, 0.001 to 999
-ifdamp    =         0    ; pdecay, 0 to 1
-iAtt      =         0.02 ; att, 0.01 to 1
-iDec      =         0.5  ; dec, 0 to 1
-iXdec     =         0    ; xdec, 0 to 1
-iSus      =         0.1  ; sus, 0 to 1
-iRel      =         0.1  ; rel, 0 to 5
-iRelv     =         1    ; relv, 0 to 1
-iXlow     =         0    ; xlow, 0 to 48
-iXhigh    =         0    ; xhigh, 0 to 48
-iFcent    =         1000 ; fcent, 10 to 20000
+iSeq2     =         3    ; Seq 2, 1 to 3: all | 0 | odd
+iFexp     =         1    ; Exponent, 0 to 3
+iXmode    =         0    ; X mode, 0 to 1: off | on
+iXarat    =         0    ; Xarat, -0.99 to 0.99
+iArat     =         1    ; Arat, 0.001 to 999
+ifdamp    =         0    ; P damp, 0 to 1
+iAtt      =         0.02 ; Envelope: Attack, 0.01 to 1
+iDec      =         0.5  ; Envelope: Decay, 0 to 1
+iXdec     =         0    ; X decay, 0 to 1
+iSus      =         0.1  ; Envelope: Sustain, 0 to 1
+iRel      =         0.1  ; Envelope: Release, 0 to 5
+iRelv     =         1    ; Relv, 0 to 1
+iXlow     =         0    ; Low, 0 to 48
+iXhigh    =         0    ; High, 0 to 48
+iFcent    =         1000 ; Center, 10 to 20000
 
 ; print iBase
 
@@ -146,14 +146,14 @@ gaDry     =         gaDry + asig*kEnv
 
           instr     2
 
-kMvib     init      0    ; mvib
-kMtrem    init      0    ; mtrem
-kFcouple  init      0    ; mfcouple
-kFvib     init      5    ; fvib, 0.1 to 20
-kFtrem    init      5    ; ftrem, 0.1 to 20
-kXarat    init      0    ; xarat, -0.99 to 0.99
-kCCarat   init      0    ; carat
-kArat     init      1    ; arat, 0.001 to 999
+kMvib     init      0    ; Modulator: Modulation vibrato
+kMtrem    init      0    ; Modulator: Modulation tremolo
+kFcouple  init      0    ; Mfcouple
+kFvib     init      5    ; Frequency vibrato, 0.1 to 20
+kFtrem    init      5    ; Frequency tremolo, 0.1 to 20
+kXarat    init      0    ; Xarat 2, -0.99 to 0.99
+kCCarat   init      0    ; Carat
+kArat     init      1    ; Arat 2, 0.001 to 999
 
           if (kMvib!=0) then
 kVibm     init      0    ; controller 1, 0 to 1
@@ -197,9 +197,9 @@ kCxarat   changed   kXarat
 
           instr     10
 
-kRoom     init      0.9  ; room, 0 to 1
-kDamp     init      0.35 ; damp, 0 to 1
-kWet      init      0.5  ; wet, 0 to 1
+kRoom     init      0.9  ; Room size, 0 to 1
+kDamp     init      0.35 ; Damping, 0 to 1
+kWet      init      0.5  ; Dry/wet, 0 to 1
 
 aLrev, aRrev freeverb  gaDry, gaDry, kRoom, kDamp, sr, 0
 kDry      =         1 - kWet

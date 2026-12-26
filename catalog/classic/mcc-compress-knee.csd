@@ -33,25 +33,25 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
 ktrig     metro     10
           if (ktrig == 1) then
 gkInGain  init      0.5                 ; Live_Gain, 0 to 1
-gkDetGain init      0                   ; Detect_Gain, 0 to 1
-gkthresh  init      0                   ; Gate_Threshold, 0 to 120
-gkloknee  init      48                  ; Low_Knee, 0 to 100
-gkhiknee  init      60                  ; High_Knee, 0 to 100
+gkDetGain init      0                   ; Detect: Signal gain, 0 to 1
+gkthresh  init      0                   ; Noise gate threshold, 0 to 120
+gkloknee  init      48                  ; Low knee break point, 0 to 100
+gkhiknee  init      60                  ; High knee break point, 0 to 100
 kratio    init      0.552               ; Ratio, 0 to 1
 gkratio   tablei    kratio, giExp100, 1
 
-katt      init      0.222               ; Attack, 0 to 1
+katt      init      0.222               ; Attack time, 0 to 1
 gkatt     tablei    katt, giExp1, 1
 
-krel      init      0.666               ; Release, 0 to 1
+krel      init      0.666               ; Release time, 0 to 1
 gkrel     tablei    krel, giExp1, 1
 
-gklook    init      0.1                 ; Look_Ahead, 0 to 1
-kgain     init      0.964               ; Gain, 0 to 1
+gklook    init      0.1                 ; Look ahead time, 0 to 1
+kgain     init      0.964               ; Make up gain, 0 to 1
 gkgain    tablei    kgain, giExp2, 1
 
-gkinput   init      1                   ; Input, 0 to 1: Live Input | Audio File
-gkdetect  init      1                   ; Detect, 0 to 1: Live Input | Audio File
+gkinput   init      1                   ; Input: Input, 0 to 1: Live Input | Audio File
+gkdetect  init      1                   ; Detect: Detect, 0 to 1: Live Input | Audio File
           endif
           endin
 

@@ -23,9 +23,9 @@ nchnls    =         2
 
 aRotorOut, aStatorOut, aBrushOut init      0
 
-kBrushAmp init      0.46                     ; brushAmp, 0 to 1
-kRotorAmp init      0.64                     ; rotorAmp, 0 to 1
-kTopRPM   =         820                      ; topRPM, 0 to 5000
+kBrushAmp init      0.46                     ; Brush, 0 to 1
+kRotorAmp init      0.64                     ; Rotor, 0 to 1
+kTopRPM   =         820                      ; Top RPM, 0 to 5000
 kTopRPM   portk     kTopRPM, .1              ; smoothes RPM slider movement
 
 ; creates a logarithmic curve for the attack

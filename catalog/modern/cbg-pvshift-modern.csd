@@ -38,14 +38,14 @@ instr 1
   // ainR    =        ainL
   // ainL,ainR    diskin2    "SynthPad.wav",1,0,1
 
-  coarse:k init 0                            // coarse, -4000 to 4000
-  fine:k init 1                              // fine, -1 to 1
+  coarse:k init 0                            // Coarse, -4000 to 4000
+  fine:k init 1                              // Multiplier, -1 to 1
   porttime:k = linseg:k(0, 0.001, 0.2)
   shift:k = lineto(coarse * fine, porttime)  // ultimate freq. shift is sum of coarse and fine controls
-  lowest:k init 20                           // lowest, 20 to 20000
-  kFB:k init 0                               // FB, 0 to 1
-  mix:k init 1                               // mix, 0 to 1
-  lev:k init 0.5                             // lev, 0 to 1
+  lowest:k init 20                           // Lowest, 20 to 20000
+  kFB:k init 0                               // Feedback, 0 to 1
+  mix:k init 1                               // Mix, 0 to 1
+  lev:k init 0.5                             // Level, 0 to 1
 
   // set FFT attributes
   kFFT:k init 4                              // FFT, 1 to 7: 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192

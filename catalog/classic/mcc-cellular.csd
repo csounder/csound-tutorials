@@ -25,10 +25,10 @@ kgate     samphold  ktrig, ktrig + kdlytrig
           endop
 
           instr     1
-kgenerate init      0                              ; generate
-kreinit   init      0                              ; reinit
-kAutoGenerate init      1                          ; AutoGenerate
-kCRate    init      0.2                            ; rate, 0 to 8
+kgenerate init      0                              ; Trigger change: Manual
+kreinit   init      0                              ; Resend initial state
+kAutoGenerate init      1                          ; Trigger change: Auto
+kCRate    init      0.2                            ; Trigger change: Rate, 0 to 8
 
 ktrig     trigger   kgenerate, 0.5, 0              ; generate a 'bang' if manual trigger button (Trigger) is pressed
 kReinitTrig trigger   kreinit, 0.5, 0              ; generate a 'bang' if reinitialise cell group trigger button (Restart) is pressed
@@ -38,11 +38,11 @@ kAutoTrig metro     kCRate                         ; metronome
 ktrig     +=        kAutoTrig                      ; add metronome triggers to manual triggers
           endif
 
-kRuleLen  init      8                              ; RuleLen, 1 to 27
+kRuleLen  init      8                              ; Rule: Length, 1 to 27
 
-kradius   init      1                              ; radius, 1 to 2
+kradius   init      1                              ; Rule: Radius, 1 to 2
 
-kelements init      32                             ; elements, 1 to 64
+kelements init      32                             ; Output states elements, 1 to 64
 
 kiter     init      0                              ; number of iterations we are away from the initial state
 
@@ -62,7 +62,7 @@ kIChange  changed   kRuleLen, kradius, kelements   ;
           reinit    UPDATE                         ; begin a reinitialisation pass from the label
           endif
           if kReinitTrig==1||kIChange==1 then      ; if 'Restart' button has been pressed
-kiter     =         0                              ; reset iterations counter
+kiter     =         0                              ; Reset iterations counter
           chnset    kiter, "iter"                  ; send zero value to GUI counter
           endif
 
@@ -76,7 +76,7 @@ kiter     +=        1                              ; ...increment iterations cou
           endif
 
 ; SONIFICATION
-ksonify   init      1                              ; sonify
+ksonify   init      1                              ; Sonification: On
           if ksonify==1 then
           if kReinitTrig==1 then
           reinit    NEW_RANDOM_ROW
@@ -85,7 +85,7 @@ NEW_RANDOM_ROW:
 girnd     ftgen     999, 0, 128, 21, 1             ; set random distribution (32 uniform random values in the range 0-1)
 
           rireturn
-ksync     init      2                              ; sync, 1 to 2: Free | Sync.
+ksync     init      2                              ; Sonification: Sync, 1 to 2: Free | Sync.
 
           if changed(ksync)==1 then
           if ksync==1 then
@@ -102,18 +102,18 @@ ksync     init      2                              ; sync, 1 to 2: Free | Sync.
           reinit    RESET_METRO
           endif
 RESET_METRO:
-iSyncRepeats =         4                           ; SyncRepeats, 1 to 16
+iSyncRepeats =         4                           ; Sonification: Repeats, 1 to 16
 kNTrig    metro     kCRate*iSyncRepeats*kelements  ; mstronome synced to cell metronome
           rireturn
           else                                     ; free metronome
-kNRate    init      8                              ; NRate, 1 to 72
+kNRate    init      8                              ; Sonification: Rate, 1 to 72
 kNTrig    metro     kNRate                         ; metronome to trigger notes
           endif
-kstep     init      0                              ; initial step
+kstep     init      0                              ; Initial step
           if kNTrig==1 then                        ; if metronome trigger is received
 kact      table     kstep, giOutTable              ; read cell state 1=alive 0=dead
           if kact==1 then                          ; if 'alive'
-kNoteDur  init      0.1                            ; NoteDur, 0.01 to 0.5
+kNoteDur  init      0.1                            ; Sonification: Duration, 0.01 to 0.5
           event     "i", 2, 0, kNoteDur, kstep     ; play a note
           endif
 kstep     wrap      kstep+1, 0, kelements          ; increment step counter
@@ -123,9 +123,9 @@ kstep     wrap      kstep+1, 0, kelements          ; increment step counter
 
           instr     2                              ; sonification
 iRndAmp   random    0.5, 1                         ; random amplitude (to make sonification a little less mechanical)
-iAmp      =         0.3                            ; NoteAmp, 0 to 1
-iNC       =         100                            ; NoteCentre, 0 to 127
-iNR       =         64                             ; NoteRange, 0 to 72
+iAmp      =         0.3                            ; Sonification: Amplitude, 0 to 1
+iNC       =         100                            ; Sonification: Note center, 0 to 127
+iNR       =         64                             ; Sonification: Note range, 0 to 72
 irnd      table     p4, girnd                      ; read fixed random value for this cell
 inote     limit     iNC + ((irnd-0.5)*iNR), 0, 127 ; note number (offset + random offset). Limited 0 - 127.
 p3        =         p3 * octave((52-inote)/24)     ; scale duration according to note number. (Higher notes shorter, lower notes longer)

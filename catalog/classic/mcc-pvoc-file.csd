@@ -19,7 +19,7 @@ Sfile_new strcpy    ""                                ; INIT TO EMPTY STRING
 
 ktrig     metro     10
           if (ktrig == 1) then
-gkporttime init      0.518                            ; Portamento_Amount, 0 to 1
+gkporttime init      0.518                            ; Portamento amount, 0 to 1
 kpch      init      0.646                             ; Pitch, 0 to 1
 gkpch     tablei    kpch, giExp2, 1
 
@@ -27,11 +27,11 @@ gkptr     init      0.5                               ; Pointer
 gkspeed   init      0.98                              ; Speed
 gkoutgain init      0.716                             ; Amplitude
 
-gkptrswitch init      1                               ; Pointer_Switch
-gkextractmode init      0                             ; Extract_Mode
-gkfreqlim init      0                                 ; Frequency_Limit, 0 to 20
-gkgatefn  init      1                                 ; Gating_Function
-gkspec    init      0                                 ; Spec_Env
+gkptrswitch init      1                               ; Pointer switch
+gkextractmode init      0                             ; Extract mode
+gkfreqlim init      0                                 ; Frequency limit, 0 to 20
+gkgatefn  init      1                                 ; Gating function
+gkspec    init      0                                 ; Spec envelope
 
 gSfile    =         "loop.pvx"                        ; _Browse
 Sfile_old strcpyk   Sfile_new

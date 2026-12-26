@@ -37,30 +37,30 @@ gTTable18@global:i = ftgen(0, 0, 64, -2, 12, 2, cpsmidinn(71), 71, 1, 16 / 15, 9
 
 instr 1
   porttime:k = linseg:k(0, 0.01, 0.03)                    // create a variable that will be used for portamento time
-  ginput@global:k init 0                                  // input
-  gLowCut@global:k init 0                                 // LowCut
-  gkfreq@global:k = 160                                   // freq, 8.2 to 12542
-  gnotnum@global:k init 51                                // notnum, 0 to 127
-  gBandpassMode@global:k init 1                           // BandpassMode, 1 to 3: Bandpass Off | Single Bandpass | Multiple Bandpass
-  gBalanceOnOff@global:k init 0                           // BalanceOnOff
+  ginput@global:k init 0                                  // Control: Keyboard input
+  gLowCut@global:k init 0                                 // Control: Low cut
+  gkfreq@global:k = 160                                   // Control: Frequency, 8.2 to 12542
+  gnotnum@global:k init 51                                // Control: Note number, 0 to 127
+  gBandpassMode@global:k init 1                           // Bandpass mode, 1 to 3: Bandpass Off | Single Bandpass | Multiple Bandpass
+  gBalanceOnOff@global:k init 0                           // Balance
   gBandwidth@global:k = 0.2                               // Bandwidth, 0.001 to 100
   gBandwidth = portk(gBandwidth, porttime)
-  gHarmRatio@global:k = 1                                 // HarmRatio, 1 to 48
+  gHarmRatio@global:k = 1                                 // Harmonic, 1 to 48
   gHarmRatio = port(gHarmRatio, 0.5)
-  gCutoffMode@global:k init 1                             // CutoffMode, 1 to 2: Fixed | Ratio
+  gCutoffMode@global:k init 1                             // Cutoff, 1 to 2: Fixed | Ratio
 
-  gcutoff@global:k init 8000                              // cutoff, 20 to 20000
-  gCutoffRatio@global:k init 8                            // CutoffRatio, 1 to 40
-  gfeedback@global:k init 0.8                             // feedback, -1 to 1
-  gmix@global:k = 1                                       // mix, 0 to 1
+  gcutoff@global:k init 8000                              // Hertz, 20 to 20000
+  gCutoffRatio@global:k init 8                            // Ratio, 1 to 40
+  gfeedback@global:k init 0.8                             // Feedback, -1 to 1
+  gmix@global:k = 1                                       // Waveguide: Mix, 0 to 1
   gmix = portk(gmix, porttime)
-  glevel@global:k = 0.7                                   // level, 0 to 5
+  glevel@global:k = 0.7                                   // Waveguide: Level, 0 to 5
   glevel = portk(glevel, porttime)
   gkfreq = portk(gkfreq, porttime)
   gafreq@global:a = interp(gkfreq)
-  gStWidth@global:k init 0                                // StWidth, -0.2 to 0.2
+  gStWidth@global:k init 0                                // Control: Width, -0.2 to 0.2
   gDetune@global:k init 0                                 // Detune
-  gDetuneAmt@global:k init -10                            // DetuneAmt, -50 to 50
+  gDetuneAmt@global:k init -10                            // Cents, -50 to 50
 
   if changed(ginput) == 1 || timeinstk() == 1 then
   chnset sprintfk("visible(%d)", 1 - ginput), "freqID"
@@ -92,7 +92,7 @@ instr 1
   endif
 
   // source sound
-  gsource@global:k init 1                                 // source, 1 to 6: Live | Gravel | Dust | Air | Click | Pluck
+  gsource@global:k init 1                                 // Control: Source, 1 to 6: Live | Gravel | Dust | Air | Click | Pluck
   if gsource == 1 then
   gsigL@global:a = diskin2:a("fox.wav", 1, 0, 1)          // the live input
   gsigR@global:a = gsigL

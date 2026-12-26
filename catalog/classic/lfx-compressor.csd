@@ -34,7 +34,7 @@ kLookKnob init      0.01                     ; Lookahead, 0 to 1
 kGainKnob init      0                        ; Out gain, -36 to 36
 kLowKneeKnob init      -36                   ; Low knee, -90 to 0
 kHighKneeKnob init      -36                  ; High knee, -90 to 0
-kAutogainKnob init      0                    ; Autogain, 0 to 1
+kAutogainKnob init      0                    ; Auto gain, 0 to 1
 kthresh   =         kThreshKnob
 kLowKnee  =         kLowKneeKnob
 kHighKnee =         kHighKneeKnob

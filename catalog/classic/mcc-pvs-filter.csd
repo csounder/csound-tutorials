@@ -22,16 +22,16 @@ gkOnOff   init      1                                 ; On/Off
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X |  Y  | OPCODE P1 P2  P3
-gkpartials init      8                                ; No. of Partials, 1 to 60
+gkpartials init      8                                ; No of partials, 1 to 60
 gkoffset  init      0                                 ; Offset, 0 to 59
 gkmode    init      1                                 ; Mode, 1 to 2
 ; SLIDERS                     MIN | MAX   | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X   | Y
 gkpow     init      1                                 ; Power, 0.01 to 2
 gkfreq    init      250                               ; Frequency, 20 to 10000
-gkmltfreq init      1                                 ; Mult Frequency, 0.1 to 2
-gkDrySigGain init      0                              ; Dry Signal, 0 to 1
-gkFiltSigGain init      0                             ; Filter Signal, 0 to 1
-gkResSigGain init      1                              ; Resultant Signal, 0 to 10
+gkmltfreq init      1                                 ; Mult frequency, 0.1 to 2
+gkDrySigGain init      0                              ; Mixer: Dry signal, 0 to 1
+gkFiltSigGain init      0                             ; Mixer: Filter signal, 0 to 1
+gkResSigGain init      1                              ; Mixer: Resultant signal, 0 to 10
 ; MODIFY VALUATOR LABEL SIZES
 
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE

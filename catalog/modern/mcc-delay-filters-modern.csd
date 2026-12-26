@@ -29,12 +29,12 @@ ginput@global:k init 0
 
 // sliders                    min |  max | exp | type |      disp    | width | height | x | y
 gdlt@global:k init 0.31                // Delay Time (sec), .001 to 5
-gmix@global:k init 0.5                 // Dry/Wet Mix, 0 to 1
-gfeedamt@global:k init 1.08            // Feedback Amount, 0 to 2
-gamp@global:k init 0.7                 // Output Amplitude Rescaling, 0 to 1
-gporttime@global:k init 0.3            // Portamento Time, 0 to 2
-gHPFcf@global:k init 2000              // High Pass Filter Cutoff, 20 to 20000
-gLPFcf@global:k init 7000              // Low Pass Filter Cutoff, 20 to 20000
+gmix@global:k init 0.5                 // Dry/wet mix, 0 to 1
+gfeedamt@global:k init 1.08            // Feedback amount, 0 to 2
+gamp@global:k init 0.7                 // Output amplitude rescaling, 0 to 1
+gporttime@global:k init 0.3            // Portamento time, 0 to 2
+gHPFcf@global:k init 2000              // High pass filter cutoff, 20 to 20000
+gLPFcf@global:k init 7000              // Low pass filter cutoff, 20 to 20000
 gingain@global:k init 0                // Live Input Gain, 0 to 1
 // set_initial_values  value | handle
 

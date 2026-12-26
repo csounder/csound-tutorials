@@ -17,18 +17,18 @@ nchnls    =         2
 
           instr     1
 kporttime linseg    0, 0.001, 0.05
-gkfreq1   =         160                        ; freq1, 20 to 8000
+gkfreq1   =         160                        ; Frequency 1, 20 to 8000
 gkfreq1   portk     gkfreq1, kporttime
 afreq1    interp    gkfreq1
-gkfreq2   =         160                        ; freq2, 20 to 8000
+gkfreq2   =         160                        ; Frequency 2, 20 to 8000
 gkfreq2   portk     gkfreq2, kporttime
 afreq2    interp    gkfreq2
-gkcutoff1 init      8000                       ; cutoff1, 20 to 20000
-gkcutoff2 init      8000                       ; cutoff2, 20 to 20000
-gkfeedback1 =         0.2                      ; feedback1, -0.999 to 0.999
-gkfeedback2 =         0.2                      ; feedback2, -0.999 to 0.999
-gkmix     init      0.7                        ; mix, 0 to 1
-gklevel   init      0.7                        ; level, 0 to 1
+gkcutoff1 init      8000                       ; Cutoff 1, 20 to 20000
+gkcutoff2 init      8000                       ; Cutoff 2, 20 to 20000
+gkfeedback1 =         0.2                      ; F back 1, -0.999 to 0.999
+gkfeedback2 =         0.2                      ; F back 2, -0.999 to 0.999
+gkmix     init      0.7                        ; Mix, 0 to 1
+gklevel   init      0.7                        ; Level, 0 to 1
 ; asigL, asigR    diskin2    "Seashore.wav",1,0,1            ;USE SOUND FILE FOR TESTING
 asigL     diskin2   "fox.wav", 1, 0, 1         ; the live input
 asigR     =         asigL
@@ -43,7 +43,7 @@ gkfeedback2 =         gkfeedback2
           endif
 
 aplk      init      0
-kpluck    init      0                          ; pluck
+kpluck    init      0                          ; Pluck
           if changed(kpluck)==1 then
 aplk      =         1
 asigL     +=        aplk

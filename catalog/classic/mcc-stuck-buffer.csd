@@ -23,20 +23,20 @@ aInL      diskin2   "fox.wav", 1, 0, 1         ; the live input
 aInR      =         aInL
 
 kporttime linseg    0, 0.01, 0.05              ; portamento time
-kthresh   =         0.4                        ; thresh, 0 to 1
-khold     init      0                          ; hold
+kthresh   =         0.4                        ; Threshold, 0 to 1
+khold     init      0                          ; Hold
 kthresh   +=        khold                      ; add hold value to threshold value
-kFreqMin  init      0.5                        ; FreqMin, 0.1 to 100
-kFreqMax  init      4                          ; FreqMax, 0.1 to 100
-kSizeMin  =         10                         ; SizeMin, 2 to 16
-kSizeMax  =         14                         ; SizeMax, 2 to 16
-kinteger  init      0                          ; integer
-kTransMin =         0                          ; TransMin, -7 to 7
-kTransMax =         0                          ; TransMax, -7 to 7
-kinterp   init      2                          ; interp, 1 to 3: No Interp. | Linear | Cubic
-kPanWidth init      0                          ; PanWidth, 0 to 1
-kmix      init      0.5                        ; mix, 0 to 1
-klevel    init      1                          ; level, 0 to 1
+kFreqMin  init      0.5                        ; Frequency minimum, 0.1 to 100
+kFreqMax  init      4                          ; Frequency maximum, 0.1 to 100
+kSizeMin  =         10                         ; Size minimum, 2 to 16
+kSizeMax  =         14                         ; Size maximum, 2 to 16
+kinteger  init      0                          ; Integerise
+kTransMin =         0                          ; Transposition minimum, -7 to 7
+kTransMax =         0                          ; Transposition maximum, -7 to 7
+kinterp   init      2                          ; Interpolation, 1 to 3: No Interp. | Linear | Cubic
+kPanWidth init      0                          ; Width, 0 to 1
+kmix      init      0.5                        ; Mix, 0 to 1
+klevel    init      1                          ; Level, 0 to 1
 
 kwet      limit     kmix*2, 0, 1
 kdry      limit     2-(kmix*2), 0, 1

@@ -35,7 +35,7 @@ blue:i = random:i(0, 255.999)              // ...
 
 // label      | width | height | x | y
 // switches                                            on | off | type | width | height | x  | y | opcode | ins | starttim | idur
-greset@global:k init 0                     // Reset Orbit
+greset@global:k init 0                     // Reset orbit
 // value display boxes   width | height | x |  y
 
 // value input boxes   min | max | step   | type | width | height | x  | y
@@ -47,20 +47,20 @@ gSonificationMode@global:k init 0
 // text boxes       type | font | size | width | height | x |  y
 
 // sliders         min  |   max | exp | type |  disp        | width | height | x | y
-gmass1@global:k init 0.1                   // Mass 1 (k-rate), 0.001 to 10
-gmass2@global:k init 0.7                   // Mass 2 (k-rate), 0.001 to 10
-gsep@global:k init 0.5                     // Separation (k-rate), 0.001 to 10
-gdelta@global:k init 0.2                   // Delta (i-rate), 0 to 1
-gkx@global:k init -0.5                     // Init. Coord. X (i-rate), -1 to 1
-gky@global:k init 0.3                      // Init. Coord. Y (i-rate), -1 to 1
-gkz@global:k init -0.1                     // Init. Coord. Z (i-rate), -1 to 1
-gkvx@global:k init -0.69                   // Init. Vector X (i-rate), -1 to 1
-gkvy@global:k init 0.5                     // Init. Vector Y (i-rate), -1 to 1
-gkvz@global:k init 0.22                    // Init. Vector Z (i-rate), -1 to 1
-gfric@global:k init 0                      // Friction (i-rate), 0 to 4
-gScalDisp@global:k init 5                  // Scale Display/Data Sonification, 1 to 100
-gamp@global:k init 0.1                     // Sonification Amplitude, 0 to 1
-gUpdateRate@global:k init 40               // Display Update Rate, 2 to 100
+gmass1@global:k init 0.1                   // Mass 1, 0.001 to 10
+gmass2@global:k init 0.7                   // Mass 2, 0.001 to 10
+gsep@global:k init 0.5                     // Separation, 0.001 to 10
+gdelta@global:k init 0.2                   // Delta, 0 to 1
+gkx@global:k init -0.5                     // Initial coord: X, -1 to 1
+gky@global:k init 0.3                      // Initial coord: Y, -1 to 1
+gkz@global:k init -0.1                     // Initial coord: Z, -1 to 1
+gkvx@global:k init -0.69                   // Initial vector: X, -1 to 1
+gkvy@global:k init 0.5                     // Initial vector: Y, -1 to 1
+gkvz@global:k init 0.22                    // Initial vector: Z, -1 to 1
+gfric@global:k init 0                      // Friction, 0 to 4
+gScalDisp@global:k init 5                  // Scale display/data sonification, 1 to 100
+gamp@global:k init 0.1                     // Sonification amplitude, 0 to 1
+gUpdateRate@global:k init 40               // Display update rate, 2 to 100
 
 // instructions and info panel
 

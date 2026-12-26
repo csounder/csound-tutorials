@@ -37,11 +37,11 @@ Sname     strsub    Ssrc, icnt+1, -1                ; Create a new string of jus
 
 gkloop    chnget    "loop"
 
-gkLoopStart init      0                             ; beg
-gkLoopLen init      0                               ; len
+gkLoopStart init      0                             ; Beginning
+gkLoopLen init      0                               ; Length
 
-gkLoopStart2 init      0                            ; LoopStart, 0 to 1
-gkLoopEnd2 init      1                              ; LoopEnd, 0 to 1
+gkLoopStart2 init      0                            ; Start, 0 to 1
+gkLoopEnd2 init      1                              ; End, 0 to 1
 gkPortamento init      0.01                         ; Portamento, 0 to 0.1
 
 gkMOUSE_DOWN_LEFT chnget    "MOUSE_DOWN_LEFT"
@@ -53,12 +53,12 @@ gkEditMode =         1                              ; Click-and-drag
 gkEditMode =         2                              ; sliders
           endif
 
-gkPlayStop init      0                              ; PlayStop
-gktranspose =         0                             ; transpose, -24 to 24
-gkspeed   init      1                               ; speed, 0 to 4
-gkPchBndRng init      2                             ; PchBnd, 0 to 24
-gklevel   init      1                               ; level, 0 to 3
-gkmode    init      1                               ; mode, 1 to 3: Forward | Backward | Fwd./Bwd.
+gkPlayStop init      0                              ; Play/stop
+gktranspose =         0                             ; Transpose, -24 to 24
+gkspeed   init      1                               ; Speed, 0 to 4
+gkPchBndRng init      2                             ; Pitch bend, 0 to 24
+gklevel   init      1                               ; Level, 0 to 3
+gkmode    init      1                               ; Mode, 1 to 3: Forward | Backward | Fwd./Bwd.
 
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath                    ; if a new file is loaded generate a trigger
@@ -125,8 +125,8 @@ Sname     FileNameFromPath gSfilepath               ; Call UDO to extract file n
 
           if giReady = 1 then                       ; i.e. if a file has been loaded
 
-iAttTim   =         0.01                            ; AttTim, 0 to 5
-iRelTim   =         0.05                            ; RelTim, 0.01 to 5
+iAttTim   =         0.01                            ; Attack time, 0 to 5
+iRelTim   =         0.05                            ; Release time, 0.01 to 5
           if iAttTim>0 then                         ; is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0       ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else
@@ -211,13 +211,13 @@ kporttime linseg    0, 0.001, 0.05                  ; portamento time function. 
 icps      =         cpsmidinn(p4)                   ; read in midi note data as cycles per second
 iamp      =         1*p5/127                        ; read in midi velocity (as a value within the range 0 - 1)
 iMidiRef  =         60                              ; MidiRef, 0 to 127
-kPchBnd   =         0                               ; read in pitch bend
+kPchBnd   =         0                               ; Read in pitch bend
 kPchBnd   *=        gkPchBndRng
 kPchBnd   portk     kPchBnd, kporttime
 
           if giReady = 1 then                       ; i.e. if a file has been loaded
-iAttTim   =         0.01                            ; AttTim, 0 to 5
-iRelTim   =         0.05                            ; RelTim, 0.01 to 5
+iAttTim   =         0.01                            ; Attack time, 0 to 5
+iRelTim   =         0.05                            ; Release time, 0.01 to 5
           if iAttTim>0 then                         ; is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0       ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else

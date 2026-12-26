@@ -14,17 +14,17 @@ nchnls    =         2
 ; Author: Iain McCurdy (2012)
 
           instr     1
-kthreshold init      0.1               ; threshold, 0 to 1
-kdly1     init      0.001              ; dly1, 0.0001 to 2
-kdly2     init      0.1                ; dly2, 0.0001 to 2
-kfback1   init      0.5                ; fback1, 0 to 1.2
-kfback2   init      0.9                ; fback2, 0 to 1.2
-kwidth    init      1                  ; width, 0 to 1
-kmix      init      0.5                ; mix, 0 to 1
-klevel    init      1                  ; level, 0 to 1
-kporttime init      0                  ; porttime, 0 to 5
-kcf       =         5000               ; cf, 50 to 10000
-kbw       =         4000               ; bw, 600 to 22050
+kthreshold init      0.1               ; Threshold, 0 to 1
+kdly1     init      0.001              ; Delay 1, 0.0001 to 2
+kdly2     init      0.1                ; Delay 2, 0.0001 to 2
+kfback1   init      0.5                ; Feedback 1, 0 to 1.2
+kfback2   init      0.9                ; Feedback 2, 0 to 1.2
+kwidth    init      1                  ; Width, 0 to 1
+kmix      init      0.5                ; Mix, 0 to 1
+klevel    init      1                  ; Level, 0 to 1
+kporttime init      0                  ; Portamento, 0 to 5
+kcf       =         5000               ; Cutoff, 50 to 10000
+kbw       =         4000               ; Bandwidth, 600 to 22050
 ainL      diskin2   "fox.wav", 1, 0, 1 ; the live input
 ainR      =         ainL
 

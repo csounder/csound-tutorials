@@ -38,20 +38,20 @@ gasendL, gasendR init      0                         ; REVERB SEND VARIABLE
           instr     1
 kPortTime linseg    0, 0.001, 0.05
 
-kamp      init      1                                ; amp, 0.001 to 10
+kamp      init      1                                ; Breath, 0.001 to 10
 gkamp     portk     kamp, kPortTime                  ; SMOOTH CHANGES
-gktens    init      0.75                             ; tens, 0 to 5
-gkoutamp  init      3                                ; outamp, 0.001 to 100
-gkTRndDep init      0.1                              ; TRndDep, 0 to 0.8
-gkTRndRte init      8                                ; TRndRte, 0.01 to 100
-gkPanDep  init      1                                ; PanDep, 0 to 1
+gktens    init      0.75                             ; Tension: Offset, 0 to 5
+gkoutamp  init      3                                ; Level, 0.001 to 100
+gkTRndDep init      0.1                              ; Tension: Modulation depth, 0 to 0.8
+gkTRndRte init      8                                ; Tension: Modulation rate, 0.01 to 100
+gkPanDep  init      1                                ; Spread, 0 to 1
 kStereo   init      1                                ; Stereo, 0 to 1
 gkStereo  portk     kStereo, kPortTime               ; SMOOTH CHANGES
-gkRvbMix  init      0.5                              ; RvbMix, 0 to 1
-gkRvbSize init      0.005                            ; RvbSize, 0 to 1
-gkRvbDamp init      1                                ; RvbDamp, 0 to 1
-gkMonoPoly init      1                               ; MonoPoly
-gkPortTime init      0.9                             ; PortTime, 0 to 5
+gkRvbMix  init      0.5                              ; Reverb: Mix, 0 to 1
+gkRvbSize init      0.005                            ; Reverb: Size, 0 to 1
+gkRvbDamp init      1                                ; Reverb: Damp, 0 to 1
+gkMonoPoly init      1                               ; Mono
+gkPortTime init      0.9                             ; Portamento time, 0 to 5
           endin
 
 givfn     ftgenonce 0, 0, 256, 10, 1                 ; VIBRATO WAVEFORM (A SINE WAVE) - (VIBRATO IS NOT USED)

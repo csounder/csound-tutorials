@@ -12,9 +12,9 @@ nchnls    =         2
 0dbfs     =         1
 
           instr     1
-kfreq     init      6                          ; freq, 1 to 10000
-kprob     init      .1                         ; prob, 0 to 1
-kbutton   init      0                          ; button
+kfreq     init      6                          ; Frequency, 1 to 10000
+kprob     init      .1                         ; Bit 7 inversion, 0 to 1
+kbutton   init      0                          ; Decimal
 
 ; Initialize shift register
 ; aval is 8bit integer(0-256)

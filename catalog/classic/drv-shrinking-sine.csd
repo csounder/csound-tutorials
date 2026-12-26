@@ -60,7 +60,7 @@ kfco      tonek     kfco, 5
 kfco      =         kfco * 5000
 ; VCO1 SECTION (IFS oscil, sine to noise)
 
-kcount    =         0            ; counter for iterations.
+kcount    =         0            ; Counter for iterations
 ; Keep inb small to reduce processing time!
 ; high inb add harmonic content (or noise, near the chaotic regime)
 inb       =         15

@@ -20,12 +20,12 @@ gOnOff@global:k init 1                           // On/Off
 // value display boxes   label  | width | height | x | y
 
 // counters        min | max | STEP1 | STEP2 | type | width | height |  x  |  y | opcode
-gscl@global:k init 1                             // Scaling Mode, 0 to 2
+gscl@global:k init 1                             // Scaling mode, 0 to 2
 gskip@global:k init 0                            // Initialisation 0-On 1-Off, 0 to 1
 // sliders                    min | max | exp | type |  disp | width | height | x   | y
-gkcf@global:k init 1500                          // Filter Cutoff, 20 to 20000
+gkcf@global:k init 1500                          // Filter cutoff, 20 to 20000
 gkbw@global:k init 200                           // Bandwidth, .1 to 10000
-gamp@global:k init 1                             // Output Amplitude Scaling, 0 to 1
+gamp@global:k init 1                             // Output amplitude scaling, 0 to 1
 // set initial values of fltk valuators
 // value | handle
 

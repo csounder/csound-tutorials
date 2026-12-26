@@ -22,12 +22,12 @@ gkOnOff   init      1                    ; On/Off
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkskip    init      0                    ; Initialisation 0-On 1-Off, 0 to 1
 ; SLIDERS                    MIN | MAX | EXP | TYPE | DISP | WIDTH | HEIGHT | X  | Y
-gkfco     init      1500                 ; Filter Cutoff, 20 to 20000
+gkfco     init      1500                 ; Filter cutoff, 20 to 20000
 gkres     init      0.7                  ; Resonance, 0 to 2
 gkdist    init      2                    ; Distortion, 0 to 2
 gkasym    init      .5                   ; Asymmetry, 0 to 1
-gkfrq     init      100                  ; Oscillator Frequency, 20 to 20000
-gkgain    init      0.5                  ; Amplitude Rescaling, 0 to 1
+gkfrq     init      100                  ; Oscillator frequency, 20 to 20000
+gkgain    init      0.5                  ; Amplitude rescaling, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 

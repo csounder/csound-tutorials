@@ -17,13 +17,13 @@ instr 1
   a1:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   a3:a, a4:a diskin2 "808loop.wav", 1, 0, 1 // the side chain: it is louder, the voice gets softer
   thresh:k = 0
-  LowKnee:k init 48                     // LowKnee, 0 to 120
-  HighKnee:k init 60                    // HighKnee, 0 to 120
-  att:k init 0.01                       // att, 0 to 1
-  rel:k init 0.05                       // rel, 0 to 1
-  ratio:k init 10                       // ratio, 1 to 300
-  kgain:k init 0                        // gain, -36 to 36
-  beat:k init 0.3                       // beat level, 0 to 1
+  LowKnee:k init 48                     // Low knee, 0 to 120
+  HighKnee:k init 60                    // High knee, 0 to 120
+  att:k init 0.01                       // Attack, 0 to 1
+  rel:k init 0.05                       // Release, 0 to 1
+  ratio:k init 10                       // Ratio, 1 to 300
+  kgain:k init 0                        // Gain, -36 to 36
+  beat:k init 0.3                       // Beat level, 0 to 1
   aC:a = compress(a1, a3, thresh, LowKnee, HighKnee, ratio, att, rel, 0.01)
   aC *= ampdbfs(kgain)                  // make-up gain
   outs aC + a3 * beat, aC + a3 * beat

@@ -23,30 +23,30 @@ endop
 
 instr 1
   // read in widgets
-  gval1@global:k init 0         // val1, 0 to 1
-  gval2@global:k init 1         // val2, 0 to 1
-  gval3@global:k init 0.2       // val3, 0 to 1
-  gval4@global:k init 0         // val4, 0 to 1
+  gval1@global:k init 0         // Set 1: Value, 0 to 1
+  gval2@global:k init 1         // Set 2: Value, 0 to 1
+  gval3@global:k init 0.2       // Set 3: Value, 0 to 1
+  gval4@global:k init 0         // Value 4, 0 to 1
 
-  gdur1@global:k init 80        // dur1, 1 to 4096
-  gdur2@global:k init 1000      // dur2, 1 to 4096
-  gdur3@global:k init 3016      // dur3, 1 to 4096
+  gdur1@global:k init 80        // Set 1: Duration, 1 to 4096
+  gdur2@global:k init 1000      // Set 2: Duration, 1 to 4096
+  gdur3@global:k init 3016      // Set 3: Duration, 1 to 4096
 
-  gshp1@global:k init 3         // shp1, -20 to 20
-  gshp2@global:k init -3        // shp2, -20 to 20
-  gshp3@global:k init 1.5       // shp3, -20 to 20
+  gshp1@global:k init 3         // Set 1: Shape, -20 to 20
+  gshp2@global:k init -3        // Set 2: Shape, -20 to 20
+  gshp3@global:k init 1.5       // Set 3: Shape, -20 to 20
 
   // if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
   trig:k = changed(gval1, gval2, gval3, gval4, gdur1, gdur2, gdur3, gshp1, gshp2, gshp3)
   schedkwhen trig, 0, 0, 2, 0, 0.01 // call instrument 2 to update tables and some widgets
 
-  speed:k init 0.5              // speed, 0.25 to 8
+  speed:k init 0.5              // Speed, 0.25 to 8
   aphs:a = phasor:a(speed)
   aamp:a = tablei:a(aphs, 1, 1)
   kphs:k = downsamp(aphs)
   // chnset kphs,"table"
-  kamp:k init 0.5               // lev, 0 to 1
-  freq:k init 300               // freq, 50 to 5000
+  kamp:k init 0.5               // Level, 0 to 1
+  freq:k init 300               // Frequency, 50 to 5000
   sig:a = vco2(kamp, freq)
   acf:a = cpsoct((aamp * 5) + 7)
   sig = butlpsr(sig, acf)

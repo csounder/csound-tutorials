@@ -23,9 +23,9 @@ gkActivateRMS init      0
 
           instr     1
 gkActivateRMS =         1
-kWobble   init      0   ; ychan0
+kWobble   init      0   ; Y 0
 
-kWobbleAmp init      0  ; xchan0
+kWobbleAmp init      0  ; X 0
 ; printk2 kWobbleAmp
 
 kwobbler  =         oscil3(kWobbleAmp, kWobble, 1) + 0.5

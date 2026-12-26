@@ -24,7 +24,7 @@ instr 1
 
   cps:k = p5                                 // frequenza
   knh:k = p6                                 // numero di armoniche
-  klh:k = 1                                  // armonica piï¿½ bassa
+  klh:k = 1                                  // Armonica piï¿½ bassa
   mul:k = linseg:k(0, p3 / 2, 1, p3 / 2, 0)  // incrementa l'ampiezza delle parziali
 
   vib:k = lfo:k(8, 2)

@@ -77,29 +77,29 @@ endop
 instr 1
   porttime:k = linseg:k(0, 0.001, 1)
   off:k = 0
-  mix:k init 0.5                                  // mix, 0 to 1
-  freq:k init -50                                 // freq, -4000 to 4000
-  mult:k init 0.1                                 // mult, -1 to 1
-  kport:k init 0.1                                // port, 0 to 30
+  mix:k init 0.5                                  // Mix, 0 to 1
+  freq:k init -50                                 // Frequency, -4000 to 4000
+  mult:k init 0.1                                 // Mult, -1 to 1
+  kport:k init 0.1                                // Portamento, 0 to 30
   fshift:k = portk(freq * mult, porttime * kport)
-  fback:k init 0.6                                // fback, 0 to 0.75
-  level:k init 1                                  // level, 0 to 1
-  polarity:k init 1                               // polarity, 1 to 3: Positive | Negative | Dual
+  fback:k init 0.6                                // Feedback, 0 to 0.75
+  level:k init 1                                  // Level, 0 to 1
+  polarity:k init 1                               // Polarity, 1 to 3: Positive | Negative | Dual
   StereoMode:k = CabbageRadio2("r1", "r2")        // call UDO
-  ZeroFreq:k init 0                               // Zerofreq
+  ZeroFreq:k init 0                               // Zero frequency
   trig:k = changed(ZeroFreq)
   if trig=1 then
   chnset off, "freq"
   endif
-  ModOnOff:k init 0                               // ModOnOff
-  LFOShape:k init 7                               // LFOShape, 1 to 7: Sine | Triangle | Square | Saw Up | Saw Down | Rand.S&H | Rand.Spline
-  LFORate:k init 1.5                              // LFORate, 0 to 30
-  LFOMin:k init -600                              // LFOMin, -2000 to 2000
-  LFOMax:k init 600                               // LFOMax, -2000 to 2000
-  PanSpread:k init 1                              // PanSpread, 0 to 1
-  SyncLFO:k init 0                                // SyncLFO
+  ModOnOff:k init 0                               // LFO modulate frequency
+  LFOShape:k init 7                               // Shape, 1 to 7: Sine | Triangle | Square | Saw Up | Saw Down | Rand.S&H | Rand.Spline
+  LFORate:k init 1.5                              // Rate, 0 to 30
+  LFOMin:k init -600                              // Minimum, -2000 to 2000
+  LFOMax:k init 600                               // Maximum, -2000 to 2000
+  PanSpread:k init 1                              // Pan modulation, 0 to 1
+  SyncLFO:k init 0                                // Sync LFO
 
-  input:k init 1                                  // input, 1 to 3: Live | Tone | Noise
+  input:k init 1                                  // Input, 1 to 3: Live | Tone | Noise
   if input=1 then
   a1:a = diskin2:a("fox.wav", 1, 0, 1)            // the live input
   a2:a = a1

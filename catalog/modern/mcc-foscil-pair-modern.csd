@@ -24,7 +24,7 @@ gOnOff@global:k init 1                         // On/Off(MIDI)
 
 // sliders                    min   |  max  | exp | type |  disp | width | height | x  |  y
 gamp@global:k init 0.2                         // Amplitude, 0 to 1
-gcps@global:k init 200                         // Base Frequency, 20 to 20000
+gcps@global:k init 200                         // Base frequency, 20 to 20000
 gndx@global:k init 5                           // Index, 0 to 20
 
 // value boxes         min | max | step | type | width | height | x  | y

@@ -20,10 +20,10 @@ gOnOff@global:k init 0       // Shake!
 
 // sliders                    min |  max  | exp | type |   disp     | width | height | x  | y
 gamp@global:k init 0.7       // Amplitude, 0 to 1
-gdettack@global:k init 0.01  // idettack (i-rate), .001 to 1
-gnum@global:k init 64        // Number (i-rate), .0001 to 100
-gdamp@global:k init 0.5      // Damping (i-rate), 0 to 1
-gmaxshake@global:k init 0    // Energy Feedback (i-rate), 0 to 1
+gdettack@global:k init 0.01  // Detected attack, .001 to 1
+gnum@global:k init 64        // Number, .0001 to 100
+gdamp@global:k init 0.5      // Damping, 0 to 1
+gmaxshake@global:k init 0    // Energy feedback, 0 to 1
 // set initial values of fltk valuators
 // value | handle
 

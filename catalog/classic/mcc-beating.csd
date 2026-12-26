@@ -20,7 +20,7 @@ gkOnOff   init      1                           ; On/Off
 
 ; SLIDERS       MIN   |   MAX | EXP | TYPE |    DISP   | WIDTH | HEIGHT | X | Y
 gkcps     init      440                         ; Base Frequency (hertz), 50 to 5000
-gkgain    init      0.5                         ; Global Gain, 0 to 1
+gkgain    init      0.5                         ; Global gain, 0 to 1
 ; KOUT, IHANDLE   FLROLLER  "LABEL",   MIN | MAX | STEP | EXP | TYPE | DISP | WIDTH | HEIGHT | X | Y
 gkdtn     init      3                           ; Detune (hertz), -100 to 100
 ; SET INITIAL VALUES FOR VALUATORS
@@ -74,8 +74,8 @@ ix        =         ix + iwidth
 ; SET INITIAL VALUES FOR VALUATORS
 
 ; SLIDERS        MIN | MAX | EXP | TYPE | DISP  | WIDTH | HEIGHT | X | Y
-gkTone1Amp init      1                          ; Tone 1 Amplitude, 0 to 1
-gkTone2Amp init      1                          ; Tone 2 Amplitude, 0 to 1
+gkTone1Amp init      1                          ; Tone 1 amplitude, 0 to 1
+gkTone2Amp init      1                          ; Tone 2 amplitude, 0 to 1
 
 ; BORDERS    ITYPE, IFONT, ISIZE, IWIDTH, IHEIGHT, IX, IY
 

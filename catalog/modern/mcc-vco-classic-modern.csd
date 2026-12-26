@@ -24,10 +24,10 @@ gFLTK_MIDI@global:k init 0
 // sliders             min | max | exp | type | disp | width | height | x | y
 gamp@global:k init 0.1                 // Amplitude, 0 to 1
 gcps@global:k init 100                 // Frequency (Hertz), 2 to 10000
-gleak@global:k init 0                  // Integrator Leak, 0 to 1
+gleak@global:k init 0                  // Integrator leak, 0 to 1
 gnyx@global:k init sr / 2              // Number of Harmonics, 20 to sr/2
 gkpw@global:k init 0.5                 // Pulse Width (CC#1), 0 to 1
-gphs@global:k init 0                   // Initial Phase, 0 to 1
+gphs@global:k init 0                   // Initial phase, 0 to 1
 // counters      min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gwave@global:k init 2                  // Waveform, 1 to 3
 // text boxes         type | font | size | width | height | x | y

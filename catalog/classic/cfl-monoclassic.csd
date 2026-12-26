@@ -11,64 +11,64 @@ ksmps     =         32
 nchnls    =         2
 0dbfs     =         1
 
-gkmod1freq_ init      5                   ; Mod1 Frequency, 0 to 400
+gkmod1freq_ init      5                   ; Modulator: Modulation 1 frequency, 0 to 400
 gkmod1freq init      5
-gkmod1wf  init      0                     ; Mod1 Waveform, 0 to 1
-gkmod1menu1 init      0                   ; Mod1 Menu1, 0 to 3
-gkmod1menu1atten_ init      0             ; Mod1 Menu1 Atten, 0 to 1
+gkmod1wf  init      0                     ; Modulator: Modulation 1 waveform, 0 to 1
+gkmod1menu1 init      0                   ; Modulator: Modulation 1 menu 1, 0 to 3
+gkmod1menu1atten_ init      0             ; Modulator: Modulation 1 menu 1 attenuation, 0 to 1
 gkmod1menu1atten init      0
-gkmod1menu2 init      0                   ; Mod1 Menu2, 0 to 2
-gkmod1menu2atten_ init      0             ; Mod1 Menu2 Atten, 0 to 1
+gkmod1menu2 init      0                   ; Modulator: Modulation 1 menu 2, 0 to 2
+gkmod1menu2atten_ init      0             ; Modulator: Modulation 1 menu 2 attenuation, 0 to 1
 gkmod1menu2atten init      0
-gkmod1menu3 init      0                   ; Mod1 Menu3, 0 to 4
-gkmod1menu3atten_ init      0             ; Mod1 Menu3 Atten, 0 to 1
+gkmod1menu3 init      0                   ; Modulator: Modulation 1 menu 3, 0 to 4
+gkmod1menu3atten_ init      0             ; Modulator: Modulation 1 menu 3 attenuation, 0 to 1
 gkmod1menu3atten init      0
-gkmod2freq_ init      0.4                 ; Mod2 Frequency, 0 to 400
+gkmod2freq_ init      0.4                 ; Modulator: Modulation 2 frequency, 0 to 400
 gkmod2freq init      0.4
-gkmod2wf  init      0                     ; Mod2 Waveform, 0 to 1
-gkmod2menu1 init      0                   ; Mod2 Menu1, 0 to 2
-gkmod2menu1atten_ init      0             ; Mod2 Menu1 Atten, 0 to 1
+gkmod2wf  init      0                     ; Modulator: Modulation 2 waveform, 0 to 1
+gkmod2menu1 init      0                   ; Modulator: Modulation 2 menu 1, 0 to 2
+gkmod2menu1atten_ init      0             ; Modulator: Modulation 2 menu 1 attenuation, 0 to 1
 gkmod2menu1atten init      0
-gkmod2menu2 init      0                   ; Mod2 Menu2, 0 to 2
-gkmod2menu2atten_ init      0             ; Mod2 Menu2 Atten, 0 to 1
+gkmod2menu2 init      0                   ; Modulator: Modulation 2 menu 2, 0 to 2
+gkmod2menu2atten_ init      0             ; Modulator: Modulation 2 menu 2 attenuation, 0 to 1
 gkmod2menu2atten init      0
-gkmod2menu3 init      0                   ; Mod2 Menu3, 0 to 4
-gkmod2menu3atten_ init      0             ; Mod2 Menu3 Atten, 0 to 1
+gkmod2menu3 init      0                   ; Modulator: Modulation 2 menu 3, 0 to 4
+gkmod2menu3atten_ init      0             ; Modulator: Modulation 2 menu 3 attenuation, 0 to 1
 gkmod2menu3atten init      0
 gkpbrng   init      0                     ; Pitchbend, 0 to 24
 gkcenttmp init      0                     ; Cents, -99 to 99
 gksemi    init      0                     ; Semitones, -7 to 7
-gkwvsl1   init      0                     ; Osc1 Waveform, 0 to 1
-gkcrs1    init      1                     ; Osc1 Coarse, 1 to 4
-gkpwm_    init      0.5                   ; Osc1 PWM, 0.05 to 0.95
+gkwvsl1   init      0                     ; Oscillator 1: Waveform, 0 to 1
+gkcrs1    init      1                     ; Oscillator 1: Coarse, 1 to 4
+gkpwm_    init      0.5                   ; Oscillator 1: PWM, 0.05 to 0.95
 gkpwm     init      0.5
-gkwvsl2   init      0                     ; Osc2 Waveform, 0 to 2
-gkcrs2    init      1                     ; Osc2 Coarse, 1 to 4
-gkfine_   init      0                     ; Osc2 Fine, -0.99 to 0.99
+gkwvsl2   init      0                     ; Oscillator 2: Waveform, 0 to 2
+gkcrs2    init      1                     ; Oscillator 2: Coarse, 1 to 4
+gkfine_   init      0                     ; Oscillator 2: Fine, -0.99 to 0.99
 gkfine    init      0
-gkosc1lvl_ init      0.75                 ; Osc1 Level, 0 to 1
+gkosc1lvl_ init      0.75                 ; Oscillator 1: Level, 0 to 1
 gkosc1lvl init      0.75
-gkosc2lv1_ init      0.75                 ; Osc2 Level, 0 to 1
+gkosc2lv1_ init      0.75                 ; Oscillator 2: Level, 0 to 1
 gkosc2lv1 init      0.75
-gknoiselvl_ init      0                   ; Noise Level, 0 to 1
+gknoiselvl_ init      0                   ; Noise level, 0 to 1
 gknoiselvl init      0
-gkatt     init      0.005                 ; Amp Attack, 0.001 to 5
-gkdec     init      0.001                 ; Amp Decay, 0.001 to 5
-gksus     init      1                     ; Amp Sustain, 0.001 to 1
-gkrel     init      0.2                   ; Amp Release, 0.001 to 5
-gkfatt    init      0.05                  ; Filter Attack, 0.001 to 5
-gkfdec    init      0.3                   ; Filter Decay, 0.001 to 5
-gkfsus    init      0.5                   ; Filter Sustain, 0.001 to 1
-gkfrel    init      0.2                   ; Filter Release, 0.001 to 5
-gkbp1cf_  init      500                   ; Filter1 Cutoff, 25 to 200
+gkatt     init      0.005                 ; Amplitude: Attack, 0.001 to 5
+gkdec     init      0.001                 ; Amplitude: Decay, 0.001 to 5
+gksus     init      1                     ; Amplitude: Sustain, 0.001 to 1
+gkrel     init      0.2                   ; Amplitude: Release, 0.001 to 5
+gkfatt    init      0.05                  ; Filter: Attack, 0.001 to 5
+gkfdec    init      0.3                   ; Filter: Decay, 0.001 to 5
+gkfsus    init      0.5                   ; Filter: Sustain, 0.001 to 1
+gkfrel    init      0.2                   ; Filter: Release, 0.001 to 5
+gkbp1cf_  init      500                   ; Filter: Filter 1 cutoff, 25 to 200
 gkbp1cf   init      500
-gkbp2cf_  init      1500                  ; Filter2 Cutoff, 400 to 1200
+gkbp2cf_  init      1500                  ; Filter: Filter 2 cutoff, 400 to 1200
 gkbp2cf   init      1500
-gkbp1res_ init      4                     ; Filter1 Resonance, 1 to 50
+gkbp1res_ init      4                     ; Filter: Filter 1 resonance, 1 to 50
 gkbp1res  init      4
-gkbp2res_ init      4                     ; Filter2 Resonance, 1 to 20
+gkbp2res_ init      4                     ; Filter: Filter 2 resonance, 1 to 20
 gkbp2res  init      4
-gkmcf_    init      1                     ; Master Filter Cutoff, 0.001 to 15
+gkmcf_    init      1                     ; Master filter cutoff, 0.001 to 15
 gkmcf     init      1
 
           turnon    10
@@ -176,7 +176,7 @@ gkbpreso2mod1 =         0
 gkmod2freq port      gkmod2freq_, .01
 
           if(gkmod2wf==0) then
-gkmod2wfsel =         1                   ; chooses triangle
+gkmod2wfsel =         1                   ; Chooses triangle
           elseif(gkmod2wf==1) then
 gkmod2wfsel =         2                   ; chooses square
           endif
@@ -270,7 +270,7 @@ gkosc2wfsel =         12                  ; chooses triangle
           elseif(gkwvsl2==1) then
 gkosc2wfsel =         2                   ; chooses pwm
           elseif(gkwvsl2==2) then
-gkosc2wfsel =         0                   ; chooses saw
+gkosc2wfsel =         0                   ; Chooses saw
           endif
 gkfine    port      gkfine_, .01
 

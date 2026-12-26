@@ -36,9 +36,9 @@ gActivateRMS@global:k init 0
 
 instr 1
   gActivateRMS = 1
-  Wobble:k init 0     // ychan0
+  Wobble:k init 0     // Y 0
 
-  WobbleAmp:k init 0  // xchan0
+  WobbleAmp:k init 0  // X 0
   // printk2 kWobbleAmp
 
   wobbler:k = oscil3(WobbleAmp, Wobble, 1) + 0.5

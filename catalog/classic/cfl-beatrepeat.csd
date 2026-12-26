@@ -18,8 +18,8 @@ nchnls    =         2
 aInL      diskin2   "fox.wav", 1, 0, 1  ; the live input
 aInR      =         aInL
 
-kdur      init      0.25                ; dur, 0.001 to 30
-kpitch    init      1                   ; pitch, 0.25 to 4
+kdur      init      0.25                ; Duration, 0.001 to 30
+kpitch    init      1                   ; Pitch, 0.25 to 4
 kloop     init      1                   ; Loop, 0 to 1
 kdur      init      1
 

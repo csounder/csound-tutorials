@@ -19,8 +19,8 @@ gk3@global:k init 0       // Exit
 
 // flbox value for FLslider
 
-gfreq@global:k init 4000  // filter freq, 100 to 20000
-gband@global:k init 10    // bandpass, 1 to 400
+gfreq@global:k init 4000  // Filter freq, 100 to 20000
+gband@global:k init 10    // Bandpass, 1 to 400
 
 // valori iniziali
 

@@ -45,8 +45,8 @@ instr 1
   amp:i = p4
   cps:i = p5
 
-  TriJittAmp:k init 0.0001     // jitterAmpSlider, 0.001 to 0.05
-  TriPreMirrAmp:k init 1.0000  // preMirrorAmpSlider, 1 to 13.5
+  TriJittAmp:k init 0.0001     // Jitter amplitude slider, 0.001 to 0.05
+  TriPreMirrAmp:k init 1.0000  // Pre mirror amplitude slider, 1 to 13.5
   TriJittMin:k init 0.01
   TriJittMax:k init 19.9
 

@@ -66,14 +66,14 @@ endop
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
-  rate:k init 0.5                                // rate, 0.001 to 7
-  dereg:k = 0                                    // dereg, 0 to 4
-  depth:k init 0.2                               // depth, 0 to 1
-  koffset:k = 0.001                              // offset, 0.0001 to 0.1
-  width:k init 0.75                              // width, 0 to 1
-  level:k = 1                                    // level, 0 to 1
-  mix:k = 0.5                                    // mix, 0 to 1
-  type:k init 1                                  // type, 1 to 2: Sine | RSpline
+  rate:k init 0.5                                // Rate, 0.001 to 7
+  dereg:k = 0                                    // Deregulate, 0 to 4
+  depth:k init 0.2                               // Depth, 0 to 1
+  koffset:k = 0.001                              // Offset, 0.0001 to 0.1
+  width:k init 0.75                              // Width, 0 to 1
+  level:k = 1                                    // Level, 0 to 1
+  mix:k = 0.5                                    // Mix, 0 to 1
+  type:k init 1                                  // Type, 1 to 2: Sine | RSpline
 
   mix = portk(mix, porttime)
   level = portk(level, porttime)

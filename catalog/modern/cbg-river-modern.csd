@@ -49,27 +49,27 @@ RIVER3:
 
   // read in widgets
   kGulp:k init 1         // Gulp
-  GulpLev:k init 3       // GulpLev, 0 to 6
-  GulpDens:k init 6      // GulpDens, 1 to 1000
-  GulpDur:k init 0.17    // GulpDur, 0.005 to 1
-  GulpGliss:k init 0.25  // GulpGliss, -1 to 1
-  GulpPitch:k init 80    // GulpPitch, 20 to 10000
-  GulpDiverg:k init 2    // GulpDiverg, 0 to 6
-  GulpHPF:k init 300     // GulpHPF, 20 to 1000
-  GulpAttDec:k init 0.3  // GulpAttDec, 0.1 to 0.9
+  GulpLev:k init 3       // Level, 0 to 6
+  GulpDens:k init 6      // Density, 1 to 1000
+  GulpDur:k init 0.17    // Duration, 0.005 to 1
+  GulpGliss:k init 0.25  // Glide, -1 to 1
+  GulpPitch:k init 80    // Pitch, 20 to 10000
+  GulpDiverg:k init 2    // Spread, 0 to 6
+  GulpHPF:k init 300     // Low cut, 20 to 1000
+  GulpAttDec:k init 0.3  // Att/dec, 0.1 to 0.9
 
-  kRoar:k init 1         // Roar
-  RoarLev:k init 1       // RoarLev, 0 to 4
-  RoarTone:k init 100    // RoarTone, 50 to 4000
-  RoarBW:k init 5        // RoarBW, 0.3 to 5
+  kRoar:k init 1         // Roar: On
+  RoarLev:k init 1       // Roar: Level, 0 to 4
+  RoarTone:k init 100    // Roar: Center frequency, 50 to 4000
+  RoarBW:k init 5        // Roar: Bandwidth, 0.3 to 5
 
-  Burb:k init 1          // Burb
-  BurbLev:k init 1.2     // BurbLev, 0 to 2
-  BurbDens:k init 1400   // BurbDens, 1 to 2000
-  BurbDur:k init 0.034   // BurbDur, 0.001 to 0.1
-  BurbGliss:k init 0.3   // BurbGliss, -1 to 1
-  BurbPitch:k init 380   // BurbPitch, 20 to 8000
-  BurbDiverg:k init 1.5  // BurbDiverg, 0 to 10
+  Burb:k init 1          // Burble: On
+  BurbLev:k init 1.2     // Burble: Level, 0 to 2
+  BurbDens:k init 1400   // Burble: Density, 1 to 2000
+  BurbDur:k init 0.034   // Burble: Duration, 0.001 to 0.1
+  BurbGliss:k init 0.3   // Burble: Glide, -1 to 1
+  BurbPitch:k init 380   // Burble: Pitch, 20 to 8000
+  BurbDiverg:k init 1.5  // Burble: Spread, 0 to 10
 
   // gulps
 

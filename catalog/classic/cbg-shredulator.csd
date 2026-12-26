@@ -31,22 +31,22 @@ aDly      pvsynth   fScale                             ; resynthesise read buffe
           endop
 
           instr     1
-kMaxDelay init      3.7                                ; MaxDelay, 0.1 to 8
+kMaxDelay init      3.7                                ; Delay: Maximum delay, 0.1 to 8
 
-kSemitones init      5                                 ; Semitones, -12 to 12
-kCents    init      0                                  ; Cents, -100 to 100
-kTransRand init      0.35                              ; TransRand, 0 to 1
-kDepth    init      0.2                                ; Depth, 0 to 1
-kRate     init      10                                 ; Rate, 0.1 to 500
+kSemitones init      5                                 ; Transpose: Semitones, -12 to 12
+kCents    init      0                                  ; Transpose: Cents, -100 to 100
+kTransRand init      0.35                              ; Transpose: Randomize, 0 to 1
+kDepth    init      0.2                                ; Delay: Depth, 0 to 1
+kRate     init      10                                 ; Delay: Rate, 0.1 to 500
 kTranspose =         kSemitones + kCents*0.01
-kFeedback init      0.5                                ; Feedback, 0 to 1
-kWidth    init      1                                  ; Width, 0 to 1
-kDryWetMix init      1                                 ; DryWetMix, 0 to 1
-kLevel    init      1                                  ; Level, 0 to 1
-kFFTindex init      4                                  ; FFTindex, 1 to 6: 128 | 256 | 512 | 1024 | 2048 | 4096
+kFeedback init      0.5                                ; Delay: Feedback, 0 to 1
+kWidth    init      1                                  ; Output: Width, 0 to 1
+kDryWetMix init      1                                 ; Output: Dry/wet mix, 0 to 1
+kLevel    init      1                                  ; Output: Level, 0 to 1
+kFFTindex init      4                                  ; Delay: FFT size, 1 to 6: 128 | 256 | 512 | 1024 | 2048 | 4096
 
-kGranulation init      0.2                             ; Granulation, 0 to 1
-kPrePost  init      2                                  ; PrePost, 1 to 2: Pre | Post
+kGranulation init      0.2                             ; Delay: Granulation, 0 to 1
+kPrePost  init      2                                  ; Transpose: Pre/post, 1 to 2: Pre | Post
 
 iFFTsizes[] fillarray 128, 256, 512, 1024, 2048, 4096  ; array of FFT size values
 

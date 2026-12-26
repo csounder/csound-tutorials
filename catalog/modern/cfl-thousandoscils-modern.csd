@@ -24,7 +24,7 @@ instr 1
   num:i = limit:i(int(raw), 1, 1000)
   trig:k init 1
   cnt:k init 1
-  knoteoff:k init 0  // knoteoff
+  knoteoff:k init 0  // Knoteoff
   note:i = p4
   frq:i = cpsmidinn(note)
   ramp:k = metro(88.2)

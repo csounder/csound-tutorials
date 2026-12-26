@@ -50,22 +50,22 @@ kdouble   linseg    0, idoubleLimit, 0, 0, 1, 1, 1
           instr     1
 a1        diskin2   "drumsMlp.wav", 1, 0, 1              ; the live input
 
-knoiseFloor_dB init      -40                             ; noisefloor, -90 to 0
-katck     init      0.01                                 ; attack, 0.01 to 1
-kdec      init      0.5                                  ; decay, 0.01 to 2
-kdec_ice  init      0.5                                  ; ice_decay, 0.01 to 2
+knoiseFloor_dB init      -40                             ; Noise floor, -90 to 0
+katck     init      0.01                                 ; Climb, 0.01 to 1
+kdec      init      0.5                                  ; Fall, 0.01 to 2
+kdec_ice  init      0.5                                  ; Ice decay, 0.01 to 2
 
-kpre      init      12                                   ; predelay, 0 to 20
+kpre      init      12                                   ; Predelay, 0 to 20
 
 iresponse =         10                                   ; transient detect response time in milliseconds (set and forget)
-ktthresh  init      2.5                                  ; trans_thresh, 0 to 30
-klowThresh init      -30                                 ; low_trans, -50 to -5
-kdoubleLimit init      0.05                              ; double_limit, 0.01 to 0.5
-kdecThresh init      2                                   ; retrig_thresh, 0 to 30
-kshape    init      1                                    ; shape, 0.3 to 3
-kcompress_transients init      0                         ; compress_trans, 0 to 12
-kcompress_sustain init      0                            ; compress_sustain, 0 to 12
-kcompress_makeup init      0.5                           ; compress_makeup, 0 to 1
+ktthresh  init      2.5                                  ; T threshold, 0 to 30
+klowThresh init      -30                                 ; T lower limit, -50 to -5
+kdoubleLimit init      0.05                              ; T dbl limit, 0.01 to 0.5
+kdecThresh init      2                                   ; T retrigger, 0 to 30
+kshape    init      1                                    ; Shape, 0.3 to 3
+kcompress_transients init      0                         ; Level peaks, 0 to 12
+kcompress_sustain init      0                            ; Flatwater, 0 to 12
+kcompress_makeup init      0.5                           ; Makeup, 0 to 1
 
 ; empirical/adhoc adjustment
 ktrans_makeup =         (kcompress_makeup*(kcompress_transients+2)*0.5)+(1-kcompress_makeup)
@@ -123,7 +123,7 @@ fspec_trans pvsfromarray kTransAmpsDiff*limit(ktransspec_norm, 0, 1), kTransFreq
 aspectrans pvsynth   fspec_trans                         ; ice
 
 ktrans_in =         (k(aflux_env2)^kshape)
-kamp_trans init      1                                   ; amp_trans, 0 to 1
+kamp_trans init      1                                   ; Amplitude amount, 0 to 1
 ktrans_in =         ktrans_in*kamp_trans*k(aenv) + ktrans_in*(1-kamp_trans) ; mix in amp anvelope
 kttrans, ktdiff TransientDetect dbfsamp(ktrans_in), iresponse, ktthresh, klowThresh, kdecThresh, kdoubleLimit
 kttrans   *=        kgate
@@ -146,7 +146,7 @@ kspectranslevel =         ampdbfs(-96)
 ; aout = atransients*ktransientlevel+atransients_ice*kspectranslevel+asustain*ksustainlevel
 atrans    =         atransients*ktransientlevel+atransients_ice*kspectranslevel
 asus      =         asustain*ksustainlevel
-kwidth    init      0.5                                  ; panwidth, 0 to 1
+kwidth    init      0.5                                  ; Pan width, 0 to 1
 aleft     =         atrans*(0.5+(kwidth*0.5))+asus*(0.5-(kwidth*0.5))
 aright    =         asus*(0.5+(kwidth*0.5))+atrans*(0.5-(kwidth*0.5))
           outs      aleft*2.5, aright*2.5

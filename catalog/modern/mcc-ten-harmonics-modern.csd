@@ -34,9 +34,9 @@ gPartAmp8@global:k init 1 - 0.3                           // 8, 0 to 1
 gPartAmp9@global:k init 1 - 0.3                           // 9, 0 to 1
 gPartAmp10@global:k init 1 - 0.3                          // 10, 0 to 1
 gfund@global:k init 440                                   // Fundemental (Hertz), 20 to 10000
-gamp@global:k init 0.05                                   // Global Amplitude, 0 to 1
-gwarp@global:k init 1                                     // Warp Partial Spacings, 0 to 2
-grnd@global:k init 0                                      // Partial Spacings Random Factor, 0 to 1
+gamp@global:k init 0.05                                   // Global amplitude, 0 to 1
+gwarp@global:k init 1                                     // Warp partial spacings, 0 to 2
+grnd@global:k init 0                                      // Partial spacings random factor, 0 to 1
 
 // text boxes                 type | font | size | width | height | x | y
 

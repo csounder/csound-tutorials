@@ -19,7 +19,7 @@ instr 1
   rnddur:k = random:k(0.02, 0.1)  // durata random di ogni evento
   trig1:k = metro(rndtime)        // intervallo tra un evento e il successivo
   dur:k = rnddur                  // durata di ogni evento (p3 nella score)
-  when:k = 0                      // attacco (p2 nella score)
+  when:k = 0                      // Attacco (p2 nella score)
   schedkwhennamed trig1, 0, 100, "percussion1", when, dur
   schedkwhennamed trig1, 0, 100, "percussion2", when + 4, dur
   schedkwhennamed trig1, 0, 100, "percussion3", when + 8, dur

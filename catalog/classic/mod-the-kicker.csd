@@ -42,14 +42,14 @@ asig      limit     asig, -1*icliplev, icliplev
           chnset    1, "ft"
 
           instr     1
-iattack   =         .01  ; att, 0.001 to 10
-idecay    =         2.6  ; dec, 0.01 to 10
-irel      =         .3   ; rel, 0.01 to 10
-ipchamt   =         1    ; pchamt, -3 to 3
-ispeed    =         .98  ; speed, 0 to 1
+iattack   =         .01  ; Envelope: Attack, 0.001 to 10
+idecay    =         2.6  ; Envelope: Decay, 0.01 to 10
+irel      =         .3   ; Envelope: Release, 0.01 to 10
+ipchamt   =         1    ; Oscil: Portamento amount, -3 to 3
+ispeed    =         .98  ; Oscil: Portamento speed, 0 to 1
 ispeed    =         1-ispeed
 klevel    =         ampdb(-3)
-ift       =         1    ; ft, 1 to 2: 808 Kick | Pure Sine
+ift       =         1    ; Oscil: Type, 1 to 2: 808 Kick | Pure Sine
 
 ; scale down base freq, want bass drums near middle c
 ifrq2     =         cpsmidinn(p4) * .125

@@ -27,7 +27,7 @@ kform1    line      p6, p3, p7
 kbn1      line      p8, p3, p9
 
 kfund     =         p5    ; frequenza fondamentale
-koct      =         0     ; indice di ottavizzazione
+koct      =         0     ; Indice di ottavizzazione
 ; 0.003,0.02,0.007 valori consigliati per la sintesi vocale
 kris      =         0.003
 kdur      =         0.02

@@ -20,10 +20,10 @@ endin
 
 instr 1
   gWind@global:k init 1     // Wind
-  gWindLev@global:k init 0.5 // WindLev, 0 to 1
+  gWindLev@global:k init 0.5 // Level, 0 to 1
 
   Thunder:k init 0          // Thunder
-  ThunderDur:k init 11      // ThunderDur, 4 to 25
+  ThunderDur:k init 11      // Duration, 4 to 25
   ThunderDist:k = scale(0.1, 1, 1.7)
 
   Rain:k init 1             // Rain
@@ -67,7 +67,7 @@ instr 2                     // howling wind
   if gWind == 0 then
   turnoff
   endif
-  Layers:k init 2           // WindLayers, 1 to 10
+  Layers:k init 2           // Layers, 1 to 10
   if changed(Layers) == 1 then
   reinit RELAYER
   endif
@@ -94,8 +94,8 @@ instr 3                     // thunder
 endin
 
 instr 4                     // rain
-  RainMix:k init 0.5        // RainMix, 0 to 1
-  RainDens:k init 0.5       // RainDens, 0 to 1
+  RainMix:k init 0.5        // Mix, 0 to 1
+  RainDens:k init 0.5       // Density, 0 to 1
 
   Trig:k = dust:k(1, 500 * RainDens)
   env:k = linsegr:k(0, 2, 1, 5, 0)

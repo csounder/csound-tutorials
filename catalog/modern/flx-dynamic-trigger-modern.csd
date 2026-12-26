@@ -25,7 +25,7 @@ instr 1
   Timer = Trig == 1 ? 0 : Timer      // reset timer when a trigger generated
   else                               // otherwise (we are within the wait time buffer)
   Timer += ksmps                     // increment timer
-  Trig = 0                           // cancel trigger
+  Trig = 0                           // Cancel trigger
   endif
   schedkwhen Trig, 0, 0, 2, 0, 0.1   // trigger a note event
 endin

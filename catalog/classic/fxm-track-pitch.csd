@@ -21,7 +21,7 @@ ktrig     metro     10
 gkskip    init      0                         ; Skip
 
 gkupdte   init      0.01                      ; Update
-gklo      init      4                         ; Lower, 4 to 14
+gklo      init      4                         ; Lower pitch detection limit oct, 4 to 14
 gkhi      init      11.02                     ; Upper
 
           if gklo > gkhi - idelta then
@@ -36,10 +36,10 @@ gkstrt    init      7                         ; Starting
 gkq       init      10                        ; Q_Filters
 gkrolloff init      0.751                     ; Rolloff
 
-gkfrqs    init      120                       ; Divisions, 1 to 120
+gkfrqs    init      120                       ; Octave divisions, 1 to 120
 gkconf    init      10                        ; Conformations, 1 to 100
-gkocts    init      6                         ; Decimations, 1 to 100
-gknptls   init      10                        ; Harmonics, 1 to 50
+gkocts    init      6                         ; Octave decimations, 1 to 100
+gknptls   init      10                        ; No of harmonics, 1 to 50
           endif
 
 kSwitch   changed   gkupdte, gklo, gkhi, gkdbthresh, gkfrqs, gkconf, gkstrt, gkocts, gkq, gknptls, gkrolloff ; GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)

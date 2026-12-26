@@ -17,10 +17,10 @@ nchnls    =         2
 
 iamp      =         1*p5/127
 ifreq     =         cpsmidinn(p4)
-kpick     init      .5                       ; pick, 0.1 to 1
-kpoint    init      1                        ; plucked, 0 to 2
-kdamp     init      10                       ; damping, 1 to 100
-kfilt     init      100                      ; filter, 10 to 30000
+kpick     init      .5                       ; Pick, 0.1 to 1
+kpoint    init      1                        ; Plucked, 0 to 2
+kdamp     init      10                       ; Damping, 1 to 100
+kfilt     init      100                      ; Filter, 10 to 30000
 
 kpickx    portk     kpick, .02
 

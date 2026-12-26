@@ -15,42 +15,42 @@ nchnls    =         2
 ; ; by Colman O'Reilly
 ; ; www.csoundforlive.com
 
-gkatt     init      0.005     ; Attack, 0.005 to 6
-gkdec     init      0.8       ; Decay, 0 to 1
-gksus     init      0.8       ; Sustain, 0 to 1
-gkrel     init      0.5       ; Release, 0 to 6
-gkatt1    init      3.75      ; Mod Attack, 0.001 to 6
-gkdec1    init      0.35      ; Mod Decay, 0 to 1
-gksus1    init      0.2       ; Mod Sustain, 0 to 1
-gkrel1    init      0.5       ; Mod Release, 0 to 6
-gklfotype init      0         ; LFO Shape, 0 to 5
-gkindex   init      5         ; Mod Index, 0 to 50
-gkCarRatio init      1        ; Car Ratio Master, 0 to 100
-gkModRatio init      1        ; Mod Ratio Master, 0 to 100
+gkatt     init      0.005     ; Envelope: Attack, 0.005 to 6
+gkdec     init      0.8       ; Envelope: Decay, 0 to 1
+gksus     init      0.8       ; Envelope: Sustain, 0 to 1
+gkrel     init      0.5       ; Envelope: Release, 0 to 6
+gkatt1    init      3.75      ; Modulator: Modulation attack, 0.001 to 6
+gkdec1    init      0.35      ; Modulator: Modulation decay, 0 to 1
+gksus1    init      0.2       ; Modulator: Modulation sustain, 0 to 1
+gkrel1    init      0.5       ; Modulator: Modulation release, 0 to 6
+gklfotype init      0         ; LFO: Shape, 0 to 5
+gkindex   init      5         ; Modulator: Modulation index, 0 to 50
+gkCarRatio init      1        ; Carrier: Ratio master, 0 to 100
+gkModRatio init      1        ; Modulator: Modulation ratio master, 0 to 100
 gkspread  init      0.5       ; Spread, 0 to 1
 gkdetune  init      0         ; Detune, -0.5 to 0.5
-gklfoamp  init      0         ; Lfo Amp, 0 to 50
-gklforate init      4.7       ; Lfo Rate, 0 to 20
+gklfoamp  init      0         ; LFO: Amplitude, 0 to 50
+gklforate init      4.7       ; LFO: Rate, 0 to 20
 gkq       init      0         ; Resonance, 0 to 1
 gkcenttmp init      0         ; Cents, -100 to 100
 gksemi    init      0         ; Semitones, -12 to 12
-gkvoices  init      4         ; Num Of Voices, 1 to 5
-gkmoddens init      30        ; Mod Grain Rate, 1 to 100
-gkmodampdev init      0.1     ; Mod Amp Deviation, 0 to 1
-gkmodpitchdev init      0     ; Mod Pitch Deviation, -10 to 10
-gkmodsize init      0.01      ; Mod Grain Size, 0.001 to 0.01
-gkcardens init      100       ; Car Grain Rate, 1 to 100
-gkcarampdev init      0.1     ; Car Amp Deviation, 0 to 1
-gkcarpitchdev init      0     ; Car Pitch Deviation, -10 to 10
-gkcarsize init      0.09      ; Car Grain Size, 0.001 to 0.1
-gkdelfo   init      0.5       ; Lfo Onset Delay, 0 to 30
-gkfco     init      20000     ; Filter Cutoff Freq, 20 to 20000
-gkfiltatt init      1         ; Filter Attack, 0.001 to 6
-gkfiltdec init      1         ; Filter Decay, 0 to 1
-gkfiltsus init      1         ; Filter Sustain, 0 to 1
-gkfiltrel init      0.5       ; Filter Release, 0.001 to 6
-gkfqstart init      0         ; fqstart
-gkfiltadsrbypass init      0  ; Filtadsrbypass, 0 to 1
+gkvoices  init      4         ; Number of voices, 1 to 5
+gkmoddens init      30        ; Modulator: Modulation grain rate, 1 to 100
+gkmodampdev init      0.1     ; Modulator: Modulation amplitude deviation, 0 to 1
+gkmodpitchdev init      0     ; Modulator: Modulation pitch deviation, -10 to 10
+gkmodsize init      0.01      ; Modulator: Modulation grain size, 0.001 to 0.01
+gkcardens init      100       ; Carrier: Grain rate, 1 to 100
+gkcarampdev init      0.1     ; Carrier: Amplitude deviation, 0 to 1
+gkcarpitchdev init      0     ; Carrier: Pitch deviation, -10 to 10
+gkcarsize init      0.09      ; Carrier: Grain size, 0.001 to 0.1
+gkdelfo   init      0.5       ; LFO: Onset delay, 0 to 30
+gkfco     init      20000     ; Filter: Cutoff frequency, 20 to 20000
+gkfiltatt init      1         ; Filter: Attack, 0.001 to 6
+gkfiltdec init      1         ; Filter: Decay, 0 to 1
+gkfiltsus init      1         ; Filter: Sustain, 0 to 1
+gkfiltrel init      0.5       ; Filter: Release, 0.001 to 6
+gkfqstart init      0         ; Start frequency
+gkfiltadsrbypass init      0  ; Filter: ADSR bypass, 0 to 1
           seed      0
 
           turnon    3

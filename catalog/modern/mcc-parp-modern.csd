@@ -37,20 +37,20 @@ gsendL@global:a, gsendR@global:a init 0        // reverb send variable
 instr 1
   PortTime:k = linseg:k(0, 0.001, 0.05)
 
-  amp:k init 1                                 // amp, 0.001 to 10
+  amp:k init 1                                 // Breath, 0.001 to 10
   gamp@global:k = portk(amp, PortTime)         // smooth changes
-  gtens@global:k init 0.75                     // tens, 0 to 5
-  goutamp@global:k init 3                      // outamp, 0.001 to 100
-  gTRndDep@global:k init 0.1                   // TRndDep, 0 to 0.8
-  gTRndRte@global:k init 8                     // TRndRte, 0.01 to 100
-  gPanDep@global:k init 1                      // PanDep, 0 to 1
+  gtens@global:k init 0.75                     // Tension: Offset, 0 to 5
+  goutamp@global:k init 3                      // Level, 0.001 to 100
+  gTRndDep@global:k init 0.1                   // Tension: Modulation depth, 0 to 0.8
+  gTRndRte@global:k init 8                     // Tension: Modulation rate, 0.01 to 100
+  gPanDep@global:k init 1                      // Spread, 0 to 1
   Stereo:k init 1                              // Stereo, 0 to 1
   gStereo@global:k = portk(Stereo, PortTime)   // smooth changes
-  gRvbMix@global:k init 0.5                    // RvbMix, 0 to 1
-  gRvbSize@global:k init 0.005                 // RvbSize, 0 to 1
-  gRvbDamp@global:k init 1                     // RvbDamp, 0 to 1
-  gMonoPoly@global:k init 1                    // MonoPoly
-  gPortTime@global:k init 0.9                  // PortTime, 0 to 5
+  gRvbMix@global:k init 0.5                    // Reverb: Mix, 0 to 1
+  gRvbSize@global:k init 0.005                 // Reverb: Size, 0 to 1
+  gRvbDamp@global:k init 1                     // Reverb: Damp, 0 to 1
+  gMonoPoly@global:k init 1                    // Mono
+  gPortTime@global:k init 0.9                  // Portamento time, 0 to 5
 endin
 
 gvfn@global:i = ftgenonce(0, 0, 256, 10, 1)    // vibrato waveform (a sine wave) - (vibrato is not used)

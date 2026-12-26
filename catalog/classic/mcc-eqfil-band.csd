@@ -17,15 +17,15 @@ nchnls    =         2
 
 ; SWITCHES                           ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR
 gkOnOff   init      1                         ; On/Off
-gkstor    init      0                         ; Store Internal Space
+gkstor    init      0                         ; Store internal space
 
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN    |  MAX  | EXP | TYPE | DISP | WIDTH | HEIGHT | X | Y
-gkcf      init      800                       ; Cutoff Frequency, 20 to 20000
+gkcf      init      800                       ; Cutoff frequency, 20 to 20000
 gkbw      init      200                       ; Bandwidth, 1 to 10000
 gkgain    init      4                         ; Gain, 0.001 to 8
-gkamp     init      0.5                       ; Output Amplitude, 0 to 1
+gkamp     init      0.5                       ; Output amplitude, 0 to 1
 
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE

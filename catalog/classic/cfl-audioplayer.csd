@@ -15,7 +15,7 @@ nchnls    =         2
 ; ; by Colman O'Reilly
 ; ; www.csoundforlive.com
 gkloop    init      1     ; Loop, 0 to 1
-gkpitch   init      1     ; Play Spd, -4 to 4
+gkpitch   init      1     ; Play speed, -4 to 4
 
           seed      0
 
@@ -28,7 +28,7 @@ gkpitch   init      1     ; Play Spd, -4 to 4
 
 ktrig     metro     100
           if (ktrig == 1) then
-kchange   init      0     ; change
+kchange   init      0     ; Change
           endif
 
 kSwitch   changed   kchange

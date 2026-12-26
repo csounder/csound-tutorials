@@ -22,9 +22,9 @@ gingain@global:k init 0                    // Live Input Gain, 0 to 1
 // borders     type | font | size | width | height | x | y
 
 // switches                           on | off | type | width | height | x | y | opcode | ins | starttim | idur,  LPT1   LPT2     LPT3    LPT4   RVT1  RVT2  RVT3  RVT4    LPT5      LPT6   RVT5  RVT6  mix
-gLHall@global:k init 0                     // Large Hall
-gHall@global:k init 0                      // Med. Hall
-gRoom@global:k init 0                      // Med. Room
+gLHall@global:k init 0                     // Large hall
+gHall@global:k init 0                      // Med hall
+gRoom@global:k init 0                      // Med room
 
 // text input boxes     min   | max  | step  | type | width | height | x   |  y
 glpt1@global:k init p4                     // Loop Time 1, 0.0001 to 0.5

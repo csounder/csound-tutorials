@@ -24,8 +24,8 @@ gOnOff@global:k init 1                            // On/Off
 gskip@global:k init 0                             // Initialisation 0-On 1-Off, 0 to 1
 
 // sliders                    min | max | exp | type |  disp | width | height | x | y
-gkhp@global:k init 2500                           // Filter Cutoff, 20 to 20000
-ggain@global:k init 1                             // Output Amplitude Scaling, 0 to 1
+gkhp@global:k init 2500                           // Filter cutoff, 20 to 20000
+ggain@global:k init 1                             // Output amplitude scaling, 0 to 1
 
 // set initial values of fltk valuators
 // value | handle

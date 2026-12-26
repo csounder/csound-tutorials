@@ -20,14 +20,14 @@ gOnOff@global:k init 1                  // On/Off
 // width | height | x | y
 
 // min   |  max   | exp | type |  disp       | width | height | x |  y
-gatt@global:k init 0.001                // Envelope Follow Attack, 0.001 to 0.5
-grel@global:k init 0.2                  // Envelope Follow Release, 0.001 to 0.5
-gsensitivity@global:k init 10000        // Envelope Follow Sensitivity (Hz.), 1 to 20000
-goffset@global:k init 100               // Filter Cutoff Offset (Hz.), 20 to 15000
-gres@global:k init 0.5                  // Filter Resonance, 0 to 1
-gspeed@global:k init 0.5                // File Playback Speed, 0.125 to 2
-gmix@global:k init 1                    // Filter Dry/Wet Mix, 0 to 1
-gamp@global:k init 1                    // Output Gain, 0 to 2
+gatt@global:k init 0.001                // Envelope follow attack, 0.001 to 0.5
+grel@global:k init 0.2                  // Envelope follow release, 0.001 to 0.5
+gsensitivity@global:k init 10000        // Envelope follow sensitivity hz., 1 to 20000
+goffset@global:k init 100               // Filter cutoff offset hz., 20 to 15000
+gres@global:k init 0.5                  // Filter resonance, 0 to 1
+gspeed@global:k init 0.5                // File playback speed, 0.125 to 2
+gmix@global:k init 1                    // Filter dry/wet mix, 0 to 1
+gamp@global:k init 1                    // Output gain, 0 to 2
 gingain@global:k init 0                 // Live Input Gain, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 

@@ -18,7 +18,7 @@ nchnls    =         2
           instr     10             ; GUI
 ktrig     metro     10
           if (ktrig == 1)then
-gktrig    init      0              ; Play_Stop
+gktrig    init      0              ; Rec-play/stop
 ktrigOn   trigger   gktrig, 0.5, 0
           schedkwhen ktrigOn, 0, 0, 2, 0, 0.01
 gkmute    init      0              ; Mute_Live

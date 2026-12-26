@@ -20,7 +20,7 @@ nchnls    =         2
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                    MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkporttime init      .01                       ; Portamento Time, 0 to 1
+gkporttime init      .01                       ; Portamento time, 0 to 1
 
 ; SET INITIAL VALUES   VALUE | HANDLE
 

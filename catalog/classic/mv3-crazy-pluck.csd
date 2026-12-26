@@ -21,11 +21,11 @@ gifreq    cpsmidi
 instrument =         10                         ; strumento da controllare
 inum      =         1                           ; per attivare la sezione loop
 idelay    =         0
-inumber   =         10                          ; number, 1 to 50
+inumber   =         10                          ; Event number, 1 to 50
 idur      =         2                           ; durata evento
-iratio    =         1                           ; ratio, 1 to 1.2
-itime     =         .1                          ; time, 0.001 to 0.1
-irndtime  =         0                           ; random, 0.001 to 0.1
+iratio    =         1                           ; Ratio, 1 to 1.2
+itime     =         .1                          ; Time, 0.001 to 0.1
+irndtime  =         0                           ; Random, 0.001 to 0.1
 
 loop:                                           ; inizia la sezione da reiterare
 

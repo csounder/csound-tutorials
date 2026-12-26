@@ -18,21 +18,21 @@ gSfilepath@global:S = "808loop.wav"
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.02)
-  gPlayStop@global:k init 0       // PlayStop
+  gPlayStop@global:k init 0       // Play/stop
   gfreeze@global:k = chnget:k("freeze")
   gfreeze = 1 - gfreeze
-  gAmp@global:k = 0.5             // Amp, 0 to 1
-  gNVoice@global:k = 32           // NVoice, 1 to 128
+  gAmp@global:k = 0.5             // Level, 0 to 1
+  gNVoice@global:k = 32           // N voices, 1 to 128
   gAmp /= gNVoice^0.8
-  gNPitches@global:k init 1       // NPitches, 0 to 4
+  gNPitches@global:k init 1       // Transpositions: Number of pitches, 0 to 4
   gNVoice = limit:k(gNVoice, gNPitches, 128) // can't be lower than number of pitch shift voices
-  gSpeedRatio@global:k init 1     // SpeedRatio, 0.01 to 20
-  gmode@global:k init 3           // mode, 1 to 3: Reverse | Random | Forward
-  gGSize@global:k = 0.05          // GSize, 0.01 to 1
+  gSpeedRatio@global:k init 1     // Speed ratio, 0.01 to 20
+  gmode@global:k init 3           // Grain mode, 1 to 3: Reverse | Random | Forward
+  gGSize@global:k = 0.05          // Grain size: Size, 0.01 to 1
   gGSize = portk(gGSize, porttime)
-  gGSizeOS@global:k init 30       // GSizeOS, 0 to 100
-  att:k init 30                   // att, 0 to 100
-  dec:k init 30                   // dec, 0 to 100
+  gGSizeOS@global:k init 30       // Grain size: Gr size offset, 0 to 100
+  att:k init 30                   // Grain size: Gr attack, 0 to 100
+  dec:k init 30                   // Grain size: Gr decay, 0 to 100
   if (att + dec) > 100 then
   gatt@global:k = int(att * (100 / (att + dec)))
   gdec@global:k = int(dec * (100 / (att + dec)))
@@ -40,14 +40,14 @@ instr 1
   gatt = att
   gdec = dec
   endif
-  gGap@global:k init 0            // Gap, 0 to 10
-  gGapOS@global:k init 10         // GapOS, 0 to 100
-  gPitch1@global:k init 0         // Pitch1, -24 to 24
-  gPitch2@global:k init 0         // Pitch2, -24 to 24
-  gPitch3@global:k init 0         // Pitch3, -24 to 24
-  gPitch4@global:k init 0         // Pitch4, -24 to 24
-  gInskip@global:k init 0         // Inskip, 0 to 0.99
-  gInskipOS@global:k init 0       // InskipOS, 0 to 1
+  gGap@global:k init 0            // Grain gap, 0 to 10
+  gGapOS@global:k init 10         // Gap offset, 0 to 100
+  gPitch1@global:k init 0         // Transpositions: Pitch 1, -24 to 24
+  gPitch2@global:k init 0         // Transpositions: Pitch 2, -24 to 24
+  gPitch3@global:k init 0         // Transpositions: Pitch 3, -24 to 24
+  gPitch4@global:k init 0         // Transpositions: Pitch 4, -24 to 24
+  gInskip@global:k init 0         // Start, 0 to 0.99
+  gInskipOS@global:k init 0       // Start offset, 0 to 1
 
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath) // if a new file is loaded generate a trigger
@@ -77,8 +77,8 @@ instr 2                           // triggered by 'play/stop' button
   turnoff
   endif
   if gReady=1 then                // i.e. if a file has been loaded
-  AttTim:i = 0.01                 // AttTim, 0 to 5
-  RelTim:i = 0.05                 // RelTim, 0.01 to 5
+  AttTim:i = 0.01                 // Attack time, 0 to 5
+  RelTim:i = 0.05                 // Release time, 0.01 to 5
   if AttTim > 0 then              // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else
@@ -122,8 +122,8 @@ instr 3                           // MIDI triggered instrument
   amp:i = 1 * p5 / 127            // read in midi velocity (as a value within the range 0 - 1)
 
   if gReady=1 then                // i.e. if a file has been loaded
-  AttTim:i = 0.01                 // AttTim, 0 to 5
-  RelTim:i = 0.05                 // RelTim, 0.01 to 5
+  AttTim:i = 0.01                 // Attack time, 0 to 5
+  RelTim:i = 0.05                 // Release time, 0.01 to 5
   if AttTim > 0 then              // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else

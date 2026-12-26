@@ -16,9 +16,9 @@ Tab1@global:i = ftgen(1, 0, 16384, 10, 1)
 
 // Esempio Cap.10.1_wgflute.csd
 
-gk1@global:k init 0.02                          // kjet, 0.1 to 0.9
+gk1@global:k init 0.02                          // Jet, 0.1 to 0.9
 
-gk2@global:k init 0.1                           // gain, 0.1 to 0.5
+gk2@global:k init 0.1                           // Gain, 0.1 to 0.5
 
 gk3@global:k init 1                             // Vibrato, .1 to 10
 // valori iniziali

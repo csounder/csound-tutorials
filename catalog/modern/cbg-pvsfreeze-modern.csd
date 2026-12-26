@@ -27,12 +27,12 @@ opcode pvsfreeze_module(ain:a, freeza:k, freezf:k, kmix:k, lev:k, iFFT:i, lock:k
 endop
 
 instr 1
-  mix:k init 1                        // mix, 0 to 1
-  lev:k init 0.5                      // lev, 0 to 1
-  freeza:k init 0                     // freeza
-  freezf:k init 0                     // freeza
-  freezb:k init 0                     // freezb
-  lock:k init 0                       // lock
+  mix:k init 1                        // Mix: Mix, 0 to 1
+  lev:k init 0.5                      // Mix: Level, 0 to 1
+  freeza:k init 0                     // Freeze: Amplitude
+  freezf:k init 0                     // Freeze: Amplitude 2
+  freezb:k init 0                     // Freeze: Both
+  lock:k init 0                       // Freeze: Lock phases
 
   // triggering of 'Freeze All' mode
   kon:k = 1
@@ -50,9 +50,9 @@ instr 1
   inR:a = inL
 
   // auto freeze triggering
-  auto:k init 0                       // auto
-  thresh:k init 0.1                   // thresh, 0.001 to 0.5
-  kdelay:k init 0.1                   // delay, 0.0001 to 0.5
+  auto:k init 0                       // Auto: On
+  thresh:k init 0.1                   // Auto: Threshold, 0.001 to 0.5
+  kdelay:k init 0.1                   // Auto: Delay, 0.0001 to 0.5
   if auto == 1 then                   // if 'Auto' is on
   krms:k = rms(inL + inR)             // scan RMS of audio signal
   trig:k = trigger(krms, thresh, 0)   // if signal crosses threshold upwards
@@ -71,7 +71,7 @@ instr 1
   endif
 
   // set FFT attributes
-  kFFT:k init 4                       // FFT, 1 to 7: 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
+  kFFT:k init 4                       // Mix: FFT size, 1 to 7: 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
 
   if changed:k(kFFT) == 1 then
   reinit update

@@ -22,12 +22,12 @@ gOnOff@global:k init 1                     // On/Off
 // counters        min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gskip@global:k init 0                      // Initialisation 0-On 1-Off, 0 to 1
 // sliders                    min | max | exp | type | disp | width | height | x  | y
-gfco@global:k init 1500                    // Filter Cutoff, 20 to 20000
+gfco@global:k init 1500                    // Filter cutoff, 20 to 20000
 gres@global:k init 0.7                     // Resonance, 0 to 2
 gdist@global:k init 2                      // Distortion, 0 to 2
 gasym@global:k init 0.5                    // Asymmetry, 0 to 1
-gfrq@global:k init 100                     // Oscillator Frequency, 20 to 20000
-ggain@global:k init 0.5                    // Amplitude Rescaling, 0 to 1
+gfrq@global:k init 100                     // Oscillator frequency, 20 to 20000
+ggain@global:k init 0.5                    // Amplitude rescaling, 0 to 1
 // set initial values of fltk valuators
 // value | handle
 

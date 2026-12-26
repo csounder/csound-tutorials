@@ -95,14 +95,14 @@ kNewFileTrg changed   gSfilepath                                ; if a new file 
 
           instr     2                                           ; CONVOLUTION REVERB INSTRUMENT
 
-kFwdBwd   init      0                                           ; FwdBwd
-kresize   init      0                                           ; resize
-kmix      init      0.25                                        ; mix, 0 to 1
-klevel    init      0.4                                         ; level, 0 to 1
-kCompRat  init      1                                           ; CompRat, 0 to 1
+kFwdBwd   init      0                                           ; Forward
+kresize   init      0                                           ; Normal
+kmix      init      0.25                                        ; Mix, 0 to 1
+klevel    init      0.4                                         ; Level, 0 to 1
+kCompRat  init      1                                           ; Size ratio, 0 to 1
 kCurve    init      0                                           ; Curve, -8 to 8
-kskipsamples init      0                                        ; skipsamples, 0 to 1
-kDelayOS  init      0                                           ; DelayOS, -1 to 1
+kskipsamples init      0                                        ; In skip, 0 to 1
+kDelayOS  init      0                                           ; Delay offset, -1 to 1
 
 ainL      diskin2   "fox.wav", 1, 0, 1                          ; the live input
 ainR      =         ainL

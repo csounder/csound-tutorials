@@ -21,13 +21,13 @@ giG@global:i = ftgen(3, 0, -700, -27, 0, 255, 200, 255, 300, 130, 400, 40, 700, 
 giB@global:i = ftgen(4, 0, -700, -27, 0, 255, 200, 255, 300, 130, 400, 0, 700, 1)
 
 instr 1
-  onoff:k init 1  // onoff
-  amp:k = 0.2     // amp, 0 to 2
+  onoff:k init 1  // On
+  amp:k = 0.2     // Amplitude, 0 to 2
   amp = port(amp, 0.01)
-  beta:k = 0      // beta, -2 to 5
+  beta:k = 0      // Beta, -2 to 5
   beta = port(beta, 0.1)
   beta init 0
-  width:k = 0     // width, 0 to 0.05
+  width:k = 0     // Width, 0 to 0.05
   width = portk(width, 0.05)
   scal:k = table:k((beta + 2) / 7, gFracScal, 1)
   aL:a = fractalnoise(scal * 0.5 * onoff, beta)

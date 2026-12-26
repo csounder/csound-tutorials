@@ -16,8 +16,8 @@ nchnls    =         2
           instr     1
 aL        diskin2   "fox.wav", 1, 0, 1  ; the live input
 aR        =         aL
-kthresh   =         -24                 ; thresh, -120 to 0
-ksmooth   init      0.1                 ; smooth, 0.01 to 1
+kthresh   =         -24                 ; Threshold, -120 to 0
+ksmooth   init      0.1                 ; Smoothing, 0.01 to 1
 kthresh   =         ampdbfs(kthresh)    ; convert threshold to an amplitude value
           if changed(ksmooth)==1 then   ; if Smoothing slider is moved...
           reinit    REINIT              ; ... force a reinitialisation
@@ -28,7 +28,7 @@ krmsR     rms       aR, 1/i(ksmooth)    ; ...
           rireturn                      ; return to performance pass from reinitialisation pass (if applicable)
 krms      max       krmsL, krmsR        ; but only used the highest rms
 
-kdelay    init      0                   ; delay, 0 to 0.2
+kdelay    init      0                   ; Delay s, 0 to 0.2
           if kdelay>0 then              ; if Delay value is anything above zero ...
 aL        vdelay    aL, kdelay*1000, 200 ; delay audio signals before limiting
 aR        vdelay    aR, kdelay*1000, 200
@@ -46,7 +46,7 @@ aL_R      =         aR                  ; ...
 klimiting =         0                   ; switch value used by GUI indicator (off)
           endif
 
-kgain     =         0                   ; gain, -48 to 48
+kgain     =         0                   ; Gain, -48 to 48
 kgain     =         ampdb(kgain)        ; derive gain value as an amplitude factor
 aL_L      *=        kgain               ; make up gain
 aL_R      *=        kgain

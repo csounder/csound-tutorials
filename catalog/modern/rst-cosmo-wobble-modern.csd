@@ -78,10 +78,10 @@ aL        diskin2   "fox.wav", 1, 0, 1  // the live input
 aR        =         aL
 
 // Use analog input 0 to control WobbleMix
-kWobbleMix init      0.6                // WobbleMix, 0 to 1
+kWobbleMix init      0.6                // Wobble mix, 0 to 1
 
 // Use analog input 1 to control WobbleFreq
-kWobbleFreq init      0.5               // WobbleFreq, 0 to 1
+kWobbleFreq init      0.5               // Wobble frequency, 0 to 1
 
 // All arguments are normalized (0-1)
 

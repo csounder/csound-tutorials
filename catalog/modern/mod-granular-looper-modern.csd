@@ -42,13 +42,13 @@ prealloc 20, 20
 instr 1                                                // audio input / gui
 
   ga1@global:a = diskin2:a("fox.wav", 1, 0, 1)         // the live input
-  gmode@global:k init 1                                // mode, 0 to 1: syncgrain | soundwarp
-  gkon init 0                                          // b_on
-  gthreshold@global:k init 0.0171698                   // threshold, 0 to 0.5
+  gmode@global:k init 1                                // Mode, 0 to 1: syncgrain | soundwarp
+  gkon init 0                                          // B on
+  gthreshold@global:k init 0.0171698                   // Threshold, 0 to 0.5
   // printk 0.1, gkon
-  gLoopEnd@global:k init 0.00000000                    // LoopEnd, 0 to 1
-  gphsr init 0                                         // phsr, 0 to 2: forward | for-back | backward
-  gnotelen@global:k init 3.65854                       // notelen, 0.1 to 10
+  gLoopEnd@global:k init 0.00000000                    // Loop end, 0 to 1
+  gphsr init 0                                         // Pointer path, 0 to 2: forward | for-back | backward
+  gnotelen@global:k init 3.65854                       // Note length, 0.1 to 10
   gmodulo@global:i = 10
   tablen:i = tableng:i(gaudio)                         // samples
   gtablen = tablen * (gLoopEnd)
@@ -75,7 +75,7 @@ instr 3                                                // trigger ; triggers sam
   Timer = gTrig == 1 ? 0 : Timer                       // reset timer when a trigger generated
   else                                                 // otherwise (we are within the wait time buffer)
   Timer += ksmps                                       // increment timer
-  gTrig = 0                                            // cancel trigger
+  gTrig = 0                                            // Cancel trigger
   endif
   if gTrig=1 then
   gpoly += 1

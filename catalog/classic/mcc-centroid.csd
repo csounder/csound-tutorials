@@ -21,11 +21,11 @@ gkmeters  init      1                                  ; Meters On/Off
 ; VALUE DISPLAY BOXES  LABEL | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS        MIN   | MAX | EXP | TYPE |     DISP      | WIDTH | HEIGHT | X  | Y
-gkGateThresh init      0.02                            ; Gate Threshold, 0.001 to 0.1
-gkInGain  init      1                                  ; Input Gain, 0 to 3
+gkGateThresh init      0.02                            ; Gate threshold, 0.001 to 0.1
+gkInGain  init      1                                  ; Input gain, 0 to 3
 gkSmooth  init      0.05                               ; Smoothing, 0 to 0.5
-gkcent    init      50                                 ; Cent Output, 50 to 1000
-gkOutGain init      0.7                                ; Output Gain, 0 to 1
+gkcent    init      50                                 ; Center output, 50 to 1000
+gkOutGain init      0.7                                ; Output gain, 0 to 1
 ; SET INITIAL VALUES FOR VALUATORS VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL                 WIDTH | HEIGHT | X | Y

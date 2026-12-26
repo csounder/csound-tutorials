@@ -58,18 +58,18 @@ endop
 
 instr 1
 
-  att:i = 0.5        // att, 0.01 to 3
-  dec:i = 0.5        // dec, 0 to 1
-  sus:i = 0.8        // sus, 0 to 1
-  rel:i = 0.2        // rel, 0.01 to 3
-  semi:k init -12    // det1, -24 to 6
-  det:k init 0       // detune, -1 to 1
-  lfoamp:k init 0    // lfoamp, 0 to 50
-  lforate:k init 0   // lforate, 0 to 20
-  cutoff:k init 2000 // cutoff, 200 to 12000
-  spread:k init 0.5  // spread, 0 to 1
-  kx1:k init 0       // chanx
-  ky1:k init 0       // chany
+  att:i = 0.5        // Adsr: Attack, 0.01 to 3
+  dec:i = 0.5        // Adsr: Decay, 0 to 1
+  sus:i = 0.8        // Adsr: Sustain, 0 to 1
+  rel:i = 0.2        // Adsr: Release, 0.01 to 3
+  semi:k init -12    // Tune/filter: Coarse, -24 to 6
+  det:k init 0       // Tune/filter: Detune, -1 to 1
+  lfoamp:k init 0    // Stereo chorus: LFO amplitude, 0 to 50
+  lforate:k init 0   // Stereo chorus: LFO rate, 0 to 20
+  cutoff:k init 2000 // Tune/filter: Cutoff, 200 to 12000
+  spread:k init 0.5  // Tune/filter: Spread, 0 to 1
+  kx1:k init 0       // X
+  ky1:k init 0       // Y
   kx:k = portk(kx1, 0.05) // remove noise
   ky:k = portk(ky1, 0.05)
   // midi
@@ -113,8 +113,8 @@ endin
 // stereo chorus
 instr 10
 
-  k1:k init 0        // chdepth, 0 to 10
-  k2:k init 0        // chrate, 0 to 10
+  k1:k init 0        // Stereo chorus: Depth, 0 to 10
+  k2:k init 0        // Stereo chorus: Rate, 0 to 10
   fxdepth:k = portk(k1, 0.01)
   fxrate:k = portk(k2, 0.01)
 
@@ -125,9 +125,9 @@ instr 10
 endin
 
 instr 12             // reverb
-  trig:k init 0      // onoff
-  level:k init 0     // level, 0 to 1
-  size:k init 0.5    // size, 0.1 to 0.99
+  trig:k init 0      // Reverb: On
+  level:k init 0     // Reverb: Level, 0 to 1
+  size:k init 0.5    // Reverb: Size, 0.1 to 0.99
   if trig=1 then
 
   al:a, ar:a reverbsc grev1, grev2, size, 16000, sr, 0

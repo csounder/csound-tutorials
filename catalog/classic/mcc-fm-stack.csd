@@ -17,17 +17,17 @@ giExp20000 ftgen     0, 0, 129, -25, 0, 20.0, 128, 20000.0  ; TABLES FOR EXP SLI
           instr     10                                      ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-kbasefreq =         0.232959                                ; Base_Frequency, 0 to 1
+kbasefreq =         0.232959                                ; Base frequency, 0 to 1
 gkbasefreq tablei    kbasefreq, giExp20000, 1
 
-gkindex1  init      9.311                                   ; Modulation_Index_1, 0 to 100
-gkindex2  init      3                                       ; Modulation_Index_2, 0 to 100
+gkindex1  init      9.311                                   ; Modulation index 1, 0 to 100
+gkindex2  init      3                                       ; Modulation index 2, 0 to 100
 
-gkCarRatio init      0.125                                  ; Carrier_Frequency, 0.125 to 20
-gkMod1Ratio init      0.125                                 ; Modulator1_Frequency, 0.125 to 20
-gkMod2Ratio init      0.125                                 ; Modulator2_Frequency, 0.125 to 20
+gkCarRatio init      0.125                                  ; Carrier frequency, 0.125 to 20
+gkMod1Ratio init      0.125                                 ; Modulator 1 frequency, 0.125 to 20
+gkMod2Ratio init      0.125                                 ; Modulator 2 frequency, 0.125 to 20
 
-gkCarAmp  init      0.6                                     ; Carrier_Amplitude, 0 to 1
+gkCarAmp  init      0.6                                     ; Carrier amplitude, 0 to 1
           endif
           endin
 

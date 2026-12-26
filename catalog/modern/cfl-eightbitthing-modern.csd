@@ -19,7 +19,7 @@ instr 1
   av:a init 0
 
   sel:k init 0
-  sel_:k init 0    // select, 0 to 1
+  sel_:k init 0    // Select, 0 to 1
   sel = sel_
   sel = scale(sel, 9, 0)
   sel = int(sel)
@@ -51,7 +51,7 @@ instr 1
   flt:a = butlp(src, 3500)
   sig:a = dcblock(flt)
 
-  speed_:k init 0  // speed, 0 to 1
+  speed_:k init 0  // Speed, 0 to 1
   kspeed:k = speed_
   kspeed = scale(kspeed, 30000, 3000)
 

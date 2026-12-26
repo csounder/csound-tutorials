@@ -49,11 +49,11 @@ kSplat    init      0                                        ; splat status: 0 =
 aMixL, aMixR init      0                                     ; audio mix of all buzzing sounds (initialised)
 kLiveliness init      4                                      ; Liveliness, 0.1 to 10
 kExcursion init      50                                      ; Excursion, 2 to 300
-kFlySize  init      5                                        ; FlySize, 2 to 12
+kFlySize  init      5                                        ; Fly size, 2 to 12
 koct      scale     (kFlySize-1)/9, 7, 12                    ; scale buzzing pitch (oct format)
 kporttime linseg    0, 0.001, 0.05                           ; portamento time rises from zero to a held value
 koct      portk     koct, kporttime                          ; smooth chages to buzzing frequency
-kSwarmSpeed init      0.3                                    ; SwarmSpeed, 0.1 to 10
+kSwarmSpeed init      0.3                                    ; Swarm speed, 0.1 to 10
 
           if kSplat==0 then                                  ; if flies are alive...
 gkPopulation init      10                                    ; Population, 1 to 50

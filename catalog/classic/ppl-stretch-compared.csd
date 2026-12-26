@@ -20,7 +20,7 @@ giFox     ftgen     0, 0, 0, 1, "fox.wav", 0, 0, 1
 
 ; we use the opcode pvstanal to read the sound in the buffer
 kTimescale =         0.1   ; ten times slower
-kOnsetDetect =         0   ; try 1 instead
+kOnsetDetect =         0   ; Try 1 instead
 iFFTsize  =         2048
 iHopRatio =         4      ; try 8 instead
 iHopsize  =         iFFTsize/iHopRatio
@@ -41,7 +41,7 @@ aOut      pvsynth   fSound
 aTimePointer line      0, 10, 1
 
 ; the mincer opcode
-kLock     =         0      ; try 1
+kLock     =         0      ; Try 1
 iFFTsize  =         2048   ; try 1024 and 512
 iDecimator =         4     ; try 8
 aOut      mincer    aTimePointer, 1, 1, giFox, kLock, iFFTsize, iDecimator

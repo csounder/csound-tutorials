@@ -20,10 +20,10 @@ gkOnOff   init      1                      ; On/Off
 ; VALUE DISPLAY BOXES LABEL | WIDTH | HEIGHT | X | Y
 
 ; LABEL            MIN    | MAX | EXP | TYPE |  DISP      | WIDTH | HEIGHT | X  | Y
-gkfrq     init      150                    ; Oscillator Freq., 1 to 5000
+gkfrq     init      150                    ; Oscillator frequency, 1 to 5000
 gkWidth   init      0.5                    ; Width, 0 to 1
 gkCenter  init      0                      ; Center, -1 to 1
-gkpostgain init      1                     ; Post Gain, 0 to 5
+gkpostgain init      1                     ; Post gain, 0 to 5
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS     TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE

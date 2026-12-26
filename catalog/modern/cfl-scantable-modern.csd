@@ -839,7 +839,7 @@ instr scanned
   traj2:i = 22        // Trajectory2
   traj3:i = 24        // Trajectory3
   traj4:i = 26        // Trajectory4
-  kport:k init 0      // portamento
+  kport:k init 0      // Portamento
 
   // scanu icondfn,irate,6666,22222,isprings,4444,5555,kmass,kstiff,kcentr,-.05,.1,.1,.1,0,ain,1,1
 
@@ -850,7 +850,7 @@ instr scanned
   klfo:k = lfo:k(amplfo, cpslfo, type)
 
   // powoftwo(kbend)
-  detune:k init 1     // pitch
+  detune:k init 1     // Pitch
   bend init 0
   kadsr:k = madsr:k(att, dec, sus, rel)
 
@@ -863,7 +863,7 @@ instr scanned
   right:a = a1 + a2   // right
 
   // section filters
-  selfilter:k init 0  // filters
+  selfilter:k init 0  // Filters
   cutoffx:k init 200  // cutoff
   resox:k init 0.1    // reso
 
@@ -961,8 +961,8 @@ instr scanned
   // section multifx
   fx1rt:k init 0.1    // fxrate
   fx2dt:k init 100    // fxdepth
-  multifx:k init 0    // multifx
-  drywet:k init 0     // levelfx
+  multifx:k init 0    // Multi effects
+  drywet:k init 0     // Effects level
 
   fxrate:k = tonek(fx1rt, 10)
   fxdepth:k = tonek(fx2dt, 10)
@@ -1031,13 +1031,13 @@ endin
 
 instr reverbx
 
-  revlvl:k init 0     // reverb
+  revlvl:k init 0     // Reverb
   size:k init 0.1     // room
   filt:k init 100     // revfilt
 
   a1:a = inleta("rev_outL") // segnale ingresso da instr scanned
   a2:a = inleta("rev_outR")
-  onoff:k init 1      // onoff
+  onoff:k init 1      // On
 
   al:a, ar:a reverbsc a1 * 0.8, a2 * 0.8, size, filt, sr, 0.2, 0
 
@@ -1060,7 +1060,7 @@ endin
 
 instr 99
 
-  voices:k init 1     // voices
+  voices:k init 1     // Voices
   kinstr:k init 1
   kactive:k = active:k(kinstr)
   if kactive > voices then

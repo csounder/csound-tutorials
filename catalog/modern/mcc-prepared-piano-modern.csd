@@ -29,35 +29,35 @@ grubber1@global:k init 1     // On/Off
 // value display boxes label  | width | height | x |  y
 
 // text box input      min | max |  step | type | width | height | x | y
-gposRat1@global:k init 0.6   // Position, 0 to 1
-gMDRRat1@global:k init 1000  // Mass Density Ratio, 0 to 10000
-gFrqRat1@global:k init 30    // Frequency, 0.1 to 1000
-gLenRat1@global:k init 0.001 // Length, 0 to 1
-gposRub1@global:k init 0.7   // Position, 0 to 1
-gMDRRub1@global:k init 1000  // Mass Density Ratio, 0 to 10000
-gFrqRub1@global:k init 40    // Frequency, 0 to 1000
-gLosRub1@global:k init 1000  // Loss, 0 to 10000
+gposRat1@global:k init 0.6   // Rattle 1: Position, 0 to 1
+gMDRRat1@global:k init 1000  // Rattle 1: Mass density ratio, 0 to 10000
+gFrqRat1@global:k init 30    // Rattle 1: Frequency, 0.1 to 1000
+gLenRat1@global:k init 0.001 // Rattle 1: Length, 0 to 1
+gposRub1@global:k init 0.7   // Rubber 1: Position, 0 to 1
+gMDRRub1@global:k init 1000  // Rubber 1: Mass density ratio, 0 to 10000
+gFrqRub1@global:k init 40    // Rubber 1: Frequency, 0 to 1000
+gLosRub1@global:k init 1000  // Rubber 1: Loss, 0 to 10000
 // set initial values  value | handle
 
 // sliders                     min |   max   | exp | type |   disp    | width | height | x  | y
-gMuteThresh@global:k init 0.9 // Mute Thresh., 0.1 to 1
-gmute@global:k init 0        // MUTE, 0 to 1
+gMuteThresh@global:k init 0.9 // Mute threshold, 0.1 to 1
+gmute@global:k init 0        // Mute, 0 to 1
 
-greinit@global:k init 0      // REINIT., 0 to 1
+greinit@global:k init 0      // Reinit, 0 to 1
 
-gfreqS@global:k init 100     // String Frequency (i-rate), 20 to 10000
-gkD@global:k init 0          // Detuning (i-rate), 0 to 5000
-gkK@global:k init 1          // Stiffness (i-rate), 1 to 1000
-gT30@global:k init 12        // 30 dB Decay time (i-rate), .1 to 30
-gkB@global:k init 0.002      // High Frequency Loss (i-rate), 0.0001 to 1
-gmass@global:k init 1        // Hammer Mass (i-rate), 0.0001 to 10
-gfreqH@global:k init 10000   // Hammer Frequency (i-rate), 20 to 40000
-ginit@global:k init -0.01    // Hammer Initial Position (i-rate), 0 to 0.5
-gpos@global:k init 0.09      // Hammer Position Along String (i-rate), .004 to .996
-gvel@global:k init 50        // Normalised String Velocity (i-rate), 0 to 100
-gsfreq@global:k init 0       // Scanning Frequency (i-rate), 0 to 100
-gsspread@global:k init 0.1   // Scanning Frequency Spread (i-rate), 0 to 1
-gOutGain@global:k init 0.75  // Output Gain, 0 to 1
+gfreqS@global:k init 100     // String frequency, 20 to 10000
+gkD@global:k init 0          // Detuning, 0 to 5000
+gkK@global:k init 1          // Stiffness, 1 to 1000
+gT30@global:k init 12        // 30 decay time, .1 to 30
+gkB@global:k init 0.002      // High frequency loss, 0.0001 to 1
+gmass@global:k init 1        // Hammer mass, 0.0001 to 10
+gfreqH@global:k init 10000   // Hammer frequency, 20 to 40000
+ginit@global:k init -0.01    // Hammer initial position, 0 to 0.5
+gpos@global:k init 0.09      // Hammer position along string, .004 to .996
+gvel@global:k init 50        // Normalized string velocity, 0 to 100
+gsfreq@global:k init 0       // Scanning frequency, 0 to 100
+gsspread@global:k init 0.1   // Scanning frequency spread, 0 to 1
+gOutGain@global:k init 0.75  // Output gain, 0 to 1
 // counters        min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gkNS@global:k init 3         // Number of Strings, 1 to 50
 

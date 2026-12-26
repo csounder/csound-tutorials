@@ -48,7 +48,7 @@ PORT:
   gbend1bow = gbend1bow - 0.5
 
   gampmidi1@global:i = ampmidi(1)
-  gporttime1@global:k = 0                          // Glide Time
+  gporttime1@global:k = 0                          // Glide time
   genv1@global:k = madsr:k(0.001, 1, 1, 0.2)
   schedkwhen 1, 0, 1, 2, 0, 3600
 endin

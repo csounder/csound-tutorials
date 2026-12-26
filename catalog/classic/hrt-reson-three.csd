@@ -34,7 +34,7 @@ ktrig     metro     10
 
 Sfile_new strcpy    ""                   ; INIT TO EMPTY STRING
 
-kcf       init      0.302                ; Filter_Cutoff, 0 to 1
+kcf       init      0.302                ; Filter cutoff, 0 to 1
 gkcf      tablei    kcf, giExp20000, 1
 
 kbw       init      0.864                ; Bandwidth, 0 to 1
@@ -42,9 +42,9 @@ gkbw      tablei    kbw, giExp10000, 1
 
 gkamp     init      0.03                 ; Amplitude
 
-gkopcode  init      0                    ; Opcode
+gkopcode  init      0                    ; Resonance
 gkskip    init      0                    ; Initialisation
-gkscl     init      0                    ; Mode
+gkscl     init      0                    ; Scaling mode
 
 gSfile    =         "Seashore.wav"       ; _Browse
 Sfile_old strcpyk   Sfile_new

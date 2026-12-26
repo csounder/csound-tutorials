@@ -50,19 +50,19 @@ endop
 instr 1
 
   // channel
-  drive:k init 0.5   // detune, 0 to 1
-  semi1:k init -12   // semi, -24 to 12
-  cut:k init 12000   // cutoff, 60 to 22000
-  reso:k init 0.2    // reso, 0.1 to 0.99
-  spread:k init 0.5  // spread, 0 to 1
-  att:i = 0.5        // att, 0.01 to 3
-  dec:i = 0.5        // dec, 0 to 1
-  sus:i = 0.8        // sus, 0 to 1
-  rel:i = 0.2        // rel, 0.01 to 3
-  lfoamp:k init 0    // lfoamp, 0 to 100
-  lforate:k init 0   // lforate, 0 to 20
-  lfoamp2:k init 0   // lfoamp2, 0 to 1000
-  lforate2:k init 0  // lforate2, 0 to 10
+  drive:k init 0.5   // Detune, 0 to 1
+  semi1:k init -12   // Semitones, -24 to 12
+  cut:k init 12000   // Cutoff, 60 to 22000
+  reso:k init 0.2    // Resonance, 0.1 to 0.99
+  spread:k init 0.5  // Spread, 0 to 1
+  att:i = 0.5        // ADSR amplitude: Attack, 0.01 to 3
+  dec:i = 0.5        // ADSR amplitude: Decay, 0 to 1
+  sus:i = 0.8        // ADSR amplitude: Sustain, 0 to 1
+  rel:i = 0.2        // ADSR amplitude: Release, 0.01 to 3
+  lfoamp:k init 0    // LFO: Amplitude, 0 to 100
+  lforate:k init 0   // LFO: Rate, 0 to 20
+  lfoamp2:k init 0   // LFO filter: Amplitude, 0 to 1000
+  lforate2:k init 0  // LFO filter: Rate, 0 to 10
   // midi
   midinn:i = p4
   amp:i = 1 * p5 / 127

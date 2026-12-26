@@ -15,12 +15,12 @@ nchnls    =         2
 
 ; instrument will be triggered by keyboard widget
           instr     1
-kGain     init      0.7    ; gain, 0 to 1
-kSawGain  init      0.7    ; sawG, 0 to 1
-kSawLFO   init      0.7    ; sawLFO, 0 to 1
-kSquareGain init      0.7  ; squareG, 0 to 1
+kGain     init      0.7    ; Gain, 0 to 1
+kSawGain  init      0.7    ; Saw G, 0 to 1
+kSawLFO   init      0.7    ; Saw LFO, 0 to 1
+kSquareGain init      0.7  ; Square G, 0 to 1
 
-kSquareLFO init      0.7   ; squareLFO, 0 to 1
+kSquareLFO init      0.7   ; Square LFO, 0 to 1
 
 kEnv      madsr     .1, .2, .6, .4
 kLFO1     lfo       kSawLFO, 1, 1

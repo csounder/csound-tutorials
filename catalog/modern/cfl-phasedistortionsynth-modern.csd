@@ -25,32 +25,32 @@ instr 1
   turnoff
   endif
 
-  tabsize:k init 4096 // Table Size, 8 to 4096
-  pdtype:i = 0        // PD Type, 0 to 1
+  tabsize:k init 4096 // Table size, 8 to 4096
+  pdtype:i = 0        // PD type, 0 to 1
 
-  gain_:k init -12    // Amp Gain, -96 to 0
+  gain_:k init -12    // Amplitude: Gain, -96 to 0
   kgain:k = gain_
   kgain = ampdbfs(kgain)
   ampvel:i = 1 * p5 / 127
-  atk:i = 0.002       // Amp Attack, 0.002 to 8
-  dcy:i = 0.002       // Amp Decay, 0.002 to 8
-  sus:i = 1           // Amp Sustain, 0 to 1
-  rel:i = 0.008       // Amp Release, 0.008 to 8
+  atk:i = 0.002       // Amplitude: Attack, 0.002 to 8
+  dcy:i = 0.002       // Amplitude: Decay, 0.002 to 8
+  sus:i = 1           // Amplitude: Sustain, 0 to 1
+  rel:i = 0.008       // Amplitude: Release, 0.008 to 8
   ampenv:a = madsr:a(atk, dcy, sus, rel)
   amp:a = kgain * ampenv * ampvel
 
   ifrq:i = cpsmidinn(p4)
   pchbnd:k init 0
 
-  pbrng:i = 2         // Pitchbend Range, 0 to 12
+  pbrng:i = 2         // Pitchbend range, 0 to 12
   kfrq:k = ifrq * powoftwo(pchbnd * pbrng / 12)
 
-  pdamt_:k init -0.5  // Phase Distortion, -1 to 1
+  pdamt_:k init -0.5  // Phase distortion, -1 to 1
   pdamt:k = pdamt_
   pdamt = port(pdamt, 0.01)
-  LFOamt:k init 0.3   // LFO Amount, -2 to 2
-  LFOfrq:k init 0.4   // LFO Freq, 0.01 to 20000
-  LFOshp:i = 0        // LFO Shape, 0 to 5
+  LFOamt:k init 0.3   // LFO: Amount, -2 to 2
+  LFOfrq:k init 0.4   // LFO: Frequency, 0.01 to 20000
+  LFOshp:i = 0        // LFO: Shape, 0 to 5
   klfo:k = lfo:k(LFOamt, LFOfrq, LFOshp)
   pdamt = pdamt + klfo
 
@@ -174,13 +174,13 @@ instr 1
   sigR = sig1R + sig2R + sig3R + sig4R
   endif
 
-  LPFfrq_:k init 22000 // LPF Freq, 200 to 22000
+  LPFfrq_:k init 22000 // Lowpass frequency, 200 to 22000
   LPFfrq:k = LPFfrq_
   LPFfrq = portk(LPFfrq, 0.01, -1)
   sigL = butlp(sigL, LPFfrq)
   sigR = butlp(sigR, LPFfrq)
 
-  DCswitch:i = 0      // DCremoval, 0 to 1
+  DCswitch:i = 0      // D cremoval, 0 to 1
   if DCswitch == 1 then
   sigL = dcblock(sigL)
   sigR = dcblock(sigR)

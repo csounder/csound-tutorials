@@ -18,13 +18,13 @@ nchnls    =         2
 
 ; SWITCHES                                              ON | OFF | TYPE | WIDTH | HEIGHT | X  | Y | OPCODE | INS | STARTTIM | DUR
 gkOnOff   init      1                                   ; On/Off
-gkswap    init      0                                   ; Swap Sources
+gkswap    init      0                                   ; Swap sources
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X  | Y | OPCODE
-gkcoefs   init      80                                  ; Num. Coefs., 1 to 200
-gkoctave  init      0                                   ; Octave, -3 to 3
-gksemitone init      0                                  ; Semitones, -12 to 12
-gkcents   init      0                                   ; Cents, -100 to 200
+gkcoefs   init      80                                  ; Number of coefficients, 1 to 200
+gkoctave  init      0                                   ; Pitch rescaling: Octave, -3 to 3
+gksemitone init      0                                  ; Pitch rescaling: Semitones, -12 to 12
+gkcents   init      0                                   ; Pitch rescaling: Cents, -100 to 200
 ; VALUE DISPLAY BOXES  LABEL | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN   | MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X  | Y
@@ -32,7 +32,7 @@ gkdepth   init      1                                   ; Depth of Cross Synthes
 gkgain    init      2                                   ; Gain, 0 to 50
 gkspeed1  init      0.75                                ; Speed 1, -2 to 2
 gkspeed2  init      -1                                  ; Speed 2, -2 to 2
-gkrvb     init      0.15                                ; Reverb Mix, 0 to 1
+gkrvb     init      0.15                                ; Reverb mix, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS    TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR

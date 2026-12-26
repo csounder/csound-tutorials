@@ -29,41 +29,41 @@ geqqfn@global:i = ftgen(0, 0, 4097, 7, -1, 4096, 1)
 
 instr 1
   // read in widgets
-  gpn1@global:k init 1      // pn1, 1 to 200
-  gpn2@global:k init 2      // pn2, 1 to 200
-  gpn3@global:k init 3      // pn3, 1 to 200
-  gpn4@global:k init 4      // pn4, 1 to 200
-  gpn5@global:k init 5      // pn5, 1 to 200
-  gpn6@global:k init 6      // pn6, 1 to 200
-  gpn7@global:k init 7      // pn7, 1 to 200
-  gpn8@global:k init 8      // pn8, 1 to 200
+  gpn1@global:k init 1      // Partial numbers: 1, 1 to 200
+  gpn2@global:k init 2      // Partial numbers: 2, 1 to 200
+  gpn3@global:k init 3      // Partial numbers: 3, 1 to 200
+  gpn4@global:k init 4      // Partial numbers: 4, 1 to 200
+  gpn5@global:k init 5      // Partial numbers: 5, 1 to 200
+  gpn6@global:k init 6      // Partial numbers: 6, 1 to 200
+  gpn7@global:k init 7      // Partial numbers: 7, 1 to 200
+  gpn8@global:k init 8      // Partial numbers: 8, 1 to 200
 
-  gstr1@global:k init 1     // str1, 0 to 1
-  gstr2@global:k init 0.5   // str2, 0 to 1
-  gstr3@global:k init 0.3   // str3, 0 to 1
-  gstr4@global:k init 0.25  // str4, 0 to 1
-  gstr5@global:k init 0.2   // str5, 0 to 1
-  gstr6@global:k init 0.16  // str6, 0 to 1
-  gstr7@global:k init 0.14287 // str7, 0 to 1
-  gstr8@global:k init 0.125 // str8, 0 to 1
+  gstr1@global:k init 1     // Strengths: 1, 0 to 1
+  gstr2@global:k init 0.5   // Strengths: 2, 0 to 1
+  gstr3@global:k init 0.3   // Strengths: 3, 0 to 1
+  gstr4@global:k init 0.25  // Strengths: 4, 0 to 1
+  gstr5@global:k init 0.2   // Strengths: 5, 0 to 1
+  gstr6@global:k init 0.16  // Strengths: 6, 0 to 1
+  gstr7@global:k init 0.14287 // Strengths: 7, 0 to 1
+  gstr8@global:k init 0.125 // Strengths: 8, 0 to 1
 
-  gmute1@global:k init 0    // mute1
-  gmute2@global:k init 0    // mute2
-  gmute3@global:k init 0    // mute3
-  gmute4@global:k init 0    // mute4
-  gmute5@global:k init 0    // mute5
-  gmute6@global:k init 0    // mute6
-  gmute7@global:k init 0    // mute7
-  gmute8@global:k init 0    // mute8
+  gmute1@global:k init 0    // Mutes: 1
+  gmute2@global:k init 0    // Mutes: 2
+  gmute3@global:k init 0    // Mutes: 3
+  gmute4@global:k init 0    // Mutes: 4
+  gmute5@global:k init 0    // Mutes: 5
+  gmute6@global:k init 0    // Mutes: 6
+  gmute7@global:k init 0    // Mutes: 7
+  gmute8@global:k init 0    // Mutes: 8
 
-  gsolo1@global:k init 0    // solo1
-  gsolo2@global:k init 0    // solo2
-  gsolo3@global:k init 0    // solo3
-  gsolo4@global:k init 0    // solo4
-  gsolo5@global:k init 0    // solo5
-  gsolo6@global:k init 0    // solo6
-  gsolo7@global:k init 0    // solo7
-  gsolo8@global:k init 0    // solo8
+  gsolo1@global:k init 0    // Solos: 1
+  gsolo2@global:k init 0    // Solos: 2
+  gsolo3@global:k init 0    // Solos: 3
+  gsolo4@global:k init 0    // Solos: 4
+  gsolo5@global:k init 0    // Solos: 5
+  gsolo6@global:k init 0    // Solos: 6
+  gsolo7@global:k init 0    // Solos: 7
+  gsolo8@global:k init 0    // Solos: 8
 
   SoloSum:k = gsolo1 + gsolo2 + gsolo3 + gsolo4 + gsolo5 + gsolo6 + gsolo7 + gsolo8
 
@@ -124,17 +124,17 @@ instr 1
   status8 = (1 - gmute8)
   endif
 
-  gph1@global:k init 0      // ph1, 0 to 360
-  gph2@global:k init 0      // ph2, 0 to 360
-  gph3@global:k init 0      // ph3, 0 to 360
-  gph4@global:k init 0      // ph4, 0 to 360
-  gph5@global:k init 0      // ph5, 0 to 360
-  gph6@global:k init 0      // ph6, 0 to 360
-  gph7@global:k init 0      // ph7, 0 to 360
-  gph8@global:k init 0      // ph8, 0 to 360
+  gph1@global:k init 0      // Phases: 1, 0 to 360
+  gph2@global:k init 0      // Phases: 2, 0 to 360
+  gph3@global:k init 0      // Phases: 3, 0 to 360
+  gph4@global:k init 0      // Phases: 4, 0 to 360
+  gph5@global:k init 0      // Phases: 5, 0 to 360
+  gph6@global:k init 0      // Phases: 6, 0 to 360
+  gph7@global:k init 0      // Phases: 7, 0 to 360
+  gph8@global:k init 0      // Phases: 8, 0 to 360
 
-  gbase@global:k init 1     // base, 0 to 200
-  gint@global:k init 2      // int, 0 to 200
+  gbase@global:k init 1     // Base, 0 to 200
+  gint@global:k init 2      // Int, 0 to 200
   gopcode@global:k init 3   // opcode
 
   // if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
@@ -170,7 +170,7 @@ UPDATE:
   gscal@global:k = min:k(gbase + gpn1, gbase + gpn2, gbase + gpn3, gbase + gpn4, gbase + gpn5, gbase + gpn6, gbase + gpn7, gbase + gpn8)
   rireturn
 
-  export:k init 0           // export
+  export:k init 0           // Export
   trig = changed(export)
   schedkwhen trig, 0, 0, 4, 0, 0.01
 
@@ -185,7 +185,7 @@ instr 3                     // sound producing instrument
   amp:i = 0.3 * p5 / 127    // amplitude from midi note velocity
   ifn:i = i(gtabsize)       // function table to be used by the oscillator. This will be dependent upon tables size selected.
 
-  kvoices:k init 8          // voices, 1 to 20
+  kvoices:k init 8          // Voices, 1 to 20
   trig:k = changed(kvoices)
   if trig == 1 then
   reinit update
@@ -207,8 +207,8 @@ update:
   outs sig * 2.5, sig * 2.5
   else
   wave:k init ifn
-  spread:k init 0.05        // spread, 0 to 1
-  speed:k init 1.5          // speed, 0 to 100
+  spread:k init 0.05        // Spread, 0 to 1
+  speed:k init 1.5          // Speed, 0 to 100
   // output opcode  CPS  | amd  |    fmd    |  pmd  | overlaps   | seed | L1MINF  | L1MAXF  | L2MINF  | L2MAXF  | lfomode | eqminf  | eqmaxf | eqminl | eqmaxl | eqminq | eqmaxq  | eqmode | kfn  | L1FN | L2FN | eqffn  | eqlf   |  eqqfn |  tabl  | outfn
   aL:a = oscbnk(cps / (gscal), 0, 0, spread, ivoices, rnd(1), 0, speed, 0, 0, 238, 0, 8000, 1, 1, 1, 1, -1, wave, gcos, gcos, geqffn, geqlfn, geqqfn)
   aR:a = oscbnk(cps / (gscal), 0, 0, -spread, ivoices, rnd(1), 0, -speed, 0, 0, 238, 0, 8000, 1, 1, 1, 1, -1, wave, gcos, gcos, geqffn, geqlfn, geqqfn)

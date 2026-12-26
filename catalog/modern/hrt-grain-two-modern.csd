@@ -26,7 +26,7 @@ instr 10                                             // gui
   trig:k = metro(10)
   if (trig == 1) then
   // buttons
-  options1:k init 0                                  // Interp
+  options1:k init 0                                  // Interpolate grain window
   options2:k init 0                                  // NoInterp
   options3:k init 0                                  // FreqCont
   options4:k init 0                                  // SkipInit
@@ -36,16 +36,16 @@ instr 10                                             // gui
 
   // sliders
   gamp@global:k init 0.25                            // Amplitude, 0 to 1
-  gdur@global:k init 0.25                            // GrainDuration, 0.001 to 1
-  gratio@global:k init 1                             // PitchRatio, 0.125 to 4
-  gcps@global:k init 300                             // PitchCPS, 1 to 5000
-  gfmd@global:k init 0                               // PitchOffset, 0 to 0.3
-  govrlp@global:k init 10                            // NbOverlaps, 1 to 200
-  gfrpow@global:k init 2                             // RndPitchVar, -2 to 2
-  gseedL@global:k init 0                             // SeedL, 0 to 2.14748e+09
-  gseedR@global:k init 0                             // SeedR, 0 to 2.14748e+09
-  gAtt@global:k init 0.05                            // Attack, 0.05 to 10
-  gRel@global:k init 0.05                            // Release, 0.05 to 10
+  gdur@global:k init 0.25                            // Grain duration ms, 0.001 to 1
+  gratio@global:k init 1                             // Pitch ratio sound file input, 0.125 to 4
+  gcps@global:k init 300                             // Pitch CPS waveform input, 1 to 5000
+  gfmd@global:k init 0                               // Pitch offset, 0 to 0.3
+  govrlp@global:k init 10                            // Number of overlaps, 1 to 200
+  gfrpow@global:k init 2                             // Distribution of random pitch variation, -2 to 2
+  gseedL@global:k init 0                             // Seed L, 0 to 2.14748e+09
+  gseedR@global:k init 0                             // Seed R, 0 to 2.14748e+09
+  gAtt@global:k init 0.05                            // Attack time, 0.05 to 10
+  gRel@global:k init 0.05                            // Release time, 0.05 to 10
   // menus
   gwfn@global:k init 0                               // GrainEnvelope, 0 to 5: Hanning | Percussive (straight segments) | Percussive (exponential segments) | Gate (with anti click ramp up and ramp down) | Reverse Percussive (straight segments) | Reverse Percussive (exponential segments)
   gsfn@global:k init 0                               // Input, 0 to 2: Sound File | Sine | Buzz

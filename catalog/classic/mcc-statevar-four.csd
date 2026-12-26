@@ -32,14 +32,14 @@ ktrig     metro     10
 
 Sfile_new strcpy    ""                                      ; INIT TO EMPTY STRING
 
-kcf       init      0.464                                   ; Filter_Cutoff, 0 to 1
+kcf       init      0.464                                   ; Filter cutoff, 0 to 1
 gkcf      tablei    kcf, giExp19000, 1
 
 gkq       init      7080.65                                 ; Resonance
-gkhpamp   init      0                                       ; HP_Amplitude
-gklpamp   init      1                                       ; LP_Amplitude, 0 to 1
-gkbpamp   init      0                                       ; BP_Amplitude
-gkbramp   init      0                                       ; BR_Amplitude, 0 to 1
+gkhpamp   init      0                                       ; High pass amplitude
+gklpamp   init      1                                       ; Low pass amplitude, 0 to 1
+gkbpamp   init      0                                       ; Band pass amplitude
+gkbramp   init      0                                       ; Band reject amplitude, 0 to 1
 
 gkosamps  init      3                                       ; Oversampling, 1 to 50
 gkstor    init      0                                       ; Initialisation

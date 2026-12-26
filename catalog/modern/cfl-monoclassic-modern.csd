@@ -11,64 +11,64 @@ ksmps = 32
 nchnls = 2
 0dbfs = 1
 
-gmod1freq_@global:k init 5        // Mod1 Frequency, 0 to 400
+gmod1freq_@global:k init 5        // Modulator: Modulation 1 frequency, 0 to 400
 gmod1freq@global:k init 5
-gmod1wf@global:k init 0           // Mod1 Waveform, 0 to 1
-gmod1menu1@global:k init 0        // Mod1 Menu1, 0 to 3
-gmod1menu1atten_@global:k init 0  // Mod1 Menu1 Atten, 0 to 1
+gmod1wf@global:k init 0           // Modulator: Modulation 1 waveform, 0 to 1
+gmod1menu1@global:k init 0        // Modulator: Modulation 1 menu 1, 0 to 3
+gmod1menu1atten_@global:k init 0  // Modulator: Modulation 1 menu 1 attenuation, 0 to 1
 gmod1menu1atten@global:k init 0
-gmod1menu2@global:k init 0        // Mod1 Menu2, 0 to 2
-gmod1menu2atten_@global:k init 0  // Mod1 Menu2 Atten, 0 to 1
+gmod1menu2@global:k init 0        // Modulator: Modulation 1 menu 2, 0 to 2
+gmod1menu2atten_@global:k init 0  // Modulator: Modulation 1 menu 2 attenuation, 0 to 1
 gmod1menu2atten@global:k init 0
-gmod1menu3@global:k init 0        // Mod1 Menu3, 0 to 4
-gmod1menu3atten_@global:k init 0  // Mod1 Menu3 Atten, 0 to 1
+gmod1menu3@global:k init 0        // Modulator: Modulation 1 menu 3, 0 to 4
+gmod1menu3atten_@global:k init 0  // Modulator: Modulation 1 menu 3 attenuation, 0 to 1
 gmod1menu3atten@global:k init 0
-gmod2freq_@global:k init 0.4      // Mod2 Frequency, 0 to 400
+gmod2freq_@global:k init 0.4      // Modulator: Modulation 2 frequency, 0 to 400
 gmod2freq@global:k init 0.4
-gmod2wf@global:k init 0           // Mod2 Waveform, 0 to 1
-gmod2menu1@global:k init 0        // Mod2 Menu1, 0 to 2
-gmod2menu1atten_@global:k init 0  // Mod2 Menu1 Atten, 0 to 1
+gmod2wf@global:k init 0           // Modulator: Modulation 2 waveform, 0 to 1
+gmod2menu1@global:k init 0        // Modulator: Modulation 2 menu 1, 0 to 2
+gmod2menu1atten_@global:k init 0  // Modulator: Modulation 2 menu 1 attenuation, 0 to 1
 gmod2menu1atten@global:k init 0
-gmod2menu2@global:k init 0        // Mod2 Menu2, 0 to 2
-gmod2menu2atten_@global:k init 0  // Mod2 Menu2 Atten, 0 to 1
+gmod2menu2@global:k init 0        // Modulator: Modulation 2 menu 2, 0 to 2
+gmod2menu2atten_@global:k init 0  // Modulator: Modulation 2 menu 2 attenuation, 0 to 1
 gmod2menu2atten@global:k init 0
-gmod2menu3@global:k init 0        // Mod2 Menu3, 0 to 4
-gmod2menu3atten_@global:k init 0  // Mod2 Menu3 Atten, 0 to 1
+gmod2menu3@global:k init 0        // Modulator: Modulation 2 menu 3, 0 to 4
+gmod2menu3atten_@global:k init 0  // Modulator: Modulation 2 menu 3 attenuation, 0 to 1
 gmod2menu3atten@global:k init 0
 gpbrng@global:k init 0            // Pitchbend, 0 to 24
 gcenttmp@global:k init 0          // Cents, -99 to 99
 gsemi@global:k init 0             // Semitones, -7 to 7
-gwvsl1@global:k init 0            // Osc1 Waveform, 0 to 1
-gcrs1@global:k init 1             // Osc1 Coarse, 1 to 4
-gpwm_@global:k init 0.5           // Osc1 PWM, 0.05 to 0.95
+gwvsl1@global:k init 0            // Oscillator 1: Waveform, 0 to 1
+gcrs1@global:k init 1             // Oscillator 1: Coarse, 1 to 4
+gpwm_@global:k init 0.5           // Oscillator 1: PWM, 0.05 to 0.95
 gpwm@global:k init 0.5
-gwvsl2@global:k init 0            // Osc2 Waveform, 0 to 2
-gcrs2@global:k init 1             // Osc2 Coarse, 1 to 4
-gfine_@global:k init 0            // Osc2 Fine, -0.99 to 0.99
+gwvsl2@global:k init 0            // Oscillator 2: Waveform, 0 to 2
+gcrs2@global:k init 1             // Oscillator 2: Coarse, 1 to 4
+gfine_@global:k init 0            // Oscillator 2: Fine, -0.99 to 0.99
 gfine@global:k init 0
-gosc1lvl_@global:k init 0.75      // Osc1 Level, 0 to 1
+gosc1lvl_@global:k init 0.75      // Oscillator 1: Level, 0 to 1
 gosc1lvl@global:k init 0.75
-gosc2lv1_@global:k init 0.75      // Osc2 Level, 0 to 1
+gosc2lv1_@global:k init 0.75      // Oscillator 2: Level, 0 to 1
 gosc2lv1@global:k init 0.75
-gnoiselvl_@global:k init 0        // Noise Level, 0 to 1
+gnoiselvl_@global:k init 0        // Noise level, 0 to 1
 gnoiselvl@global:k init 0
-gatt@global:k init 0.005          // Amp Attack, 0.001 to 5
-gdec@global:k init 0.001          // Amp Decay, 0.001 to 5
-gsus@global:k init 1              // Amp Sustain, 0.001 to 1
-grel@global:k init 0.2            // Amp Release, 0.001 to 5
-gfatt@global:k init 0.05          // Filter Attack, 0.001 to 5
-gfdec@global:k init 0.3           // Filter Decay, 0.001 to 5
-gfsus@global:k init 0.5           // Filter Sustain, 0.001 to 1
-gfrel@global:k init 0.2           // Filter Release, 0.001 to 5
-gbp1cf_@global:k init 500         // Filter1 Cutoff, 25 to 200
+gatt@global:k init 0.005          // Amplitude: Attack, 0.001 to 5
+gdec@global:k init 0.001          // Amplitude: Decay, 0.001 to 5
+gsus@global:k init 1              // Amplitude: Sustain, 0.001 to 1
+grel@global:k init 0.2            // Amplitude: Release, 0.001 to 5
+gfatt@global:k init 0.05          // Filter: Attack, 0.001 to 5
+gfdec@global:k init 0.3           // Filter: Decay, 0.001 to 5
+gfsus@global:k init 0.5           // Filter: Sustain, 0.001 to 1
+gfrel@global:k init 0.2           // Filter: Release, 0.001 to 5
+gbp1cf_@global:k init 500         // Filter: Filter 1 cutoff, 25 to 200
 gbp1cf@global:k init 500
-gbp2cf_@global:k init 1500        // Filter2 Cutoff, 400 to 1200
+gbp2cf_@global:k init 1500        // Filter: Filter 2 cutoff, 400 to 1200
 gbp2cf@global:k init 1500
-gbp1res_@global:k init 4          // Filter1 Resonance, 1 to 50
+gbp1res_@global:k init 4          // Filter: Filter 1 resonance, 1 to 50
 gbp1res@global:k init 4
-gbp2res_@global:k init 4          // Filter2 Resonance, 1 to 20
+gbp2res_@global:k init 4          // Filter: Filter 2 resonance, 1 to 20
 gbp2res@global:k init 4
-gmcf_@global:k init 1             // Master Filter Cutoff, 0.001 to 15
+gmcf_@global:k init 1             // Master filter cutoff, 0.001 to 15
 gmcf@global:k init 1
 
 turnon 10
@@ -176,7 +176,7 @@ instr 1000                        // Modulation gks
   gmod2freq = port(gmod2freq_, 0.01)
 
   if (gmod2wf == 0) then
-  gmod2wfsel@global:k = 1         // chooses triangle
+  gmod2wfsel@global:k = 1         // Chooses triangle
   elseif (gmod2wf == 1) then
   gmod2wfsel = 2                  // chooses square
   endif
@@ -270,7 +270,7 @@ instr 100
   elseif (gwvsl2 == 1) then
   gosc2wfsel = 2                  // chooses pwm
   elseif (gwvsl2 == 2) then
-  gosc2wfsel = 0                  // chooses saw
+  gosc2wfsel = 0                  // Chooses saw
   endif
   gfine = port(gfine_, 0.01)
 

@@ -36,17 +36,17 @@ aTap2     butbp     aTap2, acutoff, abw         ; bandpass filter (nb. within de
           endop
 
           instr     1                           ; read in widgets - this instrument runs constantly during performance
-gkfeedback init      0.999                      ; feedback, 0.9 to 1
-gkFiltRatio init      1                         ; FiltRatio, 0.5 to 32
-gkbw      init      16                          ; bw, 1 to 32
-gkatt     init      0.16                        ; att, 0 to 3
-gklegato  init      1                           ; legato
-gkLegSpeed init      0.05                       ; LegSpeed, 0.01 to 1
-gkVibDep  init      0.25                        ; VibDep, 0 to 1
-gkVibRte  init      3                           ; VibRte, 0.5 to 20
-gklevel   init      0.7                         ; level, 0 to 1
-gkPickupPos =         0.1                       ; PickupPos, 0.01 to 0.99
-gkInharm  init      0                           ; Inharm
+gkfeedback init      0.999                      ; Sustain, 0.9 to 1
+gkFiltRatio init      1                         ; Filter ratio, 0.5 to 32
+gkbw      init      16                          ; B width, 1 to 32
+gkatt     init      0.16                        ; Attack, 0 to 3
+gklegato  init      1                           ; Legato
+gkLegSpeed init      0.05                       ; Legato speed, 0.01 to 1
+gkVibDep  init      0.25                        ; Vibrato depth, 0 to 1
+gkVibRte  init      3                           ; Vibrato rate, 0.5 to 20
+gklevel   init      0.7                         ; Level, 0 to 1
+gkPickupPos =         0.1                       ; Pickup position, 0.01 to 0.99
+gkInharm  init      0                           ; Inharmonicity
           endin
 
           instr     2                           ; triggered via MIDI
@@ -74,7 +74,7 @@ iactive   =         i(gkactive)                 ; number of active notes of inst
           instr     3
 kporttime linseg    0, 0.001, 1                 ; portamento time function rises quickly from zero to a held value
 kporttime =         kporttime*gkLegSpeed        ; scale portamento time function with value from GUI knob widget
-iPlk      =         0.1                         ; Plk, 0.01 to 0.99
+iPlk      =         0.1                         ; Pluck position, 0.01 to 0.99
 
           if i(gklegato)==1 then                ; if we are in legato mode...
 krel      release                               ; sense when note has been released

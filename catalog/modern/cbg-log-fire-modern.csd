@@ -24,7 +24,7 @@ instr 1999             // the end
 endin
 
 instr CONTROLLER
-  PlayButton:k init 1  // playButton
+  PlayButton:k init 1  // Start fire
   if changed(PlayButton) == 1 then
   if PlayButton == 1 then
   event "i", "CRACKLE", 0, -1

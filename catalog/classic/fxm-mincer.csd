@@ -16,14 +16,14 @@ giFFTsizes ftgen     0, 0, 8, -2, 128, 256, 512, 1024, 2048, 4096, 8192 ; FFT SI
           instr     10                             ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkptr     init      0.1                            ; Manual_Pointer, 0 to 1
-gkspeed   init      1                              ; Pointer_Speed, -2 to 2
+gkptr     init      0.1                            ; Manual pointer, 0 to 1
+gkspeed   init      1                              ; Pointer speed, -2 to 2
 gkpitch   init      1                              ; Pitch, 0.125 to 4
-gkamp     init      1                              ; Amp, 0 to 5
+gkamp     init      1                              ; Amplitude, 0 to 5
 
 gklock    init      0                              ; Lock
-gkPtrMode init      1                              ; PtrMode, 0 to 1: Manual | Speed
-gkFFTsize init      3                              ; FFTsize, 0 to 5: 128 | 512 | 1024 | 2048 | 4096 | 8192
+gkPtrMode init      1                              ; Pointer mode, 0 to 1: Manual | Speed
+gkFFTsize init      3                              ; FFT size, 0 to 5: 128 | 512 | 1024 | 2048 | 4096 | 8192
           endif
           endin
 

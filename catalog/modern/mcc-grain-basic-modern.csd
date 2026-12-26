@@ -19,7 +19,7 @@ nchnls = 2
 
 // switches                              on | off | type | width | height | x | y | opcode | ins | starttim | idur
 gOnOff@global:k init 1                      // On/Off(MIDI)
-ggrnd@global:k init 0                       // Pointer Random/Static
+ggrnd@global:k init 0                       // Pointer random/static
 gMIDIToPch@global:k init 0                  // MIDI to Pitch
 gMIDIToDens@global:k init 0                 // MIDI to Density
 
@@ -30,18 +30,18 @@ gamp@global:k init 0.05                     // Amplitude, 0 to 1
 gdur@global:k init 0.25
 gkratio@global:k init 1
 gkcps@global:k init cpsoct(8)
-gfmd@global:k init 0                        // Pitch Randomization, 0 to .3
+gfmd@global:k init 0                        // Pitch randomization, 0 to .3
 gdens@global:k init 20
-gDensRnd@global:k init 0                    // Density Randomize Amount, 0 to 10
-gampoff@global:k init 0                     // Amplitude Offset, 0 to 1
-gAtt@global:k init 0.05                     // Attack Time, 0.05 to 10
-gRel@global:k init 0.05                     // Release, 0.05 to 10
-gRvbAmt@global:k init 0.1                   // Level, 0 to 1
-gRvbSize@global:k init 0.85                 // Size, 0 to 1
+gDensRnd@global:k init 0                    // Density randomize amount, 0 to 10
+gampoff@global:k init 0                     // Amplitude offset, 0 to 1
+gAtt@global:k init 0.05                     // Grain cloud envelope: Attack time, 0.05 to 10
+gRel@global:k init 0.05                     // Grain cloud envelope: Release, 0.05 to 10
+gRvbAmt@global:k init 0.1                   // Reverb: Level, 0 to 1
+gRvbSize@global:k init 0.85                 // Reverb: Size, 0 to 1
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gwfn@global:k init 1                        // Grain Envelope, 1 to 6
-gsfn@global:k init 1                        // Sound File Input, 1 to 5
+gwfn@global:k init 1                        // Grain envelope, 1 to 6
+gsfn@global:k init 1                        // Sound file input, 1 to 5
 
 // text boxes                                              type | font | size | width | height | x | y
 
@@ -55,7 +55,7 @@ gsfn@global:k init 1                        // Sound File Input, 1 to 5
 // record output panel
 
 // buttons                         label       | on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gfileopen@global:k init 0                   // File Open
+gfileopen@global:k init 0                   // File open
 grecord@global:k init 0                     // Record
 
 grecL@global:a init 0                       // initialize record signal audio variable left channel (to zero / silence)

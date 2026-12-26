@@ -22,7 +22,7 @@ Tab2@global:i = ftgen(2, 0, 8192, 11, 20)
 gcenttmp@global:k init 0    // Cents, -100 to 100
 gsemi@global:k init 0       // Semitones, -12 to 12
 gpregn@global:k init 9.451  // Pregain, 0.001 to 100.001
-grate@global:k init 1.251   // Wah Rate, 0.001 to 10.001
+grate@global:k init 1.251   // Wah rate, 0.001 to 10.001
 
 turnon 22
 

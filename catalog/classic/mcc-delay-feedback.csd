@@ -29,10 +29,10 @@ gkinput   init      0
 
 ; SLIDERS                    MIN |  MAX | EXP | TYPE |      DISP    | WIDTH | HEIGHT | X | Y
 gkdlt     init      .5                           ; Delay Time (sec), .001 to 1
-gkmix     init      0.5                          ; Dry/Wet Mix, 0 to 1
-gkfeedamt init      0.7                          ; Feedback Ratio, -1 to 1
-gkamp     init      .7                           ; Output Amplitude Rescaling, 0 to 1
-gkporttime init      0.3                         ; Portamento Time, 0 to 2
+gkmix     init      0.5                          ; Dry/wet mix, 0 to 1
+gkfeedamt init      0.7                          ; Feedback ratio, -1 to 1
+gkamp     init      .7                           ; Output amplitude rescaling, 0 to 1
+gkporttime init      0.3                         ; Portamento time, 0 to 2
 gkingain  init      0                            ; Live Input Gain, 0 to 1
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 

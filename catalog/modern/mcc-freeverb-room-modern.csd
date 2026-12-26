@@ -32,9 +32,9 @@ ginput@global:k init 0
 // counters        min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gskip@global:k init 0         // Initialisation 0-On 1-Off, 0 to 1
 // sliders                    min | max | exp | type | disp   | width | height | x | y
-gRoomSize@global:k init 0.5   // Room Size, 0 to 1
-gHFDamp@global:k init 0.5     // High Frequency Damping, 0 to 1
-gmix@global:k init 0.5        // Dry/Wet Mix, 0 to 1
+gRoomSize@global:k init 0.5   // Room size, 0 to 1
+gHFDamp@global:k init 0.5     // High frequency damping, 0 to 1
+gmix@global:k init 0.5        // Dry/wet mix, 0 to 1
 gingain@global:k init 0       // Live Input Gain, 0 to 1
 // set_initial_values  value | handle
 

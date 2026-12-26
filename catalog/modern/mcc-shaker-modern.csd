@@ -24,8 +24,8 @@ gamp@global:k init 0.2      // Amplitude, 0 to 1
 gfreq@global:k init 1       // Frequency, .5 to 20000
 gbeans@global:k init 30     // Number of Beans, 1 to 500
 gdamp@global:k init 0.99    // Damping, 0.98 to 1
-gdecay@global:k init 0      // Decay Time (i-rate), 0 to 1
-goutgain@global:k init 0.5  // Output Gain, 0 to 10
+gdecay@global:k init 0      // Decay time, 0 to 1
+goutgain@global:k init 0.5  // Output gain, 0 to 10
 // counters       min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gtimes@global:k init 5      // Number of Shakes, 0 to 50
 // set initial values of fltk valuators

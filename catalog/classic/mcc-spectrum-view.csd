@@ -15,44 +15,44 @@ gicos     ftgen     0, 0, 131072, 11, 1
 giFFTSizes[] fillarray 512, 1024, 2048, 4096, 8192
 
           instr     1
-kFFTIndex init      2     ; FFTSize, 1 to 5: 512 | 1024 | 2048 | 4096 | 8192
+kFFTIndex init      2     ; FFT size, 1 to 5: 512 | 1024 | 2048 | 4096 | 8192
 kFFTSize  =         giFFTSizes[kFFTIndex-1]
 kFFTSize  init      1024
 kporttime linseg    0, 0.01, 0.05
-kcf       =         1000  ; cf, 1 to 20000
+kcf       =         1000  ; Frequency, 1 to 20000
 kcf       portk     kcf, kporttime
-kres      init      0.5   ; res, -0.99 to 0.99
-kord      init      8     ; ord, 1 to 80
+kres      init      0.5   ; Res./f back, -0.99 to 0.99
+kord      init      8     ; Ordinates, 1 to 80
 kQ        init      1     ; Q, 0.1 to 10
-ksep      init      1     ; sep, -3 to 3
-kMode1    init      1     ; Mode1
-kMode2    init      0     ; Mode2
+ksep      init      1     ; Separation, -3 to 3
+kMode1    init      1     ; Mode 1
+kMode2    init      0     ; Mode 2
 kMode     =         kMode1 + (kMode2*2)
 kMode     init      1
 kBypass   init      1     ; Bypass
-kLPF      init      0     ; LPF
-kHPF      init      0     ; HPF
-kBPF      init      0     ; BPF
-kBRF      init      0     ; BRF
-kLPFRes   init      0     ; LPFRes
+kLPF      init      0     ; Lowpass
+kHPF      init      0     ; Highpass
+kBPF      init      0     ; Bandpass
+kBRF      init      0     ; Bandreject
+kLPFRes   init      0     ; Lowpass resonance
 kPhaser   init      0     ; Phaser
 kComb     init      0     ; Comb
 kLive     init      1     ; Live
-kWhite    init      0     ; White
-kPink     init      0     ; Pink
+kWhite    init      0     ; White noise
+kPink     init      0     ; Pink noise
 kSawtooth init      0     ; Sawtooth
 kSquare   init      0     ; Square
 kPulse    init      0     ; Pulse
 kBuzz     init      0     ; Buzz
-kOscillatorFreq =         300 ; OscillatorFreq, 1 to 11025
-kNH       init      40    ; NH, 1 to 80
-kLH       init      1     ; LH, 1 to 20
-kMul      init      1     ; Mul, 0 to 2
-kPW       init      0.005 ; PW, 0.005 to 0.995
+kOscillatorFreq =         300 ; Oscillator frequency, 1 to 11025
+kNH       init      40    ; Number of harmonics, 1 to 80
+kLH       init      1     ; Lowest harmonic, 1 to 20
+kMul      init      1     ; Power mult, 0 to 2
+kPW       init      0.005 ; Pulse width, 0.005 to 0.995
 kOscillatorFreq portk     kOscillatorFreq, kporttime
 
-kSmooth   init      0.5   ; smooth, 0 to 5
-kAudioGain =         0.1  ; AudioGain, 0 to 5
+kSmooth   init      0.5   ; Smooth, 0 to 5
+kAudioGain =         0.1  ; Audio gain, 0 to 5
 kAudioGain portk     kAudioGain, kporttime
 
           if kLive==1 then
@@ -152,7 +152,7 @@ ioverlap  =         ifftsize/4
 iwinsize  =         ifftsize
 iwintype  =         1
 
-kgain     init      6     ; gain, 0 to 99
+kgain     init      6     ; Y zoom, 0 to 99
 
 fSig      pvsanal   aSig*kgain*2, ifftsize, ioverlap, iwinsize, iwintype
 fSig2     pvsblur   fSig, kSmooth, 5

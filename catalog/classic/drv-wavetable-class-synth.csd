@@ -16,29 +16,29 @@ nchnls    =         2
 ; instrument will be triggered by keyboard widget
           instr     15
 
-iwf       =         1                   ; OWF, 1 to 17: Sine | Saw 5x | Square 5x | EP1 DeFuria | EP1 GEN9 | EP2 DeFuria | Vib DeFuria | Timpani DeFuria | TingShaw Sethares | ChacoRock Sethares | BellTone Risset | Saw Asc | Saw Dsc | Tri1 | Tri2 | Square Line | Pulse 25
+iwf       =         1                   ; Oscillator wave, 1 to 17: Sine | Saw 5x | Square 5x | EP1 DeFuria | EP1 GEN9 | EP2 DeFuria | Vib DeFuria | Timpani DeFuria | TingShaw Sethares | ChacoRock Sethares | BellTone Risset | Saw Asc | Saw Dsc | Tri1 | Tri2 | Square Line | Pulse 25
 
 ; ;;;;;;;;;;;; MAIN
 
-kPan      init      0.5                 ; masterPan, 0 to 1
-kMas      init      0.8                 ; masterV, 0 to 1
+kPan      init      0.5                 ; Amplitude: Pan, 0 to 1
+kMas      init      0.8                 ; Amplitude: Master, 0 to 1
 
 ; ;;;;;;;;;;;; AFINADOR
 
-kFINE     init      0                   ; FINE, -1 to 1
-kCOARSE   init      0                   ; COARSE, -12 to 12
-kRANGE    init      0                   ; RANGE, -2 to 2
+kFINE     init      0                   ; Tuner: Fine, -1 to 1
+kCOARSE   init      0                   ; Tuner: Coarse, -12 to 12
+kRANGE    init      0                   ; Tuner: Range, -2 to 2
 kCOARSE1  pow       2, kCOARSE / 12
 kFINE1    pow       2, kFINE / 12
 kRANGE1   pow       2, kRANGE
 
 ; ;;;;;;;;;;;;; AEG
 
-kSwEG1    init      0                   ; SwEG1
-iA1       =         0.001               ; A1, 0.001 to 10
-iD1       =         0.001               ; D1, 0.001 to 10
-iS1       =         0.8                 ; S1, 0 to 1
-iR1       =         0.001               ; R1, 0.001 to 10
+kSwEG1    init      0                   ; EG 1 on
+iA1       =         0.001               ; Amplitude envelope: Attack, 0.001 to 10
+iD1       =         0.001               ; Amplitude envelope: Decay, 0.001 to 10
+iS1       =         0.8                 ; Amplitude envelope: Sustain, 0 to 1
+iR1       =         0.001               ; Amplitude envelope: Release, 0.001 to 10
 kAEG      madsr     iA1, iD1, iS1, iR1
 
           if kSwEG1 == 0 then
@@ -47,18 +47,18 @@ kAEG      =         1
 
 ; ;;;;;;;;;;;; LFO TO FILTRO
 
-kRES      init      0.5                 ; RES, 0 to 1
-kCUTOFF   init      20000               ; CUTOFF, 0 to 20000
-kFsw      init      0                   ; Fsw
-iA3       =         0                   ; A3, 0.001 to 10
-iD3       =         0.001               ; D3, 0.001 to 10
-iS3       =         0.8                 ; S3, 0 to 1
-iR3       =         0.001               ; R3, 0.001 to 10
-kSwEG3    init      0                   ; SwEG3
-kLsw3     init      0                   ; Lsw3
-kLrate3   init      0.2                 ; Lrate3, 0 to 20
-kLamount3 init      0.5                 ; Lamount3, 0 to 1
-iLWF3     =         1                   ; LWF3, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
+kRES      init      0.5                 ; Filter: Resonance, 0 to 1
+kCUTOFF   init      20000               ; Filter: Cutoff, 0 to 20000
+kFsw      init      0                   ; Filter on
+iA3       =         0                   ; Filter envelope: Attack, 0.001 to 10
+iD3       =         0.001               ; Filter envelope: Decay, 0.001 to 10
+iS3       =         0.8                 ; Filter envelope: Sustain, 0 to 1
+iR3       =         0.001               ; Filter envelope: Release, 0.001 to 10
+kSwEG3    init      0                   ; EG 3 on
+kLsw3     init      0                   ; LFO 3 on
+kLrate3   init      0.2                 ; LFO to filter: Rate, 0 to 20
+kLamount3 init      0.5                 ; LFO to filter: Amount, 0 to 1
+iLWF3     =         1                   ; LFO to filter: Wave, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
 
           if kFsw == 0 then
 kCUTOFF   =         20000
@@ -80,10 +80,10 @@ kLFOFilter =         1
 
 ; ;;;;;;;;; LFO => Amplificador - TREMOLOS
 
-kLsw1     init      0                   ; Lsw1
-iLWF1     =         1                   ; LWF1, 1 to 6: Sine | Tri | Sqr 1 | Sqr 2 | Saw Up | Saw Down
-kLrate1   init      0.2                 ; Lrate1, 0 to 20
-kLamount1 init      0.5                 ; Lamount1, 0 to 1
+kLsw1     init      0                   ; LFO to amplitude: On
+iLWF1     =         1                   ; LFO to amplitude: Wave, 1 to 6: Sine | Tri | Sqr 1 | Sqr 2 | Saw Up | Saw Down
+kLrate1   init      0.2                 ; LFO to amplitude: Rate, 0 to 20
+kLamount1 init      0.5                 ; LFO to amplitude: Amount, 0 to 1
 
           if iLWF1 == 3 then
 iLWF1     =         4
@@ -97,11 +97,11 @@ kLFOA     =         1
 
 ; ;;;;;;;;;; Pitch EG
 
-kSWEG2    init      0                   ; SwEG2
-iA2       =         0.001               ; A2, 0.001 to 10
-iD2       =         0.001               ; D2, 0.001 to 10
-iS2       =         1                   ; S2, 0 to 1
-iR2       =         0.001               ; R2, 0.001 to 10
+kSWEG2    init      0                   ; Pitch envelope: On
+iA2       =         0.001               ; Pitch envelope: Attack, 0.001 to 10
+iD2       =         0.001               ; Pitch envelope: Decay, 0.001 to 10
+iS2       =         1                   ; Pitch envelope: Sustain, 0 to 1
+iR2       =         0.001               ; Pitch envelope: Release, 0.001 to 10
 
 kmax2     chnget    "max2"
 kmin2     chnget    "min2"
@@ -118,10 +118,10 @@ kPEG      =         1
 
 ; ;;;;;;;LFO ==> Pitch "SIRENAS"
 
-kLsw2     init      0                   ; Lsw2
-iLWF2     =         1                   ; LWF2, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
-kLrate2   init      0.2                 ; Lrate2, 0 to 20
-kLamount2 init      0.5                 ; Lamount2, 0 to 1
+kLsw2     init      0                   ; LFO to pitch: On
+iLWF2     =         1                   ; LFO to pitch: Wave, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
+kLrate2   init      0.2                 ; LFO to pitch: Rate, 0 to 20
+kLamount2 init      0.5                 ; LFO to pitch: Amount, 0 to 1
 
 kLFOP     lfo       kLamount2, kLrate2, iLWF2 - 1 ; sale bipolar
 kLFOP     =         4 - 1.5 * ( 1 - kLFOP) ; interpolacion lineal

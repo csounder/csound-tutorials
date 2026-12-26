@@ -4091,16 +4091,16 @@ endin
 
 instr 1                            // Read in widgets
   gInstr@global:k init 5           // Instr
-  gAAtt@global:k init 0.0001       // AAtt, 0.0001 to 1
-  gADec@global:k init 7            // ADec, 0.001 to 30
-  gASus@global:k init 0            // ASus, 0 to 1
-  gARel@global:k init 7            // ARel, 0.01 to 30
-  gLev@global:k init 0.1           // Lev, 0 to 5
-  gFDec@global:k init 7            // FDec, 0.001 to 30
-  gFSus@global:k init 0            // FSus, 0 to 1
-  gFRel@global:k init 7            // FRel, 0.1 to 30
-  gFAmt@global:k init 8            // FAmt, 0 to 10
-  gF_OS@global:k init 0            // F_OS, -4 to 10
+  gAAtt@global:k init 0.0001       // A: Attack, 0.0001 to 1
+  gADec@global:k init 7            // A: Decay, 0.001 to 30
+  gASus@global:k init 0            // A: Sustain, 0 to 1
+  gARel@global:k init 7            // A: Release, 0.01 to 30
+  gLev@global:k init 0.1           // Level, 0 to 5
+  gFDec@global:k init 7            // F: Decay, 0.001 to 30
+  gFSus@global:k init 0            // F: Sustain, 0 to 1
+  gFRel@global:k init 7            // F: Release, 0.1 to 30
+  gFAmt@global:k init 8            // F: Amount, 0 to 10
+  gF_OS@global:k init 0            // F: Offset, -4 to 10
 endin
 
 instr 2                            // sound generating instrument
@@ -4133,9 +4133,9 @@ instr 2                            // sound generating instrument
 endin
 
 instr 3                            // Chorus Effect
-  gChoMix@global:k init 0.5        // ChoMix, 0 to 1
-  gChoRte@global:k init 0.96       // ChoRte, 0 to 20
-  gChoDep@global:k init 0.01       // ChoDep, 0 to 0.1
+  gChoMix@global:k init 0.5        // Chorus: Mix, 0 to 1
+  gChoRte@global:k init 0.96       // Chorus: Rate, 0 to 20
+  gChoDep@global:k init 0.01       // Chorus: Depth, 0 to 0.1
 
   if gChoMix == 0 kgoto SKIP_CHORUS
   porttime:k = linseg:k(0, 0.001, 1)

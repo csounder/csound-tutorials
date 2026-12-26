@@ -31,7 +31,7 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
 ktrig     metro     10
           if (ktrig == 1) then
 gkShapeAmount init      0.808                                 ; Waveshaping_Amount
-kOutputGain init      0.692                                   ; Output_Gain, 0 to 1
+kOutputGain init      0.692                                   ; Output gain, 0 to 1
 gkOutputGain tablei    kOutputGain, giExp50, 1
 
           endif

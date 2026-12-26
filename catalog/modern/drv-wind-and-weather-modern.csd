@@ -17,7 +17,7 @@ seed 0
 // Written by Rory Walsh, 2016.
 
 instr 1
-  kGain:k init 0.5  // gain, 0 to 1
+  kGain:k init 0.5  // Gain, 0 to 1
 
   aNoise:a = pinker()
 

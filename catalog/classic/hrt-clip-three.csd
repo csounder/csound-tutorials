@@ -34,7 +34,7 @@ klimit    init      0.322                               ; Limit, 0 to 1
 gklimit   tablei    klimit, giExp1, 1
 
 gkarg     init      0.164                               ; Clipping_Point
-kpostgain init      0.368                               ; Post_Gain, 0 to 1
+kpostgain init      0.368                               ; Post gain, 0 to 1
 gkpostgain tablei    kpostgain, giExp1000, 1
 
 gkmeth    init      0                                   ; Method

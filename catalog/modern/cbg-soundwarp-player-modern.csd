@@ -29,25 +29,25 @@ gwfn6@global:i = ftgen(0, 0, 131072, 5, 0.001, 128000, 1, 3072, 0.001) // revers
 
 instr 1
   gloop@global:k = chnget:k("loop")
-  gPlayStop@global:k init 0                    // PlayStop
-  gfreeze@global:k = 0                         // freeze
+  gPlayStop@global:k init 0                    // Play/stop
+  gfreeze@global:k = 0                         // Freeze
   gfreeze = 1 - gfreeze
-  gtranspose@global:k = 0                      // transpose, -48 to 48
-  goverlap@global:k init 100                   // overlap, 1 to 500
-  ggrsize@global:k init 1600                   // grsize, 1 to 40000
-  ggrsizeOS@global:k init 0.5                  // grsizeOS, 0 to 5
-  gshape@global:k init 1                       // shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
-  gmode@global:k init 1                        // mode, 1 to 3: Speed | Pointer | Region
+  gtranspose@global:k = 0                      // Transpose, -48 to 48
+  goverlap@global:k init 100                   // Overlaps, 1 to 500
+  ggrsize@global:k init 1600                   // Size, 1 to 40000
+  ggrsizeOS@global:k init 0.5                  // Size offset, 0 to 5
+  gshape@global:k init 1                       // Shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
+  gmode@global:k init 1                        // Mode, 1 to 3: Speed | Pointer | Region
 
-  gspeed@global:k init 1                       // speed, 0 to 5
-  gptrOS@global:k init 0                       // ptrOS, 0 to 1
-  gport@global:k init 0.01                     // port, 0 to 30
+  gspeed@global:k init 1                       // Speed, 0 to 5
+  gptrOS@global:k init 0                       // Ptr offset, 0 to 1
+  gport@global:k init 0.01                     // Portamento, 0 to 30
   porttime:k = linseg:k(0, 0.001, 1)
-  ginskip@global:k init 0                      // inskip, 0 to 1
-  glevel@global:k init 0.4                     // level, 0 to 1
-  gLoopStart@global:k init 0                   // beg
-  gLoopLen@global:k init 0                     // len
-  gPchBndRng@global:k init 2                   // PchBnd, 0 to 24
+  ginskip@global:k init 0                      // Start in the file, 0 to 1
+  glevel@global:k init 0.4                     // Level, 0 to 1
+  gLoopStart@global:k init 0                   // Beginning
+  gLoopLen@global:k init 0                     // Length
+  gPchBndRng@global:k init 2                   // Pitch bend, 0 to 24
 
   // show or hide widgets
   change:k = changed(gmode)
@@ -93,7 +93,7 @@ RAMP_FUNC:
   gtranspose = ((MOUSE_Y * 2) - 1) * gtranspose // , -gktranspose, gktranspose
   schedkwhen StartScrub, 0, 0, 2, 0, -1
   else
-  ptr:k init 0.5                               // ptr, 0 to 1
+  ptr:k init 0.5                               // Pointer, 0 to 1
   gptr = portk(ptr, gport * porttime)
 
   endif
@@ -116,8 +116,8 @@ instr 2                                        // triggered by 'play/stop' butto
   turnoff
   endif
   if gReady=1 then                             // i.e. if a file has been loaded
-  AttTim:i = 0.01                              // AttTim, 0 to 5
-  RelTim:i = 0.05                              // RelTim, 0.01 to 5
+  AttTim:i = 0.01                              // Attack time, 0 to 5
+  RelTim:i = 0.05                              // Release time, 0.01 to 5
   if AttTim > 0 then                           // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0)  // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else
@@ -190,16 +190,16 @@ endin
 instr 3                                        // MIDI triggered instrument
   cps:i = cpsmidinn(p4)                        // read in midi note data as cycles per second
   amp:i = 1 * p5 / 127                         // read in midi velocity (as a value within the range 0 - 1)
-  PchBnd:k = 0                                 // read in pitch bend
+  PchBnd:k = 0                                 // Read in pitch bend
   PchBnd *= gPchBndRng
-  AttTim:i = 0.01                              // AttTim, 0 to 5
-  RelTim:i = 0.05                              // RelTim, 0.01 to 5
+  AttTim:i = 0.01                              // Attack time, 0 to 5
+  RelTim:i = 0.05                              // Release time, 0.01 to 5
   MidiRef:i = 60                               // MidiRef, 0 to 127
   FrqRatio:i = cps / cpsmidinn(MidiRef)        // derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
 
   if gReady=1 then                             // i.e. if a file has been loaded
-  AttTim = 0.01                                // AttTim, 0 to 5
-  RelTim = 0.05                                // RelTim, 0.01 to 5
+  AttTim = 0.01                                // Attack time, 0 to 5
+  RelTim = 0.05                                // Release time, 0.01 to 5
   if AttTim > 0 then                           // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0)  // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else

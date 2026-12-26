@@ -40,16 +40,16 @@ gasig2    =         gasig2 + aout
 ; output. The phase shifter follows the output
 ; of the ensemble.
 
-kVcf1     init      0.31999999     ; Vcf1, 0 to 2
-kVcf2     init      7883.44824219  ; Vcf2, 100 to 10000
-kLfoWave  init      3              ; LfoWave, 0 to 3: Sine | Saw Down | Saw Up | Triangle
-kLfoDepth init      0.93           ; LfoDepth, 0 to 1
-kLfoFreq  init      18.2001        ; LfoFreq, 0.001 to 20
-kPhFreq   init      7376           ; PhFreq, 200 to 8000
-kPhFdbk   init      0.8918         ; PhFdbk, -0.99 to 0.95
-kPhQ      init      3.8125         ; PhQ, 0.25 to 4
-kPhStages init      16             ; PhStages, 1 to 16
-kPhSep    init      3.55           ; PhSep, 0.25 to 4
+kVcf1     init      0.31999999     ; Phaser: Vowel X, 0 to 2
+kVcf2     init      7883.44824219  ; Phaser: Vowel Y, 100 to 10000
+kLfoWave  init      3              ; LFO: Shape, 0 to 3: Sine | Saw Down | Saw Up | Triangle
+kLfoDepth init      0.93           ; LFO: Depth, 0 to 1
+kLfoFreq  init      18.2001        ; LFO: Frequency, 0.001 to 20
+kPhFreq   init      7376           ; Phaser: Frequency, 200 to 8000
+kPhFdbk   init      0.8918         ; Phaser: Feedback, -0.99 to 0.95
+kPhQ      init      3.8125         ; Phaser: Q, 0.25 to 4
+kPhStages init      16             ; Phaser: Order, 1 to 16
+kPhSep    init      3.55           ; Phaser: Separation, 0.25 to 4
 
 ivib      =         p4 * .00025    ; Determines amount of pitch change/vibrato/
 ; chorusing. A value of 1 gives moderately thick
@@ -123,9 +123,9 @@ end:
 ; reverb, as described by John Stautner and Miller
 ; Puckette, "Designing Multi-Channel Reverberators,"
 
-kRevWet   init      0.94           ; RevWet, 0 to 1
-kRevSize  init      0.9242         ; RevSize, 0.05 to 0.99
-kRevColor init      0.98           ; RevColor, 0 to 1
+kRevWet   init      0.94           ; Hard freeverb: D/w, 0 to 1
+kRevSize  init      0.9242         ; Hard freeverb: Size, 0.05 to 0.99
+kRevColor init      0.98           ; Hard freeverb: Color, 0 to 1
 
 atap      multitap  ga2, 0.00043, 0.0215, 0.00268, 0.0298, 0.00485, 0.0572, 0.00595, 0.0708, 0.00741, 0.0797, 0.0142, \
                       0.134, 0.0217, 0.181, 0.0272, 0.192, 0.0379, 0.346, 0.0841, 0.504

@@ -61,17 +61,17 @@ endop
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
-  rate:k init 0.5                                         // rate, 0 to 14
-  depth:k init 0.5                                        // depth, 0 to 1
-  freq:k init 0.4                                         // freq, 0 to 1
-  fback:k init 0.4                                        // fback, 0 to 1
-  stages:k init 8                                         // stages, 1 to 64
-  level:k init 1                                          // level, 0 to 1
-  mix:k init 0.5                                          // mix, 0 to 1
-  shape:k init 1                                          // shape, 1 to 7: Triangle | Sine | Square | Saw | Saw | Rand.Int | Rand.S&H
+  rate:k init 0.5                                         // Rate, 0 to 14
+  depth:k init 0.5                                        // Depth, 0 to 1
+  freq:k init 0.4                                         // Frequency, 0 to 1
+  fback:k init 0.4                                        // Feedback, 0 to 1
+  stages:k init 8                                         // Stages, 1 to 64
+  level:k init 1                                          // Level, 0 to 1
+  mix:k init 0.5                                          // Mix, 0 to 1
+  shape:k init 1                                          // Shape, 1 to 7: Triangle | Sine | Square | Saw | Saw | Rand.Int | Rand.S&H
 
   // input
-  input:k init 1                                          // input, 1 to 3: Live | Tone | Noise
+  input:k init 1                                          // Input, 1 to 3: Live | Tone | Noise
   if input=1 then
   a1:a = diskin2:a("fox.wav", 1, 0, 1)                    // the live input
   a2:a = a1

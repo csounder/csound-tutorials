@@ -24,35 +24,35 @@ instr 1
 
   kX:k init 0              // X
   kY:k init 0              // Y
-  HeadX:k = 0              // HeadX
-  HeadY:k = 0              // HeadY
-  Separation:k = 0.25      // Separation, 0 to 0.5
+  HeadX:k = 0              // Head: X
+  HeadY:k = 0              // Head: Y
+  Separation:k = 0.25      // Mics: Separation, 0 to 0.5
   Separation = 0.5 - Separation
-  Distance:k = 0.5         // Distance, 0 to 1
+  Distance:k = 0.5         // Mics: Distance, 0 to 1
   Distance = 1 - Distance
-  Radius:k init 1          // Radius, 0 to 1
-  CSpeed:k = 0.25          // CSpeed, -1 to 1
+  Radius:k init 1          // Circle: Radius, 0 to 1
+  CSpeed:k = 0.25          // Circle: Speed, -1 to 1
   CSpeed = (CSpeed^3) * 20
-  CShape:k init 1          // CShape, 1 to 4: CURVE | STRAIGHT | LOOP | RANDOM
-  CSquash:k init 0.5       // CSquash, 0 to 1
-  CSkew:k init 0.25        // CSkew, 0 to 0.5
-  kDoppler:k init 0.1      // Doppler, 0 to 0.5
-  Amplitude:k init 60      // Amplitude, 0 to 240
-  Panning:k init 24        // Panning, 0 to 90
-  CircleOnOff:k init 1     // CircleOnOff
-  MicsOnOff:k init 1       // MicsOnOff
-  HeadOnOff:k init 0       // HeadOnOff
-  FollowTime:k init 0.05   // FollowTime, 0 to 1
-  RvbAmt:k init 0.05       // RvbAmt, 0 to 1
-  gRvbSize@global:k init 0.8 // RvbSize, 0.1 to 0.99
-  gRvbDamp@global:k init 8000 // RvbDamp, 1000 to 20000
-  RvbDiff:k = 0.8          // RvbDiff, 0 to 1
+  CShape:k init 1          // Circle: C shape, 1 to 4: CURVE | STRAIGHT | LOOP | RANDOM
+  CSquash:k init 0.5       // Circle: Ellipse, 0 to 1
+  CSkew:k init 0.25        // Circle: Skew, 0 to 0.5
+  kDoppler:k init 0.1      // Scaling: Doppler, 0 to 0.5
+  Amplitude:k init 60      // Scaling: Amplitude, 0 to 240
+  Panning:k init 24        // Scaling: Panning, 0 to 90
+  CircleOnOff:k init 1     // Circle: On
+  MicsOnOff:k init 1       // Mics on off
+  HeadOnOff:k init 0       // Head on off
+  FollowTime:k init 0.05   // Setup: Follow time, 0 to 1
+  RvbAmt:k init 0.05       // Reverb: Amount, 0 to 1
+  gRvbSize@global:k init 0.8 // Reverb: Size, 0.1 to 0.99
+  gRvbDamp@global:k init 8000 // Reverb: Damping, 1000 to 20000
+  RvbDiff:k = 0.8          // Reverb: Diffusion, 0 to 1
   RvbDiff = 1 - RvbDiff
-  HFDistLoss:k = 7         // HFDistLoss, 0 to 10
+  HFDistLoss:k = 7         // Scaling: High frequency loss, 0 to 10
   HFDistLoss = (10 - HFDistLoss) + 4
   PortRamp:k = linseg:k(0, 0.001, 1)
-  MonoIn:k init 1          // MonoIn
-  StereoIn:k init 0        // StereoIn
+  MonoIn:k init 1          // Setup: Mono
+  StereoIn:k init 0        // Setup: Stereo
 
   // toggle mics/head
   if changed:k(MicsOnOff) == 1 then

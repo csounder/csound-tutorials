@@ -22,7 +22,7 @@ gOnOff@global:k init 1                   // On/Off
 
 // min  | max | exp | type |   disp   | width | height | x | y
 gGain@global:k init 0.7                  // Gain, 0 to 1
-gMix@global:k init 0.17                  // Dry/Wet Mix, 0 to 1
+gMix@global:k init 0.17                  // Dry/wet mix, 0 to 1
 // borders    type | font | size | width | height | x | y
 
 // labels made invisible

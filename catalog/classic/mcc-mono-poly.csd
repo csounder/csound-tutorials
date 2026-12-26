@@ -28,54 +28,54 @@ nchnls    =         2
 ; AMPLITUDE
 
 ; KNOBS        MIN    |   MAX | EXP|  TYPE |  DISP    | WIDTH | X | Y
-gkgliss   init      .005                             ; Port.Tim., 0 to 1
-gkamp     init      0.2                              ; Amp., 0 to 1
-gktrmdep  init      0                                ; Trem.Amt., 0 to 1
-gkvibdep  init      .1                               ; Vib.Amt., 0 to 1
-gkmodfreq init      5                                ; Mod.Frq., 0 to 20
+gkgliss   init      .005                             ; Portamento time, 0 to 1
+gkamp     init      0.2                              ; Amplitude, 0 to 1
+gktrmdep  init      0                                ; Tremolo amount, 0 to 1
+gkvibdep  init      .1                               ; Vibrato amount, 0 to 1
+gkmodfreq init      5                                ; Modulation frequency, 0 to 20
 gkpw      init      0.5
-gkmul     init      1                                ; Mul., 0 to 2
+gkmul     init      1                                ; Buzz parameters: Multiplier, 0 to 2
 ; PITCH
-gkPStrLev init      1                                ; Str.Lev., 0.125 to 2
-gkPAttTim init      .00001                           ; Att.Tim., 0.001 to 1
-gkPAttLev init      1                                ; Att.Lev., 0.125 to 2
-gkPDecTim init      .00001                           ; Dec.Tim., 0.001 to 1
-gkPRelTim init      .00001                           ; Rel.Tim., 0.001 to 5
-gkPRelLev init      1                                ; Rel.Lev., 0.125 to 2
+gkPStrLev init      1                                ; Pitch envelope: Start level, 0.125 to 2
+gkPAttTim init      .00001                           ; Pitch envelope: Attack time, 0.001 to 1
+gkPAttLev init      1                                ; Pitch envelope: Attack level, 0.125 to 2
+gkPDecTim init      .00001                           ; Pitch envelope: Decay time, 0.001 to 1
+gkPRelTim init      .00001                           ; Pitch envelope: Release time, 0.001 to 5
+gkPRelLev init      1                                ; Pitch envelope: Release level, 0.125 to 2
 ; FILTER
-gkFAttTim init      0.001                            ; Att.Tim., 0.001 to 8
-gkFAttLev init      1                                ; Att.Lev., 0 to 1
-gkFDecTim init      0.8                              ; Dec.Tim., 0.001 to 8
-gkFSusLev init      0.616                            ; Sus.Lev., 0 to 1
-gkFRelTim init      0.1                              ; Rel.Tim., 0.001 to 8
-gkFRelLev init      0                                ; Rel.Lev., 0 to 1
-gkFEnvAmt init      8                                ; Env.Amt., 0 to 10
+gkFAttTim init      0.001                            ; Filter envelope: Attack time, 0.001 to 8
+gkFAttLev init      1                                ; Filter envelope: Attack level, 0 to 1
+gkFDecTim init      0.8                              ; Filter envelope: Decay time, 0.001 to 8
+gkFSusLev init      0.616                            ; Filter envelope: Sustain level, 0 to 1
+gkFRelTim init      0.1                              ; Filter envelope: Release time, 0.001 to 8
+gkFRelLev init      0                                ; Filter envelope: Release level, 0 to 1
+gkFEnvAmt init      8                                ; Filter envelope: Envelope amount, 0 to 10
 
-gkBaseFrq init      2                                ; Base.Frq., 4 to 14
-gkRes     init      0.7                              ; Res., 0 to 1
+gkBaseFrq init      2                                ; Filter: Base frequency, 4 to 14
+gkRes     init      0.7                              ; Filter: Resonance, 0 to 1
 ; AMPLITUDE
-gkAAttTim init      0.001                            ; Att.Tim., 0.001 to 5
-gkAAttLev init      1                                ; Att.Lev., 0 to 1
-gkADecTim init      0.001                            ; Dec.Tim., 0.001 to 5
-gkASusLev init      1                                ; Sus.Lev., 0 to 1
-gkARelTim init      0.001                            ; Rel.Tim., 0.001 to 5
+gkAAttTim init      0.001                            ; Amplitude envelope: Attack time, 0.001 to 5
+gkAAttLev init      1                                ; Amplitude envelope: Attack level, 0 to 1
+gkADecTim init      0.001                            ; Amplitude envelope: Decay time, 0.001 to 5
+gkASusLev init      1                                ; Amplitude envelope: Sustain level, 0 to 1
+gkARelTim init      0.001                            ; Amplitude envelope: Release time, 0.001 to 5
 ; DELAY
-gkDlyAmt  init      0.2                              ; Level, 0 to 1
-gkDlyTim  init      0.9                              ; Time, 0.01 to 2
-gkDlyFB   init      0.2                              ; Feedback, 0 to 1
+gkDlyAmt  init      0.2                              ; Delay: Level, 0 to 1
+gkDlyTim  init      0.9                              ; Delay: Time, 0.01 to 2
+gkDlyFB   init      0.2                              ; Delay: Feedback, 0 to 1
 ; REVERB
-gkRvbAmt  init      0.2                              ; Level, 0 to 1
-gkRvbTim  init      0.8                              ; Time, 0.4 to 0.99
+gkRvbAmt  init      0.2                              ; Reverb: Level, 0 to 1
+gkRvbTim  init      0.8                              ; Reverb: Time, 0.4 to 0.99
 ; CHORUS
-gkChoAmt  init      0.5                              ; Level, 0 to 1
-gkChoDep  init      0.4                              ; Depth, 0 to 1
-gkChoRte  init      1                                ; Rate, 0.001 to 10
+gkChoAmt  init      0.5                              ; Chorus: Level, 0 to 1
+gkChoDep  init      0.4                              ; Chorus: Depth, 0 to 1
+gkChoRte  init      1                                ; Chorus: Rate, 0.001 to 10
 
 ; FLCOUNTERS          MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkBendRnge init      2                               ; Bend Range, 0 to 24
+gkBendRnge init      2                               ; Bend range, 0 to 24
 gkwave    init      2                                ; Waveform: 1-Saw 2-PW/Sq. 3-Tri/Saw/Ramp 4-Buzz, 1 to 4
-gkharm    init      30                               ; Number of Harms., 1 to 100
-gklh      init      0                                ; Lowest Harm., 1 to 100
+gkharm    init      30                               ; Buzz parameters: Number of harmonics, 1 to 100
+gklh      init      0                                ; Buzz parameters: Lowest harmonic, 1 to 100
 
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 

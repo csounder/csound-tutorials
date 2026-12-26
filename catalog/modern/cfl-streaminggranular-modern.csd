@@ -18,12 +18,12 @@ nchnls = 2
 // ; Adapted for CsoundForLive by Colman O'Reilly
 // ;  www.csoundforlive.com
 
-ggrainrate@global:k init 66                   // Grain Rate, 1 to 200
-gcent@global:k init 0                         // Pitch Shift, -1200 to 1200
-ggrainamp@global:k init 1                     // Output Gain, 0.001 to 4
-gdist@global:k init 0.5                       // Grain Distribution, 0 to 1
-gposrand@global:k init 984                    // Position Random, 0 to 5000
-gcentrand@global:k init 31                    // Pitch Random, 0 to 999
+ggrainrate@global:k init 66                   // Grain: Rate, 1 to 200
+gcent@global:k init 0                         // Pitch: Shift, -1200 to 1200
+ggrainamp@global:k init 1                     // Output gain, 0.001 to 4
+gdist@global:k init 0.5                       // Grain: Distribution, 0 to 1
+gposrand@global:k init 984                    // Position random, 0 to 5000
+gcentrand@global:k init 31                    // Pitch: Random, 0 to 999
 seed 0
 
 gWin1@global:i = ftgen(1, 0, 4096, 20, 1, 1)  // Hamming
@@ -60,7 +60,7 @@ instr 1
   aR:a = aL
   LiveInPre:a = (aL + aR) * 0.5
 
-  LiveInGain:k init 0.9                       // Input Gain, 0.001 to 4
+  LiveInGain:k init 0.9                       // Input gain, 0.001 to 4
   LiveInPost:a = LiveInPre * LiveInGain
   iphasfreq:i = 1 / (ftlen(gLiveBuf) / sr)
   freeze:k init 0                             // Freeze, 0 to 1
@@ -71,11 +71,11 @@ instr 1
   gTrigDisp@global:k = metro(10)
   gdbrange@global:k = 50
 
-  grainsize:k init 59                         // Grain Size, 0.001 to 100
-  grainfine:k init 1                          // Grain Fine, 0.01 to 1
+  grainsize:k init 59                         // Grain: Size, 0.001 to 100
+  grainfine:k init 1                          // Grain: Fine, 0.01 to 1
   ggrainsize@global:k = grainsize * grainfine
 
-  winshape:k init 0                           // Grain Window, 0 to 8
+  winshape:k init 0                           // Grain: Window, 0 to 8
   event_i "i", 10, 0, -1, i(winshape) + 1
   kchanged:k = changed(winshape)
   if kchanged == 1 then

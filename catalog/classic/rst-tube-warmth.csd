@@ -196,17 +196,17 @@ kclip     =         kclipL==1 || kclipR==1 ? 1 : 0
 
           instr     1
 
-ktest     init      0                                       ; test
+ktest     init      0                                       ; Test
 
-kmono     init      0                                       ; mono
-kbypass   init      0                                       ; bypass
+kmono     init      0                                       ; Mono
+kbypass   init      0                                       ; OL
 kpregain  =         ampdb(0)
 kpostgain =         ampdb(0)
-kdrywet   init      1                                       ; drywet, -1 to 1
-kbalance  init      0                                       ; balance, -1 to 1
+kdrywet   init      1                                       ; Dry/wet, -1 to 1
+kbalance  init      0                                       ; Balance, -1 to 1
 
-kdrive    init      0                                       ; drive, 0 to 10
-kblend    init      0                                       ; blend, -10 to 10
+kdrive    init      0                                       ; Tube warmth: Drive, 0 to 10
+kblend    init      0                                       ; Tube warmth: Blend, -10 to 10
 
 ; change bypass text
           if changed(kbypass)==1 then

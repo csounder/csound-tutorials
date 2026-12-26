@@ -16,18 +16,18 @@ gExp3000@global:i = ftgen(0, 0, 129, -25, 0, 20.0, 128, 3000.0) // table for exp
 gExp20000@global:i = ftgen(0, 0, 129, -25, 0, 20.0, 128, 20000.0) // table for exp slider
 
 instr 10                                             // gui
-  gOscGain@global:k init 0.26                        // Oscillator_Gain, 0 to 1
-  OscFrq:k init 0.218                                // Oscillator_Freq, 0 to 1
+  gOscGain@global:k init 0.26                        // Oscillator gain, 0 to 1
+  OscFrq:k init 0.218                                // Oscillator frequency, 0 to 1
   gOscFrq@global:k = tablei:k(OscFrq, gExp3000, 1)
 
   OscLPF:k init 0.398                                // Tone, 0 to 1
   gOscLPF@global:k = tablei:k(OscLPF, gExp20000, 1)
 
   gOscRes@global:k init 0.714                        // Resonance, 0 to 1
-  gmix@global:k init 0.562                           // Mix, 0 to 1
-  gChoDepth@global:k init 0.012                      // Chorus_Modulation_Depth, 0 to 0.05
-  gChoRate@global:k init 0.785                       // Chorus_Modulation_Rate, 0.001 to 14
-  gphs@global:k init 0.854                           // Right_Channel_Phase, 0 to 1
+  gmix@global:k init 0.562                           // Dry wet mix, 0 to 1
+  gChoDepth@global:k init 0.012                      // Chorus modulation depth, 0 to 0.05
+  gChoRate@global:k init 0.785                       // Chorus modulation rate, 0.001 to 14
+  gphs@global:k init 0.854                           // Right channel phase radians, 0 to 1
 endin
 
 instr 1                                              // generates audio signal

@@ -21,12 +21,12 @@ gOnOff@global:k init 0                  // Pluck!
 // sliders                   min |  max  | exp | type |   disp    | width | height | x  | y
 gamp@global:k init 0.2                  // Amplitude, 0 to 1
 gcps@global:k init 400                  // Frequency, 1 to 20000
-gantcps@global:k init 400               // Frequency (Buffer) (i-rate), 1 to 20000
-gparm1@global:k init 0                  // Smoothing Parameter 1, 0 to 1
-gparm2@global:k init 0                  // Smoothing Parameter 2, 0 to 1
+gantcps@global:k init 400               // Frequency buffer, 1 to 20000
+gparm1@global:k init 0                  // Smoothing parameter 1, 0 to 1
+gparm2@global:k init 0                  // Smoothing parameter 2, 0 to 1
 // counters        min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gmeth@global:k init 1                   // Decay Type (i-rate), 1 to 6
-gkfn@global:k init 0                    // Initial Buffer, 0 to 1
+gmeth@global:k init 1                   // Decay type, 1 to 6
+gkfn@global:k init 0                    // Initial buffer, 0 to 1
 // text boxes                    type | font | size | width | height | x | y
 
 // set initial values of fltk valuators

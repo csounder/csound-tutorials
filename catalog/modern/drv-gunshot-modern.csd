@@ -34,7 +34,7 @@ instr FIRE_GUN
   kEnv2:k = linseg:k(1, Dur2, 1, 0, 0, 1, 0)
   ExitBurst = ExitBurst * kEnv2
 
-  Dur3:i = 0.200  // noiseLevel, 0 to 1
+  Dur3:i = 0.200  // Noise level, 0 to 1
   Env:a = expon:a(0.4, Dur3, 0.0001)
   aEnv2:a = expon:a(1, 10 * 0.3, 0.0001)
   NoiseBurst:a = noise(1, 0)

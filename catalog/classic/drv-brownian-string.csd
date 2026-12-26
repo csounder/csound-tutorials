@@ -66,15 +66,15 @@ katt      =         0
 
           xtratim   10
 
-iimpact   =         1    ; impact, 0 to 1
-iattt     =         0.02 ; attack, 0.001 to 1
-izeta     =         .8   ; fric, 0 to 100
-izetar    =         10   ; fricr, 0 to 1000
-ktemp0    =         .02  ; temp, 0 to 300
-itempr    =         0.5  ; tempr, 0 to 10
-knlin     init      .4   ; nlin, 0 to 100
-istereo   =         0    ; stereo, 0 to 1: off | on
-invert    =         0    ; invert, 0 to 1: off | on
+iimpact   =         1    ; Impact, 0 to 1
+iattt     =         0.02 ; Attack, 0.001 to 1
+izeta     =         .8   ; Damping, 0 to 100
+izetar    =         10   ; D release, 0 to 1000
+ktemp0    =         .02  ; Temperature, 0 to 300
+itempr    =         0.5  ; T release, 0 to 10
+knlin     init      .4   ; Nonlinearity, 0 to 100
+istereo   =         0    ; Stereo, 0 to 1: off | on
+invert    =         0    ; Invert, 0 to 1: off | on
 
 ktempe    expsegr   1, 10, 1, itempr, 1e-10
 iom       =         6.28318531*cpsmidinn(p4)
@@ -141,8 +141,8 @@ gaRight   =         gaRight + dcblock(aposr)
 
           instr     110
 
-kVolume   init      1    ; volume, 0.01 to 10
-invert    =         0    ; invert, 0 to 1: off | on
+kVolume   init      1    ; Volume, 0.01 to 10
+invert    =         0    ; Invert, 0 to 1: off | on
 
 aLeft     =         kVolume*gaLeft
 aRight    =         kVolume*gaRight

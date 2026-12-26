@@ -18,20 +18,20 @@ nchnls    =         2
           instr     1
 
 ; channel
-kmodfreq  init      1                                     ; mod, 0 to 10
-ksemi1    init      -12                                   ; semi, -24 to 12
-kdetune   init      0                                     ; detune, -2 to 2
-kindex    init      0                                     ; index, 0 to 2
-kfback    init      0                                     ; fback, 0 to 0.1
-kspread   init      .5                                    ; spread, 0 to 1
-iatt      =         .5                                    ; att, 0.01 to 3
-idec      =         .5                                    ; dec, 0 to 1
-isus      =         .8                                    ; sus, 0 to 1
-irel      =         .2                                    ; rel, 0.01 to 3
-iatt2     =         .5                                    ; att2, 0.01 to 3
-idec2     =         .5                                    ; dec2, 0 to 1
-isus2     =         .8                                    ; sus2, 0 to 1
-irel2     =         .2                                    ; rel2, 0.01 to 3
+kmodfreq  init      1                                     ; Modulation, 0 to 10
+ksemi1    init      -12                                   ; Semitones, -24 to 12
+kdetune   init      0                                     ; Detune, -2 to 2
+kindex    init      0                                     ; Index, 0 to 2
+kfback    init      0                                     ; Feedback, 0 to 0.1
+kspread   init      .5                                    ; ADSR index modulation: Spread, 0 to 1
+iatt      =         .5                                    ; ADSR amplitude: Attack, 0.01 to 3
+idec      =         .5                                    ; ADSR amplitude: Decay, 0 to 1
+isus      =         .8                                    ; ADSR amplitude: Sustain, 0 to 1
+irel      =         .2                                    ; ADSR amplitude: Release, 0.01 to 3
+iatt2     =         .5                                    ; ADSR index modulation: Attack, 0.01 to 3
+idec2     =         .5                                    ; ADSR index modulation: Decay, 0 to 1
+isus2     =         .8                                    ; ADSR index modulation: Sustain, 0 to 1
+irel2     =         .2                                    ; ADSR index modulation: Release, 0.01 to 3
 klfoamp   chnget    "lfoamp"
 klforate  chnget    "lforate"
 klfoamp2  chnget    "lfoamp2"                             ; lfo x filter

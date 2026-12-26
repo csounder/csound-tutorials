@@ -24,29 +24,29 @@ instr 1
 
   iBase:i = cpsmidinn(p4)
   Amp:i = (p5 / 127 * 0dbfs)
-  iVexp:i = 1     // vexp, 0 to 2
-  Pbrange:i = 2   // pbend, 0 to 12
-  Vib:k init 0    // vib, 0 to 1
-  Fvib:k init 5   // fvib, 0.1 to 20
-  Trem:k init 0   // trem, 0 to 5
-  Ftrem:k init 5  // ftrem, 0.1 to 20
-  Dim:i = 8       // dim, 2 to 8
+  iVexp:i = 1     // Velocity exp, 0 to 2
+  Pbrange:i = 2   // P bend range, 0 to 12
+  Vib:k init 0    // Vibrato, 0 to 1
+  Fvib:k init 5   // Frequency vibrato, 0.1 to 20
+  Trem:k init 0   // Tremolo, 0 to 5
+  Ftrem:k init 5  // Frequency tremolo, 0.1 to 20
+  Dim:i = 8       // Dimension, 2 to 8
   Seq1:i = 4      // seq1
-  Seq2:i = 3      // seq2, 1 to 3: all | 0 | odd
-  Fexp:i = 1      // fexp, 0 to 3
-  Xmode:i = 0     // xmode, 0 to 1: off | on
-  Xarat:i = 0     // xarat, -0.99 to 0.99
-  Arat:i = 1      // arat, 0.001 to 999
-  fdamp:i = 0     // pdecay, 0 to 1
-  Att:i = 0.02    // att, 0.01 to 1
-  Dec:i = 0.5     // dec, 0 to 1
-  Xdec:i = 0      // xdec, 0 to 1
-  Sus:i = 0.1     // sus, 0 to 1
-  iRel:i = 0.1    // rel, 0 to 5
-  Relv:i = 1      // relv, 0 to 1
-  Xlow:i = 0      // xlow, 0 to 48
-  Xhigh:i = 0     // xhigh, 0 to 48
-  Fcent:i = 1000  // fcent, 10 to 20000
+  Seq2:i = 3      // Seq 2, 1 to 3: all | 0 | odd
+  Fexp:i = 1      // Exponent, 0 to 3
+  Xmode:i = 0     // X mode, 0 to 1: off | on
+  Xarat:i = 0     // Xarat, -0.99 to 0.99
+  Arat:i = 1      // Arat, 0.001 to 999
+  fdamp:i = 0     // P damp, 0 to 1
+  Att:i = 0.02    // Envelope: Attack, 0.01 to 1
+  Dec:i = 0.5     // Envelope: Decay, 0 to 1
+  Xdec:i = 0      // X decay, 0 to 1
+  Sus:i = 0.1     // Envelope: Sustain, 0 to 1
+  iRel:i = 0.1    // Envelope: Release, 0 to 5
+  Relv:i = 1      // Relv, 0 to 1
+  Xlow:i = 0      // Low, 0 to 48
+  Xhigh:i = 0     // High, 0 to 48
+  Fcent:i = 1000  // Center, 10 to 20000
 
   // print iBase
 
@@ -146,14 +146,14 @@ endin
 
 instr 2
 
-  Mvib:k init 0   // mvib
-  Mtrem:k init 0  // mtrem
-  Fcouple:k init 0 // mfcouple
-  Fvib:k init 5   // fvib, 0.1 to 20
-  Ftrem:k init 5  // ftrem, 0.1 to 20
-  Xarat:k init 0  // xarat, -0.99 to 0.99
-  CCarat:k init 0 // carat
-  Arat:k init 1   // arat, 0.001 to 999
+  Mvib:k init 0   // Modulator: Modulation vibrato
+  Mtrem:k init 0  // Modulator: Modulation tremolo
+  Fcouple:k init 0 // Mfcouple
+  Fvib:k init 5   // Frequency vibrato, 0.1 to 20
+  Ftrem:k init 5  // Frequency tremolo, 0.1 to 20
+  Xarat:k init 0  // Xarat, -0.99 to 0.99
+  CCarat:k init 0 // Carat
+  Arat:k init 1   // Arat, 0.001 to 999
 
   if (Mvib != 0) then
   Vibm:k init 0   // controller 1, 0 to 1
@@ -197,9 +197,9 @@ endin
 
 instr 10
 
-  Room:k init 0.9 // room, 0 to 1
-  Damp:k init 0.35 // damp, 0 to 1
-  Wet:k init 0.5  // wet, 0 to 1
+  Room:k init 0.9 // Room size, 0 to 1
+  Damp:k init 0.35 // Damping, 0 to 1
+  Wet:k init 0.5  // Dry/wet, 0 to 1
 
   Lrev:a, Rrev:a freeverb gDry, gDry, Room, Damp, sr, 0
   Dry:k = 1 - Wet

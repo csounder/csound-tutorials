@@ -18,8 +18,8 @@ giwavemodes ftgen     0, 0, 8, -2, 0, 10, 12
 ; When values from sliders are to be used on the init pass,
 ; they must be read outside the instrument, because
 ; they are not read during the init pass
-gkwave    init      1       ; wave, 0 to 2: saw | square | triangle
-gkfreq    init      703.03  ; freq, 200 to 800
+gkwave    init      1       ; Select waveform from this menu, 0 to 2: saw | square | triangle
+gkfreq    init      703.03  ; Frequency, 200 to 800
           endin
 
           instr     10

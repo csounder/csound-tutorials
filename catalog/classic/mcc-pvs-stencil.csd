@@ -22,8 +22,8 @@ gkOnOff   init      1                           ; On/Off
 ; SLIDERS       MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X  | Y
 gkgain    init      0                           ; Gain, 0 to 1
 gklevel   init      10                          ; Level, 0 to 100
-gkDryWet  init      1                           ; Dry/Wet Mix, 0 to 1
-gkOutGain init      1                           ; Output Gain, 0 to 2
+gkDryWet  init      1                           ; Dry/wet mix, 0 to 1
+gkOutGain init      1                           ; Output gain, 0 to 2
 ; SET INITIAL VALUES FOR VALUATORS VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL                 WIDTH | HEIGHT | X | Y

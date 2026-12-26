@@ -24,8 +24,8 @@ gkMinX    init      0                        ; , 0 to 1
 gkMaxX    init      1                        ; , 0 to 1
 gkMinY    init      0                        ; , 0 to 1
 gkMaxY    init      1                        ; , 0 to 1
-gkXFreq   init      1                        ; X:Frequency, .001 to 10
-gkYFreq   init      1                        ; Y:Frequency, .001 to 10
+gkXFreq   init      1                        ; X:frequency, .001 to 10
+gkYFreq   init      1                        ; Y:frequency, .001 to 10
 gkXi_h    init      1                        ; X:Interpolating <-> Sample and Hold, 0 to 1
 gkYi_h    init      1                        ; Y:Interpolating <-> Sample and Hold, 0 to 1
 gkgain    init      0.03                     ; Gain, 0 to 0.2

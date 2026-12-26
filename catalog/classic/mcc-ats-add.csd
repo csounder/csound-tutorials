@@ -21,14 +21,14 @@ gkOnOff   init      1                                     ; On/Off
 
 ; SLIDERS       MIN | MAX | EXP | TYPE | DISP    |  WIDTH | HEIGHT | X |  Y
 gkptr     init      0.5                                   ; Pointer, 0 to 1
-gkfmod    init      0.5                                   ; Pitch Modulation, 0.25 to 4
+gkfmod    init      0.5                                   ; Pitch modulation, 0.25 to 4
 gkspeed   init      0.1                                   ; Speed, -2 to 2
-gkporttime init      0.01                                 ; Portamento Time, 0 to 1
-gkRvbAmt  init      0                                     ; Reverb Amount, 0 to 1
+gkporttime init      0.01                                 ; Portamento time, 0 to 1
+gkRvbAmt  init      0                                     ; Reverb amount, 0 to 1
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | POS_X | POS_Y | OPCODE
 gkpartials init      30                                   ; Partials, 1 to 317
-gkpartialoffset init      8                               ; P. Offset, 0 to 200
-gkpartialincr init      7                                 ; P. Incr., 1 to 200
+gkpartialoffset init      8                               ; P offset, 0 to 200
+gkpartialincr init      7                                 ; P increment, 1 to 200
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS     TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR

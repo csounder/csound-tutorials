@@ -32,12 +32,12 @@ ktrig     metro     10
 
 Sfile_new strcpy    ""                                      ; INIT TO EMPTY STRING
 
-kc        init      0.854                                   ; Cutoff_Frequency, 0 to 1
+kc        init      0.854                                   ; Cutoff frequency, 0 to 1
 gkc       tablei    kc, giExp20000, 1
 
 gkv       init      3.04                                    ; Parametric_Gain
 gkq       init      14.8295                                 ; Q, 0.707 to 20
-gkamp     init      0.224                                   ; Amplitude, 0 to 4
+gkamp     init      0.224                                   ; Output amplitude, 0 to 4
 
 gkskip    init      0                                       ; Initialisation
 gkmode    init      2                                       ; Mode

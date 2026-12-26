@@ -13,10 +13,10 @@ nchnls = 2
 
 // kr = 1
 
-gparam1@global:k init 12    // Param1, 0 to 255
-gparam2@global:k init 8     // Param2, 0 to 255
-gparam3@global:k init 63    // Param3, 0 to 255
-gparam4@global:k init 4     // Param4, 0 to 255
+gparam1@global:k init 12    // Param 1, 0 to 255
+gparam2@global:k init 8     // Param 2, 0 to 255
+gparam3@global:k init 63    // Param 3, 0 to 255
+gparam4@global:k init 4     // Param 4, 0 to 255
 gSelector@global:k init 0   // Selector, 0 to 1
 seed 0
 

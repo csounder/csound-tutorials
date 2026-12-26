@@ -15,23 +15,23 @@ nchnls    =         2
 ; LABEL       | WIDTH | HEIGHT | X | Y
 
 ; BUTTONS       ON | OFF | TYPE | WIDTH | HEIGHT |  X | Y | OPCODE | INS | STARTTIM | DUR
-gkInput   init      0                                  ; Noise Burst
+gkInput   init      0                                  ; Noise burst
 
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                    MIN |   MAX   | EXP | TYPE |   DISP      | WIDTH | HEIGHT | X  | Y
 gkNseDur  init      0.3                                ; Duration, 0.1 to 2
-gkSineDur init      0.3                                ; Duration, 0.1 to 2
+gkSineDur init      0.3                                ; Duration 2, 0.1 to 2
 gkSineFrq init      300                                ; Frequency, 20 to 8000
-gkSineTFrq init      300                               ; Frequency, 20 to 8000
-gkplk     init      .98                                ; Pluck Position (i-rate), 0 to 1
-gkpick    init      .1                                 ; Pick-up Position (k-rate), 0 to .99999
+gkSineTFrq init      300                               ; Frequency 2, 20 to 8000
+gkplk     init      .98                                ; Pluck position, 0 to 1
+gkpick    init      .1                                 ; Pick-up position, 0 to .99999
 gkdamp    init      20                                 ; Damping, 0 to 1000
 gkcps     init      300                                ; Pitch in CPS, 5 to 7000
 gkamp     init      0.5                                ; Amplitude, 0 to 1
 gkfilt    init      1000                               ; Filter, 0 to 2000
-gkImplsGain init      0.15                             ; Impulse Gain, 0 to 1
-gkOutGain init      0.15                               ; Output Gain, 0 to 1
+gkImplsGain init      0.15                             ; Impulse gain, 0 to 1
+gkOutGain init      0.15                               ; Output gain, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 

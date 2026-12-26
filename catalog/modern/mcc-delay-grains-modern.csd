@@ -31,22 +31,22 @@ ggaussian@global:i = ftgen(0, 0, 4096, 20, 6, 1, 1) // a gaussian distribution
 gGMixL@global:a, gGMixR@global:a init 0             // initialise stereo grain signal
 
 instr 1                                             // grain triggering instrument
-  GSize1:k init 0.01                                // GSize1, 0.005 to 2
-  GSize2:k init 0.01                                // GSize2, 0.005 to 2
-  Dens:k init 50                                    // Dens, 0.2 to 2000
-  Dly1:k init 0.01                                  // Dly1, 0 to 5
-  Dly2:k init 0.01                                  // Dly2, 0 to 5
-  Trns1:k init 0                                    // Trns1, -12 to 12
-  Trns2:k init 0                                    // Trns2, -12 to 12
-  PanSpread:k init 0.5                              // PanSpread, 0 to 1
-  AmpSpread:k init 0.5                              // AmpSpread, 0 to 1
-  FiltSpread:k init 0.5                             // FiltSpread, 0 to 1
-  reverse:k init 0                                  // reverse, 0 to 1
-  ampdecay:k init 0.5                               // ampdecay, 0 to 1
-  kwindow:k init 1                                  // window, 1 to 5: Hanning | Half Sine | Decay 1 | Decay 2 | Gate
-  DlyDst:k init 1                                   // DlyDst, 1 to 3: Exp. | Lin. | Log
-  mix:k init 1                                      // mix, 0 to 1
-  level:k init 1                                    // level, 0 to 2
+  GSize1:k init 0.01                                // Set 1: G size, 0.005 to 2
+  GSize2:k init 0.01                                // Set 2: G size, 0.005 to 2
+  Dens:k init 50                                    // Density, 0.2 to 2000
+  Dly1:k init 0.01                                  // Set 1: Delay, 0 to 5
+  Dly2:k init 0.01                                  // Set 2: Delay, 0 to 5
+  Trns1:k init 0                                    // Set 1: Transpose, -12 to 12
+  Trns2:k init 0                                    // Set 2: Transpose, -12 to 12
+  PanSpread:k init 0.5                              // Pan spread, 0 to 1
+  AmpSpread:k init 0.5                              // Amplitude: Spread, 0 to 1
+  FiltSpread:k init 0.5                             // Filter spread, 0 to 1
+  reverse:k init 0                                  // Reversal probability, 0 to 1
+  ampdecay:k init 0.5                               // Amplitude: Decay, 0 to 1
+  kwindow:k init 1                                  // Window, 1 to 5: Hanning | Half Sine | Decay 1 | Decay 2 | Gate
+  DlyDst:k init 1                                   // Delay distribution, 1 to 3: Exp. | Lin. | Log
+  mix:k init 1                                      // Mix, 0 to 1
+  level:k init 1                                    // Level, 0 to 2
 
   aL:a = diskin2:a("fox.wav", 1, 0, 1)              // the live input
   aR:a = aL

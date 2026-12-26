@@ -29,10 +29,10 @@ gopcode@global:k init 0
 // value display boxes   label  | width | height | x | y
 
 // sliders                    min | max | exp | type |  disp   | width | height | x   | y
-glpt@global:k init 0.0025    // Loop Time (i-rate), .0001 to .1
-grvt@global:k init 0.2       // Reverb Time, .0001 to 10
-gdrywet@global:k init 1      // Dry/Wet Mix, 0 to 1
-gamp@global:k init 0.7       // Output Amplitude Scaling, 0 to 1
+glpt@global:k init 0.0025    // Loop time, .0001 to .1
+grvt@global:k init 0.2       // Reverb time, .0001 to 10
+gdrywet@global:k init 1      // Dry/wet mix, 0 to 1
+gamp@global:k init 0.7       // Output amplitude scaling, 0 to 1
 gingain@global:k init 0      // Live Input Gain, 0 to 1
 // set initial values of fltk valuators
 // value | handle

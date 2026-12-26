@@ -22,10 +22,10 @@ kt        init      0
 kval      init      0
 kphase    init      1
 
-kparam1   init      7   ; Param1, 0 to 255
-kparam2   init      2   ; Param2, 0 to 255
-kparam3   init      23  ; Param3, 0 to 255
-kparam4   init      9   ; Param4, 0 to 255
+kparam1   init      7   ; Param 1, 0 to 255
+kparam2   init      2   ; Param 2, 0 to 255
+kparam3   init      23  ; Param 3, 0 to 255
+kparam4   init      9   ; Param 4, 0 to 255
 kSelector init      1   ; Selector, 1 to 9
 
 ; kval = (kt*((kt>>7|kt>>2)&23&kt>>9)) & 255

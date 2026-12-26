@@ -53,8 +53,8 @@ skip:                                          // label - skip to here if the fr
 endop                                          // end of udo
 
 instr 1
-  gInSigMode@global:k init 1                   // InSigMode, 1 to 4: Live | Dust | P.Noise | W.Noise
-  ginput@global:k init 1                       // input, 1 to 3: Freq. | Note Number | Keyboard
+  gInSigMode@global:k init 1                   // Audio input, 1 to 4: Live | Dust | P.Noise | W.Noise
+  ginput@global:k init 1                       // Frequency input, 1 to 3: Freq. | Note Number | Keyboard
 
   if gInSigMode == 1 then
   gsigL@global:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
@@ -74,38 +74,38 @@ instr 1
 
   porttime:k = linseg:k(0, 0.001, 0.03)
 
-  gfreq@global:k init 150                      // freq, 1 to 5000
-  gNoteNumber@global:k init 50                 // NoteNumber, 10 to 110
+  gfreq@global:k init 150                      // Frequency, 1 to 5000
+  gNoteNumber@global:k init 50                 // Note number, 10 to 110
   // gkfreq  portk  gkfreq,kporttime
-  gCutoffMode@global:k init 1                  // CutoffMode, 1 to 2: Fixed | Ratio
-  gcutoff@global:k = 8000                      // cutoff, 20 to 22000
+  gCutoffMode@global:k init 1                  // Filter: Cutoff, 1 to 2: Fixed | Ratio
+  gcutoff@global:k = 8000                      // Hertz, 20 to 22000
   gcutoff = portk(gcutoff, porttime)
-  gCutoffRatio@global:k init 21                // CutoffRatio, 1 to 60
-  gfeedback@global:k = 0.99                    // feedback, -0.99999 to 0.99999
+  gCutoffRatio@global:k init 21                // Ratio, 1 to 60
+  gfeedback@global:k = 0.99                    // Feedback, -0.99999 to 0.99999
   gfeedback = portk(gfeedback, porttime)
-  ginterval@global:k init 0.25                 // interval, -12 to 12
+  ginterval@global:k init 0.25                 // Interval, -12 to 12
   // gkinterval portk  gkinterval,kporttime
-  gmax@global:k init 11                        // max, 1 to 100
-  gmin@global:k init 1                         // min, 1 to 100
-  type:k init 2                                // type, 1 to 2: Geometric | Arithmetic
+  gmax@global:k init 11                        // Number, 1 to 100
+  gmin@global:k init 1                         // Lowest, 1 to 100
+  type:k init 2                                // Spacing, 1 to 2: Geometric | Arithmetic
 
   gtype@global:k = type - 1                    // combobox to 0-1
-  gAtt@global:k init 0.05                      // Att, 0.05 to 10
-  gDec@global:k init 0.05                      // Dec, 0.05 to 2
-  gRel@global:k init 15                        // Rel, 0.05 to 20
+  gAtt@global:k init 0.05                      // Envelope: Attack, 0.05 to 10
+  gDec@global:k init 0.05                      // Envelope: Decay, 0.05 to 2
+  gRel@global:k init 15                        // Envelope: Release, 0.05 to 20
   gMix@global:k init 1                         // Mix, 0 to 1
-  gamp@global:k init 0.7                       // amp, 0 to 2
+  gamp@global:k init 0.7                       // Level, 0 to 2
   gPortamento@global:k init 0.1                // Portamento, 0.1 to 99
-  gdual@global:k init 0                        // dual
-  gLowCut@global:k init 0                      // LowCut
-  gStWidth@global:k init 0                     // StWidth, -0.5 to 0.5
-  gRndFactor@global:k init 0                   // RndFactor, 0 to 5
+  gdual@global:k init 0                        // Reflect
+  gLowCut@global:k init 0                      // Low cut
+  gStWidth@global:k init 0                     // Width, -0.5 to 0.5
+  gRndFactor@global:k init 0                   // Random, 0 to 5
   gTune@global:k = 0                           // Tune, -100 to 100
   gTune *= 0.01                                // convert from cents to semitones
   gLDiff@global:k = semitone(-gStWidth + gTune)
   gRDiff@global:k = semitone(gStWidth + gTune)
-  gIterations@global:k init 1                  // Iterations, 1 to 4: Single | Double | Triple | Quadruple
-  gFilterType init 1                           // FilterType, 1 to 2: wguide1 | streson
+  gIterations@global:k init 1                  // Strength, 1 to 4: Single | Double | Triple | Quadruple
+  gFilterType init 1                           // Filter: Type, 1 to 2: wguide1 | streson
   if changed(gCutoffMode) == 1 then
   if gCutoffMode == 1 then
   chnset "visible(1)", "cutoff_ident"

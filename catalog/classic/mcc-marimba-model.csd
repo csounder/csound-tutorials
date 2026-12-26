@@ -21,11 +21,11 @@ gkOnOff   init      0                  ; Strike!
 ; SLIDERS                     MIN    | MAX  |  EXP | TYPE |   DISP     | WIDTH | HEIGHT | X   | Y
 gkamp     init      0.3                ; Amplitude, 0 to 1
 gkfreq    init      250                ; Frequency, 20 to 10000
-gkhrd     init      0.5                ; Stick Hardness, 0 to 1
-gkpos     init      0.4                ; Strike Position, 0 to 1
-gkvibf    init      0.5                ; Vibrato Frequency, 0 to 15
-gkvamp    init      0                  ; Vibrato Amplitude, 0 to 1
-gkdec     init      1                  ; Decay Time, 0 to 5
+gkhrd     init      0.5                ; Stick hardness, 0 to 1
+gkpos     init      0.4                ; Strike position, 0 to 1
+gkvibf    init      0.5                ; Vibrato frequency, 0 to 15
+gkvamp    init      0                  ; Vibrato amplitude, 0 to 1
+gkdec     init      1                  ; Decay time, 0 to 5
 gkdoubles init      0.00001            ; Doubles (% likelihood), 0.00001 to 100
 gktriples init      0.00001            ; Triples (% likelihood), 0.00001 to 100
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE

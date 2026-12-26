@@ -14,34 +14,34 @@ nchnls = 2
 // Author: Iain McCurdy (2015)
 
 instr 1
-  kDelTim1:k init 12.5  // DelTim1, 0 to 100
+  kDelTim1:k init 12.5  // Set 1: Time, 0 to 100
   aDelTim1:a = interp(kDelTim1 * 0.01)
-  Tone1:k init 12000    // Tone1, 0 to 20000
-  Pan1:k init 0.2       // Pan1, 0 to 1
-  Level1:k init 0.8     // Level1, 0 to 1
+  Tone1:k init 12000    // Set 1: Tone, 0 to 20000
+  Pan1:k init 0.2       // Set 1: Pan, 0 to 1
+  Level1:k init 0.8     // Set 1: Level, 0 to 1
 
-  kDelTim2:k init 50    // DelTim2, 0 to 100
+  kDelTim2:k init 50    // Set 2: Time, 0 to 100
   aDelTim2:a = interp(kDelTim2 * 0.01)
-  Tone2:k init 5000     // Tone2, 0 to 20000
-  kPan2:k init 0.4      // Pan2, 0 to 1
-  Level2:k init 0.25    // Level2, 0 to 1
+  Tone2:k init 5000     // Set 2: Tone, 0 to 20000
+  kPan2:k init 0.4      // Set 2: Pan, 0 to 1
+  Level2:k init 0.25    // Set 2: Level, 0 to 1
 
-  kDelTim3:k init 87.5  // DelTim3, 0 to 100
+  kDelTim3:k init 87.5  // Set 3: Time, 0 to 100
   aDelTim3:a = interp(kDelTim3 * 0.01)
-  Tone3:k init 16000    // Tone3, 0 to 20000
-  Pan3:k init 0.8       // Pan3, 0 to 1
-  Level3:k init 0.5     // Level3, 0 to 1
+  Tone3:k init 16000    // Set 3: Tone, 0 to 20000
+  Pan3:k init 0.8       // Set 3: Pan, 0 to 1
+  Level3:k init 0.5     // Set 3: Level, 0 to 1
 
-  kDelTim4:k init 1.5   // DelTim4, 0.001 to 30
+  kDelTim4:k init 1.5   // Set 4: Time, 0.001 to 30
   aDelTim4:a = interp(kDelTim4)
-  Tone4:k init 8000     // Tone4, 0 to 20000
-  Pan4:k init 0.6       // Pan4, 0 to 1
-  Level4:k init 0.7     // Level4, 0 to 1
+  Tone4:k init 8000     // Set 4: Tone, 0 to 20000
+  Pan4:k init 0.6       // Set 4: Pan, 0 to 1
+  Level4:k init 0.7     // Set 4: Level, 0 to 1
 
   Feedback:k init 0.75  // Feedback, 0 to 1
   Level:k init 1        // Level, 0 to 1
   Mix:k init 0.5        // Mix, 0 to 1
-  kMode:k init 1        // Mode, 1 to 3: Mode 1 | Mode 2 | Mode 3
+  kMode:k init 1        // Type, 1 to 3: Mode 1 | Mode 2 | Mode 3
 
   InL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   InR:a = InL

@@ -23,7 +23,7 @@ gOnOff@global:k init 1                         // On/Off
 
 // sliders       min | max | exp | type |     disp   | width | height | x  | y
 gblurtime@global:k init 0.2                    // Blur Time (seconds), 0 to 4
-gOutGain@global:k init 0.7                     // Output Gain, 0 to 1
+gOutGain@global:k init 0.7                     // Output gain, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 
 // flbutbank  type | numx | numy | width | height | x | y | opcode

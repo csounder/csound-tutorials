@@ -56,7 +56,7 @@ amix      pvscale_module_iter ain, kscale, kformants, iIter, kFB_mode, kporttime
 
           instr     1
 ; GUI WIDGETS SHOWING AND HIDING FOR INTERVAL DEFINITION CONTROLS
-kIntervalMode init      1                                   ; IntervalMode, 1 to 2: Semitone | Ratio
+kIntervalMode init      1                                   ; Interval, 1 to 2: Semitone | Ratio
           if changed(kIntervalMode)==1 then
           if kIntervalMode==1 then
 
@@ -80,13 +80,13 @@ ainR      =         ainL
 ; ainL,ainR    diskin2    "SynthPad.wav",1,0,1
 ; ainL    vco2    0.3,300,4,0.5
 ainR      =         ainL
-kmix      init      0.5                                     ; mix, 0 to 1
-kFB       init      0                                       ; FB, 0 to 0.99
+kmix      init      0.5                                     ; Mix, 0 to 1
+kFB       init      0                                       ; Feedback, 0 to 0.99
 kIter     init      1                                       ; Iter, 1 to 10
-kformants init      1                                       ; formants, 1 to 3: Ignore | Keep 1 | Keep 2
+kformants init      1                                       ; Formants, 1 to 3: Ignore | Keep 1 | Keep 2
 
 ; SET FFT ATTRIBUTES
-kFFTsize  init      6                                       ; FFTsize, 1 to 8: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
+kFFTsize  init      6                                       ; FFT size, 1 to 8: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
 
 ktrig     changed   kFFTsize, kformants, kIter
           if ktrig==1 then
@@ -96,18 +96,18 @@ update:
 
 ; PORTAMENTO TIME FUNCTION
 kporttime linseg    0, 0.001, 1                             ; ramp-up function
-kport     init      0.05                                    ; port, 0 to 30
+kport     init      0.05                                    ; Portamento, 0 to 30
 kporttime *=        kport                                   ; combine ramp-up and widget value
 
 iFFTsize  table     i(kFFTsize)-1, giFFTsizes
 
-kfeedback init      0                                       ; FB, 0 to 0.99
-ksemis    init      7                                       ; semis, -24 to 24
-kcents    init      0                                       ; cents, -100 to 100
+kfeedback init      0                                       ; Feedback 2, 0 to 0.99
+ksemis    init      7                                       ; Semitones, -24 to 24
+kcents    init      0                                       ; Cents, -100 to 100
 kNumerator init      3                                      ; Numerator, 1 to 99
 kDenominator init      2                                    ; Denominator, 1 to 99
 
-klev      init      0.5                                     ; lev, 0 to 1
+klev      init      0.5                                     ; Level, 0 to 1
 
 kscale    =         kIntervalMode = 1 ? semitone(ksemis)*cent(kcents) : kNumerator/kDenominator
 

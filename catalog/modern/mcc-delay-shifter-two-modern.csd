@@ -29,11 +29,11 @@ ginput@global:k init 0
 
 // sliders                    min | max | exp | type |   disp    | width | height | x | y
 gtrans@global:k init 0                    // Transposition (semitones), -24 to 24
-gdlt@global:k init 0.05                   // Delay Time, 0.01 to 2
+gdlt@global:k init 0.05                   // Delay time, 0.01 to 2
 gkFB@global:k init 0                      // Feedback (Type 1), 0 to 0.99
 gFB2@global:k init 0                      // Feedback (Type 2), 0 to 0.99
-gDryGain@global:k init 0                  // Dry Gain, 0 to 1
-gWetGain@global:k init 1                  // Wet Gain, 0 to 1
+gDryGain@global:k init 0                  // Dry gain, 0 to 1
+gWetGain@global:k init 1                  // Wet gain, 0 to 1
 // counters      min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 
 // set_initial_values  value | handle

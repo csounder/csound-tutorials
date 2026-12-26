@@ -18,21 +18,21 @@ gSfilepath =         "808loop.wav"
 
           instr     1
 kporttime linseg    0, 0.001, 0.02
-gkPlayStop init      0             ; PlayStop
+gkPlayStop init      0             ; Play/stop
 gkfreeze  chnget    "freeze"
 gkfreeze  =         1-gkfreeze
-gkAmp     =         0.5            ; Amp, 0 to 1
-gkNVoice  =         32             ; NVoice, 1 to 128
+gkAmp     =         0.5            ; Level, 0 to 1
+gkNVoice  =         32             ; N voices, 1 to 128
 gkAmp     /=        gkNVoice^0.8
-gkNPitches init      1             ; NPitches, 0 to 4
+gkNPitches init      1             ; Transpositions: Number of pitches, 0 to 4
 gkNVoice  limit     gkNVoice, gkNPitches, 128 ; can't be lower than number of pitch shift voices
-gkSpeedRatio init      1           ; SpeedRatio, 0.01 to 20
-gkmode    init      3              ; mode, 1 to 3: Reverse | Random | Forward
-gkGSize   =         0.05           ; GSize, 0.01 to 1
+gkSpeedRatio init      1           ; Speed ratio, 0.01 to 20
+gkmode    init      3              ; Grain mode, 1 to 3: Reverse | Random | Forward
+gkGSize   =         0.05           ; Grain size: Size, 0.01 to 1
 gkGSize   portk     gkGSize, kporttime
-gkGSizeOS init      30             ; GSizeOS, 0 to 100
-katt      init      30             ; att, 0 to 100
-kdec      init      30             ; dec, 0 to 100
+gkGSizeOS init      30             ; Grain size: Gr size offset, 0 to 100
+katt      init      30             ; Grain size: Gr attack, 0 to 100
+kdec      init      30             ; Grain size: Gr decay, 0 to 100
           if (katt+kdec)>100 then
 gkatt     =         int(katt * (100/(katt+kdec)))
 gkdec     =         int(kdec * (100/(katt+kdec)))
@@ -40,14 +40,14 @@ gkdec     =         int(kdec * (100/(katt+kdec)))
 gkatt     =         katt
 gkdec     =         kdec
           endif
-gkGap     init      0              ; Gap, 0 to 10
-gkGapOS   init      10             ; GapOS, 0 to 100
-gkPitch1  init      0              ; Pitch1, -24 to 24
-gkPitch2  init      0              ; Pitch2, -24 to 24
-gkPitch3  init      0              ; Pitch3, -24 to 24
-gkPitch4  init      0              ; Pitch4, -24 to 24
-gkInskip  init      0              ; Inskip, 0 to 0.99
-gkInskipOS init      0             ; InskipOS, 0 to 1
+gkGap     init      0              ; Grain gap, 0 to 10
+gkGapOS   init      10             ; Gap offset, 0 to 100
+gkPitch1  init      0              ; Transpositions: Pitch 1, -24 to 24
+gkPitch2  init      0              ; Transpositions: Pitch 2, -24 to 24
+gkPitch3  init      0              ; Transpositions: Pitch 3, -24 to 24
+gkPitch4  init      0              ; Transpositions: Pitch 4, -24 to 24
+gkInskip  init      0              ; Start, 0 to 0.99
+gkInskipOS init      0             ; Start offset, 0 to 1
 
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath   ; if a new file is loaded generate a trigger
@@ -77,8 +77,8 @@ giReady   =         1              ; if no string has yet been loaded giReady wi
           turnoff
           endif
           if giReady = 1 then      ; i.e. if a file has been loaded
-iAttTim   =         0.01           ; AttTim, 0 to 5
-iRelTim   =         0.05           ; RelTim, 0.01 to 5
+iAttTim   =         0.01           ; Attack time, 0 to 5
+iRelTim   =         0.05           ; Release time, 0.01 to 5
           if iAttTim>0 then        ; is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0 ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else
@@ -129,8 +129,8 @@ iFrqRatio =         icps/cpsmidinn(iMidiRef) ; derive playback speed from note p
 iamp      =         1*p5/127       ; read in midi velocity (as a value within the range 0 - 1)
 
           if giReady = 1 then      ; i.e. if a file has been loaded
-iAttTim   =         0.01           ; AttTim, 0 to 5
-iRelTim   =         0.05           ; RelTim, 0.01 to 5
+iAttTim   =         0.01           ; Attack time, 0 to 5
+iRelTim   =         0.05           ; Release time, 0.01 to 5
           if iAttTim>0 then        ; is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0 ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else

@@ -12,17 +12,17 @@ nchnls = 2
 0dbfs = 1
 
 instr 1
-  kthresh:k init 0.143                  // thresh, 0 to 1
-  kcomp:k init 0.25                     // comp, 0 to 1
-  kcurve:k init 2.6                     // curve, -20 to 20
-  kceil:k init 0                        // ceil, 0 to 1
-  att:k init 0.3                        // att, 0.01 to 1
-  rel:k init 0.3                        // rel, 0.01 to 1
-  smooth:k init 0.1                     // smooth, 0.01 to 1
-  PreGain:k init 2.4                    // PreGain, 0.5 to 10
-  ksense:k init 3                       // sense, 1 to 10
-  mix:k init 1                          // mix, 0 to 1
-  lev:k init 0.5                        // lev, 0 to 5
+  kthresh:k init 0.143                  // Threshold, 0 to 1
+  kcomp:k init 0.25                     // Compress, 0 to 1
+  kcurve:k init 2.6                     // Curve, -20 to 20
+  kceil:k init 0                        // Ceiling, 0 to 1
+  att:k init 0.3                        // Attack, 0.01 to 1
+  rel:k init 0.3                        // Release, 0.01 to 1
+  smooth:k init 0.1                     // Smoothing, 0.01 to 1
+  PreGain:k init 2.4                    // Pre-gain, 0.5 to 10
+  ksense:k init 3                       // Sensitivity, 1 to 10
+  mix:k init 1                          // Mix, 0 to 1
+  lev:k init 0.5                        // Level, 0 to 5
 
   peg:k = metro(2)                      // maximum rate at which table will be rebuilt upon receipt of changes to Threshold, Compress, Curve or Ceiling
   if peg == 1 then

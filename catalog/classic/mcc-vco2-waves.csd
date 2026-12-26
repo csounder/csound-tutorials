@@ -26,14 +26,14 @@ gkKPhs    init      0                        ; Phase
 kmode     init      1                        ; Waveform, 0 to 7: Sawtooth | Square / PWM | Sawtooth / Triangle / Ramp | Pulse | 4 * x * (1 - x) (i.e. integrated sawtooth) | Square Wave (no PWM - faster) | Triangle (no ramp - faster) | User Defined Waveform
 ; SLIDERS
 gkamp     init      0.1                      ; Amplitude, 0 to 1
-kcps      init      0.45927                  ; Frequency, 0 to 1
+kcps      init      0.45927                  ; Frequency hertz, 0 to 1
 gkcps     tablei    kcps, giExp1, 1
 
-gknyx     init      0.25                     ; Harmonics, 0 to 0.5
-gkpw      =         0.5                      ; PW, 0 to 1
-gkphs     init      0                        ; InitPhase, 0 to 1
-gkphsDep  init      0                        ; PhaseDepth, 0 to 1
-gkphsRte  init      0.001                    ; PhaseRate, 0.001 to 50
+gknyx     init      0.25                     ; Number of harmonics, 0 to 0.5
+gkpw      =         0.5                      ; Pulse width, 0 to 1
+gkphs     init      0                        ; Initial phase, 0 to 1
+gkphsDep  init      0                        ; Phase modulation depth, 0 to 1
+gkphsRte  init      0.001                    ; Phase modulation rate, 0.001 to 50
 
 gkmode    =         (kmode*2)+ gkKPhs
           endif

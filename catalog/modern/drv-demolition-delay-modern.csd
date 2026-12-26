@@ -22,14 +22,14 @@ instr 1
   aIn:a, In2:a diskin2 "808loop.wav", 1, 0, 1 // the live input
   aIn = aIn
 
-  Time:k = 0.2                   // DelayTime, 0.1 to 2
+  Time:k = 0.2                   // Delay: Time, 0.1 to 2
   PortTime:k = linseg:k(0, 0.01, 0.1)
   Time = portk(Time, PortTime)
-  kFB:k init 0.8                 // Feedback, 0 to 1
+  kFB:k init 0.8                 // Delay: Feedback, 0 to 1
   MaxTime:i = 4
 
-  pre:k init 4                   // DisPre, 0.1 to 100
-  post:k init 1                  // DisPost, 0.1 to 1
+  pre:k init 4                   // Drive: Pre-gain, 0.1 to 100
+  post:k init 1                  // Drive: Post-gain, 0.1 to 1
   shap1:k init 0.3
   shap2:k init 0.3
   Dis:a = distort1(aIn, pre, post, shap1, shap2, 1)
@@ -46,7 +46,7 @@ instr 1
   TapR:a = deltapi(a(Time) * 2)
   delayw InDel + (TapR * kFB)
 
-  FXLevel:k init 1               // FXLevel, 0 to 1
+  FXLevel:k init 1               // Delay: Fx level, 0 to 1
 
   outs (DisB + (TapL * FXLevel)) * 0.21, (DisB + (((TapR * ceil(kFB)) + InDel) * FXLevel)) * 0.21
 

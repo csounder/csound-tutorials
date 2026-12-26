@@ -18,13 +18,13 @@ nchnls = 2
 // switches                                    on | off | type | width | height | x | y | opcode | ins | starttim | dur
 gOnOff@global:k init 1                            // On/Off
 gMetroOnOff@global:k init 1                       // Metronome
-gNoOLap@global:k init 0                           // No Overlaps
+gNoOLap@global:k init 0                           // No overlaps
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gtempo@global:k init 120                          // Tempo, 1 to 800
-gNoteFn@global:k init 4                           // Note Row, 1 to 5
+gNoteFn@global:k init 4                           // Note row, 1 to 5
 gRhyFn@global:k init 11                           // Rhythm, 1 to 13
-gDurFn@global:k init 11                           // Duration Row, 1 to 13
+gDurFn@global:k init 11                           // Duration row, 1 to 13
 
 // value_display_boxes    width | height | x | y
 

@@ -24,8 +24,8 @@ gMinX@global:k init 0                      // , 0 to 1
 gMaxX@global:k init 1                      // , 0 to 1
 gMinY@global:k init 0                      // , 0 to 1
 gMaxY@global:k init 1                      // , 0 to 1
-gXFreq@global:k init 1                     // X:Frequency, .001 to 10
-gYFreq@global:k init 1                     // Y:Frequency, .001 to 10
+gXFreq@global:k init 1                     // X:frequency, .001 to 10
+gYFreq@global:k init 1                     // Y:frequency, .001 to 10
 gXi_h@global:k init 1                      // X:Interpolating <-> Sample and Hold, 0 to 1
 gYi_h@global:k init 1                      // Y:Interpolating <-> Sample and Hold, 0 to 1
 ggain@global:k init 0.03                   // Gain, 0 to 0.2

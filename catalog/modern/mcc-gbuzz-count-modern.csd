@@ -16,12 +16,12 @@ gExp1@global:i = ftgen(0, 0, 129, -25, 0, 1.0, 128, 2000.0) // table for exp sli
 
 instr 10                                         // gui
   gamp@global:k init 0.284                       // Amplitude, 0 to 1
-  freq:k init 0.51                               // Frequency, 0 to 1
+  freq:k init 0.51                               // Oscillator frequency, 0 to 1
   gfreq@global:k = tablei:k(freq, gExp1, 1)
 
-  gmul@global:k init 0                           // AmpMult, 0 to 2
-  gklh@global:k init 5                           // LowestHarm, 1 to 100
-  gharm@global:k init 9                          // Harmonics, 1 to 100
+  gmul@global:k init 0                           // Amplitude multiplier, 0 to 2
+  gklh@global:k init 5                           // Lowest harmonic, 1 to 100
+  gharm@global:k init 9                          // No of harmonics, 1 to 100
 endin
 
 instr 1                                          // MIDI input instrument

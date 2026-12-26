@@ -31,7 +31,7 @@ instr 1                                        // gui
   trig:k = metro(10)
   if (trig == 1) then
   gShapeAmount@global:k init 0.808             // Waveshaping_Amount
-  OutputGain:k init 0.692                      // Output_Gain, 0 to 1
+  OutputGain:k init 0.692                      // Output gain, 0 to 1
   gOutputGain@global:k = tablei:k(OutputGain, gExp50, 1)
 
   endif

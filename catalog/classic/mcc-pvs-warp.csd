@@ -24,10 +24,10 @@ gkOnOff   init      1                         ; On/Off
 ; SLIDERS        MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X  | Y
 gkscal    init      0.75                      ; Scale, 0.01 to 10
 gkshift   init      0                         ; Shift, 0 to 5000
-gklowest  init      1                         ; Lowest Frequency, 1 to 20000
+gklowest  init      1                         ; Lowest frequency, 1 to 20000
 gkgain    init      0.5                       ; Gain, 0 to 2
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkcoefs   init      80                        ; Num. Coefs., 1 to 200
+gkcoefs   init      80                        ; Number of coefficients, 1 to 200
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; FLBUTBANK  TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE

@@ -22,12 +22,12 @@ gkOnOff   init      1         ; On/Off
 ; SLIDERS                    MIN  |   MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X | Y
 gkamp     init      0.18      ; (Opcode) Amplitude, 0.001 to 20
 gkfreq    init      400       ; Frequency, 1 to 20000
-gktens    init      0.4       ; Lip Tension, 0.001 to 5
-gkatt     init      0.01      ; Attack Time, 0.0001 to 2
-gkMinFrq  init      20        ; Minimum Frequency (i-rate), 1 to 5000
+gktens    init      0.4       ; Lip tension, 0.001 to 5
+gkatt     init      0.01      ; Attack time, 0.0001 to 2
+gkMinFrq  init      20        ; Minimum frequency, 1 to 5000
 gkvibf    init      5         ; Vibrato Frequency (hertz), 0 to 16
-gkvamp    init      0.01      ; Vibrato Amplitude, 0 to 0.1
-gkoutamp  init      1         ; Output Amplitude, 0.1 to 100
+gkvamp    init      0.01      ; Vibrato amplitude, 0 to 0.1
+gkoutamp  init      1         ; Output amplitude, 0.1 to 100
 
 ; INSTRUCTIONS AND INFO PANEL
 ; TEXT BOXES            TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y

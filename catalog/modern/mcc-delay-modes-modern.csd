@@ -14,17 +14,17 @@ nchnls = 2
 // Author: Iain McCurdy (2012)
 
 instr 1
-  ktime:k = 0.4                       // time, 0.001 to 10
-  cutoff:k init 20000                 // cutoff, 20 to 20000
-  feedback:k init 0.5                 // feedback, 0 to 1
-  mix:k init 0.5                      // mix, 0 to 1
-  level:k init 0.7                    // level, 0 to 1
+  ktime:k = 0.4                       // Time: Time, 0.001 to 10
+  cutoff:k init 20000                 // Cutoff, 20 to 20000
+  feedback:k init 0.5                 // Time: Feedback, 0 to 1
+  mix:k init 0.5                      // Mix: Mix, 0 to 1
+  level:k init 0.7                    // Mix: Level, 0 to 1
   sigL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   sigR:a = sigL
   porttime:k = linseg:k(0, 0.01, 0.03) // create a variable that will be used for portamento time
   ktime = portk(ktime, porttime)      // portamento smoothing of delat time
   atime:a = interp(ktime)             // interpolated a-rate version of delay time
-  type:k init 1                       // type, 1 to 2: Ping Pong | Stereo
+  type:k init 1                       // Time: Type, 1 to 2: Ping Pong | Stereo
   if type == 1 then
   L_OS:a = vdelay(sigL, (atime * 1000) / 2, (10 * 1000) / 2) // delayed offset of left channel (first 'ping')
   // left channel

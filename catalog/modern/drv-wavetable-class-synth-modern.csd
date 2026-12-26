@@ -39,25 +39,25 @@ instr 15
 
   // ;;;;;;;;;;;; main
 
-  kPan:k init 0.5      // masterPan, 0 to 1
-  Mas:k init 0.8       // masterV, 0 to 1
+  kPan:k init 0.5      // Amplitude: Pan, 0 to 1
+  Mas:k init 0.8       // Amplitude: Master, 0 to 1
 
   // ;;;;;;;;;;;; afinador
 
-  FINE:k init 0        // FINE, -1 to 1
-  COARSE:k init 0      // COARSE, -12 to 12
-  RANGE:k init 0       // RANGE, -2 to 2
+  FINE:k init 0        // Tuner: Fine, -1 to 1
+  COARSE:k init 0      // Tuner: Coarse, -12 to 12
+  RANGE:k init 0       // Tuner: Range, -2 to 2
   COARSE1:k = pow:k(2, COARSE / 12)
   FINE1:k = pow:k(2, FINE / 12)
   RANGE1:k = pow:k(2, RANGE)
 
   // ;;;;;;;;;;;;; aeg
 
-  SwEG1:k init 0       // SwEG1
-  iA1:i = 0.001        // A1, 0.001 to 10
-  iD1:i = 0.001        // D1, 0.001 to 10
-  iS1:i = 0.8          // S1, 0 to 1
-  iR1:i = 0.001        // R1, 0.001 to 10
+  SwEG1:k init 0       // EG 1 on
+  iA1:i = 0.001        // Amplitude envelope: Attack, 0.001 to 10
+  iD1:i = 0.001        // Amplitude envelope: Decay, 0.001 to 10
+  iS1:i = 0.8          // Amplitude envelope: Sustain, 0 to 1
+  iR1:i = 0.001        // Amplitude envelope: Release, 0.001 to 10
   AEG:k = madsr:k(iA1, iD1, iS1, iR1)
 
   if SwEG1 == 0 then
@@ -66,18 +66,18 @@ instr 15
 
   // ;;;;;;;;;;;; LFO to filtro
 
-  RES:k init 0.5       // RES, 0 to 1
-  CUTOFF:k init 20000  // CUTOFF, 0 to 20000
-  Fsw:k init 0         // Fsw
-  iA3:i = 0            // A3, 0.001 to 10
-  iD3:i = 0.001        // D3, 0.001 to 10
-  iS3:i = 0.8          // S3, 0 to 1
-  iR3:i = 0.001        // R3, 0.001 to 10
-  SwEG3:k init 0       // SwEG3
-  Lsw3:k init 0        // Lsw3
-  Lrate3:k init 0.2    // Lrate3, 0 to 20
-  Lamount3:k init 0.5  // Lamount3, 0 to 1
-  LWF3:i = 1           // LWF3, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
+  RES:k init 0.5       // Filter: Resonance, 0 to 1
+  CUTOFF:k init 20000  // Filter: Cutoff, 0 to 20000
+  Fsw:k init 0         // Filter on
+  iA3:i = 0            // Filter envelope: Attack, 0.001 to 10
+  iD3:i = 0.001        // Filter envelope: Decay, 0.001 to 10
+  iS3:i = 0.8          // Filter envelope: Sustain, 0 to 1
+  iR3:i = 0.001        // Filter envelope: Release, 0.001 to 10
+  SwEG3:k init 0       // EG 3 on
+  Lsw3:k init 0        // LFO 3 on
+  Lrate3:k init 0.2    // LFO to filter: Rate, 0 to 20
+  Lamount3:k init 0.5  // LFO to filter: Amount, 0 to 1
+  LWF3:i = 1           // LFO to filter: Wave, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
 
   if Fsw == 0 then
   CUTOFF = 20000
@@ -99,10 +99,10 @@ instr 15
 
   // ;;;;;;;;; LFO => Amplificador - TREMOLOS
 
-  Lsw1:k init 0        // Lsw1
-  LWF1:i = 1           // LWF1, 1 to 6: Sine | Tri | Sqr 1 | Sqr 2 | Saw Up | Saw Down
-  Lrate1:k init 0.2    // Lrate1, 0 to 20
-  Lamount1:k init 0.5  // Lamount1, 0 to 1
+  Lsw1:k init 0        // LFO to amplitude: On
+  LWF1:i = 1           // LFO to amplitude: Wave, 1 to 6: Sine | Tri | Sqr 1 | Sqr 2 | Saw Up | Saw Down
+  Lrate1:k init 0.2    // LFO to amplitude: Rate, 0 to 20
+  Lamount1:k init 0.5  // LFO to amplitude: Amount, 0 to 1
 
   if LWF1 == 3 then
   LWF1 = 4
@@ -116,11 +116,11 @@ instr 15
 
   // ;;;;;;;;;; Pitch EG
 
-  SWEG2:k init 0       // SwEG2
-  iA2:i = 0.001        // A2, 0.001 to 10
-  iD2:i = 0.001        // D2, 0.001 to 10
-  iS2:i = 1            // S2, 0 to 1
-  iR2:i = 0.001        // R2, 0.001 to 10
+  SWEG2:k init 0       // Pitch envelope: On
+  iA2:i = 0.001        // Pitch envelope: Attack, 0.001 to 10
+  iD2:i = 0.001        // Pitch envelope: Decay, 0.001 to 10
+  iS2:i = 1            // Pitch envelope: Sustain, 0 to 1
+  iR2:i = 0.001        // Pitch envelope: Release, 0.001 to 10
 
   max2:k = chnget:k("max2")
   min2:k = chnget:k("min2")
@@ -137,10 +137,10 @@ instr 15
 
   // ;;;;;;;LFO ==> Pitch "SIRENAS"
 
-  Lsw2:k init 0        // Lsw2
-  LWF2:i = 1           // LWF2, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
-  Lrate2:k init 0.2    // Lrate2, 0 to 20
-  Lamount2:k init 0.5  // Lamount2, 0 to 1
+  Lsw2:k init 0        // LFO to pitch: On
+  LWF2:i = 1           // LFO to pitch: Wave, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
+  Lrate2:k init 0.2    // LFO to pitch: Rate, 0 to 20
+  Lamount2:k init 0.5  // LFO to pitch: Amount, 0 to 1
 
   LFOP:k = lfo:k(Lamount2, Lrate2, LWF2 - 1) // sale bipolar
   LFOP = 4 - 1.5 * (1 - LFOP) // interpolacion lineal

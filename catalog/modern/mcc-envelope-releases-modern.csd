@@ -16,13 +16,13 @@ nchnls = 2
 // display fltk values   width | height | x  | y
 
 // knobs       min | max | exp|  type |  disp    | width | x | y
-gIniLev@global:k init 0    // Ini.Lev., 0 to 1
-gAttTim@global:k init 0.3  // Att.Tim., 0.001 to 8
-gAttLev@global:k init 1    // Att.Lev., 0 to 1
-gDecTim@global:k init 0.3  // Dec.Tim., 0.001 to 8
-gSusLev@global:k init 0.5  // Sus.Lev., 0 to 1
-gRelTim@global:k init 2    // Rel.Tim., 0.001 to 8
-gRelLev@global:k init 0    // Rel.Lev., 0 to 1
+gIniLev@global:k init 0    // Ini level, 0 to 1
+gAttTim@global:k init 0.3  // Attack time, 0.001 to 8
+gAttLev@global:k init 1    // Attack level, 0 to 1
+gDecTim@global:k init 0.3  // Decay time, 0.001 to 8
+gSusLev@global:k init 0.5  // Sustain level, 0 to 1
+gRelTim@global:k init 2    // Release time, 0.001 to 8
+gRelLev@global:k init 0    // Release level, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 // button banks    type | numx | numy | width | height | x   | y  | opcode | ins | starttim | dur
 gEnvType@global:k init 0

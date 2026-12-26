@@ -15,44 +15,44 @@ gcos@global:i = ftgen(0, 0, 131072, 11, 1)
 giFFTSizes@global:i[] = fillarray:i(512, 1024, 2048, 4096, 8192)
 
 instr 1
-  FFTIndex:k init 2  // FFTSize, 1 to 5: 512 | 1024 | 2048 | 4096 | 8192
+  FFTIndex:k init 2  // FFT size, 1 to 5: 512 | 1024 | 2048 | 4096 | 8192
   kFFTSize:k = giFFTSizes[FFTIndex - 1]
   kFFTSize init 1024
   porttime:k = linseg:k(0, 0.01, 0.05)
-  kcf:k = 1000       // cf, 1 to 20000
+  kcf:k = 1000       // Frequency, 1 to 20000
   kcf = portk(kcf, porttime)
-  res:k init 0.5     // res, -0.99 to 0.99
-  ord:k init 8       // ord, 1 to 80
+  res:k init 0.5     // Res./f back, -0.99 to 0.99
+  ord:k init 8       // Ordinates, 1 to 80
   kQ:k init 1        // Q, 0.1 to 10
-  sep:k init 1       // sep, -3 to 3
-  Mode1:k init 1     // Mode1
-  Mode2:k init 0     // Mode2
+  sep:k init 1       // Separation, -3 to 3
+  Mode1:k init 1     // Mode 1
+  Mode2:k init 0     // Mode 2
   kMode:k = Mode1 + (Mode2 * 2)
   kMode init 1
   Bypass:k init 1    // Bypass
-  LPF:k init 0       // LPF
-  HPF:k init 0       // HPF
-  kBPF:k init 0      // BPF
-  BRF:k init 0       // brf
-  LPFRes:k init 0    // LPFRes
+  LPF:k init 0       // Lowpass
+  HPF:k init 0       // Highpass
+  kBPF:k init 0      // Bandpass
+  BRF:k init 0       // Bandreject
+  LPFRes:k init 0    // Lowpass resonance
   Phaser:k init 0    // Phaser
   kComb:k init 0     // Comb
   Live:k init 1      // Live
-  White:k init 0     // White
-  Pink:k init 0      // Pink
+  White:k init 0     // White noise
+  Pink:k init 0      // Pink noise
   Sawtooth:k init 0  // Sawtooth
   Square:k init 0    // Square
   Pulse:k init 0     // Pulse
   kBuzz:k init 0     // Buzz
-  OscillatorFreq:k = 300 // OscillatorFreq, 1 to 11025
-  kNH:k init 40      // NH, 1 to 80
-  kLH:k init 1       // LH, 1 to 20
-  Mul:k init 1       // Mul, 0 to 2
-  kPW:k init 0.005   // PW, 0.005 to 0.995
+  OscillatorFreq:k = 300 // Oscillator frequency, 1 to 11025
+  kNH:k init 40      // Number of harmonics, 1 to 80
+  kLH:k init 1       // Lowest harmonic, 1 to 20
+  Mul:k init 1       // Power mult, 0 to 2
+  kPW:k init 0.005   // Pulse width, 0.005 to 0.995
   OscillatorFreq = portk(OscillatorFreq, porttime)
 
-  Smooth:k init 0.5  // smooth, 0 to 5
-  kAudioGain:k = 0.1 // AudioGain, 0 to 5
+  Smooth:k init 0.5  // Smooth, 0 to 5
+  kAudioGain:k = 0.1 // Audio gain, 0 to 5
   kAudioGain = portk(kAudioGain, porttime)
 
   if Live == 1 then
@@ -152,7 +152,7 @@ RESTART_FFT:
   winsize:i = ifftsize
   wintype:i = 1
 
-  kgain:k init 6     // gain, 0 to 99
+  kgain:k init 6     // Y zoom, 0 to 99
 
   fSig:f = pvsanal(Sig * kgain * 2, ifftsize, overlap, winsize, wintype)
   fSig2:f = pvsblur(fSig, Smooth, 5)

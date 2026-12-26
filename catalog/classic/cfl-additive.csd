@@ -18,67 +18,67 @@ nchnls    =         2
 ; ; Adapted and expanded for CsoundForLive
 ; ;  by Colman O'Reilly
 ; ; www.csoundforlive.com
-gkampatt  init      0           ; attack
-gkampattlev init      0         ; attlev
-gkampdec  init      0           ; decay1
-gkampdeclev init      0         ; declev
-gkampdec2 init      0           ; decay2
-gkampslev init      0           ; sustain
-gkamprel  init      0           ; release
-gkmoddel  init      1           ; Delay Time, 0 to 3
-gkmodrise init      1           ; Rise Time, 0 to 5
-gkPartAmp1 init      1          ; Partial1, 0 to 1
-gkPartAmp2 init      0.5        ; Partial2, 0 to 1
-gkPartAmp3 init      0.33333    ; Partial3, 0 to 1
-gkPartAmp4 init      0.25       ; Partial4, 0 to 1
-gkPartAmp5 init      0.2        ; Partial5, 0 to 1
-gkPartAmp6 init      0.166667   ; Partial6, 0 to 1
-gkPartAmp7 init      0.14       ; Partial7, 0 to 1
-gkPartAmp8 init      0.125      ; Partial8, 0 to 1
-gkPartAmp9 init      0.11       ; Partial9, 0 to 1
-gkPartAmp10 init      0         ; Partial10, 0 to 1
-gkPartAmp11 init      0.090909  ; Partial11, 0 to 1
-gkPartAmp12 init      0.083333  ; Partial12, 0 to 1
-gkPartAmp13 init      0.076923  ; Partial13, 0 to 1
-gkPartAmp14 init      0.071429  ; Partial14, 0 to 1
-gkPartAmp15 init      0.066667  ; Partial15, 0 to 1
-gkPartAmp16 init      0.0625    ; Partial16, 0 to 1
-gkPartAmp17 init      0.058824  ; Partial17, 0 to 1
-gkPartAmp18 init      0.055556  ; Partial18, 0 to 1
-gkPartAmp19 init      0.052632  ; Partial19, 0 to 1
-gkPartAmp20 init      0.05      ; Partial20, 0 to 1
-gkPartAmp21 init      0.0605    ; Partial21, 0 to 1
-gkPartAmp22 init      0.045455  ; Partial22, 0 to 1
-gkPartAmp23 init      0.055909  ; Partial23, 0 to 1
-gkPartAmp24 init      0.041667  ; Partial24, 0 to 1
-gkPartAmp25 init      0.04      ; Partial25, 0 to 1
-gkPartAmp26 init      0.038462  ; Partial26, 0 to 1
-gkPartAmp27 init      0.037037  ; Partial27, 0 to 1
-gkPartAmp28 init      0.035714  ; Partial28, 0 to 1
-gkPartAmp29 init      0.034483  ; Partial29, 0 to 1
-gkPartAmp30 init      0.033333  ; Partial30, 0 to 1
-gkmodrate init      1.001       ; Mod Rate, 0.001 to 20.001
-gkvibdep  init      0           ; Vib Depth, 0 to 0.1
-gktremdep init      0.1         ; Trem Depth, 0 to 0.5
-gklfotype init      1           ; LFO Shape, 0 to 5
+gkampatt  init      0           ; Envelope: Attack
+gkampattlev init      0         ; Envelope: Attack level
+gkampdec  init      0           ; Envelope: Decay 1
+gkampdeclev init      0         ; Envelope: Decay level
+gkampdec2 init      0           ; Envelope: Decay 2
+gkampslev init      0           ; Envelope: Sustain
+gkamprel  init      0           ; Envelope: Release
+gkmoddel  init      1           ; Delay time, 0 to 3
+gkmodrise init      1           ; Rise time, 0 to 5
+gkPartAmp1 init      1          ; Partials: 1, 0 to 1
+gkPartAmp2 init      0.5        ; Partials: 2, 0 to 1
+gkPartAmp3 init      0.33333    ; Partials: 3, 0 to 1
+gkPartAmp4 init      0.25       ; Partials: 4, 0 to 1
+gkPartAmp5 init      0.2        ; Partials: 5, 0 to 1
+gkPartAmp6 init      0.166667   ; Partials: 6, 0 to 1
+gkPartAmp7 init      0.14       ; Partials: 7, 0 to 1
+gkPartAmp8 init      0.125      ; Partials: 8, 0 to 1
+gkPartAmp9 init      0.11       ; Partials: 9, 0 to 1
+gkPartAmp10 init      0         ; Partials: 10, 0 to 1
+gkPartAmp11 init      0.090909  ; Partials: 11, 0 to 1
+gkPartAmp12 init      0.083333  ; Partials: 12, 0 to 1
+gkPartAmp13 init      0.076923  ; Partials: 13, 0 to 1
+gkPartAmp14 init      0.071429  ; Partials: 14, 0 to 1
+gkPartAmp15 init      0.066667  ; Partials: 15, 0 to 1
+gkPartAmp16 init      0.0625    ; Partials: 16, 0 to 1
+gkPartAmp17 init      0.058824  ; Partials: 17, 0 to 1
+gkPartAmp18 init      0.055556  ; Partials: 18, 0 to 1
+gkPartAmp19 init      0.052632  ; Partials: 19, 0 to 1
+gkPartAmp20 init      0.05      ; Partials: 20, 0 to 1
+gkPartAmp21 init      0.0605    ; Partials: 21, 0 to 1
+gkPartAmp22 init      0.045455  ; Partials: 22, 0 to 1
+gkPartAmp23 init      0.055909  ; Partials: 23, 0 to 1
+gkPartAmp24 init      0.041667  ; Partials: 24, 0 to 1
+gkPartAmp25 init      0.04      ; Partials: 25, 0 to 1
+gkPartAmp26 init      0.038462  ; Partials: 26, 0 to 1
+gkPartAmp27 init      0.037037  ; Partials: 27, 0 to 1
+gkPartAmp28 init      0.035714  ; Partials: 28, 0 to 1
+gkPartAmp29 init      0.034483  ; Partials: 29, 0 to 1
+gkPartAmp30 init      0.033333  ; Partials: 30, 0 to 1
+gkmodrate init      1.001       ; Modulation rate, 0.001 to 20.001
+gkvibdep  init      0           ; Vibrato depth, 0 to 0.1
+gktremdep init      0.1         ; Tremolo depth, 0 to 0.5
+gklfotype init      1           ; LFO: Shape, 0 to 5
 gkspread  init      0.5         ; Spread, 0 to 1
 gkdetune  init      0           ; Detune, -0.5 to 0.5
-gklfoamp  init      0           ; Lfo Amp, 0 to 50
-gklforate init      4.7         ; Lfo Rate, 0 to 20
+gklfoamp  init      0           ; LFO: Amplitude, 0 to 50
+gklforate init      4.7         ; LFO: Rate, 0 to 20
 gkq       init      0           ; Resonance, 0 to 1
 gkcenttmp init      0           ; Cents, -100 to 100
 gksemi    init      0           ; Semitones, -12 to 12
-gkatt     init      0.03        ; Attack, 0.001 to 6
-gkdec     init      1           ; Decay, 0 to 1
-gksus     init      1           ; Sustain, 0 to 1
-gkrel     init      0.5         ; Release, 0 to 6
-gkvoices  init      12          ; Num Of Voices, 1 to 16
-gkfco     init      20000       ; Filter Cutoff Freq, 20 to 20000
-gkfiltatt init      1           ; Filter Attack, 0.001 to 6
-gkfiltdec init      1           ; Filter Decay, 0 to 1
-gkfiltsus init      1           ; Filter Sustain, 0 to 1
-gkfiltrel init      0.5         ; Filter Release, 0.001 to 6
-gkfiltadsrbypass init      0    ; Filtadsrbypass, 0 to 1
+gkatt     init      0.03        ; Envelope 2: Attack, 0.001 to 6
+gkdec     init      1           ; Envelope 2: Decay, 0 to 1
+gksus     init      1           ; Envelope 2: Sustain, 0 to 1
+gkrel     init      0.5         ; Envelope 2: Release, 0 to 6
+gkvoices  init      12          ; Number of voices, 1 to 16
+gkfco     init      20000       ; Filter: Cutoff frequency, 20 to 20000
+gkfiltatt init      1           ; Filter: Attack, 0.001 to 6
+gkfiltdec init      1           ; Filter: Decay, 0 to 1
+gkfiltsus init      1           ; Filter: Sustain, 0 to 1
+gkfiltrel init      0.5         ; Filter: Release, 0.001 to 6
+gkfiltadsrbypass init      0    ; Filter: ADSR bypass, 0 to 1
 
 ; Original effective GUI defaults in native channel units.
 

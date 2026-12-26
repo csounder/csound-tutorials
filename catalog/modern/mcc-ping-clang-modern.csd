@@ -36,8 +36,8 @@ instr 1                                          // Track mouse position and cli
   prevY:k init i(MOUSE_Y)
 
   gNBlocks@global:k init 5                       // number of blocks counter
-  NBlocksDn:k init 0                             // NBlocksDn
-  NBlocksUp:k init 0                             // NBlocksUp
+  NBlocksDn:k init 0                             // N blocks down
+  NBlocksUp:k init 0                             // N blocks up
   if trigger(NBlocksDn, 0.5, 0) == 1 then        // if 'down' button is triggered...
   gNBlocks = limit:k(gNBlocks - 1, 0, 7)         // increment counter up one step (within limits)
   Smess:S = sprintfk("text(%d)", gNBlocks)       // create message to change value indicator (a text label)
@@ -48,15 +48,15 @@ instr 1                                          // Track mouse position and cli
   chnset Smess, "NBlocksID"
   endif
 
-  gdamping@global:k init 0.1                     // damping, 0 to 0.999
-  gfriction@global:k init 0.03                   // friction, 0.001 to 0.999
-  gspeed@global:k init 1                         // speed, 0.01 to 20
-  gsize@global:k init 15                         // size, 2 to 80
-  gangle@global:k init 3                         // angle, 0 to 5
-  gresonance@global:k init 2                     // resonance, 0.1 to 30
+  gdamping@global:k init 0.1                     // Damping, 0 to 0.999
+  gfriction@global:k init 0.03                   // Friction, 0.001 to 0.999
+  gspeed@global:k init 1                         // Speed, 0.01 to 20
+  gsize@global:k init 15                         // Size, 2 to 80
+  gangle@global:k init 3                         // Angle, 0 to 5
+  gresonance@global:k init 2                     // Resonance, 0.1 to 30
   // gkNBlocks chnget "NBlocks"
-  gfundemental@global:k init 0                   // fundemental
-  gNewBall@global:k init 0                       // NewBall
+  gfundemental@global:k init 0                   // Notch
+  gNewBall@global:k init 0                       // New ball
 
   trig:k = metro(kr / (ksmps))
   if trig == 1 then

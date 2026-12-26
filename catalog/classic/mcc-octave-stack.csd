@@ -17,13 +17,13 @@ gioctfn   ftgen     0, 0, 1024, -19, 1, 0.5, 270, 0.5  ; A HANNING-TYPE WINDOW
           instr     10                                 ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkoctcnt  init      10                                 ; BlendRange, 2 to 10
-gkShepFreq init      0.1                               ; Rate, -1 to 1
+gkoctcnt  init      10                                 ; Blending range octaves, 2 to 10
+gkShepFreq init      0.1                               ; Shepard glissando rate, -1 to 1
 gkamp     init      0.342                              ; Amplitude, 0 to 1
 gktone    init      0.0700227                          ; Tone, 0 to 1
 gkbrite   init      0                                  ; Brightness, -7 to 7
-gkbasfreq init      146.828                            ; Frequency, 20 to 2000
-gkphs     init      0                                  ; Phase, -1 to 1
+gkbasfreq init      146.828                            ; Base frequency, 20 to 2000
+gkphs     init      0                                  ; Initial phase, -1 to 1
 gkMIDI    init      0                                  ; MIDI
           endif
           endin

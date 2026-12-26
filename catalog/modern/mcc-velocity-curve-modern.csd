@@ -17,7 +17,7 @@ nchnls = 2
 // value display boxes     width | height | x |  y
 
 // sliders                   min  | max | exp | type |   disp     | width | height | x | y
-gCurveShape@global:k init 0                      // Curve Shape, -10 to 10
+gCurveShape@global:k init 0                      // Curve shape, -10 to 10
 // set initial values   value | handle
 
 // instructions and info panel

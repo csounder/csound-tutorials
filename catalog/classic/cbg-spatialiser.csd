@@ -24,35 +24,35 @@ iDelCF    =         1                ; delay time filter CF used to smooth sudde
 
 kX        init      0                ; X
 kY        init      0                ; Y
-kHeadX    =         0                ; HeadX
-kHeadY    =         0                ; HeadY
-kSeparation =         0.25           ; Separation, 0 to 0.5
+kHeadX    =         0                ; Head: X
+kHeadY    =         0                ; Head: Y
+kSeparation =         0.25           ; Mics: Separation, 0 to 0.5
 kSeparation =         0.5 - kSeparation
-kDistance =         0.5              ; Distance, 0 to 1
+kDistance =         0.5              ; Mics: Distance, 0 to 1
 kDistance =         1 - kDistance
-kRadius   init      1                ; Radius, 0 to 1
-kCSpeed   =         0.25             ; CSpeed, -1 to 1
+kRadius   init      1                ; Circle: Radius, 0 to 1
+kCSpeed   =         0.25             ; Circle: Speed, -1 to 1
 kCSpeed   =         (kCSpeed^3) * 20
-kCShape   init      1                ; CShape, 1 to 4: CURVE | STRAIGHT | LOOP | RANDOM
-kCSquash  init      0.5              ; CSquash, 0 to 1
-kCSkew    init      0.25             ; CSkew, 0 to 0.5
-kDoppler  init      0.1              ; Doppler, 0 to 0.5
-kAmplitude init      60              ; Amplitude, 0 to 240
-kPanning  init      24               ; Panning, 0 to 90
-kCircleOnOff init      1             ; CircleOnOff
-kMicsOnOff init      1               ; MicsOnOff
-kHeadOnOff init      0               ; HeadOnOff
-kFollowTime init      0.05           ; FollowTime, 0 to 1
-kRvbAmt   init      0.05             ; RvbAmt, 0 to 1
-gkRvbSize init      0.8              ; RvbSize, 0.1 to 0.99
-gkRvbDamp init      8000             ; RvbDamp, 1000 to 20000
-kRvbDiff  =         0.8              ; RvbDiff, 0 to 1
+kCShape   init      1                ; Circle: C shape, 1 to 4: CURVE | STRAIGHT | LOOP | RANDOM
+kCSquash  init      0.5              ; Circle: Ellipse, 0 to 1
+kCSkew    init      0.25             ; Circle: Skew, 0 to 0.5
+kDoppler  init      0.1              ; Scaling: Doppler, 0 to 0.5
+kAmplitude init      60              ; Scaling: Amplitude, 0 to 240
+kPanning  init      24               ; Scaling: Panning, 0 to 90
+kCircleOnOff init      1             ; Circle: On
+kMicsOnOff init      1               ; Mics on off
+kHeadOnOff init      0               ; Head on off
+kFollowTime init      0.05           ; Setup: Follow time, 0 to 1
+kRvbAmt   init      0.05             ; Reverb: Amount, 0 to 1
+gkRvbSize init      0.8              ; Reverb: Size, 0.1 to 0.99
+gkRvbDamp init      8000             ; Reverb: Damping, 1000 to 20000
+kRvbDiff  =         0.8              ; Reverb: Diffusion, 0 to 1
 kRvbDiff  =         1 - kRvbDiff
-kHFDistLoss =         7              ; HFDistLoss, 0 to 10
+kHFDistLoss =         7              ; Scaling: High frequency loss, 0 to 10
 kHFDistLoss =         (10 - kHFDistLoss) + 4
 kPortRamp linseg    0, 0.001, 1
-kMonoIn   init      1                ; MonoIn
-kStereoIn init      0                ; StereoIn
+kMonoIn   init      1                ; Setup: Mono
+kStereoIn init      0                ; Setup: Stereo
 
 ; toggle mics/head
           if changed:k(kMicsOnOff)==1 then

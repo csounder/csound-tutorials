@@ -31,19 +31,19 @@ gitemp    ftgen     29, 0, 4096, 10, 1
 
 ; channel
 kcondfn   init      50
-ksemi1    init      -12   ; semi, -24 to 12
-kdetune   init      0     ; detune, -2 to 2
-kcut      init      4500  ; cutoff, 60 to 22000
+ksemi1    init      -12   ; Semitones, -24 to 12
+kdetune   init      0     ; Detune, -2 to 2
+kcut      init      4500  ; Cutoff, 60 to 22000
 kreso     chnget    "reso"
-kspread   init      .5    ; spread, 0 to 1
-iatt      =         .5    ; att, 0.01 to 3
-idec      =         .5    ; dec, 0 to 1
-isus      =         .8    ; sus, 0 to 1
-irel      =         .2    ; rel, 0.01 to 3
-klfoamp   init      0     ; lfoamp, 0 to 20
-klforate  init      0     ; lforate, 0.1 to 20
-klfoamp2  init      0     ; lfoamp2, 0 to 2000
-klforate2 init      0     ; lforate2, 0 to 20
+kspread   init      .5    ; Spread, 0 to 1
+iatt      =         .5    ; ADSR amplitude: Attack, 0.01 to 3
+idec      =         .5    ; ADSR amplitude: Decay, 0 to 1
+isus      =         .8    ; ADSR amplitude: Sustain, 0 to 1
+irel      =         .2    ; ADSR amplitude: Release, 0.01 to 3
+klfoamp   init      0     ; LFO: Amplitude, 0 to 20
+klforate  init      0     ; LFO: Rate, 0.1 to 20
+klfoamp2  init      0     ; LFO filter: Amplitude, 0 to 2000
+klforate2 init      0     ; LFO filter: Rate, 0 to 20
 ; midi
 imidinn   =         p4
 iamp      =         1*p5/127
@@ -53,7 +53,7 @@ klfo      lfo       klfoamp, klforate, 2
 kfreq1    =         cpsmidinn(imidinn+kbend+int(ksemi1))+klfo ; controllo midi
 kfreq2    =         cpsmidinn(imidinn+kbend+kdetune+int(ksemi1))+klfo
 
-kcondfn   init      50    ; init, 50 to 59
+kcondfn   init      50    ; Initial, 50 to 59
 ktrig     changed   kcondfn
           if ktrig = 1 then
           reinit    play

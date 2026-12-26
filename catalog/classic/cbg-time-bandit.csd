@@ -34,30 +34,30 @@ Sname     strsub    Ssrc, icnt+1, -1      ; Create a new string of just the file
           endop
 
           instr     1
-gkPlayStop init      1                    ; PlayStop
+gkPlayStop init      1                    ; Controls: Play
 gSfilepath =         "808loop.wav"
-gkUniLine init      0.5                   ; UniLine, 0 to 1
-kMinSpd   init      0.5                   ; MinSpd, 0.01 to 16
-kMaxSpd   init      2                     ; MaxSpd, 0.01 to 16
-gkRange   init      0.1                   ; Range, 0 to 0.5
-gkRate    init      10                    ; Rate, 1 to 250
-gkLock    init      0                     ; Lock
-gkRecOut  init      0                     ; RecOut
-gkBaseFilt init      4                    ; BaseFilt, 4 to 14
-gkMaxFilt init      14                    ; MaxFilt, 4 to 14
-gkShapeFilt init      1                   ; ShapeFilt, 0.25 to 2
-gkNPoles  init      2                     ; NPoles, 2 to 80
-gkListenAhead init      0.01              ; ListenAhead, -0.5 to 0.5
-gkAttack  init      0.01                  ; Attack, 0 to 100
-gkRelease init      50                    ; Release, 0 to 100
-gkFollowShape init      1                 ; FollowShape, 0.25 to 8
-gkFollowSens init      0.25               ; FollowSens, 0 to 1
+gkUniLine init      0.5                   ; Uni line, 0 to 1
+kMinSpd   init      0.5                   ; Range: Minimum, 0.01 to 16
+kMaxSpd   init      2                     ; Range: Maximum, 0.01 to 16
+gkRange   init      0.1                   ; Random LFO: Range, 0 to 0.5
+gkRate    init      10                    ; Random LFO: Rate, 1 to 250
+gkLock    init      0                     ; Quality: Lock
+gkRecOut  init      0                     ; Controls: REC out
+gkBaseFilt init      4                    ; Filter: Minimum, 4 to 14
+gkMaxFilt init      14                    ; Filter: Maximum, 4 to 14
+gkShapeFilt init      1                   ; Filter: Shape, 0.25 to 2
+gkNPoles  init      2                     ; Filter: Number of poles, 2 to 80
+gkListenAhead init      0.01              ; Follow: Listen ahead, -0.5 to 0.5
+gkAttack  init      0.01                  ; Follow: Attack, 0 to 100
+gkRelease init      50                    ; Follow: Release, 0 to 100
+gkFollowShape init      1                 ; Follow: Shape, 0.25 to 8
+gkFollowSens init      0.25               ; Follow: Sensitivity, 0 to 1
 
-gkListenAheadTrig init      0.01          ; ListenAheadTrig, -0.5 to 0.5
-gkTimeTrig init      0.01                 ; TimeTrig, 0.001 to 0.2
-gkThreshTrig init      0.04               ; ThreshTrig, 0.01 to 0.1
-gkWaitTrig init      1000                 ; WaitTrig, 10 to 10000
-gkSensTrig init      0.9                  ; SensTrig, 0 to 1
+gkListenAheadTrig init      0.01          ; Trigger: Listen ahead, -0.5 to 0.5
+gkTimeTrig init      0.01                 ; Trigger: Time, 0.001 to 0.2
+gkThreshTrig init      0.04               ; Trigger: Threshold, 0.01 to 0.1
+gkWaitTrig init      1000                 ; Trigger: Wait, 10 to 10000
+gkSensTrig init      0.9                  ; Trigger: Random amplitude, 0 to 1
 
           if changed:k(gkUniLine,kMinSpd,kMaxSpd)==1 then
           reinit    UPDATE_UNILINE
@@ -76,23 +76,23 @@ gkMode    init      1                     ; Mode, 1 to 5: Varispeed | Timestretc
 ktrig     trigger   gkPlayStop, 0.5, 0    ; if play/stop button toggles from low (0) to high (1) generate a '1' trigger
           schedkwhen ktrig, 0, 0, 1 + gkMode, 0, -1 ; start instrument 2
 
-kRandomise init      0                    ; Randomise
+kRandomise init      0                    ; Random LFO: Random
           if trigger:k(kRandomise,0.5,0)==1 then
           event     "i", 10, 0, 0.1
           endif
 
-kLFO      init      0                     ; LFO
+kLFO      init      0                     ; Random LFO: LFO
           if trigger:k(kLFO,0.5,0)==1 then
           event     "i", 11, 0, 0.1
           endif
 
-kFollow   init      0                     ; Follow
+kFollow   init      0                     ; Follow: On
           if trigger:k(kFollow,0.5,0)==1 then
           event     "i", 12, 0, -1
           chnset    k(0), "Follow"
           endif
 
-kTrigger  init      1                     ; Trigger
+kTrigger  init      1                     ; Trigger: On
           if trigger:k(kTrigger,0.5,0)==1 then
           event     "i", 13, 0, -1
           chnset    k(0), "Trigger"
@@ -167,7 +167,7 @@ kNdx      +=        (ftlen(giSpeedGraph)  /   (iLen * kr)) * kSpd
           turnoff2  p1, 0, 0
           endif
 
-ifftsize  =         4                     ; FFTSize, 1 to 9: 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64
+ifftsize  =         4                     ; Quality: FFT size, 1 to 9: 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64
 ifftsize  =         giFFTSizes[ifftsize-1]
 
 iLen      =         ftlen(gitableL)/sr
@@ -217,7 +217,7 @@ kNdx      +=        (ftlen(101)  /   (iLen * kr)) * kSpd
           turnoff2  p1, 0, 0
           endif
 
-ifftsize  =         4                     ; FFTSize, 1 to 9: 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64
+ifftsize  =         4                     ; Quality: FFT size, 1 to 9: 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64
 ifftsize  =         giFFTSizes[ifftsize-1]
 
 iLen      =         ftlen(gitableL)/sr

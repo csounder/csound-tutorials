@@ -29,8 +29,8 @@ gkinput   init      0
 
 ; SLIDERS                    MIN | MAX | EXP | TYPE | DISP   | WIDTH | HEIGHT | X | Y
 gkdlt     init      .5                  ; Delay Time (sec), .001 to 5
-gkmix     init      .5                  ; Dry/Wet Mix, 0 to 1
-gkgain    init      1                   ; Output Gain, 0 to 1
+gkmix     init      .5                  ; Dry/wet mix, 0 to 1
+gkgain    init      1                   ; Output gain, 0 to 1
 gkingain  init      0                   ; Live Input Gain, 0 to 1
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 

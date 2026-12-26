@@ -21,43 +21,43 @@ giFFTVals[] fillarray 128, 256, 512, 1024, 2048
 
           instr     1
 
-kFFTChoice init      5     ; FFTChoice, 1 to 5: 128 | 256 | 512 | 1024 | 2048
+kFFTChoice init      5     ; FFT choice, 1 to 5: 128 | 256 | 512 | 1024 | 2048
 kFFTSize  =         giFFTVals[kFFTChoice-1]
 kFFTSize  init      1024
 
 ktest     chnget    "test"
 
-kgain     init      0.7    ; gain, 0 to 1
+kgain     init      0.7    ; Gain, 0 to 1
 ibuflen   chnget    "BufferLength"
-gkrandrate init      0     ; Randrate, 0 to 10
+gkrandrate init      0     ; Random rate, 0 to 10
 kFFTindex chnget    "FFTindex"
-kmix      init      1      ; DryWetMix, 0 to 1
-kscale    init      1      ; Scale, 0 to 4
+kmix      init      1      ; Mix, 0 to 1
+kscale    init      1      ; Pitch shift, 0 to 4
 kspeed    init      1      ; Speed, 0 to 4
 kfeedback init      0      ; Feedback, 0 to 1.5
-kPhOffsetL init      0     ; PhOffsetL, 0 to 1
-kPhOffsetR init      0.1   ; PhOffsetR, 0 to 1
+kPhOffsetL init      0     ; Offset L, 0 to 1
+kPhOffsetR init      0.1   ; Offset R, 0 to 1
 ktrig     init      0      ; Freeze
-kfreezerate init      1    ; FreezeRate, 0 to 5
-kdelayL   init      0      ; DelayL, 0 to 5
-kdelayR   init      0      ; DelayR, 0 to 5
-kmin1     init      125    ; Minfreq1, 40 to 20000
-kmax1     init      1000   ; Maxfreq1, 40 to 20000
-kmin2     init      1000   ; Minfreq2, 40 to 20000
-kmax2     init      4000   ; Maxfreq2, 40 to 20000
-kmin3     init      4000   ; Minfreq3, 40 to 20000
-kmax3     init      10000  ; Maxfreq3, 40 to 20000
+kfreezerate init      1    ; Freeze rate, 0 to 5
+kdelayL   init      0      ; Delay: L, 0 to 5
+kdelayR   init      0      ; Delay: R, 0 to 5
+kmin1     init      125    ; Set 1: Minimum frequency, 40 to 20000
+kmax1     init      1000   ; Set 1: Maximum frequency, 40 to 20000
+kmin2     init      1000   ; Set 2: Minimum frequency, 40 to 20000
+kmax2     init      4000   ; Set 2: Maximum frequency, 40 to 20000
+kmin3     init      4000   ; Set 3: Minimum frequency, 40 to 20000
+kmax3     init      10000  ; Set 3: Maximum frequency, 40 to 20000
 kpreset   chnget    "Preset"
-kblurtime init      0      ; Blurtime, 0 to 1.3
-kminL     init      100    ; Leftmin, 40 to 20000
-kminR     init      100    ; Rightmin, 40 to 20000
-kmaxL     init      20000  ; Leftmax, 40 to 20000
-kmaxR     init      20000  ; Rightmax, 40 to 20000
+kblurtime init      0      ; Blur time, 0 to 1.3
+kminL     init      100    ; Minimum L, 40 to 20000
+kminR     init      100    ; Minimum R, 40 to 20000
+kmaxL     init      20000  ; Maximum L, 40 to 20000
+kmaxR     init      20000  ; Maximum R, 40 to 20000
 kBPM      chnget    "HOST_BPM"
 kBPM      init      120
 kbtime    =         60/kBPM
-ktimvalL  init      1      ; LFOtimeval, 1 to 6: 1/32 | 1/16 | 1/8 | 1/4 | 1/2 | 1
-ksync     init      0      ; LFOsync
+ktimvalL  init      1      ; LFO time value, 1 to 6: 1/32 | 1/16 | 1/8 | 1/4 | 1/2 | 1
+ksync     init      0      ; Sync
 
           if (ktimvalL==1) then
 kvalL     =         kbtime/8
@@ -150,24 +150,24 @@ aresynR   dcblock2  aresynR
 amixL     ntrpol    ain, aresynL, kmix
 amixR     ntrpol    ain, aresynR, kmix
 
-kgainb1   init      0      ; Gainb1, 0 to 1
-idelay1   =         0      ; Offset1, 0 to 10
+kgainb1   init      0      ; Set 1: Gain, 0 to 1
+idelay1   =         0      ; Set 1: Offset, 0 to 10
 idelay1   init      0
 kranddelay1 randi     2.0, gkrandrate, 0.5, 0, idelay1
 fband1    pvsbufread gkt*kranddelay1+(idelay1*1000), kh
 fbpband1  pvsbandp  fband1, kmin1, kmin1+150, kmax1, kmax1-150
 aband1    pvsynth   fbpband1
 
-kgainb2   init      0      ; Gainb2, 0 to 1
-idelay2   =         0      ; Offset2, 0 to 10
+kgainb2   init      0      ; Set 2: Gain, 0 to 1
+idelay2   =         0      ; Set 2: Offset, 0 to 10
 idelay2   init      0
 kranddelay2 randi     2.0, gkrandrate, 0.5, 0, idelay2
 fband2    pvsbufread gkt*kranddelay2+(idelay2*1000), kh, i(kmin2), i(kmax2)
 fbpband2  pvsbandp  fband2, kmin2, kmin2+150, kmax2, kmax2-150
 aband2    pvsynth   fbpband2
 
-kgainb3   init      0      ; Gainb3, 0 to 1
-idelay3   =         0      ; Offset3, 0 to 10
+kgainb3   init      0      ; Set 3: Gain, 0 to 1
+idelay3   =         0      ; Set 3: Offset, 0 to 10
 idelay3   init      0
 kranddelay3 randi     2.0, gkrandrate, 0.5, 0, idelay3
 fband3    pvsbufread gkt*kranddelay3+(idelay3*1000), kh

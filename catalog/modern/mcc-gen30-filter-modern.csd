@@ -15,7 +15,7 @@ nchnls = 2
 // label  | width | height | x | y
 
 // switches                          on | off | type | width | height | x | y | opcode | ins | starttim | idur
-gOnOff@global:k init 1              // Play Tone
+gOnOff@global:k init 1              // Play tone
 ginterp@global:k init 0             // Interpolate
 gnorm@global:k init -1              // Normalise
 
@@ -23,8 +23,8 @@ gnorm@global:k init -1              // Normalise
 
 // sliders       min  |  max | exp | type |  disp  | width | height | x   | y
 gfrq@global:k init 440              // Frequency, 1 to 5000
-gminh@global:k init 1               // Lowest Harmonic, 1 to 80
-gmaxh@global:k init 10              // Highest Harmonic, 1 to 80
+gminh@global:k init 1               // Lowest harmonic, 1 to 80
+gmaxh@global:k init 10              // Highest harmonic, 1 to 80
 // text boxes     type | font | size | width | height | x | y
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode

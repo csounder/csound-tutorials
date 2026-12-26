@@ -16,7 +16,7 @@ nchnls = 2
 // Brandon Bell
 // 6/26/12
 
-gtype@global:k init 0                    // type
+gtype@global:k init 0                    // Type
 gpan@global:k init 0.5                   // k Pan
 seed 0
 instr 1999                               // the end

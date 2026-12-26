@@ -15,7 +15,7 @@ giSine    ftgen     0, 0, 16384, 10, 1
 
           instr     1
 
-ktrig     init      1                ; calculate centroid
+ktrig     init      1                ; Calculate centroid
 a1        oscil3    0.5, p4, giSine  ; of the sine wave
 k1        centroid  a1, ktrig, 16384
 asig      oscil3    0.5, k1, giSine

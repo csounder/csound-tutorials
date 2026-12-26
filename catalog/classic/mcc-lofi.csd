@@ -35,9 +35,9 @@ Schn      sprintf   "boxes_ident%d", icount + ((icount0-1)*23)
           loop_le   icount, 1, 23, loop    ; ROW LOOP
           loop_le   icount0, 1, 12, loop0  ; COLUMN LOOP
 
-kbits     init      6                      ; bits, 1 to 16
-kfold     =         6                      ; fold, 1 to 1024
-klevel    init      1                      ; level, 0 to 1
+kbits     init      6                      ; Bits, 1 to 16
+kfold     =         6                      ; Foldover, 1 to 1024
+klevel    init      1                      ; Level, 0 to 1
 a1        diskin2   "fox.wav", 1, 0, 1     ; the live input
 a2        =         a1
 kporttime linseg    0, 0.001, 0.01

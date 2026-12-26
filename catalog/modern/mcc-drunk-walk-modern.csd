@@ -35,8 +35,8 @@ gkindex@global:k init p4                        // Index, -1000 to 1000
 // value display boxes     width | height | x |  y
 
 // min  |   max | exp | type |    disp   | width | height | x | y
-gTrigFreq@global:k init 2                       // Speed of Walk (Hz.), 0.1 to 20
-goutgain@global:k init 0.5                      // Output Gain, 0 to 1
+gTrigFreq@global:k init 2                       // Speed of walk hz., 0.1 to 20
+goutgain@global:k init 0.5                      // Output gain, 0 to 1
 
 // instructions and info panel
 // text boxes            type | font | size | width | height | x | y

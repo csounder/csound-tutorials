@@ -33,35 +33,35 @@ endop
 
 instr 1                                         // Read in widgets
   porttime:i = 0.05
-  gmod@global:k = 2.29                          // mod, 1 to 17
+  gmod@global:k = 2.29                          // Modulator: Ratio, 1 to 17
   gmod = port(gmod, porttime)
-  gNdxVel@global:k init 1                       // NdxVel, 0 to 2
-  gDur@global:k init 12                         // Dur, 0.1 to 24
-  gFiltFund@global:k init 1                     // FiltFund
-  gNdxCurve@global:k init 16                    // NdxCurve, 8 to 256
-  gLPF@global:k init 16                         // LPF, 1 to 16
-  gModDep@global:k init 0.1                     // ModDep, 0 to 1
-  gModRte@global:k init 3                       // ModRte, 0 to 32
-  gModRteKyb@global:k init 0                    // ModRteKyb, -4 to 4
-  gModMix@global:k init 1                       // ModMix, 0 to 1
-  gSustain@global:k init 1                      // Sustain
-  gCarKyb@global:k init 0                       // CarKyb, -4 to 4
-  gStWidth@global:k init 0.01                   // StWidth, 0 to 0.2
+  gNdxVel@global:k init 1                       // Modulator: Index, 0 to 2
+  gDur@global:k init 12                         // Amplitude: Duration, 0.1 to 24
+  gFiltFund@global:k init 1                     // Filter: Fundamental
+  gNdxCurve@global:k init 16                    // Modulator: Decay, 8 to 256
+  gLPF@global:k init 16                         // Filter: Lowpass, 1 to 16
+  gModDep@global:k init 0.1                     // LFO: Depth, 0 to 1
+  gModRte@global:k init 3                       // LFO: Rate, 0 to 32
+  gModRteKyb@global:k init 0                    // LFO: Keyboard follow, -4 to 4
+  gModMix@global:k init 1                       // LFO: Mix, 0 to 1
+  gSustain@global:k init 1                      // Amplitude: Sustain
+  gCarKyb@global:k init 0                       // Keyboard scale, -4 to 4
+  gStWidth@global:k init 0.01                   // Stereo: Width, 0 to 0.2
 
-  gStMix@global:k init 0.5                      // StMix, 0 to 1
-  gDryWet@global:k init 0.3                     // RvbDryWet, 0 to 1
+  gStMix@global:k init 0.5                      // Stereo: Dry/wet, 0 to 1
+  gDryWet@global:k init 0.3                     // Reverb: Dry/wet, 0 to 1
   gDry@global:k = table:k(gDryWet, gDryMap, 1)  // map dry/wet control
   gWet@global:k = table:k(gDryWet, gWetMap, 1)
-  gRvbSize@global:k init 0.55                   // RvbSize, 0 to 1
-  gkDetune@global:k init 1.5                    // Detune, 0 to 25
-  gDtnMix@global:k init 1                       // DtnMix, 0 to 1
-  gAmp@global:k = 0.5                           // Amp, 0 to 8
+  gRvbSize@global:k init 0.55                   // Reverb: Size, 0 to 1
+  gkDetune@global:k init 1.5                    // Detune: Amount, 0 to 25
+  gDtnMix@global:k init 1                       // Detune: Mix, 0 to 1
+  gAmp@global:k = 0.5                           // Amplitude: Level, 0 to 8
   gAmp = port(gAmp, porttime)
-  gAttTim@global:k init 0                       // AttTim, 0 to 0.1
-  gAttVel@global:k init 0                       // AttVel, 0 to 1
-  gNseAmp@global:k init 1000                    // NseAmp, 0 to 2000
-  gNseBW@global:k init 0.001                    // NseBW, 0.0005 to 1
-  gNseFllw@global:k init 0                      // NseFllw
+  gAttTim@global:k init 0                       // Amplitude: Attack, 0 to 0.1
+  gAttVel@global:k init 0                       // Amplitude: Velocity attack, 0 to 1
+  gNseAmp@global:k init 1000                    // Noise: Amount, 0 to 2000
+  gNseBW@global:k init 0.001                    // Noise: Filter, 0.0005 to 1
+  gNseFllw@global:k init 0                      // Noise: Follow modulator
 endin
 
 instr 2                                         // Sound producing instrument. Triggered by MIDI notes.
@@ -175,7 +175,7 @@ instr 99                                        // Reverb (always on)
 endin
 
 instr 1000
-  gpreset@global:k init 1                       // preset, 1 to 13: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
+  gpreset@global:k init 1                       // Presets select, 1 to 13: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
   trig:k = changed(gpreset)
 
   if trig == 1 then

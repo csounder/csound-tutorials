@@ -24,20 +24,20 @@ nchnls    =         2
 ; BUTTONS      ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
 gkOnOff   init      1                   ; Note On/Off
 gkHoldT30 init      0                   ; Hold
-gkHoldHF  init      0                   ; Hold
+gkHoldHF  init      0                   ; Hold 2
 gkx100    init      1                   ; *100
 
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                     MIN |   MAX   | EXP | TYPE |   DISP    | WIDTH | HEIGHT | X  | Y
-gkK       init      130                 ; Stiffness (i-rate), 0.1 to 8000
-gkT30     init      20                  ; 30 dB Decay time (i-rate), .1 to 30
-gkb       init      .0775               ; High Frequency Loss (i-rate), .00001 to 10
-gkpos     init      .837                ; Strike Position Along Bar (i-rate), .004 to .996
-gkvel     init      16000               ; Normalised Strike Velocity (i-rate), 0 to 30000
-gkscan    init      0.775               ; Scanning Frequency (k-rate), 0 to 1
-gkwid     init      0.0156              ; Width of Strike (i-rate), 0.01 to 2
-gkOutGain init      0.6                 ; Output Gain, 0 to 5
+gkK       init      130                 ; Stiffness, 0.1 to 8000
+gkT30     init      20                  ; 30 decay time, .1 to 30
+gkb       init      .0775               ; High frequency loss, .00001 to 10
+gkpos     init      .837                ; Strike position along bar, .004 to .996
+gkvel     init      16000               ; Normalized strike velocity, 0 to 30000
+gkscan    init      0.775               ; Scanning frequency, 0 to 1
+gkwid     init      0.0156              ; Width of strike, 0.01 to 2
+gkOutGain init      0.6                 ; Output gain, 0 to 5
 ; ;;;;;;;;;;;;;;;;;;BOUNDARY CONDITIONS
 ; GENERAL_TEXT_SETTINGS   isize, ifont, ialign, ired, igreen, iblue
 

@@ -251,17 +251,17 @@ kBend     init      0                                ; read in MIDI pitch bend v
           chnset    kBend, "Pitch"                   ; update widget
           endif
 
-kVolume   init      1                                ; Volume, 0 to 1
-kTone     =         15000                            ; Tone, 50 to 15000
-kPitch    init      0                                ; Pitch, -2 to 2
-kResNoise init      0.5                              ; ResNoise, 0 to 1
+kVolume   init      1                                ; Vibrato: Volume, 0 to 1
+kTone     =         15000                            ; Vibrato: Tone, 50 to 15000
+kPitch    init      0                                ; Vibrato: Pitch, -2 to 2
+kResNoise init      0.5                              ; Sound: Res/noise, 0 to 1
 
 ; Upon note release...
 kCPS      =         iCPS * semitone(kPitch)          ; tape glisses down when released
 kTone     *=        expsegr:k(1, 0.03, 0.01)         ; tone cuts off when key is released
 
 ; if 'Tape Strip' as opposed to 'Tape Loop' is chosen...
-iStrip    =         1                                ; Strip, 0 to 1: off | on
+iStrip    =         1                                ; Sound: Strip, 0 to 1: off | on
           if iStrip==1 then
           if timeinsts:k()>=7.5 then                 ; if duration of this note exceeds 7.5 seconds (tape strips of the original were between 7 and 8 seconds.
           turnoff                                    ; turn this instrument off
@@ -270,8 +270,8 @@ kCPS      *=        expsegr:k(1, 0.1, 0.1)           ; tape glisses down when re
           endif
 
 ; Vibrato
-kModDepth init      0.5                              ; VibDepth, 0 to 1
-kModRate  init      4.8                              ; VibRate, 1 to 8
+kModDepth init      0.5                              ; Vibrato: Depth, 0 to 1
+kModRate  init      4.8                              ; Vibrato: Rate, 1 to 8
 kVibEnv   cosseg    0, 1.2, 2                        ; vibrato rises up after the note has begun
 ; kout     vibrato   kAverageAmp,        kAverageFreq, kRandAmountAmp,        kRandAmountFreq, kAmpMinRate,  kAmpMaxRate,  kcpsMinRate,  kcpsMaxRate, ifn    [, iphs
 kMod      vibrato   kVibEnv*kModDepth, kModRate, kVibEnv*kModDepth*0.5, kModRate*0.01, kModRate, kModRate, kModRate*0.5, kModRate*2, giSine ; [, iphs
@@ -281,7 +281,7 @@ aTrm      =         ampdbfs(aMod * iTrmScl)          ; create tremolo function
 aVib      =         cent(aMod * 10)                  ; create vibrato function
 
 ; Wow
-kWowDepth init      0.2                              ; Wow, 0 to 1
+kWowDepth init      0.2                              ; Amount, 0 to 1
 aWow      rspline   0, kWowDepth, 5 * kWowDepth, 15 * kWowDepth ; Wow function
 kCPS      *=        cent(k(aWow - kWowDepth) * 20)   ; create pitch change aspect of Wow
 
@@ -308,8 +308,8 @@ aEnv      cossegr   0, iEnvAtt, 1, 0.02, 0           ; main amplitude envelope
 aMix      *=        aEnv                             ; apply envelope
 
 ; Crackle
-kCrackleMix init      0.1                            ; CrackleLevel, 0 to 1
-kDensity  init      30                               ; CrackleDensity, 1 to 1000
+kCrackleMix init      0.1                            ; Crackle: Level, 0 to 1
+kDensity  init      30                               ; Crackle: Density, 1 to 1000
 aCrackle  dust2     32 * kCrackleMix, kDensity       ; generate crackle according to widget settings
 kCF       =         limit(cpsoct(rspline(6, 8, 1000, 5000) ), 20, sr/2 -1000)
 aCF       interp    kCF
@@ -332,9 +332,9 @@ aMix      tone      aMix, aCF
           if active:k(1)==0 then
           turnoff
           endif
-kHum      init      0.05                             ; Hum, 0 to 1
-k50Hz     init      1                                ; 50Hz
-k60Hz     init      0                                ; 60Hz
+kHum      init      0.05                             ; Hum: Level, 0 to 1
+k50Hz     init      1                                ; Hum: 50 Hz
+k60Hz     init      0                                ; Hum: 60 Hz
 kFreq     =         k50Hz == 1 ? 50 : 60             ; select 50/60 Hz
 aEnv      expsegr   0.001, 0.03, 1, 0.005, 0.001
 aHum      vco2      0.23 * kHum, kFreq, 4, 0.48

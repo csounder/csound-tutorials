@@ -18,8 +18,8 @@ nchnls = 2
 instr FOGHORN_SYNTH
   Env:k = madsr:k(0.05, 0, 1, 0.5)
   k1:k = linsegr:k(5, 0.05, 0, 0.5, 0.001)
-  kFc:k init 132  // freq, 50 to 300
-  Index:k init 2  // index, 0 to 8
+  kFc:k init 132  // Carrier frequency, 50 to 300
+  Index:k init 2  // Modulation index, 0 to 8
   Mod:a = oscil:a((k1 + Index) * kFc, kFc * (abs(jitter(0.01, 1, 2)) + 2))
   Out2:a = oscili:a(Env, Mod + (kFc / 2))
   Out1:a = oscili:a(Env, Mod + (kFc))

@@ -27,24 +27,24 @@ gkfreq    init      400                                         ; Frequency (FLT
 gkShapeAmount init      0.6                                     ; Phase Distortion Amount (FLTK mode), -1 to 1
 ; KNOBS       MIN  | MAX | EXP | TYPE |   DISP   | WIDTH | X | Y
 gkstrlevS init      0                                           ; Level, -1 to 1
-gkatttimS init      .005                                        ; Attack, .001 to 8
-gkattlevS init      1                                           ; Level, -1 to 1
-gkdectimS init      1                                           ; Decay, .001 to 8
-gksuslevS init      0                                           ; Sustain, -1 to 1
-gkreltimS init      .5                                          ; Release, 0 to 8
-gkrellevS init      0                                           ; Level, -1 to 1
+gkatttimS init      .005                                        ; Envelope: Attack, .001 to 8
+gkattlevS init      1                                           ; Level 2, -1 to 1
+gkdectimS init      1                                           ; Envelope: Decay, .001 to 8
+gksuslevS init      0                                           ; Envelope: Sustain, -1 to 1
+gkreltimS init      .5                                          ; Envelope: Release, 0 to 8
+gkrellevS init      0                                           ; Level 3, -1 to 1
 gkvel     init      1                                           ; Velocity, 0 to 1
-gkstrlevA init      0                                           ; Level, 0 to 1
-gkatttimA init      .005                                        ; Attack, .001 to 8
-gkattlevA init      1                                           ; Level, 0 to 1
-gkdectimA init      1                                           ; Decay, .001 to 8
-gksuslevA init      1                                           ; Sustain, 0 to 1
-gkreltimA init      .5                                          ; Release, 0 to 8
-gkrellevA init      0                                           ; Level, 0 to 1
-gkLFOdepS init      0                                           ; Depth, 0 to 1
-gkLFOratS init      1                                           ; Rate, 0 to 16
-gkLFOdelS init      0                                           ; Delay, 0 to 5
-gkLFOrisS init      0                                           ; Rise, 0 to 5
+gkstrlevA init      0                                           ; Amplitude envelope: Level, 0 to 1
+gkatttimA init      .005                                        ; Amplitude envelope: Attack, .001 to 8
+gkattlevA init      1                                           ; Amplitude envelope: Level 2, 0 to 1
+gkdectimA init      1                                           ; Amplitude envelope: Decay, .001 to 8
+gksuslevA init      1                                           ; Amplitude envelope: Sustain, 0 to 1
+gkreltimA init      .5                                          ; Amplitude envelope: Release, 0 to 8
+gkrellevA init      0                                           ; Amplitude envelope: Level 3, 0 to 1
+gkLFOdepS init      0                                           ; Shape amount LFO: Depth, 0 to 1
+gkLFOratS init      1                                           ; Shape amount LFO: Rate, 0 to 16
+gkLFOdelS init      0                                           ; Shape amount LFO: Delay, 0 to 5
+gkLFOrisS init      0                                           ; Shape amount LFO: Rise, 0 to 5
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS    TYPE | NUMX | NUMY | WIDTH | HEIGHT | X |  Y | OPCODE

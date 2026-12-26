@@ -18,21 +18,21 @@ instr 1
 
   // ;;;;;;;; aeg
 
-  kC:k init 1     // Carrier, 0 to 10
-  kM:k init 1     // Modulator, 0 to 10
-  kI:k init 1     // Index, 0 to 50
-  iA1:i = 0.001   // A1, 0.001 to 10
-  iD1:i = 0.001   // D1, 0.001 to 10
-  iS1:i = 0.8     // S1, 0 to 1
-  iR1:i = 0.001   // R1, 0.001 to 10
+  kC:k init 1     // Simple FM: Carrier, 0 to 10
+  kM:k init 1     // Simple FM: Modulator, 0 to 10
+  kI:k init 1     // Simple FM: Index, 0 to 50
+  iA1:i = 0.001   // Amplitude envelope: Attack, 0.001 to 10
+  iD1:i = 0.001   // Amplitude envelope: Decay, 0.001 to 10
+  iS1:i = 0.8     // Amplitude envelope: Sustain, 0 to 1
+  iR1:i = 0.001   // Amplitude envelope: Release, 0.001 to 10
   AEG:k = madsr:k(iA1, iD1, iS1, iR1)
 
   // ;;;;;;;; LFO to a
 
-  amount1:k init 0 // Lamount1, 0 to 1
-  rate1:k init 0  // Lrate1, 0 to 20
-  wf1:i = 1       // LWF1, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
-  sw1:k init 0    // Lsw1
+  amount1:k init 0 // LFO to amplitude envelope: Amount, 0 to 1
+  rate1:k init 0  // LFO to amplitude envelope: Rate, 0 to 20
+  wf1:i = 1       // LFO to amplitude envelope: Wave, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
+  sw1:k init 0    // LFO to amplitude envelope: On
   if sw1 == 0 then
   LFOA:k = 1
   else
@@ -42,27 +42,27 @@ instr 1
 
   // ;;;;;;; Master
 
-  vol:k init 0.8  // masterV, 0 to 1
-  kpan:k init 0.5 // masterPan, 0 to 1
+  vol:k init 0.8  // Master: Master, 0 to 1
+  kpan:k init 0.5 // Master: Pan, 0 to 1
 
   // ;;;;;;; Tuner
 
-  fine:k init 0   // FINE, -1 to 1
-  coarse:k init 0 // COARSE, -12 to 12
-  range:k init 0  // RANGE, -2 to 3
+  fine:k init 0   // Tuner: Fine, -1 to 1
+  coarse:k init 0 // Tuner: Coarse, -12 to 12
+  range:k init 0  // Tuner: Range, -2 to 3
   fine = pow:k(2, fine / 12)
   coarse = pow:k(2, coarse / 12)
   range = pow:k(2, range)
 
   // ;;;;;;; Pitch EG
 
-  iA2:i = 0.001   // A2, 0.001 to 10
-  iD2:i = 0.001   // D2, 0.001 to 10
-  iS2:i = 0.8     // S2, 0 to 1
-  iR2:i = 0.001   // R2, 0.001 to 10
-  max2:k init 2   // max2, 0.5 to 4
-  min2:k init 1   // min2, 0.5 to 4
-  SwEG2:k init 0  // SwEG2
+  iA2:i = 0.001   // Pitch envelope: Attack, 0.001 to 10
+  iD2:i = 0.001   // Pitch envelope: Decay, 0.001 to 10
+  iS2:i = 0.8     // Pitch envelope: Sustain, 0 to 1
+  iR2:i = 0.001   // Pitch envelope: Release, 0.001 to 10
+  max2:k init 2   // Pitch envelope: Maximum, 0.5 to 4
+  min2:k init 1   // Pitch envelope: Minimum, 0.5 to 4
+  SwEG2:k init 0  // Pitch envelope: On
 
   PEG:k = madsr:k(iA2, iD2, iS2, iR2)
   PEG = max2 - (max2 - min2) * (1 - PEG) * 0.5
@@ -72,12 +72,12 @@ instr 1
 
   // ;;;;;;;;; LFO To Pitch EG
 
-  amount2:k init 0 // Lamount2, 0 to 1
-  rate2:k init 0  // Lrate2, 0 to 20
-  min2 init 0     // Lmin2, 0 to 4
-  max2 init 2     // Lmax2, 0 to 4
-  wf2:i = 1       // LWF2, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
-  sw2:k init 0    // Lsw2
+  amount2:k init 0 // LFO to pitch: Amount, 0 to 1
+  rate2:k init 0  // LFO to pitch: Rate, 0 to 20
+  min2 init 0     // LFO to pitch: Minimum, 0 to 4
+  max2 init 2     // LFO to pitch: Maximum, 0 to 4
+  wf2:i = 1       // LFO to pitch: Wave, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
+  sw2:k init 0    // LFO to pitch: On
   if sw2 == 0 then
   LFOP:k = 1
   else
@@ -87,15 +87,15 @@ instr 1
 
   // ;;;;;;;; Filter EG
 
-  cuto:k init 20000 // CUTOFF, 20 to 20000
-  res:k init 1    // RES, 0 to 1
-  Fsw:k init 0    // Fsw
+  cuto:k init 20000 // Filter: Cutoff, 20 to 20000
+  res:k init 1    // Filter: Resonance, 0 to 1
+  Fsw:k init 0    // Filter: On
 
-  iA3:i = 0.001   // A3, 0.001 to 1
-  iD3:i = 0.001   // D3, 0.001 to 1
-  iS3:i = 0.8     // S3, 0 to 1
-  iR3:i = 0.001   // R3, 0.001 to 1
-  SwEG3:k init 0  // SwEG3
+  iA3:i = 0.001   // Filter amplitude envelope: Attack, 0.001 to 1
+  iD3:i = 0.001   // Filter amplitude envelope: Decay, 0.001 to 1
+  iS3:i = 0.8     // Filter amplitude envelope: Sustain, 0 to 1
+  iR3:i = 0.001   // Filter amplitude envelope: Release, 0.001 to 1
+  SwEG3:k init 0  // Filter amplitude envelope: On
   FilterEG:k = madsr:k(iA3, iD3, iS3, iR3)
   if SwEG3 == 0 then
   FilterEG = 1
@@ -103,10 +103,10 @@ instr 1
 
   // ;;;;;;;;; LFO To Filter
 
-  amount3:k init 0 // Lamount3, 0 to 1
-  rate3:k init 0  // Lrate3, 0 to 20
-  wf3:i = 1       // LWF3, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
-  sw3:k init 0    // Lsw3
+  amount3:k init 0 // LFO to filter: Amount, 0 to 1
+  rate3:k init 0  // LFO to filter: Rate, 0 to 20
+  wf3:i = 1       // LFO to filter: Wave, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
+  sw3:k init 0    // LFO to filter: On
   if sw3 == 0 then
   LFOFilter:k = 1
   else

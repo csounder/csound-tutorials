@@ -19,20 +19,20 @@ nchnls    =         2
 gkOnOff   init      1                                    ; On/Off
 
 ; VALUE INPUT BOXES      MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkmin1    init      59.8                                 ; Min 1, 0 to 127
-gkmax1    init      60.2                                 ; Max 1, 0 to 127
-gkmin2    init      63.8                                 ; Min 2, 0 to 127
-gkmax2    init      64.2                                 ; Max 2, 0 to 127
-gkmin3    init      69.8                                 ; Min 3, 0 to 127
-gkmax3    init      70.2                                 ; Max 3, 0 to 127
+gkmin1    init      59.8                                 ; Set 1: Minimum, 0 to 127
+gkmax1    init      60.2                                 ; Set 1: Maximum, 0 to 127
+gkmin2    init      63.8                                 ; Set 2: Minimum, 0 to 127
+gkmax2    init      64.2                                 ; Set 2: Maximum, 0 to 127
+gkmin3    init      69.8                                 ; Set 3: Minimum, 0 to 127
+gkmax3    init      70.2                                 ; Set 3: Maximum, 0 to 127
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkprob1   init      95                                   ; Prob 1, 0 to 200
-gkprob2   init      25                                   ; Prob 2, 0 to 200
-gkprob3   init      80                                   ; Prob 3, 0 to 200
+gkprob1   init      95                                   ; Set 1: Probability, 0 to 200
+gkprob2   init      25                                   ; Set 2: Probability, 0 to 200
+gkprob3   init      80                                   ; Set 3: Probability, 0 to 200
 ; NUMBER DISPLAY BOXES   WIDTH | HEIGHT | X | Y
 
 ; SLIDERS             MIN  | MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X  | Y
-gkrate    init      4                                    ; Note Rate, 0.2 to 10
+gkrate    init      4                                    ; Note rate, 0.2 to 10
 ; INITIALISATION OF VALUATORS VALUE | HANDLE
 
 ; ;////////////////////////////////////////////// INSTRUCTIONS AND INFO PANEL ///////////////////////////////////////////////////////

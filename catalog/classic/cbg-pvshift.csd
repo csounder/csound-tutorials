@@ -39,14 +39,14 @@ ainR      =         ainL
 ; ainR    =        ainL
 ; ainL,ainR    diskin2    "SynthPad.wav",1,0,1
 
-kcoarse   init      0                         ; coarse, -4000 to 4000
-kfine     init      1                         ; fine, -1 to 1
+kcoarse   init      0                         ; Coarse, -4000 to 4000
+kfine     init      1                         ; Multiplier, -1 to 1
 kporttime linseg    0, 0.001, 0.2
 kshift    lineto    kcoarse*kfine, kporttime  ; ultimate freq. shift is sum of coarse and fine controls
-klowest   init      20                        ; lowest, 20 to 20000
-kFB       init      0                         ; FB, 0 to 1
-kmix      init      1                         ; mix, 0 to 1
-klev      init      0.5                       ; lev, 0 to 1
+klowest   init      20                        ; Lowest, 20 to 20000
+kFB       init      0                         ; Feedback, 0 to 1
+kmix      init      1                         ; Mix, 0 to 1
+klev      init      0.5                       ; Level, 0 to 1
 
 ; SET FFT ATTRIBUTES
 kFFT      init      4                         ; FFT, 1 to 7: 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192

@@ -17,20 +17,20 @@ gExp20000@global:i = ftgen(0, 0, 129, -25, 0, 20.0, 128, 20000.0) // tables for 
 instr 10                                     // gui
   trig:k = metro(10)
   if (trig == 1) then
-  basefreq:k = 0.232959                      // Base_Frequency, 0 to 1
+  basefreq:k = 0.232959                      // Base frequency, 0 to 1
   gbasefreq@global:k = tablei:k(basefreq, gExp20000, 1)
 
-  gFTune1@global:k init 0                    // Fine_Tune_1, -100 to 100
-  gFTune2@global:k init 0                    // Fine_Tune_2, -100 to 100
-  gindex1@global:k init 3                    // Modulation_Index_1, 0 to 50
-  gindex2@global:k init 3                    // Modulation_Index_2, 0 to 50
-  gCar1Amp@global:k init 0.5                 // Carrier_Amplitude_1, 0 to 1
-  gCar2Amp@global:k init 0.5                 // Carrier_Amplitude_2, 0 to 1
-  gGain@global:k init 0.8                    // Master_Gain, 0 to 1
-  gCar1Ratio@global:k init 0.125             // Carrier1_Frequency, 0.125 to 20
-  gMod1Ratio@global:k init 0.125             // Modulator1_Frequency, 0.125 to 20
-  gCar2Ratio@global:k init 0.125             // Carrier2_Frequency, 0.125 to 20
-  gMod2Ratio@global:k init 0.125             // Modulator2_Frequency, 0.125 to 20
+  gFTune1@global:k init 0                    // Fine: Tune 1, -100 to 100
+  gFTune2@global:k init 0                    // Fine: Tune 2, -100 to 100
+  gindex1@global:k init 3                    // Modulation: Index 1, 0 to 50
+  gindex2@global:k init 3                    // Modulation: Index 2, 0 to 50
+  gCar1Amp@global:k init 0.5                 // Carrier: Amplitude 1, 0 to 1
+  gCar2Amp@global:k init 0.5                 // Carrier: Amplitude 2, 0 to 1
+  gGain@global:k init 0.8                    // Master gain, 0 to 1
+  gCar1Ratio@global:k init 0.125             // Carrier 1 frequency, 0.125 to 20
+  gMod1Ratio@global:k init 0.125             // Modulator 1 frequency, 0.125 to 20
+  gCar2Ratio@global:k init 0.125             // Carrier 2 frequency, 0.125 to 20
+  gMod2Ratio@global:k init 0.125             // Modulator 2 frequency, 0.125 to 20
   endif
 endin
 

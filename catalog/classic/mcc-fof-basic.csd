@@ -21,11 +21,11 @@ gkOnOff   init      1                                 ; On/Off
 
 ; SLIDERS             MIN | MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X   | Y
 gkamp     init      0.3                               ; Amplitude, 0 to 1
-gkoct     init      0                                 ; Octaviation Factor, 0 to 8
+gkoct     init      0                                 ; Octaviation factor, 0 to 8
 gkband    init      50                                ; Bandwidth, 0 to 100
 gkdur     init      .1                                ; Duration, .017 to 1
-gkris     init      .003                              ; Rise Time, 0.001 to 0.5
-gkdec     init      .007                              ; Decay Time, 0.001 to 0.5
+gkris     init      .003                              ; Rise time, 0.001 to 0.5
+gkdec     init      .007                              ; Decay time, 0.001 to 0.5
 ; NUMBER DISPLAY BOXES   WIDTH | HEIGHT | X | Y
 
 ; XY PANELS         MINX | MAXX | MINY | MAXY | EXPX | EXPY | DISPX | DISPY | WIDTH | HEIGHT | X | Y

@@ -92,7 +92,7 @@ instr 2
   iz0:i = (rho * ic) / ist
 
   // [initialise variables]
-  uf1:k init 0                   // normal volume flow
+  uf1:k init 0                   // Normal volume flow
   pm1:a init 0                   // mouthpiece pressure at t=0 is 0
   apr2:a init 0                  // reflected pressure wave from the tube
   kx1:k init ihr                 // previous reed aperture (at t=-1)

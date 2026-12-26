@@ -553,52 +553,52 @@ endop
 instr 1                                      // Pipe (physical waveguide)
   // ctrl reading
   // env
-  Att_ENV:i = -20                            // Air attack, -20 to 100
-  Dec_ENV:i = 20.8                           // Air decay, -20 to 100
-  Sus_ENV:i = 0                              // Air sustain, 0 to 1
-  Rel_ENV:i = 10                             // Air release, -20 to 100
-  Vel_ENV:i = 0                              // Air velocity, 0 to 1
-  Scaling_ENV:i = -0.25                      // Air key scaling, -1 to 1
+  Att_ENV:i = -20                            // Air envelope: Attack, -20 to 100
+  Dec_ENV:i = 20.8                           // Air envelope: Decay, -20 to 100
+  Sus_ENV:i = 0                              // Air envelope: Sustain, 0 to 1
+  Rel_ENV:i = 10                             // Air envelope: Release, -20 to 100
+  Vel_ENV:i = 0                              // Air envelope: Velocity, 0 to 1
+  Scaling_ENV:i = -0.25                      // Air envelope: Key scaling, -1 to 1
   // GEN
-  DC_Noise_GEN:k init 1                      // Noise in the air, 0 to 1
-  Cut_GEN:k init 78                          // Air cutoff, 0 to 120
-  Res_GEN:k init 0.34                        // Air resonance, 0 to 1
-  K_Track_GEN:k init 0.32                    // Air cutoff: key tracking, 0 to 2
-  V_Track_GEN:k init 0.4                     // Air cutoff: velocity, 0 to 1
-  k1_Pole_GEN:k init 0                       // One-pole air filter, 0 to 1: off | on
+  DC_Noise_GEN:k init 1                      // Air: Noise, 0 to 1
+  Cut_GEN:k init 78                          // Air: Cutoff, 0 to 120
+  Res_GEN:k init 0.34                        // Air: Resonance, 0 to 1
+  K_Track_GEN:k init 0.32                    // Air: Cutoff, key tracking, 0 to 2
+  V_Track_GEN:k init 0.4                     // Air: Cutoff, velocity, 0 to 1
+  k1_Pole_GEN:k init 0                       // Air: One-pole filter, 0 to 1: off | on
   // Pipe
-  Ctr_MW:k init 0                            // Mod wheel, 0 to 1
-  iPolarity:i = 0                            // Turn the polarity, 0 to 1: off | on
+  Ctr_MW:k init 0                            // Pipe: Mod wheel, 0 to 1
+  iPolarity:i = 0                            // Pipe: Turn the polarity, 0 to 1: off | on
   // Pipe DELTUNE
-  Tune_DT:k init -12                         // Delay tune, -60 to 60
-  Fine_DT:k init 0.2                         // Delay fine tune, -1 to 1
-  SREC_DT:k init -0.45                       // Delay samples, -5 to 1
-  MW_DT:k init 0.24                          // Mod wheel to delay, -2 to 2
+  Tune_DT:k init -12                         // Delay tune: Tune, -60 to 60
+  Fine_DT:k init 0.2                         // Delay tune: Fine tune, -1 to 1
+  SREC_DT:k init -0.45                       // Delay tune: Samples, -5 to 1
+  MW_DT:k init 0.24                          // Delay tune: Mod wheel to delay, -2 to 2
   // Pipe FEEDBACK
-  RT_FB:k init -90                           // Feedback time, -90 to 30
-  K_TrackFB:k init 1.64                      // Feedback: key tracking, 0 to 2
-  Damp_FB:k init 79.2                        // Damping at release, 0 to 120
+  RT_FB:k init -90                           // Feedback: Time, -90 to 30
+  K_TrackFB:k init 1.64                      // Feedback: Key tracking, 0 to 2
+  Damp_FB:k init 79.2                        // Feedback: Damping at release, 0 to 120
   // Pipe ALLPASS TUNE
-  Tune_AP:k init -12                         // Allpass tune, -60 to 60
-  Fine_AP:k init 0.2                         // Allpass fine tune, -1 to 1
-  SREC_AP:k init -0.45                       // Allpass samples, -5 to 1
-  MW_AP:k init 0                             // Mod wheel to allpass, -2 to 2
+  Tune_AP:k init -12                         // Allpass tune: Tune, -60 to 60
+  Fine_AP:k init 0.2                         // Allpass tune: Fine tune, -1 to 1
+  SREC_AP:k init -0.45                       // Allpass tune: Samples, -5 to 1
+  MW_AP:k init 0                             // Allpass tune: Mod wheel to allpass, -2 to 2
   // Pipe ALLPASS
-  Dffs_AP:k init 0                           // Allpass diffusion, -1 to 1
-  Power_AP:k init 0                          // Allpass, 0 to 1: off | on
+  Dffs_AP:k init 0                           // Allpass: Diffusion, -1 to 1
+  Power_AP:k init 0                          // Allpass: On, 0 to 1: off | on
   // Pipe PUSH PULL
-  Offset:k init 1                            // Push-pull offset, -1 to 1
-  Push:k init 0.36                           // Push-pull amount, 0 to 2
+  Offset:k init 1                            // Push pull: Offset, -1 to 1
+  Push:k init 0.36                           // Push pull: Amount, 0 to 2
   // Pipe SATURATION
-  SoftHard:k init 1                          // Saturation, soft to hard, 0 to 1
-  Sym:k init 0.19                            // Saturation symmetry, 0 to 1
+  SoftHard:k init 1                          // Saturation: Soft to hard, 0 to 1
+  Sym:k init 0.19                            // Saturation: Symmetry, 0 to 1
   // Pipe MW FILTER
-  HP0:k init 0                               // Highpass at rest, 0 to 120
-  HP1:k init 0                               // Highpass with mod wheel, 0 to 120
-  K_TrackH:k init 1                          // Highpass: key tracking, 0 to 2
-  LP0:k init 79.2                            // Lowpass at rest, 0 to 120
-  LP1:k init 60                              // Lowpass with mod wheel, 0 to 120
-  K_TrackL:k init 1                          // Lowpass: key tracking, 0 to 2
+  HP0:k init 0                               // Filter: Highpass at rest, 0 to 120
+  HP1:k init 0                               // Filter: Highpass with mod wheel, 0 to 120
+  K_TrackH:k init 1                          // Filter: Highpass, key tracking, 0 to 2
+  LP0:k init 79.2                            // Filter: Lowpass at rest, 0 to 120
+  LP1:k init 60                              // Filter: Lowpass with mod wheel, 0 to 120
+  K_TrackL:k init 1                          // Filter: Lowpass, key tracking, 0 to 2
 
   Main_Vol:k init 5                          // Volume, 0 to 5
 
@@ -617,18 +617,18 @@ instr 99                                     // Reverb unit
   ktempo:k = lfo:k(1, 0.5, 2)
   chnset ktempo, "tempo"
 
-  Time_Rev:k init 24                         // Reverb: predelay, 0 to 240
-  LR_Rev:k init -0.58                        // Reverb: left and right, -1 to 1
-  Size_Rev:k init 16.8                       // Reverb size, 0 to 60
-  RT_Rev:k init 45.6                         // Reverb time, 0 to 120
-  LP_Rev:k init 144                          // Reverb lowpass, 24 to 144
-  LD_Rev:k init 0                            // Reverb low damping, 0 to 30
-  HD_Rev:k init 1.8                          // Reverb high damping, 0 to 30
-  Frq_Rev:k init 0.42                        // Reverb rate, 0 to 2
-  Spin_Rev:k init 0.3                        // Reverb spin, 0 to 2
-  Dizzy_Rev:k init 0.5                       // Reverb dizzy, 0 to 2
-  Pos_Rev:k init 0.51                        // Reverb position, 0 to 1
-  Mix_Rev:k init 0.34                        // Reverb mix, 0 to 1
+  Time_Rev:k init 24                         // Reverb: Predelay, 0 to 240
+  LR_Rev:k init -0.58                        // Reverb: Left and right, -1 to 1
+  Size_Rev:k init 16.8                       // Reverb: Size, 0 to 60
+  RT_Rev:k init 45.6                         // Reverb: Time, 0 to 120
+  LP_Rev:k init 144                          // Reverb: Lowpass, 24 to 144
+  LD_Rev:k init 0                            // Reverb: Low damping, 0 to 30
+  HD_Rev:k init 1.8                          // Reverb: High damping, 0 to 30
+  Frq_Rev:k init 0.42                        // Reverb: Rate, 0 to 2
+  Spin_Rev:k init 0.3                        // Reverb: Spin, 0 to 2
+  Dizzy_Rev:k init 0.5                       // Reverb: Dizzy, 0 to 2
+  Pos_Rev:k init 0.51                        // Reverb: Position, 0 to 1
+  Mix_Rev:k init 0.34                        // Reverb: Mix, 0 to 1
 
   denorm gIn_Reverb
 

@@ -24,33 +24,33 @@ endin
 
 instr EQ                   // after Webman
   DryWetMixKnob:k init 0.99 // Dry/wet, 0 to 1
-  LowBassCF:k init 40      // Low bass center, 20 to 50
-  LowBassBWKnob:k init 20  // Low bass width, 20 to 50
-  LowBassLvlKnob:k init 0  // Low bass level, -15 to 15
-  MidBassCF:k init 70      // Mid bass center, 50 to 100
-  MidBassBWKnob:k init 30  // Mid bass width, 50 to 100
-  MidBassLvlKnob:k init 0  // Mid bass level, -15 to 15
-  HiBassCF:k init 150      // Hi bass center, 100 to 250
-  HiBassBWKnob:k init 50   // Hi bass width, 100 to 250
-  HiBassLvlKnob:k init 0   // Hi bass level, -15 to 15
-  LowMidCF:k init 350      // Low mid center, 250 to 500
-  LowMidBWKnob:k init 100  // Low mid width, 250 to 500
-  LowMidLvlKnob:k init 0   // Low mid level, -15 to 15
-  MidMidCF:k init 1000     // Mid mid center, 500 to 2000
-  MidMidBWKnob:k init 300  // Mid mid width, 500 to 2000
-  MidMidLvlKnob:k init 0   // Mid mid level, -15 to 15
-  HiMidCF:k init 2500      // Hi mid center, 2000 to 4000
-  HiMidBWKnob:k init 500   // Hi mid width, 2000 to 4000
-  HiMidLvlKnob:k init 0    // Hi mid level, -15 to 15
-  LowHiCF:k init 5000      // Low hi center, 4000 to 6000
-  LowHiBWKnob:k init 1000  // Low hi width, 4000 to 6000
-  LowHiLvlKnob:k init 0    // Low hi level, -15 to 15
-  MidHiCF:k init 8000      // Mid hi center, 6000 to 10000
-  MidHiBWKnob:k init 2000  // Mid hi width, 6000 to 10000
-  MidHiLvlKnob:k init 0    // Mid hi level, -15 to 15
-  HiHiCF:k init 15000      // Hi hi center, 10000 to 20000
-  HiHiBWKnob:k init 5000   // Hi hi width, 10000 to 20000
-  HiHiLvlKnob:k init 0     // Hi hi level, -15 to 15
+  LowBassCF:k init 40      // Low bass: Center, 20 to 50
+  LowBassBWKnob:k init 20  // Low bass: Width, 20 to 50
+  LowBassLvlKnob:k init 0  // Low bass: Level, -15 to 15
+  MidBassCF:k init 70      // Mid bass: Center, 50 to 100
+  MidBassBWKnob:k init 30  // Mid bass: Width, 50 to 100
+  MidBassLvlKnob:k init 0  // Mid bass: Level, -15 to 15
+  HiBassCF:k init 150      // Hi bass: Center, 100 to 250
+  HiBassBWKnob:k init 50   // Hi bass: Width, 100 to 250
+  HiBassLvlKnob:k init 0   // Hi bass: Level, -15 to 15
+  LowMidCF:k init 350      // Low mid: Center, 250 to 500
+  LowMidBWKnob:k init 100  // Low mid: Width, 250 to 500
+  LowMidLvlKnob:k init 0   // Low mid: Level, -15 to 15
+  MidMidCF:k init 1000     // Mid mid: Center, 500 to 2000
+  MidMidBWKnob:k init 300  // Mid mid: Width, 500 to 2000
+  MidMidLvlKnob:k init 0   // Mid mid: Level, -15 to 15
+  HiMidCF:k init 2500      // Hi mid: Center, 2000 to 4000
+  HiMidBWKnob:k init 500   // Hi mid: Width, 2000 to 4000
+  HiMidLvlKnob:k init 0    // Hi mid: Level, -15 to 15
+  LowHiCF:k init 5000      // Low hi: Center, 4000 to 6000
+  LowHiBWKnob:k init 1000  // Low hi: Width, 4000 to 6000
+  LowHiLvlKnob:k init 0    // Low hi: Level, -15 to 15
+  MidHiCF:k init 8000      // Mid hi: Center, 6000 to 10000
+  MidHiBWKnob:k init 2000  // Mid hi: Width, 6000 to 10000
+  MidHiLvlKnob:k init 0    // Mid hi: Level, -15 to 15
+  HiHiCF:k init 15000      // Hi hi: Center, 10000 to 20000
+  HiHiBWKnob:k init 5000   // Hi hi: Width, 10000 to 20000
+  HiHiLvlKnob:k init 0     // Hi hi: Level, -15 to 15
 
   denorm gEqL, gEqR
   gMixIn@global:a = (gEqL + gEqR) * 0.5

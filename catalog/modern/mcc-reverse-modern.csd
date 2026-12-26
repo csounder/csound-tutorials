@@ -54,18 +54,18 @@ RESTART_PHASOR:
 endop
 
 instr 1
-  timeL:k init 1                               // timeL, 0.01 to 4
-  timeR:k init 1                               // timeR, 0.01 to 4
-  spread:k = 1                                 // spread, 0 to 1
-  mix:k init 1                                 // mix, 0 to 1
-  level:k init 1                               // level, 0 to 1
-  reverse:k init 1                             // reverse
-  forward:k init 0                             // forward
-  TMod:k init 0                                // TMod
-  PMod:k init 0                                // PMod
+  timeL:k init 1                               // Time L, 0.01 to 4
+  timeR:k init 1                               // Time R, 0.01 to 4
+  spread:k = 1                                 // Spread, 0 to 1
+  mix:k init 1                                 // Mix, 0 to 1
+  level:k init 1                               // Level, 0 to 1
+  reverse:k init 1                             // Reverse
+  forward:k init 0                             // Forward
+  TMod:k init 0                                // Time modulation
+  PMod:k init 0                                // Pan modulation
 
   // link
-  link:k init 0                                // link
+  link:k init 0                                // Link L&R
   if link=1 && TMod=0 then
   trigL:k = changed(timeL, link)
   trigR:k = changed(timeR)

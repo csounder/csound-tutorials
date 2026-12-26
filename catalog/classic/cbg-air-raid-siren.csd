@@ -32,26 +32,26 @@ Smsg      sprintfk  "latched(%d)", kLatch
           endif
 
 kLevel    init      0.8                                     ; Level, 0 to 1
-kSpeed    init      470                                     ; Speed, 10 to 2000
-kRiseDamp init      0.5                                     ; RiseDamp, 0.01 to 10
-kFallDamp init      4                                       ; FallDamp, 0.01 to 10
+kSpeed    init      470                                     ; Top speed, 10 to 2000
+kRiseDamp init      0.5                                     ; Rise, 0.01 to 10
+kFallDamp init      4                                       ; Fall, 0.01 to 10
 kClip     init      0.3                                     ; Clip, 0 to 1
 kSkew     init      0.9                                     ; Skew, 0 to 1
-kHornFrq  =         500                                     ; HornFrq, 50 to 5000
+kHornFrq  =         500                                     ; Horn frequency, 50 to 5000
 kPortTime linseg    0, 0.001, 0.05
 kHornFrq  portk     kHornFrq, kPortTime
-kHornRes  init      0.3                                     ; HornRes, -0.9 to 0.9
-kLoCut    init      2                                       ; LoCut, 1 to 8
-kHiCut    init      3000                                    ; HiCut, 50 to 8000
+kHornRes  init      0.3                                     ; Horn resonance, -0.9 to 0.9
+kLoCut    init      2                                       ; Low cut, 1 to 8
+kHiCut    init      3000                                    ; High cut, 50 to 8000
 kRatio    =         giRatios[6-1]
 kPan      init      0.4                                     ; Pan, 0 to 1
-kDist     init      0.5                                     ; Dist, 0 to 0.99
+kDist     init      0.5                                     ; Distance, 0 to 0.99
 kPTime    =         kOn > 0.5 ? kRiseDamp : kFallDamp       ; it seems helpful to use a different portamento time if the siren is rising or falling
 kAmp      portk     kOn, kPTime                             ; apply portamento (lap) to create the amplitude of the siren
 kCPS      limit     portk:k(kOn*kSpeed, kPTime), 10, 20000  ; apply portamento (lap) to create the frequency value of the siren (the maximum frequency of the siren is 470 hertz)
 kWob      jspline   0.05, 1, 20                             ; a bit of analogue jitter
 
-kMinSweep init      24                                      ; MinSweep, 4 to 64
+kMinSweep init      24                                      ; Rounding, 4 to 64
 
           if changed:k(kMinSweep)==1 then
           reinit    RESTART

@@ -29,7 +29,7 @@ gMidiOut@global:k init 0                    // MidiOut
 
 // text boxes   min | max | step | type | width | height | x  | y
 ggap@global:k init 0.1                      // Gap, 0 to 10
-gdur@global:k init 5                        // Dur., 0 to 10
+gdur@global:k init 5                        // Duration, 0 to 10
 
 // knobs       min | max | exp | type | disp | width | x | y
 gamp@global:k init 0.25                     // Level, 0 to 1

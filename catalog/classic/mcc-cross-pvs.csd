@@ -27,12 +27,12 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
           instr     10                                          ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkamp1    init      0.256                                       ; Source_Amplitude, 0 to 1
-gkamp2    init      0.25                                        ; Destination_Amplitude, 0 to 1
+gkamp1    init      0.256                                       ; Source amplitude, 0 to 1
+gkamp2    init      0.25                                        ; Destination amplitude, 0 to 1
 
-gkoct     init      0                                           ; Octaves, -2 to 2
-gksemi    init      0                                           ; Semitones, -12 to 12
-gkinput   init      1                                           ; Input, 0 to 1: Live Input | Drum Loop
+gkoct     init      0                                           ; Source transpose: Octaves, -2 to 2
+gksemi    init      0                                           ; Source transpose: Semitones, -12 to 12
+gkinput   init      1                                           ; Destination input, 0 to 1: Live Input | Drum Loop
           endif
           endin
 

@@ -21,11 +21,11 @@ gmeters@global:k init 1                  // Meters On/Off
 // value display boxes  label | width | height | x | y
 
 // sliders        min   | max | exp | type |     disp      | width | height | x  | y
-gGateThresh@global:k init 0.02           // Gate Threshold, 0.001 to 0.1
-gInGain@global:k init 1                  // Input Gain, 0 to 3
+gGateThresh@global:k init 0.02           // Gate threshold, 0.001 to 0.1
+gInGain@global:k init 1                  // Input gain, 0 to 3
 gSmooth@global:k init 0.05               // Smoothing, 0 to 0.5
-gcent@global:k init 50                   // Cent Output, 50 to 1000
-gOutGain@global:k init 0.7               // Output Gain, 0 to 1
+gcent@global:k init 50                   // Center output, 50 to 1000
+gOutGain@global:k init 0.7               // Output gain, 0 to 1
 // set initial values for valuators value | handle
 
 // instructions and info panel                 width | height | x | y

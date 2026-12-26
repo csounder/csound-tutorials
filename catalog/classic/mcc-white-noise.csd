@@ -13,11 +13,11 @@ nchnls    =         2
 
           instr     1
 kporttime linseg    0, 0.001, 0.05
-konoff    init      1                   ; onoff
+konoff    init      1                   ; On
           if konoff==0 goto SKIP        ; if on/off switch is off jump to skip label
-kamp      =         0.1                 ; amp, 0 to 1
+kamp      =         0.1                 ; Amplitude, 0 to 1
 kamp      portk     kamp, kporttime
-kbeta     init      0                   ; beta, -0.999 to 0.999
+kbeta     init      0                   ; Beta, -0.999 to 0.999
 asigL     noise     kamp, kbeta         ; GENERATE WHITE NOISE
 asigR     noise     kamp, kbeta         ; GENERATE WHITE NOISE
           outs      asigL*11, asigR*11  ; SEND AUDIO SIGNAL TO OUTPUT

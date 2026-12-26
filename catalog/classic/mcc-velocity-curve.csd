@@ -17,7 +17,7 @@ nchnls    =         2
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                   MIN  | MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkCurveShape init      0                                    ; Curve Shape, -10 to 10
+gkCurveShape init      0                                    ; Curve shape, -10 to 10
 ; SET INITIAL VALUES   VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL

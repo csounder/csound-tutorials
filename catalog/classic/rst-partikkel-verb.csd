@@ -49,7 +49,7 @@ kold      =         kval
           instr     1
 a1        diskin2   "fox.wav", 1, 0, 1                          ; the live input
           chnset    a1, "audio_in"
-kmix      init      0.7                                         ; mix, 0 to 1
+kmix      init      0.7                                         ; Mix, 0 to 1
 kdry      =         tonek(sqrt(1-kmix), 1)
 aout      =         a1 * kdry
           outs      aout*.068, aout*.068                        ; dry output
@@ -62,7 +62,7 @@ a0        =         0
           chnset    a0, "audio_in"                              ; clear audio chn
 
 aFeed     chnget    "partikkelFeedback"                         ; audio feedback from partikkel audio output
-kFeed     init      0.6                                         ; feed, 0 to 1.1
+kFeed     init      0.6                                         ; Feed, 0 to 1.1
 a1        =         a1 + (aFeed*kFeed)                          ; mix feedback with live input
 
 ; write audio to table
@@ -82,16 +82,16 @@ kwaveform1 =         giLiveFeed
 kfildur1  =         tableng(kwaveform1) / sr                    ; length in seconds, for the first source waveform
 
 ; grain clock
-kGrainRate init      110                                        ; grainrate, 15 to 500
+kGrainRate init      110                                        ; Grain: Rate, 15 to 500
 async     =         0.0                                         ; set the sync input to zero (disable external sync)
 
 ; grain shape
-kGrainDur init      7                                           ; graindur, 1.5 to 10
+kGrainDur init      7                                           ; Grain: Duration, 1.5 to 10
 kduration =         (kGrainDur*1000)/kGrainRate                 ; grain dur in milliseconds, relative to grain rate
 
 ; grain pitch (transpose, or "playback speed")
-kwavfreq  init      1.0                                         ; pitch, 0.5 to 2
-kpitchmod init      0.005                                       ; pitchmod, 0 to 0.1
+kwavfreq  init      1.0                                         ; Pitch: Pitch, 0.5 to 2
+kpitchmod init      0.005                                       ; Pitch: Modulation, 0 to 0.1
 kpitchdev1 randh     kpitchmod, 1, 0.1
 kpitchdev2 randh     kpitchmod, 1, 0.2
 kpitchdev3 randh     kpitchmod, 1, 0.3
@@ -106,9 +106,9 @@ awavfm    =         0                                           ; FM disabled
 ; samplepos is in the range of 0.0 to 1.0, in fraction of the live input buffer
 ; the delay time in seconds can be calculated as samplepos*bufferlength
 
-kplaybackspeed init      0.25                                   ; playrate, 0.01 to 1
-koverlaprate init      1.0                                      ; overlaprate, 0.3 to 1
-koverlap  init      0.8                                         ; overlap, 0.5 to 1
+kplaybackspeed init      0.25                                   ; Play rate, 0.01 to 1
+koverlaprate init      1.0                                      ; Overlap rate, 0.3 to 1
+koverlap  init      0.8                                         ; Overlap, 0.5 to 1
 koverlaptrig1 metro     koverlaprate, 0                         ; four metros with quarter phase offset, resetting time pointers for source wave sequentially
 koverlaptrig2 metro     koverlaprate, 0.75
 koverlaptrig3 metro     koverlaprate, 0.5
@@ -147,7 +147,7 @@ itimenv4  divz      i(koverlap), i(koverlaprate), .01
 kampwav4  oscil1i   itimenv1*0.1, 1, itimenv4, giSigmoWin
           rireturn
 
-ktimedev_ms init      12                                        ; timedev, 0 to 300
+ktimedev_ms init      12                                        ; Time deviation, 0 to 300
 ktimedev  =         ktimedev_ms/(giLiveFeedLenSec*1000)
 kdevpos1  rnd31     ktimedev, 1
 kdevpos2  rnd31     ktimedev, 1
@@ -208,25 +208,25 @@ a1, a2    partikkel kGrainRate, 0, -1, async, 0, -1, giSigmoRise, giSigmoFall, 0
                       kwaveform1, kwaveform1, kwaveform1, kwaveform1, iwaveamptab, asamplepos1, asamplepos2, \
                       asamplepos3, asamplepos4, kwavekey1, kwavekey2, kwavekey3, kwavekey4, 100
 
-klocut    init      100                                         ; LoCut, 20 to 3000
+klocut    init      100                                         ; Low cut, 20 to 3000
 a1        butterhp  a1, klocut
 a2        butterhp  a2, klocut
 
 ; audio feedback in granular processing
 aFeed     dcblock   (a1+a2)*0.7
 fsig      pvsanal   aFeed, 1024, 256, 1024, 1
-kshift    init      0.0                                         ; shift, -500 to 500
-kscale    init      1.0                                         ; scale, 0.5 to 2
-kwarp     init      0.0                                         ; warp, 0 to 1
+kshift    init      0.0                                         ; Warp shift, -500 to 500
+kscale    init      1.0                                         ; Warp scale, 0.5 to 2
+kwarp     init      0.0                                         ; Warp mix, 0 to 1
 ftps      pvswarp   fsig, kscale, kshift
 awarp     pvsynth   ftps
 aFeed     =         (aFeed*sqrt(1-kwarp))+(awarp*sqrt(kwarp))
-kHFdamp   init      10000                                       ; HFdamp, 300 to 15000
+kHFdamp   init      10000                                       ; H fdamp, 300 to 15000
 aFeed     butterlp  aFeed, kHFdamp
 kfeedadjust =         sqrt((divz(1, kGrainDur, 1)*5))*divz(1, sqrt(koverlap), 1) * pow(limit((ktimedev_ms+5)/7, 0, 1), 1.2) * 0.87
 aFeed     =         aFeed*kfeedadjust                           ; empirical adjustment feedback scaling according to grain overlap, time deviation etc, to approach endless reverb when feedback = 1.0 in instr 2
           chnset    aFeed, "partikkelFeedback"
-kmix      init      0.7                                         ; mix, 0 to 1
+kmix      init      0.7                                         ; Mix, 0 to 1
 krevbAmp  =         tonek(sqrt(kmix), 1)
           outs      (a1*krevbAmp)*.068, (a2*krevbAmp)*.068
 

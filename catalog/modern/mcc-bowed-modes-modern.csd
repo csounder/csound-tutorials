@@ -22,19 +22,19 @@ nchnls = 2
 
 insno     nstrnum   "UpdateLabel"                       // DERIVE NUMBER OF NAMED INSTRUMENT
 // COUNTERS     MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X  | Y | OPCODE
-gksound   init      9                                   // Sound, 1 to 27
+gksound   init      9                                   // Mode filters: Sound, 1 to 27
 // TEXT BOXES        TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 // VALUE_DISPLAY_BOXES   WIDTH | HEIGHT | X | Y
 
 // SLIDERS       MIN  |  MAX  | EXP | TYPE |   DISP    | WIDTH | HEIGHT | X | Y
-gkImpAmp  init      0                                   // Impulse Amplitude, 0 to 0.004
-gkJitDep  init      0.4                                 // Jitter Amplitude, 0 to 5
-gkJitRte  init      3                                   // Jitter Rate, 0.01 to 20
+gkImpAmp  init      0                                   // Impulse: Amplitude, 0 to 0.004
+gkJitDep  init      0.4                                 // Impulse: Jitter amplitude, 0 to 5
+gkJitRte  init      3                                   // Impulse: Jitter rate, 0.01 to 20
 gkHPF     init      20                                  // , 20 to 20000
-gkLPF     init      20000                               // HPF/LPF, 20 to 20000
-gkbase    init      200                                 // Base Frequency, 20 to 20000
-gkQ       init      600                                 // Q, 50 to 10000
+gkLPF     init      20000                               // Impulse: HPF/LPF, 20 to 20000
+gkbase    init      200                                 // Mode filters: Base frequency, 20 to 20000
+gkQ       init      600                                 // Mode filters: Q, 50 to 10000
 // SET_INITIAL_VALUES  VALUE | HANDLE
 
 // INSTRUCTIONS AND INFO PANEL

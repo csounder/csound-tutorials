@@ -21,14 +21,14 @@ gkOnOff   init      1                            ; On/Off(MIDI)
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                    MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkbasefreq init      40                          ; Base Frequency, 20 to 20000
-gkindex1  init      0.2                          ; Modulation Index 1, 0 to 10
-gkindex2  init      0.1                          ; Modulation Index 2, 0 to 10
-gkindex3  init      0.1                          ; Modulation Index 3, 0 to 10
-gkCarAmp  init      0.1                          ; Carrier Amplitude, 0 to 1
-gkChoDep  init      0.003                        ; Chorus Depth, 0 to 0.1
-gkChoRte  init      1                            ; Chorus Rate, 0 to 10
-gkChoMix  init      0.5                          ; Chorus Dry/Wet Mix, 0 to 1
+gkbasefreq init      40                          ; Base frequency, 20 to 20000
+gkindex1  init      0.2                          ; Modulator: Modulation index 1, 0 to 10
+gkindex2  init      0.1                          ; Modulator: Modulation index 2, 0 to 10
+gkindex3  init      0.1                          ; Modulator: Modulation index 3, 0 to 10
+gkCarAmp  init      0.1                          ; Carrier amplitude, 0 to 1
+gkChoDep  init      0.003                        ; Chorus: Depth, 0 to 0.1
+gkChoRte  init      1                            ; Chorus: Rate, 0 to 10
+gkChoMix  init      0.5                          ; Chorus: Dry/wet mix, 0 to 1
 
 ; BORDERS    ITYPE, IFONT, ISIZE, IWIDTH, IHEIGHT, IX, IY
 

@@ -28,15 +28,15 @@ instr 1
   InR:a = InL
 
   Cycles:k init 1             // Cycles, 1 to 32
-  PitchModDepth:k init 0.002  // PitchModDepth, 0 to 0.1
-  AmpModDepth:k init 0        // AmpModDepth, 0 to 12
-  kDelTime:k = 0.4            // DelTime, 0.01 to 4
+  PitchModDepth:k init 0.002  // Pitch modulation depth, 0 to 0.1
+  AmpModDepth:k init 0        // Amplitude modulation depth, 0 to 12
+  kDelTime:k = 0.4            // Delay time, 0.01 to 4
   Feedback:k init 0.9         // Feedback, 0 to 0.98
   Damping:k init 20000        // Damping, 1000 to 20000
-  InputGain:k init 0.5        // InputGain, 0 to 1
-  DryWetMix:k init 0.5        // DryWetMix, 0 to 1
-  PitchShape:k init 1         // PitchShape, 1 to 4: Sine | Tri. | Exp | Log
-  PhaseOS:k init 0.5          // PhaseOS, 0 to 0.5
+  InputGain:k init 0.5        // Input gain, 0 to 1
+  DryWetMix:k init 0.5        // Dry/wet, 0 to 1
+  PitchShape:k init 1         // Pitch shape, 1 to 4: Sine | Tri. | Exp | Log
+  PhaseOS:k init 0.5          // Phase offset, 0 to 0.5
 
   PortTime:k = linseg:k(0, 0.01, 0.1)
   kDelTime = portk(kDelTime, PortTime)

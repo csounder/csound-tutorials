@@ -4255,16 +4255,16 @@ giwave22  ftgen     0, 0, giTableSize, 9, irto1, iamp1, 0, irto2, iamp2, 0, irto
 
           instr     1                       ; Read in widgets
 gkInstr   init      5                       ; Instr
-gkAAtt    init      0.0001                  ; AAtt, 0.0001 to 1
-gkADec    init      7                       ; ADec, 0.001 to 30
-gkASus    init      0                       ; ASus, 0 to 1
-gkARel    init      7                       ; ARel, 0.01 to 30
-gkLev     init      0.1                     ; Lev, 0 to 5
-gkFDec    init      7                       ; FDec, 0.001 to 30
-gkFSus    init      0                       ; FSus, 0 to 1
-gkFRel    init      7                       ; FRel, 0.1 to 30
-gkFAmt    init      8                       ; FAmt, 0 to 10
-gkF_OS    init      0                       ; F_OS, -4 to 10
+gkAAtt    init      0.0001                  ; A: Attack, 0.0001 to 1
+gkADec    init      7                       ; A: Decay, 0.001 to 30
+gkASus    init      0                       ; A: Sustain, 0 to 1
+gkARel    init      7                       ; A: Release, 0.01 to 30
+gkLev     init      0.1                     ; Level, 0 to 5
+gkFDec    init      7                       ; F: Decay, 0.001 to 30
+gkFSus    init      0                       ; F: Sustain, 0 to 1
+gkFRel    init      7                       ; F: Release, 0.1 to 30
+gkFAmt    init      8                       ; F: Amount, 0 to 10
+gkF_OS    init      0                       ; F: Offset, -4 to 10
           endin
 
           instr     2                       ; SOUND GENERATING INSTRUMENT
@@ -4297,9 +4297,9 @@ gasend    =         gasend+asig
           endin
 
           instr     3                       ; Chorus Effect
-gkChoMix  init      0.5                     ; ChoMix, 0 to 1
-gkChoRte  init      0.96                    ; ChoRte, 0 to 20
-gkChoDep  init      0.01                    ; ChoDep, 0 to 0.1
+gkChoMix  init      0.5                     ; Chorus: Mix, 0 to 1
+gkChoRte  init      0.96                    ; Chorus: Rate, 0 to 20
+gkChoDep  init      0.01                    ; Chorus: Depth, 0 to 0.1
 
           if gkChoMix==0 kgoto SKIP_CHORUS
 kporttime linseg    0, 0.001, 1

@@ -14,11 +14,11 @@ nchnls    =         2
 ; FLTK INTERFACE CODE
 
 ; FLCOUNTERS      MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkTabNum  init      1                                   ; Table Number, 1 to 5
+gkTabNum  init      1                                   ; Table number, 1 to 5
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS      MIN | MAX | EXP | TYPE |   DISP    | WIDTH | HEIGHT | X | Y
-gkporttime init      0.01                               ; Portamento Time, 0 to 0.1
+gkporttime init      0.01                               ; Portamento time, 0 to 0.1
 ; INITIALISE VALUATORS  VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL                 WIDTH | HEIGHT | X | Y

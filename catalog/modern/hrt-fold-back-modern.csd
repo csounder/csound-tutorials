@@ -34,7 +34,7 @@ instr 1                                // gui
   gincr@global:k = tablei:k(incr, gExp1024, 1)
 
   ggain@global:k init 0.62             // Output_Gain
-  ginput@global:k init 1               // Input
+  ginput@global:k init 1               // Voice
   endif
 endin
 

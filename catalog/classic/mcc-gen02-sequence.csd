@@ -44,7 +44,7 @@ aFS       =         (amod1 - amod2)
           endop
 
           instr     1                                 ; play note sequence
-gktempo   init      150                               ; tempo, 10 to 500
+gktempo   init      150                               ; Tempo, 10 to 500
 kstop     init      0                                 ; stop
 gkspeed   init      1                                 ; initialise speed value (may be changed later in instrument 3)
 gkdir     chnget    "dir"
@@ -64,16 +64,16 @@ ispeed    table     gindx, gispeeds                   ; read speed from table (r
 ispeed    limit     ispeed, 1, 4
 ispeed    =         int(ispeed)
 gkspeed   init      ispeed                            ; set global krate variable for speed
-idur      =         1                                 ; dur, 0.1 to 4
+idur      =         1                                 ; Duration, 0.1 to 4
 gkcf      expseg    inote+(60*iamp), idur, inote, 1, inote ; create filter cutoff envelope
-kfilt     init      0                                 ; filt, -4 to 4
+kfilt     init      0                                 ; Filter, -4 to 4
 gkcf      limit     cpsmidinn(gkcf+(12*kfilt)), 20, 20000 ; convert envelope from note number to CPS, shift up or down and limit to prevent out of range values
 
-ibwd      =         0                                 ; bwd, 0 to 1: off | on
-ifwdbwd   =         1                                 ; fwdbwd, 0 to 1: off | on
-ifwd      =         0                                 ; fwd, 0 to 1: off | on
-irnd      =         0                                 ; rnd, 0 to 1: off | on
-ifreeze   =         0                                 ; freeze, 0 to 1: off | on
+ibwd      =         0                                 ; Bwd, 0 to 1: off | on
+ifwdbwd   =         1                                 ; Fwd./bwd, 0 to 1: off | on
+ifwd      =         0                                 ; Fwd, 0 to 1: off | on
+irnd      =         0                                 ; Random, 0 to 1: off | on
+ifreeze   =         0                                 ; Freeze, 0 to 1: off | on
 istop     =         0                                 ; stop, 0 to 1: off | on
           if ibwd==1 then
 idir      =         3
@@ -112,11 +112,11 @@ gindx     =         int(gindx)
           endin
 
           instr     3
-kres      init      0.7                               ; res, 0 to 0.99
-klev      init      0.5                               ; amp, 0 to 1
-kecho     init      0.3                               ; echo, 0 to 1
-krpts     init      0.4                               ; rpts, 0 to 1
-kfshift   init      0                                 ; fshift, 0 to 32
+kres      init      0.7                               ; Resonance, 0 to 0.99
+klev      init      0.5                               ; Level, 0 to 1
+kecho     init      0.3                               ; Echo, 0 to 1
+krpts     init      0.4                               ; Repeats, 0 to 1
+kfshift   init      0                                 ; Harmonic, 0 to 32
 kporttime linseg    0, 0.001, 1                       ; portamento time ramps up quickly from zero, holds at '1'
 knote     portk     gknote, kporttime*0.001           ; portamento smoothing to note number changes
 kcf       portk     gkcf, kporttime*0.001             ; portamento smoothing to filter cutoff frequency (prevents clicks resulting from discontinuities)
@@ -131,7 +131,7 @@ aL        delay     aR, 0.002                         ; slightly delay audio sig
           outs      aL*5.7, aR*5.7                    ; send audio to outputs (left channel slightly delayed)
 
 ; DELAY EFFECT
-ktime     init      3                                 ; time, 0 to 7
+ktime     init      3                                 ; Time, 0 to 7
 itimes    ftgen     0, 0, 8, -2, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2 ; table of delay time multipliers
 kmult     table     ktime, itimes                     ; read delay time multiplier
 ktempo    portk     gktempo, kporttime                ; long portamento smoothing to changes in tempo

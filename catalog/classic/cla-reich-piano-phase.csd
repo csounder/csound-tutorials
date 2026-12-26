@@ -41,8 +41,8 @@ gkfine2   init      0                               ; Piano 2: fine tune (cents)
 gkmix     init      0.3                             ; Reverb: dry to wet, 0 to 1
 
           instr     3                               ; the second pianist: stay together, move ahead by one sixteenth, stay again, until both are in unison
-kpos      init      0                               ; in moves, 0 to 12
-kpart     init      0                               ; where we are inside one move, 0 to 1
+kpos      init      0                               ; In moves, 0 to 12
+kpart     init      0                               ; Where we are inside one move, 0 to 1
 kwait     init      0
           if gkgo > .5 && kpos < 12 then
           if kwait < gkhold then

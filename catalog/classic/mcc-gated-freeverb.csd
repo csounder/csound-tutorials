@@ -29,11 +29,11 @@ gkinput   init      0
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                    MIN |  MAX | EXP | TYPE | DISP         | WIDTH | HEIGHT | X | Y
-gkRoomSize init      .9                                   ; Room Size, 0 to 1
-gkHFDamp  init      .2                                    ; High Frequency Damping, 0 to 1
-gkmix     init      0.75                                  ; Dry/Wet Mix, 0 to 1
-gkgatethresh init      50                                 ; Gate Threshold, 0 to 90
-gkgaterelease init      0.001                             ; Gate Release Time, 0.001 to 0.5
+gkRoomSize init      .9                                   ; Room size, 0 to 1
+gkHFDamp  init      .2                                    ; High frequency damping, 0 to 1
+gkmix     init      0.75                                  ; Dry/wet mix, 0 to 1
+gkgatethresh init      50                                 ; Gate threshold, 0 to 90
+gkgaterelease init      0.001                             ; Gate release time, 0.001 to 0.5
 gkingain  init      0                                     ; Live Input Gain, 0 to 1
 gkamp     init      0.5                                   ; Amplitude, 0 to 1
 ; SET_INITIAL_VALUES  VALUE | HANDLE

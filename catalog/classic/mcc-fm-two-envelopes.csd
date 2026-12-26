@@ -25,30 +25,30 @@ gkFLTK_MIDI init      0
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                    MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkbasefreq init      325                                        ; Base Frequency, 20 to 20000
-gkindex   init      5                                           ; Modulation Index 1, 0 to 20
-gkindex2  init      .702                                        ; Modulation Index 2, 0 to 20
-gkCarAmp  init      .61                                         ; Carrier Amplitude, 0 to 30000
+gkbasefreq init      325                                        ; Base frequency, 20 to 20000
+gkindex   init      5                                           ; Modulator: Modulation index 1, 0 to 20
+gkindex2  init      .702                                        ; Modulator: Modulation index 2, 0 to 20
+gkCarAmp  init      .61                                         ; Carrier: Amplitude, 0 to 30000
 ; KNOBS        MIN  | MAX | EXP | TYPE |  DISP    | WIDTH | X  | Y
-gkndxatt  init      .002                                        ; Attack, .001 to 8
-gkndxdec  init      3                                           ; Decay, 0 to 15
-gkndxslev init      0                                           ; Sustain, 0 to 1
-gkndxrel  init      .5                                          ; Release, 0 to 15
-gkndxdel  init      0                                           ; Delay, 0 to 8
-gkndxatt2 init      .002                                        ; Attack, .001 to 8
-gkndxdec2 init      3                                           ; Decay, 0 to 15
-gkndxslev2 init      0                                          ; Sustain, 0 to 1
-gkndxrel2 init      .5                                          ; Release, 0 to 15
-gkndxdel2 init      0                                           ; Delay, 0 to 8
-gkampatt  init      .002                                        ; Attack, .001 to 8
-gkampdec  init      7                                           ; Decay, 0 to 15
-gkampslev init      0                                           ; Sustain, 0 to 1
-gkamprel  init      .5                                          ; Release, 0 to 15
-gkampdel  init      0                                           ; Delay, 0 to 8
+gkndxatt  init      .002                                        ; Envelope: Attack, .001 to 8
+gkndxdec  init      3                                           ; Envelope: Decay, 0 to 15
+gkndxslev init      0                                           ; Envelope: Sustain, 0 to 1
+gkndxrel  init      .5                                          ; Envelope: Release, 0 to 15
+gkndxdel  init      0                                           ; Delay: Delay, 0 to 8
+gkndxatt2 init      .002                                        ; Envelope 2: Attack, .001 to 8
+gkndxdec2 init      3                                           ; Envelope 2: Decay, 0 to 15
+gkndxslev2 init      0                                          ; Envelope 2: Sustain, 0 to 1
+gkndxrel2 init      .5                                          ; Envelope 2: Release, 0 to 15
+gkndxdel2 init      0                                           ; Delay: Delay 2, 0 to 8
+gkampatt  init      .002                                        ; Envelope 3: Attack, .001 to 8
+gkampdec  init      7                                           ; Envelope 3: Decay, 0 to 15
+gkampslev init      0                                           ; Envelope 3: Sustain, 0 to 1
+gkamprel  init      .5                                          ; Envelope 3: Release, 0 to 15
+gkampdel  init      0                                           ; Delay: Delay 3, 0 to 8
 ; VALUE BOXES         MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkCarRatio init      1                                          ; , .125 to 8
-gkModRatio init      1.377                                      ; , .125 to 8
-gkModRatio2 init      1.3853                                    ; , .125 to 8
+gkCarRatio init      1                                          ; Carrier: Frequency, .125 to 8
+gkModRatio init      1.377                                      ; Modulator: Modulator 1 frequency, .125 to 8
+gkModRatio2 init      1.3853                                    ; Modulator: Modulator 2 frequency, .125 to 8
 ; TEXT BOXES          TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; SET INITIAL VALUES   VALUE | HANDLE

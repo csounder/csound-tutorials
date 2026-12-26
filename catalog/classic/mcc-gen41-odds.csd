@@ -19,16 +19,16 @@ nchnls    =         2
 gkOnOff   init      1                                    ; On/Off
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkval1    init      60                                   ; Val. 1, 0 to 127
-gkval2    init      64                                   ; Val. 2, 0 to 127
-gkval3    init      70                                   ; Val. 3, 0 to 127
-gkprob1   init      75                                   ; Prob 1, 0 to 100
-gkprob2   init      5                                    ; Prob 2, 0 to 100
-gkprob3   init      20                                   ; Prob 3, 0 to 100
+gkval1    init      60                                   ; Val 1, 0 to 127
+gkval2    init      64                                   ; Val 2, 0 to 127
+gkval3    init      70                                   ; Val 3, 0 to 127
+gkprob1   init      75                                   ; Probability 1, 0 to 100
+gkprob2   init      5                                    ; Probability 2, 0 to 100
+gkprob3   init      20                                   ; Probability 3, 0 to 100
 ; NUMBER DISPLAY BOXES   WIDTH | HEIGHT | X | Y
 
 ; SLIDERS             MIN  | MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X  | Y
-gkrate    init      4                                    ; Note Rate, 0.2 to 10
+gkrate    init      4                                    ; Note rate, 0.2 to 10
 ; INITIALISATION OF VALUATORS VALUE | HANDLE
 
 ; ;////////////////////////////////////////////// INSTRUCTIONS AND INFO PANEL ///////////////////////////////////////////////////////

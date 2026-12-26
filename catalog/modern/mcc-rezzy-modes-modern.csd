@@ -23,9 +23,9 @@ gOnOff@global:k init 1               // On/Off
 gmode@global:k init 0                // Type, 0 to 1
 gskip@global:k init 0                // Initialisation 0-On 1-Off, 0 to 1
 // sliders                   min | max | exp | type | disp | width | height | x | y
-gfco@global:k init 1200              // Filter Cutoff, 20 to 20000
+gfco@global:k init 1200              // Filter cutoff, 20 to 20000
 gres@global:k init 20                // Resonance, 1 to 100
-gamp@global:k init 1                 // Amplitude Rescaling, 0 to 1
+gamp@global:k init 1                 // Amplitude rescaling, 0 to 1
 // set initial values of fltk valuators
 // value | handle
 

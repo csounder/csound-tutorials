@@ -69,7 +69,7 @@ kcount    =         3                 ; Set count
           goto out
 step4:
           if kin4 != kin1 goto out    ; If unequal go to output
-kgate1    =         1                 ; Set gates
+kgate1    =         1                 ; Set gates 2
 kgate2    =         0
 kgate3    =         0
 kgate4    =         0

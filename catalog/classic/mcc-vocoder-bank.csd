@@ -43,17 +43,17 @@ SKIP:                                    ; LABEL
           endop                          ; END OF UDO
 
           instr     1                    ; READ IN WIDGETS
-gkCarSource init      1                  ; CarSource, 1 to 2: synth | external
-gkbase    init      40                   ; base, 24 to 80
-gknum     init      16                   ; num, 1 to 100
-gkbw      init      0.1                  ; bw, 0.01 to 1
-gkincr    init      5                    ; incr, 1 to 12
-gkBPGain  init      0.6                  ; BPGain, 0 to 1
-gkHPGain  init      0.25                 ; HPGain, 0 to 1
-gksteepness init      2                  ; steepness, 1 to 2: 12dB/oct | 24dB/oct
-gkSynType init      1                    ; SynType, 1 to 4: saw | square | pulse | noise
-gkgate    init      0                    ; gate
-gklevel   init      1                    ; level, 0 to 5
+gkCarSource init      1                  ; Carrier source, 1 to 2: synth | external
+gkbase    init      40                   ; Base, 24 to 80
+gknum     init      16                   ; Number, 1 to 100
+gkbw      init      0.1                  ; B width, 0.01 to 1
+gkincr    init      5                    ; Spacing, 1 to 12
+gkBPGain  init      0.6                  ; Bandpass, 0 to 1
+gkHPGain  init      0.25                 ; Highpass, 0 to 1
+gksteepness init      2                  ; Steepness, 1 to 2: 12dB/oct | 24dB/oct
+gkSynType init      1                    ; Synth type, 1 to 4: saw | square | pulse | noise
+gkgate    init      0                    ; Gate input
+gklevel   init      1                    ; Level, 0 to 5
           endin
 
           instr     2                    ; SIMPLE SYNTH

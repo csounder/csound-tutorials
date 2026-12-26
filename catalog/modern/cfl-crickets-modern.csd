@@ -26,8 +26,8 @@ Tab7@global:i = ftgen(7, 0, 1024, 7, 1, 1024, 1)
 // ; Adapted for CsoundForLive by Colman O'Reilly
 // ; www.csoundforlive.com
 
-gloop@global:k init 0.5                         // Loop Time, 0.1 to 4
-grand@global:k init 0                           // rand
+gloop@global:k init 0.5                         // Loop time, 0.1 to 4
+grand@global:k init 0                           // Random
 seed 0
 
 turnon 10

@@ -31,38 +31,38 @@ iscal     ftgen     0, 0, 1024, -16, 20, 1024, -8, 0
 ; SLIDERS      MIN | MAX | EXP | TYPE | DISP | WIDTH | HEIGHT | X | Y
 gklevel   init      0.5                       ; Level, 0 to 1
 ; KNOBS       MIN    | MAX | EXP|  TYPE |  DISP    | WIDTH | X  | Y
-gkfco1    init      2500                      ; FCO.1, 50 to 5000
-gkgain1   init      3                         ; Gain.1, 0.5 to 30
-gkQ1      init      1.25                      ; Q.1, 0.5 to 30
-gkfco2    init      1000                      ; FCO.2, 50 to 5000
-gkgain2   init      2.3                       ; Gain.2, 0.5 to 30
-gkQ2      init      1                         ; Q.2, 0.5 to 30
-gkfco3    init      500                       ; FCO.3, 50 to 5000
-gkgain3   init      1.3                       ; Gain.3, 0.5 to 30
-gkQ3      init      1                         ; Q.3, 0.5 to 30
-gkfco4    init      200                       ; FCO.4, 50 to 5000
-gkgain4   init      1.4                       ; Gain.4, 0.5 to 30
-gkQ4      init      2                         ; Q.4, 0.5 to 30
-gkpickA   init      0.25                      ; Pick A, 0 to 1
-gkModA    init      0.03                      ; Mod.A, 0 to 0.5
-gkRateA   init      0.2                       ; Rate.A, 0.001 to 20
-gkEnvA    init      0                         ; Env.A, 0 to 0.5
-gkTimeA   init      0.05                      ; Time.A, 0 to 0.5
-gkpickB   init      0.07                      ; Pick B, 0 to 1
-gkModB    init      0.03                      ; Mod.B, 0 to 0.5
-gkRateB   init      0.15                      ; Rate.B, 0.001 to 20
-gkEnvB    init      0                         ; Env.B, 0 to 0.5
-gkTimeB   init      0.05                      ; Time.B, 0 to 0.5
-gkRelAmpl init      2                         ; Ampl., 0 to 20
+gkfco1    init      2500                      ; Band 1: Cutoff, 50 to 5000
+gkgain1   init      3                         ; Band 1: Gain, 0.5 to 30
+gkQ1      init      1.25                      ; Band 1: Q, 0.5 to 30
+gkfco2    init      1000                      ; Band 2: Cutoff, 50 to 5000
+gkgain2   init      2.3                       ; Band 2: Gain, 0.5 to 30
+gkQ2      init      1                         ; Band 2: Q, 0.5 to 30
+gkfco3    init      500                       ; Band 3: Cutoff, 50 to 5000
+gkgain3   init      1.3                       ; Band 3: Gain, 0.5 to 30
+gkQ3      init      1                         ; Band 3: Q, 0.5 to 30
+gkfco4    init      200                       ; Band 4: Cutoff, 50 to 5000
+gkgain4   init      1.4                       ; Band 4: Gain, 0.5 to 30
+gkQ4      init      2                         ; Band 4: Q, 0.5 to 30
+gkpickA   init      0.25                      ; Set A: Pick, 0 to 1
+gkModA    init      0.03                      ; Set A: Modulation, 0 to 0.5
+gkRateA   init      0.2                       ; Set A: Rate, 0.001 to 20
+gkEnvA    init      0                         ; Set A: Envelope, 0 to 0.5
+gkTimeA   init      0.05                      ; Set A: Time, 0 to 0.5
+gkpickB   init      0.07                      ; Set B: Pick, 0 to 1
+gkModB    init      0.03                      ; Set B: Modulation, 0 to 0.5
+gkRateB   init      0.15                      ; Set B: Rate, 0.001 to 20
+gkEnvB    init      0                         ; Set B: Envelope, 0 to 0.5
+gkTimeB   init      0.05                      ; Set B: Time, 0 to 0.5
+gkRelAmpl init      2                         ; Amplitude, 0 to 20
 gkRelTone init      1000                      ; Tone, 100 to 8000
-gkRelDTime init      0.01                     ; D.Time, 0.001 to 1
+gkRelDTime init      0.01                     ; D time, 0.001 to 1
 gkRelDamp init      0.95                      ; Damp, 0.1 to 0.99
-gkRelATime init      0.05                     ; A.Time, 0.01 to 2
+gkRelATime init      0.05                     ; A time, 0.01 to 2
 gkplk     init      0.005                     ; Pluck, 0 to 1
-gkSusDamp init      0                         ; Damp, 0 to 1
-gkHPF     init      0                         ; HPF, 0 to 16
-gkLPF     init      72                        ; LPF, 1 to 72
-gkinharm  init      0                         ; Inharm., -0.99 to 0.99
+gkSusDamp init      0                         ; Damp 2, 0 to 1
+gkHPF     init      0                         ; Filter: Highpass, 0 to 16
+gkLPF     init      72                        ; Filter: Lowpass, 1 to 72
+gkinharm  init      0                         ; Inharmonicity, -0.99 to 0.99
 ; SET_INITIAL_VALUES VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL

@@ -19,18 +19,18 @@ gkOnOff   init      0                              ; FLTK/MIDI
 gkStrTun  init      0                              ; Stretched Octave Tuning On/Off
 
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gknparts  init      20                             ; N.Partials, 1 to 100
-gkpartsOS init      0                              ; Partials Offset, 0 to 30
+gknparts  init      20                             ; Number of partials, 1 to 100
+gkpartsOS init      0                              ; Partials offset, 0 to 30
 ; VALUE INPUT BOXES       MIN |  MAX  |  STEP   | TYPE | WIDTH | HEIGHT | X  | Y
 gkstretch init      1.003                          ; Stretch, -9999 to 9999
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS        MIN | MAX | EXP | TYPE |  DISP    | WIDTH | HEIGHT | X | Y
-gkbrite   init      0.2                            ; Attenuate Higher Partials, 0 to 100
+gkbrite   init      0.2                            ; Attenuate higher partials, 0 to 100
 gkdamp    init      5                              ; Damping, 0 to 50
-gkattstr  init      0                              ; Attack Stretch, 0 to 0.2
-gkdur     init      12                             ; Decay Time, 1 to 30
-gkrel     init      0.5                            ; Release Time, 0.01 to 10
+gkattstr  init      0                              ; Attack stretch, 0 to 0.2
+gkdur     init      12                             ; Decay time, 1 to 30
+gkrel     init      0.5                            ; Release time, 0.01 to 10
 gkfundfrq init      150                            ; Fundemental Frequency (FLTK), 20 to 8000
 gkvelsens init      1                              ; Velocity Sensitivity (MIDI), 0 to 1
 gkgain    init      1                              ; Gain, 0.001 to 10

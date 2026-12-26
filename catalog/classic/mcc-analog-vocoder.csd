@@ -19,9 +19,9 @@ nchnls    =         2
 ; TEXT BOXES       TYPE | FONT | SIZE | WIDTH | HEIGHT | X |  Y
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkbase    init      40                          ; Base Note, 24 to 80
-gknum     init      50                          ; Num. Bands, 1 to 100
-gk12_24   init      24                          ; dB per Oct, 12 to 24
+gkbase    init      40                          ; Base note, 24 to 80
+gknum     init      50                          ; Number of bands, 1 to 100
+gk12_24   init      24                          ; Per octave, 12 to 24
 ; VALUE_DISPLAY_BOXES    WIDTH | HEIGHT | X | Y
 
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
@@ -35,10 +35,10 @@ gkSynType init      0
 ; SLIDERS     MIN | MAX | EXP | TYPE |  DISP | WIDTH | HEIGHT | X | Y
 gkbw      init      0.25                        ; Bandwidth (octaves), 0.01 to 1
 gkincr    init      1.5                         ; Band Spacing (semitones), 1 to 12
-gkBPGain  init      2                           ; Bandpass Filters Gain, 0.1 to 50
-gkHPGain  init      15                          ; Highpass Filter Gain, 0.1 to 50
-gkLPF     init      5000                        ; LPF, 40 to 10000
-gkres     init      0                           ; Res, 0 to 1
+gkBPGain  init      2                           ; Bandpass filters gain, 0.1 to 50
+gkHPGain  init      15                          ; Highpass filter gain, 0.1 to 50
+gkLPF     init      5000                        ; Lowpass, 40 to 10000
+gkres     init      0                           ; Resonance, 0 to 1
 
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 

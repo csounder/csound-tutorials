@@ -18,8 +18,8 @@ instr 1
   InL:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   InR:a = InL
 
-  dur:k init 0.25                        // dur, 0.001 to 30
-  kpitch:k init 1                        // pitch, 0.25 to 4
+  dur:k init 0.25                        // Duration, 0.001 to 30
+  kpitch:k init 1                        // Pitch, 0.25 to 4
   loop:k init 1                          // Loop, 0 to 1
   dur init 1
 

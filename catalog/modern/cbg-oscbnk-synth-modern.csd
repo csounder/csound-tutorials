@@ -402,59 +402,59 @@ instr ReadWidgets
   porttime:k = linseg:k(0, 0.001, 0.1)
 
   // oscillator
-  gamp@global:k init 0.2              // amp, 0 to 1
-  gNOscs@global:k init 10             // NOscs, 1 to 100
-  gfmd@global:k init 0.005            // fmd, 0 to 10
-  gSEAmt@global:k init 0              // SEAmt, 0 to 1
-  gSEAtt@global:k init 0.5            // SEAtt, 0 to 15
-  gSEDec@global:k init 0.5            // SEDec, 0 to 15
-  gSESus@global:k init 1              // SESus, 0 to 1
-  gSERel@global:k init 0.5            // SERel, 0 to 15
-  gSEInv@global:k init 0              // SEInv
+  gamp@global:k init 0.2              // Oscillators: Amplitude, 0 to 1
+  gNOscs@global:k init 10             // Oscillators: Number of oscillators, 1 to 100
+  gfmd@global:k init 0.005            // Oscillators: Spread, 0 to 10
+  gSEAmt@global:k init 0              // Oscillators: Amount, 0 to 1
+  gSEAtt@global:k init 0.5            // Oscillators: Attack, 0 to 15
+  gSEDec@global:k init 0.5            // Oscillators: Decay, 0 to 15
+  gSESus@global:k init 1              // Oscillators: Sustain, 0 to 1
+  gSERel@global:k init 0.5            // Oscillators: Release, 0 to 15
+  gSEInv@global:k init 0              // Oscillators: Inv
 
-  gmvt@global:k init 1                // mvt, 0 to 1000
-  gwaveform@global:k init 1           // waveform, 1 to 24: saw | square | sine | organ | Clarinet | Bass Clarinet | C.Bass Clarinet | Oboe | Bassoon | C.Bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Ooh | Eee | Horn P | Horn F | B.Tbn.Harmon | B.Tbn.Straight | B.Tbn.Open
+  gmvt@global:k init 1                // Oscillators: Speed, 0 to 1000
+  gwaveform@global:k init 1           // Oscillators: Waveform, 1 to 24: saw | square | sine | organ | Clarinet | Bass Clarinet | C.Bass Clarinet | Oboe | Bassoon | C.Bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Ooh | Eee | Horn P | Horn F | B.Tbn.Harmon | B.Tbn.Straight | B.Tbn.Open
 
-  gwidth@global:k init 1              // width, 0 to 1
-  gWTableShift@global:k = 0           // WTableShift, -36 to 36
+  gwidth@global:k init 1              // Oscillators: Width, 0 to 1
+  gWTableShift@global:k = 0           // Oscillators: T shift, -36 to 36
   gPBend@global:k init 0              // PBend, -1 to 1
   MOUSE_DOWN_LEFT:k = chnget:k("MOUSE_DOWN_LEFT")
   Off:k init 0
   if trigger(MOUSE_DOWN_LEFT, 0.5, 1) == 1 then
   chnset Off, "PBend"
   endif
-  gBendRange@global:k init 12         // BendRange, 1 to 24
+  gBendRange@global:k init 12         // Bend range, 1 to 24
   gPchBend@global:k = portk((gPBend) * gBendRange, porttime)
 
   gWTableShift = portk(gWTableShift, porttime)
-  gFiltLayers@global:k init 8         // FiltLayers, 1 to 10
-  gFiltRes@global:k init 0            // FiltRes, 0 to 1
+  gFiltLayers@global:k init 8         // Filter: Layers, 1 to 10
+  gFiltRes@global:k init 0            // Filter: Resonance, 0 to 1
 
-  gFlfoType@global:k init 2           // FlfoType, 1 to 4: sine | splines | S+H | square
-  gFRte@global:k init 4               // FRte, 0 to 16
-  gFDep@global:k init 0               // FDep, 0 to 4
-  gFDel@global:k init 0               // FDel, 0 to 2
-  gFRis@global:k init 0.1             // FRis, 0 to 2
+  gFlfoType@global:k init 2           // Filter LFO: Shape, 1 to 4: sine | splines | S+H | square
+  gFRte@global:k init 4               // Filter LFO: Rate, 0 to 16
+  gFDep@global:k init 0               // Filter LFO: Depth, 0 to 4
+  gFDel@global:k init 0               // Filter LFO: Delay, 0 to 2
+  gFRis@global:k init 0.1             // Filter LFO: Rise, 0 to 2
 
-  gcfoct@global:k init 8              // cf, 0 to 10
-  gFEnvAmt@global:k init 1.16         // FEnvAmt, 0 to 10
-  gFAtt@global:k init 0.1             // FAtt, 0 to 8
-  gFDec@global:k init 1               // FDec, 0 to 8
-  gFSus@global:k init 4               // FSus, 0 to 1
-  gFRel@global:k init 1.3             // FRel, 0.01 to 8
+  gcfoct@global:k init 8              // Filter: Manual, 0 to 10
+  gFEnvAmt@global:k init 1.16         // Filter: Envelope, 0 to 10
+  gFAtt@global:k init 0.1             // Filter: Attack, 0 to 8
+  gFDec@global:k init 1               // Filter: Decay, 0 to 8
+  gFSus@global:k init 4               // Filter: Sustain, 0 to 1
+  gFRel@global:k init 1.3             // Filter: Release, 0.01 to 8
 
-  gRvbMix@global:k init 0.5           // RvbMix, 0 to 1
+  gRvbMix@global:k init 0.5           // Reverb: Send, 0 to 1
 
-  gAAtt@global:k init 0.13            // AAtt, 0 to 8
-  gADec@global:k init 0.01            // ADec, 0 to 8
-  gASus@global:k init 1.00            // ASus, 0 to 1
-  gARel@global:k init 1.67            // ARel, 0.01 to 8
+  gAAtt@global:k init 0.13            // Amplitude envelope: Attack, 0 to 8
+  gADec@global:k init 0.01            // Amplitude envelope: Decay, 0 to 8
+  gASus@global:k init 1.00            // Amplitude envelope: Sustain, 0 to 1
+  gARel@global:k init 1.67            // Amplitude envelope: Release, 0.01 to 8
 
-  glegato@global:k init 0             // legato
-  gLegTim@global:k init 0.09          // LegTim, 0 to 4
-  gmono@global:k init 0               // mono
+  glegato@global:k init 0             // Oscillators: Legato
+  gLegTim@global:k init 0.09          // Oscillators: Time, 0 to 4
+  gmono@global:k init 0               // Oscillators: Mono
 
-  gExciterAmount@global:k init 0      // ExciterAmount, 0 to 100
+  gExciterAmount@global:k init 0      // Exciter: Amount, 0 to 100
   if trigger:k(gExciterAmount, 0.1, 2) == 1 then
   reinit UPDATE_EXCITER
   endif
@@ -464,7 +464,7 @@ UPDATE_EXCITER:
   else
 
   endif
-  gExciterFreq@global:k init 3000     // ExciterFreq, 1000 to 10000
+  gExciterFreq@global:k init 3000     // Exciter: Frequency, 1000 to 10000
 endin
 
 instr 1                               // triggered via midi
@@ -731,7 +731,7 @@ UPDATE:                               // begin reinit pass from here
   cps:k = cpsmidinn(num)
 
   // random seed
-  SeedMode:i = 2                      // seed, 1 to 6: Clock M. | Clock St. | Note M. | Note St. | Fixed M | Fixed St
+  SeedMode:i = 2                      // Oscillators: Random seed, 1 to 6: Clock M. | Clock St. | Note M. | Note St. | Fixed M | Fixed St
   if SeedMode == 1 then               // clock mono
   seedL:i = times:i()
   seedR:i = seedL
@@ -796,8 +796,8 @@ RESTART_TONEX:
 endin
 
 instr 4                               // reverb
-  gRvbSize@global:k init 0.77         // RvbSize, 0 to 1
-  gRvbCF@global:k init 7000           // RvbCF, 50 to 20000
+  gRvbSize@global:k init 0.77         // Reverb: Size, 0 to 1
+  gRvbCF@global:k init 7000           // Reverb: Cutoff, 50 to 20000
   if gRvbMix == 0 goto SKIP_REVERB
   aL:a, aR:a reverbsc gsendL, gsendR, gRvbSize, gRvbCF
   outs aL * 2.4, aR * 2.4

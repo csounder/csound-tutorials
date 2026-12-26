@@ -21,20 +21,20 @@ gkOnOff   init      1                            ; On/Off(MIDI)
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                   MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkbasefreq init      50                          ; Base Frequency, 20 to 20000
-gkindex1  init      0.25                         ; Modulation Index 1, 0 to 1
-gkindex2  init      0.25                         ; Modulation Index 2, 0 to 1
-gkCarAmp  init      0.15                         ; Carrier Amplitude, 0 to 1
-gkChoDep  init      0.003                        ; Chorus Depth, 0 to 0.1
-gkChoRte  init      1                            ; Chorus Rate, 0 to 10
-gkChoMix  init      0.5                          ; Chorus Dry/Wet Mix, 0 to 1
+gkbasefreq init      50                          ; Base frequency, 20 to 20000
+gkindex1  init      0.25                         ; Modulation index 1, 0 to 1
+gkindex2  init      0.25                         ; Modulation index 2, 0 to 1
+gkCarAmp  init      0.15                         ; Carrier amplitude, 0 to 1
+gkChoDep  init      0.003                        ; Chorus depth, 0 to 0.1
+gkChoRte  init      1                            ; Chorus rate, 0 to 10
+gkChoMix  init      0.5                          ; Chorus dry/wet mix, 0 to 1
 
 ; BORDERS    TYPE | FONT | SIZE | WIDTH | HEIGHT |  X | Y
 
 ; TEXT BOXES       MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkModRatio1 init      3.001                      ; , .125 to 8
-gkModRatio2 init      5.001                      ; , .125 to 8
-gkCarRatio init      1                           ; , .125 to 8
+gkModRatio1 init      3.001                      ; Frequency ratios: Modulation 1, .125 to 8
+gkModRatio2 init      5.001                      ; Frequency ratios: Modulation 2, .125 to 8
+gkCarRatio init      1                           ; Frequency ratios: Carrier, .125 to 8
 
 ; TEXT BOXES      TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 

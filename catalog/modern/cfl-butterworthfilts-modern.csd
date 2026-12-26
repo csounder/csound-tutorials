@@ -19,9 +19,9 @@ Tab1@global:i = ftgen(1, 0, 16384, 10, 1)
 // ; www.csoundforlive.com
 
 gtype@global:k init 2                    // Type, 0 to 3
-gfreq@global:k init 200                  // Freq Box 2, 20 to 18000
+gfreq@global:k init 200                  // Frequency box 2, 20 to 18000
 gband@global:k init 1026                 // Bandwidth, 5 to 2000
-ggain@global:k init 1                    // Make Up Gain, 0.001 to 4
+ggain@global:k init 1                    // Make up gain, 0.001 to 4
 seed 0
 instr 1999                               // the end
   event_i "e", 0, 30

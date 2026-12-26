@@ -16,17 +16,17 @@ gsine@global:i = ftgen(0, 0, 4096, 10, 1)  // a sine wave
 instr 10                                   // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gClusterFrq@global:k init 0.5            // ClusterFreq, 0.1 to 10
-  gOctMin@global:k init 9                  // OctMin, 4 to 14
-  gOctMax@global:k init 12                 // OctMax, 4 to 14
-  gSpread@global:k init 0.5                // EvtSprd, 0 to 10
-  gDurMin@global:k init 1                  // DurMin, 0.01 to 10
-  gDurMax@global:k init 3                  // DurMax, 0.01 to 10
-  gPanSprd@global:k init 0.5               // PanSprd, 0 to 0.5
-  gGainMin@global:k init 0.1               // GainMin, 0 to 1
-  gGainMax@global:k init 0.9               // GainMax, 0 to 1
-  gAttTim@global:k init 0                  // Attack, 0 to 0.5
-  gEvents@global:k init 3                  // NbEvts, 1 to 100
+  gClusterFrq@global:k init 0.5            // Cluster frequency, 0.1 to 10
+  gOctMin@global:k init 9                  // Octave minimum, 4 to 14
+  gOctMax@global:k init 12                 // Octave maximum, 4 to 14
+  gSpread@global:k init 0.5                // Event spread, 0 to 10
+  gDurMin@global:k init 1                  // Duration minimum, 0.01 to 10
+  gDurMax@global:k init 3                  // Duration maximum, 0.01 to 10
+  gPanSprd@global:k init 0.5               // Panning spread, 0 to 0.5
+  gGainMin@global:k init 0.1               // Gain minimum, 0 to 1
+  gGainMax@global:k init 0.9               // Gain maximum, 0 to 1
+  gAttTim@global:k init 0                  // Attack time, 0 to 0.5
+  gEvents@global:k init 3                  // Number of events, 1 to 100
   endif
 endin
 

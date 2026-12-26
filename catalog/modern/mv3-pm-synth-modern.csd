@@ -21,20 +21,20 @@ Tab1@global:i = ftgen(1, 0, 16384, 10, 1)
 instr 1
 
   // channel
-  modfreq:k init 1                 // mod, 0 to 10
-  semi1:k init -12                 // semi, -24 to 12
-  detune:k init 0                  // detune, -2 to 2
-  index:k init 0                   // index, 0 to 2
-  fback:k init 0                   // fback, 0 to 0.1
-  spread:k init 0.5                // spread, 0 to 1
-  att:i = 0.5                      // att, 0.01 to 3
-  dec:i = 0.5                      // dec, 0 to 1
-  sus:i = 0.8                      // sus, 0 to 1
-  rel:i = 0.2                      // rel, 0.01 to 3
-  att2:i = 0.5                     // att2, 0.01 to 3
-  dec2:i = 0.5                     // dec2, 0 to 1
-  sus2:i = 0.8                     // sus2, 0 to 1
-  rel2:i = 0.2                     // rel2, 0.01 to 3
+  modfreq:k init 1                 // Modulation, 0 to 10
+  semi1:k init -12                 // Semitones, -24 to 12
+  detune:k init 0                  // Detune, -2 to 2
+  index:k init 0                   // Index, 0 to 2
+  fback:k init 0                   // Feedback, 0 to 0.1
+  spread:k init 0.5                // ADSR index modulation: Spread, 0 to 1
+  att:i = 0.5                      // ADSR amplitude: Attack, 0.01 to 3
+  dec:i = 0.5                      // ADSR amplitude: Decay, 0 to 1
+  sus:i = 0.8                      // ADSR amplitude: Sustain, 0 to 1
+  rel:i = 0.2                      // ADSR amplitude: Release, 0.01 to 3
+  att2:i = 0.5                     // ADSR index modulation: Attack, 0.01 to 3
+  dec2:i = 0.5                     // ADSR index modulation: Decay, 0 to 1
+  sus2:i = 0.8                     // ADSR index modulation: Sustain, 0 to 1
+  rel2:i = 0.2                     // ADSR index modulation: Release, 0.01 to 3
   lfoamp:k = chnget:k("lfoamp")
   lforate:k = chnget:k("lforate")
   lfoamp2:k = chnget:k("lfoamp2")  // lfo x filter

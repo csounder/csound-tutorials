@@ -78,32 +78,32 @@ instr 1
   // aL diskin2 "loop.wav",1,0,1
   // aR = aL
 
-  MinTime:k = 1        // MinTime, 0.001 to 10
-  MaxTime:k = 1        // MaxTime, 0.001 to 10
+  MinTime:k = 1        // Minimum: Time, 0.001 to 10
+  MaxTime:k = 1        // Maximum: Time, 0.001 to 10
   MinTime = portk(MinTime, MinTime)
   MaxTime = portk(MaxTime, MaxTime)
-  spread:k init 1      // spread, 0 to 4
-  MinRate:k init 1     // MinRate, 0.001 to 10
-  MaxRate:k init 1     // MaxRate, 0.001 to 10
-  MinFB:k init 0.95    // MinFB, 0 to 0.999
-  MaxFB:k init 0.95    // MaxFB, 0 to 0.999
-  width:k init 0.5     // width, 0 to 0.5
-  MinTone:k init 11    // MinTone, 4 to 14
-  MaxTone:k init 11    // MaxTone, 4 to 14
+  spread:k init 1      // Spread, 0 to 4
+  MinRate:k init 1     // Minimum: Rate, 0.001 to 10
+  MaxRate:k init 1     // Maximum: Rate, 0.001 to 10
+  MinFB:k init 0.95    // Minimum: Feedback, 0 to 0.999
+  MaxFB:k init 0.95    // Maximum: Feedback, 0 to 0.999
+  width:k init 0.5     // Pan width, 0 to 0.5
+  MinTone:k init 11    // Minimum: Tone, 4 to 14
+  MaxTone:k init 11    // Maximum: Tone, 4 to 14
   res:k = chnget:k("res")
-  layers:k init 1      // layers, 1 to 22
+  layers:k init 1      // Layers, 1 to 22
 
-  dry:k init 0         // dry, 0 to 4
-  wet:k init 1         // wet, 0 to 4
+  dry:k init 0         // Dry, 0 to 4
+  wet:k init 1         // Wet, 0 to 4
   GateActive:k init 1  // GateActive
-  OnThreshold:k init 0.05 // OnThreshold, 0 to 1
-  OffThreshold:k init 0.01 // OffThreshold, 0 to 1
-  RiseTime:k init 1    // RiseTime, 0 to 10
-  RelTime:k init 0.01  // RelTime, 0 to 10
+  OnThreshold:k init 0.05 // On threshold, 0 to 1
+  OffThreshold:k init 0.01 // Off threshold, 0 to 1
+  RiseTime:k init 1    // Rise time, 0 to 10
+  RelTime:k init 0.01  // Release time, 0 to 10
 
-  RvbAmt:k init 0.06   // RvbAmt, 0 to 0.2
-  RvbTime:k init 7     // RvbTime, 0.01 to 10
-  damping:k init 0.5   // damping, 0 to 1
+  RvbAmt:k init 0.06   // Amount, 0 to 0.2
+  RvbTime:k init 7     // Time, 0.01 to 10
+  damping:k init 0.5   // Damping, 0 to 1
 
   // gate
   if GateActive=1 then

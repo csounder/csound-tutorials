@@ -102,7 +102,7 @@ kMix      init      0.6                   // Mix, 0 to 1
 kRange    init      0.5                   // Range, 0 to 1
 
 // Use analog input 2 to control Freq
-kFreq     init      0.5                   // Freq, 0 to 1
+kFreq     init      0.5                   // Frequency, 0 to 1
 
 // Use analog input 3 to control Index
 kIndex    init      0.5                   // Index, 0 to 1

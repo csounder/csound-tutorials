@@ -18,7 +18,7 @@ nchnls    =         2
 gkcenttmp init      0         ; Cents, -100 to 100
 gksemi    init      0         ; Semitones, -12 to 12
 gkpregn   init      9.451     ; Pregain, 0.001 to 100.001
-gkrate    init      1.251     ; Wah Rate, 0.001 to 10.001
+gkrate    init      1.251     ; Wah rate, 0.001 to 10.001
 
           turnon    22
 

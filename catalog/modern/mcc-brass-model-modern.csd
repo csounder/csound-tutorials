@@ -22,12 +22,12 @@ gOnOff@global:k init 1    // On/Off
 // sliders                    min  |   max | exp | type |  disp  | width | height | x | y
 gamp@global:k init 0.18   // (Opcode) Amplitude, 0.001 to 20
 gfreq@global:k init 400   // Frequency, 1 to 20000
-gtens@global:k init 0.4   // Lip Tension, 0.001 to 5
-gatt@global:k init 0.01   // Attack Time, 0.0001 to 2
-gMinFrq@global:k init 20  // Minimum Frequency (i-rate), 1 to 5000
+gtens@global:k init 0.4   // Lip tension, 0.001 to 5
+gatt@global:k init 0.01   // Attack time, 0.0001 to 2
+gMinFrq@global:k init 20  // Minimum frequency, 1 to 5000
 gvibf@global:k init 5     // Vibrato Frequency (hertz), 0 to 16
-gvamp@global:k init 0.01  // Vibrato Amplitude, 0 to 0.1
-goutamp@global:k init 1   // Output Amplitude, 0.1 to 100
+gvamp@global:k init 0.01  // Vibrato amplitude, 0 to 0.1
+goutamp@global:k init 1   // Output amplitude, 0.1 to 100
 
 // instructions and info panel
 // text boxes            type | font | size | width | height | x | y

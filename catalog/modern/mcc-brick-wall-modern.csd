@@ -16,8 +16,8 @@ nchnls = 2
 instr 1
   aL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   aR:a = aL
-  thresh:k = -24                // thresh, -120 to 0
-  smooth:k init 0.1             // smooth, 0.01 to 1
+  thresh:k = -24                // Threshold, -120 to 0
+  smooth:k init 0.1             // Smoothing, 0.01 to 1
   thresh = ampdbfs(thresh)      // convert threshold to an amplitude value
   if changed(smooth) == 1 then  // if Smoothing slider is moved...
   reinit REINIT                 // ... force a reinitialisation
@@ -28,7 +28,7 @@ REINIT:                         // reinitialise from here
   rireturn                      // return to performance pass from reinitialisation pass (if applicable)
   krms:k = max:k(rmsL, rmsR)    // but only used the highest rms
 
-  kdelay:k init 0               // delay, 0 to 0.2
+  kdelay:k init 0               // Delay s, 0 to 0.2
   if kdelay > 0 then            // if Delay value is anything above zero ...
   aL = vdelay(aL, kdelay * 1000, 200) // delay audio signals before limiting
   aR = vdelay(aR, kdelay * 1000, 200)
@@ -46,7 +46,7 @@ REINIT:                         // reinitialise from here
   limiting = 0                  // switch value used by GUI indicator (off)
   endif
 
-  kgain:k = 0                   // gain, -48 to 48
+  kgain:k = 0                   // Gain, -48 to 48
   kgain = ampdb(kgain)          // derive gain value as an amplitude factor
   L_L *= kgain                  // make up gain
   L_R *= kgain

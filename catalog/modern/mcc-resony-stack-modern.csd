@@ -20,14 +20,14 @@ gOnOff@global:k init 1                 // On (FLTK) / Off (MIDI)
 // value display boxes   label     | width | height | x | y
 
 // counters        min | max | STEP1 | STEP2 | type | width | height |  x  | y | opcode | ins | starttim | idur
-gscl@global:k init 1                   // Scaling Mode, 0 to 2
+gscl@global:k init 1                   // Scaling mode, 0 to 2
 gskip@global:k init 0                  // Initialisation 0-On 1-Off, 0 to 1
 gnum@global:k init 10                  // Number of Filters, 1 to 80
 gsep2@global:k init 12                 // Semitones, -48 to 48
 // sliders                    min | max | exp | type |  disp | width | height | x   | y
-gkbf@global:k init 1000                // Base Frequency, 20 to 20000
+gkbf@global:k init 1000                // Base frequency, 20 to 20000
 gkbw@global:k init 30                  // Bandwidth, .01 to 10000
-ggain@global:k init 1                  // Output Gain, 0.0001 to 5
+ggain@global:k init 1                  // Output gain, 0.0001 to 5
 gsep@global:k init 1                   // Separation (ignored in 'hertz' mode), -11 to 11
 // borders    itype, ifont, isize, iwidth, iheight, ix, iy
 

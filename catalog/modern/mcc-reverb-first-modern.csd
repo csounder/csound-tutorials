@@ -28,7 +28,7 @@ ginput@global:k init 0
 // value display boxes   label  | width | height | x | y
 
 // sliders                  min | max | exp | type |  disp     | width | height | x | y
-gmix@global:k init 0.5                    // Dry/Wet Mix, 0 to 1
+gmix@global:k init 0.5                    // Dry/wet mix, 0 to 1
 grvbtime@global:k init 0.5                // Reverb time, .001 to 20
 gingain@global:k init 0                   // Live Input Gain, 0 to 1
 // set initial values of fltk valuators

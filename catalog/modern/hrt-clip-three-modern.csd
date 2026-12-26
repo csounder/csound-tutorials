@@ -34,7 +34,7 @@ instr 1                                     // gui
   glimit@global:k = tablei:k(klimit, gExp1, 1)
 
   garg@global:k init 0.164                  // Clipping_Point
-  postgain:k init 0.368                     // Post_Gain, 0 to 1
+  postgain:k init 0.368                     // Post gain, 0 to 1
   gpostgain@global:k = tablei:k(postgain, gExp1000, 1)
 
   gmeth@global:k init 0                     // Method

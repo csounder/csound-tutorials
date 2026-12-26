@@ -110,12 +110,12 @@ instr 12                                       // compressor
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1COMPRESSOR:k init 0.02                     // COMPRESSOR_Thresh, 0 to 0.05
-  k2COMPRESSOR:k = 0.44                        // COMPRESSOR_Ratio, 0 to 1
+  k1COMPRESSOR:k init 0.02                     // Compressor: Threshold, 0 to 0.05
+  k2COMPRESSOR:k = 0.44                        // Compressor: Ratio, 0 to 1
   k2COMPRESSOR = tablei:k(k2COMPRESSOR, Exp1, 1)
 
-  k3COMPRESSOR:k init 0.1869                   // COMPRESSOR_Att, 0.01 to 0.3
-  k4COMPRESSOR:k = 0.12                        // COMPRESSOR_PostGain, 0 to 1
+  k3COMPRESSOR:k init 0.1869                   // Compressor: Attack, 0.01 to 0.3
+  k4COMPRESSOR:k = 0.12                        // Compressor: Post gain, 0 to 1
   k4COMPRESSOR = tablei:k(k4COMPRESSOR, Exp2, 1)
 
   endif
@@ -148,10 +148,10 @@ instr 13                                       // envfollower
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1ENVFOLLOWER:k init 0.79                    // ENVFOLLOWER_Sens, 0 to 1
-  k2ENVFOLLOWER:k = 0.67                       // ENVFOLLOWER_Freq, 0 to 1
+  k1ENVFOLLOWER:k init 0.79                    // Envelope follower: Sensitivity, 0 to 1
+  k2ENVFOLLOWER:k = 0.67                       // Envelope follower: Frequency, 0 to 1
   k2ENVFOLLOWER = tablei:k(k2ENVFOLLOWER, Exp1, 1)
-  k3ENVFOLLOWER:k init 0.722                   // ENVFOLLOWER_Res, 0 to 0.95
+  k3ENVFOLLOWER:k init 0.722                   // Envelope follower: Resonance, 0 to 0.95
 
   endif
 
@@ -186,10 +186,10 @@ instr 14                                       // distortion
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1DISTORTION:k init 0.504                    // DISTORTION_Level, 0 to 0.8
-  k2DISTORTION:k = 0.59                        // DISTORTION_Drive, 0 to 1
+  k1DISTORTION:k init 0.504                    // Distortion: Level, 0 to 0.8
+  k2DISTORTION:k = 0.59                        // Distortion: Drive, 0 to 1
   k2DISTORTION = tablei:k(k2DISTORTION, Exp1, 1)
-  k3DISTORTION:k = 0.77                        // DISTORTION_Tone, 0 to 1
+  k3DISTORTION:k = 0.77                        // Distortion: Tone, 0 to 1
   k3DISTORTION = tablei:k(k3DISTORTION, Exp2, 1)
 
   endif
@@ -220,7 +220,7 @@ instr 15                                       // reverse
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1REVERSE:k init 0.453                       // REVERSE_Time, 0.3 to 2
+  k1REVERSE:k init 0.453                       // Reverse time, 0.3 to 2
 
   endif
 
@@ -259,10 +259,10 @@ instr 16                                       // pitch_shifter
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1PITCH_SHIFTER:k init 0.82                  // PITCH_SHIFTER_Mix, 0 to 1
-  k2PITCH_SHIFTER:k init -1.2                  // PITCH_SHIFTER_Pitch, -12 to 12
-  k3PITCH_SHIFTER:k init -0.00166666           // PITCH_SHIFTER_Fine, -0.083333 to 0.083333
-  k4PITCH_SHIFTER:k init 0.47                  // PITCH_SHIFTER_FBack, 0 to 1
+  k1PITCH_SHIFTER:k init 0.82                  // Pitch shifter: Mix, 0 to 1
+  k2PITCH_SHIFTER:k init -1.2                  // Pitch shifter: Pitch, -12 to 12
+  k3PITCH_SHIFTER:k init -0.00166666           // Pitch shifter: Fine, -0.083333 to 0.083333
+  k4PITCH_SHIFTER:k init 0.47                  // Pitch shifter: Feedback, 0 to 1
 
   endif
 
@@ -297,10 +297,10 @@ instr 17                                       // freqshifter
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1FREQSHIFTER:k init 1                       // FREQSHIFTER_Mix, 0 to 1
-  k2FREQSHIFTER:k init 400                     // FREQSHIFTER_Freq, -1000 to 1000
-  k3FREQSHIFTER:k init -0.08                   // FREQSHIFTER_Mult, -1 to 1
-  k4FREQSHIFTER:k init 0.3675                  // FREQSHIFTER_Fback, 0 to 0.75
+  k1FREQSHIFTER:k init 1                       // Frequency shifter: Mix, 0 to 1
+  k2FREQSHIFTER:k init 400                     // Frequency shifter: Frequency, -1000 to 1000
+  k3FREQSHIFTER:k init -0.08                   // Frequency shifter: Mult, -1 to 1
+  k4FREQSHIFTER:k init 0.3675                  // Frequency shifter: Feedback, 0 to 0.75
 
   endif
 
@@ -350,9 +350,9 @@ instr 18                                       // ringmodulator
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1RINGMODULATOR:k init 0.51                  // RINGMODULATOR_Mix, 0 to 1
-  k2RINGMODULATOR:k init 1806.4                // RINGMODULATOR_Freq, 10 to 5000
-  k3RINGMODULATOR:k init 0.36                  // RINGMODULATOR_Env, 0 to 1
+  k1RINGMODULATOR:k init 0.51                  // Ring modulator: Mix, 0 to 1
+  k2RINGMODULATOR:k init 1806.4                // Ring modulator: Frequency, 10 to 5000
+  k3RINGMODULATOR:k init 0.36                  // Ring modulator: Envelope, 0 to 1
 
   endif
 
@@ -386,11 +386,11 @@ instr 19                                       // phaser
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1PHASER:k = 0.33                            // PHASER_Rate, 0 to 1
+  k1PHASER:k = 0.33                            // Phaser: Rate, 0 to 1
   k1PHASER = tablei:k(k1PHASER, Exp1, 1)
-  k2PHASER:k init 5.52                         // PHASER_Depth, 0 to 8
-  k3PHASER:k init 6.9                          // PHASER_Freq, 6 to 11
-  k4PHASER:k init 0.702                        // PHASER_FBack, 0 to 0.9
+  k2PHASER:k init 5.52                         // Phaser: Depth, 0 to 8
+  k3PHASER:k init 6.9                          // Phaser: Frequency, 6 to 11
+  k4PHASER:k init 0.702                        // Phaser: Feedback, 0 to 0.9
 
   endif
 
@@ -414,8 +414,8 @@ instr 20                                       // LoFi
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1LoFi:k init 0.32                           // LoFi_Bits, 0 to 1
-  k2LoFi:k = 0.73                              // LoFi_Fold, 0 to 1
+  k1LoFi:k init 0.32                           // Low fi: Bits, 0 to 1
+  k2LoFi:k = 0.73                              // Low fi: Fold, 0 to 1
   k2LoFi = tablei:k(k2LoFi, Exp1, 1)
 
   endif
@@ -445,11 +445,11 @@ instr 21                                       // filter
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1FILTER:k = 0.49                            // FILTER_HPF, 0 to 1
+  k1FILTER:k = 0.49                            // Filter: Highpass, 0 to 1
   k1FILTER = tablei:k(k1FILTER, Exp1, 1)
-  k2FILTER:k = 0.69                            // FILTER_LPF, 0 to 1
+  k2FILTER:k = 0.69                            // Filter: Lowpass, 0 to 1
   k2FILTER = tablei:k(k2FILTER, Exp1, 1)
-  k3FILTER:k = 0.46                            // FILTER_Gain, 0 to 1
+  k3FILTER:k = 0.46                            // Filter: Gain, 0 to 1
   k3FILTER = tablei:k(k3FILTER, Exp2, 1)
 
   endif
@@ -485,11 +485,11 @@ instr 22                                       // pantrem
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1PANTREM:k = 0.1                            // PANTREM_Rate, 0 to 1
+  k1PANTREM:k = 0.1                            // Pan and tremolo: Rate, 0 to 1
   k1PANTREM = tablei:k(k1PANTREM, Exp1, 1)
-  k2PANTREM:k init 0.82                        // PANTREM_Depth, 0 to 1
-  k3PANTREM:k init 0                           // pan_trem
-  k4PANTREM:k init 0                           // PANTREM_Wave, 0 to 2: Sine | Tri | Sq
+  k2PANTREM:k init 0.82                        // Pan and tremolo: Depth, 0 to 1
+  k3PANTREM:k init 0                           // Pan tremolo
+  k4PANTREM:k init 0                           // Pan and tremolo: Wave, 0 to 2: Sine | Tri | Sq
 
   endif
 
@@ -530,9 +530,9 @@ instr 23                                       // chorus
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1CHORUS:k init 2.59063                      // CHORUS_Rate, 0.001 to 7
-  k2CHORUS:k init 5.1                          // CHORUS_Depth, 0 to 10
-  k3CHORUS:k init 0.315                        // CHORUS_Width, 0 to 0.5
+  k1CHORUS:k init 2.59063                      // Chorus: Rate, 0.001 to 7
+  k2CHORUS:k init 5.1                          // Chorus: Depth, 0 to 10
+  k3CHORUS:k init 0.315                        // Chorus: Width, 0 to 0.5
 
   endif
 
@@ -565,11 +565,11 @@ instr 24                                       // flanger
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1FLANGER:k = 0.52                           // FLANGER_Rate, 0 to 1
+  k1FLANGER:k = 0.52                           // Flanger: Rate, 0 to 1
   k1FLANGER = tablei:k(k1FLANGER, Exp1, 1)
-  k2FLANGER:k init 7.7                         // FLANGER_Depth, 0 to 10
-  k3FLANGER:k init 0.991                       // FLANGER_Delay, 0.1 to 10
-  k4FLANGER:k init 0.693                       // FLANGER_FBack, 0 to 0.99
+  k2FLANGER:k init 7.7                         // Flanger: Depth, 0 to 10
+  k3FLANGER:k init 0.991                       // Flanger: Delay, 0.1 to 10
+  k4FLANGER:k init 0.693                       // Flanger: Feedback, 0 to 0.99
 
   endif
 
@@ -601,11 +601,11 @@ instr 25                                       // delay
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1DELAY:k init 0.79                          // DELAY_Mix, 0 to 1
-  k2DELAY:k = 0.51                             // DELAY_Time, 0 to 1
+  k1DELAY:k init 0.79                          // Delay: Mix, 0 to 1
+  k2DELAY:k = 0.51                             // Delay: Time, 0 to 1
   k2DELAY = tablei:k(k2DELAY, Exp1, 1)
-  k3DELAY:k init 0.47                          // DELAY_FBack, 0 to 1
-  k4DELAY:k init 4595                          // DELAY_HFLoss, 500 to 20000
+  k3DELAY:k init 0.47                          // Delay: Feedback, 0 to 1
+  k4DELAY:k init 4595                          // Delay: High frequency loss, 500 to 20000
 
   endif
 
@@ -642,9 +642,9 @@ instr 26                                       // reverb
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1REVERB:k init 0.51                         // REVERB_Mix, 0 to 1
-  k2REVERB:k init 0.6238                       // REVERB_Size, 0.01 to 1
-  k3REVERB:k = 0.81                            // REVERB_Tone, 0 to 1
+  k1REVERB:k init 0.51                         // Reverb: Mix, 0 to 1
+  k2REVERB:k init 0.6238                       // Reverb: Size, 0.01 to 1
+  k3REVERB:k = 0.81                            // Reverb: Tone, 0 to 1
   k3REVERB = tablei:k(k3REVERB, Exp1, 1)
 
   endif
@@ -670,14 +670,14 @@ instr 27                                       // equalizer
 
   Update:k = metro(10)
   if (Update == 1) then
-  k1EQUALIZER:k init 0.00000000                // EQUALIZER_100, 0 to 1
-  k2EQUALIZER:k init 0.00000000                // EQUALIZER_200, 0 to 1
-  k3EQUALIZER:k init 0.00000000                // EQUALIZER_400, 0 to 1
-  k4EQUALIZER:k init 0.00000000                // EQUALIZER_800, 0 to 1
-  k5EQUALIZER:k init 0.00000000                // EQUALIZER_1k6, 0 to 1
-  k6EQUALIZER:k init 0.00000000                // EQUALIZER_3k2, 0 to 1
-  k7EQUALIZER:k init 0.00000000                // EQUALIZER_6k4, 0 to 1
-  k8EQUALIZER:k init 0.00000000                // EQUALIZER_Gain, 0 to 1
+  k1EQUALIZER:k init 0.00000000                // Equalizer 100, 0 to 1
+  k2EQUALIZER:k init 0.00000000                // Equalizer 200, 0 to 1
+  k3EQUALIZER:k init 0.00000000                // Equalizer 400, 0 to 1
+  k4EQUALIZER:k init 0.00000000                // Equalizer 800, 0 to 1
+  k5EQUALIZER:k init 0.00000000                // Equalizer 1k6, 0 to 1
+  k6EQUALIZER:k init 0.00000000                // 3k2, 0 to 1
+  k7EQUALIZER:k init 0.00000000                // 6k4, 0 to 1
+  k8EQUALIZER:k init 0.00000000                // Equalizer gain, 0 to 1
 
   endif
 

@@ -24,7 +24,7 @@ ginput@global:k init 0
 // general_text_settings   size | font |  align | red | green | blue
 // value display boxes   label  | width | height | x | y
 // sliders                   min | max | exp | type |     disp   | width | height | x   | y
-gOscFrq@global:k init 200                 // Oscillator Frequency, 1 to 5000
+gOscFrq@global:k init 200                 // Oscillator frequency, 1 to 5000
 // text boxes      type | font | size | width | height | x |  y
 
 // ////filter section////
@@ -34,11 +34,11 @@ gOscFrq@global:k init 200                 // Oscillator Frequency, 1 to 5000
 // counters        min | max | STEP1 | STEP2 | type | width | height | x  | y | opcode
 gtype@global:k init 0                     // Type, 0 to 1
 gnpol@global:k init 6                     // Number of Poles, 2 to 80
-gkind@global:k init 0                     // Filter Design, 0 to 3
+gkind@global:k init 0                     // Filter design, 0 to 3
 gskip@global:k init 0                     // Initialisation 0-On 1-Off, 0 to 1
 // sliders                        min | max | exp | type |     disp   | width | height | x   | y
-gfreq@global:k init 900                   // Filter Cutoff, 20 to 20000
-gamp@global:k init 1                      // Output Amplitude Rescaling, 0 to 10
+gfreq@global:k init 900                   // Filter cutoff, 20 to 20000
+gamp@global:k init 1                      // Output amplitude rescaling, 0 to 10
 gpbr@global:k init 1                      // Pass Band Ripple (Chebyshev Type I and Elliptical), 0.1 to 50
 gsba@global:k init -60                    // Stop Band Attenuation (Chebyshev Type II and Elliptical), -120 to -1
 // set initial values of fltk valuators  value | handle

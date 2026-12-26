@@ -12,9 +12,9 @@ nchnls = 2
 0dbfs = 1
 
 instr 10                         // gui
-  gwhiteamp@global:k init 0.154  // WhiteAmp, 0 to 1
+  gwhiteamp@global:k init 0.154  // White amplitude, 0 to 1
   gbeta@global:k init 0.152      // Beta, 0 to 1
-  gpinkamp@global:k init 0.676   // PinkAmp, 0 to 1
+  gpinkamp@global:k init 0.676   // Pink amplitude, 0 to 1
 endin
 
 instr 1                          // white noise

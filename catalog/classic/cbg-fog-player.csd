@@ -63,39 +63,39 @@ k2        chnget    SStr2
 
           instr     1
 kRampUp   linseg    0, 0.001, 1
-gkport    init      0.01                      ; port, 0 to 30
+gkport    init      0.01                      ; Voice 2: Portamento, 0 to 30
 gkloop    chnget    "loop"
-gkPlayStop init      0                        ; PlayStop
-gkPhsMode init      2                         ; PhsMode, 1 to 2: Manual | Speed
+gkPlayStop init      0                        ; Voice 2: Play/stop
+gkPhsMode init      2                         ; Voice 2: Ptr mode, 1 to 2: Manual | Speed
 
-gklevel   =         0.7                       ; level, 0 to 3
+gklevel   =         0.7                       ; Control level, 0 to 3
 gklevel   port      gklevel, 0.05
-gkpch     =         1                         ; pch, -2 to 2
+gkpch     =         1                         ; Voice 2: Transpose, -2 to 2
 gkpch     portk     gkpch, kRampUp * 1        ; 0.1
-gkspd     init      1                         ; spd, -2 to 2
-gkfreeze  init      0                         ; freeze
-gkrange   init      1                         ; range, 0.01 to 1
-gkshape   init      1                         ; shape, 1 to 3: phasor | tri. | sine
-gkTransMode init      1                       ; TransMode, 1 to 2: Grain by Grain | Continuous
+gkspd     init      1                         ; Voice 2: Speed, -2 to 2
+gkfreeze  init      0                         ; Voice 2: Freeze
+gkrange   init      1                         ; Voice 2: Range, 0.01 to 1
+gkshape   init      1                         ; Voice 2: Shape, 1 to 3: phasor | tri. | sine
+gkTransMode init      1                       ; Voice 2: Transposition mode, 1 to 2: Grain by Grain | Continuous
 
-gkOctDiv  init      0                         ; OctDiv, 0 to 8
-gkband    init      3                         ; band, 0 to 100
-gkris     init      0.01                      ; ris, 0.001 to 0.2
-gkdec     init      0.01                      ; dec, 0.001 to 0.2
-gkdur     init      0.2                       ; dur, 0.01 to 2
-gkfmd     init      0                         ; fmd, 0 to 1
-gkpmd     init      0.0055                    ; pmd, 0 to 1
-gkDensRnd init      0                         ; DensRnd, 0 to 2
-gkAmpRnd  init      0                         ; AmpRnd, 0 to 1
-gkDensLFODep init      0                      ; DensLFODep, -2 to 2
-gkAmpLFODep init      0                       ; AmpLFODep, -1 to 1
-gkLFORte  init      0.1                       ; LFORte, 0.01 to 8
-gkDualOnOff init      0                       ; DualOnOff
+gkOctDiv  init      0                         ; Voice 2: Octave division, 0 to 8
+gkband    init      3                         ; Grain envelope: Bandwidth, 0 to 100
+gkris     init      0.01                      ; Grain envelope: Rise, 0.001 to 0.2
+gkdec     init      0.01                      ; Grain envelope: Decay, 0.001 to 0.2
+gkdur     init      0.2                       ; Grain envelope: Duration, 0.01 to 2
+gkfmd     init      0                         ; Randomize: Transposition modulation, 0 to 1
+gkpmd     init      0.0055                    ; Randomize: Ptr modulation, 0 to 1
+gkDensRnd init      0                         ; Randomize: Density modulation, 0 to 2
+gkAmpRnd  init      0                         ; Randomize: Amplitude modulation, 0 to 1
+gkDensLFODep init      0                      ; LFO: Density, -2 to 2
+gkAmpLFODep init      0                       ; LFO: Amplitude, -1 to 1
+gkLFORte  init      0.1                       ; LFO: Rate, 0.01 to 8
+gkDualOnOff init      0                       ; Voice 2: On
 gkDensRatio ParallelWidgets "DensRatio", "DensRatioN"
 gkPtrDiff ParallelWidgets "PtrDiff", "PtrDiffN"
 gkTransDiff ParallelWidgets "TransDiff", "TransDiffN"
 gkPtrDiff port      gkPtrDiff, 0.1
-gkDelay   =         0                         ; Delay, 0 to 1
+gkDelay   =         0                         ; Voice 2: Delay, 0 to 1
 gkDelay   port      gkDelay, 0.1
 
           if changed(gkPhsMode)==1 then
@@ -135,13 +135,13 @@ gkphs     limit     kMOUSE_X, 0, 1
 gkdens    limit     ((kMOUSE_Y^3) * 502) - 2, 0, 500
           schedkwhen kStartScrub, 0, 0, 2, 0, -1
           else
-gkphs     =         0                         ; phs, 0 to 1
+gkphs     =         0                         ; Voice 2: Manual, 0 to 1
 gkphs     portk     gkphs, gkport*kRampUp
-gkdens    init      50                        ; dens, 1 to 500
+gkdens    init      50                        ; Voice 2: Density, 1 to 500
           endif
 
 ; Record
-kRecOut   init      0                         ; RecOut
+kRecOut   init      0                         ; Voice 2: REC
           if changed:k(kRecOut)==1 then
           if kRecOut==1 then
           event     "i", 1000, 0, -1
@@ -173,8 +173,8 @@ Sname     FileNameFromPath gSfilepath         ; Call UDO to extract file name fr
           if giReady = 1 then                 ; i.e. if a file has been loaded
 
 ; ENELOPE
-iAttTim   =         0                         ; AttTim, 0 to 5
-iRelTim   =         0.05                      ; RelTim, 0.01 to 5
+iAttTim   =         0                         ; Envelope: Attack, 0 to 5
+iRelTim   =         0.05                      ; Envelope: Release, 0.01 to 5
           if iAttTim>0 then                   ; is amplitude enelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0 ; create an amplitude enelope with an attack, a sustain and a release segment (senses realtime release)
           else
@@ -272,14 +272,14 @@ a2        +=        a2b
 icps      =         cpsmidinn(p4)             ; read in midi note data as cycles per second
 iamp      =         1*p5/127                  ; read in midi elocity (as a value within the range 0 - 1)
 kBend     init      0
-iAttTim   =         0                         ; AttTim, 0 to 5
-iRelTim   =         0.05                      ; RelTim, 0.01 to 5
+iAttTim   =         0                         ; Envelope: Attack, 0 to 5
+iRelTim   =         0.05                      ; Envelope: Release, 0.01 to 5
 iMidiRef  =         60                        ; MidiRef, 0 to 127
 iFrqRatio =         icps/cpsmidinn(iMidiRef)  ; derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
 
           if giReady = 1 then                 ; i.e. if a file has been loaded
-iAttTim   =         0                         ; AttTim, 0 to 5
-iRelTim   =         0.05                      ; RelTim, 0.01 to 5
+iAttTim   =         0                         ; Envelope: Attack, 0 to 5
+iRelTim   =         0.05                      ; Envelope: Release, 0.01 to 5
           if iAttTim>0 then                   ; is amplitude enelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0 ; create an amplitude enelope with an attack, a sustain and a release segment (senses realtime release)
           else

@@ -21,7 +21,7 @@ kfreq     xin
           endop
 
           instr     1
-kbend     =         0.14  ; bend, -1 to 1
+kbend     =         0.14  ; Bend, -1 to 1
 kbend     =         port(kbend, 0.1)
 kfreq     =         cpsmidinn(gk_pitch)
 kuntuned  =         kfreq * (1+kbend)

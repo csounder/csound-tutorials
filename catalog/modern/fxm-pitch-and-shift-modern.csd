@@ -36,18 +36,18 @@ endop
 instr 10                                                 // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gshift@global:k init 300                               // Frequency_Shift, -5000 to 5000
-  ggain@global:k init 2.088                              // Gain_Rescale, 0 to 4
-  lowest:k init 0.406                                    // Lowest_Frequency, 0 to 1
+  gshift@global:k init 300                               // Frequency shift, -5000 to 5000
+  ggain@global:k init 2.088                              // Gain rescale, 0 to 4
+  lowest:k init 0.406                                    // Lowest frequency, 0 to 1
   glowest@global:k = tablei:k(lowest, gExp20000, 1)
 
-  scal:k init 0.538                                      // Frequency_Rescale, 0 to 1
+  scal:k init 0.538                                      // Frequency rescale, 0 to 1
   gscal@global:k = tablei:k(scal, gExp8, 1)
 
-  gOutGain@global:k init 0.452                           // Output_Gain, 0 to 1
-  gkeepform@global:k init 0                              // Keepform, 0 to 2: Do not preserve formants | Impose original amplitudes | Keep original spectral envelope
+  gOutGain@global:k init 0.452                           // Output gain, 0 to 1
+  gkeepform@global:k init 0                              // Mode, 0 to 2: Do not preserve formants | Impose original amplitudes | Keep original spectral envelope
   ginput@global:k init 2                                 // Input, 0 to 2: Live Input | Voice | Drum Loop
-  gFFTattributes@global:k init 0                         // FFTattributes, 0 to 3: 512 256 1024 1 | 1024 256 1024 1 | 2048 128 2048 1 | 4096 128 4096 1
+  gFFTattributes@global:k init 0                         // FFT attributes, 0 to 3: 512 256 1024 1 | 1024 256 1024 1 | 2048 128 2048 1 | 4096 128 4096 1
   endif
 endin
 

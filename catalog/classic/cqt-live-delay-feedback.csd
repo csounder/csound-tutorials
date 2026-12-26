@@ -66,22 +66,22 @@ imaxdel   =         10
 ; ;get live input
 kinchnl   init      1                    ; inchnl, 1 to 1e+12
 aLiveInPre diskin2   "fox.wav", 1, 0, 1  ; the live input
-kingaindb init      0                    ; ingaindb, -40 to 12
+kingaindb init      0                    ; Input gain, -40 to 12
 kLiveInGain =         ampdb(kingaindb)
 aLiveInPost =         aLiveInPre * kLiveInGain
 
 ; ;show live input
 gkTrigDisp metro     10
-gkshowdb  init      1                    ; showdb, 0 to 1: raw amps | dB
-gkdbrange init      0                    ; dbrange, 1 to 1e+12
+gkshowdb  init      1                    ; Range, 0 to 1: raw amps | dB
+gkdbrange init      0                    ; Range in dB, 1 to 1e+12
           ShowLED_a "LiveInPre", aLiveInPre, gkTrigDisp, gkshowdb, gkdbrange
           ShowOver_a "LiveInPreOver", aLiveInPre, gkTrigDisp, 2
           ShowLED_a "LiveInPost", aLiveInPost, gkTrigDisp, gkshowdb, gkdbrange
           ShowOver_a "LiveInPostOver", aLiveInPost, gkTrigDisp, 2
 
 ; ;delay and feedback amount
-kdeltim   init      0                    ; deltim, 0 to 10
-kfbamnt   init      0                    ; fbamnt, 0 to 1
+kdeltim   init      0                    ; Delay and feedback: Time, 0 to 10
+kfbamnt   init      0                    ; Delay and feedback: Feedback amount, 0 to 1
 adeltim   =         kdeltim
 adel      init      0
 adelin    =         aLiveInPost + adel * kfbamnt
@@ -89,7 +89,7 @@ adel      vdelay3   adelin, adeltim*1000, imaxdel*1000
 
 ; ;mix and output
 kmix      init      0                    ; mix, 0 to 1
-koutgaindb init      0                   ; outgaindb, -40 to 12
+koutgaindb init      0                   ; Output gain, -40 to 12
 kgain     =         ampdb(koutgaindb)
 amix      =         adel * kmix + aLiveInPost * (1-kmix)
 aout      =         amix * kgain

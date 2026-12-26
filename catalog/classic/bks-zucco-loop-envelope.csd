@@ -16,7 +16,7 @@ nchnls    =         2
           instr     1
 
 kfreq     =         p4  ; velocitï¿½ loop
-ktrig     =         0   ; attiva loopseg
+ktrig     =         0   ; Attiva loopseg
 itime0    =         0   ; definisce segmenti
 kvalue0   =         0
 itime1    =         1

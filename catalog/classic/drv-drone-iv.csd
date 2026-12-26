@@ -27,24 +27,24 @@ gkaccelerometerx init      0
 gkaccelerometery init      0
 gkaccelerometerz init      0
 
-gkslider1 init      1             ; slider1, 0 to 1
+gkslider1 init      1             ; Slider 1, 0 to 1
 
-gkslider2 init      0.5           ; slider2, 0 to 1
+gkslider2 init      0.5           ; Slider 2, 0 to 1
 
 gkslider3 init      (1-0.5)/(8-0.5) ; slider3, 0 to 1
 
-gkslider4 init      0             ; slider4, 0 to 1
+gkslider4 init      0             ; Slider 4, 0 to 1
 
-gkslider5 init      0             ; slider5, 0 to 1
+gkslider5 init      0             ; Slider 5, 0 to 1
 
 gktrackpadx init      0.5
 gktrackpady init      (0.75-0.5)/(1-0.5)
 
-gkbutt1   init      0             ; butt1
-gkbutt2   init      0             ; butt2
-gkbutt3   init      0             ; butt3
-gkbutt4   init      0             ; butt4
-gkbutt5   init      0             ; butt5
+gkbutt1   init      0             ; Button 1
+gkbutt2   init      0             ; Button 2
+gkbutt3   init      0             ; Button 3
+gkbutt4   init      0             ; Button 4
+gkbutt5   init      0             ; Button 5
 
           connect   "Bower", "outleft", "ReverbLeft", "inleft"
           connect   "Bower", "outright", "ReverbRight", "inright"
@@ -731,32 +731,32 @@ Sfilename sprintf   "Drone-IV-%d.wav", idate
 
           instr     Controls
 
-gkslider1 init      0.582         ; slider1, 0 to 1
-gkslider2 init      0.444         ; slider2, 0 to 1
-gkslider3 init      0.219         ; slider3, 0 to 1
-gkslider4 init      0.171         ; slider4, 0 to 1
-gkslider5 init      0.0657371     ; slider5, 0 to 1
-gkbutt1   init      0             ; butt1
-gkbutt2   init      0             ; butt2
-gkbutt3   init      0             ; butt3
-gkbutt4   init      0             ; butt4
-gkbutt5   init      0             ; butt5
+gkslider1 init      0.582         ; Slider 1 2, 0 to 1
+gkslider2 init      0.444         ; Slider 2 2, 0 to 1
+gkslider3 init      0.219         ; Slider 4 2, 0 to 1
+gkslider4 init      0.171         ; Slider 4 3, 0 to 1
+gkslider5 init      0.0657371     ; Slider 5 2, 0 to 1
+gkbutt1   init      0             ; Button 1
+gkbutt2   init      0             ; Button 2
+gkbutt3   init      0             ; Button 3
+gkbutt4   init      0             ; Button 4
+gkbutt5   init      0             ; Button 5
 gktrackpadx init      0.675       ; trackpad x
 gktrackpady init      0.429       ; trackpad y
-gkaccelerometerx init      0      ; accelerometerX
-gkaccelerometery init      0      ; accelerometerY
-gkaccelerometerz init      0      ; accelerometerZ
+gkaccelerometerx init      0      ; Accelerometer X
+gkaccelerometery init      0      ; Accelerometer Y
+gkaccelerometerz init      0      ; Accelerometer Z
 
-gkslider1 init      0.582         ; slider1, 0 to 1
-gkslider2 init      0.444         ; slider2, 0 to 1
-gkslider3 init      0.219         ; slider3, 0 to 1
-gkslider4 init      0.171         ; slider4, 0 to 1
-gkslider5 init      0.0657371     ; slider5, 0 to 1
-gkbutt1   init      0             ; butt1
-gkbutt2   init      0             ; butt2
-gkbutt3   init      0             ; butt3
-gkbutt4   init      0             ; butt4
-gkbutt5   init      0             ; butt5
+gkslider1 init      0.582         ; Slider 1 2, 0 to 1
+gkslider2 init      0.444         ; Slider 2 2, 0 to 1
+gkslider3 init      0.219         ; Slider 4 2, 0 to 1
+gkslider4 init      0.171         ; Slider 4 3, 0 to 1
+gkslider5 init      0.0657371     ; Slider 5 2, 0 to 1
+gkbutt1   init      0             ; Button 1
+gkbutt2   init      0             ; Button 2
+gkbutt3   init      0             ; Button 3
+gkbutt4   init      0             ; Button 4
+gkbutt5   init      0             ; Button 5
 gktrackpadx init      0.675       ; trackpad x
 gktrackpady init      0.429       ; trackpad y
 gkaccelerometerx chnget    "accelerometerX"

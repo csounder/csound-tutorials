@@ -150,10 +150,10 @@ aR        =         aL
 kMix      init      0.6                 // Mix, 0 to 1
 
 // Use analog input 1 to control DelMax
-kDelMax   init      0.5                 // DelMax, 0 to 1
+kDelMax   init      0.5                 // Delay maximum, 0 to 1
 
 // Use analog input 2 to control FeedMax
-kFeedMax  init      0.5                 // FeedMax, 0 to 1
+kFeedMax  init      0.5                 // Feed maximum, 0 to 1
 
 // Use analog input 3 to control Cut
 kCut      init      0.5                 // Cut, 0 to 1

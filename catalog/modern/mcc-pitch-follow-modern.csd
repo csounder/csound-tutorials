@@ -32,12 +32,12 @@ gdbthresh@global:k init -10    // Threshold of Detection (db), -90 to 20
 gstrt@global:k init 7          // Starting Pitch of Tracker (oct), 4 to 14
 gkq@global:k init 10           // Q of Filters, 0 to 50
 grolloff@global:k init 0.75    // Rolloff, .001 to .99
-gk_@global:k init 4            // Oct Output, 4 to 12
+gk_@global:k init 4            // Octave output, 4 to 12
 // counters       min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gfrqs@global:k init 120        // Octave Divisions, 1 to 120
+gfrqs@global:k init 120        // Octave divisions, 1 to 120
 gconf@global:k init 10         // Conformations, 1 to 100
-gocts@global:k init 6          // Octave Decimations, 1 to 100
-gnptls@global:k init 5         // No. of Harmonics, 1 to 50
+gocts@global:k init 6          // Octave decimations, 1 to 100
+gnptls@global:k init 5         // No of harmonics, 1 to 50
 // set initial values for sliders  value | handle
 
 // instructions and info panel                 width | height | x | y

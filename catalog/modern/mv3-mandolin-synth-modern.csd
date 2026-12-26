@@ -19,11 +19,11 @@ Tab2@global:i = ftgen(2, 0, 8192, 1, "mandpluk.aiff", 0, 0, 0)
 ga1@global:a init 0
 
 instr 1
-  gsemi@global:k init -12   // semi, -12 to 12
-  gsize@global:k init 1.35  // size, 0.2 to 2
-  gdetune@global:k init 1   // detune, 0.8 to 1
-  ggain@global:k init 0.9   // gain, 0.9 to 1
-  gfilt@global:k init 12000 // filter, 100 to 20000
+  gsemi@global:k init -12   // Semitones, -12 to 12
+  gsize@global:k init 1.35  // Size, 0.2 to 2
+  gdetune@global:k init 1   // Detune, 0.8 to 1
+  ggain@global:k init 0.9   // Gain, 0.9 to 1
+  gfilt@global:k init 12000 // Filter, 100 to 20000
   amp:i = 1 * p5 / 127
   note:i = p4
   freq:k = cpsmidinn(note + int(gsemi))
@@ -38,8 +38,8 @@ endin
 
 instr 10                    // reverb
   trig:k init 0             // onoff
-  level:k init 0.8          // level, 0 to 1
-  size:k init 0.7           // revsize, 0.1 to 0.99
+  level:k init 0.8          // Reverb level, 0 to 1
+  size:k init 0.7           // Reverb size, 0.1 to 0.99
   if trig=1 then
 
   al:a, ar:a reverbsc ga1, ga1, size, 12000, sr, 0

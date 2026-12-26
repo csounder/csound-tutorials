@@ -18,13 +18,13 @@ nchnls    =         2
 ; SWITCHES                                    ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
 gkOnOff   init      1                              ; On/Off
 gkMetroOnOff init      1                           ; Metronome
-gkNoOLap  init      0                              ; No Overlaps
+gkNoOLap  init      0                              ; No overlaps
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gktempo   init      120                            ; Tempo, 1 to 800
-gkNoteFn  init      4                              ; Note Row, 1 to 5
+gkNoteFn  init      4                              ; Note row, 1 to 5
 gkRhyFn   init      11                             ; Rhythm, 1 to 13
-gkDurFn   init      11                             ; Duration Row, 1 to 13
+gkDurFn   init      11                             ; Duration row, 1 to 13
 
 ; VALUE_DISPLAY_BOXES    WIDTH | HEIGHT | X | Y
 

@@ -23,7 +23,7 @@ gkOnOff   init      1                           ; On/Off
 
 ; SLIDERS       MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X  | Y
 gkblurtime init      .2                         ; Blur Time (seconds), 0 to 4
-gkOutGain init      0.7                         ; Output Gain, 0 to 1
+gkOutGain init      0.7                         ; Output gain, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; FLBUTBANK  TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE

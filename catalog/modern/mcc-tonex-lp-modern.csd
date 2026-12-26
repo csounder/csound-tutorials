@@ -25,8 +25,8 @@ gnumlayer@global:k init 4                           // Number of Layers, 1 to 50
 gskip@global:k init 0                               // Initialisation 0-On 1-Off, 0 to 1
 
 // sliders                   min | max | exp | type | disp | width | height | x  | y
-gfco@global:k init 700                              // Filter Cutoff (Hz.), 20 to 20000
-ggain@global:k init 1                               // Output Amplitude Scaling, 0 to 2
+gfco@global:k init 700                              // Filter cutoff hz., 20 to 20000
+ggain@global:k init 1                               // Output amplitude scaling, 0 to 2
 
 // set initial values of fltk valuators
 // value | handle

@@ -13,19 +13,19 @@ nchnls    =         2
 
 gisine    ftgen     0, 0, 4096, 10, 1          ; sine wave
 gaRvbSendL, gaRvbSendR init      0             ; initialise reverb stereo send global audio signal
-gkactive  init      0                          ; number of active notes
+gkactive  init      0                          ; Number of active notes
 
           instr     1
 kx        rspline   .1, .9, .1, .3
 ky        lfo       .55, .35, 1                ; the mouse of the original moved up and down here
 ky        =         ky+.5
-knotes    init      5                          ; notes, 1 to 50
-gkoffset  init      48                         ; offset, 24 to 72
-gkspacing init      1                          ; spacing, 0.25 to 6
-gkshift   init      12                         ; shift, -24 to 24
-gkPolyLimit init      3                        ; PolyLimit, 1 to 24
-gklev     init      0.3                        ; lev, 0 to 1
-kIncludeEdges init      0                      ; IncludeEdges
+knotes    init      5                          ; Notes, 1 to 50
+gkoffset  init      48                         ; Offset, 24 to 72
+gkspacing init      1                          ; Spacing, 0.25 to 6
+gkshift   init      12                         ; Shift, -24 to 24
+gkPolyLimit init      3                        ; Polyphony, 1 to 24
+gklev     init      0.3                        ; Level, 0 to 1
+kIncludeEdges init      0                      ; Include edges
 ktrig1    =         0                          ; ktrig1 and ktrig2 can be added to ktrig to include triggerings at the boundaries
 ktrig2    =         0
 kOldy     init      0
@@ -35,12 +35,12 @@ kVertDir  init      0                          ; set initial (arbitrary) state f
           if kVertDir==0 then                  ; if vertical direction is bottom to top...
 ktrig1    trigger   ky, kOldy, 1               ; if current y position is less than previous y position - i.e. top edge barrier has been bounced against - generate a trigger
           if ktrig1==1 then                    ; if bounce against top edge has been detected...
-kVertDir  =         1                          ; change direction
+kVertDir  =         1                          ; Change direction
           endif
           elseif kVertDir==1 then              ; if vertical direction is top to bottom...
 ktrig2    trigger   ky, kOldy, 0               ; if current y position is greater than previous y position - i.e. bottom edge barrier has been bounced against - generate a trigger
           if ktrig2==1 then                    ; if bounce against bottom edge has been detected...
-kVertDir  =         0                          ; change direction
+kVertDir  =         0                          ; Change direction 2
           endif
           endif
 kOldy     =         ky                         ; previous y position equals current y position (for the next k pass)

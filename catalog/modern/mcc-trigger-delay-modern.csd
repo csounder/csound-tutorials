@@ -14,17 +14,17 @@ nchnls = 2
 // Author: Iain McCurdy (2012)
 
 instr 1
-  threshold:k init 0.1               // threshold, 0 to 1
-  dly1:k init 0.001                  // dly1, 0.0001 to 2
-  dly2:k init 0.1                    // dly2, 0.0001 to 2
-  fback1:k init 0.5                  // fback1, 0 to 1.2
-  fback2:k init 0.9                  // fback2, 0 to 1.2
-  width:k init 1                     // width, 0 to 1
-  mix:k init 0.5                     // mix, 0 to 1
-  level:k init 1                     // level, 0 to 1
-  porttime:k init 0                  // porttime, 0 to 5
-  kcf:k = 5000                       // cf, 50 to 10000
-  kbw:k = 4000                       // bw, 600 to 22050
+  threshold:k init 0.1               // Threshold, 0 to 1
+  dly1:k init 0.001                  // Delay 1, 0.0001 to 2
+  dly2:k init 0.1                    // Delay 2, 0.0001 to 2
+  fback1:k init 0.5                  // Feedback 1, 0 to 1.2
+  fback2:k init 0.9                  // Feedback 2, 0 to 1.2
+  width:k init 1                     // Width, 0 to 1
+  mix:k init 0.5                     // Mix, 0 to 1
+  level:k init 1                     // Level, 0 to 1
+  porttime:k init 0                  // Portamento, 0 to 5
+  kcf:k = 5000                       // Cutoff, 50 to 10000
+  kbw:k = 4000                       // Bandwidth, 600 to 22050
   inL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   inR:a = inL
 

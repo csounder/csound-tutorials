@@ -25,8 +25,8 @@ gknumlayer init      4                                     ; Number of Layers, 1
 gkskip    init      0                                      ; Initialisation 0-On 1-Off, 0 to 1
 
 ; SLIDERS                   MIN | MAX | EXP | TYPE | DISP | WIDTH | HEIGHT | X  | Y
-gkfco     init      700                                    ; Filter Cutoff (Hz.), 20 to 20000
-gkgain    init      1                                      ; Output Amplitude Scaling, 0 to 2
+gkfco     init      700                                    ; Filter cutoff hz., 20 to 20000
+gkgain    init      1                                      ; Output amplitude scaling, 0 to 2
 
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE

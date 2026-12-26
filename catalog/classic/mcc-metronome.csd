@@ -20,13 +20,13 @@ gasend    init      0                    ; global variable used to send audio to
 gibar     ftgen     0, 0, 64, -2, 1      ; bar structure basically a '1' followed by 63 zeroes, '1' indicating the first neat of a bar and zero indicating any other beat
 
           instr     1
-kOnOff    init      1                    ; OnOff
-kdur      init      0.012                ; dur, 0.003 to 0.1
-ksubdiv   init      3                    ; subdiv, 1 to 16
-ktone1    init      2.5                  ; tone1, 0 to 4
-ktone2    init      1.56                 ; tone2, 0 to 4
-klevel1   init      0.4                  ; level1, 0 to 1
-klevel2   init      0.1                  ; level2, 0 to 1
+kOnOff    init      1                    ; Start/stop
+kdur      init      0.012                ; Duration, 0.003 to 0.1
+ksubdiv   init      3                    ; Subdivision, 1 to 16
+ktone1    init      2.5                  ; Tone 1, 0 to 4
+ktone2    init      1.56                 ; Tone 2, 0 to 4
+klevel1   init      0.4                  ; Level 1, 0 to 1
+klevel2   init      0.1                  ; Level 2, 0 to 1
 kstrt     tablei    ktone1, gistrt
 kend      tablei    ktone1, giend
 kstrt2    tablei    ktone2, gistrt
@@ -42,7 +42,7 @@ RESTART:
 kbeat     init      0                    ; initialise beat position (0 = first beat of the bar)
 
           if kOnOff==1 then
-gktempo   init      90                   ; tempo, 10 to 1000
+gktempo   init      90                   ; Author, iain mc curdy 2013, 10 to 1000
 kmetro    metro     gktempo/60           ; bar metronome
 
           if kmetro=1 then               ; if a beat is occuring...
@@ -58,7 +58,7 @@ kbeat     wrap      kbeat+1, 0, ksubdiv  ; increment beat position but wrap arou
           endin
 
           instr     2                    ; produce metronome sound (this instrument will be called repeatedly)
-iwidth    =         0                    ; width, 0 to 2
+iwidth    =         0                    ; Width, 0 to 2
 acps      transeg   p4, p3, -7, p5       ; pitch of oscillator (a quickly decaying exponential curve) start='tone 1', end='tone 2'
 aenv      transeg   1, p3, -7, 0         ; amplitude of oscillator (a quickly decaying exponential curve)
 asig      oscili    p6, acps, gisine     ; audio oscillator

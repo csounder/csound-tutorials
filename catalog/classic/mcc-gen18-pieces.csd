@@ -20,21 +20,21 @@ gkOnOff   init      1                   ; On/Off
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN |  MAX | EXP | TYPE |  DISP    | WIDTH | HEIGHT | X   | Y
-gkfrq     init      300                 ; Base Frequency, 1 to 5000
-gkampa    init      1                   ; Amplitude A, 0 to 1
-gkampb    init      1                   ; Amplitude B, 0 to 1
+gkfrq     init      300                 ; Base frequency, 1 to 5000
+gkampa    init      1                   ; Set A: Amplitude, 0 to 1
+gkampb    init      1                   ; Set B: Amplitude, 0 to 1
 ; COUNTERS            MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkstarta  init      0                   ; Start A, 0 to 4095
-gkfinisha init      2047                ; Finish A, 0 to 4095
-gkstartb  init      2048                ; Start B, 0 to 4095
-gkfinishb init      4095                ; Finish B, 0 to 4095
+gkstarta  init      0                   ; Set A: Start, 0 to 4095
+gkfinisha init      2047                ; Set A: Finish, 0 to 4095
+gkstartb  init      2048                ; Set B: Start, 0 to 4095
+gkfinishb init      4095                ; Set B: Finish, 0 to 4095
 ; VALUE INPUT BOXES      MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkpn1     init      1                   ; Part. Nr. 1, 0 to 200
-gkstr1    init      1                   ; Strength 1, 0 to 1
-gkphs1    init      0                   ; Phase 1, 0 to 360
-gkpn2     init      3                   ; Part. Nr. 2, 0 to 200
-gkstr2    init      1                   ; Strength 2, 0 to 1
-gkphs2    init      0                   ; Phase 2, 0 to 360
+gkpn1     init      1                   ; Set 1: Partial nr, 0 to 200
+gkstr1    init      1                   ; Set 1: Strength, 0 to 1
+gkphs1    init      0                   ; Set 1: Phase, 0 to 360
+gkpn2     init      3                   ; Set 2: Partial nr, 0 to 200
+gkstr2    init      1                   ; Set 2: Strength, 0 to 1
+gkphs2    init      0                   ; Set 2: Phase, 0 to 360
 ; TEXT BOXES      TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; SET INITIAL VALUES OF FLTK VALUATORS  VALUE | HANDLE

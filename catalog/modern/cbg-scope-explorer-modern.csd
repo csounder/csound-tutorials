@@ -33,72 +33,72 @@ gHanning@global:i = ftgen(0, 0, 4096, 20, 2, 1)
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
 
-  gsrc@global:k init 1           // source, 1 to 22: Sine | VCO | Buzz | FM/PM/RM/AM | Hsboscil | PD Half X | PD Half Y | FOF | Bit Depth | S.R. Rate | pdclip | powershape | clip | hilbert | distort1 | grain | polynomial | chebyshevpoly | alpass/comb | squinewave | dust | gausstrig
+  gsrc@global:k init 1           // Source, 1 to 22: Sine | VCO | Buzz | FM/PM/RM/AM | Hsboscil | PD Half X | PD Half Y | FOF | Bit Depth | S.R. Rate | pdclip | powershape | clip | hilbert | distort1 | grain | polynomial | chebyshevpoly | alpass/comb | squinewave | dust | gausstrig
 
-  gwave@global:k init 1          // wave, 1 to 7: Sawtooth | Square/PWM | Saw./Tri./Ramp | Pulse [un-norm] | Integ.Saw | Square | Triangle
-  gkpw@global:k = 0.5            // pw, 0.01 to 0.99
+  gwave@global:k init 1          // VCO: Waveform, 1 to 7: Sawtooth | Square/PWM | Saw./Tri./Ramp | Pulse [un-norm] | Integ.Saw | Square | Triangle
+  gkpw@global:k = 0.5            // VCO: Pulse width, 0.01 to 0.99
 
-  gklp@global:k init 1           // lp, 1 to 20
-  gknp@global:k init 10          // np, 1 to 80
-  gpow@global:k = 0.5            // pow, 0 to 2
-  glev@global:k init 0.1         // level, 0 to 1
+  gklp@global:k init 1           // Buzz: Lowest, 1 to 20
+  gknp@global:k init 10          // Buzz: Number, 1 to 80
+  gpow@global:k = 0.5            // Buzz: Power, 0 to 2
+  glev@global:k init 0.1         // Level, 0 to 1
 
-  gFMratio@global:k = 1          // FMratio, 0 to 8
-  gFMindex@global:k = 1          // FMindex, 0 to 100
-  gFMAdd@global:k init 0         // FMAdd, -5 to 5
-  gFMselect@global:k init 1      // FMselect
-  gPMselect@global:k init 0      // PMselect
-  gRMselect@global:k init 0      // RMselect
-  gAMselect@global:k init 0      // AMselect
+  gFMratio@global:k = 1          // Fm/pm/rm/am: Ratio, 0 to 8
+  gFMindex@global:k = 1          // Fm/pm/rm/am: Index, 0 to 100
+  gFMAdd@global:k init 0         // Fm/pm/rm/am: Add, -5 to 5
+  gFMselect@global:k init 1      // Fm/pm/rm/am: FM
+  gPMselect@global:k init 0      // Fm/pm/rm/am: PM
+  gRMselect@global:k init 0      // Fm/pm/rm/am: Ring modulation
+  gAMselect@global:k init 0      // Fm/pm/rm/am: AM
 
-  gbrite@global:k init 0         // brite, -4 to 4
-  goctcnt@global:k init 3        // octcnt, 2 to 10
+  gbrite@global:k init 0         // Octave oscillator: Brightness, -4 to 4
+  goctcnt@global:k init 3        // Octave oscillator: Width, 2 to 10
 
-  gPDHalfIP@global:k init 1      // PDHalfIP, 1 to 5: Cosine | Saw | Triangle | Square | User
+  gPDHalfIP@global:k init 1      // PD half X: Half IP, 1 to 5: Cosine | Saw | Triangle | Square | User
 
-  gPDHalfyIP@global:k init 1     // PDHalfyIP, 1 to 5: Sine | Saw | Triangle | Square | User
+  gPDHalfyIP@global:k init 1     // PD half Y: Halfy IP, 1 to 5: Sine | Saw | Triangle | Square | User
 
-  gformant@global:k = 800        // formant, 50 to 10000
+  gformant@global:k = 800        // FOF: Formant, 50 to 10000
   gformant = portk(gformant, porttime)
-  gbandwidth@global:k = 50       // bandwidth, 1 to 1000
+  gbandwidth@global:k = 50       // FOF: Bandwidth, 1 to 1000
   gbandwidth = portk(gbandwidth, porttime)
-  goctdiv@global:k = 0           // octdiv, 0 to 8
+  goctdiv@global:k = 0           // FOF: Octave division, 0 to 8
   goctdiv = portk(goctdiv, porttime)
-  gFRatio@global:k = 8           // FRatio, 1 to 32
+  gFRatio@global:k = 8           // FOF: Frequency ratio, 1 to 32
   gFRatio = portk(gFRatio, porttime)
-  gFormOn@global:k init 1        // FormOn
-  gFOFGain@global:k = 1          // FOFGain, 0.001 to 1
+  gFormOn@global:k init 1        // FOF: Form on
+  gFOFGain@global:k = 1          // FOF: Gain, 0.001 to 1
   gFOFGain = portk(gFOFGain, porttime)
 
-  gbits@global:k = 16            // bits, 0 to 16
+  gbits@global:k = 16            // Bit depth bits, 0 to 16
   gbits = portk(gbits, porttime)
 
-  gsr_hold@global:k = 1          // sr_hold, 1 to 10000
+  gsr_hold@global:k = 1          // Sample rate hold, 1 to 10000
   gsr_hold = portk(gsr_hold, porttime)
 
-  gPdclipIP@global:k init 1      // PdclipIP, 1 to 2: Sine | Phasor
-  gPdclipWidth@global:k = 0      // PdclipWidth, 0 to 1
+  gPdclipIP@global:k init 1      // PD clip: Pdclip IP, 1 to 2: Sine | Phasor
+  gPdclipWidth@global:k = 0      // PD clip: Width, 0 to 1
   gPdclipWidth = portk(gPdclipWidth, porttime)
-  gPdclipCenter@global:k = 0     // PdclipCenter, -1 to 1
+  gPdclipCenter@global:k = 0     // PD clip: Center, -1 to 1
   gPdclipCenter = portk(gPdclipCenter, porttime)
-  gPdclipBipolar@global:k init 2 // PdclipBipolar, 1 to 2: Unipolar | Bipolar
-  gPdscale@global:k init 1       // Pdscale, 0 to 1
+  gPdclipBipolar@global:k init 2 // PD clip: Pdclip bipolar, 1 to 2: Unipolar | Bipolar
+  gPdscale@global:k init 1       // PD clip: Scale, 0 to 1
 
-  gPShapeAmt@global:k = 1.00     // PShapeAmt, 0.1 to 999
+  gPShapeAmt@global:k = 1.00     // Powershape amount, 0.1 to 999
   gPShapeAmt = portk(gPShapeAmt, porttime)
 
-  gClipLimit@global:k init 1     // ClipLimit, 0.001 to 2
-  gClipMethod@global:k init 1    // ClipMethod, 1 to 3: B.D.J. | Sine | Tanh
-  gClipArg@global:k init 0.5     // ClipArg, 0 to 1
-  gClipGain@global:k = 1         // ClipGain, 0.5 to 100
+  gClipLimit@global:k init 1     // Clip: Limit, 0.001 to 2
+  gClipMethod@global:k init 1    // Clip: Method, 1 to 3: B.D.J. | Sine | Tanh
+  gClipArg@global:k init 0.5     // Clip: Arg, 0 to 1
+  gClipGain@global:k = 1         // Clip: Pre-gain, 0.5 to 100
   gClipGain = portk(gClipGain, porttime)
-  gClipNorm@global:k init 0      // ClipNorm
+  gClipNorm@global:k init 0      // Clip: Normalize
 
-  gSWClip@global:k init 0        // SWClip, 0 to 1
-  gSWSkew@global:k init 0        // SWSkew, -1 to 1
-  gSWSweep@global:k init 20      // SWSweep, 4 to 500
-  gSWHardSync@global:k init 0    // SWHardSync
-  gSWSyncRatio@global:k init 1   // SWSyncRatio, 0.01 to 8
+  gSWClip@global:k init 0        // Squinewave: Clip, 0 to 1
+  gSWSkew@global:k init 0        // Squinewave: Skew, -1 to 1
+  gSWSweep@global:k init 20      // Squinewave: Sweep, 4 to 500
+  gSWHardSync@global:k init 0    // Hard sync on
+  gSWSyncRatio@global:k init 1   // Sync ratio on, 0.01 to 8
 
   if changed(gsrc) == 1 then
 
@@ -120,7 +120,7 @@ instr 2
   elseif i(gsrc) == 2 then
   gkpw = portk(gkpw, porttime)
   wave:i = (i(gwave) - 1) * 2
-  VCOharms:k init 0.5            // VCOharms, 0.01 to 0.5
+  VCOharms:k init 0.5            // VCO: Number of harmonics, 0.01 to 0.5
   if changed(VCOharms) == 1 then
   reinit RESTART_VCO
   endif
@@ -164,9 +164,9 @@ UPDATE:
 
   // pdhalf(x)
   elseif i(gsrc) == 6 then
-  PD_amount:k = 0                // PD_amount, -1 to 1
+  PD_amount:k = 0                // PD half X: P distort, -1 to 1
   PD_amount = portk(PD_amount, porttime)
-  polarX:i = 1                   // polarX, 1 to 2: Unipolar | Bipolar
+  polarX:i = 1                   // PD half X: Polar X, 1 to 2: Unipolar | Bipolar
   phsr:a = phasor:a(cps)
   phsr = pdhalf(phsr, PD_amount, polarX - 1)
   maxh:i = sr / (2 * 440.0 * exp(log(2.0) * (num - 69) / 12)) // author: Istvan Varga
@@ -198,9 +198,9 @@ PDHALF_INIT:
 
   // pdhalfy
   elseif i(gsrc) == 7 then
-  PD_amount = 0                  // PD_amountY, -1 to 1
+  PD_amount = 0                  // PD half Y: P distort, -1 to 1
   PD_amount = portk(PD_amount, porttime)
-  polarY:i = 1                   // polarY, 1 to 2: Unipolar | Bipolar
+  polarY:i = 1                   // PD half Y: Polar Y, 1 to 2: Unipolar | Bipolar
   phsr = phasor:a(cps)
   phsr = pdhalfy(phsr, PD_amount, polarY - 1)
   maxh = sr / (2 * 440.0 * exp(log(2.0) * (num - 69) / 12)) // author: Istvan Varga
@@ -284,8 +284,8 @@ CLIP_INIT:                       // label
 
   // hilbert
   elseif i(gsrc) == 14 then
-  hilbert_sine:k init 0          // hilbert_sine
-  hilbert_cosine:k init 0        // hilbert_cosine
+  hilbert_sine:k init 0          // Hilbert: Sine output
+  hilbert_cosine:k init 0        // Hilbert: Cosine output
   sig = poscil:a(1, cps)
   CosOut:a, SineOut:a hilbert sig
 
@@ -298,22 +298,22 @@ CLIP_INIT:                       // label
   // DISTORT1
   elseif i(gsrc) == 15 then
   sig = poscil:a(1, cps)
-  pregain:k init 1               // pregain, 0.1 to 100
-  postgain:k init 1              // postgain, 0.0001 to 3
-  shape1:k init 0                // shape1, -2 to 2
-  shape2:k init 0                // shape2, -2 to 2
+  pregain:k init 1               // Distort 1: Pre-gain, 0.1 to 100
+  postgain:k init 1              // Distort 1: Post-gain, 0.0001 to 3
+  shape1:k init 0                // Distort 1: Shape 1, -2 to 2
+  shape2:k init 0                // Distort 1: Shape 2, -2 to 2
   imode:i = 1
   sig = distort1(sig, pregain, postgain, shape1, shape2, imode)
 
   // grain
   elseif i(gsrc) == 16 then
-  Amp:k init 0.3                 // GAmp, 0 to 1
-  kPitch:k = 1                   // GPitch, 0.1 to 500
+  Amp:k init 0.3                 // Synchronous granular synthesis: Amplitude, 0 to 1
+  kPitch:k = 1                   // Synchronous granular synthesis: Pitch ratio, 0.1 to 500
   kPitch *= cps
   Dens:k init cps
   AmpOff:k = 0
-  PitchOff:k init 0              // GPitchRnd, 0 to 1000
-  GDur:k init 0.01               // GDur, 0.001 to 0.5
+  PitchOff:k init 0              // Synchronous granular synthesis: Pitch random, 0 to 1000
+  GDur:k init 0.01               // Synchronous granular synthesis: Duration, 0.001 to 0.5
   GFn:i = gsine
   WFn:i = gHanning
   MGDur:i = 1
@@ -322,18 +322,18 @@ CLIP_INIT:                       // label
 
   // polynomial
   elseif i(gsrc) == 17 then
-  kC0:k init 0                   // PolyC0, -1 to 1
-  kC1:k init 1                   // PolyC1, -1 to 1
-  kC2:k init 0                   // PolyC2, -1 to 1
-  kC3:k init 0                   // PolyC3, -1 to 1
-  kC4:k init 0                   // PolyC4, -1 to 1
-  kC5:k init 0                   // PolyC5, -1 to 1
-  kC6:k init 0                   // PolyC6, -1 to 1
-  kC7:k init 0                   // PolyC7, -1 to 1
-  kC8:k init 0                   // PolyC8, -1 to 1
-  kC9:k init 0                   // PolyC9, -1 to 1
-  C10:k init 0                   // PolyC10, -1 to 1
-  kScale:k init 1                // PolyScale, 0 to 1
+  kC0:k init 0                   // Polynomial: C 0, -1 to 1
+  kC1:k init 1                   // Polynomial: C 1, -1 to 1
+  kC2:k init 0                   // Polynomial: C 2, -1 to 1
+  kC3:k init 0                   // Polynomial: C 3, -1 to 1
+  kC4:k init 0                   // Polynomial: C 4, -1 to 1
+  kC5:k init 0                   // Polynomial: C 5, -1 to 1
+  kC6:k init 0                   // Polynomial: C 6, -1 to 1
+  kC7:k init 0                   // Polynomial: C 7, -1 to 1
+  kC8:k init 0                   // Polynomial: C 8, -1 to 1
+  kC9:k init 0                   // Polynomial: C 9, -1 to 1
+  C10:k init 0                   // Polynomial: C 10, -1 to 1
+  kScale:k init 1                // Polynomial: Scale, 0 to 1
   sig = poscil:a(1, cps)
   sig = polynomial(sig, kC0, kC1, kC2, kC3, kC4, kC5, kC6, kC7, kC8, kC9, C10)
   sig *= kScale
@@ -347,9 +347,9 @@ CLIP_INIT:                       // label
 
   // alpass/comb
   elseif i(gsrc) == 19 then
-  AlCmRTime:k init 0.3           // AlCmRTime, 0.001 to 1
-  AlCmLTime:k init 0.0236        // AlCmLTime, 0.001 to 0.1
-  AlpassComb:k init 1            // AlpassComb, 1 to 2: Alpass | Comb
+  AlCmRTime:k init 0.3           // Allpass and comb: Reverb time, 0.001 to 1
+  AlCmLTime:k init 0.0236        // Allpass and comb: Loop time, 0.001 to 0.1
+  AlpassComb:k init 1            // Allpass and comb: Alpass comb, 1 to 2: Alpass | Comb
   sig = poscil:a(1, cps)
   if AlpassComb == 1 then
   sig2:a = valpass(sig, 0.3, 0.0236, 0.1)
@@ -370,8 +370,8 @@ CLIP_INIT:                       // label
 
   // dust
   elseif i(gsrc) == 21 then
-  DType:k init 1                 // DType, 1 to 2: dust | dust2
-  DDensity:k init 10             // DDensity, 1 to 20000
+  DType:k init 1                 // Dust: D type, 1 to 2: dust | dust2
+  DDensity:k init 10             // Dust: Density, 1 to 20000
   if DType == 1 then
   sig = dust:a(1, DDensity)
   else
@@ -380,7 +380,7 @@ CLIP_INIT:                       // label
 
   // gausstrig
   elseif i(gsrc) == 22 then
-  GDeviation:k init 0            // GDeviation, 0 to 100
+  GDeviation:k init 0            // Gausstrig deviation, 0 to 100
   sig = gausstrig:a(1, cps, GDeviation)
   endif
 
@@ -390,8 +390,8 @@ CLIP_INIT:                       // label
   ptr = phasor:a(cps)
   // endif
 
-  phase:k init 0                 // phase, 0 to 1
-  kgain:k init 1                 // gain, 0 to 1
+  phase:k init 0                 // Phase, 0 to 1
+  kgain:k init 1                 // Gain, 0 to 1
   tablew sig * kgain, ptr + phase, gview, 1, 0, 1
 
   if metro(cps / 5) == 1 then
@@ -429,15 +429,15 @@ instr 1000                       // launches plant popups
 
   sig:a = chnget:a("send")
   chnclear "send"
-  period:k init 0.01             // period, 0.01 to 0.5
+  period:k init 0.01             // FFT: Period, 0.01 to 0.5
 
-  kwsize:k init 5                // wsize, 1 to 8: 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | 32768
+  kwsize:k init 5                // FFT: Window size, 1 to 8: 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | 32768
 
-  maxbin:k init 2                // maxbin, 1 to 6: Win/2 | Win/4 | Win/8 | Win/16 | Win/32 | Win/64
+  maxbin:k init 2                // FFT: Maximum bin, 1 to 6: Win/2 | Win/4 | Win/8 | Win/16 | Win/32 | Win/64
 
-  minbin:k init 0                // minbin, 0 to 511
-  FFTThreshold:k init 0          // FFTThreshold
-  FFTGain:k init 10              // FFTGain, 1 to 100
+  minbin:k init 0                // FFT: Minimum bin, 0 to 511
+  FFTThreshold:k init 0          // FFT: Threshold
+  FFTGain:k init 10              // FFT: Gain, 1 to 100
   if changed(period, kwsize, maxbin, minbin) == 1 then
   reinit RESTART_DISPLAY
   endif
@@ -450,7 +450,7 @@ RESTART_DISPLAY:
   rireturn
 
   // allows users to toggle the type of display
-  displayType:k init 1           // displayType, 1 to 2: Spectrogram | Spectroscope
+  displayType:k init 1           // FFT: View format, 1 to 2: Spectrogram | Spectroscope
   if changed:k(displayType) == 1 then
   if displayType == 1 then
   chnset "displayType(\"spectrogram\")", "fft"

@@ -15,13 +15,13 @@ nchnls    =         2
 
           instr     1
 kAz       init      0                                      ; Az
-kElev     init      0                                      ; Elev
-ktype     init      2                                      ; type, 1 to 2: hrtfmove | hrtfmove2
-kL_R_In   init      0                                      ; L_R_In, 0 to 1
-koverlap  init      3                                      ; overlap, 1 to 7: 1 | 2 | 4 | 8 | 16 | 32 | 64
-kradius   init      9                                      ; radius, 1 to 30
+kElev     init      0                                      ; Elevation
+ktype     init      2                                      ; Type, 1 to 2: hrtfmove | hrtfmove2
+kL_R_In   init      0                                      ; L R in, 0 to 1
+koverlap  init      3                                      ; Overlap, 1 to 7: 1 | 2 | 4 | 8 | 16 | 32 | 64
+kradius   init      9                                      ; Radius, 1 to 30
 
-kTestSound init      1                                     ; TestSound
+kTestSound init      1                                     ; Test sound
           if kTestSound=1 then                             ; generate a test sound...
 aL        pinkish   0.3                                    ; generate some pink noise
 koct      rspline   8, 12, 0.3, 1                          ; randomly moving pitch (oct format)

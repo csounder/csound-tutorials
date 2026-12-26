@@ -46,13 +46,13 @@ iCPS      =         cpsmidinn(p4)                               ; read in MIDI n
 iVel      =         1*(p5/127)                                  ; read in MIDI velocity
 
 ; Mallet
-iMalletMix =         2                                          ; MMix, 0 to 4
+iMalletMix =         2                                          ; Mallet: Prominence, 0 to 4
 iVel      =         iVel * 0.8 + 0.2                            ; map velocity range
 iMSize    =         2 ^ ( (0.5 * 2) - 1)                        ; read in mallet size widget and remap the value
 kEnv      expon     1, 0.01 * iMSize, 0.001                     ; a quickly decaying amplitude envelope for the impulse sound
 aImp      rand      kEnv * iVel ^ 2 * 0.3 * ampdbfs(rnd:i(3))   ; generate some noise
 aImp      buthp     aImp, iCPS * 0.5                            ; remove some low frequencies
-iMHardness =         0.75                                       ; MHardness, 0 to 1
+iMHardness =         0.75                                       ; Mallet: Hardness, 0 to 1
 iCF       =         (iMHardness*5) + 7.5 + rnd:i(0.5)           ; lowpass filter cutoff frequency for mallet sound, controls nature of mallet/beater
 aImp      butlp     aImp * ampdbfs((1-iMHardness)*16), cpsoct(iCF) * iVel ^ 3 ; remove high frequencies according to the note velocity
 
@@ -61,8 +61,8 @@ kRMS      init      0
           if trigger:k(release:k(),0.5,0)==1 then
 kRelRMS   =         kRMS
           endif
-iPTime    =         0.1                                         ; PTime, 0.01 to 0.2
-iPMix     =         1                                           ; PMix, 0 to 4
+iPTime    =         0.1                                         ; Pedal: Time, 0.01 to 0.2
+iPMix     =         1                                           ; Pedal: Noise, 0 to 4
 aRelIndx  linsegr   0, iPTime, 1
 aRelEnv   tablei    aRelIndx, giEnv, 1, 0, 0
 aRel      rand      aRelEnv
@@ -71,10 +71,10 @@ aRel      buthp     aRel, 80
 aRel      *=        kRelRMS * iPMix
 
 ; Bars
-iBSus     =         0                                           ; BSus, -2 to 2
+iBSus     =         0                                           ; Bars: Sustain, -2 to 2
 iBSus     =         2^iBSus
-iBRel     =         0.01                                        ; BRel, 0.005 to 0.05
-kBLev     init      1                                           ; BLev, 0 to 2
+iBRel     =         0.01                                        ; Bars: Release, 0.005 to 0.05
+kBLev     init      1                                           ; Bars: Level, 0 to 2
 kSus      linsegr   1, 0.1, iBRel                               ; damping upon note release
           xtratim   (174.614*iBRel*iBSus)/(iCPS*0.01) + 0.1     ; extend duration to allow note releases to complete
 ; call mode partials... (a recursive UDO)
@@ -103,9 +103,9 @@ aR        chnget    "SendR"
           chnclear  "SendR"
 
 ; modulation controller (mod wheel)
-kVibrato  =         0                                           ; Vibrato, 0 to 1
-kVDepth   init      0.5                                         ; VDepth, 0.2 to 1
-kVRate    init      4.2                                         ; VRate, 0.5 to 11
+kVibrato  =         0                                           ; Vibrato: Vibrato, 0 to 1
+kVDepth   init      0.5                                         ; Vibrato: Depth, 0.2 to 1
+kVRate    init      4.2                                         ; Vibrato: Rate, 0.5 to 11
 
 kMod      init      0                                           ; controller 1, 0 to 1
           if changed:k(kMod)==1 then
@@ -134,9 +134,9 @@ aTapR     deltapi   aDop
           outs      aTapL*2.4, aTapR*2.4
 
 ; reverb
-kRDist    init      0.6                                         ; RDist, 0 to 1
-kRSize    init      0.4                                         ; RSize, 0.3 to 0.7
-kRColour  init      3000                                        ; RColour, 500 to 8000
+kRDist    init      0.6                                         ; Room: Distance, 0 to 1
+kRSize    init      0.4                                         ; Room: Size, 0.3 to 0.7
+kRColour  init      3000                                        ; Room: Colour, 500 to 8000
 
 aL, aR    reverbsc  aTapL * kRDist, aTapR * kRDist, kRSize, kRColour ; stereo reverb
           outs      aL*2.4, aR*2.4

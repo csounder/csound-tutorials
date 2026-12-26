@@ -15,7 +15,7 @@ gSine@global:i = ftgen(0, 0, 16384, 10, 1)
 
 instr 1
 
-  trig:k init 1                    // calculate centroid
+  trig:k init 1                    // Calculate centroid
   a1:a = oscil3:a(0.5, p4, gSine)  // of the sine wave
   k1:k = centroid:k(a1, trig, 16384)
   sig:a = oscil3:a(0.5, k1, gSine)

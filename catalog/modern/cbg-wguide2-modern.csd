@@ -17,18 +17,18 @@ nchnls = 2
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
-  gfreq1@global:k = 160              // freq1, 20 to 8000
+  gfreq1@global:k = 160              // Frequency 1, 20 to 8000
   gfreq1 = portk(gfreq1, porttime)
   freq1:a = interp(gfreq1)
-  gfreq2@global:k = 160              // freq2, 20 to 8000
+  gfreq2@global:k = 160              // Frequency 2, 20 to 8000
   gfreq2 = portk(gfreq2, porttime)
   freq2:a = interp(gfreq2)
-  gcutoff1@global:k init 8000        // cutoff1, 20 to 20000
-  gcutoff2@global:k init 8000        // cutoff2, 20 to 20000
-  gfeedback1@global:k = 0.2          // feedback1, -0.999 to 0.999
-  gfeedback2@global:k = 0.2          // feedback2, -0.999 to 0.999
-  gmix@global:k init 0.7             // mix, 0 to 1
-  glevel@global:k init 0.7           // level, 0 to 1
+  gcutoff1@global:k init 8000        // Cutoff 1, 20 to 20000
+  gcutoff2@global:k init 8000        // Cutoff 2, 20 to 20000
+  gfeedback1@global:k = 0.2          // F back 1, -0.999 to 0.999
+  gfeedback2@global:k = 0.2          // F back 2, -0.999 to 0.999
+  gmix@global:k init 0.7             // Mix, 0 to 1
+  glevel@global:k init 0.7           // Level, 0 to 1
   // asigL, asigR    diskin2    "Seashore.wav",1,0,1            ;USE SOUND FILE FOR TESTING
   sigL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   sigR:a = sigL
@@ -43,7 +43,7 @@ instr 1
   endif
 
   plk:a init 0
-  kpluck:k init 0                    // pluck
+  kpluck:k init 0                    // Pluck
   if changed(kpluck) == 1 then
   plk = 1
   sigL += plk

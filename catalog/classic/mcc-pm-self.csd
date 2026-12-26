@@ -22,9 +22,9 @@ gkExit    init      0                      ; Exit
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkfreq    init      100                    ; Base Frequency, 20 to 20000
+gkfreq    init      100                    ; Base frequency, 20 to 20000
 gkAmp     init      .842                   ; Amplitude, 0 to 30000
-gkFBRatio init      0.1                    ; Feedback Ratio, 0 to 1
+gkFBRatio init      0.1                    ; Feedback ratio, 0 to 1
 
 ; INSTRUCTIONS AND INFO PANEL
 

@@ -19,28 +19,28 @@ Tab1@global:i = ftgen(1, 0, 16384, 10, 1, 0)
 // ; www.matthewhines.com
 // ; Adapted for CsoundForLive by Matthew Hines and Colman O'Reilly
 // ; www.csoundforlive.com
-gatt@global:k init 0.001     // Attack, 0.001 to 6
-gdec@global:k init 1         // Decay, 0 to 1
-gsus@global:k init 1         // Sustain, 0 to 1
-grel@global:k init 0.5       // Release, 0 to 6
-gfqstart@global:k init 20000 // Filt Start, 20 to 20000
+gatt@global:k init 0.001     // Envelope: Attack, 0.001 to 6
+gdec@global:k init 1         // Envelope: Decay, 0 to 1
+gsus@global:k init 1         // Envelope: Sustain, 0 to 1
+grel@global:k init 0.5       // Envelope: Release, 0 to 6
+gfqstart@global:k init 20000 // Filter: Start, 20 to 20000
 gfqtime@global:k init 0.015625 // Duration 1, 0.0001 to 3600
-gfqend@global:k init 20000   // Filt End, 20 to 20000
-glfotype@global:k init 0     // LFO Shape, 0 to 5
+gfqend@global:k init 20000   // Filter: End, 20 to 20000
+glfotype@global:k init 0     // LFO: Shape, 0 to 5
 gspread@global:k init 0.5    // Spread, 0 to 1
 gdetune@global:k init 0      // Detune, -0.5 to 0.5
-glfoamp@global:k init 0      // Lfo Amp, 0 to 50
-glforate@global:k init 0     // Lfo Rate, 0 to 50
-gkq@global:k init 0.05       // Filt Resonance, 0 to 0.99
+glfoamp@global:k init 0      // LFO: Amplitude, 0 to 50
+glforate@global:k init 0     // LFO: Rate, 0 to 50
+gkq@global:k init 0.05       // Filter: Resonance, 0 to 0.99
 gcenttmp@global:k init 0     // Cents, -100 to 100
 gsemi@global:k init 0        // Semitones, -12 to 12
-gvoices@global:k init 12     // Num Of Voices, 1 to 24
-gcpsfac1@global:k init 1     // Mod Ratio Master, 0 to 100
-gcpsfac2@global:k init 1     // Car Ratio Master, 0 to 100
-gjitter1@global:k init 0.01  // Jitter1, 0 to 0.1
-gjitter2@global:k init 0.01  // Jitter2, 0 to 0.1
-gindex1@global:k init 6      // Index2, 0 to 10
-gindex2@global:k init 0      // Index1, 0 to 10
+gvoices@global:k init 12     // Number of voices, 1 to 24
+gcpsfac1@global:k init 1     // Modulation ratio master, 0 to 100
+gcpsfac2@global:k init 1     // Carrier ratio master, 0 to 100
+gjitter1@global:k init 0.01  // Jitter 1, 0 to 0.1
+gjitter2@global:k init 0.01  // Jitter 2, 0 to 0.1
+gindex1@global:k init 6      // Index 2, 0 to 10
+gindex2@global:k init 0      // Index 1, 0 to 10
 
 seed 0
 

@@ -18,36 +18,36 @@ Tab1@global:i = ftgen(1, 0, 65536, 10, 1)
 
 // LFO
 
-gk1@global:k init 50          // Amp, 0.001 to 100
+gk1@global:k init 50          // Amplitude, 0.001 to 100
 red1:i = 128
 green1:i = 255
 blue1:i = 255
 
-gk2@global:k init 3           // Freq, 0.001 to 50
+gk2@global:k init 3           // Frequency, 0.001 to 50
 red1 = 255
 green1 = 0
 blue1 = 0
 
 // VCO
 
-gk3@global:k init 1000        // Amp, 0.001 to 32767
+gk3@global:k init 1000        // Amplitude 2, 0.001 to 32767
 red1 = 128
 green1 = 255
 blue1 = 255
 
-gk4@global:k init 200         // Freq, 20 to 10000
+gk4@global:k init 200         // Frequency 2, 20 to 10000
 red1 = 255
 green1 = 0
 blue1 = 0
 
-gk5@global:k init 0.5         // PulseWidth, 0.0001 to 1
+gk5@global:k init 0.5         // Pulse width, 0.0001 to 1
 red1 = 0
 green1 = 255
 blue1 = 0
 
 // noise
 
-gk6@global:k init 200         // Amp, 0.001 to 10000
+gk6@global:k init 200         // Amplitude 3, 0.001 to 10000
 red1 = 128
 green1 = 255
 blue1 = 255
@@ -61,7 +61,7 @@ blue1 = 0
 
 // VCA w/envelope
 
-gk10@global:k init 10         // Amp, 0.001 to 10000
+gk10@global:k init 10         // Amplitude 4, 0.001 to 10000
 red1 = 128
 green1 = 255
 blue1 = 255

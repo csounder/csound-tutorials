@@ -21,10 +21,10 @@ gkOnOff   init      1                                   ; On/Off
 
 ; SLIDERS                     MIN | MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
 gkamp     init      0.3                                 ; Amplitude, 0 to 1
-gkfreqratio init      1                                 ; Frequency Ratio, -2 to 2
-gkloop    init      0                                   ; Loop Begin Point, 0 to 1
-gkend     init      1                                   ; Loop End Point, 0 to 1
-gkphs     init      0                                   ; Initial Phase (i-rate), 0 to 1
+gkfreqratio init      1                                 ; Frequency ratio, -2 to 2
+gkloop    init      0                                   ; Loop begin point, 0 to 1
+gkend     init      1                                   ; Loop end point, 0 to 1
+gkphs     init      0                                   ; Initial phase, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS     TYPE | NUMX | NUMY | WIDTH | HEIGHT | X  |  Y | OPCODE | INS | STARTTIM | DUR

@@ -21,15 +21,15 @@ gkExit    init      0                            ; Exit
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkbasefreq init      100                         ; Base Frequency, 20 to 20000
-gkindex   init      3                            ; Modulation Index, 0 to 100
-gkCarAmp  init      6000                         ; Carrier Amplitude, 0 to 30000
-gkFBRatio init      0.1                          ; Feedback Ratio, 0 to 1
+gkbasefreq init      100                         ; Base frequency, 20 to 20000
+gkindex   init      3                            ; Modulation index, 0 to 100
+gkCarAmp  init      6000                         ; Carrier amplitude, 0 to 30000
+gkFBRatio init      0.1                          ; Feedback ratio, 0 to 1
 ; BORDERS    ITYPE, IFONT, ISIZE, IWIDTH, IHEIGHT, IX, IY
 
 ; MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkCarRatio init      1                           ; , .125 to 8
-gkModRatio init      1                           ; , .125 to 8
+gkCarRatio init      1                           ; Carrier frequency, .125 to 8
+gkModRatio init      1                           ; Modulator frequency, .125 to 8
 ; TEXT BOXES          TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; INSTRUCTIONS AND INFO PANEL

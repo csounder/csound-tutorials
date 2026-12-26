@@ -20,10 +20,10 @@ instr 1
 
   amp:i = 1 * p5 / 127
   freq:i = cpsmidinn(p4)
-  pick:k init 0.5                                 // pick, 0.1 to 1
-  point:k init 1                                  // plucked, 0 to 2
-  damp:k init 10                                  // damping, 1 to 100
-  filt:k init 100                                 // filter, 10 to 30000
+  pick:k init 0.5                                 // Pick, 0.1 to 1
+  point:k init 1                                  // Plucked, 0 to 2
+  damp:k init 10                                  // Damping, 1 to 100
+  filt:k init 100                                 // Filter, 10 to 30000
 
   pickx:k = portk(pick, 0.02)
 

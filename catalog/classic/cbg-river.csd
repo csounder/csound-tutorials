@@ -49,27 +49,27 @@ gi3       ftgen     3, 0, 512, -9, 2, i(k1), i(kPhs)*360
 
 ; READ IN WIDGETS
 kGulp     init      1      ; Gulp
-kGulpLev  init      3      ; GulpLev, 0 to 6
-kGulpDens init      6      ; GulpDens, 1 to 1000
-kGulpDur  init      0.17   ; GulpDur, 0.005 to 1
-kGulpGliss init      0.25  ; GulpGliss, -1 to 1
-kGulpPitch init      80    ; GulpPitch, 20 to 10000
-kGulpDiverg init      2    ; GulpDiverg, 0 to 6
-kGulpHPF  init      300    ; GulpHPF, 20 to 1000
-kGulpAttDec init      0.3  ; GulpAttDec, 0.1 to 0.9
+kGulpLev  init      3      ; Level, 0 to 6
+kGulpDens init      6      ; Density, 1 to 1000
+kGulpDur  init      0.17   ; Duration, 0.005 to 1
+kGulpGliss init      0.25  ; Glide, -1 to 1
+kGulpPitch init      80    ; Pitch, 20 to 10000
+kGulpDiverg init      2    ; Spread, 0 to 6
+kGulpHPF  init      300    ; Low cut, 20 to 1000
+kGulpAttDec init      0.3  ; Att/dec, 0.1 to 0.9
 
-kRoar     init      1      ; Roar
-kRoarLev  init      1      ; RoarLev, 0 to 4
-kRoarTone init      100    ; RoarTone, 50 to 4000
-kRoarBW   init      5      ; RoarBW, 0.3 to 5
+kRoar     init      1      ; Roar: On
+kRoarLev  init      1      ; Roar: Level, 0 to 4
+kRoarTone init      100    ; Roar: Center frequency, 50 to 4000
+kRoarBW   init      5      ; Roar: Bandwidth, 0.3 to 5
 
-kBurb     init      1      ; Burb
-kBurbLev  init      1.2    ; BurbLev, 0 to 2
-kBurbDens init      1400   ; BurbDens, 1 to 2000
-kBurbDur  init      0.034  ; BurbDur, 0.001 to 0.1
-kBurbGliss init      0.3   ; BurbGliss, -1 to 1
-kBurbPitch init      380   ; BurbPitch, 20 to 8000
-kBurbDiverg init      1.5  ; BurbDiverg, 0 to 10
+kBurb     init      1      ; Burble: On
+kBurbLev  init      1.2    ; Burble: Level, 0 to 2
+kBurbDens init      1400   ; Burble: Density, 1 to 2000
+kBurbDur  init      0.034  ; Burble: Duration, 0.001 to 0.1
+kBurbGliss init      0.3   ; Burble: Glide, -1 to 1
+kBurbPitch init      380   ; Burble: Pitch, 20 to 8000
+kBurbDiverg init      1.5  ; Burble: Spread, 0 to 10
 
 ; GULPS
 

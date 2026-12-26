@@ -26,12 +26,12 @@ gOnOff@global:k init 1          // On/Off
 // value display boxes   label  | width | height | x | y
 
 // min | max | exp | type |     disp   | width | height | x  | y
-gbeg1@global:k init 0.37        // Loop Beginning 1 (i-rate), 0 to 1
-gend1@global:k init 0.42        // Loop End 1 (i-rate), 0 to 1
-gbeg2@global:k init 0.5         // Loop Beginning 2 (i-rate), 0 to 1
-gend2@global:k init 0.55        // Loop End 2 (i-rate), 0 to 1
+gbeg1@global:k init 0.37        // Loop beginning 1, 0 to 1
+gend1@global:k init 0.42        // Loop end 1, 0 to 1
+gbeg2@global:k init 0.5         // Loop beginning 2, 0 to 1
+gend2@global:k init 0.55        // Loop end 2, 0 to 1
 gspeed@global:k init 1          // Speed, 0 to 2
-grelease@global:k init 10       // Release Time, .001 to 15
+grelease@global:k init 10       // Release time, .001 to 15
 ggain@global:k init 0.7         // Gain, 0 to 1
 // counters             min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gkfn@global:k init 2            // Function Table 1=Drums 2=Voice (i-rate), 1 to 2

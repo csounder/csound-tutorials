@@ -21,7 +21,7 @@ gkFLTK_MIDI init      0
 ; TEXT BOXES     TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; BUTTONS       ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR  | p4(CarRatio) | p5(ModRatio) | p6(BasFrq) | p7(index) | p8(NdxAtt) | p9(NdxDec) | p10(NdxSlev) | p11(NdxRel) | p12(NdxDel | p13(AmpAtt) | p14(AmpDec) | p15(AmpSlev) | p16(AmpRel) | p17(AmpDel)
-gkMetalPlate init      0              ; Metal Plate
+gkMetalPlate init      0              ; Metal plate
 gkClarinet init      0                ; Clarinet
 gkTrumpet init      0                 ; Trumpet
 gkBassoon init      0                 ; Bassoon
@@ -30,23 +30,23 @@ gkBassoon init      0                 ; Bassoon
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                    MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkbasefreq init      325              ; Base Frequency, 20 to 20000
-gkindex   init      5                 ; Modulation Index, 0 to 20
-gkCarAmp  init      0.2               ; Carrier Amplitude, 0 to 1
+gkbasefreq init      325              ; Base frequency, 20 to 20000
+gkindex   init      5                 ; Modulator: Modulation index, 0 to 20
+gkCarAmp  init      0.2               ; Carrier: Amplitude, 0 to 1
 ; KNOBS        MIN  | MAX | EXP | TYPE | DISP | WIDTH | X | Y
-gkndxatt  init      .005              ; Attack, .005 to 8
-gkndxdec  init      3                 ; Decay, 0 to 15
-gkndxslev init      0                 ; Sustain, 0 to 1
-gkndxrel  init      .5                ; Release, 0 to 15
-gkndxdel  init      0                 ; Delay, 0 to 8
-gkampatt  init      .005              ; Attack, .005 to 8
-gkampdec  init      7                 ; Decay, 0 to 15
-gkampslev init      0                 ; Sustain, 0 to 1
-gkamprel  init      .5                ; Release, 0 to 15
-gkampdel  init      0                 ; Delay, 0 to 8
+gkndxatt  init      .005              ; Envelope: Attack, .005 to 8
+gkndxdec  init      3                 ; Envelope: Decay, 0 to 15
+gkndxslev init      0                 ; Envelope: Sustain, 0 to 1
+gkndxrel  init      .5                ; Envelope: Release, 0 to 15
+gkndxdel  init      0                 ; Delay: Delay, 0 to 8
+gkampatt  init      .005              ; Envelope 2: Attack, .005 to 8
+gkampdec  init      7                 ; Envelope 2: Decay, 0 to 15
+gkampslev init      0                 ; Envelope 2: Sustain, 0 to 1
+gkamprel  init      .5                ; Envelope 2: Release, 0 to 15
+gkampdel  init      0                 ; Delay: Delay 2, 0 to 8
 ; VALUE BOXES         MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkCarRatio init      1                ; , .125 to 8
-gkModRatio init      1.377            ; , .125 to 8
+gkCarRatio init      1                ; Carrier: Frequency, .125 to 8
+gkModRatio init      1.377            ; Modulator: Frequency, .125 to 8
 ; TEXT BOXES          TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; SET INITIAL VALUES

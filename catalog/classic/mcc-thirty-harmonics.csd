@@ -61,29 +61,29 @@ gkPartAmp30 init      1-.008              ; 30, 0 to 1
 
 ; SLIDERS                   MIN | MAX  | EXP | TYPE | DISP  | WIDTH | HEIGHT | X  | Y
 gkfund    init      440                   ; Fundemental (Hertz), 20 to 10000
-gkamp     init      0.1                   ; Global Amplitude, 0 to 1
+gkamp     init      0.1                   ; Global amplitude, 0 to 1
 ; WIDGET GROUP         WIDTH | HEIGHT | X | Y | BORDER
 ; VALUE_DISPLAY_BOXES     WIDTH | HEIGHT | X | Y
 
 ; KNOBS        MIN  | MAX | EXP | TYPE | DISP    | WIDTH |  X | Y
-gkampatt  init      .075                  ; Attack, .001 to 8
-gkampattlev init      1                   ; Att. Lev, 0 to 1
-gkampdec  init      .231                  ; Decay, 0 to 15
-gkampdeclev init      .31                 ; Dec. Lev., 0 to 1
-gkampdec2 init      1.007                 ; Decay 2, 0 to 15
-gkampslev init      .632                  ; Sustain, 0 to 1
-gkamprel  init      .1                    ; Release, 0 to 15
+gkampatt  init      .075                  ; Amplitude envelope: Attack, .001 to 8
+gkampattlev init      1                   ; Amplitude envelope: Attack level, 0 to 1
+gkampdec  init      .231                  ; Amplitude envelope: Decay, 0 to 15
+gkampdeclev init      .31                 ; Amplitude envelope: Decay level, 0 to 1
+gkampdec2 init      1.007                 ; Amplitude envelope: Decay 2, 0 to 15
+gkampslev init      .632                  ; Amplitude envelope: Sustain, 0 to 1
+gkamprel  init      .1                    ; Amplitude envelope: Release, 0 to 15
 ; SET_INITIAL_VALUES  VALUE         | HANDLE
 
 ; WIDGET GROUP    WIDTH | HEIGHT | X | Y | BORDER
 ; VALUE_DISPLAY_BOXES     WIDTH | HEIGHT | X | Y
 
 ; KNOBS         MIN  | MAX | EXP | TYPE | DISP    | WIDTH |  X | Y
-gkmodrate init      4.2                   ; Mod. Rate, .001 to 20
-gkvibdep  init      .004                  ; Vib. Depth, 0 to .1
-gktremdep init      .17                   ; Trem. Depth, 0 to .5
-gkmoddel  init      .5                    ; Delay Time, 0 to 3
-gkmodrise init      .87                   ; Rise Time, 0 to 5
+gkmodrate init      4.2                   ; Modulation: Rate, .001 to 20
+gkvibdep  init      .004                  ; Modulation: Vibrato depth, 0 to .1
+gktremdep init      .17                   ; Modulation: Tremolo depth, 0 to .5
+gkmoddel  init      .5                    ; Modulation: Delay time, 0 to 3
+gkmodrise init      .87                   ; Modulation: Rise time, 0 to 5
 ; SET_INITIAL_VALUES  VALUE         | HANDLE
 
 ; SET_INITIAL_VALUES  VALUE         | HANDLE

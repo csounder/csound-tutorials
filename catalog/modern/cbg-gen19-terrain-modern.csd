@@ -23,9 +23,9 @@ instr 1
   PhsrSpd:k = 0.1                         // initial phasor speed
   Speed:k init 1                          // Speed, 0.1 to 16
   kphasor:k = phasor:k(PhsrSpd)           // phasor that moves the 'ball'
-  AmpMod:k init 0.2                       // AmpRte, 0.1 to 5
-  PhsMod:k init 0.2                       // PhsRte, 0.1 to 5
-  DCMod:k init 0.2                        // DCRte, 0.1 to 5
+  AmpMod:k init 0.2                       // Amplitude rate, 0.1 to 5
+  PhsMod:k init 0.2                       // Phase rate, 0.1 to 5
+  DCMod:k init 0.2                        // DC rate, 0.1 to 5
   kNorm:k init 1                          // Norm
   Sound:k init 1                          // Sound
   Friction:k init 0.03                    // Friction, 0 to 1

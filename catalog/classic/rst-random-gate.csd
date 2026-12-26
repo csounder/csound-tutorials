@@ -21,7 +21,7 @@ giOff     init      0                           ; value to offset soundfile
 kDur      init      2
 kTrig     metro     1/kDur
 kMin      =         .125                        ; min. duration in seconds
-kMax      =         1                           ; max. dur
+kMax      =         1                           ; Maximum duration
 kDur      =         trandom(kTrig, kMin, kMax)  ; create random dur each time metro triggers
           schedkwhen kTrig, 0, 2, 1, 0, kDur
           endin

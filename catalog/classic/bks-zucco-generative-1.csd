@@ -36,7 +36,7 @@ krndtime  linseg    .1, p3/4, 12, p3/4, .2, p3/4, 20, p3/4, .1  ; crea acceleran
 krnddur   random    .1, 2                                       ; genera valori casuali per le durate
 ktrig1    metro     krndtime                                    ; intervallo di tempo tra un evento e il successivo
 kdur      =         krnddur                                     ; durata di ogni evento
-kwhen     =         0                                           ; attacco (p2)
+kwhen     =         0                                           ; Attacco (p2)
 
 ; variante di schedkwhen che permette di indicare il nome dello strumento
           schedkwhennamed ktrig1, 0, 100, "synth", kwhen, kdur

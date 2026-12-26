@@ -18,7 +18,7 @@ endin
 instr 10                      // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gtrig@global:k init 0       // Play_Stop
+  gtrig@global:k init 0       // Rec-play/stop
   trigOn:k = trigger(gtrig, 0.5, 0)
   schedkwhen trigOn, 0, 0, 2, 0, 0.01
   gmute@global:k init 0       // Mute_Live

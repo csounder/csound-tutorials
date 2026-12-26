@@ -12,9 +12,9 @@ nchnls    =         2
 0dbfs     =         1
 
           instr     10                  ; GUI
-gkwhiteamp init      0.154              ; WhiteAmp, 0 to 1
+gkwhiteamp init      0.154              ; White amplitude, 0 to 1
 gkbeta    init      0.152               ; Beta, 0 to 1
-gkpinkamp init      0.676               ; PinkAmp, 0 to 1
+gkpinkamp init      0.676               ; Pink amplitude, 0 to 1
           endin
 
           instr     1                   ; WHITE NOISE

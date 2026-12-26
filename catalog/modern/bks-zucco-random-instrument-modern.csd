@@ -60,9 +60,9 @@ instr 8
 endin
 
 instr 9
-  ktrigger:k = 1                                     // zero bypassa,1 attiva
+  ktrigger:k = 1                                     // Zero bypassa,1 attiva
   insnum:k = rnd(7)                                  // suona lo strumento numero....
-  when:k = 0                                         // p2,inizio dell'evento
+  when:k = 0                                         // P2,inizio dell'evento
   dur:k = 0.1                                        // per la durata di .3
   schedwhen ktrigger, insnum + 1, when, dur
 endin

@@ -18,12 +18,12 @@ giAttDec  ftgen     0, 0, 262144, 16, 0, 262144, 4, 1  ; envelope shape for fof2
 
 ; READ IN WIDGETS
 kDrips    chnget    "Drips"
-gkDripsDens init      3                                ; DripsDens, 0 to 600
-kDripsDur =         0.5                                ; DripsDur, 0.2 to 2
+gkDripsDens init      3                                ; TAP, 0 to 600
+kDripsDur =         0.5                                ; Duration, 0.2 to 2
 kDripsDur *=        0.01
 kDripsDur =         kDripsDur * 2 ^ (exprand:k(0.3))
-kDripsPitch init      2000                             ; DripsPitch, 1000 to 8000
-kDripsDiverg init      1                               ; DripsDiverg, 0 to 8
+kDripsPitch init      2000                             ; Pitch, 1000 to 8000
+kDripsDiverg init      1                               ; Spread, 0 to 8
 
 gkDripNum init      1
 kTrig     dust      1, limit:k(gkDripsDens, 0, 50)

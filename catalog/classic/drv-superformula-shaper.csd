@@ -16,27 +16,27 @@ giview    ftgen     1, 0, 256, 10, 0
           instr     1
 a1        diskin2   "celloop1.wav", 1, 0, 1  ; the live input
 a2        diskin2   "celloop1.wav", 1, 0, 1  ; the live input
-kinlevel  init      1                        ; inlevel, 0 to 2
+kinlevel  init      1                        ; Input, 0 to 2
 a1        =         a1 * kinlevel
 a2        =         a2 * kinlevel
-ka        init      2                        ; a, 0.5 to 5
-kb        init      2                        ; b, 0.5 to 5
-km1       =         2                        ; m1, 1 to 20
-km2       =         2                        ; m2, 1 to 20
-kmlink    init      0                        ; mlink
+ka        init      2                        ; A, 0.5 to 5
+kb        init      2                        ; B, 0.5 to 5
+km1       =         2                        ; M1, 1 to 20
+km2       =         2                        ; M2, 1 to 20
+kmlink    init      0                        ; M link
           if kmlink > 0 then
 
           endif
-kmint     init      0                        ; mint
+kmint     init      0                        ; Int
           if kmint > 0 then
 km1       =         int(km1)
 
 km2       =         int(km2)
           endif
-kn1       init      2                        ; n1, 1 to 20
-kn2       init      2                        ; n2, 1 to 20
-kn3       init      2                        ; n3, 1 to 20
-knlink    init      0                        ; nlink
+kn1       init      2                        ; N1, 1 to 20
+kn2       init      2                        ; N2, 1 to 20
+kn3       init      2                        ; N3, 1 to 20
+knlink    init      0                        ; N link
           if knlink > 0 then
 
           endif
@@ -48,7 +48,7 @@ knlink    init      0                        ; nlink
 irefcps   =         100
 aref      oscil     kinlevel*0.63, irefcps
 
-kformula  init      5                        ; formula, 1 to 6: super | ginger | poly | cheb | ikeda | ikeda2
+kformula  init      5                        ; Formula, 1 to 6: super | ginger | poly | cheb | ikeda | ikeda2
 kformulaupdate changed   kformula
           if kformula == 1 then
 ; superformula
@@ -154,7 +154,7 @@ ay_ref    =         kb*(sin(aref*3.1415927*2*am1)*cos(atref)-cos(aref*3.1415927*
 
           endif
 
-kpol      init      0                        ; polar
+kpol      init      0                        ; Pol
           if kpol > 0 then
 ay1       =         ay1*sin(a1*3.1415927*2)
 ay2       =         ay2*sin(a2*3.1415927*2)
@@ -165,20 +165,20 @@ ay2       dcblock   ay2
 ay_ref    dcblock   ay_ref
           endif
 
-koutlevel init      1                        ; outlevel, 0 to 2
+koutlevel init      1                        ; Output, 0 to 2
 knorm_amp init      1
 ; printk 1, knorm_amp
-knorm     init      0                        ; norm
+knorm     init      0                        ; Norm
 knorm_amp =         knorm > 0 ? knorm_amp : 1
 ay1       *=        koutlevel * knorm_amp
 ay2       *=        koutlevel * knorm_amp
 ay_ref    *=        koutlevel * knorm_amp
 
-klim      init      0                        ; lim
+klim      init      0                        ; Limit
           if klim > 0 then
 ay1       clip      ay1, 0, 0.95
 ay2       clip      ay2, 0, 0.95
-kref_lim  init      0                        ; ref_lim
+kref_lim  init      0                        ; Ref limit
           if kref_lim > 0 then
 ay_ref    clip      ay_ref, 0, 0.95
           endif
@@ -193,7 +193,7 @@ kamp_yref rms       ay_ref
 ; printk2 kamp_ref
 
           endif
-knorm2    init      0                        ; norm2
+knorm2    init      0                        ; N^2
 knorm_exp =         knorm2 > 0 ? tonek((knorm*2)+1, 1) : 1
 
           outs      ay1*.22, ay2*.22

@@ -19,9 +19,9 @@ nchnls    =         2
 ; ; www.csoundforlive.com
 
 gkpan     init      5                   ; Wet L, 0 to 20
-gkrvt     init      0.9                 ; Reverb Time, 0.001 to 1
-gkmix     init      0.5                 ; Incoming Mix, 0 to 1
-gkfco     init      12000               ; HFdamp, 1000 to 18000
+gkrvt     init      0.9                 ; Reverb time, 0.001 to 1
+gkmix     init      0.5                 ; Incoming mix, 0 to 1
+gkfco     init      12000               ; H fdamp, 1000 to 18000
           seed      0
 
           turnon    10

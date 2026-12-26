@@ -15,22 +15,22 @@ nchnls = 2
 // label       | width | height | x | y
 
 // buttons      on | off | type | width | height |  x | y | opcode | ins | starttim | dur
-gInput@global:k init 0                     // Noise Burst
+gInput@global:k init 0                     // Noise burst
 
 // value display boxes label  | width | height | x |  y
 
 // sliders                    min |   max   | exp | type |   disp         | width | height | x  | y
 gNseDur@global:k init 0.3                  // Duration, 0.1 to 8
-gSineDur@global:k init 0.3                 // Duration, 0.1 to 2
+gSineDur@global:k init 0.3                 // Duration 2, 0.1 to 2
 gSineFrq@global:k init 300                 // Frequency, 20 to 8000
-gSineTFrq@global:k init 300                // Frequency, 20 to 8000
-gplk@global:k init 0.98                    // Pluck Position (i-rate), 0 to 1
-gpick@global:k init 0.1                    // Pick-up Position (k-rate), 0 to .99999
+gSineTFrq@global:k init 300                // Frequency 2, 20 to 8000
+gplk@global:k init 0.98                    // Pluck position, 0 to 1
+gpick@global:k init 0.1                    // Pick-up position, 0 to .99999
 grefl@global:k init 0.5                    // Reflection, 0.0001 to .9999
 gcps@global:k init 300                     // Pitch in CPS, 5 to 7000
 gamp@global:k init 0.1                     // Amplitude, 0 to 1
-gImplsGain@global:k init 0.15              // Impulse Gain, 0 to 1
-gOutGain@global:k init 0.7                 // Output Gain, 0 to 1
+gImplsGain@global:k init 0.15              // Impulse gain, 0 to 1
+gOutGain@global:k init 0.7                 // Output gain, 0 to 1
 // set initial values of fltk valuators
 // value | handle
 

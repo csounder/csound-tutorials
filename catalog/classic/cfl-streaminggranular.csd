@@ -18,12 +18,12 @@ nchnls    =         2
 ; ; Adapted for CsoundForLive by Colman O'Reilly
 ; ;  www.csoundforlive.com
 
-gkgrainrate init      66                  ; Grain Rate, 1 to 200
-gkcent    init      0                     ; Pitch Shift, -1200 to 1200
-gkgrainamp init      1                    ; Output Gain, 0.001 to 4
-gkdist    init      0.5                   ; Grain Distribution, 0 to 1
-gkposrand init      984                   ; Position Random, 0 to 5000
-gkcentrand init      31                   ; Pitch Random, 0 to 999
+gkgrainrate init      66                  ; Grain: Rate, 1 to 200
+gkcent    init      0                     ; Pitch: Shift, -1200 to 1200
+gkgrainamp init      1                    ; Output gain, 0.001 to 4
+gkdist    init      0.5                   ; Grain: Distribution, 0 to 1
+gkposrand init      984                   ; Position random, 0 to 5000
+gkcentrand init      31                   ; Pitch: Random, 0 to 999
           seed      0
 
 giWin1    ftgen     1, 0, 4096, 20, 1, 1  ; Hamming
@@ -63,7 +63,7 @@ aL        diskin2   "fox.wav", 1, 0, 1    ; the live input
 aR        =         aL
 aLiveInPre =         (aL + aR)*.5
 
-kLiveInGain init      0.9                 ; Input Gain, 0.001 to 4
+kLiveInGain init      0.9                 ; Input gain, 0.001 to 4
 aLiveInPost =         aLiveInPre * kLiveInGain
 iphasfreq =         1 / (ftlen(giLiveBuf) / sr)
 kfreeze   init      0                     ; Freeze, 0 to 1
@@ -74,11 +74,11 @@ awritpnt  phasor    kphasfreq
 gkTrigDisp metro     10
 gkdbrange =         50
 
-kgrainsize init      59                   ; Grain Size, 0.001 to 100
-kgrainfine init      1                    ; Grain Fine, 0.01 to 1
+kgrainsize init      59                   ; Grain: Size, 0.001 to 100
+kgrainfine init      1                    ; Grain: Fine, 0.01 to 1
 gkgrainsize =         kgrainsize * kgrainfine
 
-kwinshape init      0                     ; Grain Window, 0 to 8
+kwinshape init      0                     ; Grain: Window, 0 to 8
           event_i   "i", 10, 0, -1, i(kwinshape)+1
 kchanged  changed   kwinshape
           if kchanged == 1 then

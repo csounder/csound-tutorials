@@ -253,7 +253,7 @@ endin
 instr Steuerung
 
   // die gewÃ¼nschte intervallzeit in Minuten von dem widget empfangen
-  IntvMin:k init 0.5                     // minuten, 0.5 to 20
+  IntvMin:k init 0.5                     // Minutes, 0.5 to 20
   IntvSek:k init i(IntvMin) * 60
 
   // nach dieser zeit instr Ereignis auslÃ¶sen und unregelmaessigkeit setzen
@@ -315,7 +315,7 @@ write_rtmtabB:
   // fuer die erste haelfte (ausweitung)
   if Zaehl < LoopLenA then
   // fuer die ersten kZaehl elemente aus iTeilOrdA den rtm spalten
-  ReadIndx:k = 1                         // lesen aus giRtmTabA
+  ReadIndx:k = 1                         // Lesen aus gi rtm tab A
   WriteIndx:k = 1                        // an pos 0 kommt anzahl der zu lesenden elemente
 varianteA:
   RtmVal:k = table:k(ReadIndx, gRtmTabA)
@@ -337,7 +337,7 @@ varianteA:
   // fuer die zweite haelfte (zusammenziehung)
   else
   // fuer die ersten iSchritteReal-kZaehl elemente aus iTeilOrdB den rtm spalten
-  ReadIndx = 1                           // lesen aus giRtmTabB
+  ReadIndx = 1                           // Lesen aus gi rtm tab B
   WriteIndx = 1
 varianteB:
   RtmVal = table:k(ReadIndx, gRtmTabB)

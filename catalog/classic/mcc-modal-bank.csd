@@ -15,7 +15,7 @@ nchnls    =         2
 
 ; SLIDERS      MIN  | MAX | EXP | TYPE | DISP | WIDTH | HEIGHT | X | Y
 gkq       init      500  ; Q, 1 to 5000
-gkrel     init      0.1  ; Release Time, 0.01 to 20
+gkrel     init      0.1  ; Release time, 0.01 to 20
 
 ; COUNTERS     MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gktype    init      0    ; Type:, 0 to 20

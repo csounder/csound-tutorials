@@ -19,7 +19,7 @@ Sfile_new strcpy    ""                                   ; INIT TO EMPTY STRING
 
 ktrig     metro     10
           if (ktrig == 1) then
-gkporttime init      0.498                               ; Portamento_Amount, 0 to 1
+gkporttime init      0.498                               ; Portamento amount, 0 to 1
 kfmod     init      0.606                                ; Pitch, 0 to 1
 gkfmod    tablei    kfmod, giExp8, 1
 
@@ -27,13 +27,13 @@ gktimpnt  init      0.5                                  ; Pointer
 gkspeed   init      1                                    ; Speed
 gkampscale init      0.55                                ; Amplitude
 
-gkptrswitch init      1                                  ; Pointer_Switch
-gkextractmode init      0                                ; Extract_Mode
-gkfreqlim init      0                                    ; Frequency_Limit, 0 to 20
-gkgatefn  init      0                                    ; Gating_Function
-gkbins    init      280                                  ; Number_Bins, 1 to 2000
-gkbinoffset init      1                                  ; Bin_Offset, 0 to 100
-gkbinincr init      1                                    ; Bin_Increment, 1 to 4
+gkptrswitch init      1                                  ; Pointer switch
+gkextractmode init      0                                ; Extract mode
+gkfreqlim init      0                                    ; Frequency limit, 0 to 20
+gkgatefn  init      0                                    ; Gating function
+gkbins    init      280                                  ; Number of bins, 1 to 2000
+gkbinoffset init      1                                  ; Bin offset, 0 to 100
+gkbinincr init      1                                    ; Bin increment, 1 to 4
 gkfn      init      2                                    ; Waveform
 
 gSfile    =         "loop.pvx"                           ; _Browse

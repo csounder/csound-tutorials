@@ -15,30 +15,30 @@ nchnls    =         2
 ; ; by Colman O'Reilly
 ; ; www.csoundforlive.com
 ; ; Inspired by the work of John Chowning
-gkatt     init      0.001001  ; Attack, 1e-06 to 6
-gkdec     init      0.8       ; Decay, 0 to 1
-gksus     init      0.8       ; Sustain, 0 to 1
-gkrel     init      0         ; Release, 0 to 6
-gkatt1    init      0.001001  ; Mod Attack, 1e-06 to 6
-gkdec1    init      0.8       ; Mod Decay, 0 to 1
-gksus1    init      0.8       ; Mod Sustain, 0 to 1
-gkrel1    init      0         ; Mod Release, 0 to 6
-gkfqstart init      20000     ; Filt Start, 20 to 20000
-gkfqtime  init      1         ; Filt Dur, 0.01 to 5
-gkfqend   init      20000     ; Filt End, 20 to 20000
-gklfotype init      1         ; LFO Shape, 0 to 5
-gkindex   init      13        ; Mod Index, 0 to 40
-gkCarRatio init      1        ; Car Ratio Master, 0 to 100
-gkModRatio init      1        ; Mod Ratio Master, 0 to 100
-gkCarAmp  init      0.5       ; Car Vol Num Box, 0 to 1
+gkatt     init      0.001001  ; Envelope: Attack, 1e-06 to 6
+gkdec     init      0.8       ; Envelope: Decay, 0 to 1
+gksus     init      0.8       ; Envelope: Sustain, 0 to 1
+gkrel     init      0         ; Envelope: Release, 0 to 6
+gkatt1    init      0.001001  ; Modulation: Attack, 1e-06 to 6
+gkdec1    init      0.8       ; Modulation: Decay, 0 to 1
+gksus1    init      0.8       ; Modulation: Sustain, 0 to 1
+gkrel1    init      0         ; Modulation: Release, 0 to 6
+gkfqstart init      20000     ; Filter: Start, 20 to 20000
+gkfqtime  init      1         ; Filter: Duration, 0.01 to 5
+gkfqend   init      20000     ; Filter: End, 20 to 20000
+gklfotype init      1         ; LFO: Shape, 0 to 5
+gkindex   init      13        ; Modulation: Index, 0 to 40
+gkCarRatio init      1        ; Carrier: Ratio master, 0 to 100
+gkModRatio init      1        ; Modulation: Ratio master, 0 to 100
+gkCarAmp  init      0.5       ; Carrier: Volume number of box, 0 to 1
 gkspread  init      0.5       ; Spread, 0 to 1
 gkdetune  init      0         ; Detune, -0.5 to 0.5
-gklfoamp  init      0         ; Lfo Amp, 0 to 50
-gklforate init      4.7       ; Lfo Rate, 0 to 50
+gklfoamp  init      0         ; LFO: Amplitude, 0 to 50
+gklforate init      4.7       ; LFO: Rate, 0 to 50
 gkq       init      0.05      ; Q, 0 to 0.99
 gkcenttmp init      0         ; Cents, -100 to 100
 gksemi    init      0         ; Semitones, -12 to 12
-gkporttime init      0        ; Glide Time, 0 to 0.5
+gkporttime init      0        ; Glide time, 0 to 0.5
 
           maxalloc  3, 1
           instr     1999      ; the end

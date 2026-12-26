@@ -18,15 +18,15 @@ nchnls    =         2
 gkOnOff   init      1                         ; On/Off
 
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X  | Y | OPCODE
-gkmaxtracks init      30                      ; Max. No. Tracks, 1 to 100
-gkminpts  init      1                         ; Min. Points, 1 to 20
+gkmaxtracks init      30                      ; Maximum no tracks, 1 to 100
+gkminpts  init      1                         ; Minimum points, 1 to 20
 ; VALUE DISPLAY BOXES  LABEL | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS       MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X  | Y
 gkthresh  init      0.003                     ; Threshold, 0 to 1
-gkscal    init      0.5                       ; Amplitude Scaling, 0 to 1
+gkscal    init      0.5                       ; Amplitude scaling, 0 to 1
 gktrans   init      1                         ; Transposition, 0.125 to 4
-gkmaxgap  init      3                         ; Maximum Gap, 1 to 10
+gkmaxgap  init      3                         ; Maximum gap, 1 to 10
 ; SET INITIAL VALUES FOR VALUATORS VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL                 WIDTH | HEIGHT | X | Y

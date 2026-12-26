@@ -25,10 +25,10 @@ gskip@global:k init 0                               // Initialisation 0-On 1-Off
 gmode@global:k init 0                               // 0-Peaking 1-Low_Shelving 2-High_Shelving, 0 to 2
 
 // sliders                   min | max | exp | type | disp | width | height | x | y
-gkc@global:k init 3000                              // Cutoff Frequency, 20 to 20000
-gkv@global:k init 3                                 // Parametric Gain, 0 to 20
+gkc@global:k init 3000                              // Cutoff frequency, 20 to 20000
+gkv@global:k init 3                                 // Parametric gain, 0 to 20
 gkq@global:k init 0.707                             // Q, .707 to 20
-gamp@global:k init 0.7                              // Output Amplitude, 0 to 4
+gamp@global:k init 0.7                              // Output amplitude, 0 to 4
 
 // set initial values of fltk valuators
 // value | handle

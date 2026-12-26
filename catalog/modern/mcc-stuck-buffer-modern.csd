@@ -23,20 +23,20 @@ instr 1
   InR:a = InL
 
   porttime:k = linseg:k(0, 0.01, 0.05)    // portamento time
-  thresh:k = 0.4                          // thresh, 0 to 1
-  hold:k init 0                           // hold
+  thresh:k = 0.4                          // Threshold, 0 to 1
+  hold:k init 0                           // Hold
   thresh += hold                          // add hold value to threshold value
-  FreqMin:k init 0.5                      // FreqMin, 0.1 to 100
-  FreqMax:k init 4                        // FreqMax, 0.1 to 100
-  SizeMin:k = 10                          // SizeMin, 2 to 16
-  SizeMax:k = 14                          // SizeMax, 2 to 16
-  integer:k init 0                        // integer
-  TransMin:k = 0                          // TransMin, -7 to 7
-  TransMax:k = 0                          // TransMax, -7 to 7
-  kinterp:k init 2                        // interp, 1 to 3: No Interp. | Linear | Cubic
-  PanWidth:k init 0                       // PanWidth, 0 to 1
-  mix:k init 0.5                          // mix, 0 to 1
-  level:k init 1                          // level, 0 to 1
+  FreqMin:k init 0.5                      // Frequency minimum, 0.1 to 100
+  FreqMax:k init 4                        // Frequency maximum, 0.1 to 100
+  SizeMin:k = 10                          // Size minimum, 2 to 16
+  SizeMax:k = 14                          // Size maximum, 2 to 16
+  integer:k init 0                        // Integerise
+  TransMin:k = 0                          // Transposition minimum, -7 to 7
+  TransMax:k = 0                          // Transposition maximum, -7 to 7
+  kinterp:k init 2                        // Interpolation, 1 to 3: No Interp. | Linear | Cubic
+  PanWidth:k init 0                       // Width, 0 to 1
+  mix:k init 0.5                          // Mix, 0 to 1
+  level:k init 1                          // Level, 0 to 1
 
   wet:k = limit:k(mix * 2, 0, 1)
   dry:k = limit:k(2 - (mix * 2), 0, 1)

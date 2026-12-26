@@ -36,8 +36,8 @@ kprevX    init      i(kMOUSE_X)                           ; Mouse position from 
 kprevY    init      i(kMOUSE_Y)
 
 gkNBlocks init      5                                     ; number of blocks counter
-kNBlocksDn init      0                                    ; NBlocksDn
-kNBlocksUp init      0                                    ; NBlocksUp
+kNBlocksDn init      0                                    ; N blocks down
+kNBlocksUp init      0                                    ; N blocks up
           if trigger(kNBlocksDn,0.5,0)==1 then            ; if 'down' button is triggered...
 gkNBlocks limit     gkNBlocks-1, 0, 7                     ; increment counter up one step (within limits)
 Smess     sprintfk  "text(%d)", gkNBlocks                 ; create message to change value indicator (a text label)
@@ -48,15 +48,15 @@ Smess     sprintfk  "text(%d)", gkNBlocks
           chnset    Smess, "NBlocksID"
           endif
 
-gkdamping init      0.1                                   ; damping, 0 to 0.999
-gkfriction init      0.03                                 ; friction, 0.001 to 0.999
-gkspeed   init      1                                     ; speed, 0.01 to 20
-gksize    init      15                                    ; size, 2 to 80
-gkangle   init      3                                     ; angle, 0 to 5
-gkresonance init      2                                   ; resonance, 0.1 to 30
+gkdamping init      0.1                                   ; Damping, 0 to 0.999
+gkfriction init      0.03                                 ; Friction, 0.001 to 0.999
+gkspeed   init      1                                     ; Speed, 0.01 to 20
+gksize    init      15                                    ; Size, 2 to 80
+gkangle   init      3                                     ; Angle, 0 to 5
+gkresonance init      2                                   ; Resonance, 0.1 to 30
 ; gkNBlocks chnget "NBlocks"
-gkfundemental init      0                                 ; fundemental
-gkNewBall init      0                                     ; NewBall
+gkfundemental init      0                                 ; Notch
+gkNewBall init      0                                     ; New ball
 
 ktrig     metro     kr/(ksmps)
           if ktrig==1 then

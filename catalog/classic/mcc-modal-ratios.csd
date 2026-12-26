@@ -26,16 +26,16 @@ gkChoOnOff init      1                                          ; Chorus On/Off
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT |  X  |  Y
 
 ; SLIDERS                   MIN  | MAX | EXP | TYPE | DISP      | WIDTH | HEIGHT | X | Y
-gkatt     init      0.002                                       ; Attack Time, 0.001 to 50
-gkdec     init      12                                          ; Decay Time, 0.1 to 20
+gkatt     init      0.002                                       ; Attack time, 0.001 to 50
+gkdec     init      12                                          ; Decay time, 0.1 to 20
 gkdamping init      5.4                                         ; Damping, 0.1 to 100
 gkbrite   init      -10                                         ; Brightness, -20 to 20
 gkvelocity init      0.1                                        ; Velocity to Brightness, 0 to 1
-gkampvar  init      0.5                                         ; Timbral Variation, 0 to 1
+gkampvar  init      0.5                                         ; Timbral variation, 0 to 1
 gkspeed   init      0.5                                         ; Speed, 0.1 to 2
 gkwidth   init      1                                           ; Width, 1 to 0
 gkchomix  init      1                                           ; Mix, 0 to 1
-gkGlobGain init      0.3                                        ; Global Amplitude, 0 to 1
+gkGlobGain init      0.3                                        ; Global amplitude, 0 to 1
 
 ; SET INITIAL VALUES
 

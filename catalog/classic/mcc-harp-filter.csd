@@ -53,8 +53,8 @@ skip:                                                     ; LABEL - SKIP TO HERE
           endop                                           ; END OF UDO
 
           instr     1
-gkInSigMode init      1                                   ; InSigMode, 1 to 4: Live | Dust | P.Noise | W.Noise
-gkinput   init      1                                     ; input, 1 to 3: Freq. | Note Number | Keyboard
+gkInSigMode init      1                                   ; Audio input, 1 to 4: Live | Dust | P.Noise | W.Noise
+gkinput   init      1                                     ; Frequency input, 1 to 3: Freq. | Note Number | Keyboard
 
           if gkInSigMode==1 then
 gasigL    diskin2   "fox.wav", 1, 0, 1                    ; the live input
@@ -74,38 +74,38 @@ gasigR    noise     0.2, 0
 
 kporttime linseg    0, 0.001, 0.03
 
-gkfreq    init      150                                   ; freq, 1 to 5000
-gkNoteNumber init      50                                 ; NoteNumber, 10 to 110
+gkfreq    init      150                                   ; Frequency, 1 to 5000
+gkNoteNumber init      50                                 ; Note number, 10 to 110
 ; gkfreq  portk  gkfreq,kporttime
-gkCutoffMode init      1                                  ; CutoffMode, 1 to 2: Fixed | Ratio
-gkcutoff  =         8000                                  ; cutoff, 20 to 22000
+gkCutoffMode init      1                                  ; Filter: Cutoff, 1 to 2: Fixed | Ratio
+gkcutoff  =         8000                                  ; Hertz, 20 to 22000
 gkcutoff  portk     gkcutoff, kporttime
-gkCutoffRatio init      21                                ; CutoffRatio, 1 to 60
-gkfeedback =         0.99                                 ; feedback, -0.99999 to 0.99999
+gkCutoffRatio init      21                                ; Ratio, 1 to 60
+gkfeedback =         0.99                                 ; Feedback, -0.99999 to 0.99999
 gkfeedback portk     gkfeedback, kporttime
-gkinterval init      0.25                                 ; interval, -12 to 12
+gkinterval init      0.25                                 ; Interval, -12 to 12
 ; gkinterval portk  gkinterval,kporttime
-gkmax     init      11                                    ; max, 1 to 100
-gkmin     init      1                                     ; min, 1 to 100
-ktype     init      2                                     ; type, 1 to 2: Geometric | Arithmetic
+gkmax     init      11                                    ; Number, 1 to 100
+gkmin     init      1                                     ; Lowest, 1 to 100
+ktype     init      2                                     ; Spacing, 1 to 2: Geometric | Arithmetic
 
 gktype    =         ktype - 1                             ; COMBOBOX TO 0-1
-gkAtt     init      0.05                                  ; Att, 0.05 to 10
-gkDec     init      0.05                                  ; Dec, 0.05 to 2
-gkRel     init      15                                    ; Rel, 0.05 to 20
+gkAtt     init      0.05                                  ; Envelope: Attack, 0.05 to 10
+gkDec     init      0.05                                  ; Envelope: Decay, 0.05 to 2
+gkRel     init      15                                    ; Envelope: Release, 0.05 to 20
 gkMix     init      1                                     ; Mix, 0 to 1
-gkamp     init      0.7                                   ; amp, 0 to 2
+gkamp     init      0.7                                   ; Level, 0 to 2
 gkPortamento init      0.1                                ; Portamento, 0.1 to 99
-gkdual    init      0                                     ; dual
-gkLowCut  init      0                                     ; LowCut
-gkStWidth init      0                                     ; StWidth, -0.5 to 0.5
-gkRndFactor init      0                                   ; RndFactor, 0 to 5
+gkdual    init      0                                     ; Reflect
+gkLowCut  init      0                                     ; Low cut
+gkStWidth init      0                                     ; Width, -0.5 to 0.5
+gkRndFactor init      0                                   ; Random, 0 to 5
 gkTune    =         0                                     ; Tune, -100 to 100
 gkTune    *=        0.01                                  ; CONVERT FROM CENTS TO SEMITONES
 gkLDiff   =         semitone(-gkStWidth+gkTune)
 gkRDiff   =         semitone(gkStWidth+gkTune)
-gkIterations init      1                                  ; Iterations, 1 to 4: Single | Double | Triple | Quadruple
-gkFilterType init      1                                  ; FilterType, 1 to 2: wguide1 | streson
+gkIterations init      1                                  ; Strength, 1 to 4: Single | Double | Triple | Quadruple
+gkFilterType init      1                                  ; Filter: Type, 1 to 2: wguide1 | streson
           if changed(gkCutoffMode)==1 then
           if gkCutoffMode==1 then
           chnset    "visible(1)", "cutoff_ident"

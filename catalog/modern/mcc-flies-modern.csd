@@ -47,11 +47,11 @@ instr 1
   MixL:a, MixR:a init 0                      // audio mix of all buzzing sounds (initialised)
   Liveliness:k init 4                        // Liveliness, 0.1 to 10
   Excursion:k init 50                        // Excursion, 2 to 300
-  FlySize:k init 5                           // FlySize, 2 to 12
+  FlySize:k init 5                           // Fly size, 2 to 12
   oct:k = scale((FlySize - 1) / 9, 7, 12)    // scale buzzing pitch (oct format)
   porttime:k = linseg:k(0, 0.001, 0.05)      // portamento time rises from zero to a held value
   oct = portk(oct, porttime)                 // smooth chages to buzzing frequency
-  SwarmSpeed:k init 0.3                      // SwarmSpeed, 0.1 to 10
+  SwarmSpeed:k init 0.3                      // Swarm speed, 0.1 to 10
 
   if Splat == 0 then                         // if flies are alive...
   gPopulation@global:k init 10               // Population, 1 to 50

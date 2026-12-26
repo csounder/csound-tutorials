@@ -93,15 +93,15 @@ endop
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.005, 1, 0.05)         // create a variable function that rapidly ramps up to a set value
-  basemode:k init 1                                       // basemode, 1 to 2: Dial | MIDI
+  basemode:k init 1                                       // Base mode, 1 to 2: Dial | MIDI
   gDetune@global:k init 0                                 // Detune
-  gDetuneAmt@global:k init -10                            // DetuneAmt, -50 to 50
-  gHPFres@global:k init 0                                 // HPFres, 0 to 1
-  gLPFres@global:k init 0                                 // LPFres, 0 to 1
-  gBPFmode@global:k init 1                                // BPFmode, 1 to 6: Off | 12 dB/oct | 24 dB/oct | 36 dB/oct | 48 dB/oct | 60 dB/oct
-  gBPF_Ratio@global:k = 1.5                               // BPF_Ratio, 0.1 to 32
+  gDetuneAmt@global:k init -10                            // Cents, -50 to 50
+  gHPFres@global:k init 0                                 // Highpass: Resonance, 0 to 1
+  gLPFres@global:k init 0                                 // Lowpass: Resonance, 0 to 1
+  gBPFmode@global:k init 1                                // Bandpass: Bandpass, 1 to 6: Off | 12 dB/oct | 24 dB/oct | 36 dB/oct | 48 dB/oct | 60 dB/oct
+  gBPF_Ratio@global:k = 1.5                               // Bandpass: Ratio, 0.1 to 32
   gBPF_Ratio = portk(gBPF_Ratio, porttime)
-  gBPFBW@global:k init 0.1                                // BPFBW, 0.01 to 2
+  gBPFBW@global:k init 0.1                                // Bandpass: B width, 0.01 to 2
 
   if changed:k(basemode) == 1 then
   if basemode == 1 then
@@ -118,25 +118,25 @@ endin
 instr 2
   porttime:k = linseg:k(0, 0.001, 0.005, 1, 0.05)         // create a variable function that rapidly ramps up to a set value
 loop:
-  kbf:k = 909                                             // bf, 20 to 20000
+  kbf:k = 909                                             // Bf, 20 to 20000
   kbf *= cent((p1 - 2) * 15)
-  gkbw@global:k = 13                                      // bw, 0.005 to 500
-  ggain@global:k = 1                                      // gain, 0 to 2
+  gkbw@global:k = 13                                      // B width, 0.005 to 500
+  ggain@global:k = 1                                      // Level, 0 to 2
   ggain = portk(ggain, porttime)
-  gnum@global:k init 10                                   // num, 1 to 80
-  gsep@global:k init 2                                    // sep, -11 to 11
+  gnum@global:k init 10                                   // Number, 1 to 80
+  gsep@global:k init 2                                    // Separation octave, -11 to 11
 
-  gsepmode@global:k = 1                                   // sepmode, 1 to 3: octs.total | hertz | octs.adjacent
+  gsepmode@global:k = 1                                   // Separation mode, 1 to 3: octs.total | hertz | octs.adjacent
   gsepmode = gsepmode - 1
 
-  gscl@global:k = 2                                       // scl, 1 to 3: none | peak response | RMS
+  gscl@global:k = 2                                       // Scaling mode, 1 to 3: none | peak response | RMS
   gscl = gscl - 1
 
-  ginput@global:k init 1                                  // input, 1 to 2: Live | Noise
-  gHPFmode@global:k init 1                                // HPFmode, 1 to 7: Off | 12dB/oct | 24dB/oct | 36dB/oct | 48dB/oct | 60dB/oct | Resonant
-  HPF_Ratio:k = 0.1                                       // HPF_Ratio, 0.1 to 16
-  gLPFmode@global:k init 1                                // LPFmode, 1 to 7: Off | 12dB/oct | 24dB/oct | 36dB/oct | 48dB/oct | 60dB/oct | Resonant
-  LPF_Ratio:k = 32                                        // LPF_Ratio, 0.1 to 32
+  ginput@global:k init 1                                  // Input, 1 to 2: Live | Noise
+  gHPFmode@global:k init 1                                // Highpass: Highpass, 1 to 7: Off | 12dB/oct | 24dB/oct | 36dB/oct | 48dB/oct | 60dB/oct | Resonant
+  HPF_Ratio:k = 0.1                                       // Highpass: Ratio, 0.1 to 16
+  gLPFmode@global:k init 1                                // Lowpass: Lowpass, 1 to 7: Off | 12dB/oct | 24dB/oct | 36dB/oct | 48dB/oct | 60dB/oct | Resonant
+  LPF_Ratio:k = 32                                        // Lowpass: Ratio, 0.1 to 32
   kbf = portk(kbf, porttime)                              // smooth movement of slider variables
   sep:k = portk(gsep, porttime)
   LPF_Ratio = portk(LPF_Ratio, porttime)
@@ -287,7 +287,7 @@ RESTART_FILTER3:
 endin
 
 instr UpdateWidgets
-  sep2:k init 24                                          // sep2, -48 to 48
+  sep2:k init 24                                          // Separation semitones, -48 to 48
   trig2:k = changed(sep2)
   if trig2 == 1 then
   chnset sep2 / 12, "sep"

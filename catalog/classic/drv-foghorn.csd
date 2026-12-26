@@ -18,8 +18,8 @@ nchnls    =         2
           instr     FOGHORN_SYNTH
 kEnv      madsr     .05, 0, 1, .5
 k1        linsegr   5, .05, 0, .5, 0.001
-kFc       init      132  ; freq, 50 to 300
-kIndex    init      2    ; index, 0 to 8
+kFc       init      132  ; Carrier frequency, 50 to 300
+kIndex    init      2    ; Modulation index, 0 to 8
 aMod      oscil     (k1+kIndex)*kFc, kFc*(abs(jitter(.01, 1, 2))+2)
 aOut2     oscili    kEnv, aMod+(kFc/2)
 aOut1     oscili    kEnv, aMod+(kFc)

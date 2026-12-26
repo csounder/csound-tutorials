@@ -79,63 +79,63 @@ instr 1
   // icps cpsmidi
   cps:i = cpsmidinn(p4)
 
-  op7amp:k init 0.882873  // op7amp, 0 to 1
-  op7ratio:k init 1       // op7ratio, 0 to 12
+  op7amp:k init 0.882873  // Operator 7: Amplitude, 0 to 1
+  op7ratio:k init 1       // Operator 7: Ratio, 0 to 12
 
-  op7att:k init 1.85216   // op7att, 1e-06 to 3
-  op7dec:k init 0.12376   // op7dec, 1e-06 to 2
-  op7sus:k init 0.0154516 // op7sus, 0 to 1
-  op7rel:k init 1.01259   // op7rel, 1e-06 to 4
+  op7att:k init 1.85216   // Operator 7: A, 1e-06 to 3
+  op7dec:k init 0.12376   // Operator 7: D, 1e-06 to 2
+  op7sus:k init 0.0154516 // Operator 7: S, 0 to 1
+  op7rel:k init 1.01259   // Operator 7: R, 1e-06 to 4
 
-  op6amp:k init 0.61456   // op6amp, 0 to 1
-  op6ratio:k init 5       // op6ratio, 0 to 12
+  op6amp:k init 0.61456   // Operator 6: Amplitude, 0 to 1
+  op6ratio:k init 5       // Operator 6: Ratio, 0 to 12
 
-  op6att:k init 1.79552   // op6att, 1e-06 to 3
-  op6dec:k init 0.565831  // op6dec, 1e-06 to 2
-  op6sus:k init 0.704098  // op6sus, 0 to 1
-  op6rel:k init 0.916266  // op6rel, 1e-06 to 4
+  op6att:k init 1.79552   // Operator 6: A, 1e-06 to 3
+  op6dec:k init 0.565831  // Operator 6: D, 1e-06 to 2
+  op6sus:k init 0.704098  // Operator 6: S, 0 to 1
+  op6rel:k init 0.916266  // Operator 6: R, 1e-06 to 4
 
-  op5amp:k init 0.712429  // op5amp, 0 to 1
-  op5ratio:k init 1       // op5ratio, 0 to 12
+  op5amp:k init 0.712429  // Operator 5: Amplitude, 0 to 1
+  op5ratio:k init 1       // Operator 5: Ratio, 0 to 12
 
-  op5att:k init 1.51931   // op5att, 1e-06 to 3
-  op5dec:k init 0.760903  // op5dec, 1e-06 to 2
-  op5sus:k init 0.272951  // op5sus, 0 to 1
-  op5rel:k init 0.611716  // op5rel, 1e-06 to 4
+  op5att:k init 1.51931   // Operator 5: A, 1e-06 to 3
+  op5dec:k init 0.760903  // Operator 5: D, 1e-06 to 2
+  op5sus:k init 0.272951  // Operator 5: S, 0 to 1
+  op5rel:k init 0.611716  // Operator 5: R, 1e-06 to 4
 
-  op4amp:k init 0.0282205 // op4amp, 0 to 1
-  op4ratio:k init 3       // op4ratio, 0 to 12
+  op4amp:k init 0.0282205 // Operator 4: Amplitude, 0 to 1
+  op4ratio:k init 3       // Operator 4: Ratio, 0 to 12
 
-  op4att:k init 1.85547   // op4att, 1e-06 to 3
-  op4dec:k init 1.85547   // op4dec, 1e-06 to 2
-  op4sus:k init 1         // op4sus, 0 to 1
-  op4rel:k init 0.808821  // op4rel, 1e-06 to 4
+  op4att:k init 1.85547   // Operator 4: A, 1e-06 to 3
+  op4dec:k init 1.85547   // Operator 4: D, 1e-06 to 2
+  op4sus:k init 1         // Operator 4: S, 0 to 1
+  op4rel:k init 0.808821  // Operator 4: R, 1e-06 to 4
 
-  op3amp:k init 0.607939  // op3amp, 0 to 1
-  op3ratio:k init 1       // op3ratio, 0 to 12
+  op3amp:k init 0.607939  // Operator 3: Amplitude, 0 to 1
+  op3ratio:k init 1       // Operator 3: Ratio, 0 to 12
 
-  op3att:k init 0.876041  // op3att, 1e-06 to 3
-  op3dec:k init 0.685323  // op3dec, 1e-06 to 2
-  op3sus:k init 0.874917  // op3sus, 0 to 1
-  op3rel:k init 0.246831  // op3rel, 1e-06 to 4
+  op3att:k init 0.876041  // Operator 3: A, 1e-06 to 3
+  op3dec:k init 0.685323  // Operator 3: D, 1e-06 to 2
+  op3sus:k init 0.874917  // Operator 3: S, 0 to 1
+  op3rel:k init 0.246831  // Operator 3: R, 1e-06 to 4
 
-  op2amp:k init 0.822461  // op2amp, 0 to 1
-  op2ratio:k init 2       // op2ratio, 0 to 12
+  op2amp:k init 0.822461  // Operator 2: Amplitude, 0 to 1
+  op2ratio:k init 2       // Operator 2: Ratio, 0 to 12
 
-  op2att:k init 1.93253   // op2att, 1e-06 to 3
-  op2dec:k init 0.213936  // op2dec, 1e-06 to 2
-  op2sus:k init 0.919564  // op2sus, 0 to 1
-  op2rel:k init 1.47231   // op2rel, 1e-06 to 4
+  op2att:k init 1.93253   // Operator 2: A, 1e-06 to 3
+  op2dec:k init 0.213936  // Operator 2: D, 1e-06 to 2
+  op2sus:k init 0.919564  // Operator 2: S, 0 to 1
+  op2rel:k init 1.47231   // Operator 2: R, 1e-06 to 4
 
-  op1amp:k init 0.418431  // op1amp, 0 to 1
-  op1ratio:k init 1       // op1ratio, 0 to 12
+  op1amp:k init 0.418431  // Operator 1: Amplitude, 0 to 1
+  op1ratio:k init 1       // Operator 1: Ratio, 0 to 12
 
-  op1att:k init 0.25791   // op1att, 1e-06 to 3
-  op1dec:k init 0.32575   // op1dec, 1e-06 to 2
-  op1sus:k init 0.261185  // op1sus, 0 to 1
-  op1rel:k init 1.78433   // op1rel, 1e-06 to 4
+  op1att:k init 0.25791   // Operator 1: A, 1e-06 to 3
+  op1dec:k init 0.32575   // Operator 1: D, 1e-06 to 2
+  op1sus:k init 0.261185  // Operator 1: S, 0 to 1
+  op1rel:k init 1.78433   // Operator 1: R, 1e-06 to 4
 
-  fb1:k init 0            // fb1, 0 to 1
+  fb1:k init 0            // Feedback, 0 to 1
   op6:a init 0
 
   fase7:a = phasor:a(cps * op7ratio)

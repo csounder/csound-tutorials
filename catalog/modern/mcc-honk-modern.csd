@@ -35,44 +35,44 @@ endop
 instr 1                                  // wgbowedbar instrument
   porttime:k = linseg:k(0, 0.001, 0.05)  // portamento time used to smooth value changes from widgets
 
-  gamp@global:k = 0.85                   // amp, 0 to 1
-  gvel@global:k init 0.66                // vel, 0 to 1
+  gamp@global:k = 0.85                   // Input: Amplitude, 0 to 1
+  gvel@global:k init 0.66                // Input: Velocity, 0 to 1
 
   // bow position
-  gpos@global:k init 0.7                 // pos, 0 to 1
+  gpos@global:k init 0.7                 // Bowing position: Manual, 0 to 1
   pos:k = portk(gpos, porttime)
-  gPosModDep@global:k init 0.25          // PosModDep, 0 to 0.5
-  gPosModRte@global:k init 3             // PosModRte, 0.01 to 50
+  gPosModDep@global:k init 0.25          // Bowing position: Depth, 0 to 0.5
+  gPosModRte@global:k init 3             // Bowing position: Rate, 0.01 to 50
   if gPosModDep > 0 then                 // if modulation depth greater than zero...
   PosMod:k = rspline:k(-gPosModDep, gPosModDep, gPosModRte * 0.5, gPosModRte)
   pos = limit:k(pos + PosMod, 0, 1)
   endif
 
   // bow pressure
-  gbowpres@global:k init 0.45            // bowpres, 0 to 1
+  gbowpres@global:k init 0.45            // Bowing pressure: Manual, 0 to 1
   bowpres:k = portk(gbowpres, porttime)
-  gBowPresDep@global:k init 0.25         // BowPresDep, 0 to 0.5
-  gBowPresRte@global:k init 3.5          // BowPresRte, 0.01 to 50
+  gBowPresDep@global:k init 0.25         // Bowing pressure: Depth, 0 to 0.5
+  gBowPresRte@global:k init 3.5          // Bowing pressure: Rate, 0.01 to 50
   if gBowPresDep > 0 then                // if modulation depth greater than zero...
   BowPresMod:k = rspline:k(-gBowPresDep, gBowPresDep, gBowPresRte * 0.5, gBowPresRte)
   bowpres = limit:k(bowpres + BowPresMod, 0, 1)
   endif
-  BowPresVel:i = 0                       // BowPresVel, 0 to 1
+  BowPresVel:i = 0                       // Bowing pressure: Velocity, 0 to 1
   VelPres:i = BowPresVel * p5 / 127      // velocity to bow pressure
   bowpres = limit:k(bowpres + VelPres, 0, 1) // limit to prevent out of range values that could result from the combination of manual, random and velocity control of bow pressure
   BowPresScale:k = tablei:k(bowpres, gPresScale, 1) // read pressure amplitude scale value from table (n.b. higher bow pressure values demand amplitude scaling)
   BowPresScale = portk(BowPresScale, porttime) // smooth changes in bow pressure amplitude scaling
   bowpres = scale(bowpres, 0.2, 20.00)   // remap bow pressure value from 0 - 1 to 0.2 - 20
 
-  gAEnv@global:k init 0                  // AEnv, 0 to 1
-  gAAttTim@global:k init 0.1             // AAttTim, 0 to 2
-  gADecTim@global:k init 0.1             // ADecTim, 0.001 to 5
-  gASusLev@global:k init 1               // ASusLev, 0 to 1
-  gARelTim@global:k init 0.1             // ARelTim, 0 to 2
+  gAEnv@global:k init 0                  // Input: Envelope, 0 to 1
+  gAAttTim@global:k init 0.1             // Input: Attack time, 0 to 2
+  gADecTim@global:k init 0.1             // Input: Decay time, 0.001 to 5
+  gASusLev@global:k init 1               // Input: Sustain level, 0 to 1
+  gARelTim@global:k init 0.1             // Input: Release time, 0 to 2
 
-  gRvbSend@global:k init 0.2             // RvbSend, 0 to 1
-  gRvbSize@global:k init 0.6             // RvbSize, 0.5 to 0.99
-  gwidth@global:k init 0.3               // width, 0 to 1
+  gRvbSend@global:k init 0.2             // Output: Reverb send, 0 to 1
+  gRvbSize@global:k init 0.6             // Output: Reverb size, 0.5 to 0.99
+  gwidth@global:k init 0.3               // Output: Width, 0 to 1
 
   gamp = portk(gamp, porttime)
 
@@ -92,8 +92,8 @@ instr 1                                  // wgbowedbar instrument
   gamp = scale(gamp, 0, 4)
   kamp:k = limit:k(iamp + gamp, 0, 10)
 
-  ggain@global:k init 0.95               // gain, 0 to 1
-  gconst@global:k init 0.97              // const, 0 to 1
+  ggain@global:k init 0.95               // Feedback: Feedback, 0 to 1
+  gconst@global:k init 0.97              // Feedback: Discord, 0 to 1
   kSwitch:k = changed(gconst)
   if kSwitch=1 then                      // if i-rate variable change trigger is '1'...
   reinit UPDATE                          // begin a reinitialisation pass from label 'update'
@@ -103,7 +103,7 @@ UPDATE:
   rireturn                               // return from reinitialisation pass to performance time passes
 
   // output level control
-  gOutGain@global:k init 0.5             // OutGain, 0 to 10
+  gOutGain@global:k init 0.5             // Output: Level, 0 to 10
   env:a = linsegr:a(1, i(gARelTim), 0)   // anti-click envelope
   bowedbar = bowedbar * gOutGain * env * BowPresScale
 

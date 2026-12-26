@@ -21,10 +21,10 @@ gOnOff@global:k init 0       // Scrape!
 
 // sliders                     min   | max   | exp | type |   disp     | width | height | x   | y
 gamp@global:k init 0.03      // Amplitude, 0 to 1
-gdettack@global:k init 0.01  // idettack (i-rate), .001 to 1
-gnum@global:k init 500       // Number of Particles (i-rate), .0001 to 1000
-gdamp@global:k init -1       // Damping (i-rate), -5 to .05
-gmaxshake@global:k init 0    // Energy Feedback (i-rate), 0 to 1
+gdettack@global:k init 0.01  // Detected attack, .001 to 1
+gnum@global:k init 500       // Number of particles, .0001 to 1000
+gdamp@global:k init -1       // Damping, -5 to .05
+gmaxshake@global:k init 0    // Energy feedback, 0 to 1
 // set initial values of fltk valuators
 // value | handle
 

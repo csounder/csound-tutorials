@@ -56,20 +56,20 @@ instr 1
   inL:a = diskin2:a("fox.wav", 1, 0, 1)           // the live input
   inR:a = inL
   // ainL,ainR diskin "SynthPad.wav",1,0,1 ;USE FOR TESTING
-  speed:k init 1                                  // speed, 0 to 4
-  buflen:k init 1                                 // buflen, 0.1 to 20
-  semis:k init 0                                  // semis, -24 to 24
-  cents:k init 0                                  // cents, -100 to 100
+  speed:k init 1                                  // Speed, 0 to 4
+  buflen:k init 1                                 // Buf size, 0.1 to 20
+  semis:k init 0                                  // Semitones, -24 to 24
+  cents:k init 0                                  // Cents, -100 to 100
 
   kscale:k = semitone(semis) * cent(cents)
   kscale init 1
 
-  mix:k init 1                                    // mix, 0 to 1
-  feedback:k init 0                               // FB, 0 to 1.5
-  lev:k init 0.5                                  // lev, 0 to 1
+  mix:k init 1                                    // Mix, 0 to 1
+  feedback:k init 0                               // Feedback, 0 to 1.5
+  lev:k init 0.5                                  // Level, 0 to 1
 
   // set FFT attributes
-  att_table:k init 5                              // att_table, 1 to 8
+  att_table:k init 5                              // FFT size, 1 to 8
 
   trig:k = changed(att_table)
   if trig == 1 then

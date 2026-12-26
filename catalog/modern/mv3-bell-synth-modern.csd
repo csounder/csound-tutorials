@@ -56,22 +56,22 @@ endop
 
 instr 1
 
-  att:i = 0.001     // att, 0.001 to 1
-  dec:i = 0.5       // dec, 0 to 1
-  sus:i = 0.8       // sus, 0 to 1
-  rel:i = 0.2       // rel, 0.01 to 1
-  det:k init 0      // detune, -1 to 1
-  semi:k init 0     // semi, -24 to 12
-  cut:k init 3000   // cutoff, 200 to 12000
-  spread:k init 0.5 // spread, 0 to 1
-  lfoamp:k init 0   // lfoamp, 0 to 5
-  lforate:k init 0  // lforate, 0 to 10
+  att:i = 0.001     // Adsr: Attack, 0.001 to 1
+  dec:i = 0.5       // Adsr: Decay, 0 to 1
+  sus:i = 0.8       // Adsr: Sustain, 0 to 1
+  rel:i = 0.2       // Adsr: Release, 0.01 to 1
+  det:k init 0      // Tune: Detune, -1 to 1
+  semi:k init 0     // Tune: Semitones, -24 to 12
+  cut:k init 3000   // Tune: Cutoff, 200 to 12000
+  spread:k init 0.5 // Tune: Spread, 0 to 1
+  lfoamp:k init 0   // Stereo chorus: LFO amplitude, 0 to 5
+  lforate:k init 0  // Stereo chorus: LFO rate, 0 to 10
   index:k = chnget:k("fmamp")
   fmrate:k = chnget:k("fmrate")
-  cutoff:k init 3000 // cutoff, 200 to 12000
+  cutoff:k init 3000 // Tune: Cutoff 2, 200 to 12000
   reso:k = chnget:k("resonance")
-  kc1:k init 0      // chanx
-  kc2:k init 0      // chany
+  kc1:k init 0      // X
+  kc2:k init 0      // Y
   // midi
   midinn:i = p4
   amp:i = 1 * p5 / 127
@@ -112,8 +112,8 @@ endin
 // stereo chorus
 instr 10
 
-  k1:k init 0       // chdepth, 0 to 10
-  k2:k init 0       // chrate, 0 to 10
+  k1:k init 0       // Stereo chorus: Depth, 0 to 10
+  k2:k init 0       // Stereo chorus: Rate, 0 to 10
   fxdepth:k = portk(k1, 0.01)
   fxrate:k = portk(k2, 0.01)
 
@@ -124,9 +124,9 @@ instr 10
 endin
 
 instr 12            // reverb
-  trig:k init 0     // onoff
-  level:k init 0.7  // level, 0 to 1
-  size:k init 0.8   // size, 0.1 to 0.99
+  trig:k init 0     // Reverb: On
+  level:k init 0.7  // Reverb: Level, 0 to 1
+  size:k init 0.8   // Reverb: Size, 0.1 to 0.99
   if trig=1 then
 
   al:a, ar:a reverbsc grev1, grev2, size, 16000, sr, 0

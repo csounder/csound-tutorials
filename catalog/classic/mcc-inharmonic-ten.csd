@@ -36,7 +36,7 @@ gkPartAmp10 init      1-.3         ; 10, 0 to 1
 
 ; SLIDERS                   MIN | MAX  | EXP | TYPE | DISP  | WIDTH | HEIGHT | X | Y
 gkfund    init      437            ; Fundemental (Hertz), 20 to 10000
-gkamp     init      0.3            ; Global Amplitude, 0 to 1
+gkamp     init      0.3            ; Global amplitude, 0 to 1
 ; VALUE BOXES         MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
 gkratio1  init      272/437        ; Ratio 1, .125 to 8
 gkratio2  init      538/437        ; Ratio 2, .125 to 8

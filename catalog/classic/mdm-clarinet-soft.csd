@@ -88,7 +88,7 @@ irho      =         1.21                  ; air density
 iz0       =         (irho*ic)/ist
 
 ; [INITIALISE VARIABLES]
-kuf1      init      0                     ; normal volume flow
+kuf1      init      0                     ; Normal volume flow
 apm1      init      0                     ; mouthpiece pressure at t=0 is 0
 apr2      init      0                     ; reflected pressure wave from the tube
 kx1       init      ihr                   ; previous reed aperture (at t=-1)

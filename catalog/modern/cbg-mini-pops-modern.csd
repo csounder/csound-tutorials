@@ -348,58 +348,58 @@ instr 1999                      // the end
 endin
 
 instr 1                         // read widgets
-  gtempo@global:k init 115      // tempo, 40 to 480
+  gtempo@global:k init 115      // Tempo, 40 to 480
 
   // volume controls
-  gbassdrum@global:k init 0.6   // bassdrum, 0 to 1
-  gsnare1@global:k init 0.6     // snare1, 0 to 1
-  gsnare2@global:k init 0.6     // snare2, 0 to 1
-  grimshot@global:k init 0.6    // rimshot, 0 to 1
-  gcymbal1@global:k init 0.6    // cymbal1, 0 to 1
-  gcymbal2@global:k init 0.6    // cymbal2, 0 to 1
-  gbongo1@global:k init 0.6     // bongo1, 0 to 1
-  gbongo2@global:k init 0.6     // bongo2, 0 to 1
-  gbongo3@global:k init 0.6     // bongo3, 0 to 1
-  gclaves@global:k init 0.6     // claves, 0 to 1
-  gcowbell@global:k init 0.6    // cowbell, 0 to 1
-  gguiro@global:k init 0.6      // guiro, 0 to 1
-  gmaracas@global:k init 0.6    // maracas, 0 to 1
-  gquijada@global:k init 0.6    // quijada, 0 to 1
-  gtambourine@global:k init 0.6 // tambourine, 0 to 1
+  gbassdrum@global:k init 0.6   // Bass drum, 0 to 1
+  gsnare1@global:k init 0.6     // Snare 1, 0 to 1
+  gsnare2@global:k init 0.6     // Snare 2, 0 to 1
+  grimshot@global:k init 0.6    // Rimshot, 0 to 1
+  gcymbal1@global:k init 0.6    // Cymbal 1, 0 to 1
+  gcymbal2@global:k init 0.6    // Cymbal 2, 0 to 1
+  gbongo1@global:k init 0.6     // Bongo 1, 0 to 1
+  gbongo2@global:k init 0.6     // Bongo 2, 0 to 1
+  gbongo3@global:k init 0.6     // Bongo 3, 0 to 1
+  gclaves@global:k init 0.6     // Claves, 0 to 1
+  gcowbell@global:k init 0.6    // Cowbell, 0 to 1
+  gguiro@global:k init 0.6      // Guiro, 0 to 1
+  gmaracas@global:k init 0.6    // Maracas, 0 to 1
+  gquijada@global:k init 0.6    // Quijada, 0 to 1
+  gtambourine@global:k init 0.6 // Tambourine, 0 to 1
 
   // mute switches
-  gmute1@global:k init 0        // mute1
-  gmute2@global:k init 0        // mute2
-  gmute3@global:k init 0        // mute3
-  gmute4@global:k init 0        // mute4
-  gmute5@global:k init 0        // mute5
-  gmute6@global:k init 0        // mute6
-  gmute7@global:k init 0        // mute7
-  gmute8@global:k init 0        // mute8
-  gmute9@global:k init 0        // mute9
-  gmute10@global:k init 0       // mute10
-  gmute11@global:k init 0       // mute11
-  gmute12@global:k init 0       // mute12
-  gmute13@global:k init 0       // mute13
-  gmute14@global:k init 0       // mute14
-  gmute15@global:k init 0       // mute15
+  gmute1@global:k init 0        // Mutes: 1
+  gmute2@global:k init 0        // Mutes: 2
+  gmute3@global:k init 0        // Mutes: 3
+  gmute4@global:k init 0        // Mutes: 4
+  gmute5@global:k init 0        // Mutes: 5
+  gmute6@global:k init 0        // Mutes: 6
+  gmute7@global:k init 0        // Mutes: 7
+  gmute8@global:k init 0        // Mutes: 8
+  gmute9@global:k init 0        // Mutes: 9
+  gmute10@global:k init 0       // Mutes: 10
+  gmute11@global:k init 0       // Mutes: 11
+  gmute12@global:k init 0       // Mutes: 12
+  gmute13@global:k init 0       // Mutes: 13
+  gmute14@global:k init 0       // Mutes: 14
+  gmute15@global:k init 0       // Mutes: 15
 
   // solo switches
-  gsolo1@global:k init 0        // solo1
-  gsolo2@global:k init 0        // solo2
-  gsolo3@global:k init 0        // solo3
-  gsolo4@global:k init 0        // solo4
-  gsolo5@global:k init 0        // solo5
-  gsolo6@global:k init 0        // solo6
-  gsolo7@global:k init 0        // solo7
-  gsolo8@global:k init 0        // solo8
-  gsolo9@global:k init 0        // solo9
-  gsolo10@global:k init 0       // solo10
-  gsolo11@global:k init 0       // solo11
-  gsolo12@global:k init 0       // solo12
-  gsolo13@global:k init 0       // solo13
-  gsolo14@global:k init 0       // solo14
-  gsolo15@global:k init 0       // solo15
+  gsolo1@global:k init 0        // Solos: 1
+  gsolo2@global:k init 0        // Solos: 2
+  gsolo3@global:k init 0        // Solos: 3
+  gsolo4@global:k init 0        // Solos: 4
+  gsolo5@global:k init 0        // Solos: 5
+  gsolo6@global:k init 0        // Solos: 6
+  gsolo7@global:k init 0        // Solos: 7
+  gsolo8@global:k init 0        // Solos: 8
+  gsolo9@global:k init 0        // Solos: 9
+  gsolo10@global:k init 0       // Solos: 10
+  gsolo11@global:k init 0       // Solos: 11
+  gsolo12@global:k init 0       // Solos: 12
+  gsolo13@global:k init 0       // Solos: 13
+  gsolo14@global:k init 0       // Solos: 14
+  gsolo15@global:k init 0       // Solos: 15
 
   // add up all solo switch values (if greater than '1' then a solo button must be active)
   SoloSum:k = gsolo1 + gsolo2 + gsolo3 + gsolo4 + gsolo5 + gsolo6 + gsolo7 + gsolo8 + gsolo9 + gsolo10 + gsolo11 + gsolo12 + gsolo13 + gsolo14 + gsolo15
@@ -514,27 +514,27 @@ instr 1                         // read widgets
   endif
 
   // rhythm buttons
-  gbut1@global:k init 0         // but1
-  gbut2@global:k init 1         // but2
-  gbut3@global:k init 0         // but3
-  gbut4@global:k init 0         // but4
-  gbut5@global:k init 0         // but5
-  gbut6@global:k init 0         // but6
-  gbut7@global:k init 0         // but7
-  gbut8@global:k init 0         // but8
-  gbut9@global:k init 0         // but9
-  gbut10@global:k init 0        // but10
+  gbut1@global:k init 0         // Buttons: 1
+  gbut2@global:k init 1         // Buttons: 2
+  gbut3@global:k init 0         // Buttons: 3
+  gbut4@global:k init 0         // Buttons: 4
+  gbut5@global:k init 0         // Buttons: 5
+  gbut6@global:k init 0         // Buttons: 6
+  gbut7@global:k init 0         // Buttons: 7
+  gbut8@global:k init 0         // Buttons: 8
+  gbut9@global:k init 0         // Buttons: 9
+  gbut10@global:k init 0        // Buttons: 10
 
   // derive a value for upper/lower row by using the two switches (r1 and r2) as radio buttons
-  gUpperLower@global:k init 1   // upper row 1 or lower row 2, 1 to 2
+  gUpperLower@global:k init 1   // Upper row 1 or lower row 2, 1 to 2
 
   // miscellaneos controls
-  gvolume@global:k init 0.4     // volume, 0 to 1
-  gdist@global:k init 0         // dist, 0 to 1
-  gcomp@global:k init 0         // comp
-  gfold@global:k = 0            // fold, 0 to 1
-  gOnOff@global:k init 1        // OnOff
-  gcutup@global:k init 0        // cutup
+  gvolume@global:k init 0.4     // Volume, 0 to 1
+  gdist@global:k init 0         // Distortion, 0 to 1
+  gcomp@global:k init 0         // Compressor
+  gfold@global:k = 0            // Fold, 0 to 1
+  gOnOff@global:k init 1        // On
+  gcutup@global:k init 0        // Cut up
 
   trig1:k = trigger(gOnOff, 0.5, 0) // if on/off switch is turned 'on' generate a '1'
   trig2:k = trigger(gcutup, 0.5, 0) // if 'Mash' button is turned 'on' generate a '1'

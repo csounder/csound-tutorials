@@ -21,28 +21,28 @@ Tab2@global:i = ftgen(2, 0, 256, 1, "fwavblnk.aiff", 0, 0, 0)
 // ; www.csoundforlive.com
 gcenttmp@global:k init 0   // Cents, -100 to 100
 gsemi@global:k init -7     // Semitones, -19 to 5
-gatt@global:k init 0.01    // Attack, 0.001 to 6
-gdec@global:k init 0.8     // Decay, 0 to 1
-gsus@global:k init 0.8     // Sustain, 0 to 1
-grel@global:k init 0.08    // Release, 0.001 to 6
-gkc1@global:k init 10      // Mod Index, 0.001 to 20
-gvdepth@global:k init 0    // vibdep
-gvrate@global:k init 0     // vibrate
+gatt@global:k init 0.01    // Envelope: Attack, 0.001 to 6
+gdec@global:k init 0.8     // Envelope: Decay, 0 to 1
+gsus@global:k init 0.8     // Envelope: Sustain, 0 to 1
+grel@global:k init 0.08    // Envelope: Release, 0.001 to 6
+gkc1@global:k init 10      // Modulation index, 0.001 to 20
+gvdepth@global:k init 0    // Vibrato: Depth
+gvrate@global:k init 0     // Vibrato: Rate
 gspread@global:k init 0.5  // Spread, 0 to 1
 gdetune@global:k init 0    // Detune, -0.5 to 0.5
-glfoamp@global:k init 0    // Lfo Amp, 0 to 50
-glforate@global:k init 4.7 // Lfo Rate, 0 to 20
+glfoamp@global:k init 0    // LFO: Amplitude, 0 to 50
+glforate@global:k init 4.7 // LFO: Rate, 0 to 20
 gkq@global:k init 0        // Resonance, 0 to 1
-glfotype@global:k init 1   // LFO Shape, 0 to 5
-gvoices@global:k init 12   // Num Of Voices, 1 to 24
-gdelfo@global:k init 0.5   // Lfo Onset Delay, 0 to 30
-gfco@global:k init 20000   // Filter Cutoff Freq, 20 to 20000
-gfiltatt@global:k init 1   // Filter Attack, 0.01 to 5
-gfiltdec@global:k init 1   // Filter Decay, 0 to 1
-gfiltsus@global:k init 1   // Filter Sustain, 0 to 1
-gfiltrel@global:k init 0.5 // Filter Release, 0.001 to 6
-gfqstart@global:k init 0   // fqstart
-gfiltadsrbypass@global:k init 0 // Filtadsrbypass, 0 to 1
+glfotype@global:k init 1   // LFO: Shape, 0 to 5
+gvoices@global:k init 12   // Number of voices, 1 to 24
+gdelfo@global:k init 0.5   // LFO: Onset delay, 0 to 30
+gfco@global:k init 20000   // Filter: Cutoff frequency, 20 to 20000
+gfiltatt@global:k init 1   // Filter: Attack, 0.01 to 5
+gfiltdec@global:k init 1   // Filter: Decay, 0 to 1
+gfiltsus@global:k init 1   // Filter: Sustain, 0 to 1
+gfiltrel@global:k init 0.5 // Filter: Release, 0.001 to 6
+gfqstart@global:k init 0   // Start frequency
+gfiltadsrbypass@global:k init 0 // Filter: ADSR bypass, 0 to 1
 
 turnon 2
 

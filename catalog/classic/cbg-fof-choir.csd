@@ -245,33 +245,33 @@ amix      ChoVoice  ain, kDtnDep, kDtnRte, ifn, icount+1, invoices ; .. call the
           endop
 
           instr     1                                           ; instrument that continuously scans widgets
-gkmonopoly init      1                                          ; monopoly
-gkDtnDep  init      1                                           ; DtnDep, 0 to 4
-gkDtnRte  init      0.2                                         ; DtnRte, 0.01 to 40
-gkvibdep  init      0.35                                        ; vibdep, 0 to 2
-gkmodrte  init      5                                           ; modrte, 0.1 to 20
-gktrmdep  init      0.2                                         ; trmdep, 0 to 1
-gklevel   init      0.6                                         ; lev, 0 to 5
-gkvowel   =         0                                           ; vowel, 0 to 1
-gkoct     =         0                                           ; oct
-gkLegTim  init      0.025                                       ; LegTim, 0.005 to 0.3
-gkRvbMix  init      0.15                                        ; RvbMix, 0 to 1
-gkRvbSize init      0.82                                        ; RvbSize, 0.5 to 1
+gkmonopoly init      1                                          ; Polyphonic
+gkDtnDep  init      1                                           ; Detune depth, 0 to 4
+gkDtnRte  init      0.2                                         ; Detune rate, 0.01 to 40
+gkvibdep  init      0.35                                        ; Vibrato depth, 0 to 2
+gkmodrte  init      5                                           ; Modulator: Modulation rate, 0.1 to 20
+gktrmdep  init      0.2                                         ; Tremolo depth, 0 to 1
+gklevel   init      0.6                                         ; Level, 0 to 5
+gkvowel   =         0                                           ; Vowel, 0 to 1
+gkoct     =         0                                           ; Octave
+gkLegTim  init      0.025                                       ; Legato time, 0.005 to 0.3
+gkRvbMix  init      0.15                                        ; Reverb: Mix, 0 to 1
+gkRvbSize init      0.82                                        ; Reverb: Size, 0.5 to 1
 kporttime linseg    0, 0.001, 0.1                               ; portamento time (ramps up quickly from zero to a held value)
 gkvowel   portk     gkvowel, kporttime                          ; apply portamento smoothing
 gkoct     portk     gkoct, kporttime
 gkFiltOnOff init      0                                         ; FiltOnOff
-gkcf      =         0                                           ; cf
-gkbw      =         0                                           ; bw
+gkcf      =         0                                           ; Filter: Cutoff frequency
+gkbw      =         0                                           ; Bandwidth
 gkcf      portk     cpsoct(gkcf), kporttime                     ; apply portamento smoothing
 gkbw      portk     gkbw*gkcf, kporttime                        ; apply portamento smoothing
-gkFormScale init      1                                         ; FormScale, 0.25 to 4
-gkBWScale init      1                                           ; BWScale, 0.5 to 8
-gkFAmp1   init      1                                           ; FAmp1, 0 to 1
-gkFAmp2   init      1                                           ; FAmp2, 0 to 1
-gkFAmp3   init      1                                           ; FAmp3, 0 to 1
-gkFAmp4   init      1                                           ; FAmp4, 0 to 1
-gkFAmp5   init      1                                           ; FAmp5, 0 to 1
+gkFormScale init      1                                         ; Frequency scale, 0.25 to 4
+gkBWScale init      1                                           ; Bandwidth scale, 0.5 to 8
+gkFAmp1   init      1                                           ; F amplitude 1, 0 to 1
+gkFAmp2   init      1                                           ; F amplitude 2, 0 to 1
+gkFAmp3   init      1                                           ; F amplitude 3, 0 to 1
+gkFAmp4   init      1                                           ; F amplitude 4, 0 to 1
+gkFAmp5   init      1                                           ; F amplitude 5, 0 to 1
           endin
 
           instr     2                                           ; triggered via MIDI
@@ -296,10 +296,10 @@ iactive   =         i(gkactive)                                 ; number of acti
           endin
 
           instr     3
-ivoice    =         5                                           ; voice, 1 to 5: Bass | Tenor | Countertenor | Alto | Soprano
-imoddel   =         0.3                                         ; moddel, 0 to 2
-imodris   =         2                                           ; modris, 0 to 4
-invoices  =         6                                           ; nvoices, 1 to 50
+ivoice    =         5                                           ; Voice, 1 to 5: Bass | Tenor | Countertenor | Alto | Soprano
+imoddel   =         0.3                                         ; Modulator: Modulation delay, 0 to 2
+imodris   =         2                                           ; Modulator: Modulation rise, 0 to 4
+invoices  =         6                                           ; Number of voices, 1 to 50
 
 kporttime linseg    0, 0.001, 1                                 ; portamento time function rises quickly from zero to a held value
 kporttime =         kporttime*gkLegTim                          ; scale portamento time function with value from GUI knob widget

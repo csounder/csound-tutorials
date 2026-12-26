@@ -22,9 +22,9 @@ gExit@global:k init 0                     // Exit
 // value display boxes     width | height | x |  y
 
 // min  |   max | exp | type |   disp     | width | height | x | y
-gfreq@global:k init 100                   // Base Frequency, 20 to 20000
+gfreq@global:k init 100                   // Base frequency, 20 to 20000
 gAmp@global:k init 0.842                  // Amplitude, 0 to 30000
-gFBRatio@global:k init 0.1                // Feedback Ratio, 0 to 1
+gFBRatio@global:k init 0.1                // Feedback ratio, 0 to 1
 
 // instructions and info panel
 

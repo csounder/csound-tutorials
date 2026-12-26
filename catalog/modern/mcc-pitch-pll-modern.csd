@@ -20,13 +20,13 @@ gOnOff@global:k init 1         // On/Off
 // value display boxes  label | width | height | x | y
 
 // sliders                     min   | max | exp | type |  disp   | width | height | x  | y
-gInGain@global:k init 1        // Input Gain, 0 to 5
-gGateThresh@global:k init -20  // Gate Threshold, -90 to 0
+gInGain@global:k init 1        // Input gain, 0 to 5
+gGateThresh@global:k init -20  // Gate threshold, -90 to 0
 gkd@global:k init 0.1          // Feedback, 0 to 1
 gloopf@global:k init 20        // LPF CF: Freq. Range, 20 to 20000
 gloopq@global:k init 1 / 3     // LPF Q: Rise Time of FO, 0.001 to 1
-gklf@global:k init 20          // Lowest Frequency, 20 to 5000
-gkhf@global:k init 1500        // Highest Frequency, 20 to 5000
+gklf@global:k init 20          // Lowest frequency, 20 to 5000
+gkhf@global:k init 1500        // Highest frequency, 20 to 5000
 gthresh@global:k init 0.001    // Threshold, 0.0001 to 0.1
 
 // set initial values for sliders  value | handle

@@ -23,8 +23,8 @@ gk3@global:k init 0       // Exit
 // flbox value for FLslider
 
 gamp@global:k init 0.1    // Amplitude, 0 to .6
-gfreq1@global:k init 10   // freq modulation, 1 to 1000
-gfreq2@global:k init 440  // freq port, 20 to 2000
+gfreq1@global:k init 10   // Freq modulation, 1 to 1000
+gfreq2@global:k init 440  // Freq port, 20 to 2000
 
 instr 1
 

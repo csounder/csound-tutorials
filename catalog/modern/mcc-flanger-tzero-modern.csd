@@ -38,14 +38,14 @@ opcode Flanger(ain:a, rate:k, depth:k, kdelay:k, fback:k, lfoshape:k):a
 endop
 
 instr 1
-  rate:k init 0.15                                     // rate, 0.001 to 40
-  depth:k init 0.005                                   // depth, 0 to 0.01
-  kdelay:k = 0.0001                                    // delay, 0.0001 to 0.1
-  fback:k init 0                                       // fback, -1 to 1
-  level:k init 1                                       // level, 0 to 1
-  lfoshape:k init 1                                    // lfoshape, 1 to 5: parabola | sine | triangle | randomi | randomh
-  ThruZero:k init 1                                    // ThruZero
-  mix:k init 0.5                                       // mix, 0 to 1
+  rate:k init 0.15                                     // Rate, 0.001 to 40
+  depth:k init 0.005                                   // Depth, 0 to 0.01
+  kdelay:k = 0.0001                                    // Delay, 0.0001 to 0.1
+  fback:k init 0                                       // Feedback, -1 to 1
+  level:k init 1                                       // Level, 0 to 1
+  lfoshape:k init 1                                    // LFO shape, 1 to 5: parabola | sine | triangle | randomi | randomh
+  ThruZero:k init 1                                    // Thru zero
+  mix:k init 0.5                                       // Mix, 0 to 1
 
   // a1,a2 ins     ;read live stereo audio input
   a1:a = pinkish(0.2)                                  // for testing...

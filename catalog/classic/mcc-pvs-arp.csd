@@ -22,9 +22,9 @@ gkOnOff   init      1                             ; On/Off
 ; SLIDERS                   MIN   | MAX | EXP | TYPE |    DISP   | WIDTH | HEIGHT | X  | Y
 gkdepth   init      .95                           ; Depth, 0 to 1
 gkgain    init      1                             ; Gain, 0 to 20
-gkLFOdepth init      .1                           ; LFO Depth, 0 to .5
-gkLFOoffset init      0.11                        ; LFO Offset, 0 to 1
-gkLFOspeed init      0.17                         ; LFO Speed, .001 to 2000
+gkLFOdepth init      .1                           ; LFO depth, 0 to .5
+gkLFOoffset init      0.11                        ; LFO offset, 0 to 1
+gkLFOspeed init      0.17                         ; LFO speed, .001 to 2000
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; FLBUTBANK  TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE

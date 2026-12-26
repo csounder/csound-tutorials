@@ -163,7 +163,7 @@ kFeed     init      0.5                             // Feed, 0 to 1
 kCut      init      0.5                             // Cut, 0 to 1
 
 // Use analog input 4 to control OnOff
-kOnOff    init      0.5                             // OnOff, 0 to 1
+kOnOff    init      0.5                             // On, 0 to 1
 
 // All arguments are normalized (0-1)
 

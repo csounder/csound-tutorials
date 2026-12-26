@@ -18,12 +18,12 @@ i_:i = ftgen(1000, 0, 256, 10, 1)
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)       // portamento time ramps up from zero
-  gshape@global:k = 1                         // amount, 0.1 to 100
+  gshape@global:k = 1                         // Power, 0.1 to 100
   gshape = portk(gshape, porttime)
-  glevel@global:k = 0.5                       // level, 0 to 50
+  glevel@global:k = 0.5                       // Level, 0 to 50
   glevel = portk(glevel, porttime)
   glevel = portk(glevel, porttime)
-  gTestTone@global:k init 0                   // TestTone
+  gTestTone@global:k init 0                   // Sine test
   if gTestTone == 1 then                      // if test tone selected...
   oct:k = rspline:k(4, 8, 0.2, 0.5)
   sigL:a = poscil:a(1, cpsoct(oct), gsine)    // ...generate a tone

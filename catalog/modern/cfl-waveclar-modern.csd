@@ -17,31 +17,31 @@ Tab1@global:i = ftgen(1, 0, 4096, 10, 1)
 // ; Wave Clarinet
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
-gatt@global:k init 0.001    // Attack, 0.001 to 6
-gdec@global:k init 1        // Decay, 0 to 1
-gsus@global:k init 1        // Sustain, 0 to 1
-grel@global:k init 1        // Release, 0.001 to 6
-glfotype@global:k init 1    // LFO Shape, 0 to 5
+gatt@global:k init 0.001    // Envelope: Attack, 0.001 to 6
+gdec@global:k init 1        // Envelope: Decay, 0 to 1
+gsus@global:k init 1        // Envelope: Sustain, 0 to 1
+grel@global:k init 1        // Envelope: Release, 0.001 to 6
+glfotype@global:k init 1    // LFO: Shape, 0 to 5
 gspread@global:k init 0.5   // Spread, 0 to 1
 gdetune@global:k init 0     // Detune, -0.05 to 0.05
-glfoamp@global:k init 0     // Lfo Amp, 0 to 2
-glforate@global:k init 4.7  // Lfo Rate, 0 to 20
+glfoamp@global:k init 0     // LFO: Amplitude, 0 to 2
+glforate@global:k init 4.7  // LFO: Rate, 0 to 20
 gkq@global:k init 0         // Resonance, 0 to 1
-gcenttmp@global:k init 0    // cents
-gsemi@global:k init 0       // semitones
-gvoices@global:k init 12    // Num Of Voices, 1 to 24
-gvibamp@global:k init 0.06  // Vibrato Amount, 0 to 0.5
-gtime@global:k init 0       // time
-gvibf@global:k init 0       // Vibrato Rate, 0 to 10
+gcenttmp@global:k init 0    // Cents
+gsemi@global:k init 0       // Semitones
+gvoices@global:k init 12    // Number of voices, 1 to 24
+gvibamp@global:k init 0.06  // Vibrato: Amount, 0 to 0.5
+gtime@global:k init 0       // Time
+gvibf@global:k init 0       // Vibrato: Rate, 0 to 10
 gnoise@global:k init 0.3    // Breath, 0 to 1.5
-gdet@global:k init 0        // det
-gdelfo@global:k init 0.5    // Lfo Onset Delay, 0 to 30
-gfco@global:k init 20000    // Filter Cutoff Freq, 20 to 20000
-gfiltatt@global:k init 1    // Filter Attack, 0.001 to 6
-gfiltdec@global:k init 1    // Filter Decay, 0 to 1
-gfiltsus@global:k init 1    // Filter Sustain, 0 to 1
-gfiltrel@global:k init 0.5  // Filter Release, 0.001 to 6
-gfiltadsrbypass@global:k init 0 // Filtadsrbypass, 0 to 1
+gdet@global:k init 0        // Detune 2
+gdelfo@global:k init 0.5    // LFO: Onset delay, 0 to 30
+gfco@global:k init 20000    // Filter: Cutoff frequency, 20 to 20000
+gfiltatt@global:k init 1    // Filter: Attack, 0.001 to 6
+gfiltdec@global:k init 1    // Filter: Decay, 0 to 1
+gfiltsus@global:k init 1    // Filter: Sustain, 0 to 1
+gfiltrel@global:k init 0.5  // Filter: Release, 0.001 to 6
+gfiltadsrbypass@global:k init 0 // Filter: ADSR bypass, 0 to 1
 
 turnon 2
 

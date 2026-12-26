@@ -15,7 +15,7 @@ nchnls = 2
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
 gloop@global:k init 1   // Loop, 0 to 1
-gpitch@global:k init 1  // Play Spd, -4 to 4
+gpitch@global:k init 1  // Play speed, -4 to 4
 
 seed 0
 
@@ -28,7 +28,7 @@ instr 1
 
   trig:k = metro(100)
   if (trig == 1) then
-  change:k init 0       // change
+  change:k init 0       // Change
   endif
 
   kSwitch:k = changed(change)

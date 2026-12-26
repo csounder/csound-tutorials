@@ -15,7 +15,7 @@ nchnls    =         2
 ; sr is set by the host
 
           instr     1         ; read button an trigger a note event accordingly
-gkPlaySound init      1       ; PlaySound
+gkPlaySound init      1       ; Draw sword
           if trigger:k(gkPlaySound,0.5,0)==1 then
           event     "i", 2, 0, -1
           endif
@@ -35,12 +35,12 @@ aMix      PARTIAL   aInSig, aQ, iResFreqBase, iResFreqRange, iResOffset, iNParti
           instr     2         ; 'drawing a sword' sound effect
 
 ; drawing of the sword part of the sound
-iDrawDur  =         0.7       ; DrawDuration, 0.01 to 2
-iRoughness =         1000     ; TexturalDensity, 100 to 10000
+iDrawDur  =         0.7       ; Drawing sword: Duration, 0.01 to 2
+iRoughness =         1000     ; Drawing sword: Density, 100 to 10000
 kEnv      expseg    0.1, 0.3 * (iDrawDur/0.7), 1, iDrawDur-0.4, 1, 0.1 * (iDrawDur/0.7), 0.1, 1, 0.1
 aDraw     dust2     0.1*(kEnv-0.1), iRoughness
 aDraw     reson     aDraw, 8000, 3000, 1
-iFB       =         0.17      ; Feedback, 0 to 0.249
+iFB       =         0.17      ; Drawing sword: Feedback, 0 to 0.249
 aFreq1    expseg    300, (0.3*(iDrawDur/0.7)) + (iDrawDur-0.4), 811, 1, 811
 aFreq2    expseg    717, (0.3*(iDrawDur/0.7)) + (iDrawDur-0.4), 933, 1, 933
 aDraw     wguide2   aDraw, aFreq1, aFreq2, 10000, 10000, iFB, iFB
@@ -51,8 +51,8 @@ aDraw     dcblock2  aDraw
 ; ringing
           seed      879
 aQ        linseg    1, (0.3*(iDrawDur/0.7)) + (iDrawDur-0.4), 1, 0.05, 800
-iResFreqBase =         1400   ; RingFreqBase, 500 to 6000
-iResFreqRange =         5880  ; RingFreqRange, 500 to 12000
+iResFreqBase =         1400   ; Ringing: Frequency base, 500 to 6000
+iResFreqRange =         5880  ; Ringing: Frequency range, 500 to 12000
 iNPartials =         10
 aRing     PARTIAL   aDraw, aQ, iResFreqBase, iResFreqRange, 2, 20
 aRing     *=        1

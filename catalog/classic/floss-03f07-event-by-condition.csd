@@ -34,7 +34,7 @@ kfoll     downsamp  afoll
 kstat     =         2                                   ; change status to "up"
           elseif kstat == 2 && dbamp(kfoll) < ithresh then ; transition up->down
           event     "i", 3, 0, 1                        ; call instr 3
-kstat     =         1                                   ; change status to "down"
+kstat     =         1                                   ; Change status to down
           endif
           endin
 

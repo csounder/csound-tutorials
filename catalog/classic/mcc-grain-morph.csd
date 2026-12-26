@@ -19,8 +19,8 @@ gkOnOff   init      1                                 ; On/Off
 gkSyncCPS init      0                                 ; Sync Start Phase to CPS
 gkIntegerLoc init      0                              ; Start All Grains at Integer Location
 gkLessZero init      0                                ; Ignore Grains Starting at Phase<0
-gkInterp  init      0                                 ; Interpolate Window
-gkNoInterp init      0                                ; No Interpolate Waveform
+gkInterp  init      0                                 ; Interpolate window
+gkNoInterp init      0                                ; No interpolate waveform
 gkFreqCont init      0                                ; Continual Freq. Modification
 gkSkipInit init      0                                ; Skip Initialisation
 
@@ -28,21 +28,21 @@ gkSkipInit init      0                                ; Skip Initialisation
 
 ; SLIDERS          MIN    |    MAX   | EXP | TYPE |   DISP   | WIDTH | HEIGHT |  X   |  Y
 gkamp     init      0.2                               ; Amplitude, 0 to 1
-gkdur     init      .25                               ; Grain Duration (ms.) *, .001 to 2
-gkpch     init      1                                 ; Pitch *, .016125 to 16
-gkfmd     init      0                                 ; Pitch Offset *, 0 to 2
+gkdur     init      .25                               ; Grain: Duration ms., .001 to 2
+gkpch     init      1                                 ; Pitch: *, .016125 to 16
+gkfmd     init      0                                 ; Pitch: Offset *, 0 to 2
 gkdens    init      5                                 ; Density *, 1 to 500
-gkphs     init      .45                               ; Grain Phase *, 0 to 1
-gkpmd     init      .0055                             ; Grain Phase Random Offset *, 0 to 1
+gkphs     init      .45                               ; Grain: Phase *, 0 to 1
+gkpmd     init      .0055                             ; Grain: Phase Random Offset *, 0 to 1
 gkfrpow   init      0                                 ; Distribution of Random Frequency Variation, -2 to 2
 gkprpow   init      0                                 ; Distribution of Random Phase Variation, -2 to 2
 gkseedL   init      0                                 ; , 0 to 2147483646
-gkseedR   init      0                                 ; Seed Value L/R, 0 to 2147483646
+gkseedR   init      0                                 ; Seed value L/R, 0 to 2147483646
 ; FLsetAlign ialign, ihandle
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkmaxolap init      600                               ; Maximum Overlaps, 1 to 1000
-gkwfn     init      1                                 ; Grain Envelope, 1 to 6
+gkmaxolap init      600                               ; Maximum overlaps, 1 to 1000
+gkwfn     init      1                                 ; Grain: Envelope, 1 to 6
 ; TEXT BOXES                                            TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; INITIAL VALUES OF SLIDERS
@@ -63,7 +63,7 @@ gky       init      0
 
 ; RECORD OUTPUT PANEL
 ; BUTTONS                         LABEL       | ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkfileopen init      0                                ; File Open
+gkfileopen init      0                                ; File open
 gkrecord  init      0                                 ; Record
 
 ; END OF FLTK INTERFACE CODE

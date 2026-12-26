@@ -21,17 +21,17 @@ gkmeters  init      1                           ; Meters On/Off
 ; VALUE DISPLAY BOXES   LABEL | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                     MIN   | MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X  | Y
-gkInGain  init      1                           ; Input Gain, 0 to 2
-gkGateThresh init      0.02                     ; Gate Threshold, 0 to 0.3
+gkInGain  init      1                           ; Input gain, 0 to 2
+gkGateThresh init      0.02                     ; Gate threshold, 0 to 0.3
 gkmincps  init      100                         ; Minimum Frequency (cps), 20 to 10000
 gkmaxcps  init      600                         ; Maximum Frequency (cps), 20 to 10000
 gkinitcps init      0                           ; Initial CPS, 0 to 10000
-gkrms     init      0                           ; rms, 0 to 1
-gkcps     init      20                          ; cps, 20 to 10000
+gkrms     init      0                           ; Rms, 0 to 1
+gkcps     init      20                          ; Cps, 20 to 10000
 ; COUNTERS      MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkmedi    init      1                           ; Median CPS, 0 to 111
-gkdowns   init      1                           ; Downsamp., 1 to 4
-gkexcps   init      0                           ; Anal.Freq., 0 to 1000
+gkdowns   init      1                           ; Downsamp, 1 to 4
+gkexcps   init      0                           ; Analysis frequency, 0 to 1000
 gkRMSmedi init      1                           ; Median RMS, 0 to 111
 
 ; SET INITIAL VALUES FOR SLIDERS  VALUE | HANDLE

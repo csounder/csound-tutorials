@@ -49,19 +49,19 @@ asum      sum       a1, a2, a3, a4, a5, a6, a7, a8, a9, a10
           instr     1
 
 ; channel
-kdrive    init      .5       ; detune, 0 to 1
-ksemi1    init      -12      ; semi, -24 to 12
-kcut      init      12000    ; cutoff, 60 to 22000
-kreso     init      .2       ; reso, 0.1 to 0.99
-kspread   init      .5       ; spread, 0 to 1
-iatt      =         .5       ; att, 0.01 to 3
-idec      =         .5       ; dec, 0 to 1
-isus      =         .8       ; sus, 0 to 1
-irel      =         .2       ; rel, 0.01 to 3
-klfoamp   init      0        ; lfoamp, 0 to 100
-klforate  init      0        ; lforate, 0 to 20
-klfoamp2  init      0        ; lfoamp2, 0 to 1000
-klforate2 init      0        ; lforate2, 0 to 10
+kdrive    init      .5       ; Detune, 0 to 1
+ksemi1    init      -12      ; Semitones, -24 to 12
+kcut      init      12000    ; Cutoff, 60 to 22000
+kreso     init      .2       ; Resonance, 0.1 to 0.99
+kspread   init      .5       ; Spread, 0 to 1
+iatt      =         .5       ; ADSR amplitude: Attack, 0.01 to 3
+idec      =         .5       ; ADSR amplitude: Decay, 0 to 1
+isus      =         .8       ; ADSR amplitude: Sustain, 0 to 1
+irel      =         .2       ; ADSR amplitude: Release, 0.01 to 3
+klfoamp   init      0        ; LFO: Amplitude, 0 to 100
+klforate  init      0        ; LFO: Rate, 0 to 20
+klfoamp2  init      0        ; LFO filter: Amplitude, 0 to 1000
+klforate2 init      0        ; LFO filter: Rate, 0 to 10
 ; midi
 imidinn   =         p4
 iamp      =         1*p5/127

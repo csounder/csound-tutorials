@@ -51,30 +51,30 @@ giTTable18 ftgen     0, 0, 64, -2, 12, 2, cpsmidinn(71), 71, 1, 16/15, 9/8, 6/5,
 
           instr     1
 kporttime linseg    0, 0.01, 0.03                               ; CREATE A VARIABLE THAT WILL BE USED FOR PORTAMENTO TIME
-gkinput   init      0                                           ; input
-gkLowCut  init      0                                           ; LowCut
-gkfreq    =         160                                         ; freq, 8.2 to 12542
-gknotnum  init      51                                          ; notnum, 0 to 127
-gkBandpassMode init      1                                      ; BandpassMode, 1 to 3: Bandpass Off | Single Bandpass | Multiple Bandpass
-gkBalanceOnOff init      0                                      ; BalanceOnOff
+gkinput   init      0                                           ; Control: Keyboard input
+gkLowCut  init      0                                           ; Control: Low cut
+gkfreq    =         160                                         ; Control: Frequency, 8.2 to 12542
+gknotnum  init      51                                          ; Control: Note number, 0 to 127
+gkBandpassMode init      1                                      ; Bandpass mode, 1 to 3: Bandpass Off | Single Bandpass | Multiple Bandpass
+gkBalanceOnOff init      0                                      ; Balance
 gkBandwidth =         0.2                                       ; Bandwidth, 0.001 to 100
 gkBandwidth portk     gkBandwidth, kporttime
-gkHarmRatio =         1                                         ; HarmRatio, 1 to 48
+gkHarmRatio =         1                                         ; Harmonic, 1 to 48
 gkHarmRatio port      gkHarmRatio, 0.5
-gkCutoffMode init      1                                        ; CutoffMode, 1 to 2: Fixed | Ratio
+gkCutoffMode init      1                                        ; Cutoff, 1 to 2: Fixed | Ratio
 
-gkcutoff  init      8000                                        ; cutoff, 20 to 20000
-gkCutoffRatio init      8                                       ; CutoffRatio, 1 to 40
-gkfeedback init      0.8                                        ; feedback, -1 to 1
-gkmix     =         1                                           ; mix, 0 to 1
+gkcutoff  init      8000                                        ; Hertz, 20 to 20000
+gkCutoffRatio init      8                                       ; Ratio, 1 to 40
+gkfeedback init      0.8                                        ; Feedback, -1 to 1
+gkmix     =         1                                           ; Waveguide: Mix, 0 to 1
 gkmix     portk     gkmix, kporttime
-gklevel   =         0.7                                         ; level, 0 to 5
+gklevel   =         0.7                                         ; Waveguide: Level, 0 to 5
 gklevel   portk     gklevel, kporttime
 gkfreq    portk     gkfreq, kporttime
 gafreq    interp    gkfreq
-gkStWidth init      0                                           ; StWidth, -0.2 to 0.2
+gkStWidth init      0                                           ; Control: Width, -0.2 to 0.2
 gkDetune  init      0                                           ; Detune
-gkDetuneAmt init      -10                                       ; DetuneAmt, -50 to 50
+gkDetuneAmt init      -10                                       ; Cents, -50 to 50
 
           if changed(gkinput)==1||timeinstk()==1 then
           chnset    sprintfk("visible(%d)", 1-gkinput), "freqID"
@@ -106,7 +106,7 @@ ktrig     trigger   gkinput, 0.5, 2
           endif
 
 ; SOURCE SOUND
-gksource  init      1                                           ; source, 1 to 6: Live | Gravel | Dust | Air | Click | Pluck
+gksource  init      1                                           ; Control: Source, 1 to 6: Live | Gravel | Dust | Air | Click | Pluck
           if gksource==1 then
 gasigL    diskin2   "fox.wav", 1, 0, 1                          ; the live input
 gasigR    =         gasigL

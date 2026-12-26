@@ -26,32 +26,32 @@ gReady@global:i = 0
 gSfilepath@global:S init ""
 
 instr 1
-  gGestureTrigger@global:k init 0  // GestureTrigger
-  gdur@global:k init 4             // dur, 0.1 to 20
-  ginput@global:k init 2           // input, 1 to 6: Sample | Sine | Saw | Square | Tri | Noise
-  gFiltType@global:k init 1        // FiltType, 1 to 5: Lowpass | Bandpass | Reson | Highpass | Moogladder
+  gGestureTrigger@global:k init 0  // Main: Trigger
+  gdur@global:k init 4             // Main: Duration, 0.1 to 20
+  ginput@global:k init 2           // Main: Input, 1 to 6: Sample | Sine | Saw | Square | Tri | Noise
+  gFiltType@global:k init 1        // Main: Filter type, 1 to 5: Lowpass | Bandpass | Reson | Highpass | Moogladder
 
-  gbandwidth@global:k init 0.1     // bandwidth, 0.05 to 2
+  gbandwidth@global:k init 0.1     // Main: Bandwidth, 0.05 to 2
 
-  gkTimeS@global:k init 0.5        // TimeS, 0.01 to 1
-  gTimeC@global:k init -0.4        // TimeC, -40 to 40
-  gTimeE@global:k init 0.05        // TimeE, 0.01 to 1
+  gkTimeS@global:k init 0.5        // Time: Start, 0.01 to 1
+  gTimeC@global:k init -0.4        // Time: Curve, -40 to 40
+  gTimeE@global:k init 0.05        // Time: End, 0.01 to 1
 
-  gTransS@global:k init 0          // TransS, -48 to 48
-  gTransC@global:k init 0          // TransC, -40 to 40
-  gTransE@global:k init 0          // TransE, -48 to 48
+  gTransS@global:k init 0          // Transpose: Start, -48 to 48
+  gTransC@global:k init 0          // Transpose: Curve, -40 to 40
+  gTransE@global:k init 0          // Transpose: End, -48 to 48
 
-  gFilterS@global:k init 14        // FilterS, 4 to 14
-  gFilterC@global:k init -2        // FilterC, -40 to 40
-  gFilterE@global:k init 5         // FilterE, 4 to 14
+  gFilterS@global:k init 14        // Filter: Start, 4 to 14
+  gFilterC@global:k init -2        // Filter: Curve, -40 to 40
+  gFilterE@global:k init 5         // Filter: End, 4 to 14
 
-  gAmpS@global:k init 1            // AmpS, 0 to 1
-  gAmpC@global:k init 0            // AmpC, -40 to 40
-  gAmpE@global:k init 0.5          // AmpE, 0 to 1
+  gAmpS@global:k init 1            // Amplitude: Start, 0 to 1
+  gAmpC@global:k init 0            // Amplitude: Curve, -40 to 40
+  gAmpE@global:k init 0.5          // Amplitude: End, 0 to 1
 
-  gElementAmpS@global:k init 1     // ElementAmpS, 0 to 1
-  gElementAmpC@global:k init 0     // ElementAmpC, -40 to 40
-  gElementAmpE@global:k init 1     // ElementAmpE, 0 to 1
+  gElementAmpS@global:k init 1     // Element amplitude: Start, 0 to 1
+  gElementAmpC@global:k init 0     // Element amplitude: Curve, -40 to 40
+  gElementAmpE@global:k init 1     // Element amplitude: End, 0 to 1
 
   gSfilepath = ""                  // filename
   NewFileTrg:k = changed(gSfilepath) // if a new file is loaded generate a trigger

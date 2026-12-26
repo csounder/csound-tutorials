@@ -35,19 +35,19 @@ gbut2@global:k init 0          // mod
 
 // VCO
 
-gk5@global:k init 1.14         // Amp, 0.001 to 1
+gk5@global:k init 1.14         // Amplitude, 0.001 to 1
 
 red1 = 128
 green1 = 255
 blue1 = 255
 
 // gk6,ih6  FLknob  "Freq", 0.001, sr/2, -1, 1, -1,55, 135, 45
-gk6@global:k init 200          // Freq, 20 to 8000
+gk6@global:k init 200          // Frequency, 20 to 8000
 red1 = 255
 green1 = 0
 blue1 = 0
 
-gk7@global:k init 0.5          // PulseWidth, 0.0001 to 1
+gk7@global:k init 0.5          // Pulse width, 0.0001 to 1
 
 red1 = 0
 green1 = 255
@@ -55,7 +55,7 @@ blue1 = 0
 
 // VCF Moogvcf
 
-gk9@global:k init 0.7          // resonance, 0.0001 to 1
+gk9@global:k init 0.7          // Resonance, 0.0001 to 1
 
 red1 = 255
 green1 = 255

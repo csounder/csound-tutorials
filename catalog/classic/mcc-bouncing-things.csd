@@ -26,32 +26,32 @@ giReady   init      0
 gSfilepath init      ""
 
           instr     1
-gkGestureTrigger init      0      ; GestureTrigger
-gkdur     init      4             ; dur, 0.1 to 20
-gkinput   init      2             ; input, 1 to 6: Sample | Sine | Saw | Square | Tri | Noise
-gkFiltType init      1            ; FiltType, 1 to 5: Lowpass | Bandpass | Reson | Highpass | Moogladder
+gkGestureTrigger init      0      ; Main: Trigger
+gkdur     init      4             ; Main: Duration, 0.1 to 20
+gkinput   init      2             ; Main: Input, 1 to 6: Sample | Sine | Saw | Square | Tri | Noise
+gkFiltType init      1            ; Main: Filter type, 1 to 5: Lowpass | Bandpass | Reson | Highpass | Moogladder
 
-gkbandwidth init      0.1         ; bandwidth, 0.05 to 2
+gkbandwidth init      0.1         ; Main: Bandwidth, 0.05 to 2
 
-gkTimeS   init      0.5           ; TimeS, 0.01 to 1
-gkTimeC   init      -0.4          ; TimeC, -40 to 40
-gkTimeE   init      0.05          ; TimeE, 0.01 to 1
+gkTimeS   init      0.5           ; Time: Start, 0.01 to 1
+gkTimeC   init      -0.4          ; Time: Curve, -40 to 40
+gkTimeE   init      0.05          ; Time: End, 0.01 to 1
 
-gkTransS  init      0             ; TransS, -48 to 48
-gkTransC  init      0             ; TransC, -40 to 40
-gkTransE  init      0             ; TransE, -48 to 48
+gkTransS  init      0             ; Transpose: Start, -48 to 48
+gkTransC  init      0             ; Transpose: Curve, -40 to 40
+gkTransE  init      0             ; Transpose: End, -48 to 48
 
-gkFilterS init      14            ; FilterS, 4 to 14
-gkFilterC init      -2            ; FilterC, -40 to 40
-gkFilterE init      5             ; FilterE, 4 to 14
+gkFilterS init      14            ; Filter: Start, 4 to 14
+gkFilterC init      -2            ; Filter: Curve, -40 to 40
+gkFilterE init      5             ; Filter: End, 4 to 14
 
-gkAmpS    init      1             ; AmpS, 0 to 1
-gkAmpC    init      0             ; AmpC, -40 to 40
-gkAmpE    init      0.5           ; AmpE, 0 to 1
+gkAmpS    init      1             ; Amplitude: Start, 0 to 1
+gkAmpC    init      0             ; Amplitude: Curve, -40 to 40
+gkAmpE    init      0.5           ; Amplitude: End, 0 to 1
 
-gkElementAmpS init      1         ; ElementAmpS, 0 to 1
-gkElementAmpC init      0         ; ElementAmpC, -40 to 40
-gkElementAmpE init      1         ; ElementAmpE, 0 to 1
+gkElementAmpS init      1         ; Element amplitude: Start, 0 to 1
+gkElementAmpC init      0         ; Element amplitude: Curve, -40 to 40
+gkElementAmpE init      1         ; Element amplitude: End, 0 to 1
 
 gSfilepath =         ""           ; filename
 kNewFileTrg changed   gSfilepath  ; if a new file is loaded generate a trigger

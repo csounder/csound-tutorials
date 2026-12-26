@@ -16,11 +16,11 @@ nchnls    =         2
 ; ; www.csoundforlive.com
 
 gkswitch  init      0      ; Switch, 0 to 2
-gkspton   init      1.001  ; Spring Tone, 0.001 to 10.001
-gkspq     init      0.251  ; Spring Rez, 0.001 to 4.001
+gkspton   init      1.001  ; Spring tone, 0.001 to 10.001
+gkspq     init      0.251  ; Spring resonance, 0.001 to 4.001
 gkspdec   init      1.501  ; Splash, 0.001 to 4.001
-gkphil    init      0.1    ; Phil Collins, 0.1 to 1
-gkbw      init      1550   ; BW, 0.001 to 5000
+gkphil    init      0.1    ; Phil collins, 0.1 to 1
+gkbw      init      1550   ; Bandwidth, 0.001 to 5000
 gkcenttmp init      0      ; Cents, 0 to 100
 gksemi    init      0      ; Semitones, 0 to 12
 gkatt     init      0.001  ; Attack, 0.001 to 0.1

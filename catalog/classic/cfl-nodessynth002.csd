@@ -32,27 +32,27 @@ iamp      =         2
 asigL     =         0
 asigR     =         0
 
-iampAtk   =         1    ; AmpAtk, 0.001 to 10
-iampDcy   =         0    ; AmpDcy, 0.001 to 10
-iampSus   =         1    ; AmpSus, 0 to 1
-iampRel   =         1    ; AmpRel, 0.001 to 10
+iampAtk   =         1    ; Envelope: Amplitude attack, 0.001 to 10
+iampDcy   =         0    ; Envelope: Amplitude decay, 0.001 to 10
+iampSus   =         1    ; Envelope: Amplitude sustain, 0 to 1
+iampRel   =         1    ; Envelope: Amplitude release, 0.001 to 10
 
 aampenv   madsr     iampAtk, iampDcy, iampSus, iampRel
 
 ifrq      =         cpsmidinn(p4)
-kamp1_    init      0.4  ; Level 1, 0 to 1
+kamp1_    init      0.4  ; Set 1: Level, 0 to 1
 kamp1     =         kamp1_
 kamp1     port      kamp1, .02, -1
-kpch1     init      0    ; Pitch 1, -24 to 24
+kpch1     init      0    ; Set 1: Pitch, -24 to 24
 kfrq1     =         ifrq * powoftwo(kpch1 / 12)
 
-kwf       init      1    ; Wf, 1 to 5
+kwf       init      1    ; Waveform, 1 to 5
 
 asigA1    oscilikt  iamp * kamp1, kfrq1, kwf
 asigB1    oscil     iamp * kamp1 * .1, kfrq1 * .5, 1
 asigC1    oscil     iamp * kamp1 * .03, kfrq1 * .25, 1
 asig1     =         (asigA1 + asigB1 + asigC1) / 2
-kfratio1_ init      1    ; Ratio 1, 0.5 to 16
+kfratio1_ init      1    ; Set 1: Ratio, 0.5 to 16
 kfratio1  =         kfratio1_
 kfratio1  port      kfratio1, .1, -1
 kfrq1     =         ifrq * kfratio1
@@ -60,25 +60,25 @@ kfscale1  =         .95 + kfratio1 * .05
 asig1     butbp     asig1 * kfscale1, kfrq1, 300
 
 asig1     butlp     asig1, kfrq1
-kpan1_    init      0.2  ; Pan 1, 0 to 1
+kpan1_    init      0.2  ; Set 1: Pan, 0 to 1
 kpan1     =         kpan1_
 kpan1     port      kpan1, .1, -1
 
 asigL     =         asigL + (asig1 * (1 - kpan1) * aampenv)
 asigR     =         asigR + (asig1 * kpan1 * aampenv)
-kamp2_    init      0.3  ; Level 2, 0 to 1
+kamp2_    init      0.3  ; Set 2: Level, 0 to 1
 kamp2     =         kamp2_
 kamp2     port      kamp2, .02, -1
-kpch2     init      0    ; Pitch 2, -24 to 24
+kpch2     init      0    ; Set 2: Pitch, -24 to 24
 kfrq2     =         ifrq * powoftwo(kpch2 / 12)
 
-kwf       init      1    ; Wf, 1 to 5
+kwf       init      1    ; Waveform, 1 to 5
 
 asigA2    oscilikt  iamp * kamp2, kfrq2, kwf
 asigB2    oscil     iamp * kamp2 * .1, kfrq2 * .5, 1
 asigC2    oscil     iamp * kamp2 * .03, kfrq2 * .25, 1
 asig2     =         (asigA2 + asigB2 + asigC2) / 2
-kfratio2_ init      2    ; Ratio 2, 0.5 to 16
+kfratio2_ init      2    ; Set 2: Ratio, 0.5 to 16
 kfratio2  =         kfratio2_
 kfratio2  port      kfratio2, .1, -1
 kfrq2     =         ifrq * kfratio2
@@ -86,25 +86,25 @@ kfscale2  =         .95 + kfratio2 * .05
 asig2     butbp     asig2 * kfscale2, kfrq2, 300
 
 asig2     butlp     asig2, kfrq2
-kpan2_    init      0.4  ; Pan 2, 0 to 1
+kpan2_    init      0.4  ; Set 2: Pan, 0 to 1
 kpan2     =         kpan2_
 kpan2     port      kpan2, .1, -1
 
 asigL     =         asigL + (asig2 * (1 - kpan2) * aampenv)
 asigR     =         asigR + (asig2 * kpan2 * aampenv)
-kamp3_    init      0.25 ; Level 3, 0 to 1
+kamp3_    init      0.25 ; Set 3: Level, 0 to 1
 kamp3     =         kamp3_
 kamp3     port      kamp3, .02, -1
-kpch3     init      0    ; Pitch 3, -24 to 24
+kpch3     init      0    ; Set 3: Pitch, -24 to 24
 kfrq3     =         ifrq * powoftwo(kpch3 / 12)
 
-kwf       init      1    ; Wf, 1 to 5
+kwf       init      1    ; Waveform, 1 to 5
 
 asigA3    oscilikt  iamp * kamp3, kfrq3, kwf
 asigB3    oscil     iamp * kamp3 * .1, kfrq3 * .5, 1
 asigC3    oscil     iamp * kamp3 * .03, kfrq3 * .25, 1
 asig3     =         (asigA3 + asigB3 + asigC3) / 2
-kfratio3_ init      3    ; Ratio 3, 0.5 to 16
+kfratio3_ init      3    ; Set 3: Ratio, 0.5 to 16
 kfratio3  =         kfratio3_
 kfratio3  port      kfratio3, .1, -1
 kfrq3     =         ifrq * kfratio3
@@ -112,25 +112,25 @@ kfscale3  =         .95 + kfratio3 * .05
 asig3     butbp     asig3 * kfscale3, kfrq3, 300
 
 asig3     butlp     asig3, kfrq3
-kpan3_    init      0.6  ; Pan 3, 0 to 1
+kpan3_    init      0.6  ; Set 3: Pan, 0 to 1
 kpan3     =         kpan3_
 kpan3     port      kpan3, .1, -1
 
 asigL     =         asigL + (asig3 * (1 - kpan3) * aampenv)
 asigR     =         asigR + (asig3 * kpan3 * aampenv)
-kamp4_    init      0.2  ; Level 4, 0 to 1
+kamp4_    init      0.2  ; Set 4: Level, 0 to 1
 kamp4     =         kamp4_
 kamp4     port      kamp4, .02, -1
-kpch4     init      12   ; Pitch 4, -24 to 24
+kpch4     init      12   ; Set 4: Pitch, -24 to 24
 kfrq4     =         ifrq * powoftwo(kpch4 / 12)
 
-kwf       init      1    ; Wf, 1 to 5
+kwf       init      1    ; Waveform, 1 to 5
 
 asigA4    oscilikt  iamp * kamp4, kfrq4, kwf
 asigB4    oscil     iamp * kamp4 * .1, kfrq4 * .5, 1
 asigC4    oscil     iamp * kamp4 * .03, kfrq4 * .25, 1
 asig4     =         (asigA4 + asigB4 + asigC4) / 2
-kfratio4_ init      5    ; Ratio 4, 0.5 to 16
+kfratio4_ init      5    ; Set 4: Ratio, 0.5 to 16
 kfratio4  =         kfratio4_
 kfratio4  port      kfratio4, .1, -1
 kfrq4     =         ifrq * kfratio4
@@ -138,7 +138,7 @@ kfscale4  =         .95 + kfratio4 * .05
 asig4     butbp     asig4 * kfscale4, kfrq4, 300
 
 asig4     butlp     asig4, kfrq4
-kpan4_    init      0.8  ; Pan 4, 0 to 1
+kpan4_    init      0.8  ; Set 4: Pan, 0 to 1
 kpan4     =         kpan4_
 kpan4     port      kpan4, .1, -1
 

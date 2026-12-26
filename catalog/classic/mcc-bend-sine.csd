@@ -16,7 +16,7 @@ ioct      =         octmidinn(p4)
 iamp      =         0.2*p5/127
 
 ; PITCH BEND INFORMATION IS READ
-kSemitoneBendRange init      12                       ; BendRange, 1 to 24
+kSemitoneBendRange init      12                       ; Bend range, 1 to 24
 imin      =         0                                 ; EQUILIBRIUM POSITION
 imax      =         i(kSemitoneBendRange) * .0833333  ; MAX PITCH DISPLACEMENT (IN oct FORMAT)
 kbend     init      0                                 ; PITCH BEND VARIABLE (IN oct FORMAT)

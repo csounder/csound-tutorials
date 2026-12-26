@@ -34,7 +34,7 @@ instr 1                       // master instrument
   stat = 2                    // change status to "up"
   elseif stat == 2 && dbamp(kfoll) < thresh then // transition up->down
   event "i", 3, 0, 1          // call instr 3
-  stat = 1                    // change status to "down"
+  stat = 1                    // Change status to down
   endif
 endin
 

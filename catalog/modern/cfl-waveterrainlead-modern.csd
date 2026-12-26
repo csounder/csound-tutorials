@@ -15,51 +15,51 @@ nchnls = 2
 // ; by Iain McCurdy
 // ; Expanded for CsoundForLive by Colman O'Reilly
 // ; www.csoundforlive.com
-gkcx@global:k init 0.2    // Xcentre, 0 to 1
-gkcy@global:k init 0.7    // Ycentre, 0 to 1
-gkrx@global:k init 2.3    // Xradius, 0 to 5
-gkry@global:k init 0.3    // Yradius, 0 to 5
-gatt@global:k init 0.14   // Attack, 0.001 to 6
-grel@global:k init 0.01   // Release, 0.001 to 6
-gsus@global:k init 1      // Sustain, 0 to 1
-gdec@global:k init 1      // Decay, 0 to 1
+gkcx@global:k init 0.2    // X: Center, 0 to 1
+gkcy@global:k init 0.7    // Y: Center, 0 to 1
+gkrx@global:k init 2.3    // X: Radius, 0 to 5
+gkry@global:k init 0.3    // Y: Radius, 0 to 5
+gatt@global:k init 0.14   // Envelope: Attack, 0.001 to 6
+grel@global:k init 0.01   // Envelope: Release, 0.001 to 6
+gsus@global:k init 1      // Envelope: Sustain, 0 to 1
+gdec@global:k init 1      // Envelope: Decay, 0 to 1
 gRvbSnd@global:k init 0   // Reverb
-gJitX@global:k init 0.1   // Xjitter, 0 to 5
-gJitY@global:k init 0.1   // Yjitter, 0 to 5
-g1_1@global:k init 1      // XPartial1, 0 to 1
-g1_2@global:k init 0      // XPartial2, 0 to 1
-g1_3@global:k init 0.33   // XPartial3, 0 to 1
-g1_4@global:k init 0      // XPartial4, 0 to 1
-g1_5@global:k init 0.2    // XPartial5, 0 to 1
-g1_6@global:k init 0      // XPartial6, 0 to 1
-g1_7@global:k init 0.14   // XPartial7, 0 to 1
-g1_8@global:k init 0      // XPartial8, 0 to 1
-g1_9@global:k init 0.11   // XPartial9, 0 to 1
-g1_10@global:k init 0     // XPartial10, 0 to 1
-g1_11@global:k init 0     // XPartial11, 0 to 1
-g1_12@global:k init 0     // XPartial12, 0 to 1
-g2_1@global:k init 1      // YPartial1, 0 to 1
-g2_2@global:k init 0      // YPartial2, 0 to 1
-g2_3@global:k init 0      // YPartial3, 0 to 1
-g2_4@global:k init 0      // YPartial4, 0 to 1
-g2_5@global:k init 0      // YPartial5, 0 to 1
-g2_6@global:k init 0      // YPartial6, 0 to 1
-g2_7@global:k init 0      // YPartial7, 0 to 1
-g2_8@global:k init 0      // YPartial8, 0 to 1
-g2_9@global:k init 0      // YPartial9, 0 to 1
-g2_10@global:k init 0     // YPartial10, 0 to 1
-g2_11@global:k init 0     // YPartial11, 0 to 1
-g2_12@global:k init 0     // YPartial12, 0 to 1
-glfotype@global:k init 1  // LFO Shape, 0 to 5
-gfqstart@global:k init 100 // Filt Start, 20 to 20000
-gfqtime@global:k init 1   // Filt Dur, 0.01 to 5
-gfqend@global:k init 20000 // Filt End, 20 to 20000
+gJitX@global:k init 0.1   // X: Jitter, 0 to 5
+gJitY@global:k init 0.1   // Y: Jitter, 0 to 5
+g1_1@global:k init 1      // X partials: Partial, 0 to 1
+g1_2@global:k init 0      // X partials: Partial 2, 0 to 1
+g1_3@global:k init 0.33   // X partials: Partial 3, 0 to 1
+g1_4@global:k init 0      // X partials: Partial 4, 0 to 1
+g1_5@global:k init 0.2    // X partials: Partial 5, 0 to 1
+g1_6@global:k init 0      // X partials: Partial 6, 0 to 1
+g1_7@global:k init 0.14   // X partials: Partial 7, 0 to 1
+g1_8@global:k init 0      // X partials: Partial 8, 0 to 1
+g1_9@global:k init 0.11   // X partials: Partial 9, 0 to 1
+g1_10@global:k init 0     // X partials: Partial 10, 0 to 1
+g1_11@global:k init 0     // X partials: Partial 11, 0 to 1
+g1_12@global:k init 0     // X partials: Partial 12, 0 to 1
+g2_1@global:k init 1      // Y partials: Partial, 0 to 1
+g2_2@global:k init 0      // Y partials: Partial 2, 0 to 1
+g2_3@global:k init 0      // Y partials: Partial 3, 0 to 1
+g2_4@global:k init 0      // Y partials: Partial 4, 0 to 1
+g2_5@global:k init 0      // Y partials: Partial 5, 0 to 1
+g2_6@global:k init 0      // Y partials: Partial 6, 0 to 1
+g2_7@global:k init 0      // Y partials: Partial 7, 0 to 1
+g2_8@global:k init 0      // Y partials: Partial 8, 0 to 1
+g2_9@global:k init 0      // Y partials: Partial 9, 0 to 1
+g2_10@global:k init 0     // Y partials: Partial 10, 0 to 1
+g2_11@global:k init 0     // Y partials: Partial 11, 0 to 1
+g2_12@global:k init 0     // Y partials: Partial 12, 0 to 1
+glfotype@global:k init 1  // LFO: Shape, 0 to 5
+gfqstart@global:k init 100 // Filter: Start, 20 to 20000
+gfqtime@global:k init 1   // Filter: Duration, 0.01 to 5
+gfqend@global:k init 20000 // Filter: End, 20 to 20000
 gcenttmp@global:k init 0  // Cents, -100 to 100
 gsemi@global:k init 0     // Semitones, -12 to 12
 gdetune@global:k init 0   // Detune, -0.5 to 0.5
 gspread@global:k init 0.5 // Spread, 0 to 1
-glfoamp@global:k init 0   // Lfo Amp, 0 to 50
-glforate@global:k init 4.7 // Lfo Rate, 0 to 20
+glfoamp@global:k init 0   // LFO: Amplitude, 0 to 50
+glforate@global:k init 4.7 // LFO: Rate, 0 to 20
 gkq@global:k init 0.05    // Q, 0 to 0.99
 gporttime@global:k init 0 // Glide, 0 to 0.5
 

@@ -34,7 +34,7 @@ instr Compressor              // after Iain McCurdy from Cabbage
   GainKnob:k init 0           // Out gain, -36 to 36
   LowKneeKnob:k init -36      // Low knee, -90 to 0
   HighKneeKnob:k init -36     // High knee, -90 to 0
-  AutogainKnob:k init 0       // Autogain, 0 to 1
+  AutogainKnob:k init 0       // Auto gain, 0 to 1
   thresh:k = ThreshKnob
   LowKnee:k = LowKneeKnob
   HighKnee:k = HighKneeKnob

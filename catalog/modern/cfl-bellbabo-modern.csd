@@ -23,7 +23,7 @@ gwet@global:k init 0.4   // k Wet
 gXsize@global:k init 14  // k Xsize
 gYsize@global:k init 11  // k Ysize
 gZsize@global:k init 10  // k Zsize
-gtype@global:k init 0    // type
+gtype@global:k init 0    // Type
 seed 0
 
 instr 1999               // the end

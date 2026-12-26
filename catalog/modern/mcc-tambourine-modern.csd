@@ -20,13 +20,13 @@ gOnOff@global:k init 0       // Shake!
 
 // sliders                     min | max     | exp | type |   disp     | width | height | x  | y
 gamp@global:k init 0.6       // Amplitude, 0 to 1
-gdettack@global:k init 0.01  // idettack (i-rate), .001 to 1
-gnum@global:k init 32        // Number of Timbrels (i-rate), .0001 to 100
-gdamp@global:k init 0.47     // Damp (i-rate), 0 to .75
-gmaxshake@global:k init 0    // Energy Feedback (i-rate), 0 to 1
-gfreq@global:k init 2300     // Main Resonant Frequency (i-rate), 200 to 8000
-gfreq1@global:k init 5600    // 1st Resonant Frequency (i-rate), 200 to 8000
-gfreq2@global:k init 8100    // 2nd Resonant Frequency (i-rate), 200 to 8000
+gdettack@global:k init 0.01  // Detected attack, .001 to 1
+gnum@global:k init 32        // Number of timbrels, .0001 to 100
+gdamp@global:k init 0.47     // Damp, 0 to .75
+gmaxshake@global:k init 0    // Energy feedback, 0 to 1
+gfreq@global:k init 2300     // Main resonant frequency, 200 to 8000
+gfreq1@global:k init 5600    // 1st resonant frequency, 200 to 8000
+gfreq2@global:k init 8100    // 2nd resonant frequency, 200 to 8000
 // set initial values of fltk valuators
 // value | handle
 

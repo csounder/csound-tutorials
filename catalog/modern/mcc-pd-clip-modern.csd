@@ -20,10 +20,10 @@ gOnOff@global:k init 1               // On/Off
 // value display boxes label | width | height | x | y
 
 // label            min    | max | exp | type |  disp      | width | height | x  | y
-gfrq@global:k init 150               // Oscillator Freq., 1 to 5000
+gfrq@global:k init 150               // Oscillator frequency, 1 to 5000
 gWidth@global:k init 0.5             // Width, 0 to 1
 gCenter@global:k init 0              // Center, -1 to 1
-gpostgain@global:k init 1            // Post Gain, 0 to 5
+gpostgain@global:k init 1            // Post gain, 0 to 5
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks     type | numx | numy | width | height | x | y | opcode

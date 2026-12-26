@@ -17,20 +17,20 @@ nchnls = 2
 // ;  from "Trapped in Convert - 1979"
 // ; Adapted for CsoundForLive by Colman O'Reilly
 // ; www.csoundforlive.com
-gatt@global:k init 0.75                              // Attack, 0.001 to 6
-gdec@global:k init 1                                 // Decay, 0 to 1
-gsus@global:k init 1                                 // Sustain, 0 to 1
-grel@global:k init 1                                 // Release, 0.001 to 6
+gatt@global:k init 0.75                              // Envelope: Attack, 0.001 to 6
+gdec@global:k init 1                                 // Envelope: Decay, 0 to 1
+gsus@global:k init 1                                 // Envelope: Sustain, 0 to 1
+grel@global:k init 1                                 // Envelope: Release, 0.001 to 6
 gcenttmp@global:k init 0                             // Cents, -100 to 100
 gsemi@global:k init 0                                // Semitones, -12 to 12
-gvoices@global:k init 12                             // Num Of Voices, 1 to 24
+gvoices@global:k init 12                             // Number of voices, 1 to 24
 gspread@global:k init 0.5                            // Spread, 0 to 1
 gdetune@global:k init 0                              // Detune, -0.5 to 0.5
-gkp8@global:k init 1.5                               // Gliss Onset Time, 1 to 20
-gkp9@global:k init 1                                 // Gliss Ratio, 0.5 to 2
-gvibfrq@global:k init 10                             // Vib Frequency, 1 to 22
-gvibdep@global:k init 1                              // Vib Depth, 0 to 5
-gdur@global:k init 0                                 // dur
+gkp8@global:k init 1.5                               // Glide onset time, 1 to 20
+gkp9@global:k init 1                                 // Glide ratio, 0.5 to 2
+gvibfrq@global:k init 10                             // Vibrato: Frequency, 1 to 22
+gvibdep@global:k init 1                              // Vibrato: Depth, 0 to 5
+gdur@global:k init 0                                 // Duration
 
 // Original Pearl GUI defaults, applied again by host before prime.
 

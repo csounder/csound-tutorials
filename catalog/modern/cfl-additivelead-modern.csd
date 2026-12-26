@@ -17,63 +17,63 @@ nchnls = 2
 // ;  by Iain McCurdy
 // ; Adaptation for CsoundForLive by Colman O'Reilly
 // ; www.csoundforlive.com
-gampatt@global:k init 0            // attack
-gampattlev@global:k init 0         // attlev
-gampdec@global:k init 0            // decay1
-gampdeclev@global:k init 0         // declev
-gampdec2@global:k init 0           // decay2
-gampslev@global:k init 0           // sustain
-gamprel@global:k init 0            // release
-gmoddel@global:k init 0            // Delay Time, 0 to 3
-gmodrise@global:k init 0           // Rise Time, 0 to 5
-gPartAmp1@global:k init 1          // Partial1, 0 to 1
-gPartAmp2@global:k init 0.5        // Partial2, 0 to 1
-gPartAmp3@global:k init 0.33333    // Partial3, 0 to 1
-gPartAmp4@global:k init 0.25       // Partial4, 0 to 1
-gPartAmp5@global:k init 0.2        // Partial5, 0 to 1
-gPartAmp6@global:k init 0.166667   // Partial6, 0 to 1
-gPartAmp7@global:k init 0.14       // Partial7, 0 to 1
-gPartAmp8@global:k init 0.125      // Partial8, 0 to 1
-gPartAmp9@global:k init 0.11       // Partial9, 0 to 1
-gPartAmp10@global:k init 0         // Partial10, 0 to 1
-gPartAmp11@global:k init 0.090909  // Partial11, 0 to 1
-gPartAmp12@global:k init 0.083333  // Partial12, 0 to 1
-gPartAmp13@global:k init 0.076923  // Partial13, 0 to 1
-gPartAmp14@global:k init 0.071429  // Partial14, 0 to 1
-gPartAmp15@global:k init 0.066667  // Partial15, 0 to 1
-gPartAmp16@global:k init 0.0625    // Partial16, 0 to 1
-gPartAmp17@global:k init 0.058824  // Partial17, 0 to 1
-gPartAmp18@global:k init 0.055556  // Partial18, 0 to 1
-gPartAmp19@global:k init 0.052632  // Partial19, 0 to 1
-gPartAmp20@global:k init 0.05      // Partial20, 0 to 1
-gPartAmp21@global:k init 0.0605    // Partial21, 0 to 1
-gPartAmp22@global:k init 0.045455  // Partial22, 0 to 1
-gPartAmp23@global:k init 0.055909  // Partial23, 0 to 1
-gPartAmp24@global:k init 0.041667  // Partial24, 0 to 1
-gPartAmp25@global:k init 0.04      // Partial25, 0 to 1
-gPartAmp26@global:k init 0.038462  // Partial26, 0 to 1
-gPartAmp27@global:k init 0.037037  // Partial27, 0 to 1
-gPartAmp28@global:k init 0.035714  // Partial28, 0 to 1
-gPartAmp29@global:k init 0.034483  // Partial29, 0 to 1
-gPartAmp30@global:k init 0.033333  // Partial30, 0 to 1
-gmodrate@global:k init 1.001       // Mod Rate, 0.001 to 20.001
-gvibdep@global:k init 0            // Vib Depth, 0 to 0.1
-gtremdep@global:k init 0.1         // Trem Depth, 0 to 0.5
-gfqstart@global:k init 20000       // Filt Start, 20 to 20000
-gfqtime@global:k init 1            // Filt Dur 1, 0.01 to 5
-gfqend@global:k init 20000         // Filt End, 20 to 20000
-glfotype@global:k init 1           // LFO Shape, 0 to 5
+gampatt@global:k init 0            // Envelope: Attack
+gampattlev@global:k init 0         // Envelope: Attack level
+gampdec@global:k init 0            // Envelope: Decay 1
+gampdeclev@global:k init 0         // Envelope: Decay level
+gampdec2@global:k init 0           // Envelope: Decay 2
+gampslev@global:k init 0           // Envelope: Sustain
+gamprel@global:k init 0            // Envelope: Release
+gmoddel@global:k init 0            // Delay time, 0 to 3
+gmodrise@global:k init 0           // Rise time, 0 to 5
+gPartAmp1@global:k init 1          // Partials: 1, 0 to 1
+gPartAmp2@global:k init 0.5        // Partials: 2, 0 to 1
+gPartAmp3@global:k init 0.33333    // Partials: 3, 0 to 1
+gPartAmp4@global:k init 0.25       // Partials: 4, 0 to 1
+gPartAmp5@global:k init 0.2        // Partials: 5, 0 to 1
+gPartAmp6@global:k init 0.166667   // Partials: 6, 0 to 1
+gPartAmp7@global:k init 0.14       // Partials: 7, 0 to 1
+gPartAmp8@global:k init 0.125      // Partials: 8, 0 to 1
+gPartAmp9@global:k init 0.11       // Partials: 9, 0 to 1
+gPartAmp10@global:k init 0         // Partials: 10, 0 to 1
+gPartAmp11@global:k init 0.090909  // Partials: 11, 0 to 1
+gPartAmp12@global:k init 0.083333  // Partials: 12, 0 to 1
+gPartAmp13@global:k init 0.076923  // Partials: 13, 0 to 1
+gPartAmp14@global:k init 0.071429  // Partials: 14, 0 to 1
+gPartAmp15@global:k init 0.066667  // Partials: 15, 0 to 1
+gPartAmp16@global:k init 0.0625    // Partials: 16, 0 to 1
+gPartAmp17@global:k init 0.058824  // Partials: 17, 0 to 1
+gPartAmp18@global:k init 0.055556  // Partials: 18, 0 to 1
+gPartAmp19@global:k init 0.052632  // Partials: 19, 0 to 1
+gPartAmp20@global:k init 0.05      // Partials: 20, 0 to 1
+gPartAmp21@global:k init 0.0605    // Partials: 21, 0 to 1
+gPartAmp22@global:k init 0.045455  // Partials: 22, 0 to 1
+gPartAmp23@global:k init 0.055909  // Partials: 23, 0 to 1
+gPartAmp24@global:k init 0.041667  // Partials: 24, 0 to 1
+gPartAmp25@global:k init 0.04      // Partials: 25, 0 to 1
+gPartAmp26@global:k init 0.038462  // Partials: 26, 0 to 1
+gPartAmp27@global:k init 0.037037  // Partials: 27, 0 to 1
+gPartAmp28@global:k init 0.035714  // Partials: 28, 0 to 1
+gPartAmp29@global:k init 0.034483  // Partials: 29, 0 to 1
+gPartAmp30@global:k init 0.033333  // Partials: 30, 0 to 1
+gmodrate@global:k init 1.001       // Modulation rate, 0.001 to 20.001
+gvibdep@global:k init 0            // Vibrato depth, 0 to 0.1
+gtremdep@global:k init 0.1         // Tremolo depth, 0 to 0.5
+gfqstart@global:k init 20000       // Filter: Start, 20 to 20000
+gfqtime@global:k init 1            // Filter: Duration, 0.01 to 5
+gfqend@global:k init 20000         // Filter: End, 20 to 20000
+glfotype@global:k init 1           // LFO: Shape, 0 to 5
 gspread@global:k init 0.5          // Spread, 0 to 1
 gdetune@global:k init 0            // Detune, -0.5 to 0.5
-glfoamp@global:k init 2.86         // Lfo Amp, 0 to 50
-glforate@global:k init 5.22        // Lfo Rate, 0 to 20
+glfoamp@global:k init 2.86         // LFO: Amplitude, 0 to 50
+glforate@global:k init 5.22        // LFO: Rate, 0 to 20
 gkq@global:k init 0                // Q, 0 to 0.99
 gcenttmp@global:k init 0           // Cents, -100 to 100
 gsemi@global:k init 0              // Semitones, -12 to 12
-gatt@global:k init 0.01            // Attack, 0.01 to 1
-gdec@global:k init 1               // Decay, 0 to 1
-gsus@global:k init 0.4             // Sustain, 0 to 1
-grel@global:k init 0.01            // Release, 0 to 3
+gatt@global:k init 0.01            // Envelope 2: Attack, 0.01 to 1
+gdec@global:k init 1               // Envelope 2: Decay, 0 to 1
+gsus@global:k init 0.4             // Envelope 2: Sustain, 0 to 1
+grel@global:k init 0.01            // Envelope 2: Release, 0 to 3
 gporttime@global:k init 0.01       // Glide, 0 to 0.5
 
 // Original effective GUI defaults in native channel units.

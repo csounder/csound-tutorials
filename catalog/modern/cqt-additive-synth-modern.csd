@@ -65,7 +65,7 @@ instr 1                 // Additive Synth
   endif
 skipinit:
 
-  reset:k init 0        // reset
+  reset:k init 0        // Reset
   resettrig:k = changed(reset)
 
   if resettrig == 1 then
@@ -74,33 +74,33 @@ skipinit:
   endif
   endif
 
-  amp1:k init 1         // amp1, 0 to 1
-  amp2:k init 0.5       // amp2, 0 to 1
-  amp3:k init 0.333333  // amp3, 0 to 1
-  amp4:k init 0.25      // amp4, 0 to 1
-  amp5:k init 0.2       // amp5, 0 to 1
-  amp6:k init 0.166667  // amp6, 0 to 1
-  amp7:k init 0.142857  // amp7, 0 to 1
-  amp8:k init 0.125     // amp8, 0 to 1
-  amp9:k init 0.111111  // amp9, 0 to 1
-  amp10:k init 0.1      // amp10, 0 to 1
-  amp11:k init 0.090909 // amp11, 0 to 1
-  amp12:k init 0.083333 // amp12, 0 to 1
+  amp1:k init 1         // Amplitude: 1, 0 to 1
+  amp2:k init 0.5       // Amplitude: 2, 0 to 1
+  amp3:k init 0.333333  // Amplitude: 3, 0 to 1
+  amp4:k init 0.25      // Amplitude: 4, 0 to 1
+  amp5:k init 0.2       // Amplitude: 5, 0 to 1
+  amp6:k init 0.166667  // Amplitude: 6, 0 to 1
+  amp7:k init 0.142857  // Amplitude: 7, 0 to 1
+  amp8:k init 0.125     // Amplitude: 8, 0 to 1
+  amp9:k init 0.111111  // Amplitude: 9, 0 to 1
+  amp10:k init 0.1      // Amplitude: 10, 0 to 1
+  amp11:k init 0.090909 // Amplitude: 11, 0 to 1
+  amp12:k init 0.083333 // Amplitude: 12, 0 to 1
 
-  factor1:k init 1      // fac1, 0 to 24
-  factor2:k init 2      // fac2, 0 to 24
-  factor3:k init 3      // fac3, 0 to 24
-  factor4:k init 4      // fac4, 0 to 24
-  factor5:k init 5      // fac5, 0 to 24
-  factor6:k init 6      // fac6, 0 to 24
-  factor7:k init 7      // fac7, 0 to 24
-  factor8:k init 8      // fac8, 0 to 24
-  factor9:k init 9      // fac9, 0 to 24
-  factor10:k init 10    // fac10, 0 to 24
-  factor11:k init 11    // fac11, 0 to 24
-  factor12:k init 12    // fac12, 0 to 24
+  factor1:k init 1      // Frequency factor: 1, 0 to 24
+  factor2:k init 2      // Frequency factor: 2, 0 to 24
+  factor3:k init 3      // Frequency factor: 3, 0 to 24
+  factor4:k init 4      // Frequency factor: 4, 0 to 24
+  factor5:k init 5      // Frequency factor: 5, 0 to 24
+  factor6:k init 6      // Frequency factor: 6, 0 to 24
+  factor7:k init 7      // Frequency factor: 7, 0 to 24
+  factor8:k init 8      // Frequency factor: 8, 0 to 24
+  factor9:k init 9      // Frequency factor: 9, 0 to 24
+  factor10:k init 10    // Frequency factor: 10, 0 to 24
+  factor11:k init 11    // Frequency factor: 11, 0 to 24
+  factor12:k init 12    // Frequency factor: 12, 0 to 24
 
-  freq:k = 440          // freq, 100 to 1500
+  freq:k = 440          // Base frequency, 100 to 1500
   freq = portk(freq, 0.02, i(freq)) // Smooth frequency values
 
   freq1:k = freq * factor1
@@ -144,14 +144,14 @@ skipinit:
 
   sig:a = osc1 + osc2 + osc3 + osc4 + osc5 + osc6 + osc7 + osc8 + osc9 + osc10 + osc11 + osc12
 
-  level:k init 0.09     // level, 0 to 0.5
+  level:k init 0.09     // Level, 0 to 0.5
   outs (sig * level) * 5.5, (sig * level) * 5.5
 endin
 
 instr 99                // Always on
   rel:k init -1
-  rel init 0            // rel, 0 to 4: all harmonics | even harmonics | inharmonic1 | inharmonic2 | inharmonic3
-  freq:k init 440       // freq, 100 to 1500
+  rel init 0            // Partial relationship release, 0 to 4: all harmonics | even harmonics | inharmonic1 | inharmonic2 | inharmonic3
+  freq:k init 440       // Base frequency, 100 to 1500
 
   trig:k = changed(rel)
 

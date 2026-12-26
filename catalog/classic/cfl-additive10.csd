@@ -17,39 +17,39 @@ nchnls    =         2
 ; ;  by Iain McCurdy
 ; ; Expanded for CsoundForLive by Colman O'Reilly
 ; ; www.csoundforlive.com
-gkatt     init      0.01      ; Attack, 0.001 to 6
-gkdec     init      1         ; Decay, 0 to 1
-gksus     init      1         ; Sustain, 0 to 1
-gkrel     init      0.5       ; Release, 0.001 to 6
-gklfotype init      1         ; LFO Shape, 0 to 5
+gkatt     init      0.01      ; Envelope: Attack, 0.001 to 6
+gkdec     init      1         ; Envelope: Decay, 0 to 1
+gksus     init      1         ; Envelope: Sustain, 0 to 1
+gkrel     init      0.5       ; Envelope: Release, 0.001 to 6
+gklfotype init      1         ; LFO: Shape, 0 to 5
 gkspread  init      0.5       ; Spread, 0 to 1
 gkdetune  init      0         ; Detune, -0.5 to 0.5
-gklfoamp  init      0         ; Lfo Amp, 0 to 50
-gklforate init      4.7       ; Lfo Rate, 0 to 20
+gklfoamp  init      0         ; LFO: Amplitude, 0 to 50
+gklforate init      4.7       ; LFO: Rate, 0 to 20
 gkq       init      0         ; Resonance, 0 to 1
-gkPartAmp1 init      1        ; Partial1, 0 to 1
-gkPartAmp2 init      0.5      ; Partial2, 0 to 1
-gkPartAmp3 init      0.33333  ; Partial3, 0 to 1
-gkPartAmp4 init      0.25     ; Partial4, 0 to 1
-gkPartAmp5 init      0.2      ; Partial5, 0 to 1
-gkPartAmp6 init      0.166667 ; Partial6, 0 to 1
-gkPartAmp7 init      0.14     ; Partial7, 0 to 1
-gkPartAmp8 init      0.125    ; Partial8, 0 to 1
-gkPartAmp9 init      0.11     ; Partial9, 0 to 1
-gkPartAmp10 init      0       ; Partial10, 0 to 1
-gkwarp    init      1         ; Warp Partial Spacing, 0 to 2
+gkPartAmp1 init      1        ; Partials: 1, 0 to 1
+gkPartAmp2 init      0.5      ; Partials: 2, 0 to 1
+gkPartAmp3 init      0.33333  ; Partials: 3, 0 to 1
+gkPartAmp4 init      0.25     ; Partials: 4, 0 to 1
+gkPartAmp5 init      0.2      ; Partials: 5, 0 to 1
+gkPartAmp6 init      0.166667 ; Partials: 6, 0 to 1
+gkPartAmp7 init      0.14     ; Partials: 7, 0 to 1
+gkPartAmp8 init      0.125    ; Partials: 8, 0 to 1
+gkPartAmp9 init      0.11     ; Partials: 9, 0 to 1
+gkPartAmp10 init      0       ; Partials: 10, 0 to 1
+gkwarp    init      1         ; Warp partial spacing, 0 to 2
 gkcenttmp init      0         ; Cents, -100 to 100
 gksemi    init      0         ; Semitones, -12 to 12
-gkcut     init      0         ; kcut
-gkharm    init      0         ; kharm
-gkvoices  init      12        ; Num Of Voices, 1 to 16
-gkdelfo   init      0.5       ; Lfo Onset Delay, 0 to 30
-gkfco     init      20000     ; Filter Cutoff Freq, 20 to 20000
-gkfiltatt init      1         ; Filter Attack, 0.001 to 6
-gkfiltdec init      1         ; Filter Decay, 0 to 1
-gkfiltsus init      1         ; Filter Sustain, 0 to 1
-gkfiltrel init      0.5       ; Filter Release, 0.001 to 6
-gkfiltadsrbypass init      0  ; Filtadsrbypass, 0 to 1
+gkcut     init      0         ; Kcut
+gkharm    init      0         ; Kharm
+gkvoices  init      12        ; Number of voices, 1 to 16
+gkdelfo   init      0.5       ; LFO: Onset delay, 0 to 30
+gkfco     init      20000     ; Filter: Cutoff frequency, 20 to 20000
+gkfiltatt init      1         ; Filter: Attack, 0.001 to 6
+gkfiltdec init      1         ; Filter: Decay, 0 to 1
+gkfiltsus init      1         ; Filter: Sustain, 0 to 1
+gkfiltrel init      0.5       ; Filter: Release, 0.001 to 6
+gkfiltadsrbypass init      0  ; Filter: ADSR bypass, 0 to 1
 
 ; Original GUI defaults; native host reapplies current values before prime.
 
@@ -73,7 +73,7 @@ irnd8     gauss     1
 irnd9     gauss     1
 irnd10    gauss     1
 
-krnd      init      0         ; Partial Spacing Random Factor, 0 to 1
+krnd      init      0         ; Partial spacing random factor, 0 to 1
 
 gkrnd1    =         1+(irnd1*krnd)
 gkrnd2    =         1+(irnd2*krnd)

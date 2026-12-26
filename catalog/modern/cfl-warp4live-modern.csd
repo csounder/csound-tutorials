@@ -80,7 +80,7 @@ instr 1
   kfftsize init 2048                     // fftsize
   kol init 2                             // ol
   windmult init 2                        // window
-  kwindtype init 0                       // windtype
+  kwindtype init 0                       // Window type
 
   trig:k = changed(kfftsize, kol, windmult, kwindtype)
   if trig=1 then
@@ -104,16 +104,16 @@ pass:
   hop = 16
   endif
 
-  dry:k = 0                              // chnget "dry"
+  dry:k = 0                              // Chnget dry
   // kdry port kdry, 0.01
-  wet:k = 1                              // chnget "wet"
+  wet:k = 1                              // Chnget wet
   // kwet port kwet, 0.01
   in1:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   in2:a = in1
   // ain1 diskin2 "/Applications/Max5/examples/sounds/cherokee.aif", 1, 0, 1
 
-  lock:k init 0                          // lock
-  freez:k init 0                         // freez
+  lock:k init 0                          // Lock
+  freez:k init 0                         // Freeze
   denorm in1
   denorm in2
 

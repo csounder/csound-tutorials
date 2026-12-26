@@ -22,11 +22,11 @@ gkOnOff   init      1                        ; On/Off
 ; VALUE DISPLAY BOXES  LABEL | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                  MIN   | MAX | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X  | Y
-gklowcut  init      500                      ; Low Cut, 20 to 20000
-gklowfull init      550                      ; Low Full, 20 to 20000
-gkhighcut init      1000                     ; High Cut, 20 to 20000
-gkhighfull init      900                     ; High Full, 20 to 20000
-gktype    init      0                        ; Curve Type, -5 to 5
+gklowcut  init      500                      ; Low cut, 20 to 20000
+gklowfull init      550                      ; Low full, 20 to 20000
+gkhighcut init      1000                     ; High cut, 20 to 20000
+gkhighfull init      900                     ; High full, 20 to 20000
+gktype    init      0                        ; Curve type, -5 to 5
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS         TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE

@@ -32,10 +32,10 @@ gPSmethod@global:k init 0
 
 // sliders                    min |  max | exp | type |      disp    | width | height | x | y
 gdlt@global:k init 0.31                     // Delay Time (sec), 0.001 to 5
-gmix@global:k init 0.7                      // Dry/Wet Mix, 0 to 1
-gfeedamt@global:k init 0.8                  // Feedback Amount, 0 to 0.99
-gamp@global:k init 0.7                      // Output Amplitude Rescaling, 0 to 1
-gporttime@global:k init 0.3                 // Portamento Time, 0 to 2
+gmix@global:k init 0.7                      // Dry/wet mix, 0 to 1
+gfeedamt@global:k init 0.8                  // Feedback amount, 0 to 0.99
+gamp@global:k init 0.7                      // Output amplitude rescaling, 0 to 1
+gporttime@global:k init 0.3                 // Portamento time, 0 to 2
 gkPS@global:k init 2                        // Pitch Shift (semitones), -12 to 12
 gingain@global:k init 0                     // Live Input Gain, 0 to 1
 

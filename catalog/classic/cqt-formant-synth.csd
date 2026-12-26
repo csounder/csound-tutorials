@@ -26,7 +26,7 @@ giSine    ftgen     0, 0, 1024, 10, 1
 kOpenQ    init      0.835     ; Open quotient, 0.01 to 0.99
 kSpeedQ   init      2.933     ; Speed quotient, 0.8 to 4
 ; On value
-kon       init      0         ; on
+kon       init      0         ; On
 ; Trigger play instrument
 konchanged changed   kon
 ktrig     =         kon * konchanged ; only turn on when it's 1 and its just changed to 1
@@ -42,7 +42,7 @@ kstatus, kchan, kdata1, kdata2 midiin
           turnoff2  10, 2, 0
           endif
 
-kspectrum init      0         ; spectrum, 0 to 1
+kspectrum init      0         ; Spectrum, 0 to 1
 kchanged  changed   kspectrum
           if (kchanged == 1 || (konchanged == 1 && kon == 0) || kstatus == 144) then
           if (kspectrum == 1) then
@@ -70,14 +70,14 @@ kSpeedQ   init      2.933     ; Speed quotient, 0.8 to 4
           instr     10
 
 ; Get formant parameters
-kcutoff1  =         1143      ; Formant 1 frequency, 250 to 1200
-kreson1   init      20.855    ; Formant 1 resonance, 0.5 to 30
-kcutoff2  =         2816      ; Formant 2 frequency, 800 to 3200
-kreson2   init      30        ; Formant 2 resonance, 0.5 to 30
-kcutoff3  =         3500      ; Formant 3 frequency, 2400 to 3500
-kreson3   init      30        ; Formant 3 resonance, 0.5 to 30
-kcutoff4  =         4955      ; Formant 4 frequency, 3500 to 5000
-kreson4   init      50        ; Formant 4 resonance, 0.5 to 50
+kcutoff1  =         1143      ; Formant 1: Frequency, 250 to 1200
+kreson1   init      20.855    ; Formant 1: Resonance, 0.5 to 30
+kcutoff2  =         2816      ; Formant 2: Frequency, 800 to 3200
+kreson2   init      30        ; Formant 2: Resonance, 0.5 to 30
+kcutoff3  =         3500      ; Formant 3: Frequency, 2400 to 3500
+kreson3   init      30        ; Formant 3: Resonance, 0.5 to 30
+kcutoff4  =         4955      ; Formant 4: Frequency, 3500 to 5000
+kreson4   init      50        ; Formant 4: Resonance, 0.5 to 50
 
 iflen     =         4096
 
@@ -155,7 +155,7 @@ kamp3     =         .3
 kcps3     =         15.5
 kjit3     jitter2   ktotamp, kamp1, kcps1, kamp2, kcps2, kamp3, kcps3
 
-kjitOn    init      0         ; JitOn, 0 to 1
+kjitOn    init      0         ; Jit on, 0 to 1
 kjit      =         kjit3 * kjitOn
 
 ; VIBRATO
@@ -165,12 +165,12 @@ ivibfrek  =         5.6
 kvibrand  randh     .1, ivibfrek
 kvibfrek  =         ivibfrek + kvibrand
 
-kvibOn    init      1         ; Vib, 0 to 1
+kvibOn    init      1         ; Vibrato, 0 to 1
 kvib      oscil     kvibamp * kvibOn, kvibfrek, giSine
 
 ; SHIMMER
 
-kShimOn   init      0         ; ShimOn, 0 to 1
+kShimOn   init      0         ; Shimmer on, 0 to 1
 iavgshim  =         (ampdb(0.39)/ampdb(0))-1
 
 kshimamp  =         kamp * iavgshim * kShimOn
@@ -180,7 +180,7 @@ kshim     jspline   kshimamp, kcpsMin, kcpsMax
 
 ; Overshoot
 
-kOShoot   init      0         ; OShoot, 0 to 1
+kOShoot   init      0         ; O shoot, 0 to 1
 if0       =         i(kf0)
 iOShoot   =         i(kOShoot)
 iamount   =         .08 * if0 * iOShoot
@@ -227,16 +227,16 @@ abal3     balance   aform3, alyd
 abal4     balance   aform4, alyd
 
 ; get formant amps
-kFamp1    init      0.68      ; Formant 1 level, 0 to 1
-kFamp2    init      0.1       ; Formant 2 level, 0 to 1
-kFamp3    init      0.04      ; Formant 3 level, 0 to 1
-kFamp4    init      0.02      ; Formant 4 level, 0 to 1
+kFamp1    init      0.68      ; Formant 1: Level, 0 to 1
+kFamp2    init      0.1       ; Formant 2: Level, 0 to 1
+kFamp3    init      0.04      ; Formant 3: Level, 0 to 1
+kFamp4    init      0.02      ; Formant 4: Level, 0 to 1
 
 ; Mix
 afilt     =         abal1 * kFamp1 +abal2 * kFamp2 +abal3 * kFamp3 + abal4*kFamp4
 
 ; Master Volume
-kMasterVol init      0.505051 ; Vol, 0 to 1
+kMasterVol init      0.505051 ; Volume, 0 to 1
 aout      =         afilt * kMasterVol
 
 ; View spectrum

@@ -22,7 +22,7 @@ instr 1
   fmd:k = p6                           // variazione random in Hz.
   gdur:k = p7                          // durata dei grani in secondi
   ovrlp:i = 10                         // numero di grani sovrapposti
-  kfn:k = 1                            // grain waveform
+  kfn:k = 1                            // Grain waveform
   wfn1:i = 2                           // inviluppo a1
   wfn2:i = 3                           // inviluppo a2
 

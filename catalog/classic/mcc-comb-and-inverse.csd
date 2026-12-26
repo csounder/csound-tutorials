@@ -29,10 +29,10 @@ gkopcode  init      0
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                    MIN | MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X   | Y
-gklpt     init      .0025               ; Loop Time (i-rate), .0001 to .1
-gkrvt     init      .2                  ; Reverb Time, .0001 to 10
-gkdrywet  init      1                   ; Dry/Wet Mix, 0 to 1
-gkamp     init      .7                  ; Output Amplitude Scaling, 0 to 1
+gklpt     init      .0025               ; Loop time, .0001 to .1
+gkrvt     init      .2                  ; Reverb time, .0001 to 10
+gkdrywet  init      1                   ; Dry/wet mix, 0 to 1
+gkamp     init      .7                  ; Output amplitude scaling, 0 to 1
 gkingain  init      0                   ; Live Input Gain, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE

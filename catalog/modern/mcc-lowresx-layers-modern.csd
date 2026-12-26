@@ -25,7 +25,7 @@ gskip@global:k init 0                                  // Initialisation 0-On 1-
 // sliders                    min | max | exp | type |     disp   | width | height | x  | y
 gcutoff@global:k init 1500                             // Filter Cutoff (Not in Hertz!), 1 to 5000
 gresonance@global:k init 6                             // Resonance, .001 to 500
-gamp@global:k init 0.5                                 // Output Amplitude Scaling, .001 to 1
+gamp@global:k init 0.5                                 // Output amplitude scaling, .001 to 1
 // set initial values of fltk valuators  value | handle
 
 // instructions and info panel

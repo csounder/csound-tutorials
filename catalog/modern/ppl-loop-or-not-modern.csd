@@ -18,11 +18,11 @@ instr 1
   // receive the widget values
   loopstart:k init 0.4              // loopstart, 0 to 1e+12
   loopend:k = 1.5                   // loopend, 0 to 1e+12
-  loop:k init 0                     // loop
+  loop:k init 0                     // Loop
 
   // setting general values
   sndlen:i = filelen(gSnd)
-  sound:k init 1                    // start with sound
+  sound:k init 1                    // Start with sound
   ndxrelprv:k init -1               // value of kndxrel in the previous k-cycle
   end:k init 0                      // 1 if no loop and end has been reached
   start01:k = loopstart / sndlen    // start in 0-1 range

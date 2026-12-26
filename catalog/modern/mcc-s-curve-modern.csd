@@ -25,13 +25,13 @@ gtrig@global:k init 1                             // Trigger
 
 // text box     min | max | step | type | width | height | x  |  y
 // counters            min | max | STEP1 | STEP2 | type | width | height |  x | y  | opcode
-gnote2@global:k init 72                           // New Note, 0 to 127
+gnote2@global:k init 72                           // New note, 0 to 127
 // value display boxes   label  | width | height | x | y
 
 // sliders                    min   | max | exp | type |   disp  | width | height | x   | y
-gdur@global:k init 10                             // Spline Duration, 0.1 to 3000
+gdur@global:k init 10                             // Spline duration, 0.1 to 3000
 gcurve@global:k init 2                            // Curve, -8 to 8
-gamp@global:k init 0.2                            // Tone Amplitude, 0 to 1
+gamp@global:k init 0.2                            // Tone amplitude, 0 to 1
 // set initial values of fltk valuators
 // value | handle
 

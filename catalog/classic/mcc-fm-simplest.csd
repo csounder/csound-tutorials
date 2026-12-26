@@ -20,11 +20,11 @@ gkOnOff   init      1                            ; On/Off
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; MIN  |  MAX  | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X | Y
-gkModAmp  init      1000                         ; Modulator Amplitude, 0 to 1
-gkCarrAmp init      .854                         ; Carrier Amplitude, 0 to 1
+gkModAmp  init      1000                         ; Modulator amplitude, 0 to 1
+gkCarrAmp init      .854                         ; Carrier amplitude, 0 to 1
 ; MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkModFreq init      200                          ; Modulator Frequency, 0 to 20000
-gkCarrFreq init      200                         ; Carrier Frequency, 0 to 20000
+gkModFreq init      200                          ; Modulator frequency, 0 to 20000
+gkCarrFreq init      200                         ; Carrier frequency, 0 to 20000
 
 ; INSTRUCTIONS AND INFO PANEL
 

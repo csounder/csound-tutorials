@@ -47,12 +47,12 @@ endop
 
 instr 1                               // always on
   // portamento time function
-  gporttimeW@global:k init 0.05       // portamento, 0 to 20
+  gporttimeW@global:k init 0.05       // Portamento time, 0 to 20
   rampup:k = linseg:k(0, 0.001, 1)
   porttime:k = rampup * gporttimeW
 
   // show hide interval mode (semitones or ratio) widgets
-  IntervalMode:k init 1               // IntervalMode, 1 to 2: Semitone | Ratio
+  IntervalMode:k init 1               // Interval mode, 1 to 2: Semitone | Ratio
   if changed(IntervalMode) == 1 then  // semitones mode
   if IntervalMode == 1 then
 
@@ -66,48 +66,48 @@ instr 1                               // always on
   Semitones = portk(Semitones, porttime)
   gtranspose@global:k = semitone(Semitones)
   else                                // ratio mode
-  Numerator:k init 3                  // Numerator, 1 to 99
-  Denominator:k init 2                // Denominator, 1 to 99
+  Numerator:k init 3                  // Ratio: Numerator, 1 to 99
+  Denominator:k init 2                // Ratio: Denominator, 1 to 99
   gRatio@global:k = Numerator / Denominator
   gtranspose = portk(gRatio, porttime)
   endif
 
-  gkr1@global:k init 0                // r1
-  gkr2@global:k init 1                // r2
-  gkr3@global:k init 0                // r3
+  gkr1@global:k init 0                // R1
+  gkr2@global:k init 1                // Mouse scrubber
+  gkr3@global:k init 0                // Loop region
   gmode@global:k = (gkr1) + (gkr2 * 2) + (gkr3 * 3)
   gloop@global:k = chnget:k("loop")
   gMIDI@global:k init 0               // MIDI
-  glock@global:k init 0               // lock
+  glock@global:k init 0               // Lock
   gfreeze@global:k = chnget:k("freeze")
   gfreeze = 1 - gfreeze
-  glevel@global:k = 1                 // level, 0 to 1
-  gFFTSize@global:k init 5            // FFTSize, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
+  glevel@global:k = 1                 // Output level, 0 to 1
+  gFFTSize@global:k init 5            // FFT size, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath)  // if a new file is loaded generate a trigger
-  gLoopStart@global:k init 0          // beg
-  gLoopLen@global:k init 0            // len
+  gLoopStart@global:k init 0          // Beginning
+  gLoopLen@global:k init 0            // Length
   // printks  "%f\t   %f\n",1,gkLoopStart,gkLoopLen
 
   // gkLoopLen   limit     gkLoopLen,1,gkFileLen
-  gLoopMode@global:k init 1           // LoopMode, 1 to 4: Forward | Backward | Triangle | Sine
-  gSpeed@global:k = 1                 // Speed, -2 to 2
+  gLoopMode@global:k init 1           // Loop region: Shape, 1 to 4: Forward | Backward | Triangle | Sine
+  gSpeed@global:k = 1                 // Loop region: Speed, -2 to 2
   if 0 == 1 then
   gSpeed *= 10
   endif
-  gModRange@global:k init 0           // ModRange, 0 to 2
+  gModRange@global:k init 0           // Loop region: Modulation range, 0 to 2
   if gModRange > 0 then
-  gRate1@global:k init 1              // Rate1, 0 to 30
-  gRate2@global:k init 2              // Rate2, 0 to 30
+  gRate1@global:k init 1              // Loop region: Rate 1, 0 to 30
+  gRate2@global:k init 2              // Loop region: Rate 2, 0 to 30
   Mod:k = jspline:k(gModRange, gRate1, gRate2)
   Speed2:k = gSpeed + Mod
   gSpeed = Speed2
   endif
-  gPtrModRange@global:k init 0        // PtrModRange, 0 to 1
-  gPtrRate1@global:k init 1           // PtrRate1, 0 to 500
-  gPtrRate2@global:k init 2           // PtrRate2, 0 to 500
+  gPtrModRange@global:k init 0        // Pointer modulation: Modulation range, 0 to 1
+  gPtrRate1@global:k init 1           // Pointer modulation: Rate 1, 0 to 500
+  gPtrRate2@global:k init 2           // Pointer modulation: Rate 2, 0 to 500
   gStack@global:k init 1              // Stack, 1 to 30
-  gStackIntvl@global:k init 1         // StackIntvl, -12 to 12
+  gStackIntvl@global:k init 1         // Interval, -12 to 12
 
   gMOUSE_DOWN_RIGHT@global:k = chnget:k("MOUSE_DOWN_RIGHT") // Read in mouse right click status
   StartScrub:k = trigger(gMOUSE_DOWN_RIGHT, 0.5, 0) // generate a momentary trigger whenver right mouse button is clicked
@@ -130,7 +130,7 @@ RAMP_FUNC:
   glevel = portk(MOUSE_Y * glevel + (1 - glevel), porttime * rampup)
   schedkwhen StartScrub, 0, 0, 2, 0, -1
   else
-  pointer:k = 0.1                     // pointer, 0 to 1
+  pointer:k = 0.1                     // Pointer, 0 to 1
   pointer = portk(pointer, porttime)
   gpointer = interp(pointer)
   endif
@@ -235,8 +235,8 @@ instr 3                               // midi triggered instrument
   MidiRef:i = 60                      // MidiRef, 0 to 127
   FrqRatio:i = cps / cpsmidinn(MidiRef) // derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
 
-  AttTim:i = 0                        // AttTim, 0 to 5
-  RelTim:i = 0.05                     // RelTim, 0.01 to 5
+  AttTim:i = 0                        // Attack time, 0 to 5
+  RelTim:i = 0.05                     // Release time, 0.01 to 5
   if AttTim > 0 then
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0)
   else

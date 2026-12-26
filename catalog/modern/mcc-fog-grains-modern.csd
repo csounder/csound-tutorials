@@ -18,12 +18,12 @@ nchnls = 2
 // text boxes                   type | font | size | width | height | x | y
 
 // counters       min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gtransmode@global:k init 0              // Transposition Mode, 0 to 1
+gtransmode@global:k init 0              // Transposition mode, 0 to 1
 // switches                             on | off | type | width | height | x | y | opcode | ins | starttim | idur
 gOnOff@global:k init 1                  // On/Off(MIDI)
 gMIDIToTrans@global:k init 0            // MIDI to Transposition
 gMIDIToDens@global:k init 0             // MIDI to Density
-gTransToUnison@global:k init 0          // To Unison
+gTransToUnison@global:k init 0          // To unison
 
 // general_text_settings   size | font |  align | red | green | blue
 // button banks         type | numx | numy | width | height | x | y | opcode
@@ -34,19 +34,19 @@ ginput@global:k init 0
 // number display boxes  width | height | x | y
 
 // sliders                min | max | exp | type |     disp   | width | height | x   | y
-goct@global:k init 0                    // Octaviation Index, 0 to 4
-gtrans@global:k init 1                  // Transposition Factor, -2 to 2
-gTransRnd@global:k init 0               // Trans. Random, 0 to 1
-gdur@global:k init 0.1                  // Grain Duration, .01 to 2
-gris@global:k init 0.01                 // Grain Rise Time, .001 to .2
-gdec@global:k init 0.01                 // Grain Decay Time, .001 to .2
+goct@global:k init 0                    // Octaviation index, 0 to 4
+gtrans@global:k init 1                  // Transposition factor, -2 to 2
+gTransRnd@global:k init 0               // Transposition random, 0 to 1
+gdur@global:k init 0.1                  // Grain duration, .01 to 2
+gris@global:k init 0.01                 // Grain rise time, .001 to .2
+gdec@global:k init 0.01                 // Grain decay time, .001 to .2
 gband@global:k init 10                  // Bandwidth (Grain Exponential Decay), 0 to 100
 gamp@global:k init 0.2                  // Amplitude, 0 to 1
-gporttime@global:k init 0.1             // Portamento Amount, 0 to 1
-gPtrRnd@global:k init 0                 // Pointer Randomness, 0 to 1
-gDensRnd@global:k init 0                // Density Randomness, 0 to 3
-gBwRnd@global:k init 0                  // Bandwidth Randomness, 0 to 3
-gAtt@global:k init 0.05                 // Attack Time, 0.05 to 10
+gporttime@global:k init 0.1             // Portamento amount, 0 to 1
+gPtrRnd@global:k init 0                 // Pointer randomness, 0 to 1
+gDensRnd@global:k init 0                // Density randomness, 0 to 3
+gBwRnd@global:k init 0                  // Bandwidth randomness, 0 to 3
+gAtt@global:k init 0.05                 // Attack time, 0.05 to 10
 gRel@global:k init 0.05                 // Release, 0.05 to 10
 // number display boxes   width | height | x | y
 
@@ -62,7 +62,7 @@ gdens@global:k init 20
 
 // record output panel
 // buttons                         label       | on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gfileopen@global:k init 0               // File Open
+gfileopen@global:k init 0               // File open
 grecord@global:k init 0                 // Record
 
 // end of fltk interface code

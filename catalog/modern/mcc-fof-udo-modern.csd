@@ -16,9 +16,9 @@ nchnls = 2
 // value display boxes label | width | height | x  | y
 
 // sliders       min   |  max | exp | type |  disp   | width | height | x  | y
-gvibdep@global:k init 0                                   // Vibrato Depth, 0 to 0.4
+gvibdep@global:k init 0                                   // Vibrato depth, 0 to 0.4
 gvowel@global:k init 0                                    // Vowel (A-E-I-O-U), 0 to 1
-goct@global:k init 0                                      // Octave Division, 0 to 4
+goct@global:k init 0                                      // Octave division, 0 to 4
 
 // counters     min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gvoice@global:k init 0                                    // Voice, 0 to 4

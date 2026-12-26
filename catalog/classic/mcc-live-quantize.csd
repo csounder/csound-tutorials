@@ -22,13 +22,13 @@ gkTempoClock init      0                   ; INITIALISE VARIABLE FOR MAIN CLOCK
           endin
 
           instr     10                     ; GUI
-gkLiveQuantize init      0                 ; On_Off
+gkLiveQuantize init      0                 ; On
 kB_ON     trigger   gkLiveQuantize, 0.5, 0
           schedkwhen kB_ON, 0, 0, 2, 0, -1 ; Start instr
 
-gkTempo   init      70                     ; Tempo, 1 to 999
+gkTempo   init      70                     ; Beat subdivision, 1 to 999
 gkNoteVal init      1                      ; Beat, 1 to 4
-gkMetroGain init      1                    ; Metronone, 0 to 1
+gkMetroGain init      1                    ; Metronome volume, 0 to 1
           endin
 
           instr     1                      ; MIDI TRIGGERED INSTRUMENT

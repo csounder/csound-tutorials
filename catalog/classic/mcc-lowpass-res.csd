@@ -15,18 +15,18 @@ nchnls    =         2
 
           instr     1
 kporttime linseg    0, 0.001, 0.05
-kcf       =         900                 ; cf, 20 to 20000
-kres      init      0                   ; res, 0 to 1
-kmix      init      1                   ; mix, 0 to 1
-ksteepness init      0                  ; steepness
-kResType  init      0                   ; ResType
-klevel    =         1                   ; level, 0 to 1
+kcf       =         900                 ; Frequency, 20 to 20000
+kres      init      0                   ; Resonance, 0 to 1
+kmix      init      1                   ; Mix, 0 to 1
+ksteepness init      0                  ; 12d b/oct
+kResType  init      0                   ; Resonant
+klevel    =         1                   ; Level, 0 to 1
 klevel    portk     klevel, kporttime
 alevel    interp    klevel
 kcf       portk     kcf, kporttime
 acf       interp    kcf
 ; INPUT
-kinput    init      1                   ; input, 1 to 3: Live | Tone | Noise
+kinput    init      1                   ; Input, 1 to 3: Live | Tone | Noise
           if kinput=1 then
 aL        diskin2   "fox.wav", 1, 0, 1  ; the live input
 aR        =         aL

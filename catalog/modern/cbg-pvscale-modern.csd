@@ -55,7 +55,7 @@ endop
 
 instr 1
   // gui widgets showing and hiding for interval definition controls
-  IntervalMode:k init 1                              // IntervalMode, 1 to 2: Semitone | Ratio
+  IntervalMode:k init 1                              // Interval, 1 to 2: Semitone | Ratio
   if changed(IntervalMode) == 1 then
   if IntervalMode == 1 then
 
@@ -79,13 +79,13 @@ instr 1
   // ainL,ainR    diskin2    "SynthPad.wav",1,0,1
   // ainL    vco2    0.3,300,4,0.5
   inR = inL
-  mix:k init 0.5                                     // mix, 0 to 1
-  kFB:k init 0                                       // FB, 0 to 0.99
+  mix:k init 0.5                                     // Mix, 0 to 1
+  kFB:k init 0                                       // Feedback, 0 to 0.99
   Iter:k init 1                                      // Iter, 1 to 10
-  formants:k init 1                                  // formants, 1 to 3: Ignore | Keep 1 | Keep 2
+  formants:k init 1                                  // Formants, 1 to 3: Ignore | Keep 1 | Keep 2
 
   // set FFT attributes
-  kFFTsize:k init 6                                  // FFTsize, 1 to 8: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
+  kFFTsize:k init 6                                  // FFT size, 1 to 8: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
 
   trig:k = changed(kFFTsize, formants, Iter)
   if trig == 1 then
@@ -95,18 +95,18 @@ update:
 
   // portamento time function
   porttime:k = linseg:k(0, 0.001, 1)                 // ramp-up function
-  kport:k init 0.05                                  // port, 0 to 30
+  kport:k init 0.05                                  // Portamento, 0 to 30
   porttime *= kport                                  // combine ramp-up and widget value
 
   iFFTsize:i = table:i(i(kFFTsize) - 1, gFFTsizes)
 
-  feedback:k init 0                                  // FB, 0 to 0.99
-  semis:k init 7                                     // semis, -24 to 24
-  cents:k init 0                                     // cents, -100 to 100
+  feedback:k init 0                                  // Feedback 2, 0 to 0.99
+  semis:k init 7                                     // Semitones, -24 to 24
+  cents:k init 0                                     // Cents, -100 to 100
   Numerator:k init 3                                 // Numerator, 1 to 99
   Denominator:k init 2                               // Denominator, 1 to 99
 
-  lev:k init 0.5                                     // lev, 0 to 1
+  lev:k init 0.5                                     // Level, 0 to 1
 
   kscale:k = IntervalMode=1 ? semitone(semis) * cent(cents) : Numerator / Denominator
 

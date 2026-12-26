@@ -22,11 +22,11 @@ gOnOff@global:k init 1                           // On/Off
 // value display boxes  label | width | height | x | y
 
 // sliders                  min   | max | exp | type |  disp   | width | height | x  | y
-gfmod@global:k init 1                            // Rescale Frequencies, 0.25 to 2
+gfmod@global:k init 1                            // Rescale frequencies, 0.25 to 2
 // counters       min | max | STEP1 | STEP2 | type | width | height | x |  y  | opcode
-gnoscs@global:k init 256                         // No. Oscs., 1 to 2048
-gbinoffset@global:k init 1                       // Bin Offset, 0 to 2048
-gbinincr@global:k init 4                         // Bin Increment, 1 to 2048
+gnoscs@global:k init 256                         // No oscillators, 1 to 2048
+gbinoffset@global:k init 1                       // Bin offset, 0 to 2048
+gbinincr@global:k init 4                         // Bin increment, 1 to 2048
 // general_text_settings   size | font |  align | red | green | blue
 // button banks         type | numx | numy | width | height | x | y | opcode
 gFFTattributes@global:k init 1

@@ -17,8 +17,8 @@ nchnls    =         2
 
 ; SLIDERS                    MIN   |  MAX | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X  | Y
 gkoct     init      8     ; Octave (input / kin), 6 to 12
-gkUpPort  init      0.01  ; Portamento Time (Up / kUpPort), 0.0001 to 5
-gkDnPort  init      5     ; Portamento Time (Down / kDnPort), 0.0001 to 5
+gkUpPort  init      0.01  ; Portamento time up k up port, 0.0001 to 5
+gkDnPort  init      5     ; Portamento time down k down port, 0.0001 to 5
 gkgain    init      0.5   ; Gain, 0 to 1
 ; TEXT BOXES            TYPE | FONT | SIZE | WIDTH | HEIGHT | X |  Y
 

@@ -18,41 +18,41 @@ gieqqfn   ftgen     0, 0, 4097, 7, -1, 4096, 1
 
           instr     1
 ; read in widgets
-gkpn1     init      1                   ; pn1, 1 to 200
-gkpn2     init      2                   ; pn2, 1 to 200
-gkpn3     init      3                   ; pn3, 1 to 200
-gkpn4     init      4                   ; pn4, 1 to 200
-gkpn5     init      5                   ; pn5, 1 to 200
-gkpn6     init      6                   ; pn6, 1 to 200
-gkpn7     init      7                   ; pn7, 1 to 200
-gkpn8     init      8                   ; pn8, 1 to 200
+gkpn1     init      1                   ; Partial numbers: 1, 1 to 200
+gkpn2     init      2                   ; Partial numbers: 2, 1 to 200
+gkpn3     init      3                   ; Partial numbers: 3, 1 to 200
+gkpn4     init      4                   ; Partial numbers: 4, 1 to 200
+gkpn5     init      5                   ; Partial numbers: 5, 1 to 200
+gkpn6     init      6                   ; Partial numbers: 6, 1 to 200
+gkpn7     init      7                   ; Partial numbers: 7, 1 to 200
+gkpn8     init      8                   ; Partial numbers: 8, 1 to 200
 
-gkstr1    init      1                   ; str1, 0 to 1
-gkstr2    init      0.5                 ; str2, 0 to 1
-gkstr3    init      0.3                 ; str3, 0 to 1
-gkstr4    init      0.25                ; str4, 0 to 1
-gkstr5    init      0.2                 ; str5, 0 to 1
-gkstr6    init      0.16                ; str6, 0 to 1
-gkstr7    init      0.14287             ; str7, 0 to 1
-gkstr8    init      0.125               ; str8, 0 to 1
+gkstr1    init      1                   ; Strengths: 1, 0 to 1
+gkstr2    init      0.5                 ; Strengths: 2, 0 to 1
+gkstr3    init      0.3                 ; Strengths: 3, 0 to 1
+gkstr4    init      0.25                ; Strengths: 4, 0 to 1
+gkstr5    init      0.2                 ; Strengths: 5, 0 to 1
+gkstr6    init      0.16                ; Strengths: 6, 0 to 1
+gkstr7    init      0.14287             ; Strengths: 7, 0 to 1
+gkstr8    init      0.125               ; Strengths: 8, 0 to 1
 
-gkmute1   init      0                   ; mute1
-gkmute2   init      0                   ; mute2
-gkmute3   init      0                   ; mute3
-gkmute4   init      0                   ; mute4
-gkmute5   init      0                   ; mute5
-gkmute6   init      0                   ; mute6
-gkmute7   init      0                   ; mute7
-gkmute8   init      0                   ; mute8
+gkmute1   init      0                   ; Mutes: 1
+gkmute2   init      0                   ; Mutes: 2
+gkmute3   init      0                   ; Mutes: 3
+gkmute4   init      0                   ; Mutes: 4
+gkmute5   init      0                   ; Mutes: 5
+gkmute6   init      0                   ; Mutes: 6
+gkmute7   init      0                   ; Mutes: 7
+gkmute8   init      0                   ; Mutes: 8
 
-gksolo1   init      0                   ; solo1
-gksolo2   init      0                   ; solo2
-gksolo3   init      0                   ; solo3
-gksolo4   init      0                   ; solo4
-gksolo5   init      0                   ; solo5
-gksolo6   init      0                   ; solo6
-gksolo7   init      0                   ; solo7
-gksolo8   init      0                   ; solo8
+gksolo1   init      0                   ; Solos: 1
+gksolo2   init      0                   ; Solos: 2
+gksolo3   init      0                   ; Solos: 3
+gksolo4   init      0                   ; Solos: 4
+gksolo5   init      0                   ; Solos: 5
+gksolo6   init      0                   ; Solos: 6
+gksolo7   init      0                   ; Solos: 7
+gksolo8   init      0                   ; Solos: 8
 
 kSoloSum  =         gksolo1+gksolo2+gksolo3+gksolo4+gksolo5+gksolo6+gksolo7+gksolo8
 
@@ -113,17 +113,17 @@ kstatus8  =         0
 kstatus8  =         (1-gkmute8)
           endif
 
-gkph1     init      0                   ; ph1, 0 to 360
-gkph2     init      0                   ; ph2, 0 to 360
-gkph3     init      0                   ; ph3, 0 to 360
-gkph4     init      0                   ; ph4, 0 to 360
-gkph5     init      0                   ; ph5, 0 to 360
-gkph6     init      0                   ; ph6, 0 to 360
-gkph7     init      0                   ; ph7, 0 to 360
-gkph8     init      0                   ; ph8, 0 to 360
+gkph1     init      0                   ; Phases: 1, 0 to 360
+gkph2     init      0                   ; Phases: 2, 0 to 360
+gkph3     init      0                   ; Phases: 3, 0 to 360
+gkph4     init      0                   ; Phases: 4, 0 to 360
+gkph5     init      0                   ; Phases: 5, 0 to 360
+gkph6     init      0                   ; Phases: 6, 0 to 360
+gkph7     init      0                   ; Phases: 7, 0 to 360
+gkph8     init      0                   ; Phases: 8, 0 to 360
 
-gkbase    init      1                   ; base, 0 to 200
-gkint     init      2                   ; int, 0 to 200
+gkbase    init      1                   ; Base, 0 to 200
+gkint     init      2                   ; Int, 0 to 200
 gkopcode  init      3                   ; opcode
 
 ; if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
@@ -215,7 +215,7 @@ gi9       ftgen     9, 0, 8192, 9, i(gkbase)+i(gkpn1), i(gkstr1)*i(kstatus1), i(
 gkscal    min       gkbase+gkpn1, gkbase+gkpn2, gkbase+gkpn3, gkbase+gkpn4, gkbase+gkpn5, gkbase+gkpn6, gkbase+gkpn7, gkbase+gkpn8
           rireturn
 
-kexport   init      0                   ; export
+kexport   init      0                   ; Export
 ktrig     changed   kexport
           schedkwhen ktrig, 0, 0, 4, 0, 0.01
 
@@ -230,7 +230,7 @@ icps      =         cpsmidinn(p4)       ; CPS from midi note played
 iamp      =         0.3*p5/127          ; amplitude from midi note velocity
 ifn       init      i(gktabsize)        ; function table to be used by the oscillator. This will be dependent upon tables size selected.
 
-kvoices   init      8                   ; voices, 1 to 20
+kvoices   init      8                   ; Voices, 1 to 20
 ktrig     changed   kvoices
           if ktrig==1 then
           reinit    update
@@ -252,8 +252,8 @@ asig      =         asig * aenv         ; apply envelope
           outs      asig*2.5, asig*2.5
           else
 kwave     init      ifn
-kspread   init      0.05                ; spread, 0 to 1
-kspeed    init      1.5                 ; speed, 0 to 100
+kspread   init      0.05                ; Spread, 0 to 1
+kspeed    init      1.5                 ; Speed, 0 to 100
 ; OUTPUT OPCODE  CPS  | AMD  |    FMD    |  PMD  | OVERLAPS   | SEED | L1MINF  | L1MAXF  | L2MINF  | L2MAXF  | LFOMODE | EQMINF  | EQMAXF | EQMINL | EQMAXL | EQMINQ | EQMAXQ  | EQMODE | KFN  | L1FN | L2FN | EQFFN  | EQLF   |  EQQFN |  TABL  | OUTFN
 aL        oscbnk    icps/(gkscal), 0, 0, kspread, ivoices, rnd(1), 0, kspeed, 0, 0, 238, 0, 8000, 1, 1, 1, 1, -1, \
                       kwave, gicos, gicos, gieqffn, gieqlfn, gieqqfn

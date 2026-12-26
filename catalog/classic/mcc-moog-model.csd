@@ -22,10 +22,10 @@ gkOnOff   init      1                               ; On/Off(MIDI)
 ; SLIDERS                    MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
 gkamp     init      0.03                            ; Amplitude, 0 to 0.1
 gkfreq    init      400                             ; Frequency, 20 to 20000
-gkfiltq   init      0.8                             ; Filter Resonance, 0.8 to 0.9
-gkfiltrate init      0.8                            ; Filter Rate, 0 to 0.0002
+gkfiltq   init      0.8                             ; Filter resonance, 0.8 to 0.9
+gkfiltrate init      0.8                            ; Filter rate, 0 to 0.0002
 gkvibf    init      5                               ; Vibrato Frequency (hertz), 0 to 16
-gkvamp    init      0                               ; Vibrato Amplitude, 0 to 0.1
+gkvamp    init      0                               ; Vibrato amplitude, 0 to 0.1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS    TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR

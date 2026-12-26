@@ -21,7 +21,7 @@ giftfn    ftgen     9, 0, 2, -2, gimorph1, gimorph2
           instr     1
 
 ain       pinkish   .8
-kftndx    init      0  ; morph
+kftndx    init      0  ; Morph
           ftmorf    kftndx, giftfn, gipitchtable
 
 kcf1      table     0, gipitchtable

@@ -89,19 +89,19 @@ instr 1
   shift:k init 0.5     // shift
   width:k init 0.3     // width
   kgain:k init 1       // Gain, 0 to 1
-  PassRej:k init 1     // PassRej, 1 to 3: Bandpass | Bandreject | Bypass
+  PassRej:k init 1     // Pass rej, 1 to 3: Bandpass | Bandreject | Bypass
 
-  TestSound:k init 0   // TestSound
+  TestSound:k init 0   // Test sound
   Smoothing:k init 0.03 // Smoothing, 0 to 0.1
 
   LPF_type:k init 2    // LPF type
   HPF_type:k init 2    // HPF type
 
-  LPF_res:k init 0     // LPF res, 0 to 1
-  HPF_res:k init 0     // HPF res, 0 to 1
+  LPF_res:k init 0     // Lowpass resonance, 0 to 1
+  HPF_res:k init 0     // Highpass resonance, 0 to 1
 
-  LPF_active:k init 1  // LPF active
-  HPF_active:k init 1  // HPF active
+  LPF_active:k init 1  // Lowpass active
+  HPF_active:k init 1  // Highpass active
 
   if changed(HPF_type) == 1 then
   if HPF_type == 6 then

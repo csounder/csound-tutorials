@@ -15,21 +15,21 @@ nchnls    =         2
 ; LABEL       | WIDTH | HEIGHT | X | Y
 
 ; BUTTONS                                                       ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM |  DUR
-gk1Drip   init      0    ; Single Drip
+gk1Drip   init      0    ; Single drip
 gkOnOff   init      1    ; Turn the Tap On/Off
 
 ; VALUE DISPLAY BOXES  WIDTH | HEIGHT | X | Y
 
 ; SLIDERS               MIN  |  MAX  |  EXP | TYPE | DISP       | WIDTH | HEIGHT | X | Y
 gkamp     init      0.2  ; Amplitude, 0 to 1
-gkdettack init      .01  ; idettack (i-rate), .001 to 1
-gknum     init      10   ; Number of Drips (i-rate), .0001 to 100
-gkdamp    init      0    ; Damping (i-rate), 0 to 2
-gkmaxshake init      0   ; Energy Feedback (i-rate), 0 to 1
-gkfreq    init      450  ; Main Resonant Frequency (i-rate), 200 to 8000
-gkfreq1   init      600  ; 1st Resonant Frequency (i-rate), 200 to 8000
-gkfreq2   init      750  ; 2nd Resonant Frequency (i-rate), 200 to 8000
-gktimedelta init      .5 ; Drip Speed (i-rate), 2 to .1
+gkdettack init      .01  ; Detected attack, .001 to 1
+gknum     init      10   ; Number of drips, .0001 to 100
+gkdamp    init      0    ; Damping, 0 to 2
+gkmaxshake init      0   ; Energy feedback, 0 to 1
+gkfreq    init      450  ; Main resonant frequency, 200 to 8000
+gkfreq1   init      600  ; 1st resonant frequency, 200 to 8000
+gkfreq2   init      750  ; 2nd resonant frequency, 200 to 8000
+gktimedelta init      .5 ; Drip speed, 2 to .1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 

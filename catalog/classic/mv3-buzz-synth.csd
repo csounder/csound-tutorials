@@ -18,19 +18,19 @@ nchnls    =         2
           instr     1
 
 ; channel
-kdetune   init      0    ; detune, -1 to 1
-ksemi     init      -24  ; semi, -24 to 12
-kcut      init      400  ; cutoff, 60 to 2000
-kharm     init      1    ; harm, 1 to 20
-kspread   init      .5   ; spread, 0 to 1
-iatt      =         .5   ; att, 0.01 to 3
-idec      =         .5   ; dec, 0 to 1
-isus      =         .8   ; sus, 0 to 1
-irel      =         .2   ; rel, 0.01 to 3
-klfoamp   init      0    ; lfoamp, 0 to 100
-klforate  init      0    ; lforate, 0 to 20
-klfoamp2  init      0    ; lfoamp2, 0 to 1000
-klforate2 init      0    ; lforate2, 0 to 10
+kdetune   init      0    ; Detune, -1 to 1
+ksemi     init      -24  ; Semitones, -24 to 12
+kcut      init      400  ; Cutoff, 60 to 2000
+kharm     init      1    ; Harmonic, 1 to 20
+kspread   init      .5   ; Spread, 0 to 1
+iatt      =         .5   ; ADSR amplitude: Attack, 0.01 to 3
+idec      =         .5   ; ADSR amplitude: Decay, 0 to 1
+isus      =         .8   ; ADSR amplitude: Sustain, 0 to 1
+irel      =         .2   ; ADSR amplitude: Release, 0.01 to 3
+klfoamp   init      0    ; LFO: Amplitude, 0 to 100
+klforate  init      0    ; LFO: Rate, 0 to 20
+klfoamp2  init      0    ; LFO filter: Amplitude, 0 to 1000
+klforate2 init      0    ; LFO filter: Rate, 0 to 10
 ; midi
 imidinn   =         p4
 iamp      =         1*p5/127

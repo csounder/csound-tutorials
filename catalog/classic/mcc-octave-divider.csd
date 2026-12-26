@@ -21,8 +21,8 @@ gkdivider init      2                ; Divider, 1 to 400
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS            MIN   |  MAX | EXP | TYPE |  DISP     | WIDTH | HEIGHT | X | Y
-gkToneFilt init      1000            ; Tone Filter, 20 to 20000
-gkInputFilt init      300            ; Input High-cut, 20 to 20000
+gkToneFilt init      1000            ; Tone filter, 20 to 20000
+gkInputFilt init      300            ; Input high-cut, 20 to 20000
 gkdry     init      0.1              ; Dry, 0 to 1
 gkwet     init      0.7              ; Wet, 0 to 1
 ; GENERAL_TEXT_SETTINGS   isize, ifont, ialign, ired, igreen, iblue

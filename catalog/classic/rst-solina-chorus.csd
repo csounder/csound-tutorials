@@ -101,21 +101,21 @@ kclip     =         kclipL==1 || kclipR==1 ? 1 : 0
 
           instr     1
 
-ktest     init      0                   ; test
+ktest     init      0                   ; In/out: Test
 
-kmono     init      0                   ; mono
-kbypass   init      0                   ; bypass
+kmono     init      0                   ; In/out: On
+kbypass   init      0                   ; In/out: OL
 kpostgain =         ampdb(0)
-kdrywet   init      1                   ; drywet, -1 to 1
-kbalance  init      0                   ; balance, -1 to 1
+kdrywet   init      1                   ; In/out: Dry/wet, -1 to 1
+kbalance  init      0                   ; In/out: Balance, -1 to 1
 
-kfscale   init      1                   ; fscale, 0.01 to 20000
-kascale   init      1                   ; ascale, 0.01 to 100
-ksplit    init      0                   ; split
-kfreq1    init      .5                  ; freq1, 0.01 to 1
-kfreq2    init      .75                 ; freq2, 0.01 to 1
-kamp1     init      .5                  ; amp1, 0 to 1
-kamp2     init      .25                 ; amp2, 0 to 1
+kfscale   init      1                   ; Controls: Frequency scale, 0.01 to 20000
+kascale   init      1                   ; Controls: Amplitude scale, 0.01 to 100
+ksplit    init      0                   ; Controls: On
+kfreq1    init      .5                  ; Lfo 1: Frequency, 0.01 to 1
+kfreq2    init      .75                 ; Lfo 2: Frequency, 0.01 to 1
+kamp1     init      .5                  ; Lfo 1: Amplitude, 0 to 1
+kamp2     init      .25                 ; Lfo 2: Amplitude, 0 to 1
 
 ; change bypass text
           if changed(kbypass)==1 then

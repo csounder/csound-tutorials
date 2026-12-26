@@ -65,29 +65,29 @@ opcode RecursiveInstrument, aa, iiiip
 endop
 
 instr 1                                   // read in widgets. always on.
-  gBowPos@global:k init 0.127236          // BowPos, 0.01 to 0.5
+  gBowPos@global:k init 0.127236          // Bow position: Position, 0.01 to 0.5
   gPEnv@global:k = chnget:k("PEnv")
-  gvibamp@global:k init 0.006             // vibamp, 0 to 0.3
-  gvibf@global:k init 3.5                 // vibf, 0 to 30
-  gVibRise@global:k init 2                // VibRise, 0 to 7
-  gDereg@global:k init 1                  // Dereg, 0 to 5
-  gLegTime@global:k init 0.2              // LegTime, 0.001 to 2
-  gRvbSize@global:k init 0.7              // RvbSize, 0 to 0.99
-  gRvbDryWet@global:k init 0.4            // RvbDryWet, 0 to 1
+  gvibamp@global:k init 0.006             // Vibrato: Depth, 0 to 0.3
+  gvibf@global:k init 3.5                 // Vibrato: Rate, 0 to 30
+  gVibRise@global:k init 2                // Vibrato: Rise, 0 to 7
+  gDereg@global:k init 1                  // Vibrato: Deregulate, 0 to 5
+  gLegTime@global:k init 0.2              // Polyphony: Time, 0.001 to 2
+  gRvbSize@global:k init 0.7              // Reverb: Size, 0 to 0.99
+  gRvbDryWet@global:k init 0.4            // Reverb: Dry/wet, 0 to 1
   gkDry@global:k = table:k(gRvbDryWet, giDry, 1)
   gkWet@global:k = table:k(gRvbDryWet, giWet, 1)
-  gPosIRnd@global:k init 0.05             // PosIRnd, 0 to 0.2
-  gPosA@global:k init 0.05                // PosA, 0 to 1
-  gPosF@global:k init 0.5                 // PosF, 0.1 to 50
-  glevel@global:k init 1                  // level, 0 to 3
-  gPanWidth@global:k init 0.2             // PanWidth, 0 to 1
-  gKybdShift@global:k init 0              // KybdShift, 0 to 127
-  gKybdScale@global:k init 1              // KybdScale, 0 to 1
-  gLayers@global:k init 1                 // Layers, 1 to 10
-  gIntSemis@global:k init 2               // IntSemis, 0 to 12
-  gDetune@global:k init 0                 // Detune, 0 to 100
+  gPosIRnd@global:k init 0.05             // Bow position: Random offset, 0 to 0.2
+  gPosA@global:k init 0.05                // Bow position: Modulation amplitude, 0 to 1
+  gPosF@global:k init 0.5                 // Bow position: Modulation frequency, 0.1 to 50
+  glevel@global:k init 1                  // Output: Level, 0 to 3
+  gPanWidth@global:k init 0.2             // Output: Pan spread, 0 to 1
+  gKybdShift@global:k init 0              // Keyboard: Shift, 0 to 127
+  gKybdScale@global:k init 1              // Keyboard: Scale, 0 to 1
+  gLayers@global:k init 1                 // Layers: Layers, 1 to 10
+  gIntSemis@global:k init 2               // Layers: Semitones, 0 to 12
+  gDetune@global:k init 0                 // Layers: Detune, 0 to 100
 
-  glegato@global:k init 0                 // legato
+  glegato@global:k init 0                 // Polyphony: Legato
   if changed(glegato) == 1 then
   if glegato == 1 then
   chnset "visible(1)", "LegTimeID"
@@ -99,7 +99,7 @@ instr 1                                   // read in widgets. always on.
   endif
 
   // presets
-  preset:k init 1                         // preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+  preset:k init 1                         // Presets preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 
   if changed(preset) == 1 then
   // N 'PAtt'PAttLev'PDec'PSus'PRel'BowPos  'PosIRnd'PosA'PosF'KybdScale'KybdShift'vibamp'vibf'VibRise'Dereg'legato'LegMode'LegTime'RvbDryWet'RvbSize'PanWidth'level'Layers'IntSemis'Detune
@@ -412,7 +412,7 @@ instr 3
   reinit S_CURVE_2                        // begin a reinitialisation pass from label
   endif                                   // end of conditional branch
 S_CURVE_2:                                // a label. reinitialisation begins from here.
-  LegMode:i = 1                           // LegMode, 1 to 2: Fixed Rate | Fixed Time
+  LegMode:i = 1                           // Polyphony: Mode, 1 to 2: Fixed Rate | Fixed Time
   idiff:i = LegMode == 0 ? 1 + abs(i(gnum) - i(OldNum)) : 1 // absolute difference between old note and new note in steps (+ 1)
   num:k = sspline((gLegTime * idiff) + ksmps / sr, i(OldNum), i(gnum), 1) // CALL sspline UDO (PORTAMENTO TIME MULTIPLIED BY NOTE GAP (idiff))
   rireturn                                // return from initialisation pass
@@ -427,11 +427,11 @@ S_CURVE_2:                                // a label. reinitialisation begins fr
 
   num += p6
 
-  PAtt:i = 0.1                            // PAtt, 0.001 to 3
-  PAttLev:i = -0.4                        // PAttLev, -90 to -0.4
-  PDec:i = 0.1                            // PDec, 0.001 to 3
-  PSus:i = -90                            // PSus, -90 to -0.4
-  PRel:i = 0.1                            // PRel, 0.001 to 3
+  PAtt:i = 0.1                            // Bow pressure: Attack, 0.001 to 3
+  PAttLev:i = -0.4                        // Bow pressure: Attack level, -90 to -0.4
+  PDec:i = 0.1                            // Bow pressure: Decay, 0.001 to 3
+  PSus:i = -90                            // Bow pressure: Sustain, -90 to -0.4
+  PRel:i = 0.1                            // Bow pressure: Release, 0.001 to 3
 
   // keyboard note number scaling
   num = (num * gKybdScale) + gKybdShift

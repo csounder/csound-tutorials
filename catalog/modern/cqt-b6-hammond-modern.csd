@@ -37,92 +37,92 @@ instr 1                                // gui
 
   if (trig == 1) then
   // L
-  gL_16ft_lvl@global:k init 0.00000000 // L_16ft_lvl, 0 to 1
-  gL_8ft_lvl@global:k init 0.00000000  // L_8ft_lvl, 0 to 1
-  gL_5_13ft_lvl@global:k init 0.00000000 // L_5_13ft_lvl, 0 to 1
-  gL_4ft_lvl@global:k init 0.00000000  // L_4ft_lvl, 0 to 1
-  gL_2_23ft_lvl@global:k init 0.00000000 // L_2_23ft_lvl, 0 to 1
-  gL_2ft_lvl@global:k init 0.00000000  // L_2ft_lvl, 0 to 1
-  gL_1_35ft_lvl@global:k init 0.00000000 // L_1_35ft_lvl, 0 to 1
-  gL_1_23ft_lvl@global:k init 0.00000000 // L_1_23ft_lvl, 0 to 1
-  gL_1ft_lvl@global:k init 0.00000000  // L_1ft_lvl, 0 to 1
-  g_L_Att@global:k init 0.1            // L_Attack, 0.001 to 10
-  gL_leak@global:k init 0.05           // L_Leak, 0 to 0.1
-  gL_lvl@global:k init 0.5             // L_Level, 0 to 1
-  g_L_perc_Dec@global:k init 0.5       // L_Dec, 0.01 to 10
-  gL_perc_Harm@global:k init 2         // L_Harm, 2 to 3
-  gL_perc_lvl@global:k init 0.5        // L_Perc_lvl, 0 to 1
-  gOct_Lo@global:k init 1              // L_Oct, 0 to 3
+  gL_16ft_lvl@global:k init 0.00000000 // Lower manual: 16 foot, 0 to 1
+  gL_8ft_lvl@global:k init 0.00000000  // Lower manual: 8 foot, 0 to 1
+  gL_5_13ft_lvl@global:k init 0.00000000 // Lower manual: 5 1/3 foot, 0 to 1
+  gL_4ft_lvl@global:k init 0.00000000  // Lower manual: 4 foot, 0 to 1
+  gL_2_23ft_lvl@global:k init 0.00000000 // Lower manual: 2 2/3 foot, 0 to 1
+  gL_2ft_lvl@global:k init 0.00000000  // Lower manual: 2 foot, 0 to 1
+  gL_1_35ft_lvl@global:k init 0.00000000 // Lower manual: 1 3/5 foot, 0 to 1
+  gL_1_23ft_lvl@global:k init 0.00000000 // Lower manual: 1 1/3 foot, 0 to 1
+  gL_1ft_lvl@global:k init 0.00000000  // Lower manual: 1 foot, 0 to 1
+  g_L_Att@global:k init 0.1            // Lower manual: Attack, 0.001 to 10
+  gL_leak@global:k init 0.05           // Lower manual: Key leakage, 0 to 0.1
+  gL_lvl@global:k init 0.5             // Lower manual: Level, 0 to 1
+  g_L_perc_Dec@global:k init 0.5       // Lower manual: Percussion decay, 0.01 to 10
+  gL_perc_Harm@global:k init 2         // Lower manual: Percussion, 2 to 3
+  gL_perc_lvl@global:k init 0.5        // Lower manual: Percussion level, 0 to 1
+  gOct_Lo@global:k init 1              // Lower manual: Octave, 0 to 3
   // H
-  gH_16ft_lvl@global:k init 0.00000000 // H_16ft_lvl, 0 to 1
-  gH_8ft_lvl@global:k init 0.00000000  // H_8ft_lvl, 0 to 1
-  gH_5_13ft_lvl@global:k init 0.00000000 // H_5_13ft_lvl, 0 to 1
-  gH_4ft_lvl@global:k init 0.00000000  // H_4ft_lvl, 0 to 1
-  gH_2_23ft_lvl@global:k init 0.00000000 // H_2_23ft_lvl, 0 to 1
-  gH_2ft_lvl@global:k init 0.00000000  // H_2ft_lvl, 0 to 1
-  gH_1_35ft_lvl@global:k init 0.00000000 // H_1_35ft_lvl, 0 to 1
-  gH_1_23ft_lvl@global:k init 0.00000000 // H_1_23ft_lvl, 0 to 1
-  gH_1ft_lvl@global:k init 0.00000000  // H_1ft_lvl, 0 to 1
-  g_H_Att@global:k init 0.1            // H_Attack, 0.001 to 10
-  gH_leak@global:k init 0.05           // H_Leak, 0 to 0.1
-  gH_lvl@global:k init 0.5             // H_Level, 0 to 1
-  g_H_perc_Dec@global:k init 0.5       // H_Dec, 0.01 to 10
-  gH_perc_Harm@global:k init 2         // H_Harm, 2 to 3
-  gH_perc_lvl@global:k init 0.5        // H_Perc_lvl, 0 to 1
-  gOct_Hi@global:k init 1              // H_Oct, 0 to 3
+  gH_16ft_lvl@global:k init 0.00000000 // Upper manual: 16 foot, 0 to 1
+  gH_8ft_lvl@global:k init 0.00000000  // Upper manual: 8 foot, 0 to 1
+  gH_5_13ft_lvl@global:k init 0.00000000 // Upper manual: 5 1/3 foot, 0 to 1
+  gH_4ft_lvl@global:k init 0.00000000  // Upper manual: 4 foot, 0 to 1
+  gH_2_23ft_lvl@global:k init 0.00000000 // Upper manual: 2 2/3 foot, 0 to 1
+  gH_2ft_lvl@global:k init 0.00000000  // Upper manual: 2 foot, 0 to 1
+  gH_1_35ft_lvl@global:k init 0.00000000 // Upper manual: 1 3/5 foot, 0 to 1
+  gH_1_23ft_lvl@global:k init 0.00000000 // Upper manual: 1 1/3 foot, 0 to 1
+  gH_1ft_lvl@global:k init 0.00000000  // Upper manual: 1 foot, 0 to 1
+  g_H_Att@global:k init 0.1            // Upper manual: Attack, 0.001 to 10
+  gH_leak@global:k init 0.05           // Upper manual: Key leakage, 0 to 0.1
+  gH_lvl@global:k init 0.5             // Upper manual: Level, 0 to 1
+  g_H_perc_Dec@global:k init 0.5       // Upper manual: Percussion decay, 0.01 to 10
+  gH_perc_Harm@global:k init 2         // Upper manual: Percussion, 2 to 3
+  gH_perc_lvl@global:k init 0.5        // Upper manual: Percussion level, 0 to 1
+  gOct_Hi@global:k init 1              // Upper manual: Octave, 0 to 3
   // Gen
-  gTune@global:k init 1                // Master_Tune, 0.944 to 1.059
-  gDetl@global:k init 0.995            // Det_L, 0.99 to 1.01
-  gDet_L1@global:k init 0.5            // Mix, 0 to 1
+  gTune@global:k init 1                // Mixer: Master tune, 0.944 to 1.059
+  gDetl@global:k init 0.995            // Mixer: Detune the lower manual, 0.99 to 1.01
+  gDet_L1@global:k init 0.5            // Mixer: Mix, 0 to 1
   // Effect returns
-  gMain_PreEff@global:k init 0.995     // PreEff, 0.001 to 1
-  gfx_Scan@global:k init 0.3           // Scan, 0 to 1
-  gfx_Dist@global:k init 0.65          // Dist, 0 to 1
-  gfx_Rot@global:k init 0.5            // Rot, 0 to 1
-  gfx_Del@global:k init 0.15           // Del, 0 to 1
-  gfx_Rev@global:k init 0.2            // Rev, 0 to 1
-  gSlowFast@global:k init 0.00000000   // Slow_Fast_Rot, 0 to 1
+  gMain_PreEff@global:k init 0.995     // Mixer: Before the effects, 0.001 to 1
+  gfx_Scan@global:k init 0.3           // Mixer: Scanner, 0 to 1
+  gfx_Dist@global:k init 0.65          // Mixer: Distortion, 0 to 1
+  gfx_Rot@global:k init 0.5            // Mixer: Leslie, 0 to 1
+  gfx_Del@global:k init 0.15           // Mixer: Delay, 0 to 1
+  gfx_Rev@global:k init 0.2            // Mixer: Reverb, 0 to 1
+  gSlowFast@global:k init 0.00000000   // Mixer: Leslie, slow or fast, 0 to 1
   // Main ctrl
-  gSplit@global:k init 0               // Split, 0 to 128
-  gMain_Vol@global:k init 1            // Main_Vol, 0 to 1
+  gSplit@global:k init 0               // Mixer: Split point, 0 to 128
+  gMain_Vol@global:k init 1            // Mixer: Main volume, 0 to 1
   // Scanner
-  gSc_C@global:k init 0.9              // C, -1 to 1
-  gSc_Acc@global:k init 1.2            // Acc, 0.01 to 10
-  gSc_Fst@global:k init 2.3            // Fst, 0.1 to 5
-  gSc_Slw@global:k init 0.995          // Slw, 0.1 to 5
-  gSc_Depth@global:k init 0.05         // Depth, 0 to 0.1
-  gSc_Delay@global:k init 0.3          // Delay, 0.1 to 1
+  gSc_C@global:k init 0.9              // Scanner: C, -1 to 1
+  gSc_Acc@global:k init 1.2            // Scanner: Acceleration, 0.01 to 10
+  gSc_Fst@global:k init 2.3            // Scanner: Fast speed, 0.1 to 5
+  gSc_Slw@global:k init 0.995          // Scanner: Slow speed, 0.1 to 5
+  gSc_Depth@global:k init 0.05         // Scanner: Depth, 0 to 0.1
+  gSc_Delay@global:k init 0.3          // Scanner: Delay, 0.1 to 1
   // Distortion
-  gSoft_Drive@global:k init 0.125      // Soft, 0.0625 to 0.25
-  gDist_Drive@global:k init 0.1        // Drive, 0.01 to 20
-  gDist_Cutoff@global:k init 1000      // Cutoff, 250 to 4000
-  gAsymm@global:k init 0.1             // Asymm, 0.01 to 0.99
-  gDist_postGain@global:k init 1       // postGain, 0.125 to 8
+  gSoft_Drive@global:k init 0.125      // Distortion: Soft, 0.0625 to 0.25
+  gDist_Drive@global:k init 0.1        // Distortion: Drive, 0.01 to 20
+  gDist_Cutoff@global:k init 1000      // Distortion: Cutoff, 250 to 4000
+  gAsymm@global:k init 0.1             // Distortion: Asymmetry, 0.01 to 0.99
+  gDist_postGain@global:k init 1       // Distortion: Post gain, 0.125 to 8
   // Delay
-  gFlanger_dlt@global:k init 0.3       // Delay, 0.1 to 1
-  gFlanger_fdbk@global:k init -0.5     // Fdbk, -0.999 to 0.999
+  gFlanger_dlt@global:k init 0.3       // Scanner: Delay 2, 0.1 to 1
+  gFlanger_fdbk@global:k init -0.5     // Reverb: Feedback, -0.999 to 0.999
   // Reverb
-  gRvb_time@global:k init 1.5          // Size, 0.05 to 10
-  gRvb_Attn@global:k init 0.2          // frq_Att, 0 to 1
+  gRvb_time@global:k init 1.5          // Reverb: Size, 0.05 to 10
+  gRvb_Attn@global:k init 0.2          // Reverb: Frequency attack, 0 to 1
   // Leslie
-  gH_Slw@global:k init 0.33            // H_Slow, 0.2 to 16
-  gL_Slw@global:k init 2.484           // L_Slow, 0.1 to 15
-  gH_Fst@global:k init 9.73            // H_Fast, 0.2 to 16
-  gL_Fst@global:k init 9.636           // L_Fast, 0.1 to 15
-  gH_Acc@global:k init 0.1             // H_Acc, 0.01 to 10
-  gL_Acc@global:k init 0.11            // L_Acc, 0.01 to 10
-  gFq_Sep@global:k init 1638           // Fq_Sep, 100 to 2000
-  gkaM@global:k init 1.72              // aM, 0 to 2
-  gH_Att2@global:k init 0.21           // H_Att, 0 to 1
-  gL_Att2@global:k init 0.42           // L_Att, 0 to 1
-  gHCut@global:k init 5153             // H_Cut, 20 to 6000
-  gLCut@global:k init 2599             // L_Cut, 20 to 6000
-  gkHQ@global:k init 0.86              // H_Q, 0.001 to 1
-  gkLQ@global:k init 0.87              // L_Q, 0.001 to 1
-  gHigh@global:k init 1                // High, 0 to 1
-  gLow@global:k init 0.92              // Low, 0 to 1
-  gH_Doppler@global:k init 0.23        // H_Doppler, 0 to 1
-  gL_Doppler@global:k init 0.17        // L_Doppler, 0 to 1
+  gH_Slw@global:k init 0.33            // Leslie: Horn slow speed, 0.2 to 16
+  gL_Slw@global:k init 2.484           // Leslie: Drum slow speed, 0.1 to 15
+  gH_Fst@global:k init 9.73            // Leslie: Horn fast speed, 0.2 to 16
+  gL_Fst@global:k init 9.636           // Leslie: Drum fast speed, 0.1 to 15
+  gH_Acc@global:k init 0.1             // Leslie: Horn acceleration, 0.01 to 10
+  gL_Acc@global:k init 0.11            // Leslie: Drum acceleration, 0.01 to 10
+  gFq_Sep@global:k init 1638           // Leslie: Frequency separation, 100 to 2000
+  gkaM@global:k init 1.72              // Leslie: A M, 0 to 2
+  gH_Att2@global:k init 0.21           // Leslie: Horn attack, 0 to 1
+  gL_Att2@global:k init 0.42           // Leslie: Drum attack, 0 to 1
+  gHCut@global:k init 5153             // Leslie: Horn cutoff, 20 to 6000
+  gLCut@global:k init 2599             // Leslie: Drum cutoff, 20 to 6000
+  gkHQ@global:k init 0.86              // Leslie: Horn Q, 0.001 to 1
+  gkLQ@global:k init 0.87              // Leslie: Drum Q, 0.001 to 1
+  gHigh@global:k init 1                // Leslie: High, 0 to 1
+  gLow@global:k init 0.92              // Leslie: Low, 0 to 1
+  gH_Doppler@global:k init 0.23        // Leslie: Horn doppler, 0 to 1
+  gL_Doppler@global:k init 0.17        // Leslie: Drum doppler, 0 to 1
   endif
 endin
 

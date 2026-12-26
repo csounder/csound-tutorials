@@ -21,17 +21,17 @@ giTF@global:i = ftgen(1, 0, gTabSize, 2, 0)  // used for creating the table
 gTF2@global:i = ftgen(2, 0, gTabSize, 2, 0)  // used for display
 
 instr 1
-  InGain:k init 0                            // InGain, -36 to 36
-  thresh:k init -60                          // thresh, -90 to 0
-  LowKnee:k init -36                         // LowKnee, -90 to 0
-  HighKnee:k init -24                        // HighKnee, -90 to 0
+  InGain:k init 0                            // In gain, -36 to 36
+  thresh:k init -60                          // Threshold, -90 to 0
+  LowKnee:k init -36                         // Low knee, -90 to 0
+  HighKnee:k init -24                        // High knee, -90 to 0
   chnset LowKnee, "LowKneeD"
   chnset HighKnee, "HighKneeD"
-  att:k init 0.01                            // att, 0 to 1
-  rel:k init 0.05                            // rel, 0 to 1
-  ratio:k init 5                             // ratio, 1 to 300
-  kgain:k init 6                             // gain, -36 to 36
-  look:k init 0.01                           // look, 0 to 1
+  att:k init 0.01                            // Attack, 0 to 1
+  rel:k init 0.05                            // Release, 0 to 1
+  ratio:k init 5                             // Ratio, 1 to 300
+  kgain:k init 6                             // Out gain, -36 to 36
+  look:k init 0.01                           // Lookahead, 0 to 1
 
   aL:a = diskin2:a("fox.wav", 1, 0, 1)       // the live input
   aR:a = aL
@@ -68,7 +68,7 @@ REINIT:
   C_R *= ampdb(kgain)
   rireturn
 
-  Autogain:k init 0                          // Autogain
+  Autogain:k init 0                          // Auto gain
   kBP:k = HighKnee - ((HighKnee - LowKnee) * 0.5)
   Final:k = kBP + abs(kBP) / ratio
   MakeUpGain:k = ampdbfs(-Final)

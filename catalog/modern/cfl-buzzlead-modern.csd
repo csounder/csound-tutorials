@@ -17,28 +17,28 @@ Tab1@global:i = ftgen(1, 0, 4096, 10, 1)
 // ; Buzz Lead
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
-gatt@global:k init 0.001      // Attack, 0.001 to 1
-gdec@global:k init 1          // Decay, 0 to 1
-gsus@global:k init 1          // Sustain, 0 to 1
-grel@global:k init 0.05       // Release, 0 to 3
-gatt1@global:k init 0         // att1
-gdec1@global:k init 0         // dec1
-gsus1@global:k init 0         // sus1
-grel1@global:k init 0         // rel1
-gfqstart@global:k init 20000  // Filt Start, 20 to 20000
-gfqtime@global:k init 1       // Filt Dur, 0.01 to 5
-gfqend@global:k init 20000    // Filt End, 20 to 20000
-glfotype@global:k init 0      // LFO Shape, 0 to 5
-gcut@global:k init 0          // kcut
-gharm@global:k init 30        // Num Of Harmonics, 1 to 50
+gatt@global:k init 0.001      // Envelope: Attack, 0.001 to 1
+gdec@global:k init 1          // Envelope: Decay, 0 to 1
+gsus@global:k init 1          // Envelope: Sustain, 0 to 1
+grel@global:k init 0.05       // Envelope: Release, 0 to 3
+gatt1@global:k init 0         // Envelope: Attack 2
+gdec1@global:k init 0         // Envelope: Decay 2
+gsus1@global:k init 0         // Envelope: Sustain 2
+grel1@global:k init 0         // Envelope: Release 2
+gfqstart@global:k init 20000  // Filter: Start, 20 to 20000
+gfqtime@global:k init 1       // Filter: Duration, 0.01 to 5
+gfqend@global:k init 20000    // Filter: End, 20 to 20000
+glfotype@global:k init 0      // LFO: Shape, 0 to 5
+gcut@global:k init 0          // Kcut
+gharm@global:k init 30        // Number of harmonics, 1 to 50
 gspread@global:k init 0.5     // Spread, 0 to 1
 gdetune@global:k init 0       // Detune, -0.5 to 0.5
-glfoamp@global:k init 0.5     // Lfo Amp, 0 to 50
-glforate@global:k init 0.5    // Lfo Rate, 0 to 50
+glfoamp@global:k init 0.5     // LFO: Amplitude, 0 to 50
+glforate@global:k init 0.5    // LFO: Rate, 0 to 50
 gkq@global:k init 0.05        // Q, 0 to 0.99
 gcenttmp@global:k init 0      // Cents, -100 to 100
 gsemi@global:k init 0         // Semitones, -12 to 12
-gvoices@global:k init 0       // voices
+gvoices@global:k init 0       // Voices
 gporttime@global:k init 0.01  // Glide, 0 to 0.5
 
 maxalloc 3, 1

@@ -25,32 +25,32 @@ opcode Oscil1a(amp:i, frq:i, ifn:i):a            // an oscillator that plays a s
 endop
 
 instr 1                                          // read in widgets
-  gdetune@global:k init 1.5                      // detune, 0 to 50
-  grelease@global:k init 0.15                    // release, 0.01 to 12
-  gHarmRange@global:k init 0.645                 // HarmRange, 0 to 2
-  gHarmOffset@global:k init 0                    // HarmOffset, -1 to 1
-  gHarmKybd@global:k init 0                      // HarmKybd, 0 to 1
-  gNumRange@global:k init 15                     // NumRange, 0 to 127
-  gNumOffset@global:k init 30                    // NumOffset, 0 to 127
-  gHammFrq@global:k init 100                     // HammFrq, 1 to 4000
-  gHammTrk@global:k init 0.33                    // HammTrk, 0 to 1
-  gRelHammAmp@global:k init 0.3                  // RelHammAmp, 0 to 1
-  gRelHammFrq@global:k init 100                  // RelHammFrq, 1 to 4000
-  gRelHammTrk@global:k init 0.4                  // RelHammTrk, 0 to 1
-  gAmpVel@global:k init 0.5                      // AmpVel, 0 to 1
-  gAmp@global:k init 0.3                         // Amp, 0 to 1
-  gToneVel@global:k init 0.75                    // ToneVel, 0 to 1
-  gDryWet@global:k init 0.3                      // RvbDryWet, 0 to 1
+  gdetune@global:k init 1.5                      // Strings: Detune, 0 to 50
+  grelease@global:k init 0.15                    // Strings: Release, 0.01 to 12
+  gHarmRange@global:k init 0.645                 // Harmonic: Velocity, 0 to 2
+  gHarmOffset@global:k init 0                    // Harmonic: Offset, -1 to 1
+  gHarmKybd@global:k init 0                      // Harmonic: Keyboard track, 0 to 1
+  gNumRange@global:k init 15                     // Fundamental: Range, 0 to 127
+  gNumOffset@global:k init 30                    // Fundamental: Offset, 0 to 127
+  gHammFrq@global:k init 100                     // Attack hammer: Offset, 1 to 4000
+  gHammTrk@global:k init 0.33                    // Attack hammer: Keyboard track, 0 to 1
+  gRelHammAmp@global:k init 0.3                  // Release hammer: Amplitude, 0 to 1
+  gRelHammFrq@global:k init 100                  // Release hammer: Offset, 1 to 4000
+  gRelHammTrk@global:k init 0.4                  // Release hammer: Keyboard track, 0 to 1
+  gAmpVel@global:k init 0.5                      // Amplitude: Velocity, 0 to 1
+  gAmp@global:k init 0.3                         // Amplitude: Amplitude, 0 to 1
+  gToneVel@global:k init 0.75                    // Attack hammer: Velocity, 0 to 1
+  gDryWet@global:k init 0.3                      // Reverb: Dry/wet, 0 to 1
   gDry@global:k = table:k(gDryWet, gDryMap, 1)   // map dry/wet control
   gWet@global:k = table:k(gDryWet, gWetMap, 1)
-  gRvbSize@global:k init 0.55                    // RvbSize, 0.4 to 0.999
-  gRvbLPF@global:k init 3000                     // RvbLPF, 50 to 20000
-  gStWidth@global:k init 0.01                    // StWidth, 0.0001 to 0.1
+  gRvbSize@global:k init 0.55                    // Reverb: Size, 0.4 to 0.999
+  gRvbLPF@global:k init 3000                     // Reverb: Damping, 50 to 20000
+  gStWidth@global:k init 0.01                    // Stereo: Width, 0.0001 to 0.1
 
-  gStMix@global:k init 0.5                       // StMix, 0 to 1
-  gfeedback@global:k init 1                      // feedback, 0 to 1
-  gcutoff@global:k init 1                        // cutoff, 0.001 to 1
-  gDoubleStrength@global:k init 0                // DoubleStrength
+  gStMix@global:k init 0.5                       // Stereo: Dry/wet, 0 to 1
+  gfeedback@global:k init 1                      // Strings: Sustain, 0 to 1
+  gcutoff@global:k init 1                        // Strings: Damping, 0.001 to 1
+  gDoubleStrength@global:k init 0                // Harmonic: Double strength
 endin
 
 instr 2                                          // hammered string instrument

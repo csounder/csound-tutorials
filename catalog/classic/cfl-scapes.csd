@@ -14,29 +14,29 @@ nchnls    =         2
 gkpbrng   init      0                              ; Pitchbend, 0 to 24
 gkcenttmp init      0                              ; Cents, -99 to 99
 gksemi    init      -7                             ; Semitones, -7 to 7
-gkport    init      0                              ; portamento
-gkscanshp init      0                              ; Scan Option, 0 to 1
-gkscanlvl init      0.75                           ; Scan Level, 0 to 1
-gkoscilwv init      0                              ; Osc Waveform, 0 to 1
-gkoscillvl init      0.75                          ; Osc Level, 0 to 1
-gkattack  init      0.001                          ; Attack, 0.001 to 4
-gkdecay   init      0.001                          ; Decay, 0.001 to 4
-gksustain init      1                              ; Sustain, 0 to 1
-gkrelease init      1.75                           ; Release, 0.001 to 4
-gkbpcf1   init      0.5                            ; Filter1 Cutoff, 0.01 to 4
-gkbpcf2   init      0.7                            ; Filter2 Cutoff, 0.01 to 4
-gkbpreso1 init      0.01                           ; Filter1 Resonance, 0.01 to 2
-gkbpreso2 init      0.01                           ; Filter2 Resonance, 0.01 to 2
-gkfiltpan1 init      0.5                           ; Filter1 Pan, 0 to 1
-gkfiltpan2 init      0.5                           ; Filter2 Pan, 0 to 1
-gkpreverb init      0.85                           ; Pre Reverb, 0.001 to 0.99
-gkpostverb init      0.85                          ; Post Reverb, 0.001 to 0.99
-gkmod1menu init      0                             ; Mod1 Menu, 0 to 5
-gkmod1freq init      0                             ; Mod1 Frequency, 0 to 127
-gkmod1atten init      0                            ; Mod1 Atten, 0 to 1
-gkmod2menu init      0                             ; Mod2 Menu, 0 to 5
-gkmod2freq init      0                             ; Mod2 Frequency, 0 to 127
-gkmod2atten init      0                            ; Mod2 Atten, 0 to 1
+gkport    init      0                              ; Portamento
+gkscanshp init      0                              ; Scan option, 0 to 1
+gkscanlvl init      0.75                           ; Scan level, 0 to 1
+gkoscilwv init      0                              ; Oscillator waveform, 0 to 1
+gkoscillvl init      0.75                          ; Oscillator level, 0 to 1
+gkattack  init      0.001                          ; Envelope: Attack, 0.001 to 4
+gkdecay   init      0.001                          ; Envelope: Decay, 0.001 to 4
+gksustain init      1                              ; Envelope: Sustain, 0 to 1
+gkrelease init      1.75                           ; Envelope: Release, 0.001 to 4
+gkbpcf1   init      0.5                            ; Filter 1: Cutoff, 0.01 to 4
+gkbpcf2   init      0.7                            ; Filter 2: Cutoff, 0.01 to 4
+gkbpreso1 init      0.01                           ; Filter 1: Resonance, 0.01 to 2
+gkbpreso2 init      0.01                           ; Filter 2: Resonance, 0.01 to 2
+gkfiltpan1 init      0.5                           ; Filter 1: Pan, 0 to 1
+gkfiltpan2 init      0.5                           ; Filter 2: Pan, 0 to 1
+gkpreverb init      0.85                           ; Pre reverb, 0.001 to 0.99
+gkpostverb init      0.85                          ; Post reverb, 0.001 to 0.99
+gkmod1menu init      0                             ; Modulation 1: Menu, 0 to 5
+gkmod1freq init      0                             ; Modulation 1: Frequency, 0 to 127
+gkmod1atten init      0                            ; Modulation 1: Attenuation, 0 to 1
+gkmod2menu init      0                             ; Modulation 2: Menu, 0 to 5
+gkmod2freq init      0                             ; Modulation 2: Frequency, 0 to 127
+gkmod2atten init      0                            ; Modulation 2: Attenuation, 0 to 1
 
           turnon    10
           turnon    100

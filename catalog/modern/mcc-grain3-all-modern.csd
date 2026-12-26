@@ -21,7 +21,7 @@ gSyncCPS@global:k init 0                                // Sync Start Phase to C
 gIntegerLoc@global:k init 0                             // Start All Grains at Integer Location
 gLessZero@global:k init 0                               // Ignore Grains Starting at Phase<0
 gInterp@global:k init 8                                 // Interpolate Window
-gNoInterp@global:k init 0                               // No Interpolate Waveform
+gNoInterp@global:k init 0                               // No interpolate waveform
 gFreqCont@global:k init 0                               // Continual Freq. Modification
 gSkipInit@global:k init 0                               // Skip Initialisation
 gMIDIToPch@global:k init 0                              // MIDI to Pitch
@@ -32,26 +32,26 @@ gfreeze@global:k init 0                                 // Freeze
 
 // sliders          min     |    max    | exp | type |   disp   | width | height | x   | y
 gamp@global:k init 0.25                                 // Amplitude, 0 to 1
-gdur@global:k init 0.25                                 // Grain Duration (ms.), .001 to 1
-gpch@global:k init 1                                    // Pitch, -4 to 2
-gfmd@global:k init 0                                    // Pitch Offset, 0 to 2
+gdur@global:k init 0.25                                 // Grain: Duration ms., .001 to 1
+gpch@global:k init 1                                    // Pitch: Pitch, -4 to 2
+gfmd@global:k init 0                                    // Pitch: Offset, 0 to 2
 gdens@global:k init 100                                 // Density, 1 to 500
 gphs@global:k init 0.45
 gspd@global:k init 1                                    // Speed, -2 to 2
-gpmd@global:k init 0.0055                               // Grain Phase Random Offset, 0 to 1
+gpmd@global:k init 0.0055                               // Grain: Phase random offset, 0 to 1
 gfrpow@global:k init 0.000001                           // Distribution of Random Frequency Variation, -2 to 2
 gprpow@global:k init 0                                  // Distribution of Random Phase Variation, -2 to 2
 gseedL@global:k init 0                                  // , 0 to 2147483646
-gseedR@global:k init 0                                  // Seed Value L/R, 0 to 2147483646
-gDensRnd@global:k init 0                                // Density Randomize Amount, 0 to 10
-gAtt@global:k init 0.05                                 // Attack Time, 0.05 to 10
+gseedR@global:k init 0                                  // Seed value L/R, 0 to 2147483646
+gDensRnd@global:k init 0                                // Density randomize amount, 0 to 10
+gAtt@global:k init 0.05                                 // Attack time, 0.05 to 10
 gRel@global:k init 0.05                                 // Release, 0.05 to 10
 // FLsetAlign ialign, ihandle
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gmaxolap@global:k init 600                              // Maximum Overlaps, 1 to 1000
-gwfn@global:k init 1                                    // Grain Envelope, 1 to 6
-gsfn@global:k init 1                                    // Sound File Input, 1 to 3
+gmaxolap@global:k init 600                              // Maximum overlaps, 1 to 1000
+gwfn@global:k init 1                                    // Grain: Envelope, 1 to 6
+gsfn@global:k init 1                                    // Sound file input, 1 to 3
 // gkPhsMode, ihPhsMode FLcount  "Grain Phase Mode 0=Manual 1=Speed_Control",  1,      3,    1,     100,     2,    150,     25,    50,300,   -1
 // GENERAL_TEXT_SETTINGS   isize, ifont, ialign, ired, igreen, iblue
 
@@ -71,7 +71,7 @@ gPhsMode@global:k init 0
 
 // record output panel
 // buttons                         label       | on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gfileopen@global:k init 0                               // File Open
+gfileopen@global:k init 0                               // File open
 grecord@global:k init 0                                 // Record
 
 // end of fltk interface code

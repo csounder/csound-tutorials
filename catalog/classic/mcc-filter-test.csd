@@ -21,31 +21,31 @@ gkBalance init      0                                       ; Balance On/Off
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT |  X  | Y | OPCODE
-gkscl     init      1                                       ; Scaling Mode, 0 to 2
+gkscl     init      1                                       ; Scaling mode, 0 to 2
 gkskip    init      0                                       ; Init. 0=On 1=Off, 0 to 1
 gknumlayer init      3                                      ; Number of Layers, 1 to 500
-gknpol    init      2                                       ; Num. Poles, 2 to 80
-gkkind    init      0                                       ; Filter Design, 0 to 3
+gknpol    init      2                                       ; Number of poles, 2 to 80
+gkkind    init      0                                       ; Filter design, 0 to 3
 gkscl2    init      0                                       ; Scaling, 0 to 1
 ; TEXT BOXES      ITYPE, IFONT, ISIZE, IWIDTH, IHEIGHT, IX, IY
 
 ; TEXT BOXES      TYPE | FONT | SIZE | WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                    MIN | MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X   | Y
-gkcf      init      1000                                    ; Filter Centre Frequency, 20 to 20000
+gkcf      init      1000                                    ; Filter center frequency, 20 to 20000
 gkbw      init      1000                                    ; Bandwidth, 0.1 to 10000
 gkres     init      0                                       ; Resonance, 0 to 1
 gkdist    init      0                                       ; Distortion, 0 to 1
-gkamp     init      1                                       ; Output Amplitude Scaling, 0 to 8
-gkPinkAmp init      0.6                                     ; AMPLITUDE:, 0 to 1
-gkSawAmp  init      0.4                                     ; AMPLITUDE:, 0 to 1
-gkSawFrq  init      100                                     ; FREQUENCY:, 1 to 2000
-gkSqAmp   init      0.4                                     ; AMPLITUDE:, 0 to 1
-gkSqFrq   init      100                                     ; FREQUENCY:, 1 to 2000
-gkLiveGain init      0.5                                    ; GAIN:, 0 to 1
-gkpbr     init      1                                       ; Pass Band Ripple, 0.1 to 50
-gksba     init      -60                                     ; Stop Band Attenuation, -120 to -1
-gkasym    init      0.5                                     ; Assymmetry, 0 to 0.5
+gkamp     init      1                                       ; Output amplitude scaling, 0 to 8
+gkPinkAmp init      0.6                                     ; Input: Amplitude:, 0 to 1
+gkSawAmp  init      0.4                                     ; Input: Amplitude: 2, 0 to 1
+gkSawFrq  init      100                                     ; Input: Frequency:, 1 to 2000
+gkSqAmp   init      0.4                                     ; Input: Amplitude: 3, 0 to 1
+gkSqFrq   init      100                                     ; Input: Frequency: 2, 1 to 2000
+gkLiveGain init      0.5                                    ; Input: Gain, 0 to 1
+gkpbr     init      1                                       ; Pass band ripple, 0.1 to 50
+gksba     init      -60                                     ; Stop band attenuation, -120 to -1
+gkasym    init      0.5                                     ; Asymmetry, 0 to 0.5
 
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 

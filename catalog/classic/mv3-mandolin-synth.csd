@@ -16,11 +16,11 @@ nchnls    =         2
 ga1       init      0
 
           instr     1
-gksemi    init      -12    ; semi, -12 to 12
-gksize    init      1.35   ; size, 0.2 to 2
-gkdetune  init      1      ; detune, 0.8 to 1
-gkgain    init      0.9    ; gain, 0.9 to 1
-gkfilt    init      12000  ; filter, 100 to 20000
+gksemi    init      -12    ; Semitones, -12 to 12
+gksize    init      1.35   ; Size, 0.2 to 2
+gkdetune  init      1      ; Detune, 0.8 to 1
+gkgain    init      0.9    ; Gain, 0.9 to 1
+gkfilt    init      12000  ; Filter, 100 to 20000
 iamp      =         1*p5/127
 inote     =         p4
 kfreq     =         cpsmidinn(inote+int(gksemi))
@@ -35,8 +35,8 @@ kenv      mxadsr    .001, .8, .5, .2
 
           instr     10     ; reverb
 ktrig     init      0      ; onoff
-klevel    init      .8     ; level, 0 to 1
-ksize     init      .7     ; revsize, 0.1 to 0.99
+klevel    init      .8     ; Reverb level, 0 to 1
+ksize     init      .7     ; Reverb size, 0.1 to 0.99
           if ktrig = 1 then
 
 al, ar    reverbsc  ga1, ga1, ksize, 12000, sr, 0

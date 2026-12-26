@@ -21,12 +21,12 @@ Tab1@global:i = ftgen(1, 0, 8192, 7, 1, 8192, 1)
 // ;  csoundblog.com
 // ; Adapted for CsoundForLive by Colman O'Reilly
 // ;  www.csoundforlive.com
-gdur@global:k init 0                    // dur
-gstuttermin@global:k init 5             // Min Stutters, 1 to 10
-gstuttermax@global:k init 15            // Max Stutters, 1 to 30
-godds@global:k init 0.5                 // Stutter Odds, 0 to 1
+gdur@global:k init 0                    // Duration
+gstuttermin@global:k init 5             // Minimum stutters, 1 to 10
+gstuttermax@global:k init 15            // Maximum stutters, 1 to 30
+godds@global:k init 0.5                 // Stutter odds, 0 to 1
 gwin@global:k init 1                    // Envelope, 1 to 11
-gsteps@global:k init 32                 // Num Of Steps, 1 to 32
+gsteps@global:k init 32                 // Number of steps, 1 to 32
 
 seed 0
 
@@ -58,7 +58,7 @@ instr 1
   trig:k = metro(100)
   if (trig == 1) then
 
-  change:k init 0                       // change
+  change:k init 0                       // Change
   endif
 
   kSwitch:k = changed(change)

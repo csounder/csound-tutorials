@@ -17,27 +17,27 @@ nchnls    =         2
 ; ; www.matthewhines.com
 ; ; www.csoundforlive.com
 
-gkos1     init      0     ; Oscillator1, 0 to 1
-gkos2     init      0.75  ; Oscillator2, 0 to 1
-gkos3     init      0     ; Oscillator3 Fundamental, 0 to 1
-gkos4     init      0.25  ; Oscillator4, 0 to 1
-gkos5     init      0.48  ; Oscillator5, 0 to 1
-gkos6     init      0.13  ; Oscillator6, 0 to 1
-gkos7     init      0.54  ; Oscillator7, 0 to 1
-gkos8     init      0.02  ; Oscillator8, 0 to 1
-gkos9     init      0     ; Oscillator9, 0 to 1
+gkos1     init      0     ; Oscillators: 1, 0 to 1
+gkos2     init      0.75  ; Oscillators: 2, 0 to 1
+gkos3     init      0     ; Oscillator 3 fundamental, 0 to 1
+gkos4     init      0.25  ; Oscillators: 4, 0 to 1
+gkos5     init      0.48  ; Oscillators: 5, 0 to 1
+gkos6     init      0.13  ; Oscillators: 6, 0 to 1
+gkos7     init      0.54  ; Oscillators: 7, 0 to 1
+gkos8     init      0.02  ; Oscillators: 8, 0 to 1
+gkos9     init      0     ; Oscillators: 9, 0 to 1
 gkwave    init      1     ; Waveshape, 1 to 3
-gkfco     init      18000 ; Filter Cut Off, 20 to 18000
-gkQ       init      0     ; Resonance, 0 to 0.1
-gklforate init      0.06  ; Phaser Rate, 0 to 1
-gkfeed    init      0.16  ; Phaser Amount, 0 to 0.95
-gkatt     init      0.005 ; Attack, 0.001 to 6
-gkdec     init      1     ; Decay, 0.001 to 6
-gksus     init      1     ; Sustain, 0.001 to 6
-gkrel     init      0.28  ; Release, 0.031 to 6.03
+gkfco     init      18000 ; Filter: Cut off, 20 to 18000
+gkQ       init      0     ; Filter: Resonance, 0 to 0.1
+gklforate init      0.06  ; Phaser: Rate, 0 to 1
+gkfeed    init      0.16  ; Phaser: Amount, 0 to 0.95
+gkatt     init      0.005 ; Envelope: Attack, 0.001 to 6
+gkdec     init      1     ; Envelope: Decay, 0.001 to 6
+gksus     init      1     ; Envelope: Sustain, 0.001 to 6
+gkrel     init      0.28  ; Envelope: Release, 0.031 to 6.03
 gkspread  init      0.53  ; Spread, 0 to 1
 gkdetune  init      0.02  ; Detune, -0.5 to 0.5
-gkvoices  init      12    ; Num Of Voices, 1 to 16
+gkvoices  init      12    ; Number of voices, 1 to 16
 gkcenttmp init      0     ; Cents, -100 to 100
 gksemi    init      0     ; Semitones, -12 to 12
           seed      0

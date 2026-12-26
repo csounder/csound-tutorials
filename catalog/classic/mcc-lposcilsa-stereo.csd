@@ -15,10 +15,10 @@ nchnls    =         2
 ktrig     metro     10
           if (ktrig == 1) then
 gkamp     init      0.5            ; Amplitude
-gkfreqratio init      1            ; FreqRatio
-gkloop    init      0              ; LoopBegin
-gkend     init      1              ; LoopEnd
-gkphs     init      0              ; InitPhase
+gkfreqratio init      1            ; Frequency ratio
+gkloop    init      0              ; Loop begin
+gkend     init      1              ; Loop end
+gkphs     init      0              ; Initial phase
           endif
           endin
 

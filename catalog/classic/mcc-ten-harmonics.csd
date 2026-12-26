@@ -34,9 +34,9 @@ gkPartAmp8 init      1-.3                                       ; 8, 0 to 1
 gkPartAmp9 init      1-.3                                       ; 9, 0 to 1
 gkPartAmp10 init      1-.3                                      ; 10, 0 to 1
 gkfund    init      440                                         ; Fundemental (Hertz), 20 to 10000
-gkamp     init      0.05                                        ; Global Amplitude, 0 to 1
-gkwarp    init      1                                           ; Warp Partial Spacings, 0 to 2
-gkrnd     init      0                                           ; Partial Spacings Random Factor, 0 to 1
+gkamp     init      0.05                                        ; Global amplitude, 0 to 1
+gkwarp    init      1                                           ; Warp partial spacings, 0 to 2
+gkrnd     init      0                                           ; Partial spacings random factor, 0 to 1
 
 ; TEXT BOXES                 TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 

@@ -24,31 +24,31 @@ iamp      =         1                               ; amplitude
 icps      =         cpsmidinn(p4)                   ; midi note played (in cycles-per-second)
 inum      =         p4                              ; midi note number
 ifbscl    table     inum, gifbscl                   ; Feedback scaling. Higher notes need higher levels of feedback. This scaling function is defined earlier in a function table.
-ksustain  init      1                               ; sustain, 0.0001 to 1
+ksustain  init      1                               ; String: Sustain, 0.0001 to 1
 ; krefl = 1-ksustain  ; string damping (derived from sustain value). Higher values = more damping. Range 0 - 1
 krefl     =         1-ksustain
 adel      init      0                               ; feedback signal from the modulating delay (initial value for the first pass)
 
 ; pick-up position
-kauto     init      0                               ; auto
+kauto     init      0                               ; Pick-up: Auto
           if(kauto==0) then                         ; if 'auto' button is off pick-up position is set manually
-kpick     =         0.1                             ; PickPos, 0 to 1
+kpick     =         0.1                             ; Pick-up: Position, 0 to 1
 kpick     portk     kpick, kporttime                ; smooth changes made to the value to prevent glitches
           else                                      ; other 'Auto' pick-up position modulation mode is used
-kPickposSpeed init      1                           ; PickPosSpeed, 0.001 to 8
+kPickposSpeed init      1                           ; Pick-up: Speed, 0.001 to 8
 kpick     rspline   0.01, 0.99, kPickposSpeed, kPickposSpeed*2 ; pick-up position created using a random spline method
 kpick     limit     kpick, 0.01, 0.99               ; contain possible values. (N.b. rspline will generate values beyond its given limits.)
           endif
 
-irel      =         0.01                            ; rel, 0.01 to 8
+irel      =         0.01                            ; Output: Release, 0.01 to 8
 aInRel    linsegr   1, 0.001, 1, irel, 0            ; feedback signal release envelope
 adust     dust      0.1, 1                          ; generate a sparse crackle signal. This is used to help keep the string vibrating.
 
-kfback    init      0.8                             ; fback, 0 to 8
+kfback    init      0.8                             ; String: Feedback, 0 to 8
 asig      repluck   iplk, iamp, icps, kpick, krefl, ( (adel*kfback*ifbscl) + ( (garvbL+garvbR) * 0.1) + adust) * aInRel ; vibrating string model
 
 ; overdrive
-kDrive    init      0.25                            ; drive, 0 to 1
+kDrive    init      0.25                            ; String: Drive, 0 to 1
 ktrig     changed   kDrive                          ; if 'Drive' knob is moved generate a trigger. Reinitialisation will be needed to refresh the 'clip' opcode.
           if(ktrig==1) then                         ; if 'Drive' knob has been moved...
           reinit    UPDATE                          ; reinitialise from 'UPDATE' label
@@ -61,22 +61,22 @@ asig      =         asig*igain                      ; compensate for gain loss
           rireturn
 
 ; filtering
-kLPF      =         16                              ; LPF, 1 to 32
+kLPF      =         16                              ; String: Brightness, 1 to 32
 kLPF      portk     kLPF, kporttime                 ; smooth changes
 kLPF      limit     icps*kLPF, 20, sr/2             ; derive cycles-per-second filter cutoff value (and protect against out of range values which would cause the filter to 'blow up')
 asig      butlp     asig, kLPF                      ; lowpass filter the signal
-kHPF      =         1                               ; HPF, 0 to 32
+kHPF      =         1                               ; String: Cut, 0 to 32
 kHPF      portk     kHPF, kporttime
 kHPF      limit     icps*kHPF, 1, sr/2
 asig      buthp     asig, kHPF
 
 ; amplitude enveloping
-iStrRel   =         5                               ; StrRel, 0.1 to 15
+iStrRel   =         5                               ; Output: Str release, 0.1 to 15
 aAmpEnv   expsegr   0.001, .1, 1, irel+iStrRel, 0.001 ; amplitude envelope (extend note duration a little beyond the when the feedback signal envelope ends)
 asig      =         asig*aAmpEnv                    ; apply amplitude envelope
 
 ; delay (this controls how different harmonics are accentuated in the feedback process)
-kspeed    init      0.1                             ; speed, 0.001 to 1
+kspeed    init      0.1                             ; Movement speed, 0.001 to 1
 iDelMin   =         ksmps/sr                        ; delay minimum...
 iDelMax   =         0.05                            ; ...and maximum. These could maybe be brought out as GUI controls
 kdeltim   rspline   iDelMin, iDelMax, kspeed, kspeed*2 ; random spline for delay time (k-rate)
@@ -95,24 +95,24 @@ aL        vdelay    adel, adelL*1000, 10            ; delay signal left channel
 aR        vdelay    adel, adelR*1000, 10            ; delay signal right channel
 
 ; create reverb send signals (stereo)
-klevel    init      0.5                             ; level, 0 to 1
+klevel    init      0.5                             ; Output: Level, 0 to 1
 gasendL   =         gasendL+(aL*klevel)             ; left channel reverb send signal accumulated with audio from this note
 gasendR   =         gasendR+(aR*klevel)             ; right channel reverb send signal accumulated with audio from this note
           endin
 
           instr     Reverb
 iComp     ftgen     0, 0, 1024, -16, 1, 1024, -6, 0.3
-kGain     init      1                               ; Gain, 1 to 10
+kGain     init      1                               ; Output: Gain, 1 to 10
           if kGain>0 then
 kComp     table     ((kGain-1)/9), iComp, 1
 gasendL   =         tanh(gasendL*kGain) * kComp
 gasendR   =         tanh(gasendR*kGain) * kComp
           endif
 
-kroom     init      0.85                            ; room, 0.5 to 0.99
+kroom     init      0.85                            ; Reverb: Room, 0.5 to 0.99
 garvbL, garvbR reverbsc  gasendL, gasendR, kroom, 7000 ; apply reverb
 iDryLev   =         0.1                             ; dry signal level
-kRvbLev   init      0.1                             ; distance, 0 to 1
+kRvbLev   init      0.1                             ; Reverb: Distance, 0 to 1
           outs      ((garvbL*kRvbLev*0.2)+(gasendL*iDryLev*(1-kRvbLev)))*13, ((garvbR*kRvbLev*0.2)+(gasendR*iDryLev*(1-kRvbLev)))*13
           clear     gasendL, gasendR
           endin

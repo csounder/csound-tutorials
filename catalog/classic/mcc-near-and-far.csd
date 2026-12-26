@@ -13,21 +13,21 @@ nchnls    =         2
 
           instr     1
 kPortTime linseg    0, 0.001, 0.2
-kAmp1     init      1     ; Amp1, 0 to 1
-kAmp2     init      0.25  ; Amp2, 0 to 1
-kRvb1     init      0     ; Rvb1, 0 to 1
-kRvb2     init      1     ; Rvb2, 0 to 1
-kRvbSize  init      0.8   ; RvbSize, 0 to 0.999
-kRvbLPF   init      5000  ; RvbLPF, 20 to 20000
-kLPF1     init      0     ; LPF1, 0 to 1
-kLPF2     init      1     ; LPF2, 0 to 1
-kLPF_CF   init      5000  ; LPF_CF, 20 to 20000
-kHPF1     init      0     ; HPF1, 0 to 1
-kHPF2     init      1     ; HPF2, 0 to 1
-kHPF_CF   init      150   ; HPF_CF, 20 to 20000
-kWid1     init      1     ; Wid1, 0 to 1
-kWid2     init      1     ; Wid2, 0 to 1
-kMor      =         0     ; Mor, 0 to 1
+kAmp1     init      1     ; Set 1: Amplitude, 0 to 1
+kAmp2     init      0.25  ; Set 2: Amplitude, 0 to 1
+kRvb1     init      0     ; Set 1: Reverb, 0 to 1
+kRvb2     init      1     ; Set 2: Reverb, 0 to 1
+kRvbSize  init      0.8   ; Size, 0 to 0.999
+kRvbLPF   init      5000  ; Reverb lowpass, 20 to 20000
+kLPF1     init      0     ; Set 1: Lowpass, 0 to 1
+kLPF2     init      1     ; Set 2: Lowpass, 0 to 1
+kLPF_CF   init      5000  ; Filter: Lowpass cutoff frequency, 20 to 20000
+kHPF1     init      0     ; Set 1: Highpass, 0 to 1
+kHPF2     init      1     ; Set 2: Highpass, 0 to 1
+kHPF_CF   init      150   ; Filter: Highpass cutoff frequency, 20 to 20000
+kWid1     init      1     ; Set 1: Width, 0 to 1
+kWid2     init      1     ; Set 2: Width, 0 to 1
+kMor      =         0     ; Morph, 0 to 1
 kMor      portk     kMor, kPortTime
 
 aL        diskin2   "fox.wav", 1, 0, 1 ; the live input

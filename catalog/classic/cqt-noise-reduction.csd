@@ -24,10 +24,10 @@ ioverlap  =         256
 iwinsize  =         1024
 iwintype  =         0
 
-kratio    init      0                   ; ratio, 0 to 1
-kgain     init      0.1                 ; gain, 0 to 0.1
-klearn    init      0                   ; learn, 0 to 1
-kbypass   init      0                   ; bypass
+kratio    init      0                   ; Ratio, 0 to 1
+kgain     init      0.1                 ; Gain, 0 to 0.1
+klearn    init      0                   ; Learn, 0 to 1
+kbypass   init      0                   ; Bypass
 
 ain       diskin2   "fox.wav", 1, 0, 1  ; the live input
 

@@ -20,10 +20,10 @@ gOnOff@global:k init 0       // Rub!
 
 // sliders                     min  | max   | exp | type |   disp     | width | height | x  | y
 gamp@global:k init 0.6       // Amplitude, 0 to 1
-gdettack@global:k init 0.01  // idettack (i-rate), .001 to 1
-gnum@global:k init 500       // Number of Beads (i-rate), .0001 to 1000
-gdamp@global:k init -1       // Damping (i-rate), -5 to .05
-gmaxshake@global:k init 0    // Energy Feedback (i-rate), 0 to 1
+gdettack@global:k init 0.01  // Detected attack, .001 to 1
+gnum@global:k init 500       // Number of beads, .0001 to 1000
+gdamp@global:k init -1       // Damping, -5 to .05
+gmaxshake@global:k init 0    // Energy feedback, 0 to 1
 // set initial values of fltk valuators
 // value | handle
 

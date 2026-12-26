@@ -15,18 +15,18 @@ nchnls = 2
 // label  | width | height | x | y
 
 // switches                          on | off | type | width | height | x | y | opcode | ins | starttim | idur
-gOnOff@global:k init 1           // Play Tone
-gSclFrq@global:k init 0          // Rescale Frq.
+gOnOff@global:k init 1           // Play tone
+gSclFrq@global:k init 0          // Rescale frequency
 
 // value display boxes  label  | width | height | x | y
 
 // sliders      min  |  max | exp | type |  disp  | width | height | x   | y
 gfrq@global:k init 440           // Frequency, 1 to 5000
-gamp@global:k init 0.3           // Global Amp., 0 to 1
-gkr@global:k init 1              // Amp.Power, 0 to 4
+gamp@global:k init 0.3           // Global amplitude, 0 to 1
+gkr@global:k init 1              // Amplitude power, 0 to 4
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gknh@global:k init 8             // Num.Harms., 1 to 500
-gklh@global:k init 1             // Lowest Harm., 1 to 500
+gknh@global:k init 8             // Number of harmonics, 1 to 500
+gklh@global:k init 1             // Lowest harmonic, 1 to 500
 // set initial values of fltk valuators  value | handle
 
 // instructions and info panel

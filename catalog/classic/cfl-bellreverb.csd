@@ -18,7 +18,7 @@ nchnls    =         2
 
 gkfb      init      0.4                      ; kfb
 gkfco     init      17000                    ; kfco
-gktype    init      0                        ; type
+gktype    init      0                        ; Type
 gkwet     init      0.4                      ; k Wet
           seed      0
           instr     1999                     ; the end

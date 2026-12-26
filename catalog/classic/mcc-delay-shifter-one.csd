@@ -30,7 +30,7 @@ gkinput   init      0
 ; SLIDERS                     MIN |  MAX | EXP | TYPE | DISP    | WIDTH | HEIGHT | X | Y
 gkGain    init      .5                  ; Gain, 0 to 1
 gktrans   init      0                   ; Transposition (semitones), -24 to 24
-gkdlt     init      .05                 ; Delay Time, .001 to .2
+gkdlt     init      .05                 ; Delay time, .001 to .2
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL

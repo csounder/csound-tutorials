@@ -33,38 +33,38 @@ gFiltOnOff@global:k init 1              // On/Off
 // valuator output display boxes    width | height |  x   | y
 
 // sliders                    min   |   max   |   exp | type |   disp     | width | height |  x  | y
-ggain@global:k init 0.3                 // Output Amplitude, 0 to 1
-gampdepth@global:k init 0               // Amplitude Random Offset, 0 to 1
-gwidth@global:k init 0.25               // Random Panning Amount, 0 to .5
-gptr@global:k init 0.5                  // Pointer, 0 to 1
-gptr_OS@global:k init 0.00263           // Grain Pointer Offset, 0 to .5
-gLFOamp@global:k init 1                 // Pointer LFO Amplitude, 0 to 1
-gLFOfrq@global:k init 0.0025            // Pointer LFO Frequency, .00001 to 1
-gGPS@global:k init 100                  // Grains per Second, 0.5 to 1000
-ggap_OS@global:k init 0.838             // Grain Gap Jitter, 0 to 2
+ggain@global:k init 0.3                 // Output amplitude, 0 to 1
+gampdepth@global:k init 0               // Amplitude random offset, 0 to 1
+gwidth@global:k init 0.25               // Random panning amount, 0 to .5
+gptr@global:k init 0.5                  // Grain pointer: Pointer, 0 to 1
+gptr_OS@global:k init 0.00263           // Grain pointer: Offset, 0 to .5
+gLFOamp@global:k init 1                 // Grain pointer: Pointer LFO amplitude, 0 to 1
+gLFOfrq@global:k init 0.0025            // Grain pointer: Pointer LFO frequency, .00001 to 1
+gGPS@global:k init 100                  // Grain density and grain size: Grains per Second, 0.5 to 1000
+ggap_OS@global:k init 0.838             // Grain density and grain size: Gap jitter, 0 to 2
 gdurMin@global:k init 0.6               // , .003 to 1
-gdurMax@global:k init 0.6               // Grain Duration, .003 to 1
-gatt@global:k init 0.4                  // Attack, .0001 to 0.999
-gdec@global:k init 0.5                  // Decay, .0001 to 0.999
-gEnvType@global:k init 0                // Envelope Lin:Exp, 0 to 1
-goct@global:k init 0                    // Pitch (oct), -3 to 3
+gdurMax@global:k init 0.6               // Grain density and grain size: Duration, .003 to 1
+gatt@global:k init 0.4                  // Grain envelope: Attack, .0001 to 0.999
+gdec@global:k init 0.5                  // Grain envelope: Decay, .0001 to 0.999
+gEnvType@global:k init 0                // Grain envelope: Envelope lin:exp, 0 to 1
+goct@global:k init 0                    // Grain pitch: Pitch (oct), -3 to 3
 grndoctavemin@global:k init -2          // , -3 to 3
-grndoctavemax@global:k init 0           // Random Octave, -3 to 3
-gpchosrange@global:k init 0             // Pitch Offset Range (Octaves), 0 to 3
-gRMmix@global:k init 0                  // Mix, 0 to 1
+grndoctavemax@global:k init 0           // Grain pitch: Random octave, -3 to 3
+gpchosrange@global:k init 0             // Grain pitch: Pitch Offset Range (Octaves), 0 to 3
+gRMmix@global:k init 0                  // Grain-by-grain ring modulation: Mix, 0 to 1
 gRMfreqmin@global:k init 500            // , 1 to 10000
-gRMfreqmax@global:k init 8000           // Random RM Frequency, 1 to 10000
-gBPFmix@global:k init 0                 // Mix, 0 to 1
+gRMfreqmax@global:k init 8000           // Grain-by-grain ring modulation: Random ring modulation frequency, 1 to 10000
+gBPFmix@global:k init 0                 // Grain-by-grain band-pass filtering: Mix, 0 to 1
 gBPFcutmin@global:k init 6              // , 4 to 14
-gBPFcutmax@global:k init 14             // Cutoff, 4 to 14
+gBPFcutmax@global:k init 14             // Grain-by-grain band-pass filtering: Cutoff, 4 to 14
 gBPFbwmin@global:k init 0.005           // , 0.001 to 10
-gBPFbwmax@global:k init 0.01            // Bandwidth, 0.001 to 30
-gBPFgain@global:k init 19               // Gain, 0 to 30
-gHPFcf@global:k init 20                 // HPF Cutoff, 20 to 20000
-gLPFcf@global:k init 20000              // LPF Cutoff, 20 to 20000
-gRvbDryWet@global:k init 0.4            // Mix, 0 to 1
-gfblvl@global:k init 0.9                // Size, 0 to 1
-gfco@global:k init 10000                // Cutoff, 20 to 20000
+gBPFbwmax@global:k init 0.01            // Grain-by-grain band-pass filtering: Bandwidth, 0.001 to 30
+gBPFgain@global:k init 19               // Grain-by-grain band-pass filtering: Gain, 0 to 30
+gHPFcf@global:k init 20                 // Global filtering: Highpass cutoff, 20 to 20000
+gLPFcf@global:k init 20000              // Global filtering: Lowpass cutoff, 20 to 20000
+gRvbDryWet@global:k init 0.4            // Reverb: Mix, 0 to 1
+gfblvl@global:k init 0.9                // Reverb: Size, 0 to 1
+gfco@global:k init 10000                // Reverb: Cutoff, 20 to 20000
 // set initial values for valuators
 
 // instructions and info panel
@@ -73,7 +73,7 @@ gfco@global:k init 10000                // Cutoff, 20 to 20000
 
 // record output panel
 // buttons                         label       | on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gfileopen@global:k init 0               // File Open
+gfileopen@global:k init 0               // File open
 grecord@global:k init 0                 // Record
 
 gsendL@global:a init 0                  // initialize global audio variables used to send audio from grain rendering instrument

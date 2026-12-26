@@ -21,14 +21,14 @@ gOnOff@global:k init 1       // On/Off(MIDI)
 
 // sliders                min |  max | exp | type |  disp    | width | height | x   | y
 gamp@global:k init 0.3       // Amplitude, 0 to 1
-gadpar@global:k init 0.0001  // Amp.Dist.Parameter, 0.0001 to 1
-gddpar@global:k init 0.0001  // Dur.Dist.Parameter, 0.0001 to 1
-gminfreq@global:k init 230   // Minimum Frequency, 20 to 20000
-gmaxfreq@global:k init 330   // Maximum Frequency, 20 to 20000
-gampscl@global:k init 0.3    // Amp.Scaling, 0 to 1
-gdurscl@global:k init 0.4    // Dur.Scaling, 0 to 1
+gadpar@global:k init 0.0001  // Amplitude distortion parameter, 0.0001 to 1
+gddpar@global:k init 0.0001  // Duration distortion parameter, 0.0001 to 1
+gminfreq@global:k init 230   // Minimum frequency, 20 to 20000
+gmaxfreq@global:k init 330   // Maximum frequency, 20 to 20000
+gampscl@global:k init 0.3    // Amplitude scaling, 0 to 1
+gdurscl@global:k init 0.4    // Duration scaling, 0 to 1
 // counters             min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-ginitcps@global:k init 12    // Initial CPS (i-rate), 1 to 2000
+ginitcps@global:k init 12    // Initial CPS, 1 to 2000
 gnum@global:k init 12        // Number of Points, 1 to 2000
 gcurveup@global:k init 0     // Curve Up (gendyx), 0 to 2
 gcurvedown@global:k init 0   // Curve Down (gendyx), 0 to 2

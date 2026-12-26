@@ -15,8 +15,8 @@ nchnls = 2
 // label       | width | height | x | y
 // switches      on | off | type | width | height | x | y | opcode | ins | starttim | dur
 gOnOff@global:k init 1                    // On/Off(MIDI)
-gq2one@global:k init 0                    // To '1'
-gsep2one@global:k init 0                  // To '1'
+gq2one@global:k init 0                    // To 1
+gsep2one@global:k init 0                  // To 1 2
 gbal@global:k init 0                      // Balance
 
 // general_text_settings   size | font |  align | red | green | blue
@@ -37,7 +37,7 @@ gfeedback@global:k init 0.87              // Feedback, -0.999 to 0.999
 gampscale@global:k init 1                 // Amplitude, 0.001 to 2
 gingain@global:k init 0                   // Live Input Gain, 0 to 1
 // counters     min |  max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gord@global:k init 8                      // No. of Ordinates, 1 to 2499
+gord@global:k init 8                      // No of ordinates, 1 to 2499
 gmode@global:k init 2                     // Mode, 1 to 2
 
 // instructions and info panel

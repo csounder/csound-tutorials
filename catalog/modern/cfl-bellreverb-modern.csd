@@ -18,7 +18,7 @@ nchnls = 2
 
 gkfb@global:k init 0.4                        // kfb
 gfco@global:k init 17000                      // kfco
-gtype@global:k init 0                         // type
+gtype@global:k init 0                         // Type
 gwet@global:k init 0.4                        // k Wet
 seed 0
 instr 1999                                    // the end

@@ -23,7 +23,7 @@ instr 1                                 // gui and create a continuous moving ph
 
   trig:k = metro(10)
   if (trig == 1) then
-  gporttime@global:k init 0.518         // Portamento_Amount, 0 to 1
+  gporttime@global:k init 0.518         // Portamento amount, 0 to 1
   pch:k init 0.646                      // Pitch, 0 to 1
   gpch@global:k = tablei:k(pch, gExp2, 1)
 
@@ -31,11 +31,11 @@ instr 1                                 // gui and create a continuous moving ph
   gspeed@global:k init 0.98             // Speed
   goutgain@global:k init 0.716          // Amplitude
 
-  gptrswitch@global:k init 1            // Pointer_Switch
-  gextractmode@global:k init 0          // Extract_Mode
-  gfreqlim@global:k init 0              // Frequency_Limit, 0 to 20
-  ggatefn@global:k init 1               // Gating_Function
-  gspec@global:k init 0                 // Spec_Env
+  gptrswitch@global:k init 1            // Pointer switch
+  gextractmode@global:k init 0          // Extract mode
+  gfreqlim@global:k init 0              // Frequency limit, 0 to 20
+  ggatefn@global:k init 1               // Gating function
+  gspec@global:k init 0                 // Spec envelope
 
   gSfile@global:S = "loop.pvx"          // _Browse
   Sfile_old:S = strcpyk(Sfile_new)

@@ -33,72 +33,72 @@ giHanning ftgen     0, 0, 4096, 20, 2, 1
           instr     1
 kporttime linseg    0, 0.001, 0.05
 
-gksrc     init      1                    ; source, 1 to 22: Sine | VCO | Buzz | FM/PM/RM/AM | Hsboscil | PD Half X | PD Half Y | FOF | Bit Depth | S.R. Rate | pdclip | powershape | clip | hilbert | distort1 | grain | polynomial | chebyshevpoly | alpass/comb | squinewave | dust | gausstrig
+gksrc     init      1                    ; Source, 1 to 22: Sine | VCO | Buzz | FM/PM/RM/AM | Hsboscil | PD Half X | PD Half Y | FOF | Bit Depth | S.R. Rate | pdclip | powershape | clip | hilbert | distort1 | grain | polynomial | chebyshevpoly | alpass/comb | squinewave | dust | gausstrig
 
-gkwave    init      1                    ; wave, 1 to 7: Sawtooth | Square/PWM | Saw./Tri./Ramp | Pulse [un-norm] | Integ.Saw | Square | Triangle
-gkpw      =         0.5                  ; pw, 0.01 to 0.99
+gkwave    init      1                    ; VCO: Waveform, 1 to 7: Sawtooth | Square/PWM | Saw./Tri./Ramp | Pulse [un-norm] | Integ.Saw | Square | Triangle
+gkpw      =         0.5                  ; VCO: Pulse width, 0.01 to 0.99
 
-gklp      init      1                    ; lp, 1 to 20
-gknp      init      10                   ; np, 1 to 80
-gkpow     =         0.5                  ; pow, 0 to 2
-gklev     init      0.1                  ; level, 0 to 1
+gklp      init      1                    ; Buzz: Lowest, 1 to 20
+gknp      init      10                   ; Buzz: Number, 1 to 80
+gkpow     =         0.5                  ; Buzz: Power, 0 to 2
+gklev     init      0.1                  ; Level, 0 to 1
 
-gkFMratio =         1                    ; FMratio, 0 to 8
-gkFMindex =         1                    ; FMindex, 0 to 100
-gkFMAdd   init      0                    ; FMAdd, -5 to 5
-gkFMselect init      1                   ; FMselect
-gkPMselect init      0                   ; PMselect
-gkRMselect init      0                   ; RMselect
-gkAMselect init      0                   ; AMselect
+gkFMratio =         1                    ; Fm/pm/rm/am: Ratio, 0 to 8
+gkFMindex =         1                    ; Fm/pm/rm/am: Index, 0 to 100
+gkFMAdd   init      0                    ; Fm/pm/rm/am: Add, -5 to 5
+gkFMselect init      1                   ; Fm/pm/rm/am: FM
+gkPMselect init      0                   ; Fm/pm/rm/am: PM
+gkRMselect init      0                   ; Fm/pm/rm/am: Ring modulation
+gkAMselect init      0                   ; Fm/pm/rm/am: AM
 
-gkbrite   init      0                    ; brite, -4 to 4
-gkoctcnt  init      3                    ; octcnt, 2 to 10
+gkbrite   init      0                    ; Octave oscillator: Brightness, -4 to 4
+gkoctcnt  init      3                    ; Octave oscillator: Width, 2 to 10
 
-gkPDHalfIP init      1                   ; PDHalfIP, 1 to 5: Cosine | Saw | Triangle | Square | User
+gkPDHalfIP init      1                   ; PD half X: Half IP, 1 to 5: Cosine | Saw | Triangle | Square | User
 
-gkPDHalfyIP init      1                  ; PDHalfyIP, 1 to 5: Sine | Saw | Triangle | Square | User
+gkPDHalfyIP init      1                  ; PD half Y: Halfy IP, 1 to 5: Sine | Saw | Triangle | Square | User
 
-gkformant =         800                  ; formant, 50 to 10000
+gkformant =         800                  ; FOF: Formant, 50 to 10000
 gkformant portk     gkformant, kporttime
-gkbandwidth =         50                 ; bandwidth, 1 to 1000
+gkbandwidth =         50                 ; FOF: Bandwidth, 1 to 1000
 gkbandwidth portk     gkbandwidth, kporttime
-gkoctdiv  =         0                    ; octdiv, 0 to 8
+gkoctdiv  =         0                    ; FOF: Octave division, 0 to 8
 gkoctdiv  portk     gkoctdiv, kporttime
-gkFRatio  =         8                    ; FRatio, 1 to 32
+gkFRatio  =         8                    ; FOF: Frequency ratio, 1 to 32
 gkFRatio  portk     gkFRatio, kporttime
-gkFormOn  init      1                    ; FormOn
-gkFOFGain =         1                    ; FOFGain, 0.001 to 1
+gkFormOn  init      1                    ; FOF: Form on
+gkFOFGain =         1                    ; FOF: Gain, 0.001 to 1
 gkFOFGain portk     gkFOFGain, kporttime
 
-gkbits    =         16                   ; bits, 0 to 16
+gkbits    =         16                   ; Bit depth bits, 0 to 16
 gkbits    portk     gkbits, kporttime
 
-gksr_hold =         1                    ; sr_hold, 1 to 10000
+gksr_hold =         1                    ; Sample rate hold, 1 to 10000
 gksr_hold portk     gksr_hold, kporttime
 
-gkPdclipIP init      1                   ; PdclipIP, 1 to 2: Sine | Phasor
-gkPdclipWidth =         0                ; PdclipWidth, 0 to 1
+gkPdclipIP init      1                   ; PD clip: Pdclip IP, 1 to 2: Sine | Phasor
+gkPdclipWidth =         0                ; PD clip: Width, 0 to 1
 gkPdclipWidth portk     gkPdclipWidth, kporttime
-gkPdclipCenter =         0               ; PdclipCenter, -1 to 1
+gkPdclipCenter =         0               ; PD clip: Center, -1 to 1
 gkPdclipCenter portk     gkPdclipCenter, kporttime
-gkPdclipBipolar init      2              ; PdclipBipolar, 1 to 2: Unipolar | Bipolar
-gkPdscale init      1                    ; Pdscale, 0 to 1
+gkPdclipBipolar init      2              ; PD clip: Pdclip bipolar, 1 to 2: Unipolar | Bipolar
+gkPdscale init      1                    ; PD clip: Scale, 0 to 1
 
-gkPShapeAmt =         1.00               ; PShapeAmt, 0.1 to 999
+gkPShapeAmt =         1.00               ; Powershape amount, 0.1 to 999
 gkPShapeAmt portk     gkPShapeAmt, kporttime
 
-gkClipLimit init      1                  ; ClipLimit, 0.001 to 2
-gkClipMethod init      1                 ; ClipMethod, 1 to 3: B.D.J. | Sine | Tanh
-gkClipArg init      0.5                  ; ClipArg, 0 to 1
-gkClipGain =         1                   ; ClipGain, 0.5 to 100
+gkClipLimit init      1                  ; Clip: Limit, 0.001 to 2
+gkClipMethod init      1                 ; Clip: Method, 1 to 3: B.D.J. | Sine | Tanh
+gkClipArg init      0.5                  ; Clip: Arg, 0 to 1
+gkClipGain =         1                   ; Clip: Pre-gain, 0.5 to 100
 gkClipGain portk     gkClipGain, kporttime
-gkClipNorm init      0                   ; ClipNorm
+gkClipNorm init      0                   ; Clip: Normalize
 
-gkSWClip  init      0                    ; SWClip, 0 to 1
-gkSWSkew  init      0                    ; SWSkew, -1 to 1
-gkSWSweep init      20                   ; SWSweep, 4 to 500
-gkSWHardSync init      0                 ; SWHardSync
-gkSWSyncRatio init      1                ; SWSyncRatio, 0.01 to 8
+gkSWClip  init      0                    ; Squinewave: Clip, 0 to 1
+gkSWSkew  init      0                    ; Squinewave: Skew, -1 to 1
+gkSWSweep init      20                   ; Squinewave: Sweep, 4 to 500
+gkSWHardSync init      0                 ; Hard sync on
+gkSWSyncRatio init      1                ; Sync ratio on, 0.01 to 8
 
           if changed(gksrc)==1 then
 
@@ -120,7 +120,7 @@ asig      poscil    1, icps
           elseif i(gksrc)==2 then
 gkpw      portk     gkpw, kporttime
 iwave     =         (i(gkwave)-1)*2
-kVCOharms init      0.5                  ; VCOharms, 0.01 to 0.5
+kVCOharms init      0.5                  ; VCO: Number of harmonics, 0.01 to 0.5
           if changed(kVCOharms)==1 then
           reinit    RESTART_VCO
           endif
@@ -164,9 +164,9 @@ asig      hsboscil  1, 0, kbrite, icps, giwfn, gioctfn, i(gkoctcnt)
 
 ; PDHALF(X)
           elseif i(gksrc)==6 then
-kPD_amount =         0                   ; PD_amount, -1 to 1
+kPD_amount =         0                   ; PD half X: P distort, -1 to 1
 kPD_amount portk     kPD_amount, kporttime
-ipolarX   =         1                    ; polarX, 1 to 2: Unipolar | Bipolar
+ipolarX   =         1                    ; PD half X: Polar X, 1 to 2: Unipolar | Bipolar
 aphsr     phasor    icps
 aphsr     pdhalf    aphsr, kPD_amount, ipolarX-1
 imaxh     =         sr / (2 * 440.0 * exp(log(2.0) * (inum - 69) / 12)) ; author: Istvan Varga
@@ -198,9 +198,9 @@ asig      tablei    aphsr, giuser, 1
 
 ; PDHALFY
           elseif i(gksrc)==7 then
-kPD_amount =         0                   ; PD_amountY, -1 to 1
+kPD_amount =         0                   ; PD half Y: P distort, -1 to 1
 kPD_amount portk     kPD_amount, kporttime
-ipolarY   =         1                    ; polarY, 1 to 2: Unipolar | Bipolar
+ipolarY   =         1                    ; PD half Y: Polar Y, 1 to 2: Unipolar | Bipolar
 aphsr     phasor    icps
 aphsr     pdhalfy   aphsr, kPD_amount, ipolarY-1
 imaxh     =         sr / (2 * 440.0 * exp(log(2.0) * (inum - 69) / 12)) ; author: Istvan Varga
@@ -284,8 +284,8 @@ asig      =         asig * (1/i(gkClipLimit))
 
 ; HILBERT
           elseif i(gksrc)==14 then
-khilbert_sine init      0                ; hilbert_sine
-khilbert_cosine init      0              ; hilbert_cosine
+khilbert_sine init      0                ; Hilbert: Sine output
+khilbert_cosine init      0              ; Hilbert: Cosine output
 asig      poscil    1, icps
 aCosOut, aSineOut hilbert   asig
 
@@ -298,22 +298,22 @@ asig      =         aCosOut
 ; DISTORT1
           elseif i(gksrc)==15 then
 asig      poscil    1, icps
-kpregain  init      1                    ; pregain, 0.1 to 100
-kpostgain init      1                    ; postgain, 0.0001 to 3
-kshape1   init      0                    ; shape1, -2 to 2
-kshape2   init      0                    ; shape2, -2 to 2
+kpregain  init      1                    ; Distort 1: Pre-gain, 0.1 to 100
+kpostgain init      1                    ; Distort 1: Post-gain, 0.0001 to 3
+kshape1   init      0                    ; Distort 1: Shape 1, -2 to 2
+kshape2   init      0                    ; Distort 1: Shape 2, -2 to 2
 imode     =         1
 asig      distort1  asig, kpregain, kpostgain, kshape1, kshape2, imode
 
 ; GRAIN
           elseif i(gksrc)==16 then
-kAmp      init      0.3                  ; GAmp, 0 to 1
-kPitch    =         1                    ; GPitch, 0.1 to 500
+kAmp      init      0.3                  ; Synchronous granular synthesis: Amplitude, 0 to 1
+kPitch    =         1                    ; Synchronous granular synthesis: Pitch ratio, 0.1 to 500
 kPitch    *=        icps
 kDens     init      icps
 kAmpOff   =         0
-kPitchOff init      0                    ; GPitchRnd, 0 to 1000
-kGDur     init      0.01                 ; GDur, 0.001 to 0.5
+kPitchOff init      0                    ; Synchronous granular synthesis: Pitch random, 0 to 1000
+kGDur     init      0.01                 ; Synchronous granular synthesis: Duration, 0.001 to 0.5
 iGFn      =         gisine
 iWFn      =         giHanning
 iMGDur    =         1
@@ -322,18 +322,18 @@ asig      grain     kAmp, kPitch, kDens, kAmpOff, kPitchOff, kGDur, iGFn, iWFn, 
 
 ; POLYNOMIAL
           elseif i(gksrc)==17 then
-kC0       init      0                    ; PolyC0, -1 to 1
-kC1       init      1                    ; PolyC1, -1 to 1
-kC2       init      0                    ; PolyC2, -1 to 1
-kC3       init      0                    ; PolyC3, -1 to 1
-kC4       init      0                    ; PolyC4, -1 to 1
-kC5       init      0                    ; PolyC5, -1 to 1
-kC6       init      0                    ; PolyC6, -1 to 1
-kC7       init      0                    ; PolyC7, -1 to 1
-kC8       init      0                    ; PolyC8, -1 to 1
-kC9       init      0                    ; PolyC9, -1 to 1
-kC10      init      0                    ; PolyC10, -1 to 1
-kScale    init      1                    ; PolyScale, 0 to 1
+kC0       init      0                    ; Polynomial: C 0, -1 to 1
+kC1       init      1                    ; Polynomial: C 1, -1 to 1
+kC2       init      0                    ; Polynomial: C 2, -1 to 1
+kC3       init      0                    ; Polynomial: C 3, -1 to 1
+kC4       init      0                    ; Polynomial: C 4, -1 to 1
+kC5       init      0                    ; Polynomial: C 5, -1 to 1
+kC6       init      0                    ; Polynomial: C 6, -1 to 1
+kC7       init      0                    ; Polynomial: C 7, -1 to 1
+kC8       init      0                    ; Polynomial: C 8, -1 to 1
+kC9       init      0                    ; Polynomial: C 9, -1 to 1
+kC10      init      0                    ; Polynomial: C 10, -1 to 1
+kScale    init      1                    ; Polynomial: Scale, 0 to 1
 asig      poscil    1, icps
 asig      polynomial asig, kC0, kC1, kC2, kC3, kC4, kC5, kC6, kC7, kC8, kC9, kC10
 asig      *=        kScale
@@ -347,9 +347,9 @@ asig      *=        kScale
 
 ; ALPASS/COMB
           elseif i(gksrc)==19 then
-kAlCmRTime init      0.3                 ; AlCmRTime, 0.001 to 1
-kAlCmLTime init      0.0236              ; AlCmLTime, 0.001 to 0.1
-kAlpassComb init      1                  ; AlpassComb, 1 to 2: Alpass | Comb
+kAlCmRTime init      0.3                 ; Allpass and comb: Reverb time, 0.001 to 1
+kAlCmLTime init      0.0236              ; Allpass and comb: Loop time, 0.001 to 0.1
+kAlpassComb init      1                  ; Allpass and comb: Alpass comb, 1 to 2: Alpass | Comb
 asig      poscil    1, icps
           if kAlpassComb==1 then
 asig2     valpass   asig, 0.3, 0.0236, 0.1
@@ -370,8 +370,8 @@ asig, asyncout squinewave a(icps), a(gkSWClip), a(gkSWSkew), aTrg, i(gkSWSweep),
 
 ; DUST
           elseif i(gksrc)==21 then
-kDType    init      1                    ; DType, 1 to 2: dust | dust2
-kDDensity init      10                   ; DDensity, 1 to 20000
+kDType    init      1                    ; Dust: D type, 1 to 2: dust | dust2
+kDDensity init      10                   ; Dust: Density, 1 to 20000
           if kDType==1 then
 asig      dust      1, kDDensity
           else
@@ -380,7 +380,7 @@ asig      dust2     1, kDDensity
 
 ; GAUSSTRIG
           elseif i(gksrc)==22 then
-kGDeviation init      0                  ; GDeviation, 0 to 100
+kGDeviation init      0                  ; Gausstrig deviation, 0 to 100
 asig      gausstrig 1, icps, kGDeviation
           endif
 
@@ -390,8 +390,8 @@ asig      gausstrig 1, icps, kGDeviation
 aptr      phasor    icps
 ; endif
 
-kphase    init      0                    ; phase, 0 to 1
-kgain     init      1                    ; gain, 0 to 1
+kphase    init      0                    ; Phase, 0 to 1
+kgain     init      1                    ; Gain, 0 to 1
           tablew    asig*kgain, aptr+kphase, giview, 1, 0, 1
 
           if metro(icps/5)==1 then
@@ -429,15 +429,15 @@ ascan     oscil     1, p4*.9+aLFO
 
 asig      chnget    "send"
           chnclear  "send"
-kperiod   init      0.01                 ; period, 0.01 to 0.5
+kperiod   init      0.01                 ; FFT: Period, 0.01 to 0.5
 
-kwsize    init      5                    ; wsize, 1 to 8: 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | 32768
+kwsize    init      5                    ; FFT: Window size, 1 to 8: 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | 32768
 
-kmaxbin   init      2                    ; maxbin, 1 to 6: Win/2 | Win/4 | Win/8 | Win/16 | Win/32 | Win/64
+kmaxbin   init      2                    ; FFT: Maximum bin, 1 to 6: Win/2 | Win/4 | Win/8 | Win/16 | Win/32 | Win/64
 
-kminbin   init      0                    ; minbin, 0 to 511
-kFFTThreshold init      0                ; FFTThreshold
-kFFTGain  init      10                   ; FFTGain, 1 to 100
+kminbin   init      0                    ; FFT: Minimum bin, 0 to 511
+kFFTThreshold init      0                ; FFT: Threshold
+kFFTGain  init      10                   ; FFT: Gain, 1 to 100
           if changed(kperiod,kwsize,kmaxbin,kminbin)==1 then
           reinit    RESTART_DISPLAY
           endif
@@ -450,7 +450,7 @@ asig      *=        kFFTGain
           rireturn
 
 ; allows users to toggle the type of display
-kdisplayType init      1                 ; displayType, 1 to 2: Spectrogram | Spectroscope
+kdisplayType init      1                 ; FFT: View format, 1 to 2: Spectrogram | Spectroscope
           if changed:k(kdisplayType)==1 then
           if kdisplayType==1 then
           chnset    "displayType(\"spectrogram\")", "fft"

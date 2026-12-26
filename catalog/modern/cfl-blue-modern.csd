@@ -42,17 +42,17 @@ Tab22@global:i = ftgen(22, 0, 9, -2, .001, .004, .007, .003, .002, .005, .009, .
 // ; www.csoundforlive.com
 gcenttmp@global:k init 0  // Cents, -100 to 100
 gsemi@global:k init 0     // Semitones, -12 to 12
-gvoices@global:k init 12  // Num Of Voices, 1 to 24
-gkp8@global:k init 5      // Shaker Speed, 0 to 15
-gkp9@global:k init 13     // Range Of Harmonics, 5 to 15
-gp10@global:k init 1      // Apreggio Speed, 0 to 3
-gkp3@global:k init 1      // Note Duration, 0.001 to 5
-gkp7@global:k init 0.5    // Reverb Time, 0 to 3
-gpan@global:k init 3      // Reverb Pan Rate, 0 to 5
-gatt@global:k init 0.001  // Attack, 0.001 to 1
-gdec@global:k init 1      // Decay, 0 to 1
-gsus@global:k init 1      // Sustain, 0 to 1
-grel@global:k init 1      // Release, 0 to 3
+gvoices@global:k init 12  // Number of voices, 1 to 24
+gkp8@global:k init 5      // Shaker speed, 0 to 15
+gkp9@global:k init 13     // Range of harmonics, 5 to 15
+gp10@global:k init 1      // Arpeggio speed, 0 to 3
+gkp3@global:k init 1      // Note duration, 0.001 to 5
+gkp7@global:k init 0.5    // Reverb: Time, 0 to 3
+gpan@global:k init 3      // Reverb: Pan rate, 0 to 5
+gatt@global:k init 0.001  // Envelope: Attack, 0.001 to 1
+gdec@global:k init 1      // Envelope: Decay, 0 to 1
+gsus@global:k init 1      // Envelope: Sustain, 0 to 1
+grel@global:k init 1      // Envelope: Release, 0 to 3
 gspread@global:k init 0.5 // Spread, 0 to 1
 gdetune@global:k init 0   // Detune, -0.5 to 0.5
 

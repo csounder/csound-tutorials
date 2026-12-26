@@ -22,9 +22,9 @@ gk3@global:k init 0       // Exit
 
 // flbox value for FLslider
 
-gfreq@global:k init 1000  // filter freq, 100 to 5000
-gris@global:k init 0      // attack, 0 to .01
-gdec@global:k init 0.1    // decay, 0.01 to .05
+gfreq@global:k init 1000  // Filter freq, 100 to 5000
+gris@global:k init 0      // Attack, 0 to .01
+gdec@global:k init 0.1    // Decay, 0.01 to .05
 
 instr 1
 

@@ -23,20 +23,20 @@ endop
 
 instr 1
   // read in widgets
-  OnThresh:k init 0.01                     // OnThresh, 0 to 0.1
-  OffThresh:k init 0.007                   // OffThresh, 0 to 0.1
-  AttTime:k init 0.04                      // AttTime, 0 to 0.3
-  RelTime:k init 0.03                      // RelTime, 0 to 0.3
-  Atten:k init 90                          // Atten, 0 to 90
-  kGain:k = 1                              // Gain, 0 to 2
-  FilterGate:k init 1                      // FilterGate, 1 to 3: Bypass | 12 dB/Oct | 24 dB/Oct
-  FiltGateMin:k init 2                     // FiltGateMin, 2 to 14
-  FiltGateMax:k init 14                    // FiltGateMax, 2 to 14
-  InputMode:k init 1                       // InputMode, 1 to 3: Stereo Mixed | Stereo Separate | Right Channel Side Chain
-  HPF:k init 0                             // HPF, 20 to 20000
-  LPF:k init 0                             // LPF, 20 to 20000
+  OnThresh:k init 0.01                     // On threshold: Level, 0 to 0.1
+  OffThresh:k init 0.007                   // Off threshold: Level, 0 to 0.1
+  AttTime:k init 0.04                      // On threshold: Time, 0 to 0.3
+  RelTime:k init 0.03                      // Off threshold: Time, 0 to 0.3
+  Atten:k init 90                          // Master: Attenuation, 0 to 90
+  kGain:k = 1                              // Master: Gain, 0 to 2
+  FilterGate:k init 1                      // Filter gate: Gate, 1 to 3: Bypass | 12 dB/Oct | 24 dB/Oct
+  FiltGateMin:k init 2                     // Filter gate: Minimum, 2 to 14
+  FiltGateMax:k init 14                    // Filter gate: Maximum, 2 to 14
+  InputMode:k init 1                       // Processing configuration mode, 1 to 3: Stereo Mixed | Stereo Separate | Right Channel Side Chain
+  HPF:k init 0                             // Highpass, 20 to 20000
+  LPF:k init 0                             // Lowpass, 20 to 20000
   PreFiltOnOff:k init 0                    // PreFiltOnOff
-  DelTim:k init 0                          // DelTim, 0 to 0.1
+  DelTim:k init 0                          // Master: Delay, 0 to 0.1
 
   porttime:k = linseg:k(0, 0.001, 0.05)
   kGain = portk(kGain, porttime)

@@ -18,11 +18,11 @@ DetuneRange:i = 0.025
 gdetune@global:i = ftgen(0, 0, 8, -21, 6, DetuneRange)  // table of detuning values for each string in a 12 string guitar configuration
 
 instr 2                                                 // string pluck
-  damp:k init 0.17                                      // damp, 0.01 to 0.99
-  plk:i = 0.02                                          // pos, 0.0001 to 0.5
+  damp:k init 0.17                                      // Damp, 0.01 to 0.99
+  plk:i = 0.02                                          // Position, 0.0001 to 0.5
   amp:i = random:i(0.1, 0.2)
 
-  GuitarType:i = 1                                      // GuitarType, 1 to 2: 6 String | 12 String
+  GuitarType:i = 1                                      // Guitar type, 1 to 2: 6 String | 12 String
   if (GuitarType == 2) then                             // if 12 string guitar...
   mvt1:k = jspline:k(0.15, 0.2, 0.4)                    // a bit of random pick-up movement animates the tone of the guitar
   mvt2:k = jspline:k(0.15, 0.2, 0.4)

@@ -32,14 +32,14 @@ instr 1                                     // gui
 
   Sfile_new:S = strcpy("")                  // init to empty string
 
-  kcf:k init 0.464                          // Filter_Cutoff, 0 to 1
+  kcf:k init 0.464                          // Filter cutoff, 0 to 1
   gkcf@global:k = tablei:k(kcf, gExp19000, 1)
 
   gkq@global:k init 7080.65                 // Resonance
-  ghpamp@global:k init 0                    // HP_Amplitude
-  glpamp@global:k init 1                    // LP_Amplitude, 0 to 1
-  gbpamp@global:k init 0                    // BP_Amplitude
-  gbramp@global:k init 0                    // BR_Amplitude, 0 to 1
+  ghpamp@global:k init 0                    // High pass amplitude
+  glpamp@global:k init 1                    // Low pass amplitude, 0 to 1
+  gbpamp@global:k init 0                    // Band pass amplitude
+  gbramp@global:k init 0                    // Band reject amplitude, 0 to 1
 
   gosamps@global:k init 3                   // Oversampling, 1 to 50
   gstor@global:k init 0                     // Initialisation

@@ -42,58 +42,58 @@ endop
 instr 1
   porttime:k = linseg:k(0, 0.001, 1)
 
-  kcf:k = 300                // cf, 1 to 20000
+  kcf:k = 300                // Frequency, 1 to 20000
   kcf = portk(kcf, porttime * 0.05)
-  res:k = 0.75               // res, 0 to 1
-  model:k init 6             // model, 1 to 8: Tone | Butterworth | Moogladder | cl-Butterworth | cl-Chebychev I | resonz | phaser2 | resony
-  type:k init 1              // type, 1 to 2: Low-pass | High-pass
-  resync:k init 0            // resync
+  res:k = 0.75               // Resonance, 0 to 1
+  model:k init 6             // Model, 1 to 8: Tone | Butterworth | Moogladder | cl-Butterworth | cl-Chebychev I | resonz | phaser2 | resony
+  type:k init 1              // Type, 1 to 2: Low-pass | High-pass
+  resync:k init 0            // Resync
 
-  mix:k init 1               // mix, 0 to 1
-  level:k init 0.2           // level, 0 to 1
+  mix:k init 1               // Mix, 0 to 1
+  level:k init 0.2           // Level, 0 to 1
 
-  pbr:k init 1               // pbr, 0.1 to 50
+  pbr:k init 1               // Clfilt: Ripple, 0.1 to 50
 
-  npol:k init 2              // npol, 2 to 80
+  npol:k init 2              // Clfilt: Number of poles, 2 to 80
 
-  kq:k init 3                // q, 0.0001 to 4
-  kmode:k init 1             // mode, 1 to 2: Equal | Power
+  kq:k init 3                // Phaser 2: Q, 0.0001 to 4
+  kmode:k init 1             // Phaser 2: Separation mode, 1 to 2: Equal | Power
 
   kmode init i(kmode) - 1
-  sep:k = 0.9                // sep, -3 to 3
+  sep:k = 0.9                // Phaser 2: Separation, -3 to 3
   feedback:k = chnget:k("feedback")
-  ord:k init 8               // ord, 1 to 256
+  ord:k init 8               // Phaser 2: Number of orders, 1 to 256
 
   // resony
-  kbw:k init 13              // bw, 0.01 to 1000
-  num:k init 10              // num, 1 to 80
-  sepR:k init 2              // sepR, -11 to 11
-  sepR2:k init 24            // sepR2, -48 to 48
-  sepmode:k = 1              // sepmode, 1 to 3: octs.total | hertz | octs.adjacent
+  kbw:k init 13              // Resony: Bandwidth, 0.01 to 1000
+  num:k init 10              // Resony: Number, 1 to 80
+  sepR:k init 2              // Resony: Separation octave, -11 to 11
+  sepR2:k init 24            // Resony: Separation semitones, -48 to 48
+  sepmode:k = 1              // Resony: Separation mode, 1 to 3: octs.total | hertz | octs.adjacent
   sepmode = sepmode - 1
 
-  scl:k = 2                  // scl, 1 to 3: none | peak response | RMS
+  scl:k = 2                  // Resony: Scaling mode, 1 to 3: none | peak response | RMS
   scl = scl - 1
 
   // kbalance    chnget    "balance"
 
-  LFOtype:k init 3           // LFOtype, 1 to 8: Sine | Triangle | Square[bi] | Square[uni] | Saw Up | Saw Down | Rand.S&H | Rand.Spline
-  LFOamp:k = 0.67            // LFOamp, 0 to 9
+  LFOtype:k init 3           // LFO: 2, 1 to 8: Sine | Triangle | Square[bi] | Square[uni] | Saw Up | Saw Down | Rand.S&H | Rand.Spline
+  LFOamp:k = 0.67            // LFO: Amplitude, 0 to 9
   LFOamp = portk(LFOamp, porttime * 0.05)
-  LFOBPM:k init 60           // LFOBPM, 0 to 480
-  LFOBPMDiv:k init 1         // LFOBPMDiv, 1 to 64
+  LFOBPM:k init 60           // LFO: BPM, 0 to 480
+  LFOBPMDiv:k init 1         // LFO: BPM division, 1 to 64
   LFOcps:k = (LFOBPM * 4) / (60 * LFOBPMDiv)
-  LFOport:k init 0.005       // LFOport, 0 to 0.1
+  LFOport:k init 0.005       // LFO: Portamento, 0 to 0.1
 
-  LFOtype2:k init 8          // LFOtype2, 1 to 8: Sine | Triangle | Square[bi] | Square[uni] | Saw Up | Saw Down | Rand.S&H | Rand.Spline
-  LFOamp2:k = 2.5            // LFOamp2, 0 to 9
+  LFOtype2:k init 8          // LFO: Type, 1 to 8: Sine | Triangle | Square[bi] | Square[uni] | Saw Up | Saw Down | Rand.S&H | Rand.Spline
+  LFOamp2:k = 2.5            // LFO: Amplitude 2, 0 to 9
   LFOamp2 = portk(LFOamp2, porttime * 0.05)
-  LFOBPM2:k init 1           // LFOBPM2, 0 to 480
-  LFOBPMDiv2:k init 1        // LFOBPMDiv2, 1 to 64
+  LFOBPM2:k init 1           // LFO: BPM 2, 0 to 480
+  LFOBPMDiv2:k init 1        // LFO: BPM division 2, 1 to 64
   LFOcps2:k = (LFOBPM2 * 4) / (60 * LFOBPMDiv2)
-  LFOport2:k init 0.001      // LFOport2, 0 to 0.1
+  LFOport2:k init 0.001      // LFO: Portamento 2, 0 to 0.1
 
-  RateLink:k init 0          // RateLink
+  RateLink:k init 0          // Link rates
   if RateLink=1 then
   trig1:k = changed(LFOBPM)
   trig2:k = changed(LFOBPM2)
@@ -104,7 +104,7 @@ instr 1
   endif
   endif
 
-  input:k init 2             // input, 1 to 3: Live | Tone | Noise
+  input:k init 2             // Input, 1 to 3: Live | Tone | Noise
   if input=1 then
   aL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   aR:a = aL
@@ -206,8 +206,8 @@ UPDATE:
 endin
 
 instr UpdateWidgets
-  sepR:k init 2              // sepR, -11 to 11
-  sepR2:k init 24            // sepR2, -48 to 48
+  sepR:k init 2              // Resony: Separation octave, -11 to 11
+  sepR2:k init 24            // Resony: Separation semitones, -48 to 48
   trig1:k = changed(sepR)
   trig2:k = changed(sepR2)
   if trig1 == 1 then

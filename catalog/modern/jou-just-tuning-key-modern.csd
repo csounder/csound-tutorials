@@ -18,7 +18,7 @@ gScale@global:i = ftgen(1, 0, -12, -2, 0, -34, -7, 10, -14, 3, -21, -3, -27, -10
 instr 1
   key:i = p4
   vel:i = (p5 / 127 * 0dbfs)
-  reftone:k init 0                  // reftone
+  reftone:k init 0                  // Reftone
   shift:i = 12 - (i(reftone) % 12)  // amount of shift the key values for
   ndx:i = (key + shift) % 12        // correct reading
   icent:i = tab_i(ndx, 1)

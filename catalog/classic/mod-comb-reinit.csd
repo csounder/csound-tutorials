@@ -13,8 +13,8 @@ nchnls    =         2
 
           instr     100
 
-kRevTime  init      .1                  ; revTime, 0 to 10
-kLoopTime init      .5                  ; loopTime, 0 to 0.5
+kRevTime  init      .1                  ; Reverb time, 0 to 10
+kLoopTime init      .5                  ; Loop time, 0 to 0.5
 kLoopUpdated changed   kLoopTime
 
 ; grab our input signal

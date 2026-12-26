@@ -28,9 +28,9 @@ gkinput   init      0
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                    MIN | MAX | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X | Y
-gkmix     init      .5                              ; Dry/Wet Mix, 0 to 1
+gkmix     init      .5                              ; Dry/wet mix, 0 to 1
 gkrvbtime init      .5                              ; Reverb time, .001 to 20
-gkHFDiff  init      .5                              ; High Freq Diffusion, 0 to 1
+gkHFDiff  init      .5                              ; High frequency diffusion, 0 to 1
 gkingain  init      0                               ; Live Input Gain, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE

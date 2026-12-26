@@ -16,13 +16,13 @@ nchnls = 2
 // value display boxes    width | height | x |  y
 
 // min   |    max | exp | type |    disp   | width | height | x | y
-grate@global:k init 0.5     // Fundemental Rate, 0.1 to 2
-gfund@global:k init 50      // Fundemental Pitch, 20 to 2000
+grate@global:k init 0.5     // Fundamental rate, 0.1 to 2
+gfund@global:k init 50      // Fundamental pitch, 20 to 2000
 ggain@global:k init 0.3     // Gain, 0 to 1
-gdur@global:k init 1        // Note Duration, 0.1 to 3
-grefl@global:k init 0.6     // Pluck Reflection, 0.001 to 0.999
-gVCOres@global:k init 0.1   // VCO Resonance, 0 to 1
-gVCOcf@global:k init 8000   // VCO Cutoff, 100 to 10000
+gdur@global:k init 1        // Note duration, 0.1 to 3
+grefl@global:k init 0.6     // Pluck reflection, 0.001 to 0.999
+gVCOres@global:k init 0.1   // VCO resonance, 0 to 1
+gVCOcf@global:k init 8000   // VCO cutoff, 100 to 10000
 
 // counters        min | max | STEP1 | STEP2 | type | width | height | x  | y  | opcode
 gStartNote@global:k init 59 // Starting Note (MIDI), 0 to 127

@@ -23,28 +23,28 @@ gFLTK_MIDI@global:k init 0
 
 // sliders              min | max | exp | type | disp    | width | height | x | y
 gcps@global:k init 100           // Frequency, 2 to 10000
-gleak@global:k init 0            // Integrator Leak, 0 to 1
+gleak@global:k init 0            // Integrator leak, 0 to 1
 gnyx@global:k init 0.5           // Number of Harmonics, 0 to 1
-gkpw@global:k init 0.5           // Pulse Width, 0 to 1
-gPWMamt@global:k init 1          // PWM Modulation Amount, 0 to 1
-gPWMspd@global:k init 0.15       // PWM Modulation Speed, 0.001 to 50
+gkpw@global:k init 0.5           // Pulse width, 0 to 1
+gPWMamt@global:k init 1          // PWM modulation amount, 0 to 1
+gPWMspd@global:k init 0.15       // PWM modulation speed, 0.001 to 50
 gMVCFcf@global:k init 12         // Moog VCF Cutoff Frequency (CC#1), 4 to 14
-gMVCFres@global:k init 0.4       // Moog VCF Resonance, 0 to .9
-ggain@global:k init 0.5          // Output Gain, 0 to 1
+gMVCFres@global:k init 0.4       // Moog VCF resonance, 0 to .9
+ggain@global:k init 0.5          // Output gain, 0 to 1
 
 // counters       min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gwave@global:k init 2            // VCO Waveform:, 1 to 3
-gPWMwave@global:k init 0         // PWM Modulation Source:, 0 to 8
+gwave@global:k init 2            // VCO waveform:, 1 to 3
+gPWMwave@global:k init 0         // PWM modulation source:, 0 to 8
 
 // text boxes      type | font | size | width | height | x | y
 
 // kout,ihandle  FLtext "label",   imin, imax, istep, itype, iwidth, iheight, ix, iy
-gAttTim@global:k init 0.01       // Att.Tim., 0 to 1
-gAttLev@global:k init 0.9        // Att.Lev., 0 to 1
-gDecTim@global:k init 0.1        // Dec.Tim., 0 to 1
-gSusLev@global:k init 0.1        // Sus.Lev., 0 to 1
-gRelTim@global:k init 0.1        // Rel.Tim., 0 to 1
-gRelLev@global:k init 0          // Rel.Lev., 0 to 1
+gAttTim@global:k init 0.01       // Attack time, 0 to 1
+gAttLev@global:k init 0.9        // Attack level, 0 to 1
+gDecTim@global:k init 0.1        // Decay time, 0 to 1
+gSusLev@global:k init 0.1        // Sustain level, 0 to 1
+gRelTim@global:k init 0.1        // Release time, 0 to 1
+gRelLev@global:k init 0          // Release level, 0 to 1
 
 // set initial values  value | handle
 

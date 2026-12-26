@@ -34,7 +34,7 @@ aExitBurst oscil     .25, k1
 kEnv2     linseg    1, iDur2, 1, 0, 0, 1, 0
 aExitBurst =         aExitBurst*kEnv2
 
-iDur3     =         .200  ; noiseLevel, 0 to 1
+iDur3     =         .200  ; Noise level, 0 to 1
 aEnv      expon     .4, iDur3, 0.0001
 aEnv2     expon     1, 10*.3, 0.0001
 aNoiseBurst noise     1, 0

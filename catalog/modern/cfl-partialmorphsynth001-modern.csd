@@ -31,7 +31,7 @@ instr 1999         // the end
 endin
 
 instr 13
-  Mtndx_:k init 0  // Mtndx, 0 to 30.99
+  Mtndx_:k init 0  // Modulation index, 0 to 30.99
   Mtndx:k = Mtndx_
   Mtndx = port(Mtndx, 0.1, -1)
   ftmorf Mtndx, gMndx, gMres

@@ -20,10 +20,10 @@ nchnls    =         2
 
           instr     1
 gkWind    init      1                ; Wind
-gkWindLev init      .5               ; WindLev, 0 to 1
+gkWindLev init      .5               ; Level, 0 to 1
 
 kThunder  init      0                ; Thunder
-kThunderDur init      11             ; ThunderDur, 4 to 25
+kThunderDur init      11             ; Duration, 4 to 25
 kThunderDist scale     0.1, 1, 1.7
 
 kRain     init      1                ; Rain
@@ -67,7 +67,7 @@ aML, aMR  Wind      iLayers, iCount+1
           if gkWind==0 then
           turnoff
           endif
-kLayers   init      2                ; WindLayers, 1 to 10
+kLayers   init      2                ; Layers, 1 to 10
           if changed(kLayers)==1 then
           reinit    RELAYER
           endif
@@ -94,8 +94,8 @@ aL, aR    pan2      aNse, ipan
           endin
 
           instr     4                ; rain
-kRainMix  init      .5               ; RainMix, 0 to 1
-kRainDens init      .5               ; RainDens, 0 to 1
+kRainMix  init      .5               ; Mix, 0 to 1
+kRainDens init      .5               ; Density, 0 to 1
 
 kTrig     dust      1, 500*kRainDens
 kenv      linsegr   0, 2, 1, 5, 0

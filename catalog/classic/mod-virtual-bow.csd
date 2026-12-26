@@ -45,7 +45,7 @@ gkbend1bow =         gkbend1/12
 gkbend1bow =         gkbend1bow - 0.5
 
 giampmidi1 ampmidi   1
-gkporttime1 =         0                                 ; Glide Time
+gkporttime1 =         0                                 ; Glide time
 gkenv1    madsr     .001, 1, 1, 0.2
           schedkwhen 1, 0, 1, 2, 0, 3600
           endin

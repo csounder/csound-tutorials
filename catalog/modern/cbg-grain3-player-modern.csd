@@ -111,36 +111,36 @@ endop
 instr 1
   PortTime:k = linseg:k(0, 0.01, 0.001)
   gloop@global:k = chnget:k("loop")
-  gPlayStop@global:k init 0                     // PlayStop
+  gPlayStop@global:k init 0                     // Play/stop
 
-  gPhsMode@global:k init 2                      // PhsMode, 1 to 2: Manual | Speed
+  gPhsMode@global:k init 2                      // Ptr mode, 1 to 2: Manual | Speed
 
-  glevel@global:k = 0.7                         // level, 0 to 3
+  glevel@global:k = 0.7                         // Control level, 0 to 3
   glevel = port(glevel, 0.05)
-  gdur@global:k init 0.15                       // dur, 0.01 to 5
-  gpch@global:k = 1                             // pch, -2 to 2
+  gdur@global:k init 0.15                       // Size, 0.01 to 5
+  gpch@global:k = 1                             // Transpose, -2 to 2
   gpch = portk(gpch, PortTime)
-  gLPF@global:k init 0                          // LPF
+  gLPF@global:k init 0                          // Lowpass
 
-  gwfn@global:k init 1                          // wfn, 1 to 8: Hanning | Perc. 1 | Perc. 2 | Perc. 3 | Gate | Rev Perc. 1 | Rev.Perc 2 | Rev.Perc 3
+  gwfn@global:k init 1                          // Window, 1 to 8: Hanning | Perc. 1 | Perc. 2 | Perc. 3 | Gate | Rev Perc. 1 | Rev.Perc 2 | Rev.Perc 3
 
-  gspd@global:k init 1                          // spd, -2 to 2
-  gfreeze@global:k init 0                       // freeze
-  grange@global:k init 1                        // range, 0.01 to 1
-  gshape@global:k init 1                        // shape, 1 to 2: phasor | tri.
-  gfmd@global:k init 0                          // fmd, 0 to 0.3
-  gpmd@global:k init 0                          // pmd, 0 to 1
-  gDensRnd@global:k init 0                      // DensRnd, 0 to 2
-  gSizeRnd@global:k init 0                      // SizeRnd, 0 to 8
-  gDensLFODep@global:k init 0                   // DensLFODep, -4 to 4
-  gAmpLFODep@global:k init 0                    // AmpLFODep, -1 to 1
-  gSizeLFODep@global:k init 0                   // SizeLFODep, -2 to 2
-  gLFORte@global:k init 0.1                     // LFORte, 0.01 to 8
-  gDualOnOff@global:k init 0                    // DualOnOff
+  gspd@global:k init 1                          // Speed, -2 to 2
+  gfreeze@global:k init 0                       // Freeze
+  grange@global:k init 1                        // Range, 0.01 to 1
+  gshape@global:k init 1                        // Shape, 1 to 2: phasor | tri.
+  gfmd@global:k init 0                          // Randomize: Transposition modulation, 0 to 0.3
+  gpmd@global:k init 0                          // Randomize: Ptr modulation, 0 to 1
+  gDensRnd@global:k init 0                      // Randomize: Density modulation, 0 to 2
+  gSizeRnd@global:k init 0                      // Randomize: Size modulation, 0 to 8
+  gDensLFODep@global:k init 0                   // LFO: Density, -4 to 4
+  gAmpLFODep@global:k init 0                    // LFO: Amplitude, -1 to 1
+  gSizeLFODep@global:k init 0                   // LFO: Size, -2 to 2
+  gLFORte@global:k init 0.1                     // LFO: Rate, 0.01 to 8
+  gDualOnOff@global:k init 0                    // Voice 2: On
   gDensRatio@global:k = ParallelWidgets("DensRatio", "DensRatioN")
   gPtrDiff@global:k = ParallelWidgets("PtrDiff", "PtrDiffN")
   gTransDiff@global:k = ParallelWidgets("TransDiff", "TransDiffN")
-  gDelay@global:k = 0                           // Delay, 0 to 1
+  gDelay@global:k = 0                           // Voice 2: Delay, 0 to 1
   gDelay = port(gDelay, 0.1)
 
   if changed(gPhsMode) == 1 then
@@ -179,8 +179,8 @@ RAMP_FUNC:
   gdens@global:k = limit:k(((MOUSE_Y^3) * 499) + 1, 1, 500)
   schedkwhen StartScrub, 0, 0, 2, 0, -1
   else
-  gphs init 0                                   // phs, 0 to 1
-  gdens init 20                                 // dens, 0.2 to 500
+  gphs init 0                                   // Manual, 0 to 1
+  gdens init 20                                 // Density, 0.2 to 500
   endif
 
 endin
@@ -207,8 +207,8 @@ instr 2                                         // triggered by 'play/stop' butt
   if gReady=1 then                              // i.e. if a file has been loaded
 
   // envelope
-  AttTim:i = 0                                  // AttTim, 0 to 5
-  RelTim:i = 0.05                               // RelTim, 0.01 to 5
+  AttTim:i = 0                                  // Envelope: Attack, 0 to 5
+  RelTim:i = 0.05                               // Envelope: Release, 0.01 to 5
   if AttTim > 0 then                            // is amplitude envelope attack time is greater than zero...
   env:a = cossegr:a(0, AttTim, 1, RelTim, 0)    // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else
@@ -277,13 +277,13 @@ instr 3                                         // MIDI note triggered version
   cps:i = cpsmidinn(p4)                         // read in midi note data as cycles per second
   amp:i = 1 * p5 / 127                          // read in midi velocity (as a value within the range 0 - 1)
   Bend:k init 0
-  AttTim:i = 0                                  // AttTim, 0 to 5
-  RelTim:i = 0.05                               // RelTim, 0.01 to 5
+  AttTim:i = 0                                  // Envelope: Attack, 0 to 5
+  RelTim:i = 0.05                               // Envelope: Release, 0.01 to 5
   MidiRef:i = 60                                // MidiRef, 0 to 127
 
   if gReady=1 then                              // i.e. if a file has been loaded
-  AttTim = 0                                    // AttTim, 0 to 5
-  RelTim = 0.05                                 // RelTim, 0.01 to 5
+  AttTim = 0                                    // Envelope: Attack, 0 to 5
+  RelTim = 0.05                                 // Envelope: Release, 0.01 to 5
   if AttTim > 0 then                            // is amplitude envelope attack time is greater than zero...
   env:a = cossegr:a(0, AttTim, 1, RelTim, 0)    // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else

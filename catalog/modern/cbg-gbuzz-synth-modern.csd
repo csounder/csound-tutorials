@@ -66,24 +66,24 @@ endop
 instr 1                              // read in widgets
   porttime:k = linseg:k(0, 0.001, 0.05)
 
-  gmul@global:k init 0.1             // mul, 0 to 0.97
-  gklh@global:k init 3               // lh, 1 to 40
-  gknh@global:k init 10              // nh, 1 to 200
-  gjitter@global:k init 0.4          // jitter, 0 to 1
-  gwaveform@global:k init 3          // waveform, 1 to 3: cosine | sine | user
-  goctave@global:k init 0            // octave, -8 to 8
-  gpart1@global:k init 1             // part1
-  gpart2@global:k init 0             // part2
-  gpart3@global:k init 1             // part3
-  gpart4@global:k init 0             // part4
-  gpart5@global:k init 0             // part5
-  gpart6@global:k init 0             // part6
-  gpart7@global:k init 1             // part7
-  gpart8@global:k init 0             // part8
-  gpart9@global:k init 0             // part9
-  gpart10@global:k init 1            // part10
-  gpart11@global:k init 1            // part11
-  gpart12@global:k init 0            // part12
+  gmul@global:k init 0.1             // Main: Power, 0 to 0.97
+  gklh@global:k init 3               // Main: Lowest, 1 to 40
+  gknh@global:k init 10              // Main: Number, 1 to 200
+  gjitter@global:k init 0.4          // Main: Jitter, 0 to 1
+  gwaveform@global:k init 3          // Main: Waveform, 1 to 3: cosine | sine | user
+  goctave@global:k init 0            // Main: Octave, -8 to 8
+  gpart1@global:k init 1             // Main: Partial 1
+  gpart2@global:k init 0             // Main: Partial 2
+  gpart3@global:k init 1             // Main: Partial 3
+  gpart4@global:k init 0             // Main: Partial 4
+  gpart5@global:k init 0             // Main: Partial 5
+  gpart6@global:k init 0             // Main: Partial 6
+  gpart7@global:k init 1             // Main: Partial 7
+  gpart8@global:k init 0             // Main: Partial 8
+  gpart9@global:k init 0             // Main: Partial 9
+  gpart10@global:k init 1            // Main: Partial 10
+  gpart11@global:k init 1            // Main: Partial 11
+  gpart12@global:k init 0            // Main: Partial 12
   trig:k = changed(gpart1, gpart2, gpart3, gpart4, gpart5, gpart6, gpart7, gpart8, gpart9, gpart10, gpart11, gpart12)
   if trig == 1 then
   reinit USER_WAVEFORM
@@ -92,45 +92,45 @@ USER_WAVEFORM:
   gwave = ftgen(999, 0, 131073, 10, i(gpart1), i(gpart2), i(gpart3), i(gpart4), i(gpart5), i(gpart6), i(gpart7), i(gpart8), i(gpart9), i(gpart10), i(gpart11), i(gpart12)) // user waveform
   rireturn
 
-  gmonopoly@global:k init 1          // monopoly
-  gLegTim@global:k init 0.05         // LegTim, 0.01 to 15
-  gPortMode@global:k init 1          // PortMode, 1 to 2: Fixed | Proportional
+  gmonopoly@global:k init 1          // Polyphony: On
+  gLegTim@global:k init 0.05         // Polyphony: Legato time, 0.01 to 15
+  gPortMode@global:k init 1          // Polyphony: Mode, 1 to 2: Fixed | Proportional
 
-  gpan@global:k init 0.5             // pan, 0 to 1
-  glevel@global:k init 10            // level, 0 to 20
-  gRvbMix@global:k init 0.3          // RvbMix, 0 to 1
-  gRvbSize@global:k init 0.7         // RvbSize, 0.3 to 1
+  gpan@global:k init 0.5             // Main: Pan, 0 to 1
+  glevel@global:k init 10            // Main: Level, 0 to 20
+  gRvbMix@global:k init 0.3          // Reverb: Mix, 0 to 1
+  gRvbSize@global:k init 0.7         // Reverb: Size, 0.3 to 1
 
-  gMAtt@global:k init 0.01           // MAtt, 0 to 8
-  gMLev@global:k init 0.6            // MLev, 0 to 1
-  gMDec@global:k init 3              // MDec, 0 to 8
-  gMSus@global:k init 0              // MSus, 0 to 1
-  gMRel@global:k init 0.1            // MRel, 0 to 8
+  gMAtt@global:k init 0.01           // Multiplier envelope: Attack, 0 to 8
+  gMLev@global:k init 0.6            // Multiplier envelope: Level, 0 to 1
+  gMDec@global:k init 3              // Multiplier envelope: Decay, 0 to 8
+  gMSus@global:k init 0              // Multiplier envelope: Sustain, 0 to 1
+  gMRel@global:k init 0.1            // Multiplier envelope: Release, 0 to 8
 
-  gAAtt@global:k init 0              // AAtt, 0 to 8
-  gALev@global:k init 1              // ALev, 0 to 1
-  gADec@global:k init 3              // ADec, 0 to 8
-  gASus@global:k init 0              // ASus, 0 to 1
-  gARel@global:k init 0.05           // ARel, 0 to 8
+  gAAtt@global:k init 0              // Amplitude envelope: Attack, 0 to 8
+  gALev@global:k init 1              // Amplitude envelope: Level, 0 to 1
+  gADec@global:k init 3              // Amplitude envelope: Decay, 0 to 8
+  gASus@global:k init 0              // Amplitude envelope: Sustain, 0 to 1
+  gARel@global:k init 0.05           // Amplitude envelope: Release, 0 to 8
 
-  gLowCutOnOff@global:k init 0       // LowCutOnOff
-  gLowCut@global:k init 0            // LowCut, 0 to 30
-  gLowPoles@global:k init 2          // LowPoles, 2 to 30
-  gHighCutOnOff@global:k init 1      // HighCutOnOff
-  gHighCut@global:k init 7           // HighCut, 1 to 100
-  gHighPoles@global:k init 8         // HighPoles, 2 to 30
+  gLowCutOnOff@global:k init 0       // Low cut: On
+  gLowCut@global:k init 0            // Low cut: Cut, 0 to 30
+  gLowPoles@global:k init 2          // Low cut: Poles, 2 to 30
+  gHighCutOnOff@global:k init 1      // High cut: On
+  gHighCut@global:k init 7           // High cut: Cut, 1 to 100
+  gHighPoles@global:k init 8         // High cut: Poles, 2 to 30
 
-  gmod@global:k init 0.7             // mod, 0 to 1
-  gVDel@global:k init 0              // VDel, 0 to 4
-  gVRis@global:k init 1.5            // VRis, 0 to 5
-  gVRate@global:k init 2.7           // VRate, 0 to 30
-  gVRatRnd@global:k init 0.5         // VRatRnd, 0 to 2
-  gVibDep@global:k init 0.2          // VibDep, 0 to 1
-  gTremDep@global:k init 0.3         // TremDep, 0 to 0.5
-  gToneDep@global:k init 0           // ToneDep, 0 to 4
+  gmod@global:k init 0.7             // Modulation: Depth, 0 to 1
+  gVDel@global:k init 0              // Modulation: Delay, 0 to 4
+  gVRis@global:k init 1.5            // Modulation: Rise, 0 to 5
+  gVRate@global:k init 2.7           // Modulation: Rate, 0 to 30
+  gVRatRnd@global:k init 0.5         // Modulation: Rate random, 0 to 2
+  gVibDep@global:k init 0.2          // Modulation: Vibrato depth, 0 to 1
+  gTremDep@global:k init 0.3         // Modulation: Tremolo depth, 0 to 0.5
+  gToneDep@global:k init 0           // Modulation: Tone depth, 0 to 4
 
-  gNoiseAmp@global:k init 0          // NoiseAmp, 0 to 300
-  gNoiseDamp@global:k init 1000      // NoiseDamp, 15 to 10000
+  gNoiseAmp@global:k init 0          // Noise: Depth, 0 to 300
+  gNoiseDamp@global:k init 1000      // Noise: Damp, 15 to 10000
 
   gPBend@global:k init 0             // PBend, -1 to 1
   MOUSE_DOWN_LEFT:k = chnget:k("MOUSE_DOWN_LEFT")
@@ -138,7 +138,7 @@ USER_WAVEFORM:
   if trigger(MOUSE_DOWN_LEFT, 0.5, 1) == 1 then
   chnset Off, "PBend"
   endif
-  gBendRange@global:k init 12        // BendRange, 1 to 24
+  gBendRange@global:k init 12        // Bend range, 1 to 24
   gPchBend@global:k = portk((gPBend) * gBendRange, porttime)
 endin
 

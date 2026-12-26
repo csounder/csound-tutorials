@@ -15,53 +15,53 @@ nchnls = 2
 // label  | width | height | x | y
 
 // switches                          on | off | type | width | height | x | y | opcode | ins | starttim | idur
-gOnOff@global:k init 1    // Play Tone
-gSclFrq@global:k init 0   // Rescale Frq.
+gOnOff@global:k init 1    // Play tone
+gSclFrq@global:k init 0   // Rescale frequency
 
 // value display boxes  label  | width | height | x | y
 
 // sliders      min  |  max | exp | type |  disp  | width | height | x   | y
 gfrq@global:k init 50     // Frequency, 0.1 to 5000
-gamp@global:k init 0.3    // Global Amp., 0 to 1
+gamp@global:k init 0.3    // Global amplitude, 0 to 1
 // value input boxes      min | max | step | type | width | height | x  | y
-gpna@global:k init 1      // Part. Nr. a, 0 to 200
-gstra@global:k init 1     // Strength a, 0 to 1
-gphsa@global:k init 0     // Phase a, 0 to 360
-gpnb@global:k init 2      // Part. Nr. b, 0 to 200
-gstrb@global:k init 0.5   // Strength b, 0 to 1
-gphsb@global:k init 0     // Phase b, 0 to 360
-gpnc@global:k init 3      // Part. Nr. c, 0 to 200
-gstrc@global:k init 0.6   // Strength c, 0 to 1
-gphsc@global:k init 0     // Phase c, 0 to 360
-gpnd@global:k init 4      // Part. Nr. d, 0 to 200
-gstrd@global:k init 0.4   // Strength d, 0 to 1
-gphsd@global:k init 0     // Phase d, 0 to 360
-gpne@global:k init 5      // Part. Nr. e, 0 to 200
-gstre@global:k init 0.18  // Strength e, 0 to 1
-gphse@global:k init 0     // Phase e, 0 to 360
-gpnf@global:k init 6      // Part. Nr. f, 0 to 200
-gstrf@global:k init 0.15  // Strength f, 0 to 1
-gphsf@global:k init 0     // Phase f, 0 to 360
-gpng@global:k init 7      // Part. Nr. g, 0 to 200
-gstrg@global:k init 0.14  // Strength g, 0 to 1
-gphsg@global:k init 0     // Phase g, 0 to 360
-gpnh@global:k init 8      // Part. Nr. h, 0 to 200
-gstrh@global:k init 0.13  // Strength h, 0 to 1
-gphsh@global:k init 0     // Phase h, 0 to 360
-gpni@global:k init 9      // Part. Nr. i, 0 to 200
-gstri@global:k init 0.12  // Strength i, 0 to 1
-gphsi@global:k init 0     // Phase i, 0 to 360
-gpnj@global:k init 10     // Part. Nr. j, 0 to 200
-gstrj@global:k init 0.1   // Strength j, 0 to 1
-gphsj@global:k init 0     // Phase j, 0 to 360
+gpna@global:k init 1      // Partial nr: A, 0 to 200
+gstra@global:k init 1     // Strength: A, 0 to 1
+gphsa@global:k init 0     // Phase: A, 0 to 360
+gpnb@global:k init 2      // Partial nr: B, 0 to 200
+gstrb@global:k init 0.5   // Strength: B, 0 to 1
+gphsb@global:k init 0     // Phase: B, 0 to 360
+gpnc@global:k init 3      // Partial nr: C, 0 to 200
+gstrc@global:k init 0.6   // Strength: C, 0 to 1
+gphsc@global:k init 0     // Phase: C, 0 to 360
+gpnd@global:k init 4      // Partial nr: D, 0 to 200
+gstrd@global:k init 0.4   // Strength: D, 0 to 1
+gphsd@global:k init 0     // Phase: D, 0 to 360
+gpne@global:k init 5      // Partial nr: E, 0 to 200
+gstre@global:k init 0.18  // Strength: E, 0 to 1
+gphse@global:k init 0     // Phase: E, 0 to 360
+gpnf@global:k init 6      // Partial nr: F, 0 to 200
+gstrf@global:k init 0.15  // Strength: F, 0 to 1
+gphsf@global:k init 0     // Phase: F, 0 to 360
+gpng@global:k init 7      // Partial nr: G, 0 to 200
+gstrg@global:k init 0.14  // Strength: G, 0 to 1
+gphsg@global:k init 0     // Phase: G, 0 to 360
+gpnh@global:k init 8      // Partial nr: H, 0 to 200
+gstrh@global:k init 0.13  // Strength: H, 0 to 1
+gphsh@global:k init 0     // Phase: H, 0 to 360
+gpni@global:k init 9      // Partial nr: I, 0 to 200
+gstri@global:k init 0.12  // Strength: I, 0 to 1
+gphsi@global:k init 0     // Phase: I, 0 to 360
+gpnj@global:k init 10     // Partial nr: J, 0 to 200
+gstrj@global:k init 0.1   // Strength: J, 0 to 1
+gphsj@global:k init 0     // Phase: J, 0 to 360
 
 // borders    type | font | size | width | height | x | y
 
 // text boxes      type | font | size | width | height | x |  y
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gknh@global:k init 60     // N.Harms., 1 to 80
-gklh@global:k init 1      // Lowest Harm., 1 to 80
+gknh@global:k init 60     // Number of harmonics, 1 to 80
+gklh@global:k init 1      // Lowest harmonic, 1 to 80
 // value display boxes  label  | width | height | x  | y
 
 // sliders      min  |  max | exp | type |  disp  | width | height | x   | y

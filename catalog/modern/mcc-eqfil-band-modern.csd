@@ -17,15 +17,15 @@ nchnls = 2
 
 // switches                           on | off | type | width | height | x | y | opcode | ins | starttim | idur
 gOnOff@global:k init 1                    // On/Off
-gstor@global:k init 0                     // Store Internal Space
+gstor@global:k init 0                     // Store internal space
 
 // value display boxes   label  | width | height | x | y
 
 // sliders                   min    |  max  | exp | type | disp | width | height | x | y
-gkcf@global:k init 800                    // Cutoff Frequency, 20 to 20000
+gkcf@global:k init 800                    // Cutoff frequency, 20 to 20000
 gkbw@global:k init 200                    // Bandwidth, 1 to 10000
 ggain@global:k init 4                     // Gain, 0.001 to 8
-gamp@global:k init 0.5                    // Output Amplitude, 0 to 1
+gamp@global:k init 0.5                    // Output amplitude, 0 to 1
 
 // set initial values of fltk valuators
 // value | handle

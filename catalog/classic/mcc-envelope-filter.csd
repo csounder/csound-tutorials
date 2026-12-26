@@ -45,15 +45,15 @@ kold      =         kout
           endop
 
           instr     1
-ksens     init      0.65                           ; sens, 0 to 1
-katt      init      0.01                           ; att, 0.001 to 0.5
-krel      init      0.2                            ; rel, 0.001 to 0.5
-kfreq     init      1000                           ; freq, 10 to 10000
-ktype     init      1                              ; type, 1 to 4: lpf18 | moogladder | butlp | tone
+ksens     init      0.65                           ; Sensitivity, 0 to 1
+katt      init      0.01                           ; Attack, 0.001 to 0.5
+krel      init      0.2                            ; Release, 0.001 to 0.5
+kfreq     init      1000                           ; Frequency, 10 to 10000
+ktype     init      1                              ; Type, 1 to 4: lpf18 | moogladder | butlp | tone
 
-kres      init      0.75                           ; res, 0 to 1
-kdist     init      0                              ; dist, 0 to 1
-klevel    init      1                              ; level, 0 to 1
+kres      init      0.75                           ; Resonance, 0 to 1
+kdist     init      0                              ; Distortion, 0 to 1
+klevel    init      1                              ; Level, 0 to 1
 a1        diskin2   "fox.wav", 1, 0, 1             ; the live input
 a2        =         a1
 ; a1,a2 diskin2 "808loop.wav",1,0,1

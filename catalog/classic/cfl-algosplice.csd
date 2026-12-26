@@ -17,8 +17,8 @@ nchnls    =         2
 ; ; Adapted for CsoundForLive by Colman O'Reilly
 ; ; www.csoundforlive.com
 
-gksegLength init      0.12              ; Splice Length, 0.001 to 1.001
-gkmode    init      1                   ; Play Mode, 0 to 2
+gksegLength init      0.12              ; Splice length, 0.001 to 1.001
+gkmode    init      1                   ; Play mode, 0 to 2
           seed      0
 
           turnon    10

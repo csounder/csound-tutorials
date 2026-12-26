@@ -20,14 +20,14 @@ gkOnOff   init      1                           ; On (FLTK) / Off (MIDI)
 ; VALUE DISPLAY BOXES   LABEL     | WIDTH | HEIGHT | X | Y
 
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT |  X  | Y | OPCODE | INS | STARTTIM | IDUR
-gkscl     init      1                           ; Scaling Mode, 0 to 2
+gkscl     init      1                           ; Scaling mode, 0 to 2
 gkskip    init      0                           ; Initialisation 0-On 1-Off, 0 to 1
 gknum     init      10                          ; Number of Filters, 1 to 80
 gksep2    init      12                          ; Semitones, -48 to 48
 ; SLIDERS                    MIN | MAX | EXP | TYPE |  DISP | WIDTH | HEIGHT | X   | Y
-gkbf      init      1000                        ; Base Frequency, 20 to 20000
+gkbf      init      1000                        ; Base frequency, 20 to 20000
 gkbw      init      30                          ; Bandwidth, .01 to 10000
-gkgain    init      1                           ; Output Gain, 0.0001 to 5
+gkgain    init      1                           ; Output gain, 0.0001 to 5
 gksep     init      1                           ; Separation (ignored in 'hertz' mode), -11 to 11
 ; BORDERS    ITYPE, IFONT, ISIZE, IWIDTH, IHEIGHT, IX, IY
 

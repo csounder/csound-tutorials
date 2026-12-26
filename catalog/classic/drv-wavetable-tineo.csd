@@ -18,31 +18,31 @@ nchnls    =         2
           instr     4
 
 ; Filter
-kRES      init      0.74   ; RES, 0 to 1
-kCUTOFF   init      20000  ; CUTOFF, 0 to 20000
-kFsw3     init      0      ; Fsw3
+kRES      init      0.74   ; Filter: Resonance, 0 to 1
+kCUTOFF   init      20000  ; Filter: Cutoff, 0 to 20000
+kFsw3     init      0      ; Fsw 3
           if kFsw3 == 0 then
 kCUTOFF   =         20000
 kRES      =         0
           endif
 
 ; PANEL AEG
-iAtt1     =         0.001  ; ATT1, 0.001 to 3
-iDecay1   =         0.001  ; DEC1, 0.001 to 3
-iSus1     =         0.8    ; SUS1, 0.001 to 3
-iRel1     =         0.001  ; REL1, 0.001 to 3
-kSwEG1    init      0      ; SwEG1
+iAtt1     =         0.001  ; Envelope: Attack 1, 0.001 to 3
+iDecay1   =         0.001  ; Envelope: Decay 1, 0.001 to 3
+iSus1     =         0.8    ; Envelope: Sustain 1, 0.001 to 3
+iRel1     =         0.001  ; Envelope: Release 1, 0.001 to 3
+kSwEG1    init      0      ; EG 1 on
 kAEG      madsr     iAtt1, iDecay1, iSus1, iRel1
           if kSwEG1 == 0 then
 kAEG      madsr     .001, .001, 1, .001
           endif
 ; Panel Pitch Eg
 
-iAtt2     =         0.001  ; ATT2, 0.001 to 3
-iDecay2   =         0.001  ; DEC2, 0.001 to 3
-iSus2     =         0.8    ; SUS2, 0.001 to 3
-iRel2     =         0.001  ; REL2, 0.001 to 3
-kSwEG2    init      0      ; SwEG2
+iAtt2     =         0.001  ; Envelope: Attack 2, 0.001 to 3
+iDecay2   =         0.001  ; Envelope: Decay 2, 0.001 to 3
+iSus2     =         0.8    ; Envelope: Sustain 2, 0.001 to 3
+iRel2     =         0.001  ; Envelope: Release 2, 0.001 to 3
+kSwEG2    init      0      ; EG 2 on
 kPEG      madsr     iAtt2, iDecay2, iSus2, iRel2
 kPEG      =         1 +  3  *  kPEG
           if kSwEG2 == 0 then
@@ -50,34 +50,34 @@ kPAEG     madsr     .001, .001, 1, .001
           endif
 
 ; FILTER AEG    (EG3)
-iAtt3     =         0.001  ; ATT3, 0.001 to 3
-iDecay3   =         0.001  ; DEC3, 0.001 to 3
-iSus3     =         0.8    ; SUS3, 0.001 to 3
-iRel3     =         0.001  ; REL3, 0.001 to 3
-kSwEG3    init      0      ; SwEG3
+iAtt3     =         0.001  ; Envelope: Attack 3, 0.001 to 3
+iDecay3   =         0.001  ; Envelope: Decay 3, 0.001 to 3
+iSus3     =         0.8    ; Envelope: Sustain 3, 0.001 to 3
+iRel3     =         0.001  ; Envelope: Release 3, 0.001 to 3
+kSwEG3    init      0      ; EG 3 on
 kFILTEREG madsr     iAtt3, iDecay3, iSus3, iRel3
           if kSwEG3 == 0 then
 kFILTEREG madsr     .001, .001, 1, .001
           endif
 
 ; MASTER
-kVol      init      0.8    ; VOL, 0 to 1
-kPan      init      0.5    ; PAN, 0 to 1
+kVol      init      0.8    ; Volume, 0 to 1
+kPan      init      0.5    ; Pan, 0 to 1
 
 ; AFINADORES
-kWF       init      1      ; OWF
-kFINE     init      0      ; FINE, -1 to 1
+kWF       init      1      ; Oscillator wave
+kFINE     init      0      ; Fine, -1 to 1
 kFINE     pow       2, kFINE/12
-kCOARSE   init      0      ; COARSE, -12 to 12
+kCOARSE   init      0      ; Coarse, -12 to 12
 kCOARSE   pow       2, kCOARSE/12
-kRANGE    init      0      ; RANGE, -2 to 3
+kRANGE    init      0      ; Range, -2 to 3
 kRANGE    pow       2, kRANGE
 
 ; LFOA
-kLsw1     init      0      ; Lsw1
+kLsw1     init      0      ; LFO: LFO 1 on
 iLWF1     =         1      ; LWF1
-kLrate1   init      0.2    ; Lrate1, 0 to 20
-kLamount1 init      0.452  ; Lamount1, 0 to 1
+kLrate1   init      0.2    ; LFO: Rate, 0 to 20
+kLamount1 init      0.452  ; LFO: Amount, 0 to 1
 kLFOA     lfo       kLamount1, kLrate1, iLWF1 - 1
 kLFOA     =         0 + (1) * ( kLFOA - - 1 ) / (2)
           if kLsw1 == 0 then
@@ -85,10 +85,10 @@ kLFOA     =         1
           endif
 
 ; LFOP
-kLsw2     init      0      ; Lsw2
+kLsw2     init      0      ; LFO: LFO 2 on
 iLWF2     =         1      ; LWF2
-kLrate2   init      0.2    ; Lrate2, 0 to 20
-kLamount2 init      0.452  ; Lamount2, 0 to 1
+kLrate2   init      0.2    ; LFO: Rate 2, 0 to 20
+kLamount2 init      0.452  ; LFO: Amount 2, 0 to 1
 kLFOP     lfo       kLamount2, kLrate2, iLWF2 - 1
 kLFOP     =         1 + (3) *  (kLFOP - - 1 ) / (2)
           if kLsw2 == 0 then
@@ -98,8 +98,8 @@ kLFOP     =         1
 ; LFOFILTER
 kLsw3     chnget    "Lsw3 "
 iLWF3     =         1      ; LWF3
-kLrate3   init      0.2    ; Lrate3, 0 to 20
-kLamount3 init      0.452  ; Lamount3, 0 to 1
+kLrate3   init      0.2    ; LFO: Rate 3, 0 to 20
+kLamount3 init      0.452  ; LFO: Amount 3, 0 to 1
 kLFOFILTER lfo       kLamount3, kLrate3, iLWF3 - 1
 kLFOFILTER =         0 + (1) *  (kLFOFILTER - - 1 ) / (2)
           if kLsw3 == 0 then

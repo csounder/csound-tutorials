@@ -18,11 +18,11 @@ giftsnd   ftgen     0, 0, 0, 1, gSnd, 0, 0, 1
 ; receive the widget values
 kloopstart init      0.4                   ; loopstart, 0 to 1e+12
 kloopend  =         1.5                    ; loopend, 0 to 1e+12
-kloop     init      0                      ; loop
+kloop     init      0                      ; Loop
 
 ; setting general values
 isndlen   filelen   gSnd
-ksound    init      1                      ; start with sound
+ksound    init      1                      ; Start with sound
 kndxrelprv init      -1                    ; value of kndxrel in the previous k-cycle
 kend      init      0                      ; 1 if no loop and end has been reached
 kstart01  =         kloopstart/isndlen     ; start in 0-1 range

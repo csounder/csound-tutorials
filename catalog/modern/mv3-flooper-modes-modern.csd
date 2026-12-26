@@ -18,7 +18,7 @@ Tab1@global:i = ftgen(1, 0, 0, 1, "beats.wav", 0, 0, 0)
 
 instr 1
   amp:k = 0.6   // ampiezza
-  kpitch:k = 1  // velocitâ¡ lettura
+  kpitch:k = 1  // Velocitâ¡ lettura
   kstart:k = 0  // punto di inizio lettura file
   end:k = 1     // punto finale lettura file
   cross:k = 0.005 // crossfade per il loop

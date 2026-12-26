@@ -40,20 +40,20 @@ instr 07
 
   // ;;;;;;;;;;;;;;;afinador
 
-  fine:k init 0                                           // fine, -1 to 1
-  range:k init 0                                          // range, -3 to 3
-  coarse:k init 0                                         // coarse, -12 to 12
+  fine:k init 0                                           // Tuner: Fine, -1 to 1
+  range:k init 0                                          // Tuner: Range, -3 to 3
+  coarse:k init 0                                         // Tuner: Coarse, -12 to 12
   fine = pow:k(2, (fine / 12))
   coarse = pow:k(2, (coarse / 12))
   range = pow:k(2, range)
 
   // ;;;;;;;;;;;;;;;;;pitchEG
 
-  iA2:i = 0.001                                           // A2, 0.001 to 10
-  iD2:i = 0.001                                           // D2, 0.001 to 10
-  iS2:i = 0.8                                             // S2, 0 to 1
-  iR2:i = 0.001                                           // R2, 0.001 to 10
-  BPiEG:k init 0                                          // SwEG2
+  iA2:i = 0.001                                           // Pitch envelope: Attack, 0.001 to 10
+  iD2:i = 0.001                                           // Pitch envelope: Decay, 0.001 to 10
+  iS2:i = 0.8                                             // Pitch envelope: Sustain, 0 to 1
+  iR2:i = 0.001                                           // Pitch envelope: Release, 0.001 to 10
+  BPiEG:k init 0                                          // Pitch envelope: On
 
   PiEG:k = madsr:k(iA2, iD2, iS2, iR2)
 
@@ -66,16 +66,16 @@ instr 07
   // ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;modulo de filtros
 
   // ;;;;;;;;;;;;;;;;;;;;filtros
-  cutoff:k init 20000                                     // cutoff, 20 to 20000
-  kreson:k init 0.004                                     // res, 0 to 1
+  cutoff:k init 20000                                     // Filters: Cutoff, 20 to 20000
+  kreson:k init 0.004                                     // Filters: Resonance, 0 to 1
 
   // ;;;;;;;;;;;;;;;;;AEGfiltros
 
-  iA3:i = 0.0001                                          // A3, 0.001 to 10
-  iD3:i = 0.001                                           // D3, 0.001 to 10
-  iS3:i = 1                                               // S3, 0 to 1
-  iR3:i = 0.001                                           // R3, 0.001 to 10
-  BFilEG:k init 0                                         // SwEG3
+  iA3:i = 0.0001                                          // Amplitude envelope filter: Attack, 0.001 to 10
+  iD3:i = 0.001                                           // Amplitude envelope filter: Decay, 0.001 to 10
+  iS3:i = 1                                               // Amplitude envelope filter: Sustain, 0 to 1
+  iR3:i = 0.001                                           // Amplitude envelope filter: Release, 0.001 to 10
+  BFilEG:k init 0                                         // Amplitude envelope filter: On
 
   FilEG:k = madsr:k(iA3, iD3, iS3, iR3)
 
@@ -89,16 +89,16 @@ instr 07
 
   // ;;;;;;;;;;;;;;;;amplitud
 
-  vol:k init 0.8                                          // vol, 0 to 1
-  kpan:k init 0.8                                         // pan, 0 to 1
+  vol:k init 0.8                                          // Amplitude: Volume, 0 to 1
+  kpan:k init 0.8                                         // Amplitude: Pan, 0 to 1
 
   // ;;;;;;;;;;;;;;;;;AEGampli
 
-  iA1:i = 0.001                                           // A1, 0.001 to 10
-  iD1:i = 0.001                                           // D1, 0.001 to 10
-  iS1:i = 0.8                                             // S1, 0 to 1
-  iR1:i = 0.001                                           // R1, 0.001 to 10
-  BAEG:k init 0                                           // SwEG1
+  iA1:i = 0.001                                           // Amplitude envelope: Attack, 0.001 to 10
+  iD1:i = 0.001                                           // Amplitude envelope: Decay, 0.001 to 10
+  iS1:i = 0.8                                             // Amplitude envelope: Sustain, 0 to 1
+  iR1:i = 0.001                                           // Amplitude envelope: Release, 0.001 to 10
+  BAEG:k init 0                                           // Amplitude envelope: On
 
   AEG:k = madsr:k(iA1, iD1, iS1, iR1)
 
@@ -110,10 +110,10 @@ instr 07
 
   // ;;;;;;;;;;;;;;;;;LFOampli
 
-  Lsw1:k init 0                                           // Lsw1
-  LWF1:i = 1                                              // LWF1, 1 to 6: Sine | Tri | Sqr bi | Sqr uni | saw up | saw down
-  Lrate1:k init 2                                         // Lrate1, 0 to 20
-  Lamount1:k init 0.25                                    // Lamount1, 0 to 1
+  Lsw1:k init 0                                           // LFO to amplitude: On
+  LWF1:i = 1                                              // LFO to amplitude: Wave, 1 to 6: Sine | Tri | Sqr bi | Sqr uni | saw up | saw down
+  Lrate1:k init 2                                         // LFO to amplitude: Rate, 0 to 20
+  Lamount1:k init 0.25                                    // LFO to amplitude: Amount, 0 to 1
   LWF1 = LWF1 - 1                                         // cabbage envia 1 cs necesita 0
 
   LFO1:k = lfo:k(Lamount1, Lrate1, LWF1)

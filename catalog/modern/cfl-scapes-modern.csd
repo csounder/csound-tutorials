@@ -14,29 +14,29 @@ nchnls = 2
 gpbrng@global:k init 0                             // Pitchbend, 0 to 24
 gcenttmp@global:k init 0                           // Cents, -99 to 99
 gsemi@global:k init -7                             // Semitones, -7 to 7
-gport@global:k init 0                              // portamento
-gscanshp@global:k init 0                           // Scan Option, 0 to 1
-gscanlvl@global:k init 0.75                        // Scan Level, 0 to 1
-goscilwv@global:k init 0                           // Osc Waveform, 0 to 1
-goscillvl@global:k init 0.75                       // Osc Level, 0 to 1
-gattack@global:k init 0.001                        // Attack, 0.001 to 4
-gdecay@global:k init 0.001                         // Decay, 0.001 to 4
-gsustain@global:k init 1                           // Sustain, 0 to 1
-grelease@global:k init 1.75                        // Release, 0.001 to 4
-gbpcf1@global:k init 0.5                           // Filter1 Cutoff, 0.01 to 4
-gbpcf2@global:k init 0.7                           // Filter2 Cutoff, 0.01 to 4
-gbpreso1@global:k init 0.01                        // Filter1 Resonance, 0.01 to 2
-gbpreso2@global:k init 0.01                        // Filter2 Resonance, 0.01 to 2
-gfiltpan1@global:k init 0.5                        // Filter1 Pan, 0 to 1
-gfiltpan2@global:k init 0.5                        // Filter2 Pan, 0 to 1
-gpreverb@global:k init 0.85                        // Pre Reverb, 0.001 to 0.99
-gpostverb@global:k init 0.85                       // Post Reverb, 0.001 to 0.99
-gmod1menu@global:k init 0                          // Mod1 Menu, 0 to 5
-gmod1freq@global:k init 0                          // Mod1 Frequency, 0 to 127
-gmod1atten@global:k init 0                         // Mod1 Atten, 0 to 1
-gmod2menu@global:k init 0                          // Mod2 Menu, 0 to 5
-gmod2freq@global:k init 0                          // Mod2 Frequency, 0 to 127
-gmod2atten@global:k init 0                         // Mod2 Atten, 0 to 1
+gport@global:k init 0                              // Portamento
+gscanshp@global:k init 0                           // Scan option, 0 to 1
+gscanlvl@global:k init 0.75                        // Scan level, 0 to 1
+goscilwv@global:k init 0                           // Oscillator waveform, 0 to 1
+goscillvl@global:k init 0.75                       // Oscillator level, 0 to 1
+gattack@global:k init 0.001                        // Envelope: Attack, 0.001 to 4
+gdecay@global:k init 0.001                         // Envelope: Decay, 0.001 to 4
+gsustain@global:k init 1                           // Envelope: Sustain, 0 to 1
+grelease@global:k init 1.75                        // Envelope: Release, 0.001 to 4
+gbpcf1@global:k init 0.5                           // Filter 1: Cutoff, 0.01 to 4
+gbpcf2@global:k init 0.7                           // Filter 2: Cutoff, 0.01 to 4
+gbpreso1@global:k init 0.01                        // Filter 1: Resonance, 0.01 to 2
+gbpreso2@global:k init 0.01                        // Filter 2: Resonance, 0.01 to 2
+gfiltpan1@global:k init 0.5                        // Filter 1: Pan, 0 to 1
+gfiltpan2@global:k init 0.5                        // Filter 2: Pan, 0 to 1
+gpreverb@global:k init 0.85                        // Pre reverb, 0.001 to 0.99
+gpostverb@global:k init 0.85                       // Post reverb, 0.001 to 0.99
+gmod1menu@global:k init 0                          // Modulation 1: Menu, 0 to 5
+gmod1freq@global:k init 0                          // Modulation 1: Frequency, 0 to 127
+gmod1atten@global:k init 0                         // Modulation 1: Attenuation, 0 to 1
+gmod2menu@global:k init 0                          // Modulation 2: Menu, 0 to 5
+gmod2freq@global:k init 0                          // Modulation 2: Frequency, 0 to 127
+gmod2atten@global:k init 0                         // Modulation 2: Attenuation, 0 to 1
 
 turnon 10
 turnon 100

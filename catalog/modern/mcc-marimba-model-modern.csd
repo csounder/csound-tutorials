@@ -21,11 +21,11 @@ gOnOff@global:k init 0              // Strike!
 // sliders                     min    | max  |  exp | type |   disp     | width | height | x   | y
 gamp@global:k init 0.3              // Amplitude, 0 to 1
 gfreq@global:k init 250             // Frequency, 20 to 10000
-ghrd@global:k init 0.5              // Stick Hardness, 0 to 1
-gpos@global:k init 0.4              // Strike Position, 0 to 1
-gvibf@global:k init 0.5             // Vibrato Frequency, 0 to 15
-gvamp@global:k init 0               // Vibrato Amplitude, 0 to 1
-gdec@global:k init 1                // Decay Time, 0 to 5
+ghrd@global:k init 0.5              // Stick hardness, 0 to 1
+gpos@global:k init 0.4              // Strike position, 0 to 1
+gvibf@global:k init 0.5             // Vibrato frequency, 0 to 15
+gvamp@global:k init 0               // Vibrato amplitude, 0 to 1
+gdec@global:k init 1                // Decay time, 0 to 5
 gdoubles@global:k init 0.00001      // Doubles (% likelihood), 0.00001 to 100
 gtriples@global:k init 0.00001      // Triples (% likelihood), 0.00001 to 100
 // general_text_settings   size | font |  align | red | green | blue

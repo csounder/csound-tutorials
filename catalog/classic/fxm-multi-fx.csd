@@ -110,12 +110,12 @@ iExp2     ftgentmp  0, 0, 129, -25, 0, 1.0, 128, 20.0  ; TABLE FOR EXP SLIDER
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1COMPRESSOR init      0.02                            ; COMPRESSOR_Thresh, 0 to 0.05
-k2COMPRESSOR =         0.44                            ; COMPRESSOR_Ratio, 0 to 1
+k1COMPRESSOR init      0.02                            ; Compressor: Threshold, 0 to 0.05
+k2COMPRESSOR =         0.44                            ; Compressor: Ratio, 0 to 1
 k2COMPRESSOR tablei    k2COMPRESSOR, iExp1, 1
 
-k3COMPRESSOR init      0.1869                          ; COMPRESSOR_Att, 0.01 to 0.3
-k4COMPRESSOR =         0.12                            ; COMPRESSOR_PostGain, 0 to 1
+k3COMPRESSOR init      0.1869                          ; Compressor: Attack, 0.01 to 0.3
+k4COMPRESSOR =         0.12                            ; Compressor: Post gain, 0 to 1
 k4COMPRESSOR tablei    k4COMPRESSOR, iExp2, 1
 
           endif
@@ -148,10 +148,10 @@ iExp1     ftgentmp  0, 0, 129, -25, 0, 100.0, 128, 10000.0 ; TABLE FOR EXP SLIDE
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1ENVFOLLOWER init      0.79                           ; ENVFOLLOWER_Sens, 0 to 1
-k2ENVFOLLOWER =         0.67                           ; ENVFOLLOWER_Freq, 0 to 1
+k1ENVFOLLOWER init      0.79                           ; Envelope follower: Sensitivity, 0 to 1
+k2ENVFOLLOWER =         0.67                           ; Envelope follower: Frequency, 0 to 1
 k2ENVFOLLOWER tablei    k2ENVFOLLOWER, iExp1, 1
-k3ENVFOLLOWER init      0.722                          ; ENVFOLLOWER_Res, 0 to 0.95
+k3ENVFOLLOWER init      0.722                          ; Envelope follower: Resonance, 0 to 0.95
 
           endif
 
@@ -186,10 +186,10 @@ iExp2     ftgentmp  0, 0, 129, -25, 0, 20.0, 128, 20000.0 ; TABLE FOR EXP SLIDER
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1DISTORTION init      0.504                           ; DISTORTION_Level, 0 to 0.8
-k2DISTORTION =         0.59                            ; DISTORTION_Drive, 0 to 1
+k1DISTORTION init      0.504                           ; Distortion: Level, 0 to 0.8
+k2DISTORTION =         0.59                            ; Distortion: Drive, 0 to 1
 k2DISTORTION tablei    k2DISTORTION, iExp1, 1
-k3DISTORTION =         0.77                            ; DISTORTION_Tone, 0 to 1
+k3DISTORTION =         0.77                            ; Distortion: Tone, 0 to 1
 k3DISTORTION tablei    k3DISTORTION, iExp2, 1
 
           endif
@@ -220,7 +220,7 @@ gaSigR    =         aDistR*k1DISTORTION                ; REDEFINE GLOBAL AUDIO S
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1REVERSE init      0.453                              ; REVERSE_Time, 0.3 to 2
+k1REVERSE init      0.453                              ; Reverse time, 0.3 to 2
 
           endif
 
@@ -259,10 +259,10 @@ gaSigR    =         atapR*aenv
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1PITCH_SHIFTER init      0.82                         ; PITCH_SHIFTER_Mix, 0 to 1
-k2PITCH_SHIFTER init      -1.2                         ; PITCH_SHIFTER_Pitch, -12 to 12
-k3PITCH_SHIFTER init      -0.00166666                  ; PITCH_SHIFTER_Fine, -0.083333 to 0.083333
-k4PITCH_SHIFTER init      0.47                         ; PITCH_SHIFTER_FBack, 0 to 1
+k1PITCH_SHIFTER init      0.82                         ; Pitch shifter: Mix, 0 to 1
+k2PITCH_SHIFTER init      -1.2                         ; Pitch shifter: Pitch, -12 to 12
+k3PITCH_SHIFTER init      -0.00166666                  ; Pitch shifter: Fine, -0.083333 to 0.083333
+k4PITCH_SHIFTER init      0.47                         ; Pitch shifter: Feedback, 0 to 1
 
           endif
 
@@ -297,10 +297,10 @@ gaSigR    sum       gaSigR*kDry, aOutR*kWet            ; REDEFINE GLOBAL AUDIO S
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1FREQSHIFTER init      1                              ; FREQSHIFTER_Mix, 0 to 1
-k2FREQSHIFTER init      400                            ; FREQSHIFTER_Freq, -1000 to 1000
-k3FREQSHIFTER init      -0.08                          ; FREQSHIFTER_Mult, -1 to 1
-k4FREQSHIFTER init      0.3675                         ; FREQSHIFTER_Fback, 0 to 0.75
+k1FREQSHIFTER init      1                              ; Frequency shifter: Mix, 0 to 1
+k2FREQSHIFTER init      400                            ; Frequency shifter: Frequency, -1000 to 1000
+k3FREQSHIFTER init      -0.08                          ; Frequency shifter: Mult, -1 to 1
+k4FREQSHIFTER init      0.3675                         ; Frequency shifter: Feedback, 0 to 0.75
 
           endif
 
@@ -350,9 +350,9 @@ gaSigR    sum       aOutR*kWet, gaSigR*kDry
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1RINGMODULATOR init      0.51                         ; RINGMODULATOR_Mix, 0 to 1
-k2RINGMODULATOR init      1806.4                       ; RINGMODULATOR_Freq, 10 to 5000
-k3RINGMODULATOR init      0.36                         ; RINGMODULATOR_Env, 0 to 1
+k1RINGMODULATOR init      0.51                         ; Ring modulator: Mix, 0 to 1
+k2RINGMODULATOR init      1806.4                       ; Ring modulator: Frequency, 10 to 5000
+k3RINGMODULATOR init      0.36                         ; Ring modulator: Envelope, 0 to 1
 
           endif
 
@@ -386,11 +386,11 @@ iExp1     ftgentmp  0, 0, 129, -25, 0, 0.01, 128, 14.0 ; TABLE FOR EXP SLIDER
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1PHASER  =         0.33                               ; PHASER_Rate, 0 to 1
+k1PHASER  =         0.33                               ; Phaser: Rate, 0 to 1
 k1PHASER  tablei    k1PHASER, iExp1, 1
-k2PHASER  init      5.52                               ; PHASER_Depth, 0 to 8
-k3PHASER  init      6.9                                ; PHASER_Freq, 6 to 11
-k4PHASER  init      0.702                              ; PHASER_FBack, 0 to 0.9
+k2PHASER  init      5.52                               ; Phaser: Depth, 0 to 8
+k3PHASER  init      6.9                                ; Phaser: Frequency, 6 to 11
+k4PHASER  init      0.702                              ; Phaser: Feedback, 0 to 0.9
 
           endif
 
@@ -414,8 +414,8 @@ iExp1     ftgentmp  0, 0, 129, -25, 0, 1.0, 128, 256.0 ; TABLE FOR EXP SLIDER
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1LoFi    init      0.32                               ; LoFi_Bits, 0 to 1
-k2LoFi    =         0.73                               ; LoFi_Fold, 0 to 1
+k1LoFi    init      0.32                               ; Low fi: Bits, 0 to 1
+k2LoFi    =         0.73                               ; Low fi: Fold, 0 to 1
 k2LoFi    tablei    k2LoFi, iExp1, 1
 
           endif
@@ -445,11 +445,11 @@ iExp2     ftgentmp  0, 0, 129, -25, 0, 1.0, 128, 20.0  ; TABLE FOR EXP SLIDER
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1FILTER  =         0.49                               ; FILTER_HPF, 0 to 1
+k1FILTER  =         0.49                               ; Filter: Highpass, 0 to 1
 k1FILTER  tablei    k1FILTER, iExp1, 1
-k2FILTER  =         0.69                               ; FILTER_LPF, 0 to 1
+k2FILTER  =         0.69                               ; Filter: Lowpass, 0 to 1
 k2FILTER  tablei    k2FILTER, iExp1, 1
-k3FILTER  =         0.46                               ; FILTER_Gain, 0 to 1
+k3FILTER  =         0.46                               ; Filter: Gain, 0 to 1
 k3FILTER  tablei    k3FILTER, iExp2, 1
 
           endif
@@ -485,11 +485,11 @@ iExp1     ftgentmp  0, 0, 129, -25, 0, 0.1, 128, 50.0  ; TABLE FOR EXP SLIDER
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1PANTREM =         0.1                                ; PANTREM_Rate, 0 to 1
+k1PANTREM =         0.1                                ; Pan and tremolo: Rate, 0 to 1
 k1PANTREM tablei    k1PANTREM, iExp1, 1
-k2PANTREM init      0.82                               ; PANTREM_Depth, 0 to 1
-k3PANTREM init      0                                  ; PAN_TREM, 0 to 1: Pan | Trem
-k4PANTREM init      0                                  ; PANTREM_Wave, 0 to 2: Sine | Tri | Sq
+k2PANTREM init      0.82                               ; Pan and tremolo: Depth, 0 to 1
+k3PANTREM init      0                                  ; Pan tremolo, 0 to 1: Pan | Trem
+k4PANTREM init      0                                  ; Pan and tremolo: Wave, 0 to 2: Sine | Tri | Sq
 
           endif
 
@@ -530,9 +530,9 @@ gaSigR    =         gaSigR*(alfo^2)                    ; REDEFINE GLOBAL AUDIO R
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1CHORUS  init      2.59063                            ; CHORUS_Rate, 0.001 to 7
-k2CHORUS  init      5.1                                ; CHORUS_Depth, 0 to 10
-k3CHORUS  init      0.315                              ; CHORUS_Width, 0 to 0.5
+k1CHORUS  init      2.59063                            ; Chorus: Rate, 0.001 to 7
+k2CHORUS  init      5.1                                ; Chorus: Depth, 0 to 10
+k3CHORUS  init      0.315                              ; Chorus: Width, 0 to 0.5
 
           endif
 
@@ -565,11 +565,11 @@ iExp1     ftgentmp  0, 0, 129, -25, 0, 0.001, 128, 7.0 ; TABLE FOR EXP SLIDER
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1FLANGER =         0.52                               ; FLANGER_Rate, 0 to 1
+k1FLANGER =         0.52                               ; Flanger: Rate, 0 to 1
 k1FLANGER tablei    k1FLANGER, iExp1, 1
-k2FLANGER init      7.7                                ; FLANGER_Depth, 0 to 10
-k3FLANGER init      0.991                              ; FLANGER_Delay, 0.1 to 10
-k4FLANGER init      0.693                              ; FLANGER_FBack, 0 to 0.99
+k2FLANGER init      7.7                                ; Flanger: Depth, 0 to 10
+k3FLANGER init      0.991                              ; Flanger: Delay, 0.1 to 10
+k4FLANGER init      0.693                              ; Flanger: Feedback, 0 to 0.99
 
           endif
 
@@ -601,11 +601,11 @@ iExp1     ftgentmp  0, 0, 129, -25, 0, 0.01, 128, 5.0  ; TABLE FOR EXP SLIDER
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1DELAY   init      0.79                               ; DELAY_Mix, 0 to 1
-k2DELAY   =         0.51                               ; DELAY_Time, 0 to 1
+k1DELAY   init      0.79                               ; Delay: Mix, 0 to 1
+k2DELAY   =         0.51                               ; Delay: Time, 0 to 1
 k2DELAY   tablei    k2DELAY, iExp1, 1
-k3DELAY   init      0.47                               ; DELAY_FBack, 0 to 1
-k4DELAY   init      4595                               ; DELAY_HFLoss, 500 to 20000
+k3DELAY   init      0.47                               ; Delay: Feedback, 0 to 1
+k4DELAY   init      4595                               ; Delay: High frequency loss, 500 to 20000
 
           endif
 
@@ -642,9 +642,9 @@ iExp1     ftgentmp  0, 0, 129, -25, 0, 20.0, 128, 20000.0 ; TABLE FOR EXP SLIDER
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1REVERB  init      0.51                               ; REVERB_Mix, 0 to 1
-k2REVERB  init      0.6238                             ; REVERB_Size, 0.01 to 1
-k3REVERB  =         0.81                               ; REVERB_Tone, 0 to 1
+k1REVERB  init      0.51                               ; Reverb: Mix, 0 to 1
+k2REVERB  init      0.6238                             ; Reverb: Size, 0.01 to 1
+k3REVERB  =         0.81                               ; Reverb: Tone, 0 to 1
 k3REVERB  tablei    k3REVERB, iExp1, 1
 
           endif
@@ -670,14 +670,14 @@ gaSigR    sum       gaSigR*kDry, aRvbR*kWet            ; REDEFINE GLOBAL AUDIO S
 
 kUpdate   metro     10
           if (kUpdate == 1) then
-k1EQUALIZER init      0.00000000                       ; EQUALIZER_100, 0 to 1
-k2EQUALIZER init      0.00000000                       ; EQUALIZER_200, 0 to 1
-k3EQUALIZER init      0.00000000                       ; EQUALIZER_400, 0 to 1
-k4EQUALIZER init      0.00000000                       ; EQUALIZER_800, 0 to 1
-k5EQUALIZER init      0.00000000                       ; EQUALIZER_1k6, 0 to 1
-k6EQUALIZER init      0.00000000                       ; EQUALIZER_3k2, 0 to 1
-k7EQUALIZER init      0.00000000                       ; EQUALIZER_6k4, 0 to 1
-k8EQUALIZER init      0.00000000                       ; EQUALIZER_Gain, 0 to 1
+k1EQUALIZER init      0.00000000                       ; Equalizer 100, 0 to 1
+k2EQUALIZER init      0.00000000                       ; Equalizer 200, 0 to 1
+k3EQUALIZER init      0.00000000                       ; Equalizer 400, 0 to 1
+k4EQUALIZER init      0.00000000                       ; Equalizer 800, 0 to 1
+k5EQUALIZER init      0.00000000                       ; Equalizer 1k6, 0 to 1
+k6EQUALIZER init      0.00000000                       ; 3k2, 0 to 1
+k7EQUALIZER init      0.00000000                       ; 6k4, 0 to 1
+k8EQUALIZER init      0.00000000                       ; Equalizer gain, 0 to 1
 
           endif
 

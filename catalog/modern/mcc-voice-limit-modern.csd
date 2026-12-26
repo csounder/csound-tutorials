@@ -16,12 +16,12 @@ gExit@global:k init 0              // Exit Example
 // value display boxes    width | height | x |  y
 
 // min  | max | exp | type |  disp  | width | height | x | y
-gatt@global:k init 0.01            // Attack Time, 0.01 to 12
-gdec@global:k init 4               // Decay Time, 0.01 to 8
-gsus@global:k init 0.6             // Sustain Level, 0 to 1
-grel@global:k init 1               // Release Time, 0.01 to 12
+gatt@global:k init 0.01            // Attack time, 0.01 to 12
+gdec@global:k init 4               // Decay time, 0.01 to 8
+gsus@global:k init 0.6             // Sustain level, 0 to 1
+grel@global:k init 1               // Release time, 0.01 to 12
 // counters       min | max | STEP1 | STEP2 | type | width | height  | x | y | opcode
-gPolyLimit@global:k init 1         // Polyphony Limit, 1 to 127
+gPolyLimit@global:k init 1         // Polyphony limit, 1 to 127
 
 // instructions and info panel
 // text boxes            type | font | size | width | height | x | y

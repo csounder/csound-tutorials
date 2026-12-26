@@ -166,33 +166,33 @@ ktrig     metro     10
 gkinput   init      0                   ; Input, 0 to 1: Impulse | Pink Noise
 gksound   init      4                   ; Sound, 0 to 20: Single | Dahina | Banyan | Xylophone | Tibetan Bowl (180mm) | Spinel Sphere | Pot Lid | Red Cedar Wood Plate | Tubular Bell | Redwood Wood Plate | Douglas Fir Wood Plate | Uniform Wooden Bar | Uniform Aluminium Bar | Vibraphone 1 | Vibraphone 2 | Chalandi Plates | Tibetan Bowl (152mm) | Tibetan Bowl (140mm) | Wine Glass | Small Hand Bell | User
 gkmodes   init      7                   ; Modes, 0 to 50
-gkDopOn   init      0                   ; Doppler
+gkDopOn   init      0                   ; Q
 
 ; MODAL FREQUENCY RATIO INPUT BOXES FOR USER DEFINABLE ALGORITHM (ALGORITHM 21)
-gkrto1    =         100                 ; Ratio01, 0 to 5000
-gkrto2    =         200                 ; Ratio02, 0 to 5000
-gkrto3    =         300                 ; Ratio03, 0 to 5000
-gkrto4    =         400                 ; Ratio04, 0 to 5000
-gkrto5    =         500                 ; Ratio05, 0 to 5000
-gkrto6    =         600                 ; Ratio06, 0 to 5000
-gkrto7    =         700                 ; Ratio07, 0 to 5000
-gkrto8    =         800                 ; Ratio08, 0 to 5000
-gkrto9    =         900                 ; Ratio09, 0 to 5000
-gkrto10   =         1000                ; Ratio10, 0 to 5000
-gkrto11   =         1100                ; Ratio11, 0 to 5000
-gkrto12   =         1200                ; Ratio12, 0 to 5000
-gkrto13   =         1300                ; Ratio13, 0 to 5000
-gkrto14   =         1400                ; Ratio14, 0 to 5000
-gkrto15   =         1500                ; Ratio15, 0 to 5000
-gkrto16   =         1600                ; Ratio16, 0 to 5000
-gkrto17   =         1700                ; Ratio17, 0 to 5000
-gkrto18   =         1800                ; Ratio18, 0 to 5000
-gkrto19   =         1900                ; Ratio19, 0 to 5000
-gkrto20   =         2000                ; Ratio20, 0 to 5000
-gkrto21   =         2100                ; Ratio21, 0 to 5000
-gkrto22   =         2200                ; Ratio22, 0 to 5000
-gkrto23   =         2300                ; Ratio23, 0 to 5000
-gkrto24   =         2400                ; Ratio24, 0 to 5000
+gkrto1    =         100                 ; Ratios: 01, 0 to 5000
+gkrto2    =         200                 ; Ratios: 02, 0 to 5000
+gkrto3    =         300                 ; Ratios: 03, 0 to 5000
+gkrto4    =         400                 ; Ratios: 04, 0 to 5000
+gkrto5    =         500                 ; Ratios: 05, 0 to 5000
+gkrto6    =         600                 ; Ratios: 06, 0 to 5000
+gkrto7    =         700                 ; Ratios: 07, 0 to 5000
+gkrto8    =         800                 ; Ratios: 08, 0 to 5000
+gkrto9    =         900                 ; Ratios: 09, 0 to 5000
+gkrto10   =         1000                ; Ratios: 10, 0 to 5000
+gkrto11   =         1100                ; Ratios: 11, 0 to 5000
+gkrto12   =         1200                ; Ratios: 12, 0 to 5000
+gkrto13   =         1300                ; Ratios: 13, 0 to 5000
+gkrto14   =         1400                ; Ratios: 14, 0 to 5000
+gkrto15   =         1500                ; Ratios: 15, 0 to 5000
+gkrto16   =         1600                ; Ratios: 16, 0 to 5000
+gkrto17   =         1700                ; Ratios: 17, 0 to 5000
+gkrto18   =         1800                ; Ratios: 18, 0 to 5000
+gkrto19   =         1900                ; Ratios: 19, 0 to 5000
+gkrto20   =         2000                ; Ratios: 20, 0 to 5000
+gkrto21   =         2100                ; Ratios: 21, 0 to 5000
+gkrto22   =         2200                ; Ratios: 22, 0 to 5000
+gkrto23   =         2300                ; Ratios: 23, 0 to 5000
+gkrto24   =         2400                ; Ratios: 24, 0 to 5000
 
 gkrto1    =         gkrto1 * 0.01
 gkrto2    =         gkrto2 * 0.01
@@ -220,77 +220,77 @@ gkrto23   =         gkrto23 * 0.01
 gkrto24   =         gkrto24 * 0.01
 
 ; SLIDERS
-kbase     init      0.498               ; BaseFreq, 0 to 1
+kbase     init      0.498               ; Base frequency, 0 to 1
 gkbase    tablei    kbase, giExp1, 1
           chnset    gkbase, "BaseFreq_Value"
-kQ        init      0.782               ; Q, 0 to 1
+kQ        init      0.782               ; Q 2, 0 to 1
 gkQ       tablei    kQ, giExp2, 1
           chnset    gkQ, "Q_Value"
-gkdensity init      1                   ; Density, 0.0625 to 10
-kPinkLP   init      1                   ; LPF, 0 to 1
+gkdensity init      1                   ; Impulse density, 0.0625 to 10
+kPinkLP   init      1                   ; Pink noise lowpass filter, 0 to 1
 gkPinkLP  tablei    kPinkLP, giExp3, 1
           chnset    gkPinkLP, "LPF_Value"
-kPinkHP   init      0                   ; HPF, 0 to 1
+kPinkHP   init      0                   ; Pink noise highpass filter, 0 to 1
 gkPinkHP  tablei    kPinkHP, giExp3, 1
           chnset    gkPinkHP, "HPF_Value"
 gkDopRate init      0.5                 ; Rate, 0 to 10
-gkDopDep  init      0.0001              ; DopplerDepth, 0.0001 to 0.005
-gkPanDep  init      0.1                 ; PanDepth, 0 to 0.5
-gkRvbSnd  init      0.3                 ; RvbSend, 0 to 1
-gkRvbSze  init      0.8                 ; RvbSize, 0 to 1
-gkOutGain init      0.5                 ; OutGain, 0 to 1
+gkDopDep  init      0.0001              ; Doppler depth, 0.0001 to 0.005
+gkPanDep  init      0.1                 ; Pan depth, 0 to 0.5
+gkRvbSnd  init      0.3                 ; Reverb: Send, 0 to 1
+gkRvbSze  init      0.8                 ; Reverb: Size, 0 to 1
+gkOutGain init      0.5                 ; Gain, 0 to 1
 
 ; Q sliders
-gkQ1      init      1                   ; Q01, 0.0001 to 1
-gkQ2      init      1                   ; Q02, 0.0001 to 1
-gkQ3      init      1                   ; Q03, 0.0001 to 1
-gkQ4      init      1                   ; Q04, 0.0001 to 1
-gkQ5      init      1                   ; Q05, 0.0001 to 1
-gkQ6      init      1                   ; Q06, 0.0001 to 1
-gkQ7      init      1                   ; Q07, 0.0001 to 1
-gkQ8      init      1                   ; Q08, 0.0001 to 1
-gkQ9      init      1                   ; Q09, 0.0001 to 1
-gkQ10     init      1                   ; Q10, 0.0001 to 1
-gkQ11     init      1                   ; Q11, 0.0001 to 1
-gkQ12     init      1                   ; Q12, 0.0001 to 1
-gkQ13     init      1                   ; Q13, 0.0001 to 1
-gkQ14     init      1                   ; Q14, 0.0001 to 1
-gkQ15     init      1                   ; Q15, 0.0001 to 1
-gkQ16     init      1                   ; Q16, 0.0001 to 1
-gkQ17     init      1                   ; Q17, 0.0001 to 1
-gkQ18     init      1                   ; Q18, 0.0001 to 1
-gkQ19     init      1                   ; Q19, 0.0001 to 1
-gkQ20     init      1                   ; Q20, 0.0001 to 1
-gkQ21     init      1                   ; Q21, 0.0001 to 1
-gkQ22     init      1                   ; Q22, 0.0001 to 1
-gkQ23     init      1                   ; Q23, 0.0001 to 1
-gkQ24     init      1                   ; Q24, 0.0001 to 1
+gkQ1      init      1                   ; Qs, 0.0001 to 1
+gkQ2      init      1                   ; Q of each mode: 2, 0.0001 to 1
+gkQ3      init      1                   ; Q of each mode: 3, 0.0001 to 1
+gkQ4      init      1                   ; Q of each mode: 4, 0.0001 to 1
+gkQ5      init      1                   ; Q of each mode: 5, 0.0001 to 1
+gkQ6      init      1                   ; Q of each mode: 6, 0.0001 to 1
+gkQ7      init      1                   ; Q of each mode: 7, 0.0001 to 1
+gkQ8      init      1                   ; Q of each mode: 8, 0.0001 to 1
+gkQ9      init      1                   ; Q of each mode: 9, 0.0001 to 1
+gkQ10     init      1                   ; Q of each mode: 10, 0.0001 to 1
+gkQ11     init      1                   ; Q of each mode: 11, 0.0001 to 1
+gkQ12     init      1                   ; Q of each mode: 12, 0.0001 to 1
+gkQ13     init      1                   ; Q of each mode: 13, 0.0001 to 1
+gkQ14     init      1                   ; Q of each mode: 14, 0.0001 to 1
+gkQ15     init      1                   ; Q of each mode: 15, 0.0001 to 1
+gkQ16     init      1                   ; Q of each mode: 16, 0.0001 to 1
+gkQ17     init      1                   ; Q of each mode: 17, 0.0001 to 1
+gkQ18     init      1                   ; Q of each mode: 18, 0.0001 to 1
+gkQ19     init      1                   ; Q of each mode: 19, 0.0001 to 1
+gkQ20     init      1                   ; Q of each mode: 20, 0.0001 to 1
+gkQ21     init      1                   ; Q of each mode: 21, 0.0001 to 1
+gkQ22     init      1                   ; Q of each mode: 22, 0.0001 to 1
+gkQ23     init      1                   ; Q of each mode: 23, 0.0001 to 1
+gkQ24     init      1                   ; Q of each mode: 24, 0.0001 to 1
 
 ; Amp sliders
-gkAmp1    init      1                   ; Amp01, 0.0001 to 1
-gkAmp2    init      1                   ; Amp02, 0.0001 to 1
-gkAmp3    init      1                   ; Amp03, 0.0001 to 1
-gkAmp4    init      1                   ; Amp04, 0.0001 to 1
-gkAmp5    init      1                   ; Amp05, 0.0001 to 1
-gkAmp6    init      1                   ; Amp06, 0.0001 to 1
-gkAmp7    init      1                   ; Amp07, 0.0001 to 1
-gkAmp8    init      1                   ; Amp08, 0.0001 to 1
-gkAmp9    init      1                   ; Amp09, 0.0001 to 1
-gkAmp10   init      1                   ; Amp10, 0.0001 to 1
-gkAmp11   init      1                   ; Amp11, 0.0001 to 1
-gkAmp12   init      1                   ; Amp12, 0.0001 to 1
-gkAmp13   init      1                   ; Amp13, 0.0001 to 1
-gkAmp14   init      1                   ; Amp14, 0.0001 to 1
-gkAmp15   init      1                   ; Amp15, 0.0001 to 1
-gkAmp16   init      1                   ; Amp16, 0.0001 to 1
-gkAmp17   init      1                   ; Amp17, 0.0001 to 1
-gkAmp18   init      1                   ; Amp18, 0.0001 to 1
-gkAmp19   init      1                   ; Amp19, 0.0001 to 1
-gkAmp20   init      1                   ; Amp20, 0.0001 to 1
-gkAmp21   init      1                   ; Amp21, 0.0001 to 1
-gkAmp22   init      1                   ; Amp22, 0.0001 to 1
-gkAmp23   init      1                   ; Amp23, 0.0001 to 1
-gkAmp24   init      1                   ; Amp24, 0.0001 to 1
+gkAmp1    init      1                   ; Amps, 0.0001 to 1
+gkAmp2    init      1                   ; Amplitude: 02, 0.0001 to 1
+gkAmp3    init      1                   ; Amplitude: 03, 0.0001 to 1
+gkAmp4    init      1                   ; Amplitude: 04, 0.0001 to 1
+gkAmp5    init      1                   ; Amplitude: 05, 0.0001 to 1
+gkAmp6    init      1                   ; Amplitude: 06, 0.0001 to 1
+gkAmp7    init      1                   ; Amplitude: 07, 0.0001 to 1
+gkAmp8    init      1                   ; Amplitude: 08, 0.0001 to 1
+gkAmp9    init      1                   ; Amplitude: 09, 0.0001 to 1
+gkAmp10   init      1                   ; Amplitude: 10, 0.0001 to 1
+gkAmp11   init      1                   ; Amplitude: 11, 0.0001 to 1
+gkAmp12   init      1                   ; Amplitude: 12, 0.0001 to 1
+gkAmp13   init      1                   ; Amplitude: 13, 0.0001 to 1
+gkAmp14   init      1                   ; Amplitude: 14, 0.0001 to 1
+gkAmp15   init      1                   ; Amplitude: 15, 0.0001 to 1
+gkAmp16   init      1                   ; Amplitude: 16, 0.0001 to 1
+gkAmp17   init      1                   ; Amplitude: 17, 0.0001 to 1
+gkAmp18   init      1                   ; Amplitude: 18, 0.0001 to 1
+gkAmp19   init      1                   ; Amplitude: 19, 0.0001 to 1
+gkAmp20   init      1                   ; Amplitude: 20, 0.0001 to 1
+gkAmp21   init      1                   ; Amplitude: 21, 0.0001 to 1
+gkAmp22   init      1                   ; Amplitude: 22, 0.0001 to 1
+gkAmp23   init      1                   ; Amplitude: 23, 0.0001 to 1
+gkAmp24   init      1                   ; Amplitude: 24, 0.0001 to 1
 
 ktrig1    changed   gksound             ; IF SOUND CHOICE CHANGES GENERATE A MOMENTARY '1' (BANG)
           if ktrig1=1 then

@@ -14,7 +14,7 @@ nchnls    =         2
 ; FLTK INTERFACE CODE
 ; LABEL  | WIDTH | HEIGHT | X | Y
 ; SWITCHES                          ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR
-gkOnOff   init      1                ; Play Tone
+gkOnOff   init      1                ; Play tone
 
 ; TEXT BOXES     TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 ; COUNTERS            MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE

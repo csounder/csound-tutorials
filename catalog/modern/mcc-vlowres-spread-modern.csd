@@ -25,7 +25,7 @@ gord@global:k init 10                              // Number of Ordinates, 1 to 
 gfco@global:k init 60                              // Filter Cutoff (Not in Hertz!), 0.01 to 5000
 gres@global:k init 4                               // Resonance, .01 to 500
 gsep@global:k init 50                              // Separation (in oct), 0 to 100
-gamp@global:k init 0.5                             // Output Amplitude Scaling, 0 to 1
+gamp@global:k init 0.5                             // Output amplitude scaling, 0 to 1
 // set initial values of fltk valuators
 // value | handle
 

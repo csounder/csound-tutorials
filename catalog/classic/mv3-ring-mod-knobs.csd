@@ -20,8 +20,8 @@ gk3       init      0            ; Exit
 ; flbox value for FLslider
 
 gkamp     init      .1           ; Amplitude, 0 to .6
-gkfreq1   init      10           ; freq modulation, 1 to 1000
-gkfreq2   init      440          ; freq port, 20 to 2000
+gkfreq1   init      10           ; Freq modulation, 1 to 1000
+gkfreq2   init      440          ; Freq port, 20 to 2000
 
           instr     1
 

@@ -15,53 +15,53 @@ nchnls    =         2
 ; LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SWITCHES                          ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR
-gkOnOff   init      1          ; Play Tone
-gkSclFrq  init      0          ; Rescale Frq.
+gkOnOff   init      1          ; Play tone
+gkSclFrq  init      0          ; Rescale frequency
 
 ; VALUE DISPLAY BOXES  LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS      MIN  |  MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X   | Y
 gkfrq     init      50         ; Frequency, 0.1 to 5000
-gkamp     init      0.3        ; Global Amp., 0 to 1
+gkamp     init      0.3        ; Global amplitude, 0 to 1
 ; VALUE INPUT BOXES      MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkpna     init      1          ; Part. Nr. a, 0 to 200
-gkstra    init      1          ; Strength a, 0 to 1
-gkphsa    init      0          ; Phase a, 0 to 360
-gkpnb     init      2          ; Part. Nr. b, 0 to 200
-gkstrb    init      0.5        ; Strength b, 0 to 1
-gkphsb    init      0          ; Phase b, 0 to 360
-gkpnc     init      3          ; Part. Nr. c, 0 to 200
-gkstrc    init      0.6        ; Strength c, 0 to 1
-gkphsc    init      0          ; Phase c, 0 to 360
-gkpnd     init      4          ; Part. Nr. d, 0 to 200
-gkstrd    init      0.4        ; Strength d, 0 to 1
-gkphsd    init      0          ; Phase d, 0 to 360
-gkpne     init      5          ; Part. Nr. e, 0 to 200
-gkstre    init      0.18       ; Strength e, 0 to 1
-gkphse    init      0          ; Phase e, 0 to 360
-gkpnf     init      6          ; Part. Nr. f, 0 to 200
-gkstrf    init      0.15       ; Strength f, 0 to 1
-gkphsf    init      0          ; Phase f, 0 to 360
-gkpng     init      7          ; Part. Nr. g, 0 to 200
-gkstrg    init      0.14       ; Strength g, 0 to 1
-gkphsg    init      0          ; Phase g, 0 to 360
-gkpnh     init      8          ; Part. Nr. h, 0 to 200
-gkstrh    init      0.13       ; Strength h, 0 to 1
-gkphsh    init      0          ; Phase h, 0 to 360
-gkpni     init      9          ; Part. Nr. i, 0 to 200
-gkstri    init      0.12       ; Strength i, 0 to 1
-gkphsi    init      0          ; Phase i, 0 to 360
-gkpnj     init      10         ; Part. Nr. j, 0 to 200
-gkstrj    init      0.1        ; Strength j, 0 to 1
-gkphsj    init      0          ; Phase j, 0 to 360
+gkpna     init      1          ; Partial nr: A, 0 to 200
+gkstra    init      1          ; Strength: A, 0 to 1
+gkphsa    init      0          ; Phase: A, 0 to 360
+gkpnb     init      2          ; Partial nr: B, 0 to 200
+gkstrb    init      0.5        ; Strength: B, 0 to 1
+gkphsb    init      0          ; Phase: B, 0 to 360
+gkpnc     init      3          ; Partial nr: C, 0 to 200
+gkstrc    init      0.6        ; Strength: C, 0 to 1
+gkphsc    init      0          ; Phase: C, 0 to 360
+gkpnd     init      4          ; Partial nr: D, 0 to 200
+gkstrd    init      0.4        ; Strength: D, 0 to 1
+gkphsd    init      0          ; Phase: D, 0 to 360
+gkpne     init      5          ; Partial nr: E, 0 to 200
+gkstre    init      0.18       ; Strength: E, 0 to 1
+gkphse    init      0          ; Phase: E, 0 to 360
+gkpnf     init      6          ; Partial nr: F, 0 to 200
+gkstrf    init      0.15       ; Strength: F, 0 to 1
+gkphsf    init      0          ; Phase: F, 0 to 360
+gkpng     init      7          ; Partial nr: G, 0 to 200
+gkstrg    init      0.14       ; Strength: G, 0 to 1
+gkphsg    init      0          ; Phase: G, 0 to 360
+gkpnh     init      8          ; Partial nr: H, 0 to 200
+gkstrh    init      0.13       ; Strength: H, 0 to 1
+gkphsh    init      0          ; Phase: H, 0 to 360
+gkpni     init      9          ; Partial nr: I, 0 to 200
+gkstri    init      0.12       ; Strength: I, 0 to 1
+gkphsi    init      0          ; Phase: I, 0 to 360
+gkpnj     init      10         ; Partial nr: J, 0 to 200
+gkstrj    init      0.1        ; Strength: J, 0 to 1
+gkphsj    init      0          ; Phase: J, 0 to 360
 
 ; BORDERS    TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; TEXT BOXES      TYPE | FONT | SIZE | WIDTH | HEIGHT | X |  Y
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gknh      init      60         ; N.Harms., 1 to 80
-gklh      init      1          ; Lowest Harm., 1 to 80
+gknh      init      60         ; Number of harmonics, 1 to 80
+gklh      init      1          ; Lowest harmonic, 1 to 80
 ; VALUE DISPLAY BOXES  LABEL  | WIDTH | HEIGHT | X  | Y
 
 ; SLIDERS      MIN  |  MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X   | Y

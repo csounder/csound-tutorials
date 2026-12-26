@@ -39,7 +39,7 @@ instr 1
   rnddur:k = random:k(0.1, 2)                             // genera valori casuali per le durate
   trig1:k = metro(rndtime)                                // intervallo di tempo tra un evento e il successivo
   dur:k = rnddur                                          // durata di ogni evento
-  when:k = 0                                              // attacco (p2)
+  when:k = 0                                              // Attacco (p2)
 
   // variante di schedkwhen che permette di indicare il nome dello strumento
   schedkwhennamed trig1, 0, 100, "synth", when, dur

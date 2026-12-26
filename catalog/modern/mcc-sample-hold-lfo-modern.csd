@@ -22,12 +22,12 @@ gEnvOnOff@global:k init 1                  // Envelope On/Off
 // value display boxes label  | width | height | x |  y
 
 // sliders                    min | max | exp | type |   disp   | width | height | x  | y
-ggain@global:k init 0.7                    // Output Gain, 0 to 1
+ggain@global:k init 0.7                    // Output gain, 0 to 1
 gSHrate@global:k init 5                    // Sample and Hold Trigger Rate, 0.1 to 50
-gLFOrate@global:k init 0.5                 // LFO Rate, 0.01 to 10
-gLFOrange@global:k init 2                  // LFO Range, 0.01 to 4
-gLFOoffset@global:k init 7                 // LFO Offset, 5 to 11
-gEnvDur@global:k init 0.8                  // Envelope Duration, 0.05 to 3
+gLFOrate@global:k init 0.5                 // LFO rate, 0.01 to 10
+gLFOrange@global:k init 2                  // LFO range, 0.01 to 4
+gLFOoffset@global:k init 7                 // LFO offset, 5 to 11
+gEnvDur@global:k init 0.8                  // Envelope duration, 0.05 to 3
 
 // flbutbank  type | numx | numy | width | height | x | y | iopcode | p1 | p2 | p3
 gSourceType@global:k init 2
@@ -53,7 +53,7 @@ instr 1                                    // sample and hold note sequencer
   if gSourceType=0 then
   LFOtype:k = 0                            // sine wave
   elseif gSourceType=1 then
-  LFOtype = 1                              // triangle
+  LFOtype = 1                              // Triangle
   elseif gSourceType=2 then
   LFOtype = 5                              // sawtooth down (unipolar)
   elseif gSourceType=3 then

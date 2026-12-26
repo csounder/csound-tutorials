@@ -29,12 +29,12 @@ gkdbthresh init      -10                ; Threshold of Detection (db), -90 to 20
 gkstrt    init      7                   ; Starting Pitch of Tracker (oct), 4 to 14
 gkq       init      10                  ; Q of Filters, 0 to 50
 gkrolloff init      .75                 ; Rolloff, .001 to .99
-gk_       init      4                   ; Oct Output, 4 to 12
+gk_       init      4                   ; Octave output, 4 to 12
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkfrqs    init      120                 ; Octave Divisions, 1 to 120
+gkfrqs    init      120                 ; Octave divisions, 1 to 120
 gkconf    init      10                  ; Conformations, 1 to 100
-gkocts    init      6                   ; Octave Decimations, 1 to 100
-gknptls   init      5                   ; No. of Harmonics, 1 to 50
+gkocts    init      6                   ; Octave decimations, 1 to 100
+gknptls   init      5                   ; No of harmonics, 1 to 50
 ; SET INITIAL VALUES FOR SLIDERS  VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL                 WIDTH | HEIGHT | X | Y

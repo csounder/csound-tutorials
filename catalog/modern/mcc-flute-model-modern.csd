@@ -23,15 +23,15 @@ gMonoStereo@global:k init 1   // Mono / Stereo
 // value display boxes label  | width | height | x |  y
 
 // sliders                      min |   max  | exp | type |  disp    | width | height | x  | y
-gamp@global:k init 0.2        // Amplitude, 0 to 1
+gamp@global:k init 0.2        // Amplitude: Amplitude, 0 to 1
 gfreq@global:k init 750       // Frequency, 20 to 20000
-gjet@global:k init 0.34       // Air Jet, 0 to 10
-gatt@global:k init 0.1        // Attack Time (i-rate in seconds), 0 to 1
-gdek@global:k init 0.1        // Decay Time (i-rate in seconds), 0 to 1
-gngain@global:k init 0.1      // Amplitude of Breath Noise, 0 to 1
-gvibf@global:k init 5         // Vibrato Frequency, -30 to 30
-gvibamp@global:k init 0.1     // Vibrato Amplitude, 0 to 3
-gminfreq@global:k init 20     // Minimum Frequency (i-rate), 20 to 20000
+gjet@global:k init 0.34       // Air jet, 0 to 10
+gatt@global:k init 0.1        // Attack time, 0 to 1
+gdek@global:k init 0.1        // Decay time, 0 to 1
+gngain@global:k init 0.1      // Amplitude: Amplitude of Breath Noise, 0 to 1
+gvibf@global:k init 5         // Vibrato: Frequency, -30 to 30
+gvibamp@global:k init 0.1     // Vibrato: Amplitude, 0 to 3
+gminfreq@global:k init 20     // Minimum frequency, 20 to 20000
 gjetrf@global:k init 0.08     // Amount of Reflection of Breath Jet (i-rate), 0 to 1
 gendrf@global:k init 1        // Breath Jet Reflection Coefficient (i-rate), 0 to 1
 
@@ -46,25 +46,25 @@ gNseEnv@global:k init 0       // On / Off
 // value display boxes label  | width | height | x |  y
 
 // knobs       min    |   max | exp|  type |  disp    | width | x |  y
-gJlev1@global:k init 1        // Lev.1, 0.005 to 10
-gJtim1@global:k init 0.1      // Time.1, 0.001 to 5
-gJlev2@global:k init 10       // Lev.2, 0.005 to 10
-gJtim2@global:k init 0.1      // Time.2, 0.001 to 5
-gJSusLev@global:k init 1      // Sus.Lev., 0.005 to 10
-gJRelTim@global:k init 0.1    // Rel.Time, 0.001 to 5
-gJRelLev@global:k init 1      // Rel.Lev, 0.005 to 10
-gNAttLev@global:k init 1      // Att.Lev, -1 to 1
-gNAttTim@global:k init 0.15   // Att.Time, 0.001 to 5
-gNSusLev@global:k init 0      // Sus.Lev., -1 to 1
-gNRelTim@global:k init 0.05   // Rel.Time, 0.001 to 5
-gNRelLev@global:k init 0.5    // Rel.Lev, -1 to 1
-gHPF@global:k init 100        // HPF, 20 to 20000
-gLPF@global:k init 4000       // LPF, 20 to 20000
-gAAttTim@global:k init 0.1    // Att.Time, 0.001 to 5
-gASusLev@global:k init 0.141  // Sus.Lev., 0 to 1
-gARelTim@global:k init 0.1    // Rel.Time, 0.001 to 5
-gRvbSend@global:k init 0.2    // Send, 0 to 1
-gRvbSize@global:k init 0.8    // Size, 0.5 to 0.99
+gJlev1@global:k init 1        // Jet envelope: Level 1, 0.005 to 10
+gJtim1@global:k init 0.1      // Jet envelope: Time 1, 0.001 to 5
+gJlev2@global:k init 10       // Jet envelope: Level 2, 0.005 to 10
+gJtim2@global:k init 0.1      // Jet envelope: Time 2, 0.001 to 5
+gJSusLev@global:k init 1      // Jet envelope: Sustain level, 0.005 to 10
+gJRelTim@global:k init 0.1    // Jet envelope: Release time, 0.001 to 5
+gJRelLev@global:k init 1      // Jet envelope: Release level, 0.005 to 10
+gNAttLev@global:k init 1      // Noise envelope: Attack level, -1 to 1
+gNAttTim@global:k init 0.15   // Noise envelope: Attack time, 0.001 to 5
+gNSusLev@global:k init 0      // Noise envelope: Sustain level, -1 to 1
+gNRelTim@global:k init 0.05   // Noise envelope: Release time, 0.001 to 5
+gNRelLev@global:k init 0.5    // Noise envelope: Release level, -1 to 1
+gHPF@global:k init 100        // Filter: Highpass, 20 to 20000
+gLPF@global:k init 4000       // Filter: Lowpass, 20 to 20000
+gAAttTim@global:k init 0.1    // Amplitude envelope: Attack time, 0.001 to 5
+gASusLev@global:k init 0.141  // Amplitude envelope: Sustain level, 0 to 1
+gARelTim@global:k init 0.1    // Amplitude envelope: Release time, 0.001 to 5
+gRvbSend@global:k init 0.2    // Reverb: Send, 0 to 1
+gRvbSize@global:k init 0.8    // Reverb: Size, 0.5 to 0.99
 
 // set initial values for valuators
 

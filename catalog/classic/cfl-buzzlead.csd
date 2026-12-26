@@ -14,28 +14,28 @@ nchnls    =         2
 ; ; Buzz Lead
 ; ; by Colman O'Reilly
 ; ; www.csoundforlive.com
-gkatt     init      0.001     ; Attack, 0.001 to 1
-gkdec     init      1         ; Decay, 0 to 1
-gksus     init      1         ; Sustain, 0 to 1
-gkrel     init      0.05      ; Release, 0 to 3
-gkatt1    init      0         ; att1
-gkdec1    init      0         ; dec1
-gksus1    init      0         ; sus1
-gkrel1    init      0         ; rel1
-gkfqstart init      20000     ; Filt Start, 20 to 20000
-gkfqtime  init      1         ; Filt Dur, 0.01 to 5
-gkfqend   init      20000     ; Filt End, 20 to 20000
-gklfotype init      0         ; LFO Shape, 0 to 5
-gkcut     init      0         ; kcut
-gkharm    init      30        ; Num Of Harmonics, 1 to 50
+gkatt     init      0.001     ; Envelope: Attack, 0.001 to 1
+gkdec     init      1         ; Envelope: Decay, 0 to 1
+gksus     init      1         ; Envelope: Sustain, 0 to 1
+gkrel     init      0.05      ; Envelope: Release, 0 to 3
+gkatt1    init      0         ; Envelope: Attack 2
+gkdec1    init      0         ; Envelope: Decay 2
+gksus1    init      0         ; Envelope: Sustain 2
+gkrel1    init      0         ; Envelope: Release 2
+gkfqstart init      20000     ; Filter: Start, 20 to 20000
+gkfqtime  init      1         ; Filter: Duration, 0.01 to 5
+gkfqend   init      20000     ; Filter: End, 20 to 20000
+gklfotype init      0         ; LFO: Shape, 0 to 5
+gkcut     init      0         ; Kcut
+gkharm    init      30        ; Number of harmonics, 1 to 50
 gkspread  init      0.5       ; Spread, 0 to 1
 gkdetune  init      0         ; Detune, -0.5 to 0.5
-gklfoamp  init      0.5       ; Lfo Amp, 0 to 50
-gklforate init      0.5       ; Lfo Rate, 0 to 50
+gklfoamp  init      0.5       ; LFO: Amplitude, 0 to 50
+gklforate init      0.5       ; LFO: Rate, 0 to 50
 gkq       init      0.05      ; Q, 0 to 0.99
 gkcenttmp init      0         ; Cents, -100 to 100
 gksemi    init      0         ; Semitones, -12 to 12
-gkvoices  init      0         ; voices
+gkvoices  init      0         ; Voices
 gkporttime init      0.01     ; Glide, 0 to 0.5
 
           maxalloc  3, 1

@@ -56,9 +56,9 @@ a1        rand      .5                                 ; rumore bianco
           endin
 
           instr     9
-ktrigger  =         1                                  ; zero bypassa,1 attiva
+ktrigger  =         1                                  ; Zero bypassa,1 attiva
 kinsnum   =         rnd(7)                             ; suona lo strumento numero....
-kwhen     =         0                                  ; p2,inizio dell'evento
+kwhen     =         0                                  ; P2,inizio dell'evento
 kdur      =         .1                                 ; per la durata di .3
           schedwhen ktrigger, kinsnum+1, kwhen, kdur
           endin

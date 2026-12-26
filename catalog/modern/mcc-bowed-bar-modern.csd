@@ -20,20 +20,20 @@ gFLTK_MIDI@global:k init 0
 // text boxes     type | font | size | width | height | x | y
 
 // buttons       on | off | type | width | height | x | y | opcode | ins | starttim | idur
-gAmpLim@global:k init 1     // Amplitude Limit
+gAmpLim@global:k init 1     // Amplitude limit
 
 // value display boxes label  | width | height | x |  y
 
 // sliders                      min |   max  | exp | type |  disp    | width | height | x  | y
 gamp@global:k init 0.3      // Amplitude, 0 to 1
 gfreq@global:k init 400     // Frequency, 20 to 20000
-gpos@global:k init 0.7      // Bow Position On Bar, 0 to 1
-gbowpres@global:k init 3    // Bow Pressure, .1 to 5
-ggain@global:k init 0.95    // Gain Of Filter, 0 to 1
-gconst@global:k init 0.2    // Integration Constant, -1 to 1
+gpos@global:k init 0.7      // Bow position on bar, 0 to 1
+gbowpres@global:k init 3    // Bow pressure, .1 to 5
+ggain@global:k init 0.95    // Gain of filter, 0 to 1
+gconst@global:k init 0.2    // Integration constant, -1 to 1
 gbowpos@global:k init 0     // Bow Position Affecting Velocity Trajectory, -1 to 1
-glow@global:k init 20       // Lowest Frequency Required, 20 to 2000
-gOutGain@global:k init 0.4  // Output Gain, 0 to 1
+glow@global:k init 20       // Lowest frequency required, 20 to 2000
+gOutGain@global:k init 0.4  // Output gain, 0 to 1
 // counters       min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gtvel@global:k init 0       // Bow Velocity: 0=ADSR 1=Exponential, 0 to 1
 

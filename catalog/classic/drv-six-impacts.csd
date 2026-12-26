@@ -17,7 +17,7 @@ nchnls    =         2
 ; Simple modal impact instrument using the "mode" opcode.
 
           instr     PLAYsOUND
-kGain     init      0.5  ; gain, 0 to 1
+kGain     init      0.5  ; Gain, 0 to 1
 
 iDur      init      p3
 iFreq11   init      p4

@@ -28,10 +28,10 @@ instr 1
   winsize:i = 1024
   wintype:i = 0
 
-  ratio:k init 0    // ratio, 0 to 1
-  kgain:k init 0.1  // gain, 0 to 0.1
-  learn:k init 0    // learn, 0 to 1
-  bypass:k init 0   // bypass
+  ratio:k init 0    // Ratio, 0 to 1
+  kgain:k init 0.1  // Gain, 0 to 0.1
+  learn:k init 0    // Learn, 0 to 1
+  bypass:k init 0   // Bypass
 
   ain:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
 

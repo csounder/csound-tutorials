@@ -16,9 +16,9 @@ nchnls    =         2
 ; VALUE DISPLAY BOXES LABEL | WIDTH | HEIGHT | X  | Y
 
 ; SLIDERS       MIN   |  MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X  | Y
-gkvibdep  init      0                                          ; Vibrato Depth, 0 to 0.4
+gkvibdep  init      0                                          ; Vibrato depth, 0 to 0.4
 gkvowel   init      0                                          ; Vowel (A-E-I-O-U), 0 to 1
-gkoct     init      0                                          ; Octave Division, 0 to 4
+gkoct     init      0                                          ; Octave division, 0 to 4
 
 ; COUNTERS     MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkvoice   init      0                                          ; Voice, 0 to 4

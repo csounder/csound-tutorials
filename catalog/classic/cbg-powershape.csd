@@ -18,12 +18,12 @@ i_        ftgen     1000, 0, 256, 10, 1
 
           instr     1
 kporttime linseg    0, 0.001, 0.05               ; portamento time ramps up from zero
-gkshape   =         1                            ; amount, 0.1 to 100
+gkshape   =         1                            ; Power, 0.1 to 100
 gkshape   portk     gkshape, kporttime
-gklevel   =         0.5                          ; level, 0 to 50
+gklevel   =         0.5                          ; Level, 0 to 50
 gklevel   portk     gklevel, kporttime
 gklevel   portk     gklevel, kporttime
-gkTestTone init      0                           ; TestTone
+gkTestTone init      0                           ; Sine test
           if gkTestTone==1 then                  ; if test tone selected...
 koct      rspline   4, 8, 0.2, 0.5
 asigL     poscil    1, cpsoct(koct), gisine      ; ...generate a tone

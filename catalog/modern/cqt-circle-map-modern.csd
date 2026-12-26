@@ -35,20 +35,20 @@ instr CircleMap
   sine:i = ftgenonce(0, 0, 65536, 10, 1)
   twopi:i = 6.283185307179586476925286766559
   phase0:a init 0
-  in_frequency:k init 16084.7         // frequency, 0 to 20000
-  in_coupling:k init 0.9556           // coupling, 0 to 4
+  in_frequency:k init 16084.7         // Frequency, 0 to 20000
+  in_coupling:k init 0.9556           // Coupling, 0 to 4
   phase_increment:k = in_frequency / sr
   phase:a = (phase0 + phase_increment - (in_coupling / twopi) * sin(twopi * phase0)) % 1.0
   phase0 = phase
   signal:a = table:a(phase, sine, 1)
   // Resonant filter.
-  in_filter_frequency:k init 6904.76  // filter_frequency, 0 to 12000
-  in_filter_q:k init 0.846561         // filter_q, 0 to 1
+  in_filter_frequency:k init 6904.76  // Filter frequency, 0 to 12000
+  in_filter_q:k init 0.846561         // Filter q, 0 to 1
   signal = moogladder(signal, in_filter_frequency, in_filter_q, 1.00)
   // Reverberation.
-  in_reverb_feedback:k init 0.814815  // reverb_feedback, 0 to 1
+  in_reverb_feedback:k init 0.814815  // Reverb feedback, 0 to 1
   leftsignal:a, rightsignal:a reverbsc signal, signal, in_reverb_feedback, 14000
-  in_reverb_wet:k init 0.783069       // reverb_wet, 0 to 1
+  in_reverb_wet:k init 0.783069       // Reverb wet, 0 to 1
   reverb_dry:k = (1.0 - in_reverb_wet)
   leftwet:a = in_reverb_wet * leftsignal
   rightwet:a = in_reverb_wet * rightsignal
@@ -56,7 +56,7 @@ instr CircleMap
   rightdry:a = reverb_dry * signal
   // Anti-clicking.
   nticlick:a = linsegr:a(0.0, 0.1, 1.0, 1000, 1.0, 0.1, 0.0)
-  in_master_level:k init 1.85185      // master_level, 0 to 4
+  in_master_level:k init 1.85185      // Master level, 0 to 4
   outleft:a = (leftwet + leftdry) * nticlick * in_master_level
   outright:a = (rightwet + rightdry) * nticlick * in_master_level
   right:k = downsamp(outleft)

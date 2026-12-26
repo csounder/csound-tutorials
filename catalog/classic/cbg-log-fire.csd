@@ -24,7 +24,7 @@ nchnls    =         2
           endin
 
           instr     CONTROLLER
-kPlayButton init      1   ; playButton
+kPlayButton init      1   ; Start fire
           if changed(kPlayButton) == 1 then
           if kPlayButton == 1 then
           event     "i", "CRACKLE", 0, -1

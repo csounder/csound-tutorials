@@ -20,11 +20,11 @@ gkOnOff   init      1                        ; On/Off
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X  | Y
-gkloopbegin init      0                      ; Loop Begin Point, 0 to 1
-gkloopend init      1                        ; Loop End Point, 0 to 1
+gkloopbegin init      0                      ; Loop begin point, 0 to 1
+gkloopend init      1                        ; Loop end point, 0 to 1
 gkspeed   init      1                        ; Speed, -2 to 2
 gkgain    init      0.7                      ; Gain, 0 to 1
-gkporttime init      0                       ; Portamento Time, 0 to 1
+gkporttime init      0                       ; Portamento time, 0 to 1
 ; COUNTERS         MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkfn      init      1                        ; Function Table 1=Drums 2=Voice, 1 to 2
 gkloopfn  init      1                        ; 1=Normal_Looping 2=Fwd_Bwd_Looping, 1 to 2

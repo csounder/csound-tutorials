@@ -22,12 +22,12 @@ gkEnvOnOff init      1                            ; Envelope On/Off
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                    MIN | MAX | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X  | Y
-gkgain    init      0.7                           ; Output Gain, 0 to 1
+gkgain    init      0.7                           ; Output gain, 0 to 1
 gkSHrate  init      5                             ; Sample and Hold Trigger Rate, 0.1 to 50
-gkLFOrate init      0.5                           ; LFO Rate, 0.01 to 10
-gkLFOrange init      2                            ; LFO Range, 0.01 to 4
-gkLFOoffset init      7                           ; LFO Offset, 5 to 11
-gkEnvDur  init      0.8                           ; Envelope Duration, 0.05 to 3
+gkLFOrate init      0.5                           ; LFO rate, 0.01 to 10
+gkLFOrange init      2                            ; LFO range, 0.01 to 4
+gkLFOoffset init      7                           ; LFO offset, 5 to 11
+gkEnvDur  init      0.8                           ; Envelope duration, 0.05 to 3
 
 ; FLBUTBANK  TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | IOPCODE | P1 | P2 | P3
 gkSourceType init      2
@@ -53,7 +53,7 @@ gisine    ftgen     0, 0, 65536, 10, 1
           if gkSourceType=0 then
 kLFOtype  =         0                             ; SINE WAVE
           elseif gkSourceType=1 then
-kLFOtype  =         1                             ; TRIANGLE
+kLFOtype  =         1                             ; Triangle
           elseif gkSourceType=2 then
 kLFOtype  =         5                             ; SAWTOOTH DOWN (UNIPOLAR)
           elseif gkSourceType=3 then

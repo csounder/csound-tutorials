@@ -48,7 +48,7 @@ opcode FreqShifter(ain:a, fshift:k, ifn:i):a  // frequency shifter
 endop
 
 instr 1                                       // play note sequence
-  gtempo@global:k init 150                    // tempo, 10 to 500
+  gtempo@global:k init 150                    // Tempo, 10 to 500
   stop:k init 0                               // stop
   gspeed@global:k init 1                      // initialise speed value (may be changed later in instrument 3)
   gdir@global:k = chnget:k("dir")
@@ -68,16 +68,16 @@ instr 2
   speed = limit:i(speed, 1, 4)
   speed = int(speed)
   gspeed init speed                           // set global krate variable for speed
-  dur:i = 1                                   // dur, 0.1 to 4
+  dur:i = 1                                   // Duration, 0.1 to 4
   gkcf@global:k = expseg:k(note + (60 * amp), dur, note, 1, note) // create filter cutoff envelope
-  filt:k init 0                               // filt, -4 to 4
+  filt:k init 0                               // Filter, -4 to 4
   gkcf = limit:k(cpsmidinn(gkcf + (12 * filt)), 20, 20000) // convert envelope from note number to CPS, shift up or down and limit to prevent out of range values
 
-  bwd:i = 0                                   // bwd, 0 to 1: off | on
-  fwdbwd:i = 1                                // fwdbwd, 0 to 1: off | on
-  fwd:i = 0                                   // fwd, 0 to 1: off | on
-  irnd:i = 0                                  // rnd, 0 to 1: off | on
-  freeze:i = 0                                // freeze, 0 to 1: off | on
+  bwd:i = 0                                   // Bwd, 0 to 1: off | on
+  fwdbwd:i = 1                                // Fwd./bwd, 0 to 1: off | on
+  fwd:i = 0                                   // Fwd, 0 to 1: off | on
+  irnd:i = 0                                  // Random, 0 to 1: off | on
+  freeze:i = 0                                // Freeze, 0 to 1: off | on
   stop:i = 0                                  // stop, 0 to 1: off | on
   if bwd == 1 then
   dir:i = 3
@@ -116,11 +116,11 @@ instr 2
 endin
 
 instr 3
-  res:k init 0.7                              // res, 0 to 0.99
-  lev:k init 0.5                              // amp, 0 to 1
-  echo:k init 0.3                             // echo, 0 to 1
-  rpts:k init 0.4                             // rpts, 0 to 1
-  fshift:k init 0                             // fshift, 0 to 32
+  res:k init 0.7                              // Resonance, 0 to 0.99
+  lev:k init 0.5                              // Level, 0 to 1
+  echo:k init 0.3                             // Echo, 0 to 1
+  rpts:k init 0.4                             // Repeats, 0 to 1
+  fshift:k init 0                             // Harmonic, 0 to 32
   porttime:k = linseg:k(0, 0.001, 1)          // portamento time ramps up quickly from zero, holds at '1'
   note:k = portk(gnote, porttime * 0.001)     // portamento smoothing to note number changes
   kcf:k = portk(gkcf, porttime * 0.001)       // portamento smoothing to filter cutoff frequency (prevents clicks resulting from discontinuities)
@@ -135,7 +135,7 @@ instr 3
   outs aL * 5.7, aR * 5.7                     // send audio to outputs (left channel slightly delayed)
 
   // delay effect
-  time:k init 3                               // time, 0 to 7
+  time:k init 3                               // Time, 0 to 7
   itimes:i = ftgen(0, 0, 8, -2, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2) // table of delay time multipliers
   mult:k = table:k(time, itimes)              // read delay time multiplier
   ktempo:k = portk(gtempo, porttime)          // long portamento smoothing to changes in tempo

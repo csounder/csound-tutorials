@@ -33,16 +33,16 @@ ESCAPE:                           // Escape point once the backslash has been fo
 endop
 
 instr 1
-  gPlayStop@global:k init 0       // PlayStop
+  gPlayStop@global:k init 0       // Play/stop
   gloop@global:k = chnget:k("loop")
-  gtranspose@global:k init 0      // transpose, -48 to 48
-  gPchBndRng@global:k init 2      // PchBnd, 0 to 24
-  glevel@global:k init 0.7        // level, 0 to 3
-  gspeed@global:k init 1          // speed, -2 to 2
-  glock@global:k init 1           // lock
-  gfreeze@global:k = 0            // freeze
+  gtranspose@global:k init 0      // Transpose, -48 to 48
+  gPchBndRng@global:k init 2      // Pitch bend, 0 to 24
+  glevel@global:k init 0.7        // Level, 0 to 3
+  gspeed@global:k init 1          // Speed, -2 to 2
+  glock@global:k init 1           // Phase lock
+  gfreeze@global:k = 0            // Freeze
   gfreeze = 1 - gfreeze
-  gFFTSize@global:k init 4        // FFTSize, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
+  gFFTSize@global:k init 4        // FFT size, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath) // if a new file is loaded generate a trigger
   if NewFileTrg == 1 then         // if a new file has been loaded...
@@ -71,8 +71,8 @@ instr 2
   turnoff
   endif
   if gReady=1 then                // i.e. if a file has been loaded
-  AttTim:i = 0                    // AttTim, 0 to 5
-  RelTim:i = 0.05                 // RelTim, 0.01 to 5
+  AttTim:i = 0                    // Attack time, 0 to 5
+  RelTim:i = 0.05                 // Release time, 0.01 to 5
   if AttTim > 0 then
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0)
   else
@@ -111,7 +111,7 @@ instr 3                           // midi triggered instrument
   if gReady=1 then                // i.e. if a file has been loaded
   cps:i = cpsmidinn(p4)           // read in midi note data as cycles per second
   amp:i = 1 * p5 / 127            // read in midi velocity (as a value within the range 0 - 1)
-  PchBnd:k = 0                    // read in pitch bend
+  PchBnd:k = 0                    // Read in pitch bend
   PchBnd *= gPchBndRng
   porttime:k = linseg:k(0, 0.001, 0.05) // portamento time function. (Rises quickly from zero to a held value.)
   PchBnd = portk(PchBnd, porttime)
@@ -120,8 +120,8 @@ instr 3                           // midi triggered instrument
   MidiRef:i = 60                  // MidiRef, 0 to 127
   FrqRatio:i = cps / cpsmidinn(MidiRef) // derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
 
-  AttTim:i = 0                    // AttTim, 0 to 5
-  RelTim:i = 0.05                 // RelTim, 0.01 to 5
+  AttTim:i = 0                    // Attack time, 0 to 5
+  RelTim:i = 0.05                 // Release time, 0.01 to 5
   if AttTim > 0 then
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0)
   else

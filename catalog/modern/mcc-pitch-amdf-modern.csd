@@ -21,17 +21,17 @@ gmeters@global:k init 1                 // Meters On/Off
 // value display boxes   label | width | height | x | y
 
 // sliders                     min   | max | exp | type |  disp   | width | height | x  | y
-gInGain@global:k init 1                 // Input Gain, 0 to 2
-gGateThresh@global:k init 0.02          // Gate Threshold, 0 to 0.3
+gInGain@global:k init 1                 // Input gain, 0 to 2
+gGateThresh@global:k init 0.02          // Gate threshold, 0 to 0.3
 gmincps@global:k init 100               // Minimum Frequency (cps), 20 to 10000
 gmaxcps@global:k init 600               // Maximum Frequency (cps), 20 to 10000
 ginitcps@global:k init 0                // Initial CPS, 0 to 10000
-grms@global:k init 0                    // rms, 0 to 1
-gcps@global:k init 20                   // cps, 20 to 10000
+grms@global:k init 0                    // Rms, 0 to 1
+gcps@global:k init 20                   // Cps, 20 to 10000
 // counters      min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gmedi@global:k init 1                   // Median CPS, 0 to 111
-gdowns@global:k init 1                  // Downsamp., 1 to 4
-gexcps@global:k init 0                  // Anal.Freq., 0 to 1000
+gdowns@global:k init 1                  // Downsamp, 1 to 4
+gexcps@global:k init 0                  // Analysis frequency, 0 to 1000
 gRMSmedi@global:k init 1                // Median RMS, 0 to 111
 
 // set initial values for sliders  value | handle

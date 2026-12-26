@@ -19,7 +19,7 @@ kt        init      0
 av        init      0
 
 ksel      init      0
-ksel_     init      0  ; select, 0 to 1
+ksel_     init      0  ; Select, 0 to 1
 ksel      =         ksel_
 ksel      scale     ksel, 9, 0
 ksel      =         int(ksel)
@@ -51,7 +51,7 @@ asrc      =         (av << 7)/32768
 aflt      butlp     asrc, 3500
 asig      dcblock   aflt
 
-kspeed_   init      0  ; speed, 0 to 1
+kspeed_   init      0  ; Speed, 0 to 1
 kspeed    =         kspeed_
 kspeed    scale     kspeed, 30000, 3000
 

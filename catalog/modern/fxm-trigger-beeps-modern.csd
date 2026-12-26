@@ -25,7 +25,7 @@ instr Analyze_and_trigger
   kPeak:k = max_k(Mic, gTrig, 1)
   Thresh:k = ampdb(Threshold)            // set this value based on input
   // look for thresh crossing and trigger beep
-  kPause:k init 0                        // sec
+  kPause:k init 0                        // Sec
   PreviousRms:k init 0
   if kRms > Thresh && PreviousRms <= Thresh && kPause <= 0 then
   event "i", "Beep", 0, 0.1

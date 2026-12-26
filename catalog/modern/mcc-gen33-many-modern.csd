@@ -39,11 +39,11 @@ gdata8@global:i = ftgen(0, 0, -24 * 3, -2, 0.753504, 100, rnd(1), 0.011446, 200,
 gTabSize@global:i = 4096                            // function table size of the GEN33 table
 
 instr 1                                             // manual instrument
-  gknh@global:k init 25                             // nh, 1 to 25
-  gamp@global:k = 0.1                               // amp, 0 to 1
-  gfrq@global:k = 10                                // frq, 0.5 to 100
+  gknh@global:k init 25                             // Number of harmonics, 1 to 25
+  gamp@global:k = 0.1                               // Amplitude, 0 to 1
+  gfrq@global:k = 10                                // Frequency, 0.5 to 100
   gManualOnOff@global:k init 0                      // ManualOnOff
-  gksource@global:k init 1                          // source, 1 to 8: Tubular Bell | Chladni Plates | Tibetan Bowl 180mm | Tibetan Bowl 152mm | Tibetan Bowl 140mm | Small Handbell | Spinel Sphere | Clarinet
+  gksource@global:k init 1                          // Source, 1 to 8: Tubular Bell | Chladni Plates | Tibetan Bowl 180mm | Tibetan Bowl 152mm | Tibetan Bowl 140mm | Small Handbell | Spinel Sphere | Clarinet
 
   porttime:k = linseg:k(0, 0.001, 0.05)
   gfrq = portk(gfrq, porttime)

@@ -25,13 +25,13 @@ gOnOff@global:k init 1     // Blow / Off (MIDI)
 // sliders                      min |   max  | exp | type |  disp    | width | height | x  | y
 gamp@global:k init 0.3     // Amplitude, 0 to 1
 gfreq@global:k init 750    // Frequency, 20 to 20000
-gstiff@global:k init 0.3   // Reed Stiffness, -.44 to -.18
-gngain@global:k init 0.1   // Noise Gain, 0 to 5
-gatt@global:k init 0.03    // Attack Time (i-rate in seconds), 0 to 1
-gdetk@global:k init 0.03   // Decay Time (i-rate in seconds), 0 to 1
-gvibf@global:k init 5      // Vibrato Frequency, 0 to 30
-gvibamp@global:k init 0.1  // Vibrato Amplitude, 0 to .3
-gminfreq@global:k init 20  // Minimum Frequency (i-rate), 20 to 20000
+gstiff@global:k init 0.3   // Reed stiffness, -.44 to -.18
+gngain@global:k init 0.1   // Noise gain, 0 to 5
+gatt@global:k init 0.03    // Attack time, 0 to 1
+gdetk@global:k init 0.03   // Decay time, 0 to 1
+gvibf@global:k init 5      // Vibrato frequency, 0 to 30
+gvibamp@global:k init 0.1  // Vibrato amplitude, 0 to .3
+gminfreq@global:k init 20  // Minimum frequency, 20 to 20000
 // set initial values for sliders |value |handle
 
 // instructions and info panel

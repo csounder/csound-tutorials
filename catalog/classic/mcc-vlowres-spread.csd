@@ -25,7 +25,7 @@ gkord     init      10                                  ; Number of Ordinates, 1
 gkfco     init      60                                  ; Filter Cutoff (Not in Hertz!), 0.01 to 5000
 gkres     init      4                                   ; Resonance, .01 to 500
 gksep     init      50                                  ; Separation (in oct), 0 to 100
-gkamp     init      0.5                                 ; Output Amplitude Scaling, 0 to 1
+gkamp     init      0.5                                 ; Output amplitude scaling, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 

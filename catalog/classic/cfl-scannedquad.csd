@@ -857,7 +857,7 @@ itraj     =         20            ; Trajectory
 itraj2    =         22            ; Trajectory2
 itraj3    =         24            ; Trajectory3
 itraj4    =         26            ; Trajectory4
-kport     init      0             ; portamento
+kport     init      0             ; Portamento
 
           scanu     icondfn, irate, 6666, 22222, isprings, 4444, 5555, kmass, kstiff, kcentr, -.05, .1, .1, .1, 0, ain, 1, 1
 
@@ -866,7 +866,7 @@ kport2    portk     ifreq, kport
 klfo      lfo       kamplfo, kcpslfo, itype
 
 ; powoftwo(kbend)
-kdetune   init      1             ; pitch
+kdetune   init      1             ; Pitch
 kbend     init      0
 kadsr     madsr     iatt, idec, isus, irel
 
@@ -880,8 +880,8 @@ aleft     =         a1+a2         ; left
 aright    =         a3+a4         ; right
 
 ; section filters
-kselfilter init      0            ; filters
-kcutoffx  init      0             ; cutoff
+kselfilter init      0            ; Filters
+kcutoffx  init      0             ; Cutoff
 kresox    init      0.1           ; reso
 
 kcutoff   tonek     kcutoffx, 10
@@ -978,8 +978,8 @@ afilt2    Tibetan_bowl aright, kcutoff*.03, kreso*100
 ; section multifx
 kfx1rt    init      0.1           ; fxrate
 kfx2dt    init      100           ; fxdepth
-kmultifx  init      0             ; multifx
-kdrywet   init      0             ; levelfx
+kmultifx  init      0             ; Multi effects
+kdrywet   init      0             ; Effects level
 
 kfxrate   tonek     kfx1rt, 10
 kfxdepth  tonek     kfx2dt, 10
@@ -1050,7 +1050,7 @@ kfilt     init      8000          ; revfilt
 
 a1        inleta    "rev_outL"    ; segnale ingresso da instr scanned
 a2        inleta    "rev_outR"
-konoff    init      1             ; onoff
+konoff    init      1             ; On
 
 al, ar    reverbsc  a1, a2, ksize, kfilt, sr, .2, 0
 
@@ -1073,7 +1073,7 @@ asigr     =         a2*0
 
           instr     99
 
-kvoices   init      1             ; voices
+kvoices   init      1             ; Voices
 kinstr    init      1
 kactive   active    kinstr
           if kactive > kvoices then

@@ -12,15 +12,15 @@ nchnls = 2
 0dbfs = 1
 
 instr 1
-  onoff:k init 1           // onoff
+  onoff:k init 1           // On
   if onoff == 0 goto SKIP  // if on/off switch is off jump to 'SKIP' label
-  amp:k init 0.5           // amp, 0 to 1
-  freq:k init 500          // freq, 0.1 to 20000
-  spread:k init 1          // spread, 0 to 1
+  amp:k init 0.5           // Amplitude, 0 to 1
+  freq:k init 500          // Frequency, 0.1 to 20000
+  spread:k init 1          // Spread, 0 to 1
   sig:a = dust2:a(amp, freq) // GENERATE 'dust2' IMPULSES
 
   // tone variation
-  ToneVar:k init 0         // ToneVar, 0 to 1
+  ToneVar:k init 0         // Tone var, 0 to 1
   if (ToneVar > 0) then
   cfoct:k = random:k(14 - (ToneVar * 10), 14)
   sig = tonex(sig, cpsoct(cfoct), 1)
@@ -32,7 +32,7 @@ instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
 
   // Lowpass Filter
-  LPF:k = 20000            // LPF, 20 to 20000
+  LPF:k = 20000            // Lowpass, 20 to 20000
   if LPF < 20000 then
   LPF = portk(LPF, porttime)
   sigL = clfilt(sigL, LPF, 0, 2)
@@ -40,7 +40,7 @@ instr 1
   endif
 
   // Highpass Filter
-  HPF:k = 20               // HPF, 20 to 20000
+  HPF:k = 20               // Highpass, 20 to 20000
   if HPF > 20 then
   HPF = limit:k(HPF, 20, LPF)
   HPF = portk(HPF, porttime)

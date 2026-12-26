@@ -27,7 +27,7 @@ instr 1                                       // gui and create a continuous mov
 
   trig:k = metro(10)
   if (trig == 1) then
-  gporttime@global:k init 0.498               // Portamento_Amount, 0 to 1
+  gporttime@global:k init 0.498               // Portamento amount, 0 to 1
   kfmod:k init 0.606                          // Pitch, 0 to 1
   gfmod@global:k = tablei:k(kfmod, gExp8, 1)
 
@@ -35,13 +35,13 @@ instr 1                                       // gui and create a continuous mov
   gspeed@global:k init 1                      // Speed
   gampscale@global:k init 0.55                // Amplitude
 
-  gptrswitch@global:k init 1                  // Pointer_Switch
-  gextractmode@global:k init 0                // Extract_Mode
-  gfreqlim@global:k init 0                    // Frequency_Limit, 0 to 20
-  ggatefn@global:k init 0                     // Gating_Function
-  gbins@global:k init 280                     // Number_Bins, 1 to 2000
-  gbinoffset@global:k init 1                  // Bin_Offset, 0 to 100
-  gbinincr@global:k init 1                    // Bin_Increment, 1 to 4
+  gptrswitch@global:k init 1                  // Pointer switch
+  gextractmode@global:k init 0                // Extract mode
+  gfreqlim@global:k init 0                    // Frequency limit, 0 to 20
+  ggatefn@global:k init 0                     // Gating function
+  gbins@global:k init 280                     // Number of bins, 1 to 2000
+  gbinoffset@global:k init 1                  // Bin offset, 0 to 100
+  gbinincr@global:k init 1                    // Bin increment, 1 to 4
   gkfn@global:k init 2                        // Waveform
 
   gSfile@global:S = "loop.pvx"                // _Browse

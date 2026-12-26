@@ -33,16 +33,16 @@ Sname     strsub    Ssrc, icnt+1, -1  ; Create a new string of just the file nam
           endop
 
           instr     1
-gkPlayStop init      0                ; PlayStop
+gkPlayStop init      0                ; Play/stop
 gkloop    chnget    "loop"
-gktranspose init      0               ; transpose, -48 to 48
-gkPchBndRng init      2               ; PchBnd, 0 to 24
-gklevel   init      0.7               ; level, 0 to 3
-gkspeed   init      1                 ; speed, -2 to 2
-gklock    init      1                 ; lock
-gkfreeze  =         0                 ; freeze
+gktranspose init      0               ; Transpose, -48 to 48
+gkPchBndRng init      2               ; Pitch bend, 0 to 24
+gklevel   init      0.7               ; Level, 0 to 3
+gkspeed   init      1                 ; Speed, -2 to 2
+gklock    init      1                 ; Phase lock
+gkfreeze  =         0                 ; Freeze
 gkfreeze  =         1-gkfreeze
-gkFFTSize init      4                 ; FFTSize, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
+gkFFTSize init      4                 ; FFT size, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath      ; if a new file is loaded generate a trigger
           if kNewFileTrg==1 then      ; if a new file has been loaded...
@@ -71,8 +71,8 @@ Sname     FileNameFromPath gSfilepath ; Call UDO to extract file name from the f
           turnoff
           endif
           if giReady = 1 then         ; i.e. if a file has been loaded
-iAttTim   =         0                 ; AttTim, 0 to 5
-iRelTim   =         0.05              ; RelTim, 0.01 to 5
+iAttTim   =         0                 ; Attack time, 0 to 5
+iRelTim   =         0.05              ; Release time, 0.01 to 5
           if iAttTim>0 then           ;
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0
           else
@@ -111,7 +111,7 @@ kscrubber phasor    (gkspeed*gkfreeze*sr)/ftlen(gitableL)
           if giReady = 1 then         ; i.e. if a file has been loaded
 icps      =         cpsmidinn(p4)     ; read in midi note data as cycles per second
 iamp      =         1*p5/127          ; read in midi velocity (as a value within the range 0 - 1)
-kPchBnd   =         0                 ; read in pitch bend
+kPchBnd   =         0                 ; Read in pitch bend
 kPchBnd   *=        gkPchBndRng
 kporttime linseg    0, 0.001, 0.05    ; portamento time function. (Rises quickly from zero to a held value.)
 kPchBnd   portk     kPchBnd, kporttime
@@ -120,8 +120,8 @@ kSus      init      0.5               ; controller 64, 0 to 1
 iMidiRef  =         60                ; MidiRef, 0 to 127
 iFrqRatio =         icps/cpsmidinn(iMidiRef) ; derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
 
-iAttTim   =         0                 ; AttTim, 0 to 5
-iRelTim   =         0.05              ; RelTim, 0.01 to 5
+iAttTim   =         0                 ; Attack time, 0 to 5
+iRelTim   =         0.05              ; Release time, 0.01 to 5
           if iAttTim>0 then           ;
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0
           else

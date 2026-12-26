@@ -13,7 +13,7 @@ nchnls    =         2
 
           instr     1
 
-ktable    init      0                    ; Tuning_Table
+ktable    init      0                    ; Tuning table
 
 icps      cpstuni   p4, 1+i(ktable)      ; PITCH VALUES ARE READ IN FROM THE MIDI KEYBOARD BUT THEY ARE TRANSFORMED ACCORDING TO THE RULES LAID DOWN IN THE TUNING TABLES
 iamp      =         0.2*p5/127           ; KEY VELOCITIES READ IN FROM MIDI KEYBOARD

@@ -42,11 +42,11 @@ aMix      =         0
 ; READ IN WIDGETS
 kporttime linseg    0, 0.001, 0.1
 kBase     =         50                         ; Base, 0.5 to 1000
-iBase     =         50                         ; Base, 0.5 to 1000
+iBase     =         50                         ; Base 2, 0.5 to 1000
 kBase     init      iBase
 kBase     portk     kBase, kporttime
 kInterval =         0.07                       ; Interval, 0.001 to 1
-iInterval =         0.07                       ; Interval, 0.001 to 1
+iInterval =         0.07                       ; Interval 2, 0.001 to 1
 kinterval init      iInterval
 kInterval portk     kInterval, kporttime
 kScatter  =         0                          ; Scatter, 0 to 1
@@ -56,14 +56,14 @@ kFeedback init      0.95                       ; Feedback, 0 to 1.5
 kLevel    init      1                          ; Level, 0 to 2
 kLayers   init      8                          ; Layers, 1 to 60
 kShape    init      0                          ; Shape, 0 to 3
-kHPF      init      20                         ; HPF, 20 to 20000
-kLPF      init      20000                      ; LPF, 20 to 20000
-kSepMode  init      1                          ; SepMode, 1 to 2: Linear | Exponential
-kPostHPF  init      20                         ; PostHPF, 20 to 20000
-kPostLPF  init      20000                      ; PostLPF, 20 to 20000
+kHPF      init      20                         ; Highpass, 20 to 20000
+kLPF      init      20000                      ; Lowpass, 20 to 20000
+kSepMode  init      1                          ; Separation mode, 1 to 2: Linear | Exponential
+kPostHPF  init      20                         ; Highpass 2, 20 to 20000
+kPostLPF  init      20000                      ; Lowpass 2, 20 to 20000
 kMix      init      1                          ; Mix, 0 to 1
-kPrePostFilter init      2                     ; PrePostFilter, 1 to 2: Pre-mix | Post-mix
-kTestNoise init      0                         ; TestNoise
+kPrePostFilter init      2                     ; Pre post filter, 1 to 2: Pre-mix | Post-mix
+kTestNoise init      0                         ; Test clicks
 
           if kTestNoise==1 then
 aL        dust2     1, 0.5*randomi:k(0.5, 2, 1, 1)

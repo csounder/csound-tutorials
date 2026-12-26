@@ -44,8 +44,8 @@ gfine2@global:k init 0                                // Piano 2: fine tune (cen
 gmix@global:k init 0.3                                // Reverb: dry to wet, 0 to 1
 
 instr 3                                               // the second pianist: stay together, move ahead by one sixteenth, stay again, until both are in unison
-  pos:k init 0                                        // in moves, 0 to 12
-  part:k init 0                                       // where we are inside one move, 0 to 1
+  pos:k init 0                                        // In moves, 0 to 12
+  part:k init 0                                       // Where we are inside one move, 0 to 1
   wait:k init 0
   if gkgo > 0.5 && pos < 12 then
   if wait < ghold then

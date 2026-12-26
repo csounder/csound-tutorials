@@ -20,21 +20,21 @@ gkOnOff   init      1                     ; On/Off
 ; NUMBER DISPLAY BOXES  WIDTH | HEIGHT | X  | Y
 
 ; SLIDERS        MIN | MAX | EXP | TYPE |   DISP      | WIDTH | HEIGHT | X   | Y
-gkOutGain init      0.2                   ; Output Gain, 0 to 0.2
+gkOutGain init      0.2                   ; Output gain, 0 to 0.2
 gkFundMin init      0.5                   ; , 0.1 to 5000
-gkFundMax init      60                    ; Fund. Rand. Range, 0.1 to 5000
+gkFundMax init      60                    ; Fundamental random range, 0.1 to 5000
 gkFundRateMin init      0.07              ; , 0.01 to 2
-gkFundRateMax init      0.2               ; Fund. Rand. Rate, 0.01 to 2
-gkFundDeReg init      0.001               ; Fund. De-regulate, 0.001 to 0.101
+gkFundRateMax init      0.2               ; Fundamental random rate, 0.01 to 2
+gkFundDeReg init      0.001               ; Fundamental de-regulate, 0.001 to 0.101
 gkFormMin init      5                     ; , 4 to 14
-gkFormMax init      12                    ; Form. Rand. Range, 4 to 14
+gkFormMax init      12                    ; Form random range, 4 to 14
 gkFormRateMin init      0.07              ; , 0.01 to 2
-gkFormRateMax init      0.2               ; Form. Rand. Rate, 0.01 to 2
-gkFormDeReg init      0.001               ; Form. De-regulate, 0 to 5
-gkRvbSnd  init      0.4                   ; Rvb. Send, 0 to 1
-gkRvbTim  init      0.85                  ; Rvb. Time, 0 to 1
-gkAmpModDep init      0.2                 ; Amp. Mod. Depth, 0 to 1
-gkPanModDep init      0.4                 ; Pan. Mod. Depth, 0 to 0.5
+gkFormRateMax init      0.2               ; Form random rate, 0.01 to 2
+gkFormDeReg init      0.001               ; Form de-regulate, 0 to 5
+gkRvbSnd  init      0.4                   ; Reverb send, 0 to 1
+gkRvbTim  init      0.85                  ; Reverb time, 0 to 1
+gkAmpModDep init      0.2                 ; Amplitude modulation depth, 0 to 1
+gkPanModDep init      0.4                 ; Pan modulation depth, 0 to 0.5
 gkamp1    init      0                     ; 1, 0 to 1
 gkamp2    init      1                     ; 2, 0 to 1
 gkamp3    init      1                     ; 3, 0 to 1
@@ -58,7 +58,7 @@ gkamp20   init      1                     ; 20, 0 to 1
 ; TEXT BOXES     TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gknum     init      1                     ; Num. Wavelets, 1 to 64
+gknum     init      1                     ; Number of wavelets, 1 to 64
 ; INITIAL VALUES OF SLIDERS
 ; OPCODE  VALUE | HANDLE
 

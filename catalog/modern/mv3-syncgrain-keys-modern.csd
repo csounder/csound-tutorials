@@ -35,7 +35,7 @@ instr 1
   fun2:i = 3                    // inviluppo grano
   olaps:i = 100                 // numero di sovrapposizioni
 
-  prate:k = 1                   // timescale
+  prate:k = 1                   // Timescale
 
   al:a = syncgrain(amp, freq1, kpitch, grsize1, prate, fun1, fun2, olaps)
   ar:a = syncgrain(amp, freq2, kpitch, grsize2, prate, fun1, fun2, olaps)

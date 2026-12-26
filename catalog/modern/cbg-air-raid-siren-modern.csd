@@ -32,26 +32,26 @@ instr 1
   endif
 
   Level:k init 0.8                           // Level, 0 to 1
-  Speed:k init 470                           // Speed, 10 to 2000
-  RiseDamp:k init 0.5                        // RiseDamp, 0.01 to 10
-  FallDamp:k init 4                          // FallDamp, 0.01 to 10
+  Speed:k init 470                           // Top speed, 10 to 2000
+  RiseDamp:k init 0.5                        // Rise, 0.01 to 10
+  FallDamp:k init 4                          // Fall, 0.01 to 10
   kClip:k init 0.3                           // Clip, 0 to 1
   Skew:k init 0.9                            // Skew, 0 to 1
-  HornFrq:k = 500                            // HornFrq, 50 to 5000
+  HornFrq:k = 500                            // Horn frequency, 50 to 5000
   PortTime:k = linseg:k(0, 0.001, 0.05)
   HornFrq = portk(HornFrq, PortTime)
-  HornRes:k init 0.3                         // HornRes, -0.9 to 0.9
-  LoCut:k init 2                             // LoCut, 1 to 8
-  HiCut:k init 3000                          // HiCut, 50 to 8000
+  HornRes:k init 0.3                         // Horn resonance, -0.9 to 0.9
+  LoCut:k init 2                             // Low cut, 1 to 8
+  HiCut:k init 3000                          // High cut, 50 to 8000
   Ratio:k = giRatios[6 - 1]
   kPan:k init 0.4                            // Pan, 0 to 1
-  Dist:k init 0.5                            // Dist, 0 to 0.99
+  Dist:k init 0.5                            // Distance, 0 to 0.99
   PTime:k = kOn > 0.5 ? RiseDamp : FallDamp  // it seems helpful to use a different portamento time if the siren is rising or falling
   Amp:k = portk(kOn, PTime)                  // apply portamento (lap) to create the amplitude of the siren
   CPS:k = limit:k(portk:k(kOn * Speed, PTime), 10, 20000) // apply portamento (lap) to create the frequency value of the siren (the maximum frequency of the siren is 470 hertz)
   Wob:k = jspline:k(0.05, 1, 20)             // a bit of analogue jitter
 
-  MinSweep:k init 24                         // MinSweep, 4 to 64
+  MinSweep:k init 24                         // Rounding, 4 to 64
 
   if changed:k(MinSweep) == 1 then
   reinit RESTART

@@ -17,13 +17,13 @@ goctfn@global:i = ftgen(0, 0, 1024, -19, 1, 0.5, 270, 0.5) // a hanning-type win
 instr 10                                                  // gui
   trig:k = metro(10)
   if (trig == 1) then
-  goctcnt@global:k init 10                                // BlendRange, 2 to 10
-  gShepFreq@global:k init 0.1                             // Rate, -1 to 1
+  goctcnt@global:k init 10                                // Blending range octaves, 2 to 10
+  gShepFreq@global:k init 0.1                             // Shepard glissando rate, -1 to 1
   gamp@global:k init 0.342                                // Amplitude, 0 to 1
   gtone@global:k init 0.0700227                           // Tone, 0 to 1
   gbrite@global:k init 0                                  // Brightness, -7 to 7
-  gbasfreq@global:k init 146.828                          // Frequency, 20 to 2000
-  gphs@global:k init 0                                    // Phase, -1 to 1
+  gbasfreq@global:k init 146.828                          // Base frequency, 20 to 2000
+  gphs@global:k init 0                                    // Initial phase, -1 to 1
   gMIDI@global:k init 0                                   // MIDI
   endif
 endin

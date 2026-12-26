@@ -20,23 +20,23 @@ giSpring3 ftgen     3, 0, 1024, 9, 121, 1, 0
           instr     1
 
 kInput    init      2                                           ; Input
-kLoCut    init      50                                          ; LoCut, 20 to 2000
-kHiCut    init      7000                                        ; HiCut, 100 to 15000
+kLoCut    init      50                                          ; Low cut, 20 to 2000
+kHiCut    init      7000                                        ; High cut, 100 to 15000
 kFeedback init      0.68                                        ; Feedback, 0 to 1
-kTime1    init      0.045                                       ; Time1, 0.001 to 1
-kTime2    init      0.053                                       ; Time2, 0.001 to 1
-kTime3    init      0.083                                       ; Time3, 0.001 to 1
-kActive1  init      1                                           ; Active1
-kActive2  init      1                                           ; Active2
-kActive3  init      0                                           ; Active3
-kDampingShape1 init      -20                                    ; DampingShape1, -40 to 40
-kDampingShape2 init      0.8                                    ; DampingShape2, -40 to 40
-kDampingCF init      0.01                                       ; DampingCF, 0 to 0.4
-kDampingHiCut =         1                                       ; DampingHiCut, 0 to 1
+kTime1    init      0.045                                       ; Set 1: Time, 0.001 to 1
+kTime2    init      0.053                                       ; Set 2: Time, 0.001 to 1
+kTime3    init      0.083                                       ; Time 3, 0.001 to 1
+kActive1  init      1                                           ; Set 1: Active
+kActive2  init      1                                           ; Set 2: Active
+kActive3  init      0                                           ; Active 3
+kDampingShape1 init      -20                                    ; Set 1: Damping shape, -40 to 40
+kDampingShape2 init      0.8                                    ; Set 2: Damping shape, -40 to 40
+kDampingCF init      0.01                                       ; Damping cutoff frequency, 0 to 0.4
+kDampingHiCut =         1                                       ; Damping high cut, 0 to 1
 kDampingHiCut =         1- kDampingHiCut
 kMix      init      0.5                                         ; Mix, 0 to 1
 kBoing    init      1.4                                         ; Boing, 0.01 to 4
-kBoingShape init      3                                         ; BoingShape, -8 to 8
+kBoingShape init      3                                         ; Boing shape, -8 to 8
 kInvert   init      0                                           ; Invert
 iFFT      =         512                                         ; FFT size affects quality. Larger values may blur transients however.
 iBufSize  =         5                                           ; max.delay time. Must be i-rate, sum both buffer delay and max spectral delay time

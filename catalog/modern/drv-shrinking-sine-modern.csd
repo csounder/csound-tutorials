@@ -65,7 +65,7 @@ instr 1
   fco = fco * 5000
   // VCO1 SECTION (IFS oscil, sine to noise)
 
-  kcount:k = 0              // counter for iterations.
+  kcount:k = 0              // Counter for iterations
   // Keep inb small to reduce processing time!
   // high inb add harmonic content (or noise, near the chaotic regime)
   inb:i = 15

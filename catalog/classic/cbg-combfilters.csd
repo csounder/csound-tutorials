@@ -14,43 +14,43 @@ nchnls    =         2
 ; Initialize the global variables.
 
           instr     1
-kFREQ     =         1      ; FREQ, 0.2 to 2
-kFreq1    =         300    ; Freq1, 50 to 4000
-kFreq2    =         410    ; Freq2, 50 to 4000
-kFreq3    =         133    ; Freq3, 50 to 4000
-kFreq4    =         101    ; Freq4, 50 to 4000
-kFreq5    =         237    ; Freq5, 50 to 4000
+kFREQ     =         1      ; Frequency, 0.2 to 2
+kFreq1    =         300    ; Set 1: Frequency, 50 to 4000
+kFreq2    =         410    ; Set 2: Frequency, 50 to 4000
+kFreq3    =         133    ; Set 3: Frequency, 50 to 4000
+kFreq4    =         101    ; Set 4: Frequency, 50 to 4000
+kFreq5    =         237    ; Set 5: Frequency, 50 to 4000
 
-kRES      init      1      ; RES, 0 to 1
-kRes1     init      0.98   ; Res1, 0 to 1
-kRes2     init      0.98   ; Res2, 0 to 1
-kRes3     init      0.98   ; Res3, 0 to 1
-kRes4     init      0.98   ; Res4, 0 to 1
-kRes5     init      0.98   ; Res5, 0 to 1
+kRES      init      1      ; Filter: Resonance, 0 to 1
+kRes1     init      0.98   ; Set 1: Resonance, 0 to 1
+kRes2     init      0.98   ; Set 2: Resonance, 0 to 1
+kRes3     init      0.98   ; Set 3: Resonance, 0 to 1
+kRes4     init      0.98   ; Set 4: Resonance, 0 to 1
+kRes5     init      0.98   ; Set 5: Resonance, 0 to 1
 
-kLP       =         1      ; LP, 0 to 1
-kLP1      =         12000  ; LP1, 0 to 18000
-kLP2      =         12000  ; LP2, 0 to 18000
-kLP3      =         12000  ; LP3, 0 to 18000
-kLP4      =         12000  ; LP4, 0 to 18000
-kLP5      =         12000  ; LP5, 0 to 18000
+kLP       =         1      ; Filter: Lowpass, 0 to 1
+kLP1      =         12000  ; Set 1: Lowpass, 0 to 18000
+kLP2      =         12000  ; Set 2: Lowpass, 0 to 18000
+kLP3      =         12000  ; Set 3: Lowpass, 0 to 18000
+kLP4      =         12000  ; Set 4: Lowpass, 0 to 18000
+kLP5      =         12000  ; Set 5: Lowpass, 0 to 18000
 
-kGAIN     =         0.5    ; GAIN, 0 to 1
-kGain1    =         1      ; Gain1, 0 to 1
-kGain2    =         1      ; Gain2, 0 to 1
-kGain3    =         1      ; Gain3, 0 to 1
-kGain4    =         1      ; Gain4, 0 to 1
-kGain5    =         1      ; Gain5, 0 to 1
+kGAIN     =         0.5    ; Gain, 0 to 1
+kGain1    =         1      ; Set 1: Gain, 0 to 1
+kGain2    =         1      ; Set 2: Gain, 0 to 1
+kGain3    =         1      ; Set 3: Gain, 0 to 1
+kGain4    =         1      ; Set 4: Gain, 0 to 1
+kGain5    =         1      ; Set 5: Gain, 0 to 1
 
-kMIX      =         1      ; MIX, 0 to 1
+kMIX      =         1      ; Mix, 0 to 1
 
-kInGain   =         0.5    ; InGain, 0 to 1
-kInLPOn   init      0      ; InLPOn
-kInLP     =         20000  ; InLP, 20 to 20000
-kInHPOn   init      0      ; InHPOn
-kInHP     =         20     ; InHP, 20 to 20000
+kInGain   =         0.5    ; In gain, 0 to 1
+kInLPOn   init      0      ; Filter: Lowpass on
+kInLP     =         20000  ; In lowpass, 20 to 20000
+kInHPOn   init      0      ; Filter: Highpass on
+kInHP     =         20     ; In highpass, 20 to 20000
 
-kQuantise init      0      ; Quantise
+kQuantise init      0      ; Quantize
           if kQuantise==1 then
 kFreq1    =         cpsmidinn(round(ftom(kFreq1)))
 kFreq2    =         cpsmidinn(round(ftom(kFreq2)))
@@ -88,8 +88,8 @@ kInGain   portk     kInGain, kPortTime
 kInLP     portk     kInLP, kPortTime
 kInHP     portk     kInHP, kPortTime
 
-kLiveInput init      1     ; LiveInput
-kTestInput init      0     ; TestInput
+kLiveInput init      1     ; Live
+kTestInput init      0     ; Test
           if kLiveInput==1 then
 aL        diskin2   "fox.wav", 1, 0, 1 ; the live input
 aR        =         aL

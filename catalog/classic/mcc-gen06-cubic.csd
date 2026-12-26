@@ -20,8 +20,8 @@ gkOnOff   init      1                 ; Oscillator On/Off
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN |  MAX | EXP | TYPE |  DISP    | WIDTH | HEIGHT | X   | Y
-gkfrq     init      440               ; Oscillator Frequency, 1 to 5000
-gkamp     init      0.3               ; Global Amp., 0 to 1
+gkfrq     init      440               ; Oscillator frequency, 1 to 5000
+gkamp     init      0.3               ; Global amplitude, 0 to 1
 gkval1    init      0                 ; Value 1, -1 to 1
 gkdur1    init      1024              ; Duration 1, 0 to 4096
 gkPOI1    init      0.5               ; Point of Inflexion 1, -1 to 1

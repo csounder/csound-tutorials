@@ -30,11 +30,11 @@ gmode@global:k init 0
 
 // sliders                     min      |  max | exp | type |      disp    | width | height | x | y
 gdlt@global:k init 0.0001                // Delay Time (sec), ksmps/sr to 1
-gmix@global:k init 0.5                   // Dry/Wet Mix, 0 to 1
-gfeedamt@global:k init 0.9               // Feedback Amount, -.99 to .99
-gamp@global:k init 0.2                   // Output Amplitude Rescaling, 0 to 1
+gmix@global:k init 0.5                   // Dry/wet mix, 0 to 1
+gfeedamt@global:k init 0.9               // Feedback amount, -.99 to .99
+gamp@global:k init 0.2                   // Output amplitude rescaling, 0 to 1
 gFlaDepth@global:k init 0.005            // Flanger Modulation Depth (sec), 0 to .2
-gFlaRate@global:k init 0.05              // Flanger Modulation Rate (hz.), .001 to 7
+gFlaRate@global:k init 0.05              // Flanger modulation rate hz., .001 to 7
 gingain@global:k init 0                  // Live Input Gain, 0 to 1
 // set_initial_values  value | handle
 

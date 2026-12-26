@@ -16,11 +16,11 @@ seed 0
 instr Wooing
   // chnget channels
   WooingVolume:k = 1       // Wooing, 0 to 1
-  CenterFrequency:k = 700  // WooingFrequency, 200 to 1500
-  WooingRangeMultiplier:k = 1 // WooingRange, 1 to 5
-  RateIntensity:k = 1      // WooingRate, 0.5 to 3
-  Bandwidth:k = 25         // WooingBandwidth, 1 to 100
-  Resonance:k = 0          // WooingResonance, 0 to 1
+  CenterFrequency:k = 700  // Wooing: Frequency, 200 to 1500
+  WooingRangeMultiplier:k = 1 // Wooing: Range, 1 to 5
+  RateIntensity:k = 1      // Wooing: Rate, 0.5 to 3
+  Bandwidth:k = 25         // Wooing: Bandwidth, 1 to 100
+  Resonance:k = 0          // Wooing: Resonance, 0 to 1
 
   // portk
   WooingVolume = portk(WooingVolume, 0.02)
@@ -46,12 +46,12 @@ endin
 
 instr Background
   // chnget channels
-  BackgroundVolume:k = 1   // BackgroundVolume, 0 to 1
-  Bandwidth:k = 100        // BackgroundBandwidth, 100 to 250
-  CenterFrequency:k = 400  // BackgroundFrequency, 250 to 800
-  JitterRangeMultiplier:k = 0.05 // BackgroundRange, 1 to 3
-  RateMultiplier:k = 1     // BackgroundRate, 0.5 to 3
-  Resonance:k = 0          // BackgroundResonance, 0 to 1
+  BackgroundVolume:k = 1   // Background: Volume, 0 to 1
+  Bandwidth:k = 100        // Background: Bandwidth, 100 to 250
+  CenterFrequency:k = 400  // Background: Frequency, 250 to 800
+  JitterRangeMultiplier:k = 0.05 // Background: Range, 1 to 3
+  RateMultiplier:k = 1     // Background: Rate, 0.5 to 3
+  Resonance:k = 0          // Background: Resonance, 0 to 1
 
   // portk
   BackgroundVolume = portk(BackgroundVolume, 0.02)
@@ -77,12 +77,12 @@ endin
 
 instr Gusts
   // chnget channels
-  GustsVolume:k = 1        // GustsVolume, 0 to 1
-  Frequency:k = 400        // GustsFrequency, 300 to 700
-  Range:k = 1.5            // GustsRange, 1 to 4
-  Rate:k = 1               // GustsRate, 0.5 to 3
-  Bandwidth:k = 100        // GustsBandwidth, 150 to 350
-  Resonance:k = 0          // GustsResonance, 0 to 1
+  GustsVolume:k = 1        // Gusts: Volume, 0 to 1
+  Frequency:k = 400        // Gusts: Frequency, 300 to 700
+  Range:k = 1.5            // Gusts: Range, 1 to 4
+  Rate:k = 1               // Gusts: Rate, 0.5 to 3
+  Bandwidth:k = 100        // Gusts: Bandwidth, 150 to 350
+  Resonance:k = 0          // Gusts: Resonance, 0 to 1
 
   // portk smoothing
   GustsVolume = portk(GustsVolume, 0.02)
@@ -110,9 +110,9 @@ endin
 
 instr Rumble
   // chnget channels
-  RumbleVolume:k = 0       // RumbleVolume, 0 to 1
-  RumbleDistortion:k = 0   // RumbleDistortion, 0 to 1
-  RumbleCutoff:k = 200     // RumbleCutoff, 60 to 200
+  RumbleVolume:k = 0       // Rumble volume, 0 to 1
+  RumbleDistortion:k = 0   // Distortion, 0 to 1
+  RumbleCutoff:k = 200     // Rumble cutoff, 60 to 200
 
   // portk smoothing
   RumbleVolume = portk(RumbleVolume, 0.02)
@@ -129,8 +129,8 @@ endin
 
 instr Mixer
   // chnget channels
-  GlobalVolume:k = 1       // GlobalVolume, 0 to 1
-  GlobalCutoff:k = 10000   // GlobalCutoff, 0 to 10000
+  GlobalVolume:k = 1       // Global volume, 0 to 1
+  GlobalCutoff:k = 10000   // Global cutoff, 0 to 10000
   GlobalMix:a = chnget:a("GlobalMix")
 
   // portk smoothing
@@ -148,8 +148,8 @@ endin
 
 instr Reverb
   // chnget channels
-  ReverbMix:k = 0.2        // ReverbMix, 0 to 1
-  ReverbSize:k = 0.7       // ReverbSize, 0 to 1
+  ReverbMix:k = 0.2        // Mix, 0 to 1
+  ReverbSize:k = 0.7       // Size, 0 to 1
   MixerOut:a = chnget:a("MixerOut")
 
   // portk smoothing
@@ -169,10 +169,10 @@ endin
 
 instr Master
   // chnget channels
-  AttackTime:i = 2         // GlobalAttack, 0.1 to 10
-  DecayTime:i = 1          // GlobalDecay, 0.1 to 10
-  SustainLevel:i = 1       // GlobalSustain, 0 to 1
-  ReleaseTime:i = 2        // GlobalRelease, 0.1 to 10
+  AttackTime:i = 2         // Envelope: Attack, 0.1 to 10
+  DecayTime:i = 1          // Envelope: Decay, 0.1 to 10
+  SustainLevel:i = 1       // Envelope: Sustain, 0 to 1
+  ReleaseTime:i = 2        // Envelope: Release, 0.1 to 10
 
   OutL:a = chnget:a("OutL")
   OutR:a = chnget:a("OutR")

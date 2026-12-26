@@ -25,7 +25,7 @@ gkTrig    metro     10
 kPeak     max_k     aMic, gkTrig, 1
 kThresh   =         ampdb(iThreshold)   ; set this value based on input
 ; look for thresh crossing and trigger beep
-kPause    init      0                   ; sec
+kPause    init      0                   ; Sec
 kPreviousRms init      0
           if kRms > kThresh && kPreviousRms <= kThresh && kPause <= 0 then
           event     "i", "Beep", 0, .1

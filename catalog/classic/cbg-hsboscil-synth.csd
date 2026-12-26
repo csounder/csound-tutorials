@@ -34,53 +34,53 @@ aFS       =         (amod1 - amod2)
           endop
 
           instr     1                           ; read in widgets
-gkamplfo  init      2                           ; amplfo, 1 to 4: sine | splines | S+H | square
-gkbritelfo init      2                          ; britelfo, 1 to 4: sine | splines | S+H | square
-gkChoMix  init      1                           ; ChoMix, 0 to 1
-gkChoDep  init      0.01                        ; ChoDep, 0 to 0.1
-gkChoRte  init      4                           ; ChoRte, 0 to 20
-gkRvbMix  init      0.3                         ; RvbMix, 0 to 1
-gkRvbSize init      0.82                        ; RvbSize, 0 to 1
-gkFShift  init      -1000                       ; FShift, -1000 to 1000
-gkNRte    init      1000                        ; NRte, 16 to 10000
-gkNDep    init      0.05                        ; NDep, 0 to 1
-gkpitchlfo init      1                          ; pitchlfo, 1 to 4: sine | splines | S+H | square
-gkPDel    init      0                           ; PDel, 0 to 2
-gkPRis    init      0.1                         ; PRis, 0 to 2
-gkPRte    init      0                           ; PRte, 0 to 16
-gkPDep    init      0                           ; PDep, 0 to 1
+gkamplfo  init      2                           ; Amplitude: Modulation shape, 1 to 4: sine | splines | S+H | square
+gkbritelfo init      2                          ; Brightness: Modulation shape, 1 to 4: sine | splines | S+H | square
+gkChoMix  init      1                           ; Chorus: Mix, 0 to 1
+gkChoDep  init      0.01                        ; Chorus: Depth, 0 to 0.1
+gkChoRte  init      4                           ; Chorus: Rate, 0 to 20
+gkRvbMix  init      0.3                         ; Reverb: Mix, 0 to 1
+gkRvbSize init      0.82                        ; Reverb: Size, 0 to 1
+gkFShift  init      -1000                       ; Frequency shift, -1000 to 1000
+gkNRte    init      1000                        ; Noise: Rate, 16 to 10000
+gkNDep    init      0.05                        ; Noise: Depth, 0 to 1
+gkpitchlfo init      1                          ; Pitch modulation: Modulation shape, 1 to 4: sine | splines | S+H | square
+gkPDel    init      0                           ; Pitch modulation: Delay, 0 to 2
+gkPRis    init      0.1                         ; Pitch modulation: Rise, 0 to 2
+gkPRte    init      0                           ; Pitch modulation: Rate, 0 to 16
+gkPDep    init      0                           ; Pitch modulation: Depth, 0 to 1
           endin
 
           instr     2                           ; hsboscil instrument. MIDI notes are directed here.
 kporttime linseg    0, 0.001, 0.01              ; PORTAMENTO TIME VALUE RISES QUICKLY FROM ZERO TO A HELD VALUE
-kamp      init      0.3                         ; amp, 0 to 1
-iAAtt     =         0.3                         ; AAtt, 0 to 8
-iADec     =         0.01                        ; ADec, 0 to 8
-iASus     =         0.5                         ; ASus, 0 to 1
-iARel     =         0.3                         ; ARel, 0.01 to 8
+kamp      init      0.3                         ; Amplitude: Amplitude, 0 to 1
+iAAtt     =         0.3                         ; Amplitude: Attack, 0 to 8
+iADec     =         0.01                        ; Amplitude: Decay, 0 to 8
+iASus     =         0.5                         ; Amplitude: Sustain, 0 to 1
+iARel     =         0.3                         ; Amplitude: Release, 0.01 to 8
 aenv      linsegr   0.001, iAAtt+0.001, 1, iADec+0.001, iASus, iARel+0.001, 0.001 ; AMPLITUDE ENVELOPE
-iADel     =         0                           ; ADel, 0 to 2
-iARis     =         0.1                         ; ARis, 0 to 2
-kADep     init      1                           ; ADep, 0 to 1
-kARte     init      4                           ; ARte, 0 to 16
-kbrite    =         -2                          ; brite, -6 to 6
+iADel     =         0                           ; Amplitude: Delay, 0 to 2
+iARis     =         0.1                         ; Amplitude: Rise, 0 to 2
+kADep     init      1                           ; Amplitude: Depth, 0 to 1
+kARte     init      4                           ; Amplitude: Rate, 0 to 16
+kbrite    =         -2                          ; Brightness: Brightness, -6 to 6
 kbrite    portk     kbrite, kporttime
-koctcnt   init      3                           ; octcnt, 2 to 20
-iBVelDep  =         3                           ; BVelDep, 0 to 6
+koctcnt   init      3                           ; Brightness: Octave cents, 2 to 20
+iBVelDep  =         3                           ; Brightness: Velocity, 0 to 6
 
-iBAtt     =         0.1                         ; BAtt, 0 to 8
-iBAttLev  =         1                           ; BAttLev, -6 to 6
-iBDec     =         0.1                         ; BDec, 0 to 8
-iBSus     =         0                           ; BSus, -6 to 6
-iBRel     =         0.01                        ; BRel, 0 to 8
-iBRelLev  =         0                           ; BRelLev, -4 to 4
+iBAtt     =         0.1                         ; Brightness: Attack, 0 to 8
+iBAttLev  =         1                           ; Brightness: Attack level, -6 to 6
+iBDec     =         0.1                         ; Brightness: Decay, 0 to 8
+iBSus     =         0                           ; Brightness: Sustain, -6 to 6
+iBRel     =         0.01                        ; Brightness: Release, 0 to 8
+iBRelLev  =         0                           ; Brightness: Release level, -4 to 4
 kBEnv     linsegr   0, iBAtt+0.001, iBAttLev, iBDec+0.001, iBSus, iBRel+0.001, iBRelLev ; 'BRIGHTNESS' ENVELOPE
-iBDel     =         0.5                         ; BDel, 0 to 2
-iBRis     =         1.5                         ; BRis, 0 to 4
-kBDep     init      2                           ; BDep, 0 to 6
-kBRte     init      4                           ; BRte, 0 to 30
+iBDel     =         0.5                         ; Brightness: Delay, 0 to 2
+iBRis     =         1.5                         ; Brightness: Rise, 0 to 4
+kBDep     init      2                           ; Brightness: Depth, 0 to 6
+kBRte     init      4                           ; Brightness: Rate, 0 to 30
 
-kTRate    init      0                           ; TRate, -3 to 3
+kTRate    init      0                           ; Pitch modulation: Risset, -3 to 3
 
 ibasfreq  =         cpsmidinn(p4)               ; READ MIDI NOTE PITCH
 

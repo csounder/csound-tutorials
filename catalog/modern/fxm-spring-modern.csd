@@ -19,23 +19,23 @@ gSpring3@global:i = ftgen(3, 0, 1024, 9, 121, 1, 0)
 
 instr 1
   Input:k init 2                                          // Input
-  LoCut:k init 50                                         // LoCut, 20 to 2000
-  HiCut:k init 7000                                       // HiCut, 100 to 15000
+  LoCut:k init 50                                         // Low cut, 20 to 2000
+  HiCut:k init 7000                                       // High cut, 100 to 15000
   Feedback:k init 0.68                                    // Feedback, 0 to 1
-  Time1:k init 0.045                                      // Time1, 0.001 to 1
-  Time2:k init 0.053                                      // Time2, 0.001 to 1
-  Time3:k init 0.083                                      // Time3, 0.001 to 1
-  Active1:k init 1                                        // Active1
-  Active2:k init 1                                        // Active2
-  Active3:k init 0                                        // Active3
-  DampingShape1:k init -20                                // DampingShape1, -40 to 40
-  DampingShape2:k init 0.8                                // DampingShape2, -40 to 40
-  DampingCF:k init 0.01                                   // DampingCF, 0 to 0.4
-  DampingHiCut:k = 1                                      // DampingHiCut, 0 to 1
+  Time1:k init 0.045                                      // Set 1: Time, 0.001 to 1
+  Time2:k init 0.053                                      // Set 2: Time, 0.001 to 1
+  Time3:k init 0.083                                      // Time 3, 0.001 to 1
+  Active1:k init 1                                        // Set 1: Active
+  Active2:k init 1                                        // Set 2: Active
+  Active3:k init 0                                        // Active 3
+  DampingShape1:k init -20                                // Set 1: Damping shape, -40 to 40
+  DampingShape2:k init 0.8                                // Set 2: Damping shape, -40 to 40
+  DampingCF:k init 0.01                                   // Damping cutoff frequency, 0 to 0.4
+  DampingHiCut:k = 1                                      // Damping high cut, 0 to 1
   DampingHiCut = 1 - DampingHiCut
   Mix:k init 0.5                                          // Mix, 0 to 1
   Boing:k init 1.4                                        // Boing, 0.01 to 4
-  BoingShape:k init 3                                     // BoingShape, -8 to 8
+  BoingShape:k init 3                                     // Boing shape, -8 to 8
   Invert:k init 0                                         // Invert
   iFFT:i = 512                                            // FFT size affects quality. Larger values may blur transients however.
   BufSize:i = 5                                           // max.delay time. Must be i-rate, sum both buffer delay and max spectral delay time

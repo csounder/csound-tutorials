@@ -31,24 +31,24 @@ instr 1
 
   iamp:i = 1 * p5 / 127
 
-  gain_:k init -12 // amp gain, -96 to 6
+  gain_:k init -12 // Amp gain, -96 to 6
   kgain:k = gain_
   kgain = ampdbfs(kgain)
 
-  atk:i = 0.002  // atk, 0.002 to 8
-  dcy:i = 1      // dec, 0.002 to 8
-  sus:i = 1      // sus, 0 to 1
-  rel:i = 1      // rel, 0.008 to 12
+  atk:i = 0.002  // Attack, 0.002 to 8
+  dcy:i = 1      // Decay, 0.002 to 8
+  sus:i = 1      // Sustain, 0 to 1
+  rel:i = 1      // Release, 0.008 to 12
 
   ampenv:k = madsr:k(atk, dcy, sus, rel)
 
   kamp:k = kgain * iamp * ampenv
 
-  pbrng:i = 2    // pbrange, 0 to 12
+  pbrng:i = 2    // Pitch bend range, 0 to 12
 
   cps:k = cpsmidinn(p4)
 
-  base:i = 0     // basenote, -60 to 68
+  base:i = 0     // Base note, -60 to 68
   ifm:i = powoftwo(base / 12)
 
   kpitch:k = cps * ifm

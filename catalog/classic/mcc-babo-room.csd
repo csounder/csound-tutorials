@@ -28,14 +28,14 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
 ktrig     metro     10
           if (ktrig == 1) then
 gkingain  init      0.092                ; LiveGain, 0 to 1
-gkmix     init      0.5                  ; Mix, 0 to 1
-gkrx      init      5                    ; RoomX, 0.1 to 20
-gkry      init      6                    ; RoomY, 0.1 to 20
-gkrz      init      4                    ; RoomZ, 0.1 to 20
-gksrcx    init      0.5                  ; SourceX, 0 to 1
-gksrcy    init      0.5                  ; SourceY, 0 to 1
-gksrcz    init      0.5                  ; SourceZ, 0 to 1
-gkdiff    init      1                    ; Diffusion, 0 to 1
+gkmix     init      0.5                  ; Dry/wet mix, 0 to 1
+gkrx      init      5                    ; Room size: X, 0.1 to 20
+gkry      init      6                    ; Room size: Y, 0.1 to 20
+gkrz      init      4                    ; Room size: Z, 0.1 to 20
+gksrcx    init      0.5                  ; Source location: X, 0 to 1
+gksrcy    init      0.5                  ; Source location: Y, 0 to 1
+gksrcz    init      0.5                  ; Source location: Z, 0 to 1
+gkdiff    init      1                    ; High frequency diffusion, 0 to 1
 
 gkinput   init      0                    ; Input
           endif

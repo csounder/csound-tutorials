@@ -29,11 +29,11 @@ gkinput   init      0
 
 ; SLIDERS                    MIN | MAX | EXP | TYPE |   DISP    | WIDTH | HEIGHT | X | Y
 gktrans   init      0                          ; Transposition (semitones), -24 to 24
-gkdlt     init      0.05                       ; Delay Time, 0.01 to 2
+gkdlt     init      0.05                       ; Delay time, 0.01 to 2
 gkFB      init      0                          ; Feedback (Type 1), 0 to 0.99
 gkFB2     init      0                          ; Feedback (Type 2), 0 to 0.99
-gkDryGain init      0                          ; Dry Gain, 0 to 1
-gkWetGain init      1                          ; Wet Gain, 0 to 1
+gkDryGain init      0                          ; Dry gain, 0 to 1
+gkWetGain init      1                          ; Wet gain, 0 to 1
 ; COUNTERS      MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 
 ; SET_INITIAL_VALUES  VALUE | HANDLE

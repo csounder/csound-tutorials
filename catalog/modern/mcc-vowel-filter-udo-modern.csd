@@ -16,7 +16,7 @@ nchnls = 2
 // value display boxes  label | width | height | x  | y
 
 // sliders                  min   |  max | exp | type |   disp   | width | height | x  | y
-gBWMlt@global:k init 1                                    // Bandwidths Multiply, 0.01 to 4
+gBWMlt@global:k init 1                                    // Bandwidths multiply, 0.01 to 4
 
 // xy panels     minx | maxx | miny | maxy | expx | expy | dispx | dispy | width | height | x | y
 gkx@global:k init 0

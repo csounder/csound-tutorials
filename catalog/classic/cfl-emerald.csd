@@ -19,18 +19,18 @@ nchnls    =         2
 ; ; www.csoundforlive.com
 gkcenttmp init      0     ; Cents, -100 to 100
 gksemi    init      0     ; Semitones, -12 to 12
-gkvoices  init      12    ; Num Of Voices, 1 to 24
-gkp11     init      5     ; Mod Index, 1 to 20
-gkp9      init      0.24  ; Carrier Gliss, 0 to 2
-gkp3      init      2.7   ; Mod Attack, 0.5 to 10
-gkp10     init      3.5   ; Mod Sustain, 1 to 20
-gkp8      init      0.5   ; Pan Direction, 0 to 1
-gkrev     init      0.23  ; Reverb Time, 0 to 1
-gkpan     init      2.02  ; Reverb Pan Rate, 0 to 5
-gkatt     init      0.37  ; Attack, 0.001 to 10
-gkdec     init      1     ; Decay, 0 to 1
-gksus     init      0.74  ; Sustain, 0 to 1
-gkrel     init      1     ; Release, 0 to 10
+gkvoices  init      12    ; Number of voices, 1 to 24
+gkp11     init      5     ; Modulator: Modulation index, 1 to 20
+gkp9      init      0.24  ; Carrier glide, 0 to 2
+gkp3      init      2.7   ; Modulator: Modulation attack, 0.5 to 10
+gkp10     init      3.5   ; Modulator: Modulation sustain, 1 to 20
+gkp8      init      0.5   ; Pan direction, 0 to 1
+gkrev     init      0.23  ; Reverb: Time, 0 to 1
+gkpan     init      2.02  ; Reverb: Pan rate, 0 to 5
+gkatt     init      0.37  ; Envelope: Attack, 0.001 to 10
+gkdec     init      1     ; Envelope: Decay, 0 to 1
+gksus     init      0.74  ; Envelope: Sustain, 0 to 1
+gkrel     init      1     ; Envelope: Release, 0 to 10
 gkspread  init      0.5   ; Spread, -1 to 1
 gkdetune  init      -0.02 ; Detune, -0.5 to 0.5
 
@@ -105,7 +105,7 @@ a2        foscil    kenv1, kfrq2 + k6, k1, k2, k7, 1
 
 kpan      linsegr   int(i(gkp8)), i(gkp3) * .7, frac(i(gkp8)), p3 * .3, int(i(gkp8)), 0, 0.001
 
-kmgate    =         1     ; linsegr 0, .1, 1, 1, 0
+kmgate    =         1     ; Linsegr 0 1 1 1 0
 
 aout1     =         a1 * kpan * kmgate
 aout2     =         a2 * (1 - kpan) * kmgate

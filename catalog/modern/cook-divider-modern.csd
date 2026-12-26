@@ -26,7 +26,7 @@ instr 1                      // Inverts waveform between alternate zero crossing
   if trig == 0 goto out      // If no zero cross, skip to output
   if kcount == 1 goto step2  // Flip count 1/2
   gate1 = 1                  // Set gate to 1
-  kcount = 1                 // Set count to 1...
+  kcount = 1                 // Set count to 1
   goto out                   // ...then go to output
 step2:
   gate1 = -1                 // Set gate to -1

@@ -32,8 +32,8 @@ gOnOff@global:k init 1                    // On/Off
 gSyncCPS@global:k init 0                  // Sync Start Phase to CPS
 gIntegerLoc@global:k init 0               // Start All Grains at Integer Location
 gLessZero@global:k init 0                 // Ignore Grains Starting at Phase<0
-gInterp@global:k init 0                   // Interpolate Window
-gNoInterp@global:k init 0                 // No Interpolate Waveform
+gInterp@global:k init 0                   // Interpolate window
+gNoInterp@global:k init 0                 // No interpolate waveform
 gFreqCont@global:k init 0                 // Continual Freq. Modification
 gSkipInit@global:k init 0                 // Skip Initialisation
 
@@ -41,21 +41,21 @@ gSkipInit@global:k init 0                 // Skip Initialisation
 
 // sliders          min    |    max   | exp | type |   disp   | width | height |  x   |  y
 gamp@global:k init 0.2                    // Amplitude, 0 to 1
-gdur@global:k init 0.25                   // Grain Duration (ms.) *, .001 to 2
-gpch@global:k init 1                      // Pitch *, .016125 to 16
-gfmd@global:k init 0                      // Pitch Offset *, 0 to 2
+gdur@global:k init 0.25                   // Grain: Duration ms., .001 to 2
+gpch@global:k init 1                      // Pitch: *, .016125 to 16
+gfmd@global:k init 0                      // Pitch: Offset *, 0 to 2
 gdens@global:k init 5                     // Density *, 1 to 500
-gphs@global:k init 0.45                   // Grain Phase *, 0 to 1
-gpmd@global:k init 0.0055                 // Grain Phase Random Offset *, 0 to 1
+gphs@global:k init 0.45                   // Grain: Phase *, 0 to 1
+gpmd@global:k init 0.0055                 // Grain: Phase Random Offset *, 0 to 1
 gfrpow@global:k init 0                    // Distribution of Random Frequency Variation, -2 to 2
 gprpow@global:k init 0                    // Distribution of Random Phase Variation, -2 to 2
 gseedL@global:k init 0                    // , 0 to 2147483646
-gseedR@global:k init 0                    // Seed Value L/R, 0 to 2147483646
+gseedR@global:k init 0                    // Seed value L/R, 0 to 2147483646
 // FLsetAlign ialign, ihandle
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gmaxolap@global:k init 600                // Maximum Overlaps, 1 to 1000
-gwfn@global:k init 1                      // Grain Envelope, 1 to 6
+gmaxolap@global:k init 600                // Maximum overlaps, 1 to 1000
+gwfn@global:k init 1                      // Grain: Envelope, 1 to 6
 // text boxes                                            type | font | size | width | height | x | y
 
 // initial values of sliders
@@ -76,7 +76,7 @@ gky@global:k init 0
 
 // record output panel
 // buttons                         label       | on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gfileopen@global:k init 0                 // File Open
+gfileopen@global:k init 0                 // File open
 grecord@global:k init 0                   // Record
 
 // end of fltk interface code

@@ -20,7 +20,7 @@ gOnOff@global:k init 1                              // On/Off
 
 // sliders       min   |   max | exp | type |    disp   | width | height | x | y
 gcps@global:k init 440                              // Base Frequency (hertz), 50 to 5000
-ggain@global:k init 0.5                             // Global Gain, 0 to 1
+ggain@global:k init 0.5                             // Global gain, 0 to 1
 // kout, ihandle   flroller  "label",   min | max | step | exp | type | disp | width | height | x | y
 gdtn@global:k init 3                                // Detune (hertz), -100 to 100
 // set initial values for valuators
@@ -74,8 +74,8 @@ ix = ix + width
 // set initial values for valuators
 
 // sliders        min | max | exp | type | disp  | width | height | x | y
-gTone1Amp@global:k init 1                           // Tone 1 Amplitude, 0 to 1
-gTone2Amp@global:k init 1                           // Tone 2 Amplitude, 0 to 1
+gTone1Amp@global:k init 1                           // Tone 1 amplitude, 0 to 1
+gTone2Amp@global:k init 1                           // Tone 2 amplitude, 0 to 1
 
 // borders    itype, ifont, isize, iwidth, iheight, ix, iy
 

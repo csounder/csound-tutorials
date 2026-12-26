@@ -27,20 +27,20 @@ ESCAPE:                                  // Escape point once the backslash has 
 endop
 
 instr 1
-  gPlayStop@global:k init 1              // PlayStop
-  gloop@global:k init 0                  // loop
-  gtranspose@global:k init 0             // transpose, -48 to 24
-  gspeed@global:k init 1                 // speed, -4 to 4
-  ginterp@global:k init 3                // interp, 1 to 4: No interp. | Linear | Cubic | Point Sinc
-  greverse@global:k init 0               // reverse
-  glevel@global:k init 1                 // level, 0 to 3
+  gPlayStop@global:k init 1              // Controls: Play/stop
+  gloop@global:k init 0                  // Controls: Loop
+  gtranspose@global:k init 0             // Controls: Transpose, -48 to 24
+  gspeed@global:k init 1                 // Controls: Speed, -4 to 4
+  ginterp@global:k init 3                // Controls: Interpolation, 1 to 4: No interp. | Linear | Cubic | Point Sinc
+  greverse@global:k init 0               // Controls: Reverse
+  glevel@global:k init 1                 // Controls: Level, 0 to 3
   gSfilepath = "808loop.wav"             // filename
-  gStretchOnOff@global:k init 0          // StretchOnOff
-  gstretchratio@global:k init 0.25       // stretchratio, 0.01 to 8
-  gthreshold@global:k init 0.005         // threshold, 0 to 1
-  gModRange@global:k init 0              // ModRange, 0 to 4
-  gRate1@global:k init 1                 // Rate1, 0 to 30
-  gRate2@global:k init 2                 // Rate2, 0 to 30
+  gStretchOnOff@global:k init 0          // Stretch: On
+  gstretchratio@global:k init 0.25       // Stretch: Str ratio, 0.01 to 8
+  gthreshold@global:k init 0.005         // Stretch: Threshold, 0 to 1
+  gModRange@global:k init 0              // Speed modulation: Modulation range, 0 to 4
+  gRate1@global:k init 1                 // Speed modulation: Rate 1, 0 to 30
+  gRate2@global:k init 2                 // Speed modulation: Rate 2, 0 to 30
 
   if changed:k(gSfilepath) == 1 then     // call instrument to update waveform viewer
   event "i", 99, 0, 0
@@ -66,8 +66,8 @@ instr 2
   endif
   iStrLen:i = strlen(gSfilepath)         // derive string length
   if iStrLen > 0 then                    // if string length is greater than zero (i.e. a file has been selected) then...
-  AttTim:i = 0                           // AttTim, 0 to 5
-  RelTim:i = 0.05                        // RelTim, 0.01 to 5
+  AttTim:i = 0                           // Controls: Attack time, 0 to 5
+  RelTim:i = 0.05                        // Controls: Release time, 0.01 to 5
   if AttTim > 0 then
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0)
   else
@@ -77,8 +77,8 @@ instr 2
   aenv:a = interp(kenv)                  // interpolate and create a-rate envelope
   iFileLen:i = filelen(gSfilepath)       // derive chosen sound file length
   NChns:i = filenchnls(gSfilepath)       // derive the number of channels (mono=1 / stereo=2) from the chosen sound file
-  inskip:i = 0                           // inskip, 0 to 1
-  loop:i = 0                             // loop, 0 to 1: off | on
+  inskip:i = 0                           // Controls: In skip, 0 to 1
+  loop:i = 0                             // Controls: Loop 2, 0 to 1: off | on
   trig:k = changed(gloop, ginterp)       // if loop setting or interpolation mode setting
   if trig == 1 then                      // if loop setting has been changed...
   reinit RESTART                         // reinitialise from label RESTART
@@ -119,10 +119,10 @@ instr 3
   iStrLen:i = strlen(gSfilepath)         // derive string length
   if iStrLen > 0 then                    // if string length is greater than zero (i.e. a file has been selected) then...
   MidiRef:i = 60                         // MidiRef, 0 to 127
-  inskip:i = 0                           // inskip, 0 to 1
-  loop:i = 0                             // loop, 0 to 1: off | on
-  AttTim:i = 0                           // AttTim, 0 to 5
-  RelTim:i = 0.05                        // RelTim, 0.01 to 5
+  inskip:i = 0                           // Controls: In skip, 0 to 1
+  loop:i = 0                             // Controls: Loop 2, 0 to 1: off | on
+  AttTim:i = 0                           // Controls: Attack time, 0 to 5
+  RelTim:i = 0.05                        // Controls: Release time, 0.01 to 5
   if AttTim > 0 then
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0)
   else

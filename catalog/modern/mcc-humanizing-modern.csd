@@ -16,79 +16,79 @@ nchnls = 2
 
 // on | off | type | width | height | x | y | opcode | ins | starttim | dur
 gOnOff@global:k init 1                   // Tone On/Off
-gvibrOnOff@global:k init 0               // vibr
-gvibratoOnOff@global:k init 1            // vibrato
-gjitterOnOff@global:k init 0             // jitter
-gjitter2OnOff@global:k init 0            // jitter2
-gjsplineOnOff@global:k init 0            // jspline
-ggaussOnOff@global:k init 0              // gauss
-ggaussiOnOff@global:k init 0             // gaussi
+gvibrOnOff@global:k init 0               // Vibrato
+gvibratoOnOff@global:k init 1            // Vibrato 2
+gjitterOnOff@global:k init 0             // Jitter
+gjitter2OnOff@global:k init 0            // Jitter 2
+gjsplineOnOff@global:k init 0            // Jitter spline
+ggaussOnOff@global:k init 0              // Gauss
+ggaussiOnOff@global:k init 0             // Gaussian random
 // FLsetColor2 255, 255, 50, ihOnOff ;SET SECONDARY COLOUR TO YELLOW
 // value_display_boxes      width | height | x | y
 
 // sliders                 min | max | exp | type | disp     | width | height | x | y
-gToneFrq@global:k init 500               // Freq., 100 to 5000
-gToneAmp@global:k init 1                 // Amp., 0 to 1
+gToneFrq@global:k init 500               // Frequency, 100 to 5000
+gToneAmp@global:k init 1                 // Amplitude, 0 to 1
 // fltabs tabswidth | tabsheight | x | y
 
 // flgroup label | tab_width | tab_height | tab_x | tab_y
 // value_display_boxes    width | height | x | y
 
 // sliders                  min | max | exp | type | disp     | width | height | x | y
-gvibrAmp@global:k init 0.01              // Average Amplitude, 0 to 0.2
-gvibrFrq@global:k init 4                 // Average Frequency, 0 to 20
+gvibrAmp@global:k init 0.01              // Vibrato: Average amplitude, 0 to 0.2
+gvibrFrq@global:k init 4                 // Vibrato: Average frequency, 0 to 20
 // set_initial_values  value | handle
 
 // flgroup label | tab_width | tab_height | tab_x | tab_y
 // value_display_boxes    width | height | x | y
 
 // sliders                   min | max | exp | type |     disp          | width | height | x | y
-gvibratoAvAmp@global:k init 0.01         // Average Amplitude, 0 to 0.2
-gvibratoAvFrq@global:k init 4            // Average Frequency, 0 to 20
-gvibratoRndAmp@global:k init 1           // Random Amp Amount, 0 to 5
-gvibratoRndFrq@global:k init 0.2         // Random Freq Amount, 0 to 2
-gvibratoAmpMinRate@global:k init 0.5     // Amp Minimum Rate, 0 to 20
-gvibratoAmpMaxRate@global:k init 1       // Amp Maximum Rate, 0 to 20
-gvibratocpsMinRate@global:k init 0.5     // CPS Minimum Rate, 0 to 20
-gvibratocpsMaxRate@global:k init 1       // CPS Maximum Rate, 0 to 20
+gvibratoAvAmp@global:k init 0.01         // Vibrato: Average amplitude 2, 0 to 0.2
+gvibratoAvFrq@global:k init 4            // Vibrato: Average frequency 2, 0 to 20
+gvibratoRndAmp@global:k init 1           // Vibrato: Random amplitude amount, 0 to 5
+gvibratoRndFrq@global:k init 0.2         // Vibrato: Random frequency amount, 0 to 2
+gvibratoAmpMinRate@global:k init 0.5     // Vibrato: Amplitude minimum rate, 0 to 20
+gvibratoAmpMaxRate@global:k init 1       // Vibrato: Amplitude maximum rate, 0 to 20
+gvibratocpsMinRate@global:k init 0.5     // Vibrato: CPS minimum rate, 0 to 20
+gvibratocpsMaxRate@global:k init 1       // Vibrato: CPS maximum rate, 0 to 20
 // set_initial_values value | handle
 
 // flgroup label    | tab_width | tab_height | tab_x | tab_y
 // value_display_boxes   width | height | x | y
 
 // sliders                   min | max | exp | type |     disp      | width | height | x | y
-gjitterAmp@global:k init 0.01            // Amplitude, 0 to 0.2
-gjitterCpsmin@global:k init 4            // CPS Minimum, 0 to 20
-gjitterCpsmax@global:k init 8            // CPS Maximum, 0 to 20
+gjitterAmp@global:k init 0.01            // Jitter: Amplitude, 0 to 0.2
+gjitterCpsmin@global:k init 4            // Jitter: CPS minimum, 0 to 20
+gjitterCpsmax@global:k init 8            // Jitter: CPS maximum, 0 to 20
 // set_initial_values value | handle
 
 // flgroup label     | tab_width | tab_height | tab_x | tab_y
 // value_display_boxes   width | height | x | y
 
 // sliders                    min | max | exp | type |     disp       | width | height |  x | y
-gjitter2Totamp@global:k init 0.04        // Total Amplitude, 0 to 0.5
-gjitter2Amp1@global:k init 0.2           // Amplitude 1, 0 to 1
-gjitter2Cps1@global:k init 8             // CPS 1, 0.01 to 100
-gjitter2Amp2@global:k init 0.25          // Amplitude 2, 0 to 1
-gjitter2Cps2@global:k init 0.24          // CPS 2, 0.01 to 100
-gjitter2Amp3@global:k init 1             // Amplitude 3, 0 to 1
-gjitter2Cps3@global:k init 0.1           // CPS 3, 0.01 to 100
+gjitter2Totamp@global:k init 0.04        // Jitter 2: Total amplitude, 0 to 0.5
+gjitter2Amp1@global:k init 0.2           // Jitter 2: Amplitude 1, 0 to 1
+gjitter2Cps1@global:k init 8             // Jitter 2: CPS 1, 0.01 to 100
+gjitter2Amp2@global:k init 0.25          // Jitter 2: Amplitude 2, 0 to 1
+gjitter2Cps2@global:k init 0.24          // Jitter 2: CPS 2, 0.01 to 100
+gjitter2Amp3@global:k init 1             // Jitter 2: Amplitude 3, 0 to 1
+gjitter2Cps3@global:k init 0.1           // Jitter 2: CPS 3, 0.01 to 100
 // set_initial_values value | handle
 
 // flgroup label     | tab_width | tab_height | tab_x | tab_y
 // value_display_boxes    width | height | x | y
 
 // sliders                   min | max | exp | type |     disp        | width | height |  x | y
-gjsplineAmp@global:k init 0.01           // Amplitude, 0 to 0.5
-gjsplineCpsMin@global:k init 4           // CPS Minimum, 0.01 to 100
-gjsplineCpsMax@global:k init 8           // CPS Maximum, 0.01 to 100
+gjsplineAmp@global:k init 0.01           // Jitter spline: Amplitude, 0 to 0.5
+gjsplineCpsMin@global:k init 4           // Jitter spline: CPS minimum, 0.01 to 100
+gjsplineCpsMax@global:k init 8           // Jitter spline: CPS maximum, 0.01 to 100
 // set_initial_values value | handle
 
 // flgroup label     | tab_width | tab_height | tab_x | tab_y
 // value_display_boxes    width | height | x | y
 
 // sliders                     min | max | exp | type |     disp   | width | height |  x | y
-ggaussAmp@global:k init 0.015            // Amplitude, 0 to 0.5
+ggaussAmp@global:k init 0.015            // Gauss amplitude, 0 to 0.5
 ggaussCPS@global:k init 10               // CPS, 0.01 to kr/2
 // set_initial_values value | handle
 
@@ -97,8 +97,8 @@ ggaussCPS@global:k init 10               // CPS, 0.01 to kr/2
 // value_display_boxes    width | height | x | y
 
 // sliders                     min | max | exp | type |     disp   | width | height |  x | y
-ggaussiRange@global:k init 1             // Range, 0 to 1
-ggaussiAmp@global:k init 0.03            // Amplitude, 0 to 1
+ggaussiRange@global:k init 1             // Gaussian random: Range, 0 to 1
+ggaussiAmp@global:k init 0.03            // Gaussian random: Amplitude, 0 to 1
 ggaussiCPS@global:k init 20              // CPS, 0.01 to kr/2
 // set_initial_values value | handle
 

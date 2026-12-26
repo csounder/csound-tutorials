@@ -21,10 +21,10 @@ gOnOff@global:k init 1             // On/Off
 
 // sliders                     min | max | exp | type |   disp     | width | height | x | y
 gamp@global:k init 0.3             // Amplitude, 0 to 1
-gfreqratio@global:k init 1         // Frequency Ratio, -2 to 2
-gloop@global:k init 0              // Loop Begin Point, 0 to 1
-gend@global:k init 1               // Loop End Point, 0 to 1
-gphs@global:k init 0               // Initial Phase (i-rate), 0 to 1
+gfreqratio@global:k init 1         // Frequency ratio, -2 to 2
+gloop@global:k init 0              // Loop begin point, 0 to 1
+gend@global:k init 1               // Loop end point, 0 to 1
+gphs@global:k init 0               // Initial phase, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks     type | numx | numy | width | height | x  |  y | opcode | ins | starttim | dur

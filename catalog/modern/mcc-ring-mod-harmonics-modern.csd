@@ -33,25 +33,25 @@ endop
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.1)
-  gfreq@global:k = 800                          // freq, 0 to 15000
+  gfreq@global:k = 800                          // Frequency, 0 to 15000
   gfreq = portk(gfreq, porttime)
-  gmix@global:k init 1                          // mix, 0 to 1
-  gwidth@global:k init 0.3                      // width, 0 to 1
-  genv@global:k init 0.5                        // env, 0 to 1
-  gatt@global:k init 0.01                       // att, 0.001 to 2
-  gdec@global:k init 0.1                        // dec, 0.001 to 2
-  gthresh@global:k init 0                       // thresh, 0 to 1
-  gmin@global:k init 5                          // min, 0 to 13
-  gmax@global:k init 8                          // max, 0 to 13
-  glevel@global:k init 1                        // level, 0 to 1
-  gharms@global:k init 1                        // harms, 1 to 40
-  goffset@global:k init 0                       // offset, 0 to 20
+  gmix@global:k init 1                          // Mix, 0 to 1
+  gwidth@global:k init 0.3                      // Width, 0 to 1
+  genv@global:k init 0.5                        // Envelope, 0 to 1
+  gatt@global:k init 0.01                       // Attack, 0.001 to 2
+  gdec@global:k init 0.1                        // Decay, 0.001 to 2
+  gthresh@global:k init 0                       // Threshold, 0 to 1
+  gmin@global:k init 5                          // Minimum, 0 to 13
+  gmax@global:k init 8                          // Maximum, 0 to 13
+  glevel@global:k init 1                        // Level, 0 to 1
+  gharms@global:k init 1                        // Harmonics, 1 to 40
+  goffset@global:k init 0                       // Offset, 0 to 20
 
   ga1@global:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   ga2@global:a = ga1
   // ga1,ga2 diskin2 "808loop.wav",1,0,1
 
-  ginput@global:k init 1                        // input
+  ginput@global:k init 1                        // Input
 
   if changed(ginput) == 1 && ginput == 1 then
   event "i", 2, 0, -1

@@ -20,21 +20,21 @@ gOnOff@global:k init 1               // On/Off
 // value display boxes   label  | width | height | x | y
 
 // sliders                   min |  max | exp | type |  disp    | width | height | x   | y
-gfrq@global:k init 300               // Base Frequency, 1 to 5000
-gampa@global:k init 1                // Amplitude A, 0 to 1
-gampb@global:k init 1                // Amplitude B, 0 to 1
+gfrq@global:k init 300               // Base frequency, 1 to 5000
+gampa@global:k init 1                // Set A: Amplitude, 0 to 1
+gampb@global:k init 1                // Set B: Amplitude, 0 to 1
 // counters            min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gstarta@global:k init 0              // Start A, 0 to 4095
-gfinisha@global:k init 2047          // Finish A, 0 to 4095
-gstartb@global:k init 2048           // Start B, 0 to 4095
-gfinishb@global:k init 4095          // Finish B, 0 to 4095
+gstarta@global:k init 0              // Set A: Start, 0 to 4095
+gfinisha@global:k init 2047          // Set A: Finish, 0 to 4095
+gstartb@global:k init 2048           // Set B: Start, 0 to 4095
+gfinishb@global:k init 4095          // Set B: Finish, 0 to 4095
 // value input boxes      min | max | step | type | width | height | x  | y
-gpn1@global:k init 1                 // Part. Nr. 1, 0 to 200
-gstr1@global:k init 1                // Strength 1, 0 to 1
-gphs1@global:k init 0                // Phase 1, 0 to 360
-gpn2@global:k init 3                 // Part. Nr. 2, 0 to 200
-gstr2@global:k init 1                // Strength 2, 0 to 1
-gphs2@global:k init 0                // Phase 2, 0 to 360
+gpn1@global:k init 1                 // Set 1: Partial nr, 0 to 200
+gstr1@global:k init 1                // Set 1: Strength, 0 to 1
+gphs1@global:k init 0                // Set 1: Phase, 0 to 360
+gpn2@global:k init 3                 // Set 2: Partial nr, 0 to 200
+gstr2@global:k init 1                // Set 2: Strength, 0 to 1
+gphs2@global:k init 0                // Set 2: Phase, 0 to 360
 // text boxes      type | font | size | width | height | x | y
 
 // set initial values of fltk valuators  value | handle

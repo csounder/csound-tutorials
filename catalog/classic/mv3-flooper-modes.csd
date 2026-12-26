@@ -15,7 +15,7 @@ nchnls    =         2
 
           instr     1
 kamp      =         .6     ; ampiezza
-kpitch    =         1      ; velocitâ¡ lettura
+kpitch    =         1      ; Velocitâ¡ lettura
 kstart    =         0      ; punto di inizio lettura file
 kend      =         1      ; punto finale lettura file
 kcross    =         0.005  ; crossfade per il loop

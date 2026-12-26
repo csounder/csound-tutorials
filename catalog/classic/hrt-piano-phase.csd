@@ -12,27 +12,27 @@ nchnls    =         2
 0dbfs     =         1
 
           instr     1      ; gui
-gkndxatt  init      0.002  ; Index1_Attack, 0.001 to 8
-gkndxdec  init      5      ; Index1_Decay, 0 to 15
-gkndxslev init      0      ; Index1_Sustain, 0 to 1
-gkndxrel  init      0.1    ; Index1_Release, 0 to 15
-gkndxatt2 init      0.002  ; Index2_Attack, 0.001 to 8
-gkndxdec2 init      5      ; Index2_Decay, 0 to 15
-gkndxslev2 init      0     ; Index2_Sustain, 0 to 1
-gkndxrel2 init      0.1    ; Index2_Release, 0 to 15
-gkampatt  init      0.002  ; Amp_Attack, 0.001 to 8
-gkampdec  init      6      ; Amp_Decay, 0 to 15
-gkampslev init      0      ; Amp_Sustain, 0 to 1
-gkamprel  init      0.1    ; Amp_Release, 0 to 15
-gkcutoff  init      6000   ; Filter_Cutoff, 100 to 8000
-gkreson   init      1      ; Filter_Reso, 1 to 100
+gkndxatt  init      0.002  ; Index 1: Attack, 0.001 to 8
+gkndxdec  init      5      ; Index 1: Decay, 0 to 15
+gkndxslev init      0      ; Index 1: Sustain, 0 to 1
+gkndxrel  init      0.1    ; Index 1: Release, 0 to 15
+gkndxatt2 init      0.002  ; Index 2: Attack, 0.001 to 8
+gkndxdec2 init      5      ; Index 2: Decay, 0 to 15
+gkndxslev2 init      0     ; Index 2: Sustain, 0 to 1
+gkndxrel2 init      0.1    ; Index 2: Release, 0 to 15
+gkampatt  init      0.002  ; Amplitude: Attack, 0.001 to 8
+gkampdec  init      6      ; Amplitude: Decay, 0 to 15
+gkampslev init      0      ; Amplitude: Sustain, 0 to 1
+gkamprel  init      0.1    ; Amplitude: Release, 0 to 15
+gkcutoff  init      6000   ; Filter: Cutoff, 100 to 8000
+gkreson   init      1      ; Filter: Resonance, 1 to 100
 gkpan     init      0.5    ; Pan, 0 to 1
 gkchorus  init      0.333  ; Chorus, 0 to 1
 gkvol     init      1      ; Volume, 0 to 1
-gkmodratio init      1     ; Mod_ratio1, 0.005 to 20
-gkmodratio2 init      2    ; Mod_ratio2, 0.005 to 20
-gkindex   init      3      ; Mod_index1, 0.005 to 20
-gkindex2  init      2      ; Mod_index2, 0.005 to 20
+gkmodratio init      1     ; Modulation: Ratio 1, 0.005 to 20
+gkmodratio2 init      2    ; Modulation: Ratio 2, 0.005 to 20
+gkindex   init      3      ; Modulation: Index 1, 0.005 to 20
+gkindex2  init      2      ; Modulation: Index 2, 0.005 to 20
           endin
 
           instr     2      ; FM (PM)

@@ -21,7 +21,7 @@ gOnOff@global:k init 0              // Pluck!
 // sliders                     min  | max   | exp | type |   disp   | width | height | x   | y
 gamp@global:k init 0.3              // Amplitude, 0 to 1
 gfreq@global:k init 250             // Frequency, 20 to 10000
-gpluck@global:k init 0.1            // Pluck Position, 0.001 to 1
+gpluck@global:k init 0.1            // Pluck position, 0.001 to 1
 gdetune@global:k init 0.9           // Detune, 0.9 to 2
 ggain@global:k init 0.97            // Gain, 0.97 to 1
 gsize@global:k init 1               // Size, 0.004 to 2

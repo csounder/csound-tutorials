@@ -15,35 +15,35 @@ nchnls = 2
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
 
-gatt@global:k init 0.001    // Attack, 0.001 to 3
-gdec@global:k init 1        // Decay, 0 to 1
-gsus@global:k init 1        // Sustain, 0 to 1
-grel@global:k init 2.5      // Release, 0.001 to 6
-glfotype@global:k init 1    // LFO Shape, 0 to 5
-gmeth1@global:k init 0      // meth
-gkfn@global:k init 0        // fn
+gatt@global:k init 0.001    // Envelope: Attack, 0.001 to 3
+gdec@global:k init 1        // Envelope: Decay, 0 to 1
+gsus@global:k init 1        // Envelope: Sustain, 0 to 1
+grel@global:k init 2.5      // Envelope: Release, 0.001 to 6
+glfotype@global:k init 1    // LFO: Shape, 0 to 5
+gmeth1@global:k init 0      // Method
+gkfn@global:k init 0        // Table
 gspread@global:k init 0.5   // Spread, 0 to 1
 gdetune@global:k init 0     // Detune, -0.5 to 0.5
-glfoamp@global:k init 0     // Lfo Amp, 0 to 20
-glforate@global:k init 4.7  // Lfo Rate, 0 to 20
+glfoamp@global:k init 0     // LFO: Amplitude, 0 to 20
+glforate@global:k init 4.7  // LFO: Rate, 0 to 20
 gkq@global:k init 0         // Resonance, 0 to 1
 gcenttmp@global:k init 0    // Cents, -100 to 100
 gsemi@global:k init 0       // Semitones, -12 to 12
-gvoices@global:k init 12    // Num Of Voices, 1 to 16
-gindex1@global:k init 5     // Strike Tone, 1 to 50
-gcrossfade@global:k init 0.9 // Ring Tone, 0.001 to 3
-gvdepth@global:k init 0     // Vibrato Depth, 0 to 12
-gvrate@global:k init 0      // Vibrato Rate, 0 to 12
-grev@global:k init 0.8      // Reverb Amount, 0.001 to 1
-gmix@global:k init 0.5      // Reverb Mix, 0.001 to 1
-gdelfo@global:k init 0.5    // Lfo Onset Delay, 0.01 to 30
-gfco@global:k init 20000    // Filter Cutoff Freq, 20 to 20000
-gfiltatt@global:k init 1    // Filter Attack, 0.001 to 6
-gfiltdec@global:k init 1    // Filter Decay, 0 to 1
-gfiltsus@global:k init 1    // Filter Sustain, 0 to 1
-gfiltrel@global:k init 0.5  // Filter Release, 0.001 to 6
-gfqstart@global:k init 0    // fqstart
-gfiltadsrbypass@global:k init 0 // Filtadsrbypass, 0 to 1
+gvoices@global:k init 12    // Number of voices, 1 to 16
+gindex1@global:k init 5     // Strike tone, 1 to 50
+gcrossfade@global:k init 0.9 // Ring tone, 0.001 to 3
+gvdepth@global:k init 0     // Vibrato: Depth, 0 to 12
+gvrate@global:k init 0      // Vibrato: Rate, 0 to 12
+grev@global:k init 0.8      // Reverb: Amount, 0.001 to 1
+gmix@global:k init 0.5      // Reverb: Mix, 0.001 to 1
+gdelfo@global:k init 0.5    // LFO: Onset delay, 0.01 to 30
+gfco@global:k init 20000    // Filter: Cutoff frequency, 20 to 20000
+gfiltatt@global:k init 1    // Filter: Attack, 0.001 to 6
+gfiltdec@global:k init 1    // Filter: Decay, 0 to 1
+gfiltsus@global:k init 1    // Filter: Sustain, 0 to 1
+gfiltrel@global:k init 0.5  // Filter: Release, 0.001 to 6
+gfqstart@global:k init 0    // Start frequency
+gfiltadsrbypass@global:k init 0 // Filter: ADSR bypass, 0 to 1
 seed 0
 
 gWin1@global:i = ftgen(1, 0, 16384, 10, 1) // Sine

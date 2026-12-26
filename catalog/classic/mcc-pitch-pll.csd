@@ -20,13 +20,13 @@ gkOnOff   init      1                        ; On/Off
 ; VALUE DISPLAY BOXES  LABEL | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                     MIN   | MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X  | Y
-gkInGain  init      1                        ; Input Gain, 0 to 5
-gkGateThresh init      -20                   ; Gate Threshold, -90 to 0
+gkInGain  init      1                        ; Input gain, 0 to 5
+gkGateThresh init      -20                   ; Gate threshold, -90 to 0
 gkd       init      0.1                      ; Feedback, 0 to 1
 gkloopf   init      20                       ; LPF CF: Freq. Range, 20 to 20000
 gkloopq   init      1/3                      ; LPF Q: Rise Time of FO, 0.001 to 1
-gklf      init      20                       ; Lowest Frequency, 20 to 5000
-gkhf      init      1500                     ; Highest Frequency, 20 to 5000
+gklf      init      20                       ; Lowest frequency, 20 to 5000
+gkhf      init      1500                     ; Highest frequency, 20 to 5000
 gkthresh  init      0.001                    ; Threshold, 0.0001 to 0.1
 
 ; SET INITIAL VALUES FOR SLIDERS  VALUE | HANDLE

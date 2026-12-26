@@ -32,12 +32,12 @@ instr 1                                             // gui
 
   Sfile_new:S = strcpy("")                          // init to empty string
 
-  kc:k init 0.854                                   // Cutoff_Frequency, 0 to 1
+  kc:k init 0.854                                   // Cutoff frequency, 0 to 1
   gkc@global:k = tablei:k(kc, gExp20000, 1)
 
   gkv@global:k init 3.04                            // Parametric_Gain
   gkq@global:k init 14.8295                         // Q, 0.707 to 20
-  gamp@global:k init 0.224                          // Amplitude, 0 to 4
+  gamp@global:k init 0.224                          // Output amplitude, 0 to 4
 
   gskip@global:k init 0                             // Initialisation
   gmode@global:k init 2                             // Mode

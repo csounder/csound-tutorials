@@ -18,9 +18,9 @@ nchnls    =         2
 
 ; Thanks to Istvan Varga for the spat3d example text in the Csound Manual
 gkX       init      180                                   ; k X
-gkY       init      1                                     ; k Y
-gkZ       init      1                                     ; k Z
-gkwet     init      1                                     ; k Wet
+gkY       init      1                                     ; K Y
+gkZ       init      1                                     ; K Z
+gkwet     init      1                                     ; K Wet
           seed      0
 
 idep      =         3                                     ; early reflection depth

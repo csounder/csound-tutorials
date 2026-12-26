@@ -11,41 +11,41 @@ ksmps = 32
 nchnls = 2
 0dbfs = 1
 
-gkpan@global:k init 0       // Kick Pan, -1 to 1
-gspan@global:k init 0       // Snare Pan, -1 to 1
-ghpan@global:k init 0       // Hat Pan, -1 to 1
-gtpan@global:k init 0       // Tone Pan, -1 to 1
-gkpitch_@global:k init 1    // Kick Pitch, 0.1 to 3
+gkpan@global:k init 0       // Kick: Pan, -1 to 1
+gspan@global:k init 0       // Snare: Pan, -1 to 1
+ghpan@global:k init 0       // Hat: Pan, -1 to 1
+gtpan@global:k init 0       // Tone: Pan, -1 to 1
+gkpitch_@global:k init 1    // Kick: Pitch, 0.1 to 3
 gkpitch@global:k init 1
-gkattack_@global:k init 1   // Kick Attack, 0.1 to 5
+gkattack_@global:k init 1   // Kick: Attack, 0.1 to 5
 gkattack@global:k init 1
-gklength_@global:k init 1   // Kick Length, 0.5 to 3
+gklength_@global:k init 1   // Kick: Length, 0.5 to 3
 gklength@global:k init 1
-gspitch_@global:k init 1    // Snare Pitch, 0.1 to 15
+gspitch_@global:k init 1    // Snare: Pitch, 0.1 to 15
 gspitch@global:k init 1
-gslength_@global:k init 1   // Snare Length, 0.1 to 3
+gslength_@global:k init 1   // Snare: Length, 0.1 to 3
 gslength@global:k init 1
-gsfilter_@global:k init 1   // Snare Filter, 0.25 to 4
+gsfilter_@global:k init 1   // Snare: Filter, 0.25 to 4
 gsfilter@global:k init 1
-ghpitch_@global:k init 1    // Hat Pitch, 0.1 to 5
+ghpitch_@global:k init 1    // Hat: Pitch, 0.1 to 5
 ghpitch@global:k init 1
-ghattack_@global:k init 1   // Hat Attack, 0.5 to 5
+ghattack_@global:k init 1   // Hat: Attack, 0.5 to 5
 ghattack@global:k init 1
-ghlength@global:k init 1    // Hat Length, 0.1 to 25
-gtpitch_@global:k init 1    // Tone Pitch, 0.1 to 5
+ghlength@global:k init 1    // Hat: Length, 0.1 to 25
+gtpitch_@global:k init 1    // Tone: Pitch, 0.1 to 5
 gtpitch@global:k init 1
-gtattack_@global:k init 1   // Tone Attack, 0.5 to 5
+gtattack_@global:k init 1   // Tone: Attack, 0.5 to 5
 gtattack@global:k init 1
-gtlength_@global:k init 1   // Tone Length, 0.1 to 5
+gtlength_@global:k init 1   // Tone: Length, 0.1 to 5
 gtlength@global:k init 1
-gkdist@global:k init 0      // kickdist
-gsdist@global:k init 0      // snaredist
-ghdist@global:k init 0      // hatdist
-gtdist@global:k init 0      // tonedist
-gklevel@global:k init 0.75  // Kick Level, 0.001 to 1
-gslevel@global:k init 0.75  // Snare Level, 0 to 1
-ghlevel@global:k init 0.75  // Hat Level, 0 to 1
-gtlevel@global:k init 0.75  // Tone Level, 0 to 1
+gkdist@global:k init 0      // Kick: Distortion
+gsdist@global:k init 0      // Snare: Distortion
+ghdist@global:k init 0      // Hat: Distortion
+gtdist@global:k init 0      // Tone: Distortion
+gklevel@global:k init 0.75  // Kick: Level, 0.001 to 1
+gslevel@global:k init 0.75  // Snare: Level, 0 to 1
+ghlevel@global:k init 0.75  // Hat: Level, 0 to 1
+gtlevel@global:k init 0.75  // Tone: Level, 0 to 1
 
 seed 0
 
@@ -58,12 +58,12 @@ endin
 
 instr 10
 
-  r1amount:k init 0         // Kick Random Atten, 0 to 1
-  r2amount:k init 0         // Snare Rand Atten, 0 to 1
-  r3amount:k init 0         // Hat Rand Atten, 0 to 1
-  r4amount:k init 0         // Tone Random Atten, 0 to 1
+  r1amount:k init 0         // Kick: Random attenuation, 0 to 1
+  r2amount:k init 0         // Snare: Random attenuation, 0 to 1
+  r3amount:k init 0         // Hat: Random attenuation, 0 to 1
+  r4amount:k init 0         // Tone: Random attenuation, 0 to 1
 
-  freq:k init 0             // Random Frequency, 0 to 400
+  freq:k init 0             // Random frequency, 0 to 400
 
   rand1:k = gaussi:k(10, 1, freq)
   rand2:k = gaussi:k(100, 0.5, freq)

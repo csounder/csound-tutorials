@@ -15,23 +15,23 @@ nchnls = 2
 Tab1@global:i = ftgen(1, 0, 2048, 10, 1)
 Tab2@global:i = ftgen(2, 0, 4096, 7, 0, 2048, .5, 2048, 0)
 
-gsound@global:k init 0                  // Sound Menu, 0 to 3
-genv@global:k init 1                    // Envelope Menu, 0 to 6
-gnoisefilt_@global:k init 10000         // Noise Filter Cutoff, 200 to 17000
+gsound@global:k init 0                  // Sound menu, 0 to 3
+genv@global:k init 1                    // Envelope menu, 0 to 6
+gnoisefilt_@global:k init 10000         // Noise filter cutoff, 200 to 17000
 gnoisefilt@global:k init 10000
-gnoisepanfreq_@global:k init 6.5        // Noise Pan Frequency, 0.5 to 300
+gnoisepanfreq_@global:k init 6.5        // Noise pan frequency, 0.5 to 300
 gnoisepanfreq@global:k init 6.5
-gchordpitch_@global:k init 140          // Chord Root Pitch, 10 to 5000
+gchordpitch_@global:k init 140          // Chord root pitch, 10 to 5000
 gchordpitch@global:k init 140
-gchordphs_@global:k init 100            // Chord Phase Offset Frequency, 0.5 to 1000
+gchordphs_@global:k init 100            // Chord phase offset frequency, 0.5 to 1000
 gchordphs@global:k init 100
-gcompindex_@global:k init 1             // Composite FM Index, 0.1 to 50
+gcompindex_@global:k init 1             // Composite FM index, 0.1 to 50
 gcompindex@global:k init 1
-gcompcarrier_@global:k init 620         // Composite FM Carrier, 100 to 800
+gcompcarrier_@global:k init 620         // Composite FM carrier, 100 to 800
 gcompcarrier@global:k init 620
-grissetfreq_@global:k init 0.02         // Glissando Frequency, 0.001 to 7
+grissetfreq_@global:k init 0.02         // Glissando frequency, 0.001 to 7
 grissetfreq@global:k init 0.02
-grissetosc_@global:k init 1000          // Glissando Root, 400 to 2000
+grissetosc_@global:k init 1000          // Glissando root, 400 to 2000
 grissetosc@global:k init 1000
 
 // Original GUI channel defaults; native owner reapplies current state before prime.
@@ -50,31 +50,31 @@ instr 10                                // from Max / MSP
 
   if (gsound == 0) then
 
-  gks1@global:k = 1                     // noise
-  gks2@global:k = 0                     // chord
-  gks3@global:k = 0                     // composite
-  gks4@global:k = 0                     // glissando
+  gks1@global:k = 1                     // Noise
+  gks2@global:k = 0                     // Chord
+  gks3@global:k = 0                     // Composite
+  gks4@global:k = 0                     // Glissando
 
   elseif (gsound == 1) then
 
-  gks1 = 0                              // noise
-  gks2 = 1                              // chord
-  gks3 = 0                              // composite
-  gks4 = 0                              // glissando
+  gks1 = 0                              // Noise 2
+  gks2 = 1                              // Chord 2
+  gks3 = 0                              // Composite
+  gks4 = 0                              // Glissando
 
   elseif (gsound == 2) then
 
-  gks1 = 0                              // noise
-  gks2 = 0                              // chord
-  gks3 = 1                              // composite
-  gks4 = 0                              // glissando
+  gks1 = 0                              // Noise 2
+  gks2 = 0                              // Chord
+  gks3 = 1                              // Composite 2
+  gks4 = 0                              // Glissando
 
   elseif (gsound == 3) then
 
-  gks1 = 0                              // noise
-  gks2 = 0                              // chord
-  gks3 = 0                              // composite
-  gks4 = 1                              // glissando
+  gks1 = 0                              // Noise 2
+  gks2 = 0                              // Chord
+  gks3 = 0                              // Composite
+  gks4 = 1                              // Glissando 2
 
   endif
 

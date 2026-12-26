@@ -57,14 +57,14 @@ gidelmax  init      0.3         ; Maximum delay time for all delays.
 gal       init      0           ; Left and right head mix accumulators.
 gar       init      0           ;
 
-gkhx      init      0           ; X location of head.
-gkhy      init      0           ; Y location of head.
+gkhx      init      0           ; X location of head
+gkhy      init      0           ; Y location of head
 gkha      init      0           ; Angle of rotation of head 0 - 2pi ACW.
 
-gkhxl     init      0           ; X position of left ear.
-gkhyl     init      0           ; Y position of left ear.
-gkhxr     init      0           ; X position of right ear.
-gkhyr     init      0           ; Y position of right ear.
+gkhxl     init      0           ; X position of left ear
+gkhyl     init      0           ; Y position of left ear
+gkhxr     init      0           ; X position of right ear
+gkhyr     init      0           ; Y position of right ear
 gkhxf     init      0           ; X position of front reference point.
 gkhyf     init      0           ; Y position of front reference point.
 gkhxb     init      0           ; X position of rear reference point.

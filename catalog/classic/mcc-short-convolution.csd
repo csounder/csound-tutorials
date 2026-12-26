@@ -22,7 +22,7 @@ gkOnOff   init      1                       ; On/Off
 
 ; SLIDERS                 MIN  |   MAX | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X | Y
 gkGain    init      0.3                     ; Gain, 0 to 1
-gkMix     init      1                       ; Dry/Wet Mix, 0 to 1
+gkMix     init      1                       ; Dry/wet mix, 0 to 1
 
 ; BORDERS    TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 

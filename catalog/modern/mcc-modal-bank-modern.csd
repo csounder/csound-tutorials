@@ -15,7 +15,7 @@ nchnls = 2
 
 // sliders      min  | max | exp | type | disp | width | height | x | y
 gkq@global:k init 500   // Q, 1 to 5000
-grel@global:k init 0.1  // Release Time, 0.01 to 20
+grel@global:k init 0.1  // Release time, 0.01 to 20
 
 // counters     min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gtype@global:k init 0   // Type:, 0 to 20

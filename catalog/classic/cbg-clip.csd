@@ -18,13 +18,13 @@ i_        ftgen     1000, 0, 256, 10, 1
 ; Author: Iain McCurdy (2012)
 
           instr     1
-kInGain   init      1                   ; InGain, 1 to 10
-kGainComp init      0                   ; GainComp
-klimit    init      1                   ; limit, 0.001 to 1
-kmethod   init      1                   ; method, 1 to 3: B.D.J. | Sine | Tanh
+kInGain   init      1                   ; Input gain, 1 to 10
+kGainComp init      0                   ; Gain compressor
+klimit    init      1                   ; Limit, 0.001 to 1
+kmethod   init      1                   ; Method, 1 to 3: B.D.J. | Sine | Tanh
 
-karg      init      0.5                 ; arg, 0 to 1
-klevel    init      0.7                 ; level, 0 to 10
+karg      init      0.5                 ; Argument, 0 to 1
+klevel    init      0.7                 ; Level, 0 to 10
 aIn       diskin2   "fox.wav", 1, 0, 1  ; the live input
 asigL     =         aIn * kInGain
 asigR     =         aIn * kInGain

@@ -20,12 +20,12 @@ gOnOff@global:k init 0     // Scrape!
 
 // sliders                     min |  max  | exp | type |   disp     | width | height | x  | y
 gamp@global:k init 0.4     // Amplitude, 0 to 1
-gdettack@global:k init 0.01 // idettack (i-rate), .001 to 1
-gnum@global:k init 128     // Number of Grooves (i-rate), 1.01 to 100
-gdamp@global:k init 0.47   // Damping (i-rate), 0 to .75
-gmaxshake@global:k init 0  // Energy Feedback (i-rate), 0 to 1
-gfreq@global:k init 2500   // Main Resonant Frequency (i-rate), 200 to 8000
-gfreq1@global:k init 4000  // 1st Resonant Frequency (i-rate), 200 to 8000
+gdettack@global:k init 0.01 // Detected attack, .001 to 1
+gnum@global:k init 128     // Number of grooves, 1.01 to 100
+gdamp@global:k init 0.47   // Damping, 0 to .75
+gmaxshake@global:k init 0  // Energy feedback, 0 to 1
+gfreq@global:k init 2500   // Main resonant frequency, 200 to 8000
+gfreq1@global:k init 4000  // 1st resonant frequency, 200 to 8000
 // set initial values of fltk valuators
 // value | handle
 

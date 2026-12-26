@@ -16,13 +16,13 @@ nchnls    =         2
 ; VALUE DISPLAY BOXES    WIDTH | HEIGHT | X |  Y
 
 ; MIN   |    MAX | EXP | TYPE |    DISP   | WIDTH | HEIGHT | X | Y
-gkrate    init      0.5                ; Fundemental Rate, 0.1 to 2
-gkfund    init      50                 ; Fundemental Pitch, 20 to 2000
+gkrate    init      0.5                ; Fundamental rate, 0.1 to 2
+gkfund    init      50                 ; Fundamental pitch, 20 to 2000
 gkgain    init      0.3                ; Gain, 0 to 1
-gkdur     init      1                  ; Note Duration, 0.1 to 3
-gkrefl    init      0.6                ; Pluck Reflection, 0.001 to 0.999
-gkVCOres  init      0.1                ; VCO Resonance, 0 to 1
-gkVCOcf   init      8000               ; VCO Cutoff, 100 to 10000
+gkdur     init      1                  ; Note duration, 0.1 to 3
+gkrefl    init      0.6                ; Pluck reflection, 0.001 to 0.999
+gkVCOres  init      0.1                ; VCO resonance, 0 to 1
+gkVCOcf   init      8000               ; VCO cutoff, 100 to 10000
 
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X  | Y  | OPCODE
 gkStartNote init      59               ; Starting Note (MIDI), 0 to 127

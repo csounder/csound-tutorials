@@ -21,11 +21,11 @@ instr 1
   nstrument:i = 10                     // strumento da controllare
   num:i = 1                            // per attivare la sezione loop
   idelay:i = 0
-  number:i = 10                        // number, 1 to 50
+  number:i = 10                        // Event number, 1 to 50
   dur:i = 2                            // durata evento
-  ratio:i = 1                          // ratio, 1 to 1.2
-  time:i = 0.1                         // time, 0.001 to 0.1
-  rndtime:i = 0                        // random, 0.001 to 0.1
+  ratio:i = 1                          // Ratio, 1 to 1.2
+  time:i = 0.1                         // Time, 0.001 to 0.1
+  rndtime:i = 0                        // Random, 0.001 to 0.1
 
 loop:                                  // inizia la sezione da reiterare
 

@@ -30,11 +30,11 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
           instr     10                                   ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkingain  init      0.04                                 ; LiveGain, 0 to 1
-klpt      init      0.45                                 ; LoopTime, 0 to 1
+gkingain  init      0.04                                 ; Live gain, 0 to 1
+klpt      init      0.45                                 ; Loop time, 0 to 1
 gklpt     tablei    klpt, giExp1, 1
 
-krvt      init      0.66                                 ; RvbTime, 0 to 1
+krvt      init      0.66                                 ; Reverb time, 0 to 1
 gkrvt     tablei    krvt, giExp2, 1
 
 gkamp     init      0.7                                  ; Amplitude, 0 to 1

@@ -16,22 +16,22 @@ nchnls    =         2
 ; ; Adapted by Matthew Hines and Colman O'Reilly
 ; ; www.matthewhines.com
 ; ; www.csoundforlive.com
-gkatt     init      0.01                                 ; Attack, 0.005 to 6
-gkdec     init      1                                    ; Decay, 0 to 1
-gksus     init      1                                    ; Sustain, 0 to 1
-gkrel     init      0.045                                ; Release, 0.045 to 6.045
+gkatt     init      0.01                                 ; Envelope: Attack, 0.005 to 6
+gkdec     init      1                                    ; Envelope: Decay, 0 to 1
+gksus     init      1                                    ; Envelope: Sustain, 0 to 1
+gkrel     init      0.045                                ; Envelope: Release, 0.045 to 6.045
 gkspread  init      0.5                                  ; Spread, 0 to 1
-gkwave1   init      1                                    ; Waveshape1, 1 to 3
-gkwave2   init      1                                    ; Waveshape2, 1 to 3
-gkamp1    init      1                                    ; Filt LFO Depth, 0.001 to 1
-gkamp2    init      1                                    ; Pitch LFO Depth, 0.001 to 10
-gklforate1 init      0.03                                ; Filt LFO Rate, 0 to 10
-gklforate2 init      0                                   ; Pitch LFO Rate, 0 to 10
-gkfco     init      11516                                ; Filter Cut Off, 100 to 20000
-gkQ       init      0                                    ; Resonance, 0 to 0.1
+gkwave1   init      1                                    ; Waveshape 1, 1 to 3
+gkwave2   init      1                                    ; Waveshape 2, 1 to 3
+gkamp1    init      1                                    ; Filter: LFO depth, 0.001 to 1
+gkamp2    init      1                                    ; Pitch: LFO depth, 0.001 to 10
+gklforate1 init      0.03                                ; Filter: LFO rate, 0 to 10
+gklforate2 init      0                                   ; Pitch: LFO rate, 0 to 10
+gkfco     init      11516                                ; Filter: Cut off, 100 to 20000
+gkQ       init      0                                    ; Filter: Resonance, 0 to 0.1
 gkcenttmp init      0                                    ; Cents, -12 to 12
 gksemi    init      0                                    ; Semitones, -12 to 12
-gkporttime init      0                                   ; Pitch Glide, 0 to 1
+gkporttime init      0                                   ; Pitch: Glide, 0 to 1
 
           maxalloc  3, 1
           instr     1999                                 ; the end

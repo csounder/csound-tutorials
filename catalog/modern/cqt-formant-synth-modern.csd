@@ -26,7 +26,7 @@ instr 1
   OpenQ:k init 0.835   // Open quotient, 0.01 to 0.99
   SpeedQ:k init 2.933  // Speed quotient, 0.8 to 4
   // On value
-  kon:k init 0         // on
+  kon:k init 0         // On
   // Trigger play instrument
   onchanged:k = changed(kon)
   trig:k = kon * onchanged // only turn on when it's 1 and its just changed to 1
@@ -42,7 +42,7 @@ instr 1
   turnoff2 10, 2, 0
   endif
 
-  spectrum:k init 0    // spectrum, 0 to 1
+  spectrum:k init 0    // Spectrum, 0 to 1
   kchanged:k = changed(spectrum)
   if (kchanged == 1 || (onchanged == 1 && kon == 0) || status == 144) then
   if (spectrum == 1) then
@@ -70,14 +70,14 @@ endin
 instr 10
 
   // Get formant parameters
-  cutoff1:k = 1143     // Formant 1 frequency, 250 to 1200
-  reson1:k init 20.855 // Formant 1 resonance, 0.5 to 30
-  cutoff2:k = 2816     // Formant 2 frequency, 800 to 3200
-  reson2:k init 30     // Formant 2 resonance, 0.5 to 30
-  cutoff3:k = 3500     // Formant 3 frequency, 2400 to 3500
-  reson3:k init 30     // Formant 3 resonance, 0.5 to 30
-  cutoff4:k = 4955     // Formant 4 frequency, 3500 to 5000
-  reson4:k init 50     // Formant 4 resonance, 0.5 to 50
+  cutoff1:k = 1143     // Formant 1: Frequency, 250 to 1200
+  reson1:k init 20.855 // Formant 1: Resonance, 0.5 to 30
+  cutoff2:k = 2816     // Formant 2: Frequency, 800 to 3200
+  reson2:k init 30     // Formant 2: Resonance, 0.5 to 30
+  cutoff3:k = 3500     // Formant 3: Frequency, 2400 to 3500
+  reson3:k init 30     // Formant 3: Resonance, 0.5 to 30
+  cutoff4:k = 4955     // Formant 4: Frequency, 3500 to 5000
+  reson4:k init 50     // Formant 4: Resonance, 0.5 to 50
 
   flen:i = 4096
 
@@ -153,7 +153,7 @@ instr 10
   cps3:k = 15.5
   jit3:k = jitter2(totamp, amp1, cps1, amp2, cps2, amp3, cps3)
 
-  jitOn:k init 0       // JitOn, 0 to 1
+  jitOn:k init 0       // Jit on, 0 to 1
   jit:k = jit3 * jitOn
 
   // vibrato
@@ -163,12 +163,12 @@ instr 10
   vibrand:k = randh:k(0.1, ivibfrek)
   kvibfrek:k = ivibfrek + vibrand
 
-  vibOn:k init 1       // Vib, 0 to 1
+  vibOn:k init 1       // Vibrato, 0 to 1
   vib:k = oscil:k(vibamp * vibOn, kvibfrek, gSine)
 
   // shimmer
 
-  ShimOn:k init 0      // ShimOn, 0 to 1
+  ShimOn:k init 0      // Shimmer on, 0 to 1
   avgshim:i = (ampdb(0.39) / ampdb(0)) - 1
 
   shimamp:k = amp * avgshim * ShimOn
@@ -178,7 +178,7 @@ instr 10
 
   // Overshoot
 
-  kOShoot:k init 0     // OShoot, 0 to 1
+  kOShoot:k init 0     // O shoot, 0 to 1
   if0:i = i(kf0)
   iOShoot:i = i(kOShoot)
   amount:i = 0.08 * if0 * iOShoot
@@ -225,16 +225,16 @@ instr 10
   bal4:a = balance(form4, lyd)
 
   // get formant amps
-  Famp1:k init 0.68    // Formant 1 level, 0 to 1
-  Famp2:k init 0.1     // Formant 2 level, 0 to 1
-  Famp3:k init 0.04    // Formant 3 level, 0 to 1
-  Famp4:k init 0.02    // Formant 4 level, 0 to 1
+  Famp1:k init 0.68    // Formant 1: Level, 0 to 1
+  Famp2:k init 0.1     // Formant 2: Level, 0 to 1
+  Famp3:k init 0.04    // Formant 3: Level, 0 to 1
+  Famp4:k init 0.02    // Formant 4: Level, 0 to 1
 
   // Mix
   filt:a = bal1 * Famp1 + bal2 * Famp2 + bal3 * Famp3 + bal4 * Famp4
 
   // Master Volume
-  MasterVol:k init 0.505051 // Vol, 0 to 1
+  MasterVol:k init 0.505051 // Volume, 0 to 1
   aout:a = filt * MasterVol
 
   // View spectrum

@@ -42,11 +42,11 @@ instr 1
   // read in widgets
   porttime:k = linseg:k(0, 0.001, 0.1)
   kBase:k = 50                     // Base, 0.5 to 1000
-  iBase:i = 50                     // Base, 0.5 to 1000
+  iBase:i = 50                     // Base 2, 0.5 to 1000
   kBase init iBase
   kBase = portk(kBase, porttime)
   kInterval:k = 0.07               // Interval, 0.001 to 1
-  iInterval:i = 0.07               // Interval, 0.001 to 1
+  iInterval:i = 0.07               // Interval 2, 0.001 to 1
   kinterval:k init iInterval
   kInterval = portk(kInterval, porttime)
   Scatter:k = 0                    // Scatter, 0 to 1
@@ -56,14 +56,14 @@ instr 1
   Level:k init 1                   // Level, 0 to 2
   Layers:k init 8                  // Layers, 1 to 60
   Shape:k init 0                   // Shape, 0 to 3
-  HPF:k init 20                    // HPF, 20 to 20000
-  LPF:k init 20000                 // LPF, 20 to 20000
-  SepMode:k init 1                 // SepMode, 1 to 2: Linear | Exponential
-  PostHPF:k init 20                // PostHPF, 20 to 20000
-  PostLPF:k init 20000             // PostLPF, 20 to 20000
+  HPF:k init 20                    // Highpass, 20 to 20000
+  LPF:k init 20000                 // Lowpass, 20 to 20000
+  SepMode:k init 1                 // Separation mode, 1 to 2: Linear | Exponential
+  PostHPF:k init 20                // Highpass 2, 20 to 20000
+  PostLPF:k init 20000             // Lowpass 2, 20 to 20000
   Mix:k init 1                     // Mix, 0 to 1
-  PrePostFilter:k init 2           // PrePostFilter, 1 to 2: Pre-mix | Post-mix
-  TestNoise:k init 0               // TestNoise
+  PrePostFilter:k init 2           // Pre post filter, 1 to 2: Pre-mix | Post-mix
+  TestNoise:k init 0               // Test clicks
 
   if TestNoise == 1 then
   aL:a = dust2:a(1, 0.5 * randomi:k(0.5, 2, 1, 1))

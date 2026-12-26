@@ -61,29 +61,29 @@ gPartAmp30@global:k init 1 - 0.008  // 30, 0 to 1
 
 // sliders                   min | max  | exp | type | disp  | width | height | x  | y
 gfund@global:k init 440             // Fundemental (Hertz), 20 to 10000
-gamp@global:k init 0.1              // Global Amplitude, 0 to 1
+gamp@global:k init 0.1              // Global amplitude, 0 to 1
 // widget group         width | height | x | y | border
 // value_display_boxes     width | height | x | y
 
 // knobs        min  | max | exp | type | disp    | width |  x | y
-gampatt@global:k init 0.075         // Attack, .001 to 8
-gampattlev@global:k init 1          // Att. Lev, 0 to 1
-gampdec@global:k init 0.231         // Decay, 0 to 15
-gampdeclev@global:k init 0.31       // Dec. Lev., 0 to 1
-gampdec2@global:k init 1.007        // Decay 2, 0 to 15
-gampslev@global:k init 0.632        // Sustain, 0 to 1
-gamprel@global:k init 0.1           // Release, 0 to 15
+gampatt@global:k init 0.075         // Amplitude envelope: Attack, .001 to 8
+gampattlev@global:k init 1          // Amplitude envelope: Attack level, 0 to 1
+gampdec@global:k init 0.231         // Amplitude envelope: Decay, 0 to 15
+gampdeclev@global:k init 0.31       // Amplitude envelope: Decay level, 0 to 1
+gampdec2@global:k init 1.007        // Amplitude envelope: Decay 2, 0 to 15
+gampslev@global:k init 0.632        // Amplitude envelope: Sustain, 0 to 1
+gamprel@global:k init 0.1           // Amplitude envelope: Release, 0 to 15
 // set_initial_values  value         | handle
 
 // widget group    width | height | x | y | border
 // value_display_boxes     width | height | x | y
 
 // knobs         min  | max | exp | type | disp    | width |  x | y
-gmodrate@global:k init 4.2          // Mod. Rate, .001 to 20
-gvibdep@global:k init 0.004         // Vib. Depth, 0 to .1
-gtremdep@global:k init 0.17         // Trem. Depth, 0 to .5
-gmoddel@global:k init 0.5           // Delay Time, 0 to 3
-gmodrise@global:k init 0.87         // Rise Time, 0 to 5
+gmodrate@global:k init 4.2          // Modulation: Rate, .001 to 20
+gvibdep@global:k init 0.004         // Modulation: Vibrato depth, 0 to .1
+gtremdep@global:k init 0.17         // Modulation: Tremolo depth, 0 to .5
+gmoddel@global:k init 0.5           // Modulation: Delay time, 0 to 3
+gmodrise@global:k init 0.87         // Modulation: Rise time, 0 to 5
 // set_initial_values  value         | handle
 
 // set_initial_values  value         | handle

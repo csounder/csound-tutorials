@@ -14,30 +14,30 @@ nchnls    =         2
 ; ; Wave Bow
 ; ; by Colman O'Reilly
 ; ; www.csoundforlive.com
-gkatt     init      0.001     ; Attack, 0.001 to 6
-gkdec     init      1         ; Decay, 0 to 1
-gksus     init      1         ; Sustain, 0 to 1
-gkrel     init      1         ; Release, 0.001 to 6
-gklfotype init      1         ; LFO Shape, 0 to 5
+gkatt     init      0.001     ; Envelope: Attack, 0.001 to 6
+gkdec     init      1         ; Envelope: Decay, 0 to 1
+gksus     init      1         ; Envelope: Sustain, 0 to 1
+gkrel     init      1         ; Envelope: Release, 0.001 to 6
+gklfotype init      1         ; LFO: Shape, 0 to 5
 gkspread  init      0.5       ; Spread, 0 to 1
 gkdetune  init      0         ; Detune, -0.05 to 0.05
-gklfoamp  init      0         ; Lfo Amp, 0 to 2
-gklforate init      4.7       ; Lfo Rate, 0 to 20
+gklfoamp  init      0         ; LFO: Amplitude, 0 to 2
+gklforate init      4.7       ; LFO: Rate, 0 to 20
 gkq       init      0         ; Resonance, 0 to 1
-gkcenttmp init      0         ; cents
-gksemi    init      0         ; semitones
-gkvoices  init      12        ; Num Of Voices, 1 to 24
-gkpressure init      1.5      ; Bow Pressure, 1 to 5
-gkpos     init      0.127236  ; Bow Position, 0.0025 to 0.23
-gkvibf    init      0.1       ; Vibrato, 0 to 3
-gkvibamp  init      0         ; vibamp
-gkdelfo   init      0.5       ; Lfo Onset Delay, 0 to 30
-gkfco     init      20000     ; Filter Cutoff Freq, 20 to 20000
-gkfiltatt init      1         ; Filter Attack, 0.001 to 6
-gkfiltdec init      1         ; Filter Decay, 0 to 1
-gkfiltsus init      1         ; Filter Sustain, 0 to 1
-gkfiltrel init      0.5       ; Filter Release, 0.001 to 6
-gkfiltadsrbypass init      0  ; Filtadsrbypass, 0 to 1
+gkcenttmp init      0         ; Cents
+gksemi    init      0         ; Semitones
+gkvoices  init      12        ; Number of voices, 1 to 24
+gkpressure init      1.5      ; Bow pressure, 1 to 5
+gkpos     init      0.127236  ; Bow position, 0.0025 to 0.23
+gkvibf    init      0.1       ; Vibrato: Vibrato, 0 to 3
+gkvibamp  init      0         ; Vibrato: Amplitude
+gkdelfo   init      0.5       ; LFO: Onset delay, 0 to 30
+gkfco     init      20000     ; Filter: Cutoff frequency, 20 to 20000
+gkfiltatt init      1         ; Filter: Attack, 0.001 to 6
+gkfiltdec init      1         ; Filter: Decay, 0 to 1
+gkfiltsus init      1         ; Filter: Sustain, 0 to 1
+gkfiltrel init      0.5       ; Filter: Release, 0.001 to 6
+gkfiltadsrbypass init      0  ; Filter: ADSR bypass, 0 to 1
 
           turnon    2
 

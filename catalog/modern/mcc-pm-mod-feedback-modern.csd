@@ -21,16 +21,16 @@ gExit@global:k init 0                          // Exit
 // value display boxes     width | height | x |  y
 
 // min  |   max | exp | type |   disp     | width | height | x | y
-gbasefreq@global:k init 100                    // Base Frequency, 20 to 20000
-gindex@global:k init 3                         // Modulation Index, 0 to 100
-gCarAmp@global:k init 0.842                    // Carrier Amplitude, 0 to 30000
-gFBRatio@global:k init 0.2                     // Feedback Ratio, 0 to 1
+gbasefreq@global:k init 100                    // Base frequency, 20 to 20000
+gindex@global:k init 3                         // Modulation index, 0 to 100
+gCarAmp@global:k init 0.842                    // Carrier amplitude, 0 to 30000
+gFBRatio@global:k init 0.2                     // Feedback ratio, 0 to 1
 // borders    itype, ifont, isize, iwidth, iheight, ix, iy
 
 // min | max | step | type | width | height | x  | y
 gCarRatio@global:k init 1                      // , .125 to 8
 gModRatio@global:k init 1                      // , .125 to 8
-gPeakDev@global:k init 0                       // Peak Deviation, 0 to 10000
+gPeakDev@global:k init 0                       // Peak deviation, 0 to 10000
 // flbutbank  type | numx | numy | width | height | x | y | iopcode | p1 | p2 | p3
 gmode@global:k init 0
 // text boxes       type | font | size | width | height | x | y

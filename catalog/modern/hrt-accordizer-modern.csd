@@ -76,13 +76,13 @@ instr 1                         // master instrument
   // ;get live input
   inchnl:k init 1               // inchnl, 1 to 1e+12
   LiveInPre:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
-  ingaindb:k init 0.276923      // ingaindb, -40 to 12
+  ingaindb:k init 0.276923      // Input gain, -40 to 12
   LiveInGain:k = ampdb(ingaindb)
   LiveInPost:a = LiveInPre * LiveInGain
 
   // ;show live input
   gTrigDisp@global:k = metro(10)
-  gshowdb@global:k init 1       // showdb, 0 to 1: raw amps | dB
+  gshowdb@global:k init 1       // Range, 0 to 1: raw amps | dB
   gdbrange@global:k init 50     // dbrange, 1 to 1e+12
   ShowLED_a "LiveInPre", LiveInPre, gTrigDisp, gshowdb, gdbrange
   ShowOver_a "LiveInPreOver", LiveInPre, gTrigDisp, 2
@@ -90,10 +90,10 @@ instr 1                         // master instrument
   ShowOver_a "LiveInPostOver", LiveInPost, gTrigDisp, 2
 
   // ;get values for transpositions
-  rmstim:k init 0.001           // rmstim, 0.001 to 1
-  threshup:k init -20           // threshup, -50 to 0
+  rmstim:k init 0.001           // Accordizer: Current RMS, 0.001 to 1
+  threshup:k init -20           // Accordizer: Upper threshold, -50 to 0
   centup:k init 50              // centup, 0 to 1e+12
-  threshlow:k init -40          // threshlow, -50 to 0
+  threshlow:k init -40          // Accordizer: Lower threshold, -50 to 0
   centlow:k init 450            // centlow, 0 to 1e+12
 
   // ;analyze rms and show it
@@ -130,7 +130,7 @@ instr 1                         // master instrument
   mix:a = trans1 + trans2 + trans3 + trans4 + trans5 + trans6
 
   // ;output
-  outgaindb:k init -0.696774    // outgaindb, -40 to 12
+  outgaindb:k init -0.696774    // Output gain, -40 to 12
   aout:a = mix * ampdb(outgaindb)
   outs aout * 0.38, aout * 0.38
 

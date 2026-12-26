@@ -66,29 +66,29 @@ aMixL, aMixR RecursiveInstrument inum, ivel, iLayers, iIntSemis, iCount+1
           endop
 
           instr     1                                   ; READ IN WIDGETS. ALWAYS ON.
-gkBowPos  init      0.127236                            ; BowPos, 0.01 to 0.5
+gkBowPos  init      0.127236                            ; Bow position: Position, 0.01 to 0.5
 gkPEnv    chnget    "PEnv"
-gkvibamp  init      0.006                               ; vibamp, 0 to 0.3
-gkvibf    init      3.5                                 ; vibf, 0 to 30
-gkVibRise init      2                                   ; VibRise, 0 to 7
-gkDereg   init      1                                   ; Dereg, 0 to 5
-gkLegTime init      0.2                                 ; LegTime, 0.001 to 2
-gkRvbSize init      0.7                                 ; RvbSize, 0 to 0.99
-gkRvbDryWet init      0.4                               ; RvbDryWet, 0 to 1
+gkvibamp  init      0.006                               ; Vibrato: Depth, 0 to 0.3
+gkvibf    init      3.5                                 ; Vibrato: Rate, 0 to 30
+gkVibRise init      2                                   ; Vibrato: Rise, 0 to 7
+gkDereg   init      1                                   ; Vibrato: Deregulate, 0 to 5
+gkLegTime init      0.2                                 ; Polyphony: Time, 0.001 to 2
+gkRvbSize init      0.7                                 ; Reverb: Size, 0 to 0.99
+gkRvbDryWet init      0.4                               ; Reverb: Dry/wet, 0 to 1
 gkDry     table     gkRvbDryWet, giDry, 1
 gkWet     table     gkRvbDryWet, giWet, 1
-gkPosIRnd init      0.05                                ; PosIRnd, 0 to 0.2
-gkPosA    init      0.05                                ; PosA, 0 to 1
-gkPosF    init      0.5                                 ; PosF, 0.1 to 50
-gklevel   init      1                                   ; level, 0 to 3
-gkPanWidth init      0.2                                ; PanWidth, 0 to 1
-gkKybdShift init      0                                 ; KybdShift, 0 to 127
-gkKybdScale init      1                                 ; KybdScale, 0 to 1
-gkLayers  init      1                                   ; Layers, 1 to 10
-gkIntSemis init      2                                  ; IntSemis, 0 to 12
-gkDetune  init      0                                   ; Detune, 0 to 100
+gkPosIRnd init      0.05                                ; Bow position: Random offset, 0 to 0.2
+gkPosA    init      0.05                                ; Bow position: Modulation amplitude, 0 to 1
+gkPosF    init      0.5                                 ; Bow position: Modulation frequency, 0.1 to 50
+gklevel   init      1                                   ; Output: Level, 0 to 3
+gkPanWidth init      0.2                                ; Output: Pan spread, 0 to 1
+gkKybdShift init      0                                 ; Keyboard: Shift, 0 to 127
+gkKybdScale init      1                                 ; Keyboard: Scale, 0 to 1
+gkLayers  init      1                                   ; Layers: Layers, 1 to 10
+gkIntSemis init      2                                  ; Layers: Semitones, 0 to 12
+gkDetune  init      0                                   ; Layers: Detune, 0 to 100
 
-gklegato  init      0                                   ; legato
+gklegato  init      0                                   ; Polyphony: Legato
           if changed(gklegato)==1 then
           if gklegato==1 then
           chnset    "visible(1)", "LegTimeID"
@@ -100,7 +100,7 @@ gklegato  init      0                                   ; legato
           endif
 
 ; PRESETS
-kpreset   init      1                                   ; preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+kpreset   init      1                                   ; Presets preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 
           if changed(kpreset)==1 then
 ; N 'PAtt'PAttLev'PDec'PSus'PRel'BowPos  'PosIRnd'PosA'PosF'KybdScale'KybdShift'vibamp'vibf'VibRise'Dereg'legato'LegMode'LegTime'RvbDryWet'RvbSize'PanWidth'level'Layers'IntSemis'Detune
@@ -413,7 +413,7 @@ kOldNum   init      p4                                  ; OLD NOTE NUMBER = FIRS
           reinit    S_CURVE_2                           ; BEGIN A REINITIALISATION PASS FROM LABEL
           endif                                         ; END OF CONDITIONAL BRANCH
 S_CURVE_2:                                              ; A LABEL. REINITIALISATION BEGINS FROM HERE.
-iLegMode  =         1                                   ; LegMode, 1 to 2: Fixed Rate | Fixed Time
+iLegMode  =         1                                   ; Polyphony: Mode, 1 to 2: Fixed Rate | Fixed Time
 idiff     =         iLegMode == 0 ? 1+abs(i(gknum)-i(kOldNum)) : 1 ; ABSOLUTE DIFFERENCE BETWEEN OLD NOTE AND NEW NOTE IN STEPS (+ 1)
 knum      sspline   (gkLegTime*idiff)+ksmps/sr, i(kOldNum), i(gknum), 1 ; CALL sspline UDO (PORTAMENTO TIME MULTIPLIED BY NOTE GAP (idiff))
           rireturn                                      ; RETURN FROM INITIALISATION PASS
@@ -428,11 +428,11 @@ knum      =         p4
 
 knum      +=        p6
 
-iPAtt     =         0.1                                 ; PAtt, 0.001 to 3
-iPAttLev  =         -0.4                                ; PAttLev, -90 to -0.4
-iPDec     =         0.1                                 ; PDec, 0.001 to 3
-iPSus     =         -90                                 ; PSus, -90 to -0.4
-iPRel     =         0.1                                 ; PRel, 0.001 to 3
+iPAtt     =         0.1                                 ; Bow pressure: Attack, 0.001 to 3
+iPAttLev  =         -0.4                                ; Bow pressure: Attack level, -90 to -0.4
+iPDec     =         0.1                                 ; Bow pressure: Decay, 0.001 to 3
+iPSus     =         -90                                 ; Bow pressure: Sustain, -90 to -0.4
+iPRel     =         0.1                                 ; Bow pressure: Release, 0.001 to 3
 
 ; KEYBOARD NOTE NUMBER SCALING
 knum      =         (knum*gkKybdScale)+gkKybdShift

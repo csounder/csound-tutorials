@@ -18,15 +18,15 @@ nchnls = 2
 gOnOff@global:k init 1                      // On/Off
 
 // counters       min | max | STEP1 | STEP2 | type | width | height | x  | y | opcode
-gmaxtracks@global:k init 30                 // Max. No. Tracks, 1 to 100
-gminpts@global:k init 1                     // Min. Points, 1 to 20
+gmaxtracks@global:k init 30                 // Maximum no tracks, 1 to 100
+gminpts@global:k init 1                     // Minimum points, 1 to 20
 // value display boxes  label | width | height | x | y
 
 // sliders       min | max | exp | type |     disp   | width | height | x  | y
 gthresh@global:k init 0.003                 // Threshold, 0 to 1
-gscal@global:k init 0.5                     // Amplitude Scaling, 0 to 1
+gscal@global:k init 0.5                     // Amplitude scaling, 0 to 1
 gtrans@global:k init 1                      // Transposition, 0.125 to 4
-gmaxgap@global:k init 3                     // Maximum Gap, 1 to 10
+gmaxgap@global:k init 3                     // Maximum gap, 1 to 10
 // set initial values for valuators value | handle
 
 // instructions and info panel                 width | height | x | y

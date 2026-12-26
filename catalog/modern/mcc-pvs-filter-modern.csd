@@ -22,16 +22,16 @@ gOnOff@global:k init 1                           // On/Off
 // value display boxes label  | width | height | x |  y
 
 // counters       min | max | STEP1 | STEP2 | type | width | height | x |  y  | opcode p1 p2  p3
-gpartials@global:k init 8                        // No. of Partials, 1 to 60
+gpartials@global:k init 8                        // No of partials, 1 to 60
 goffset@global:k init 0                          // Offset, 0 to 59
 gmode@global:k init 1                            // Mode, 1 to 2
 // sliders                     min | max   | exp | type |   disp     | width | height | x   | y
 gpow@global:k init 1                             // Power, 0.01 to 2
 gfreq@global:k init 250                          // Frequency, 20 to 10000
-gmltfreq@global:k init 1                         // Mult Frequency, 0.1 to 2
-gDrySigGain@global:k init 0                      // Dry Signal, 0 to 1
-gFiltSigGain@global:k init 0                     // Filter Signal, 0 to 1
-gResSigGain@global:k init 1                      // Resultant Signal, 0 to 10
+gmltfreq@global:k init 1                         // Mult frequency, 0.1 to 2
+gDrySigGain@global:k init 0                      // Mixer: Dry signal, 0 to 1
+gFiltSigGain@global:k init 0                     // Mixer: Filter signal, 0 to 1
+gResSigGain@global:k init 1                      // Mixer: Resultant signal, 0 to 10
 // modify valuator label sizes
 
 // general_text_settings   size | font |  align | red | green | blue

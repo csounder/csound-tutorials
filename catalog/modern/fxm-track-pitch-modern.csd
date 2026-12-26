@@ -25,7 +25,7 @@ instr 1                                 // gui ;(always on - see score) plays fi
   gskip@global:k init 0                 // Skip
 
   gupdte@global:k init 0.01             // Update
-  gklo@global:k init 4                  // Lower, 4 to 14
+  gklo@global:k init 4                  // Lower pitch detection limit oct, 4 to 14
   gkhi@global:k init 11.02              // Upper
 
   if gklo > gkhi - delta then
@@ -40,10 +40,10 @@ instr 1                                 // gui ;(always on - see score) plays fi
   gkq@global:k init 10                  // Q_Filters
   grolloff@global:k init 0.751          // Rolloff
 
-  gfrqs@global:k init 120               // Divisions, 1 to 120
+  gfrqs@global:k init 120               // Octave divisions, 1 to 120
   gconf@global:k init 10                // Conformations, 1 to 100
-  gocts@global:k init 6                 // Decimations, 1 to 100
-  gnptls@global:k init 10               // Harmonics, 1 to 50
+  gocts@global:k init 6                 // Octave decimations, 1 to 100
+  gnptls@global:k init 10               // No of harmonics, 1 to 50
   endif
 
   kSwitch:k = changed(gupdte, gklo, gkhi, gdbthresh, gfrqs, gconf, gstrt, gocts, gkq, gnptls, grolloff) // GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)

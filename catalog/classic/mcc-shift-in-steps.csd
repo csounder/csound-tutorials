@@ -229,12 +229,12 @@ aInR      =         aInL
 ; aInR  = aInL
 
 kFeedback init      0.9                           ; Feedback, 0 to 1
-kNIter    init      1                             ; NIter, 1 to 10
+kNIter    init      1                             ; Iterations, 1 to 10
 
 kDelay    =         0.1                           ; Delay, 0.01 to 4
 kSmooth   init      0                             ; Smooth, 0 to 99
 kMode     init      1                             ; Mode, 1 to 3: Feedback | Iteration | Harmonic
-kIntervalMode init      1                         ; IntervalMode, 1 to 2: Semitone | Ratio
+kIntervalMode init      1                         ; Interval, 1 to 2: Semitone | Ratio
 
           if changed(kIntervalMode)==1 then       ; semitones mode
           if kIntervalMode==1 then
@@ -247,8 +247,8 @@ kIntervalMode init      1                         ; IntervalMode, 1 to 2: Semito
           endif
 
           if kIntervalMode==1 then
-kSemitones =         7                            ; Semitones, -48 to 48
-kSnap     init      1                             ; Snap
+kSemitones =         7                            ; Semitones: Semitones, -48 to 48
+kSnap     init      1                             ; Semitones: Snap
           if kSnap==1 then
           if frac(kSemitones)!=0 then
 kSemitones =         round(kSemitones)
@@ -257,8 +257,8 @@ kSemitones =         round(kSemitones)
           endif
 kRatio    =         semitone(kSemitones)
           else
-kNumerator init      3                            ; Numerator, 1 to 99
-kDenominator init      2                          ; Denominator, 1 to 99
+kNumerator init      3                            ; Ratio: Numerator, 1 to 99
+kDenominator init      2                          ; Ratio: Denominator, 1 to 99
 kRatio    =         kNumerator/kDenominator
 kSemitones =         log2(kRatio)*12
           endif
@@ -292,7 +292,7 @@ UPDATE:
 iWfn      =         giHanning + i(kWindow) - 1
 
           if kMode==1 then
-kFBMethod init      1                             ; FBMethod, 1 to 2: Indiv. | Global
+kFBMethod init      1                             ; Feedback method, 1 to 2: Indiv. | Global
 
           if kFBMethod==1 then
 aPS_L, aPS_R pitchshifter aInL, aInR, kRatio, kFeedback, kDelay, kSmooth, iMaxDelay, iWfn

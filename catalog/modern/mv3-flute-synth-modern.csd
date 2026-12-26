@@ -20,11 +20,11 @@ instr 1
 
   amp:i = 1 * p5 / 127
   freq:i = cpsmidinn(p4)
-  jet:k init 0.08                                 // jet, 0.08 to 0.56
-  vibf:k init 1                                   // vib, 0 to 12
-  ngain:k init 0.1                                // noise, 0 to 0.6
+  jet:k init 0.08                                 // Jet, 0.08 to 0.56
+  vibf:k init 1                                   // Vibrato, 0 to 12
+  ngain:k init 0.1                                // Noise, 0 to 0.6
   stiff:k = chnget:k("stiff")
-  vamp:k init 0                                   // vibamp, 0 to 1
+  vamp:k init 0                                   // Vibrato amplitude, 0 to 1
 
   att:i = 0.1
   detk:i = 0.1

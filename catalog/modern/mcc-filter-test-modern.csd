@@ -21,31 +21,31 @@ gBalance@global:k init 0                // Balance On/Off
 // value display boxes   label  | width | height | x | y
 
 // counters       min | max | STEP1 | STEP2 | type | width | height |  x  | y | opcode
-gscl@global:k init 1                    // Scaling Mode, 0 to 2
+gscl@global:k init 1                    // Scaling mode, 0 to 2
 gskip@global:k init 0                   // Init. 0=On 1=Off, 0 to 1
 gnumlayer@global:k init 3               // Number of Layers, 1 to 500
-gnpol@global:k init 2                   // Num. Poles, 2 to 80
-gkind@global:k init 0                   // Filter Design, 0 to 3
+gnpol@global:k init 2                   // Number of poles, 2 to 80
+gkind@global:k init 0                   // Filter design, 0 to 3
 gscl2@global:k init 0                   // Scaling, 0 to 1
 // text boxes      itype, ifont, isize, iwidth, iheight, ix, iy
 
 // text boxes      type | font | size | width | height | x |  y
 
 // sliders                    min | max | exp | type |  disp   | width | height | x   | y
-gkcf@global:k init 1000                 // Filter Centre Frequency, 20 to 20000
+gkcf@global:k init 1000                 // Filter center frequency, 20 to 20000
 gkbw@global:k init 1000                 // Bandwidth, 0.1 to 10000
 gres@global:k init 0                    // Resonance, 0 to 1
 gdist@global:k init 0                   // Distortion, 0 to 1
-gamp@global:k init 1                    // Output Amplitude Scaling, 0 to 8
-gPinkAmp@global:k init 0.6              // AMPLITUDE:, 0 to 1
-gSawAmp@global:k init 0.4               // AMPLITUDE:, 0 to 1
-gSawFrq@global:k init 100               // FREQUENCY:, 1 to 2000
-gSqAmp@global:k init 0.4                // AMPLITUDE:, 0 to 1
-gSqFrq@global:k init 100                // FREQUENCY:, 1 to 2000
-gLiveGain@global:k init 0.5             // GAIN:, 0 to 1
-gpbr@global:k init 1                    // Pass Band Ripple, 0.1 to 50
-gsba@global:k init -60                  // Stop Band Attenuation, -120 to -1
-gasym@global:k init 0.5                 // Assymmetry, 0 to 0.5
+gamp@global:k init 1                    // Output amplitude scaling, 0 to 8
+gPinkAmp@global:k init 0.6              // Input: Amplitude:, 0 to 1
+gSawAmp@global:k init 0.4               // Input: Amplitude: 2, 0 to 1
+gSawFrq@global:k init 100               // Input: Frequency:, 1 to 2000
+gSqAmp@global:k init 0.4                // Input: Amplitude: 3, 0 to 1
+gSqFrq@global:k init 100                // Input: Frequency: 2, 1 to 2000
+gLiveGain@global:k init 0.5             // Input: Gain, 0 to 1
+gpbr@global:k init 1                    // Pass band ripple, 0.1 to 50
+gsba@global:k init -60                  // Stop band attenuation, -120 to -1
+gasym@global:k init 0.5                 // Asymmetry, 0 to 0.5
 
 // general_text_settings   size | font |  align | red | green | blue
 

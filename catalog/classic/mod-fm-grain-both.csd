@@ -71,7 +71,7 @@ isamplepos2 =         0
 isamplepos3 =         0
 isamplepos4 =         0
 
-kTimeRate =         1                                       ; time pointer rate
+kTimeRate =         1                                       ; Time pointer rate
 asamplepos1 phasor    kTimeRate / kfildur1
 asamplepos2 phasor    kTimeRate / kfildur2
 asamplepos3 phasor    kTimeRate / kfildur3

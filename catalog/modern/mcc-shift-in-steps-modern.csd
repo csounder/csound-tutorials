@@ -227,12 +227,12 @@ instr 1
   // aInR  = aInL
 
   Feedback:k init 0.9                   // Feedback, 0 to 1
-  NIter:k init 1                        // NIter, 1 to 10
+  NIter:k init 1                        // Iterations, 1 to 10
 
   kDelay:k = 0.1                        // Delay, 0.01 to 4
   Smooth:k init 0                       // Smooth, 0 to 99
   kMode:k init 1                        // Mode, 1 to 3: Feedback | Iteration | Harmonic
-  IntervalMode:k init 1                 // IntervalMode, 1 to 2: Semitone | Ratio
+  IntervalMode:k init 1                 // Interval, 1 to 2: Semitone | Ratio
 
   if changed(IntervalMode) == 1 then    // semitones mode
   if IntervalMode == 1 then
@@ -245,8 +245,8 @@ instr 1
   endif
 
   if IntervalMode == 1 then
-  Semitones:k = 7                       // Semitones, -48 to 48
-  Snap:k init 1                         // Snap
+  Semitones:k = 7                       // Semitones: Semitones, -48 to 48
+  Snap:k init 1                         // Semitones: Snap
   if Snap == 1 then
   if frac(Semitones) != 0 then
   Semitones = round(Semitones)
@@ -255,8 +255,8 @@ instr 1
   endif
   Ratio:k = semitone(Semitones)
   else
-  Numerator:k init 3                    // Numerator, 1 to 99
-  Denominator:k init 2                  // Denominator, 1 to 99
+  Numerator:k init 3                    // Ratio: Numerator, 1 to 99
+  Denominator:k init 2                  // Ratio: Denominator, 1 to 99
   Ratio = Numerator / Denominator
   Semitones = log2(Ratio) * 12
   endif
@@ -290,7 +290,7 @@ UPDATE:
   Wfn:i = gHanning + i(kWindow) - 1
 
   if kMode == 1 then
-  FBMethod:k init 1                     // FBMethod, 1 to 2: Indiv. | Global
+  FBMethod:k init 1                     // Feedback method, 1 to 2: Indiv. | Global
 
   if FBMethod == 1 then
   PS_L:a, PS_R:a pitchshifter InL, InR, Ratio, Feedback, kDelay, Smooth, MaxDelay, Wfn

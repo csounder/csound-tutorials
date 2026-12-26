@@ -28,12 +28,12 @@ amix      ntrpol    ain, aout, kmix     ; CREATE DRY/WET MIX
           endop
 
           instr     1
-kmix      init      1                   ; mix, 0 to 1
-klev      init      0.5                 ; lev, 0 to 1
-kfreeza   init      0                   ; freeza
-kfreezf   init      0                   ; freeza
-kfreezb   init      0                   ; freezb
-klock     init      0                   ; lock
+kmix      init      1                   ; Mix: Mix, 0 to 1
+klev      init      0.5                 ; Mix: Level, 0 to 1
+kfreeza   init      0                   ; Freeze: Amplitude
+kfreezf   init      0                   ; Freeze: Amplitude 2
+kfreezb   init      0                   ; Freeze: Both
+klock     init      0                   ; Freeze: Lock phases
 
 ; triggering of 'Freeze All' mode
 kon       =         1
@@ -51,9 +51,9 @@ ainL      diskin2   "fox.wav", 1, 0, 1  ; the live input
 ainR      =         ainL
 
 ; auto freeze triggering
-kauto     init      0                   ; auto
-kthresh   init      0.1                 ; thresh, 0.001 to 0.5
-kdelay    init      0.1                 ; delay, 0.0001 to 0.5
+kauto     init      0                   ; Auto: On
+kthresh   init      0.1                 ; Auto: Threshold, 0.001 to 0.5
+kdelay    init      0.1                 ; Auto: Delay, 0.0001 to 0.5
           if kauto==1 then              ; if 'Auto' is on
 krms      rms       ainL+ainR           ; scan RMS of audio signal
 ktrig     trigger   krms, kthresh, 0    ; if signal crosses threshold upwards
@@ -72,7 +72,7 @@ kofftrig  trigger   kauto, 0.5, 1       ; when 'Auto' is turned off generate a t
           endif
 
 ; SET FFT ATTRIBUTES
-kFFT      init      4                   ; FFT, 1 to 7: 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
+kFFT      init      4                   ; Mix: FFT size, 1 to 7: 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
 
           if changed:k(kFFT)==1 then
           reinit    update

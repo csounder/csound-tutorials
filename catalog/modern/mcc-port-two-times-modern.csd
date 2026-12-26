@@ -17,8 +17,8 @@ nchnls = 2
 
 // sliders                    min   |  max | exp | type |   disp   | width | height | x  | y
 goct@global:k init 8        // Octave (input / kin), 6 to 12
-gUpPort@global:k init 0.01  // Portamento Time (Up / kUpPort), 0.0001 to 5
-gDnPort@global:k init 5     // Portamento Time (Down / kDnPort), 0.0001 to 5
+gUpPort@global:k init 0.01  // Portamento time up k up port, 0.0001 to 5
+gDnPort@global:k init 5     // Portamento time down k down port, 0.0001 to 5
 ggain@global:k init 0.5     // Gain, 0 to 1
 // text boxes            type | font | size | width | height | x |  y
 

@@ -19,7 +19,7 @@ nchnls = 2
 // text boxes                 type | font | size | width | height | x | y
 // switches                            on | off | type | width | height | x | y | opcode
 gMIDItoDensity@global:k init 0                            // Density
-gMIDItoPitch@global:k init 1                              // Pitch
+gMIDItoPitch@global:k init 1                              // Pitch: On
 
 // switches                    on | off | type | width | height | x | y | opcode | ins | starttim | dur
 gOnOff@global:k init 1                                    // On/Off(MIDI)
@@ -29,16 +29,16 @@ gfreeze@global:k init 1                                   // Freeze
 
 // sliders                    min |   max  | exp | type |  disp    | width | height | x | y
 gamp@global:k init 0.5                                    // Amplitude, 0 to 1
-gfreq@global:k init 20                                    // Density (Grain per Sec.), 1 to 2000
-gpitch@global:k init 1                                    // Pitch, -2 to 2
-gprate@global:k init 1                                    // Progress Rate, -2 to 2
-ggrsize@global:k init 0.05                                // Grain Size, .001 to 1
-gfreqOS@global:k init 0                                   // Grain Density Offset, 0 to 1
-gsizeOS@global:k init 0                                   // Grain Size Random Offset, 0 to 1
-gAtt@global:k init 0.05                                   // Attack Time, 0.05 to 10
+gfreq@global:k init 20                                    // Density grain per sec., 1 to 2000
+gpitch@global:k init 1                                    // Pitch: Pitch, -2 to 2
+gprate@global:k init 1                                    // Progress rate, -2 to 2
+ggrsize@global:k init 0.05                                // Grain: Size, .001 to 1
+gfreqOS@global:k init 0                                   // Grain: Density offset, 0 to 1
+gsizeOS@global:k init 0                                   // Grain: Size random offset, 0 to 1
+gAtt@global:k init 0.05                                   // Attack time, 0.05 to 10
 gRel@global:k init 0.05                                   // Release, 0.05 to 10
-gwfn@global:k init 1                                      // Grain Envelope, 1 to 6
-gsfn@global:k init 3                                      // Source Sound, 1 to 3
+gwfn@global:k init 1                                      // Grain: Envelope, 1 to 6
+gsfn@global:k init 3                                      // Source sound, 1 to 3
 // text boxes                       type | font | size | width | height | x | y
 
 // instructions and info panel
@@ -47,7 +47,7 @@ gsfn@global:k init 3                                      // Source Sound, 1 to 
 
 // record output panel
 // buttons                         label       | on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gfileopen@global:k init 0                                 // File Open
+gfileopen@global:k init 0                                 // File open
 grecord@global:k init 0                                   // Record
 
 // end of fltk interface code

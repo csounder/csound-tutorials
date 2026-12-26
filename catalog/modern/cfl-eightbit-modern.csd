@@ -18,10 +18,10 @@ seed 0
 instr 1
   setksmps 1
 
-  param1:k init 12         // Param1, 0 to 255
-  param2:k init 8          // Param2, 0 to 255
-  param3:k init 63         // Param3, 0 to 255
-  param4:k init 4          // Param4, 0 to 255
+  param1:k init 12         // Param 1, 0 to 255
+  param2:k init 8          // Param 2, 0 to 255
+  param3:k init 63         // Param 3, 0 to 255
+  param4:k init 4          // Param 4, 0 to 255
 
   Selector:k init 0        // Selector, 0 to 1
 

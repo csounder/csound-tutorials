@@ -30,15 +30,15 @@ instr 1
 
   InL:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   InR:a = InL
-  InGain:k = 1                           // InGain, 0 to 1
+  InGain:k = 1                           // In gain, 0 to 1
   PortTime:k = linseg:k(0, 0.001, 0.1)
   InGain = portk(InGain, PortTime)
 
   InL *= InGain
   InR *= InGain
 
-  DlyTimL:k init 0.2                     // DlyTimL, 0.01 to 5
-  DlyTimR:k init 0.2                     // DlyTimR, 0.01 to 5
+  DlyTimL:k init 0.2                     // Time L, 0.01 to 5
+  DlyTimR:k init 0.2                     // Time R, 0.01 to 5
   Link:k init 0                          // Link
 
   // code for linking delay time controls
@@ -50,9 +50,9 @@ instr 1
   endif
   endif
 
-  TimeScale:k init 1                     // TimeScale, 0.01 to 1
+  TimeScale:k init 1                     // Time scale, 0.01 to 1
 
-  DecayTime:k init 10                    // DecayTime, 0.001 to 60
+  DecayTime:k init 10                    // Decay time, 0.001 to 60
 
   // calculate feedback ratio for chosen RT60 value (left channel)
   NumL:k = DecayTime / (DlyTimL * TimeScale)
@@ -64,12 +64,12 @@ instr 1
   StepR:k = -60 / NumR
   FeedbackR:k = ampdbfs(StepR)
 
-  PanL:k init 0                          // PanL, 0 to 1
-  PanR:k init 1                          // PanR, 0 to 1
+  PanL:k init 0                          // Pan L, 0 to 1
+  PanR:k init 1                          // Pan R, 0 to 1
 
   MaxDelay:i = 5
 
-  kFFTsize:k init 2                      // FFTsize, 1 to 4: 512 | 1024 | 2048 | 4096
+  kFFTsize:k init 2                      // FFT size, 1 to 4: 512 | 1024 | 2048 | 4096
 
   if changed:k(kFFTsize) == 1 then
   reinit RESTART
@@ -89,7 +89,7 @@ RESTART:
   rireturn
 
   // dry/wet control
-  DryWet:k init 0.5                      // DryWet, 0 to 1
+  DryWet:k init 0.5                      // Dry/wet, 0 to 1
   Dry:k = limit:k((2 - DryWet * 2), 0, 1)
   Wet:k = limit:k((DryWet * 2), 0, 1)
 

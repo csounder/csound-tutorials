@@ -29,15 +29,15 @@ endop
 instr 10                                // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gingain@global:k init 0.13            // LiveGain, 0 to 1
-  gfblvl@global:k init 0.7              // FBLevel, 0 to 1
-  fco:k init 0.89965                    // CutFreq, 0 to 1
+  gingain@global:k init 0.13            // Live gain, 0 to 1
+  gfblvl@global:k init 0.7              // Feedback level, 0 to 1
+  fco:k init 0.89965                    // Cut frequency, 0 to 1
   gfco@global:k = tablei:k(fco, gExp1, 1)
 
   gpitchm@global:k init 1               // Modulation, 0 to 20
   gmix@global:k init 0.5                // Mix, 0 to 1
   gamp@global:k init 0.6                // Amplitude, 0 to 1
-  gskip@global:k init 0                 // Init
+  gskip@global:k init 0                 // Initial
   ginput@global:k init 0                // Input
   endif
 endin

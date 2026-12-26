@@ -25,13 +25,13 @@ gktrig    init      1                                      ; Trigger
 
 ; TEXT BOX     MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  |  Y
 ; COUNTERS            MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT |  X | Y  | OPCODE
-gknote2   init      72                                     ; New Note, 0 to 127
+gknote2   init      72                                     ; New note, 0 to 127
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                    MIN   | MAX | EXP | TYPE |   DISP  | WIDTH | HEIGHT | X   | Y
-gkdur     init      10                                     ; Spline Duration, 0.1 to 3000
+gkdur     init      10                                     ; Spline duration, 0.1 to 3000
 gkcurve   init      2                                      ; Curve, -8 to 8
-gkamp     init      0.2                                    ; Tone Amplitude, 0 to 1
+gkamp     init      0.2                                    ; Tone amplitude, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 

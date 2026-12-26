@@ -20,13 +20,13 @@ gkOnOff   init      0                                           ; Shake!
 
 ; SLIDERS                     MIN | MAX     | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X  | Y
 gkamp     init      0.6                                         ; Amplitude, 0 to 1
-gkdettack init      .01                                         ; idettack (i-rate), .001 to 1
-gknum     init      32                                          ; Number of Timbrels (i-rate), .0001 to 100
-gkdamp    init      .47                                         ; Damp (i-rate), 0 to .75
-gkmaxshake init      0                                          ; Energy Feedback (i-rate), 0 to 1
-gkfreq    init      2300                                        ; Main Resonant Frequency (i-rate), 200 to 8000
-gkfreq1   init      5600                                        ; 1st Resonant Frequency (i-rate), 200 to 8000
-gkfreq2   init      8100                                        ; 2nd Resonant Frequency (i-rate), 200 to 8000
+gkdettack init      .01                                         ; Detected attack, .001 to 1
+gknum     init      32                                          ; Number of timbrels, .0001 to 100
+gkdamp    init      .47                                         ; Damp, 0 to .75
+gkmaxshake init      0                                          ; Energy feedback, 0 to 1
+gkfreq    init      2300                                        ; Main resonant frequency, 200 to 8000
+gkfreq1   init      5600                                        ; 1st resonant frequency, 200 to 8000
+gkfreq2   init      8100                                        ; 2nd resonant frequency, 200 to 8000
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 

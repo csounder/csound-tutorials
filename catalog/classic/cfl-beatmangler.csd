@@ -17,12 +17,12 @@ nchnls    =         2
 ; ;  csoundblog.com
 ; ; Adapted for CsoundForLive by Colman O'Reilly
 ; ;  www.csoundforlive.com
-gkdur     init      0                      ; dur
-gkstuttermin init      5                   ; Min Stutters, 1 to 10
-gkstuttermax init      15                  ; Max Stutters, 1 to 30
-gkodds    init      0.5                    ; Stutter Odds, 0 to 1
+gkdur     init      0                      ; Duration
+gkstuttermin init      5                   ; Minimum stutters, 1 to 10
+gkstuttermax init      15                  ; Maximum stutters, 1 to 30
+gkodds    init      0.5                    ; Stutter odds, 0 to 1
 gkwin     init      1                      ; Envelope, 1 to 11
-gksteps   init      32                     ; Num Of Steps, 1 to 32
+gksteps   init      32                     ; Number of steps, 1 to 32
 
           seed      0
 
@@ -54,7 +54,7 @@ giWin9    ftgen     11, 0, 4096, 20, 9, 1
 ktrig     metro     100
           if (ktrig == 1) then
 
-kchange   init      0                      ; change
+kchange   init      0                      ; Change
           endif
 
 kSwitch   changed   kchange

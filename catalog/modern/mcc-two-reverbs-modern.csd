@@ -14,14 +14,14 @@ nchnls = 2
 // Author: Iain McCurdy (2012)
 
 instr 1
-  scType:k init 1                    // scType
-  freeType:k init 0                  // freeType
+  scType:k init 1                    // Reverbsc
+  freeType:k init 0                  // Freeverb
   type:k = (scType == 1 ? 0 : 1)
-  fblvl:k init 0.8                   // fblvl, 0 to 1
-  fco:k = 0.6                        // fco, 0 to 1
-  pitchm:k init 1                    // pitchm, 0 to 20
-  mix:k init 1                       // mix, 0 to 1
-  amp:k init 1                       // amp, 0 to 1
+  fblvl:k init 0.8                   // Size, 0 to 1
+  fco:k = 0.6                        // Damping, 0 to 1
+  pitchm:k init 1                    // Pitch modulation, 0 to 20
+  mix:k init 1                       // Mix, 0 to 1
+  amp:k init 1                       // Level, 0 to 1
 
   if changed(type) == 1 || timeinstk() == 1 then
   Smsg:S = sprintfk("visible(%d)", 1 - type)

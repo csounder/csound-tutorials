@@ -30,34 +30,34 @@ giLength  filelen   "flute.aiff"
           turnoff
           igoto EMPTY
           endif
-istart    =         0      // sampstart, 0 to 100
-iloopmd   =         0      // loopmode, 0 to 2
+istart    =         0      // Sample start, 0 to 100
+iloopmd   =         0      // Loop mode, 0 to 2
 ichnum    =         0      // ichnum
 iamp      =         1*p5/127
 
-kloopstart_ init      0.4  // Loopstart, 0 to 1000
+kloopstart_ init      0.4  // Loop start, 0 to 1000
 kloopstart =         kloopstart_
 
-kloopend_ init      1.2    // Loopend, 0 to 1000
+kloopend_ init      1.2    // Loop end, 0 to 1000
 kloopend  =         kloopend_
 // crossfade length should be limited to looplength
-kcrossfade_ init      0.1  // xfadetime, 0.001 to 5
+kcrossfade_ init      0.1  // Crossfade time, 0.001 to 5
 kcrossfade =         kcrossfade_
-kgain_    init      -12    // amp gain, -96 to 6
+kgain_    init      -12    // Amp gain, -96 to 6
 kgain     =         kgain_
 kgain     =         ampdbfs(kgain)
-iatk      =         0.002  // atk, 0.002 to 8
-idcy      =         1      // dec, 0.002 to 8
-isus      =         1      // sus, 0 to 1
-irel      =         1      // rel, 0.008 to 12
+iatk      =         0.002  // Attack, 0.002 to 8
+idcy      =         1      // Decay, 0.002 to 8
+isus      =         1      // Sustain, 0 to 1
+irel      =         1      // Release, 0.008 to 12
 kampenv   madsr     iatk, idcy, isus, irel
 kamp      =         kgain * iamp * kampenv
-ipbrng    =         2      // pbrange, 0 to 12
+ipbrng    =         2      // Pitch bend range, 0 to 12
 inotenum  =         p4
-ibase     =         60     // basenote, 0 to 128
+ibase     =         60     // Base note, 0 to 128
 ifm       =         powoftwo((inotenum - ibase) / 12)
 kpb       init      0
-ipbrng    =         2      // pbrange, 0 to 12
+ipbrng    =         2      // Pitch bend range, 0 to 12
 kpb       =         powoftwo(kpb * ipbrng / 12)
 kpitch    =         ifm * kpb
 

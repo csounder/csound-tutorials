@@ -24,10 +24,10 @@ opcode TriggerToGatei(trig:k, dur:i):k
 endop
 
 instr 1
-  generate:k init 0                         // generate
-  kreinit:k init 0                          // reinit
-  AutoGenerate:k init 1                     // AutoGenerate
-  CRate:k init 0.2                          // rate, 0 to 8
+  generate:k init 0                         // Trigger change: Manual
+  kreinit:k init 0                          // Resend initial state
+  AutoGenerate:k init 1                     // Trigger change: Auto
+  CRate:k init 0.2                          // Trigger change: Rate, 0 to 8
 
   trig:k = trigger(generate, 0.5, 0)        // generate a 'bang' if manual trigger button (Trigger) is pressed
   ReinitTrig:k = trigger(kreinit, 0.5, 0)   // generate a 'bang' if reinitialise cell group trigger button (Restart) is pressed
@@ -37,11 +37,11 @@ instr 1
   trig += AutoTrig                          // add metronome triggers to manual triggers
   endif
 
-  RuleLen:k init 8                          // RuleLen, 1 to 27
+  RuleLen:k init 8                          // Rule: Length, 1 to 27
 
-  radius:k init 1                           // radius, 1 to 2
+  radius:k init 1                           // Rule: Radius, 1 to 2
 
-  elements:k init 32                        // elements, 1 to 64
+  elements:k init 32                        // Output states elements, 1 to 64
 
   iter:k init 0                             // number of iterations we are away from the initial state
 
@@ -61,7 +61,7 @@ instr 1
   reinit UPDATE                             // begin a reinitialisation pass from the label
   endif
   if ReinitTrig == 1 || IChange == 1 then   // if 'Restart' button has been pressed
-  iter = 0                                  // reset iterations counter
+  iter = 0                                  // Reset iterations counter
   chnset iter, "iter"                       // send zero value to GUI counter
   endif
 
@@ -75,7 +75,7 @@ UPDATE:                                     // reinitialise from here
   endif
 
   // sonification
-  sonify:k init 1                           // sonify
+  sonify:k init 1                           // Sonification: On
   if sonify == 1 then
   if ReinitTrig == 1 then
   reinit NEW_RANDOM_ROW
@@ -84,7 +84,7 @@ NEW_RANDOM_ROW:
   grnd@global:i = ftgen(999, 0, 128, 21, 1) // set random distribution (32 uniform random values in the range 0-1)
 
   rireturn
-  sync:k init 2                             // sync, 1 to 2: Free | Sync.
+  sync:k init 2                             // Sonification: Sync, 1 to 2: Free | Sync.
 
   if changed(sync) == 1 then
   if sync == 1 then
@@ -101,18 +101,18 @@ NEW_RANDOM_ROW:
   reinit RESET_METRO
   endif
 RESET_METRO:
-  SyncRepeats:i = 4                         // SyncRepeats, 1 to 16
+  SyncRepeats:i = 4                         // Sonification: Repeats, 1 to 16
   NTrig:k = metro(CRate * SyncRepeats * elements) // mstronome synced to cell metronome
   rireturn
   else                                      // free metronome
-  NRate:k init 8                            // NRate, 1 to 72
+  NRate:k init 8                            // Sonification: Rate, 1 to 72
   NTrig = metro(NRate)                      // metronome to trigger notes
   endif
-  step:k init 0                             // initial step
+  step:k init 0                             // Initial step
   if NTrig == 1 then                        // if metronome trigger is received
   act:k = table:k(step, gOutTable)          // read cell state 1=alive 0=dead
   if act == 1 then                          // if 'alive'
-  NoteDur:k init 0.1                        // NoteDur, 0.01 to 0.5
+  NoteDur:k init 0.1                        // Sonification: Duration, 0.01 to 0.5
   event "i", 2, 0, NoteDur, step            // play a note
   endif
   step = wrap:k(step + 1, 0, elements)      // increment step counter
@@ -122,9 +122,9 @@ endin
 
 instr 2                                     // sonification
   RndAmp:i = random:i(0.5, 1)               // random amplitude (to make sonification a little less mechanical)
-  Amp:i = 0.3                               // NoteAmp, 0 to 1
-  iNC:i = 100                               // NoteCentre, 0 to 127
-  iNR:i = 64                                // NoteRange, 0 to 72
+  Amp:i = 0.3                               // Sonification: Amplitude, 0 to 1
+  iNC:i = 100                               // Sonification: Note center, 0 to 127
+  iNR:i = 64                                // Sonification: Note range, 0 to 72
   irnd:i = table:i(p4, grnd)                // read fixed random value for this cell
   note:i = limit:i(iNC + ((irnd - 0.5) * iNR), 0, 127) // note number (offset + random offset). Limited 0 - 127.
   p3 = p3 * octave((52 - note) / 24)        // scale duration according to note number. (Higher notes shorter, lower notes longer)

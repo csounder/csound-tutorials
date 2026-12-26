@@ -65,15 +65,15 @@ aoutR     =         ainR*(alfo^2)       ; REDEFINE GLOBAL AUDIO RIGHT CHANNEL SI
           endop
 
           instr     1
-krate     init      0.5                 ; rate, 0.1 to 50
-ktempo    init      30                  ; tempo, 6 to 3000
-kdepth    init      1                   ; depth, 0 to 1
-kmode     init      1                   ; mode, 1 to 2: Autopan | Tremolo
-kwave     init      1                   ; wave, 1 to 7: Sine | Triangle | Square | Randomi | Randomh | Rspline | User
-kbias     init      0                   ; bias, -1 to 1
-kduty     init      1                   ; duty, 0.01 to 2000
-klevel    init      1                   ; level, 0 to 1
-ktest     init      0                   ; test
+krate     init      0.5                 ; Frequency Hz, 0.1 to 50
+ktempo    init      30                  ; Tempo BPM, 6 to 3000
+kdepth    init      1                   ; Depth, 0 to 1
+kmode     init      1                   ; Mode, 1 to 2: Autopan | Tremolo
+kwave     init      1                   ; Wave, 1 to 7: Sine | Triangle | Square | Randomi | Randomh | Rspline | User
+kbias     init      0                   ; Bias, -1 to 1
+kduty     init      1                   ; Duty, 0.01 to 2000
+klevel    init      1                   ; Level, 0 to 1
+ktest     init      0                   ; Test tone
 
 ktrig     changed   krate
 ktrig2    changed   ktempo

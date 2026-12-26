@@ -47,12 +47,12 @@ aMix      mincerStack apointer, klevel, ktranspose, itable, klock, iFFTsize, kSt
 
           instr     1                        ; always on
 ; PORTAMENTO TIME FUNCTION
-gkporttimeW init      0.05                   ; portamento, 0 to 20
+gkporttimeW init      0.05                   ; Portamento time, 0 to 20
 krampup   linseg    0, 0.001, 1
 kporttime =         krampup * gkporttimeW
 
 ; SHOW HIDE INTERVAL MODE (SEMITONES OR RATIO) WIDGETS
-kIntervalMode init      1                    ; IntervalMode, 1 to 2: Semitone | Ratio
+kIntervalMode init      1                    ; Interval mode, 1 to 2: Semitone | Ratio
           if changed(kIntervalMode)==1 then  ; semitones mode
           if kIntervalMode==1 then
 
@@ -66,48 +66,48 @@ kSemitones =         0                       ; Semitones, -48 to 48
 kSemitones portk     kSemitones, kporttime
 gktranspose =         semitone(kSemitones)
           else                               ; ratio mode
-kNumerator init      3                       ; Numerator, 1 to 99
-kDenominator init      2                     ; Denominator, 1 to 99
+kNumerator init      3                       ; Ratio: Numerator, 1 to 99
+kDenominator init      2                     ; Ratio: Denominator, 1 to 99
 gkRatio   =         kNumerator/kDenominator
 gktranspose portk     gkRatio, kporttime
           endif
 
-gkr1      init      0                        ; r1
-gkr2      init      1                        ; r2
-gkr3      init      0                        ; r3
+gkr1      init      0                        ; R1
+gkr2      init      1                        ; Mouse scrubber
+gkr3      init      0                        ; Loop region
 gkmode    =         (gkr1) + (gkr2*2) + (gkr3*3)
 gkloop    chnget    "loop"
 gkMIDI    init      0                        ; MIDI
-gklock    init      0                        ; lock
+gklock    init      0                        ; Lock
 gkfreeze  chnget    "freeze"
 gkfreeze  =         1 - gkfreeze
-gklevel   =         1                        ; level, 0 to 1
-gkFFTSize init      5                        ; FFTSize, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
+gklevel   =         1                        ; Output level, 0 to 1
+gkFFTSize init      5                        ; FFT size, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath             ; if a new file is loaded generate a trigger
-gkLoopStart init      0                      ; beg
-gkLoopLen init      0                        ; len
+gkLoopStart init      0                      ; Beginning
+gkLoopLen init      0                        ; Length
 ; printks  "%f\t   %f\n",1,gkLoopStart,gkLoopLen
 
 ; gkLoopLen   limit     gkLoopLen,1,gkFileLen
-gkLoopMode init      1                       ; LoopMode, 1 to 4: Forward | Backward | Triangle | Sine
-gkSpeed   =         1                        ; Speed, -2 to 2
+gkLoopMode init      1                       ; Loop region: Shape, 1 to 4: Forward | Backward | Triangle | Sine
+gkSpeed   =         1                        ; Loop region: Speed, -2 to 2
           if 0==1 then
 gkSpeed   *=        10
           endif
-gkModRange init      0                       ; ModRange, 0 to 2
+gkModRange init      0                       ; Loop region: Modulation range, 0 to 2
           if gkModRange>0 then
-gkRate1   init      1                        ; Rate1, 0 to 30
-gkRate2   init      2                        ; Rate2, 0 to 30
+gkRate1   init      1                        ; Loop region: Rate 1, 0 to 30
+gkRate2   init      2                        ; Loop region: Rate 2, 0 to 30
 kMod      jspline   gkModRange, gkRate1, gkRate2
 kSpeed2   =         gkSpeed + kMod
 gkSpeed   =         kSpeed2
           endif
-gkPtrModRange init      0                    ; PtrModRange, 0 to 1
-gkPtrRate1 init      1                       ; PtrRate1, 0 to 500
-gkPtrRate2 init      2                       ; PtrRate2, 0 to 500
+gkPtrModRange init      0                    ; Pointer modulation: Modulation range, 0 to 1
+gkPtrRate1 init      1                       ; Pointer modulation: Rate 1, 0 to 500
+gkPtrRate2 init      2                       ; Pointer modulation: Rate 2, 0 to 500
 gkStack   init      1                        ; Stack, 1 to 30
-gkStackIntvl init      1                     ; StackIntvl, -12 to 12
+gkStackIntvl init      1                     ; Interval, -12 to 12
 
 gkMOUSE_DOWN_RIGHT chnget    "MOUSE_DOWN_RIGHT" ; Read in mouse right click status
 kStartScrub trigger   gkMOUSE_DOWN_RIGHT, 0.5, 0 ; generate a momentary trigger whenver right mouse button is clicked
@@ -130,7 +130,7 @@ gktranspose =         semitone(gktranspose)
 gklevel   portk     kMOUSE_Y*gklevel + (1-gklevel), kporttime*krampup
           schedkwhen kStartScrub, 0, 0, 2, 0, -1
           else
-kpointer  =         0.1                      ; pointer, 0 to 1
+kpointer  =         0.1                      ; Pointer, 0 to 1
 kpointer  portk     kpointer, kporttime
 gapointer interp    kpointer
           endif
@@ -235,8 +235,8 @@ iamp      =         1*p5/127                 ; read in midi velocity (as a value
 iMidiRef  =         60                       ; MidiRef, 0 to 127
 iFrqRatio =         icps/cpsmidinn(iMidiRef) ; derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
 
-iAttTim   =         0                        ; AttTim, 0 to 5
-iRelTim   =         0.05                     ; RelTim, 0.01 to 5
+iAttTim   =         0                        ; Attack time, 0 to 5
+iRelTim   =         0.05                     ; Release time, 0.01 to 5
           if iAttTim>0 then                  ;
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0
           else

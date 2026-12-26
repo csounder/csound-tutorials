@@ -15,119 +15,119 @@ nchnls = 2
 // ; by Iain McCurdy
 // ; Adapted for CsoundForLive by Colman O'Reilly
 // ; www.csoundforlive.com
-gkmodes@global:k init 0.5   // Num Of Modes, 0 to 50
+gkmodes@global:k init 0.5   // Number of modes, 0 to 50
 gsound@global:k init 8      // Sound, 0 to 19
-glfoamp@global:k init 0     // Lfo Amp, 0 to 50
-glforate@global:k init 4.7  // Lfo Rate, 0 to 20
-gkq@global:k init 0         // Filter Q, 0 to 0.99
+glfoamp@global:k init 0     // LFO: Amplitude, 0 to 50
+glforate@global:k init 4.7  // LFO: Rate, 0 to 20
+gkq@global:k init 0         // Filter: Q, 0 to 0.99
 gcenttmp@global:k init 0    // Cents, -100 to 100
 gsemi@global:k init 0       // Semitones, -12 to 12
-gfqstart@global:k init 20000 // Filt Start, 20 to 20000
-gfqtime@global:k init 1     // Filt Dur, 0.01 to 5
-gfqend@global:k init 20000  // Filt End, 20 to 20000
-glfotype@global:k init 1    // LFO Shape, 0 to 5
-gatt@global:k init 0.001    // Attack, 0.001 to 1
-gdec@global:k init 1        // Decay, 0 to 1
-gsus@global:k init 1        // Sustain, 0 to 1
-grel@global:k init 0.3      // Release, 0 to 1
-gvoices@global:k init 12    // Num Of Voices, 1 to 16
-gdelfo@global:k init 0.5    // Lfo Onset Delay, 0 to 30
-grto1_@global:k init 0      // Ratio01
+gfqstart@global:k init 20000 // Filter: Start, 20 to 20000
+gfqtime@global:k init 1     // Filter: Duration, 0.01 to 5
+gfqend@global:k init 20000  // Filter: End, 20 to 20000
+glfotype@global:k init 1    // LFO: Shape, 0 to 5
+gatt@global:k init 0.001    // Envelope: Attack, 0.001 to 1
+gdec@global:k init 1        // Envelope: Decay, 0 to 1
+gsus@global:k init 1        // Envelope: Sustain, 0 to 1
+grel@global:k init 0.3      // Envelope: Release, 0 to 1
+gvoices@global:k init 12    // Number of voices, 1 to 16
+gdelfo@global:k init 0.5    // LFO: Onset delay, 0 to 30
+grto1_@global:k init 0      // Ratios: 01
 grto1@global:k init 0
-grto2_@global:k init 0      // Ratio02
+grto2_@global:k init 0      // Ratios: 02
 grto2@global:k init 0
-grto3_@global:k init 0      // Ratio03
+grto3_@global:k init 0      // Ratios: 03
 grto3@global:k init 0
-grto4_@global:k init 0      // Ratio04
+grto4_@global:k init 0      // Ratios: 04
 grto4@global:k init 0
-grto5_@global:k init 0      // Ratio05
+grto5_@global:k init 0      // Ratios: 05
 grto5@global:k init 0
-grto6_@global:k init 0      // Ratio06
+grto6_@global:k init 0      // Ratios: 06
 grto6@global:k init 0
-grto7_@global:k init 0      // Ratio07
+grto7_@global:k init 0      // Ratios: 07
 grto7@global:k init 0
-grto8_@global:k init 0      // Ratio08
+grto8_@global:k init 0      // Ratios: 08
 grto8@global:k init 0
-grto9_@global:k init 0      // Ratio09
+grto9_@global:k init 0      // Ratios: 09
 grto9@global:k init 0
-grto10_@global:k init 1000  // Ratio10, 0 to 5000
+grto10_@global:k init 1000  // Ratios: 10, 0 to 5000
 grto10@global:k init 1000
-grto11_@global:k init 1100  // Ratio11, 0 to 5000
+grto11_@global:k init 1100  // Ratios: 11, 0 to 5000
 grto11@global:k init 1100
-grto12_@global:k init 1200  // Ratio12, 0 to 5000
+grto12_@global:k init 1200  // Ratios: 12, 0 to 5000
 grto12@global:k init 1200
-grto13_@global:k init 1300  // Ratio13, 0 to 5000
+grto13_@global:k init 1300  // Ratios: 13, 0 to 5000
 grto13@global:k init 1300
-grto14_@global:k init 1400  // Ratio14, 0 to 5000
+grto14_@global:k init 1400  // Ratios: 14, 0 to 5000
 grto14@global:k init 1400
-grto15_@global:k init 1500  // Ratio15, 0 to 5000
+grto15_@global:k init 1500  // Ratios: 15, 0 to 5000
 grto15@global:k init 1500
-grto16_@global:k init 100   // Ratio16, 0 to 5000
+grto16_@global:k init 100   // Ratios: 16, 0 to 5000
 grto16@global:k init 100
-grto17_@global:k init 1700  // Ratio17, 0 to 5000
+grto17_@global:k init 1700  // Ratios: 17, 0 to 5000
 grto17@global:k init 1700
-grto18_@global:k init 1800  // Ratio18, 0 to 5000
+grto18_@global:k init 1800  // Ratios: 18, 0 to 5000
 grto18@global:k init 1800
-grto19_@global:k init 1900  // Ratio19, 0 to 5000
+grto19_@global:k init 1900  // Ratios: 19, 0 to 5000
 grto19@global:k init 1900
-grto20_@global:k init 2000  // Ratio20, 0 to 5000
+grto20_@global:k init 2000  // Ratios: 20, 0 to 5000
 grto20@global:k init 2000
-grto21_@global:k init 2100  // Ratio21, 0 to 5000
+grto21_@global:k init 2100  // Ratios: 21, 0 to 5000
 grto21@global:k init 2100
-grto22_@global:k init 2200  // Ratio22, 0 to 5000
+grto22_@global:k init 2200  // Ratios: 22, 0 to 5000
 grto22@global:k init 2200
-grto23_@global:k init 100   // Ratio23, 0 to 5000
+grto23_@global:k init 100   // Ratios: 23, 0 to 5000
 grto23@global:k init 100
-grto24_@global:k init 100   // Ratio24, 0 to 5000
+grto24_@global:k init 100   // Ratios: 24, 0 to 5000
 grto24@global:k init 100
-gkQ1@global:k init 1        // Q1, 0.01 to 1
-gkQ2@global:k init 1        // Q2, 0.01 to 1
-gkQ3@global:k init 1        // Q3, 0.01 to 1
-gkQ4@global:k init 1        // Q4, 0.01 to 1
-gkQ5@global:k init 1        // Q5, 0.01 to 1
-gkQ6@global:k init 1        // Q6, 0.01 to 1
-gkQ7@global:k init 1        // Q7, 0.01 to 1
-gkQ8@global:k init 1        // Q8, 0.01 to 1
-gkQ9@global:k init 1        // Q9, 0.01 to 1
-gQ10@global:k init 1        // Q10, 0.01 to 1
-gQ11@global:k init 1        // Q11, 0.01 to 1
-gQ12@global:k init 1        // Q12, 0.01 to 1
-gQ13@global:k init 1        // Q13, 0.01 to 1
-gQ14@global:k init 1        // Q14, 0.01 to 1
-gQ15@global:k init 1        // Q15, 0.01 to 1
-gQ16@global:k init 1        // Q16, 0.01 to 1
-gQ17@global:k init 1        // Q17, 0.01 to 1
-gQ18@global:k init 1        // Q18, 0.01 to 1
-gQ19@global:k init 1        // Q19, 0.01 to 1
-gQ20@global:k init 1        // Q20, 0.01 to 1
-gQ21@global:k init 1        // Q21, 0.01 to 1
-gQ22@global:k init 1        // Q22, 0.01 to 1
-gQ23@global:k init 1        // Q23, 0.01 to 1
-gQ24@global:k init 1        // Q24, 0.01 to 1
-gAmp1@global:k init 1       // Amp1, 0.01 to 1
-gAmp2@global:k init 1       // Amp2, 0.01 to 1
-gAmp3@global:k init 1       // Amp3, 0.01 to 1
-gAmp4@global:k init 1       // Amp4, 0.01 to 1
-gAmp5@global:k init 1       // Amp5, 0.01 to 1
-gAmp6@global:k init 1       // Amp6, 0.01 to 1
-gAmp7@global:k init 0       // Amp7, 0 to 1
-gAmp8@global:k init 1       // Amp8, 0.01 to 1
-gAmp9@global:k init 1       // Amp9, 0.01 to 1
-gAmp10@global:k init 1      // Amp10, 0.01 to 1
-gAmp11@global:k init 1      // Amp11, 0.01 to 1
-gAmp12@global:k init 1      // Amp12, 0.01 to 1
-gAmp13@global:k init 1      // Amp13, 0.01 to 1
-gAmp14@global:k init 1      // Amp14, 0.01 to 1
-gAmp15@global:k init 1      // Amp15, 0.01 to 1
-gAmp16@global:k init 1      // Amp16, 0.01 to 1
-gAmp17@global:k init 1      // Amp17, 0.01 to 1
-gAmp18@global:k init 1      // Amp18, 0.01 to 1
-gAmp19@global:k init 1      // Amp19, 0.01 to 1
-gAmp20@global:k init 1      // Amp20, 0.01 to 1
-gAmp21@global:k init 1      // Amp21, 0.01 to 1
-gAmp22@global:k init 1      // Amp22, 0.01 to 1
-gAmp23@global:k init 1      // Amp23, 0.01 to 1
-gAmp24@global:k init 0.5    // Amp24, 0.01 to 1
+gkQ1@global:k init 1        // Q of each mode: 1, 0.01 to 1
+gkQ2@global:k init 1        // Q of each mode: 2, 0.01 to 1
+gkQ3@global:k init 1        // Q of each mode: 3, 0.01 to 1
+gkQ4@global:k init 1        // Q of each mode: 4, 0.01 to 1
+gkQ5@global:k init 1        // Q of each mode: 5, 0.01 to 1
+gkQ6@global:k init 1        // Q of each mode: 6, 0.01 to 1
+gkQ7@global:k init 1        // Q of each mode: 7, 0.01 to 1
+gkQ8@global:k init 1        // Q of each mode: 8, 0.01 to 1
+gkQ9@global:k init 1        // Q of each mode: 9, 0.01 to 1
+gQ10@global:k init 1        // Q of each mode: 10, 0.01 to 1
+gQ11@global:k init 1        // Q of each mode: 11, 0.01 to 1
+gQ12@global:k init 1        // Q of each mode: 12, 0.01 to 1
+gQ13@global:k init 1        // Q of each mode: 13, 0.01 to 1
+gQ14@global:k init 1        // Q of each mode: 14, 0.01 to 1
+gQ15@global:k init 1        // Q of each mode: 15, 0.01 to 1
+gQ16@global:k init 1        // Q of each mode: 16, 0.01 to 1
+gQ17@global:k init 1        // Q of each mode: 17, 0.01 to 1
+gQ18@global:k init 1        // Q of each mode: 18, 0.01 to 1
+gQ19@global:k init 1        // Q of each mode: 19, 0.01 to 1
+gQ20@global:k init 1        // Q of each mode: 20, 0.01 to 1
+gQ21@global:k init 1        // Q of each mode: 21, 0.01 to 1
+gQ22@global:k init 1        // Q of each mode: 22, 0.01 to 1
+gQ23@global:k init 1        // Q of each mode: 23, 0.01 to 1
+gQ24@global:k init 1        // Q of each mode: 24, 0.01 to 1
+gAmp1@global:k init 1       // Amplitude: 1, 0.01 to 1
+gAmp2@global:k init 1       // Amplitude: 2, 0.01 to 1
+gAmp3@global:k init 1       // Amplitude: 3, 0.01 to 1
+gAmp4@global:k init 1       // Amplitude: 4, 0.01 to 1
+gAmp5@global:k init 1       // Amplitude: 5, 0.01 to 1
+gAmp6@global:k init 1       // Amplitude: 6, 0.01 to 1
+gAmp7@global:k init 0       // Amplitude: 7, 0 to 1
+gAmp8@global:k init 1       // Amplitude: 8, 0.01 to 1
+gAmp9@global:k init 1       // Amplitude: 9, 0.01 to 1
+gAmp10@global:k init 1      // Amplitude: 10, 0.01 to 1
+gAmp11@global:k init 1      // Amplitude: 11, 0.01 to 1
+gAmp12@global:k init 1      // Amplitude: 12, 0.01 to 1
+gAmp13@global:k init 1      // Amplitude: 13, 0.01 to 1
+gAmp14@global:k init 1      // Amplitude: 14, 0.01 to 1
+gAmp15@global:k init 1      // Amplitude: 15, 0.01 to 1
+gAmp16@global:k init 1      // Amplitude: 16, 0.01 to 1
+gAmp17@global:k init 1      // Amplitude: 17, 0.01 to 1
+gAmp18@global:k init 1      // Amplitude: 18, 0.01 to 1
+gAmp19@global:k init 1      // Amplitude: 19, 0.01 to 1
+gAmp20@global:k init 1      // Amplitude: 20, 0.01 to 1
+gAmp21@global:k init 1      // Amplitude: 21, 0.01 to 1
+gAmp22@global:k init 1      // Amplitude: 22, 0.01 to 1
+gAmp23@global:k init 1      // Amplitude: 23, 0.01 to 1
+gAmp24@global:k init 0.5    // Amplitude: 24, 0.01 to 1
 
 zakinit 3, 3
 
@@ -229,7 +229,7 @@ instr 1
 
   kbase:k = 440
   gbase@global:k = tonek(kbase, 20)
-  kQ:k init 1000            // Q Main, 10 to 9999
+  kQ:k init 1000            // Q main, 10 to 9999
   gkQ = tonek(kQ, 20)
 
   gdensity@global:k = 10

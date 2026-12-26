@@ -19,7 +19,7 @@ instr 1                                                 // start pendulums
   gRefresh@global:k = metro(32)                         // refresh rate
   gkFreqs@global:k[] init 12                            // array of pendulum frequency values
   gRestart@global:k init 0                              // Restart
-  gMToPix@global:k init 400                             // MToPix, 10 to 5000
+  gMToPix@global:k init 400                             // Mto pix, 10 to 5000
   gkFreqs[0] = 49
   gkFreqs[1] = 50
   gkFreqs[2] = 51
@@ -46,12 +46,12 @@ instr 2                                                 // a pendulum
 RESTART:
   x_OS:i = 150                                          // x position offset
   Rad:i = 7                                             // radius of bob (visual only)
-  InitAngle:i = -75                                     // InitAngle, -90 to 90
+  InitAngle:i = -75                                     // Initial angle, -90 to 90
   InitAngle /= -90                                      // in radians
-  Speed:k init 0.2                                      // speed, -10 to 10
-  kpause:k init 0                                       // pause
-  sync:k init 0                                         // sync
-  TrigAngle:k init 0                                    // TrigAngle, -90 to 90
+  Speed:k init 0.2                                      // Speed, -10 to 10
+  kpause:k init 0                                       // Pause
+  sync:k init 0                                         // Sync
+  TrigAngle:k init 0                                    // Trig angle, -90 to 90
   Damping:k init 0                                      // Damping, 0 to 0.1
   if changed(TrigAngle) == 1 then                       // if sound trigger angle is changed...
   Smsg:S = sprintfk("rotate(%f, 1, 1)", -TrigAngle / 90 * 1.57) // create a new string for the Cabbage line widget

@@ -15,32 +15,32 @@ giwave    ftgen     1, 0, 4096, 10, 0   ; GEN10 generated wave
 
           instr     1
 ; read in widgets
-gkstr1    init      1                   ; str1, -1 to 1
-gkstr2    init      0                   ; str2, -1 to 1
-gkstr3    init      0                   ; str3, -1 to 1
-gkstr4    init      0                   ; str4, -1 to 1
-gkstr5    init      0                   ; str5, -1 to 1
-gkstr6    init      0                   ; str6, -1 to 1
-gkstr7    init      0                   ; str7, -1 to 1
-gkstr8    init      0                   ; str8, -1 to 1
+gkstr1    init      1                   ; Strengths: 1, -1 to 1
+gkstr2    init      0                   ; Strengths: 2, -1 to 1
+gkstr3    init      0                   ; Strengths: 3, -1 to 1
+gkstr4    init      0                   ; Strengths: 4, -1 to 1
+gkstr5    init      0                   ; Strengths: 5, -1 to 1
+gkstr6    init      0                   ; Strengths: 6, -1 to 1
+gkstr7    init      0                   ; Strengths: 7, -1 to 1
+gkstr8    init      0                   ; Strengths: 8, -1 to 1
 
-gkmute1   init      0                   ; mute1
-gkmute2   init      0                   ; mute2
-gkmute3   init      0                   ; mute3
-gkmute4   init      0                   ; mute4
-gkmute5   init      0                   ; mute5
-gkmute6   init      0                   ; mute6
-gkmute7   init      0                   ; mute7
-gkmute8   init      0                   ; mute8
+gkmute1   init      0                   ; Mutes: 1
+gkmute2   init      0                   ; Mutes: 2
+gkmute3   init      0                   ; Mutes: 3
+gkmute4   init      0                   ; Mutes: 4
+gkmute5   init      0                   ; Mutes: 5
+gkmute6   init      0                   ; Mutes: 6
+gkmute7   init      0                   ; Mutes: 7
+gkmute8   init      0                   ; Mutes: 8
 
-gksolo1   init      0                   ; solo1
-gksolo2   init      0                   ; solo2
-gksolo3   init      0                   ; solo3
-gksolo4   init      0                   ; solo4
-gksolo5   init      0                   ; solo5
-gksolo6   init      0                   ; solo6
-gksolo7   init      0                   ; solo7
-gksolo8   init      0                   ; solo8
+gksolo1   init      0                   ; Solos: 1
+gksolo2   init      0                   ; Solos: 2
+gksolo3   init      0                   ; Solos: 3
+gksolo4   init      0                   ; Solos: 4
+gksolo5   init      0                   ; Solos: 5
+gksolo6   init      0                   ; Solos: 6
+gksolo7   init      0                   ; Solos: 7
+gksolo8   init      0                   ; Solos: 8
 
 kSoloSum  =         gksolo1+gksolo2+gksolo3+gksolo4+gksolo5+gksolo6+gksolo7+gksolo8 ; sum of all solo buttons
 

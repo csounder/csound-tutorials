@@ -77,29 +77,29 @@ kval      =         (ksum=0?0 : kval)
           instr     1
 kporttime linseg    0, 0.001, 1
 koff      =         0
-kmix      init      0.5                                 ; mix, 0 to 1
-kfreq     init      -50                                 ; freq, -4000 to 4000
-kmult     init      0.1                                 ; mult, -1 to 1
-kport     init      0.1                                 ; port, 0 to 30
+kmix      init      0.5                                 ; Mix, 0 to 1
+kfreq     init      -50                                 ; Frequency, -4000 to 4000
+kmult     init      0.1                                 ; Mult, -1 to 1
+kport     init      0.1                                 ; Portamento, 0 to 30
 kfshift   portk     kfreq*kmult, kporttime*kport
-kfback    init      0.6                                 ; fback, 0 to 0.75
-klevel    init      1                                   ; level, 0 to 1
-kpolarity init      1                                   ; polarity, 1 to 3: Positive | Negative | Dual
+kfback    init      0.6                                 ; Feedback, 0 to 0.75
+klevel    init      1                                   ; Level, 0 to 1
+kpolarity init      1                                   ; Polarity, 1 to 3: Positive | Negative | Dual
 kStereoMode CabbageRadio2 "r1", "r2"                    ; call UDO
-kZeroFreq init      0                                   ; Zerofreq
+kZeroFreq init      0                                   ; Zero frequency
 ktrig     changed   kZeroFreq
           if ktrig=1 then
           chnset    koff, "freq"
           endif
-kModOnOff init      0                                   ; ModOnOff
-kLFOShape init      7                                   ; LFOShape, 1 to 7: Sine | Triangle | Square | Saw Up | Saw Down | Rand.S&H | Rand.Spline
-kLFORate  init      1.5                                 ; LFORate, 0 to 30
-kLFOMin   init      -600                                ; LFOMin, -2000 to 2000
-kLFOMax   init      600                                 ; LFOMax, -2000 to 2000
-kPanSpread init      1                                  ; PanSpread, 0 to 1
-kSyncLFO  init      0                                   ; SyncLFO
+kModOnOff init      0                                   ; LFO modulate frequency
+kLFOShape init      7                                   ; Shape, 1 to 7: Sine | Triangle | Square | Saw Up | Saw Down | Rand.S&H | Rand.Spline
+kLFORate  init      1.5                                 ; Rate, 0 to 30
+kLFOMin   init      -600                                ; Minimum, -2000 to 2000
+kLFOMax   init      600                                 ; Maximum, -2000 to 2000
+kPanSpread init      1                                  ; Pan modulation, 0 to 1
+kSyncLFO  init      0                                   ; Sync LFO
 
-kinput    init      1                                   ; input, 1 to 3: Live | Tone | Noise
+kinput    init      1                                   ; Input, 1 to 3: Live | Tone | Noise
           if kinput=1 then
 a1        diskin2   "fox.wav", 1, 0, 1                  ; the live input
 a2        =         a1

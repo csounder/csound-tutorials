@@ -14,10 +14,10 @@ nchnls    =         2
 ; FLTK INTERFACE CODE
 
 ; ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR
-gkOnOff   init      1                 ; Play Example
+gkOnOff   init      1                 ; Play example
 ; MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkVibratoDepth init      0            ; Vibrato Depth, 0 to 2000
-gkVibratoFreq init      0             ; Vibrato Rate (Hz.), 0 to 2000
+gkVibratoDepth init      0            ; Vibrato depth, 0 to 2000
+gkVibratoFreq init      0             ; Vibrato rate hz., 0 to 2000
 
 ; INSTRUCTIONS AND INFO PANEL
 ; TEXT BOXES            TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y

@@ -15,51 +15,51 @@ nchnls    =         2
 ; ; by Iain McCurdy
 ; ; Expanded for CsoundForLive by Colman O'Reilly
 ; ; www.csoundforlive.com
-gkcx      init      0.2   ; Xcentre, 0 to 1
-gkcy      init      0.7   ; Ycentre, 0 to 1
-gkrx      init      2.3   ; Xradius, 0 to 5
-gkry      init      0.3   ; Yradius, 0 to 5
-gkatt     init      0.14  ; Attack, 0.001 to 6
-gkrel     init      0.01  ; Release, 0.001 to 6
-gksus     init      1     ; Sustain, 0 to 1
-gkdec     init      1     ; Decay, 0 to 1
+gkcx      init      0.2   ; X: Center, 0 to 1
+gkcy      init      0.7   ; Y: Center, 0 to 1
+gkrx      init      2.3   ; X: Radius, 0 to 5
+gkry      init      0.3   ; Y: Radius, 0 to 5
+gkatt     init      0.14  ; Envelope: Attack, 0.001 to 6
+gkrel     init      0.01  ; Envelope: Release, 0.001 to 6
+gksus     init      1     ; Envelope: Sustain, 0 to 1
+gkdec     init      1     ; Envelope: Decay, 0 to 1
 gkRvbSnd  init      0     ; Reverb
-gkJitX    init      0.1   ; Xjitter, 0 to 5
-gkJitY    init      0.1   ; Yjitter, 0 to 5
-gk1_1     init      1     ; XPartial1, 0 to 1
-gk1_2     init      0     ; XPartial2, 0 to 1
-gk1_3     init      0.33  ; XPartial3, 0 to 1
-gk1_4     init      0     ; XPartial4, 0 to 1
-gk1_5     init      0.2   ; XPartial5, 0 to 1
-gk1_6     init      0     ; XPartial6, 0 to 1
-gk1_7     init      0.14  ; XPartial7, 0 to 1
-gk1_8     init      0     ; XPartial8, 0 to 1
-gk1_9     init      0.11  ; XPartial9, 0 to 1
-gk1_10    init      0     ; XPartial10, 0 to 1
-gk1_11    init      0     ; XPartial11, 0 to 1
-gk1_12    init      0     ; XPartial12, 0 to 1
-gk2_1     init      1     ; YPartial1, 0 to 1
-gk2_2     init      0     ; YPartial2, 0 to 1
-gk2_3     init      0     ; YPartial3, 0 to 1
-gk2_4     init      0     ; YPartial4, 0 to 1
-gk2_5     init      0     ; YPartial5, 0 to 1
-gk2_6     init      0     ; YPartial6, 0 to 1
-gk2_7     init      0     ; YPartial7, 0 to 1
-gk2_8     init      0     ; YPartial8, 0 to 1
-gk2_9     init      0     ; YPartial9, 0 to 1
-gk2_10    init      0     ; YPartial10, 0 to 1
-gk2_11    init      0     ; YPartial11, 0 to 1
-gk2_12    init      0     ; YPartial12, 0 to 1
-gklfotype init      1     ; LFO Shape, 0 to 5
-gkfqstart init      100   ; Filt Start, 20 to 20000
-gkfqtime  init      1     ; Filt Dur, 0.01 to 5
-gkfqend   init      20000 ; Filt End, 20 to 20000
+gkJitX    init      0.1   ; X: Jitter, 0 to 5
+gkJitY    init      0.1   ; Y: Jitter, 0 to 5
+gk1_1     init      1     ; X partials: Partial, 0 to 1
+gk1_2     init      0     ; X partials: Partial 2, 0 to 1
+gk1_3     init      0.33  ; X partials: Partial 3, 0 to 1
+gk1_4     init      0     ; X partials: Partial 4, 0 to 1
+gk1_5     init      0.2   ; X partials: Partial 5, 0 to 1
+gk1_6     init      0     ; X partials: Partial 6, 0 to 1
+gk1_7     init      0.14  ; X partials: Partial 7, 0 to 1
+gk1_8     init      0     ; X partials: Partial 8, 0 to 1
+gk1_9     init      0.11  ; X partials: Partial 9, 0 to 1
+gk1_10    init      0     ; X partials: Partial 10, 0 to 1
+gk1_11    init      0     ; X partials: Partial 11, 0 to 1
+gk1_12    init      0     ; X partials: Partial 12, 0 to 1
+gk2_1     init      1     ; Y partials: Partial, 0 to 1
+gk2_2     init      0     ; Y partials: Partial 2, 0 to 1
+gk2_3     init      0     ; Y partials: Partial 3, 0 to 1
+gk2_4     init      0     ; Y partials: Partial 4, 0 to 1
+gk2_5     init      0     ; Y partials: Partial 5, 0 to 1
+gk2_6     init      0     ; Y partials: Partial 6, 0 to 1
+gk2_7     init      0     ; Y partials: Partial 7, 0 to 1
+gk2_8     init      0     ; Y partials: Partial 8, 0 to 1
+gk2_9     init      0     ; Y partials: Partial 9, 0 to 1
+gk2_10    init      0     ; Y partials: Partial 10, 0 to 1
+gk2_11    init      0     ; Y partials: Partial 11, 0 to 1
+gk2_12    init      0     ; Y partials: Partial 12, 0 to 1
+gklfotype init      1     ; LFO: Shape, 0 to 5
+gkfqstart init      100   ; Filter: Start, 20 to 20000
+gkfqtime  init      1     ; Filter: Duration, 0.01 to 5
+gkfqend   init      20000 ; Filter: End, 20 to 20000
 gkcenttmp init      0     ; Cents, -100 to 100
 gksemi    init      0     ; Semitones, -12 to 12
 gkdetune  init      0     ; Detune, -0.5 to 0.5
 gkspread  init      0.5   ; Spread, 0 to 1
-gklfoamp  init      0     ; Lfo Amp, 0 to 50
-gklforate init      4.7   ; Lfo Rate, 0 to 20
+gklfoamp  init      0     ; LFO: Amplitude, 0 to 50
+gklforate init      4.7   ; LFO: Rate, 0 to 20
 gkq       init      0.05  ; Q, 0 to 0.99
 gkporttime init      0    ; Glide, 0 to 0.5
 

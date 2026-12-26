@@ -13,10 +13,10 @@ nchnls    =         2
 
 ; kr = 1
 
-gkparam1  init      12                   ; Param1, 0 to 255
-gkparam2  init      8                    ; Param2, 0 to 255
-gkparam3  init      63                   ; Param3, 0 to 255
-gkparam4  init      4                    ; Param4, 0 to 255
+gkparam1  init      12                   ; Param 1, 0 to 255
+gkparam2  init      8                    ; Param 2, 0 to 255
+gkparam3  init      63                   ; Param 3, 0 to 255
+gkparam4  init      4                    ; Param 4, 0 to 255
 gkSelector init      0                   ; Selector, 0 to 1
           seed      0
 

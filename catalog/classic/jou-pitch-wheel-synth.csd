@@ -35,19 +35,19 @@ gkbut2    init      0                   ; mod
 
 ; VCO
 
-gk5       init      1.14                ; Amp, 0.001 to 1
+gk5       init      1.14                ; Amplitude, 0.001 to 1
 
 ired1     =         128
 igreen1   =         255
 iblue1    =         255
 
 ; gk6,ih6  FLknob  "Freq", 0.001, sr/2, -1, 1, -1,55, 135, 45
-gk6       init      200                 ; Freq, 20 to 8000
+gk6       init      200                 ; Frequency, 20 to 8000
 ired1     =         255
 igreen1   =         0
 iblue1    =         0
 
-gk7       init      0.5                 ; PulseWidth, 0.0001 to 1
+gk7       init      0.5                 ; Pulse width, 0.0001 to 1
 
 ired1     =         0
 igreen1   =         255
@@ -55,7 +55,7 @@ iblue1    =         0
 
 ; VCF Moogvcf
 
-gk9       init      .7                  ; resonance, 0.0001 to 1
+gk9       init      .7                  ; Resonance, 0.0001 to 1
 
 ired1     =         255
 igreen1   =         255

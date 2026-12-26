@@ -82,20 +82,20 @@ i_        ftgen     2005, 0, -40, 7, 0, 1, 1, 39, -1            ; saw-down
 i_        ftgen     2006, 0, -40, 21, 3                         ; random
 
           instr     1
-gkVoice2OnOff init      1                                       ; Voice2OnOff
-gkSyncRate init      440                                        ; SyncRate, 1 to 4000
-gkSyncEnvMan init      0                                        ; SyncEnvMan, 0 to 1
-kSubSemis init      -24                                         ; SubSemis, -24 to 24
-kSubCents init      0                                           ; SubCents, -100 to 100
+gkVoice2OnOff init      1                                       ; Voice 2: On
+gkSyncRate init      440                                        ; Sync trigger envelope: Manual, 1 to 4000
+gkSyncEnvMan init      0                                        ; Sync trigger envelope: Envelope man, 0 to 1
+kSubSemis init      -24                                         ; Voice 2: Semitones, -24 to 24
+kSubCents init      0                                           ; Voice 2: Cents, -100 to 100
 gkSubTrans =         semitone(kSubSemis)*cent(kSubCents)
 gkSyncLFO_Shape chnget    "SyncLFO_Shape"
-gkLFO_Depth init      2                                         ; LFO_Depth, 0 to 4
-gkLFO_Rate init      0.07                                       ; LFO_Rate, 0 to 99
-gkLFO_Delay init      0                                         ; LFO_Delay, 0 to 8
-gkLFO_Rise init      0                                          ; LFO_Rise, 0 to 8
-gkV2Lev   init      1                                           ; V2Lev, 0 to 1
-gkVel     init      0.5                                         ; Vel, 0 to 1
-gkLev     init      0.05                                        ; Lev, 0 to 1
+gkLFO_Depth init      2                                         ; Sync trigger LFO: Depth, 0 to 4
+gkLFO_Rate init      0.07                                       ; Sync trigger LFO: Rate, 0 to 99
+gkLFO_Delay init      0                                         ; Sync trigger LFO: Delay, 0 to 8
+gkLFO_Rise init      0                                          ; Sync trigger LFO: Rise, 0 to 8
+gkV2Lev   init      1                                           ; Voice 2: Level, 0 to 1
+gkVel     init      0.5                                         ; Mixer: Velocity, 0 to 1
+gkLev     init      0.05                                        ; Mixer: Level, 0 to 1
 
 ; update view of main waveform
 gkWaveform init      3                                          ; Waveform, 1 to 13: Sine | Triangle | Square | Sawtooth | Pulse | Half-Sine | Add 1 | Add 2 | Add 3 | Add 4 | Add 5 | Add 6 | Add 7
@@ -108,7 +108,7 @@ SEND_WAVEFORM_VIEW:
           endif
 
 ; update view of LFO waveform
-gkLFO_Shape init      2                                         ; LFO_Shape, 1 to 6: Sine | Triangle | Square | Saw-up | Saw-Down | Random
+gkLFO_Shape init      2                                         ; Sync trigger LFO: LFO shape, 1 to 6: Sine | Triangle | Square | Saw-up | Saw-Down | Random
           if changed(gkLFO_Shape)==1 then
           reinit    SEND_LFO_SHAPE_VIEW
 SEND_LFO_SHAPE_VIEW:
@@ -117,7 +117,7 @@ SEND_LFO_SHAPE_VIEW:
           rireturn
           endif
 
-kpreset   init      1                                           ; preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+kpreset   init      1                                           ; Presets preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 ktrig     changed   kpreset
           if ktrig==1 then
           reinit    PRESET
@@ -435,12 +435,12 @@ iVel      =         i(gkVel)*p5/127
 iVel      +=        1-i(gkVel)
 
 ; sync trigger envelope
-iAttack   =         2                                           ; Attack, 0 to 8
-iDecay    =         5                                           ; Decay, 0 to 8
-iSustain  =         1                                           ; Sustain, 0 to 1
-iRelease  =         5                                           ; Release, 0 to 8
-iMinimum  =         -0.6                                        ; Minimum, -8 to 4
-iMaximum  =         -0.7                                        ; Maximum, -8 to 4
+iAttack   =         2                                           ; Sync trigger envelope: Attack, 0 to 8
+iDecay    =         5                                           ; Sync trigger envelope: Decay, 0 to 8
+iSustain  =         1                                           ; Sync trigger envelope: Sustain, 0 to 1
+iRelease  =         5                                           ; Sync trigger envelope: Release, 0 to 8
+iMinimum  =         -0.6                                        ; Sync trigger envelope: Minimum, -8 to 4
+iMaximum  =         -0.7                                        ; Sync trigger envelope: Maximum, -8 to 4
 kcps      linsegr   0, iAttack+0.0001, 1, iDecay+0.0001, iSustain, iRelease+0.0001, 0
 kcps      *=        iVel
 kcps      scale     kcps, iMaximum, iMinimum
@@ -498,10 +498,10 @@ asig      +=        asig2*gkV2Lev
 
 ; amplitude envelope
 ; sync trigger envelope
-iAAtt     =         0.05                                        ; AAtt, 0 to 8
-iADec     =         0.5                                         ; ADec, 0 to 8
-iASus     =         1                                           ; ASus, 0 to 1
-iARel     =         5                                           ; ARel, 0 to 8
+iAAtt     =         0.05                                        ; Amplitude envelope: Attack, 0 to 8
+iADec     =         0.5                                         ; Amplitude envelope: Decay, 0 to 8
+iASus     =         1                                           ; Amplitude envelope: Sustain, 0 to 1
+iARel     =         5                                           ; Amplitude envelope: Release, 0 to 8
 kEnv      linsegr   0, iAAtt+0.0001, 1, iADec+0.0001, iASus, iARel+0.0001, 0
 asig      *=        a(expcurve(kEnv, 4))
 
@@ -521,7 +521,7 @@ iCF       =         4000
 aSig      tone      aSig, iCF
 
 ; stereo processing
-kDep      =         1                                           ; chnget "StDep"
+kDep      =         1                                           ; Chnget st depth
 kRte      =         0.1                                         ; chnget "StRte"
 kWid      =         (1*0.5) + 0.5
 iMaxDel   =         0.03
@@ -532,15 +532,15 @@ kDlt2     limit     kDlt2, 1/kr, iMaxDel*kDep
 aDel1     vdelay    aSig, a(kDlt1)*1000, iMaxDel*1000
 aDel2     vdelay    aSig, a(kDlt2)*1000, iMaxDel*1000
 
-kMix      init      1                                           ; StMix, 0 to 1
+kMix      init      1                                           ; Reverb: Width, 0 to 1
 ; aL  ntrpol aSig,aDel1*(1-kWid)  +  aDel2*kWid,     kMix
 ; aR  ntrpol aSig,aDel1*kWid      +  aDel2*(1-kWid), kMix
 aL        ntrpol    aSig, aDel1, kMix
 aR        ntrpol    aSig, aDel2, kMix
 
 ; reverb
-kRvbMix   init      0.2                                         ; RvbMix, 0 to 1
-kRvbSize  init      0.8                                         ; RvbSize, 0 to 1
+kRvbMix   init      0.2                                         ; Reverb: Mix, 0 to 1
+kRvbSize  init      0.8                                         ; Reverb: Size, 0 to 1
 kRvbCF    =         8000                                        ; chnget "RvbCF"
 aRvbL, aRvbR reverbsc  aL, aR, kRvbSize, kRvbCF
 aL        ntrpol    aL, aRvbL, kRvbMix

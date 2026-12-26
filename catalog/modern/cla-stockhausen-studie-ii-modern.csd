@@ -1273,13 +1273,13 @@ istart    =         istart + idur
           instr     1
 // ;GUI-INPUT AND GENERAL SETTINGS
 isubinstr =         10                                        // instrument executing the sounds
-kprintlines init      1                                       // printlines, 0 to 1
+kprintlines init      1                                       // Print all events in output console, 0 to 1
 iprintlines =         i(kprintlines)
-kwdmix    init      0.8875                                    // wdmix, 0 to 1
-kroomsize init      0.91875                                   // roomsize, 0 to 1
-khfdamp   init      0.45625                                   // hfdamp, 0 to 1
-kshowdb   init      1                                         // showdb, 0 to 1: Amplitudes | dB
-kdbrange  init      70                                        // dbrange, 12 to 90
+kwdmix    init      0.8875                                    // Reverb: Room size, 0 to 1
+kroomsize init      0.91875                                   // Reverb: Small, 0 to 1
+khfdamp   init      0.45625                                   // Reverb: No, 0 to 1
+kshowdb   init      1                                         // Range, 0 to 1: Amplitudes | dB
+kdbrange  init      70                                        // Range in dB, 12 to 90
 
 // A. THE SERIES AND NUMBER SQUARES
 iReihe    ftgen     0, 0, -5, -2, 3, 5, 1, 4, 2               // initially given
@@ -1488,8 +1488,8 @@ ifreq4    =         p7
 ifreq5    =         p8
 idb1      =         p9                                        // -dB at the start
 idb2      =         p10                                       // -dB at the end
-kpanwidth init      0.863636                                  // panwidth, 0 to 1
-kampcorr  init      0.39                                      // vol, 0 to 0.5
+kpanwidth init      0.863636                                  // Panning and volume: Stereo panning, 0 to 1
+kampcorr  init      0.39                                      // Panning and volume: Volume, 0 to 0.5
 adb       linseg    idb1, p3, idb2
 aenv      linen     ampdb(adb), .01, p3, .01
 a1        oscili    aenv*kampcorr, ifreq1, 1

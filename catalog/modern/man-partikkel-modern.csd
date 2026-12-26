@@ -20,7 +20,7 @@ instr 1
   distribution:k = 0    // periodic grain distribution
   disttab:i = -1        // (default) flat distribution used for grain distribution
   sync:a = a(0)         // no sync input
-  env2amt:k = 0         // no secondary enveloping
+  env2amt:k = 0         // No secondary enveloping
   env2tab:i = -1        // default secondary envelope (flat)
   env_attack:i = -1     // ; default attack envelope (flat)
   env_decay:i = -1      // ; default decay envelope (flat)
@@ -41,7 +41,7 @@ instr 1
   numpartials:k = 3     // number of partials in trainlet
   chroma:k = 1          // balance of partials in trainlet
   channelmasks:i = -1   // (default) no channel masking, all grains to output 1
-  randommask:k = 0      // no random grain masking
+  randommask:k = 0      // No random grain masking
   waveform1:k = gSine   // source waveforms
   waveform2:k = gSine
   waveform3:k = gSine

@@ -16,14 +16,14 @@ nchnls    =         2
 ; ; www.csoundforlive.com
 ; ; www.matthewhines.com
 
-gkampcoarseL init      0                ; Amp Smooth Coarse Left, 0 to 0.9
-gkfrqcoarseL init      0                ; Freq Smooth Coarse Left, 0 to 0.9
-gkampfineL init      0.01               ; Amp Smooth Fine Left, 0 to 0.1
-gkfrqfineL init      0.01               ; Freq Smooth Fine Left, 0 to 0.1
-gkampcoarseR init      0                ; Amp Smooth Coarse Right, 0 to 0.9
-gkfrqcoarseR init      0                ; Freq Smooth Coarse Right, 0 to 0.9
-gkampfineR init      0.01               ; Amp Smooth Fine Right, 0 to 0.1
-gkfrqfineR init      0.01               ; Freq Smooth Fine Right, 0 to 0.1
+gkampcoarseL init      0                ; Amplitude smooth coarse left, 0 to 0.9
+gkfrqcoarseL init      0                ; Frequency smooth coarse left, 0 to 0.9
+gkampfineL init      0.01               ; Amplitude smooth fine left, 0 to 0.1
+gkfrqfineL init      0.01               ; Frequency smooth fine left, 0 to 0.1
+gkampcoarseR init      0                ; Amplitude smooth coarse right, 0 to 0.9
+gkfrqcoarseR init      0                ; Frequency smooth coarse right, 0 to 0.9
+gkampfineR init      0.01               ; Amplitude smooth fine right, 0 to 0.1
+gkfrqfineR init      0.01               ; Frequency smooth fine right, 0 to 0.1
           seed      0
           instr     1999                ; the end
           event_i   "e", 0, 30

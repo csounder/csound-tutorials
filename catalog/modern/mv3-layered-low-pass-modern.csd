@@ -17,7 +17,7 @@ gk1@global:k init 0       // Play
 gk2@global:k init 0       // Stop
 gk4@global:k init 0       // Exit
 
-gfreq@global:k init 2000  // Freq, 100 to 20000
+gfreq@global:k init 2000  // Frequency, 100 to 20000
 glayer@global:k init 4    // Layer stack, 1 to 20
 
 // valori iniziali

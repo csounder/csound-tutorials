@@ -34,16 +34,16 @@ instr 1                                                   // gui
 
   Sfile_new:S = strcpy("")                                // init to empty string
 
-  kcf:k init 0.27                                         // Filter_Cutoff, 0 to 1
+  kcf:k init 0.27                                         // Filter cutoff, 0 to 1
   gkcf@global:k = tablei:k(kcf, gExp20000, 1)
 
   kq:k init 0.552                                         // Q, 0 to 1
   gkq@global:k = tablei:k(kq, gExp500, 1)
 
-  gLowGain@global:k init 0.764                            // Low, 0 to 1
+  gLowGain@global:k init 0.764                            // Filter output gains: Low, 0 to 1
   gHighGain@global:k init 0.93                            // High
-  gBandGain@global:k init 0.274                           // Band, 0 to 1
-  gGlobalGain@global:k init 0.27                          // Amplitude, 0 to 1
+  gBandGain@global:k init 0.274                           // Filter output gains: Band, 0 to 1
+  gGlobalGain@global:k init 0.27                          // Global amplitude rescale, 0 to 1
 
   gscl@global:k init 0                                    // Scaling
 

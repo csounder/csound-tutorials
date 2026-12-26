@@ -35,7 +35,7 @@ iblue     random    0, 255.999                      ; ...
 
 ; LABEL      | WIDTH | HEIGHT | X | Y
 ; SWITCHES                                            ON | OFF | TYPE | WIDTH | HEIGHT | X  | Y | OPCODE | INS | STARTTIM | IDUR
-gkreset   init      0                               ; Reset Orbit
+gkreset   init      0                               ; Reset orbit
 ; VALUE DISPLAY BOXES   WIDTH | HEIGHT | X |  Y
 
 ; VALUE INPUT BOXES   MIN | MAX | STEP   | TYPE | WIDTH | HEIGHT | X  | Y
@@ -47,20 +47,20 @@ gkSonificationMode init      0
 ; TEXT BOXES       TYPE | FONT | SIZE | WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS         MIN  |   MAX | EXP | TYPE |  DISP        | WIDTH | HEIGHT | X | Y
-gkmass1   init      0.1                             ; Mass 1 (k-rate), 0.001 to 10
-gkmass2   init      0.7                             ; Mass 2 (k-rate), 0.001 to 10
-gksep     init      0.5                             ; Separation (k-rate), 0.001 to 10
-gkdelta   init      0.2                             ; Delta (i-rate), 0 to 1
-gkx       init      -0.5                            ; Init. Coord. X (i-rate), -1 to 1
-gky       init      0.3                             ; Init. Coord. Y (i-rate), -1 to 1
-gkz       init      -0.1                            ; Init. Coord. Z (i-rate), -1 to 1
-gkvx      init      -0.69                           ; Init. Vector X (i-rate), -1 to 1
-gkvy      init      0.5                             ; Init. Vector Y (i-rate), -1 to 1
-gkvz      init      0.22                            ; Init. Vector Z (i-rate), -1 to 1
-gkfric    init      0                               ; Friction (i-rate), 0 to 4
-gkScalDisp init      5                              ; Scale Display/Data Sonification, 1 to 100
-gkamp     init      0.1                             ; Sonification Amplitude, 0 to 1
-gkUpdateRate init      40                           ; Display Update Rate, 2 to 100
+gkmass1   init      0.1                             ; Mass 1, 0.001 to 10
+gkmass2   init      0.7                             ; Mass 2, 0.001 to 10
+gksep     init      0.5                             ; Separation, 0.001 to 10
+gkdelta   init      0.2                             ; Delta, 0 to 1
+gkx       init      -0.5                            ; Initial coord: X, -1 to 1
+gky       init      0.3                             ; Initial coord: Y, -1 to 1
+gkz       init      -0.1                            ; Initial coord: Z, -1 to 1
+gkvx      init      -0.69                           ; Initial vector: X, -1 to 1
+gkvy      init      0.5                             ; Initial vector: Y, -1 to 1
+gkvz      init      0.22                            ; Initial vector: Z, -1 to 1
+gkfric    init      0                               ; Friction, 0 to 4
+gkScalDisp init      5                              ; Scale display/data sonification, 1 to 100
+gkamp     init      0.1                             ; Sonification amplitude, 0 to 1
+gkUpdateRate init      40                           ; Display update rate, 2 to 100
 
 ; INSTRUCTIONS AND INFO PANEL
 

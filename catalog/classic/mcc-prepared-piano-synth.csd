@@ -17,17 +17,17 @@ gkMuteThresh init      0.9
 giVelCurve ftgen     0, 0, 128, -16, 0, 128, 4, 1 ; VELOCITY CURVE. ADJUST CURVE VALUE ACCORDING TO THE HARDWARE KEYBOARD USED!
 
           instr     1      ; READ IN WIDGETS
-krattle1  init      1      ; rattle1
-kposRat1  init      0.6    ; posRat1, 0 to 1
-kMDRRat1  init      1000   ; MDRRat1, 0 to 10000
-kFrqRat1  init      30     ; FrqRat1, 0.1 to 10000
-kLenRat1  init      0.001  ; LenRat1, 0.001 to 1
+krattle1  init      1      ; Rattle 1
+kposRat1  init      0.6    ; Position ratio 1, 0 to 1
+kMDRRat1  init      1000   ; MDR ratio 1, 0 to 10000
+kFrqRat1  init      30     ; Frequency ratio 1, 0.1 to 10000
+kLenRat1  init      0.001  ; Length ratio 1, 0.001 to 1
 
-krubber1  init      1      ; rubber1
-kposRub1  init      0.7    ; posRub1, 0 to 1
-kMDRRub1  init      1000   ; MDRRub1, 0 to 10000
-kFrqRub1  init      40     ; FrqRub1, 0.1 to 10000
-kLosRub1  init      1000   ; LosRub1, 0 to 10000
+krubber1  init      1      ; Rubber 1
+kposRub1  init      0.7    ; Position rub 1, 0 to 1
+kMDRRub1  init      1000   ; MDR rub 1, 0 to 10000
+kFrqRub1  init      40     ; Frequency rub 1, 0.1 to 10000
+kLosRub1  init      1000   ; Los rub 1, 0 to 10000
 
           if changed(krattle1,kposRat1,kMDRRat1,kFrqRat1,kLenRat1,krubber1, kposRub1,kMDRRub1,kFrqRub1,kLosRub1)==1 then
           reinit    RebuildTables
@@ -38,7 +38,7 @@ girubbers ftgen     2, 0, -5, -2, i(krubber1), i(kposRub1), i(kMDRRub1), i(kFrqR
           rireturn
 
 ; PRESETS
-kpreset   init      1      ; preset
+kpreset   init      1      ; Preset
 
           if changed(kpreset)==1 then
 ; preset N.Str|Detn|Stiff|Decay|Rel|Hi.F.Loss|Uppr Lim.|Hamm.Mass|Hamm.Freq.|Str.Pos.|Str.Vel.|Scan.Frq.|Scan.Sprd.|OctShift|BC.L.1|BC.L.2|BC.L.3|BC.R.1|BC.R.2|BC.R.3|rattle|posRat|MDRRat|FrqRat|LenRat|rubber|posRub|MDRRub|FrqRub|LosRub
@@ -368,9 +368,9 @@ kpreset   init      1      ; preset
 
           instr     2
 inum      =         p4
-iOctShift =         0      ; OctShift, -4 to 0
+iOctShift =         0      ; Octave shift, -4 to 0
 inum      -=        inum - (iOctShift*12)
-iUpperLim =         127    ; UpperLim, 0 to 127
+iUpperLim =         127    ; Upper limit, 0 to 127
           if inum>iUpperLim then
           turnoff
           igoto END
@@ -380,13 +380,13 @@ iD        =         0      ; D, 0 to 20000
 iK        =         1      ; K, 1 to 40
 iT30      =         12     ; T30, 0.1 to 30
 iB        =         0.002  ; B, 0.0001 to 1
-isfreq    =         0      ; sfreq, 0 to 100
-isspread  =         0.1    ; sspread, 0 to 1
-irel      =         0.1    ; rel, 0.001 to 8
+isfreq    =         0      ; Strike frequency, 0 to 100
+isspread  =         0.1    ; Strike spread, 0 to 1
+irel      =         0.1    ; Release, 0.001 to 8
 ifreqH    =         20000.1 ; freqH, 1 to 4e+06
-imass     =         1      ; mass, 0.0001 to 1000
-ipos      =         0.09   ; pos, 0.004 to 0.996
-ivel      =         50     ; vel, 0 to 1000
+imass     =         1      ; Mass, 0.0001 to 1000
+ipos      =         0.09   ; Position, 0.004 to 0.996
+ivel      =         50     ; Velocity, 0 to 1000
 iBCL1     =         0      ; BCL1
 iBCL2     =         1      ; BCL2
 iBCL3     =         0      ; BCL3

@@ -19,7 +19,7 @@ Tab1@global:i = ftgen(1, 0, 16384, 10, 1, 0, 1, 0, 1, 0, 1)
 instr 1
 
   freq:k = p4     // velocitï¿½ loop
-  trig:k = 0      // attiva loopseg
+  trig:k = 0      // Attiva loopseg
   time0:i = 0     // definisce segmenti
   value0:k = 0
   time1:i = 1

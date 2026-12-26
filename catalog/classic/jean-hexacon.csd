@@ -313,7 +313,7 @@ iQuality  init      0
 ; Set up internal oscillator variables
 aOsc[]    init      6                         ; individual oscillator output
 kPitch[]  init      6
-kShift    init      0                         ; shift amount
+kShift    init      0                         ; Shift amount
 kShiftNotes init      0
 kShiftOctaves init      0
 kShiftIndex init      0

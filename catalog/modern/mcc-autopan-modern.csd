@@ -65,15 +65,15 @@ UPDATE:                          // label called update
 endop
 
 instr 1
-  rate:k init 0.5                // rate, 0.1 to 50
-  ktempo:k init 30               // tempo, 6 to 3000
-  depth:k init 1                 // depth, 0 to 1
-  kmode:k init 1                 // mode, 1 to 2: Autopan | Tremolo
-  wave:k init 1                  // wave, 1 to 7: Sine | Triangle | Square | Randomi | Randomh | Rspline | User
-  bias:k init 0                  // bias, -1 to 1
-  duty:k init 1                  // duty, 0.01 to 2000
-  level:k init 1                 // level, 0 to 1
-  test:k init 0                  // test
+  rate:k init 0.5                // Frequency Hz, 0.1 to 50
+  ktempo:k init 30               // Tempo BPM, 6 to 3000
+  depth:k init 1                 // Depth, 0 to 1
+  kmode:k init 1                 // Mode, 1 to 2: Autopan | Tremolo
+  wave:k init 1                  // Wave, 1 to 7: Sine | Triangle | Square | Randomi | Randomh | Rspline | User
+  bias:k init 0                  // Bias, -1 to 1
+  duty:k init 1                  // Duty, 0.01 to 2000
+  level:k init 1                 // Level, 0 to 1
+  test:k init 0                  // Test tone
 
   trig:k = changed(rate)
   trig2:k = changed(ktempo)

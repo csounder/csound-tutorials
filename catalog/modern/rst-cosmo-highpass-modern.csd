@@ -165,10 +165,10 @@ aR        =         aL
 kCut      init      0.5                           // Cut, 0 to 1
 
 // Use analog input 1 to control Res
-kRes      init      0.5                           // Res, 0 to 1
+kRes      init      0.5                           // Resonance, 0 to 1
 
 // Use analog input 2 to control Dist
-kDist     init      0.5                           // Dist, 0 to 1
+kDist     init      0.5                           // Distortion, 0 to 1
 
 // All arguments are normalized (0-1)
 

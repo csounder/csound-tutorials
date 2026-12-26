@@ -34,7 +34,7 @@ instr 1
   else
 
   Timer += ksmps                     // increment timer
-  kTrigger = 0                       // clear trigger
+  kTrigger = 0                       // Clear trigger
   endif
 
   fftsize:i = 1024

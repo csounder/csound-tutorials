@@ -22,13 +22,13 @@ instr 1999                         // the end
 endin
 
 instr 10                           // gui
-  gLiveQuantize@global:k init 0    // On_Off
+  gLiveQuantize@global:k init 0    // On
   B_ON:k = trigger(gLiveQuantize, 0.5, 0)
   schedkwhen B_ON, 0, 0, 2, 0, -1  // Start instr
 
-  gTempo@global:k init 70          // Tempo, 1 to 999
+  gTempo@global:k init 70          // Beat subdivision, 1 to 999
   gNoteVal@global:k init 1         // Beat, 1 to 4
-  gMetroGain@global:k init 1       // Metronone, 0 to 1
+  gMetroGain@global:k init 1       // Metronome volume, 0 to 1
 endin
 
 instr 1                            // MIDI triggered instrument

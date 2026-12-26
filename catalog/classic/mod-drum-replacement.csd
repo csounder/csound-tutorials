@@ -34,7 +34,7 @@ kTimer    =         kTrigger == 1 ? 0 : kTimer
           else
 
 kTimer    +=        ksmps               ; increment timer
-kTrigger  =         0                   ; clear trigger
+kTrigger  =         0                   ; Clear trigger
           endif
 
 ifftsize  =         1024

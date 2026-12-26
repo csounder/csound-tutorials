@@ -48,8 +48,8 @@ kJitValue jitter    kTriJittAmp, kTriJittMin, kTriJittMax
 iamp      =         p4
 icps      =         p5
 
-kTriJittAmp init      .0001      ; jitterAmpSlider, 0.001 to 0.05
-kTriPreMirrAmp init      1.0000  ; preMirrorAmpSlider, 1 to 13.5
+kTriJittAmp init      .0001      ; Jitter amplitude slider, 0.001 to 0.05
+kTriPreMirrAmp init      1.0000  ; Pre mirror amplitude slider, 1 to 13.5
 kTriJittMin init      0.01
 kTriJittMax init      19.9
 

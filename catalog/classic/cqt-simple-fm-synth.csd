@@ -18,13 +18,13 @@ nchnls    =         2
 
 ifreq     =         cpsmidinn(p4) ; From cpsmidinn(p4) in the score or cps from MIDI note
 
-kmodfactor init      3.14     ; modfactor, 0 to 20
-kmodindex init      1.885     ; modindex, 0 to 5
+kmodfactor init      3.14     ; Modulator: Frequency factor, 0 to 20
+kmodindex init      1.885     ; Modulator: Index, 0 to 5
 ; Mod envelope
-kmodatt   init      0.220001  ; modatt, 1e-06 to 1
-kmoddec   init      0.6       ; moddec, 1e-06 to 1
-kmodsus   init      0.62      ; modsus, 0 to 1
-kmodrel   init      0.460001  ; modrel, 1e-06 to 1
+kmodatt   init      0.220001  ; Modulator: A, 1e-06 to 1
+kmoddec   init      0.6       ; Modulator: D, 1e-06 to 1
+kmodsus   init      0.62      ; Modulator: Modsus, 0 to 1
+kmodrel   init      0.460001  ; Modulator: R, 1e-06 to 1
 amodenv   madsr     i(kmodatt), i(kmoddec), i(kmodsus), i(kmodrel)
 
 kmodfreq  =         kmodfactor*ifreq
@@ -34,23 +34,23 @@ kmodamp   =         kmodindex*kmodfactor*ifreq
 amod      poscil    amodenv*kmodamp, kmodfreq, 1
 
 ; Carrier amp envelope
-kaatt     init      0.050001  ; aatt, 1e-06 to 1
-kadec     init      0.110001  ; adec, 1e-06 to 1
-kasus     init      0.68      ; asus, 0 to 1
-karel     init      0.460001  ; arel, 1e-06 to 1
+kaatt     init      0.050001  ; Carrier amplitude envelope: Attack, 1e-06 to 1
+kadec     init      0.110001  ; Carrier amplitude envelope: Decay, 1e-06 to 1
+kasus     init      0.68      ; Carrier amplitude envelope: Asus, 0 to 1
+karel     init      0.460001  ; Carrier amplitude envelope: Release, 1e-06 to 1
 aenv      madsr     i(kaatt), i(kadec), i(kasus), i(karel)
 
 ; Carrier
 aout      poscil    aenv, ifreq+amod, 1
 
 ; Output
-klevel    init      0.212121  ; level, 0 to 1
+klevel    init      0.212121  ; Carrier amplitude envelope: R, 0 to 1
 
           outs      aout*klevel, aout*klevel
           endin
 
           instr     98        ; Trigger instrument from button
-kfreq     init      312.2     ; freq, 20 to 2000
+kfreq     init      312.2     ; Frequency, 20 to 2000
           event     "i", 1, 0, p3, kfreq
           turnoff
           endin
@@ -59,15 +59,15 @@ kfreq     init      312.2     ; freq, 20 to 2000
 ; This instrument updates the modulator's frequencies
 ; which depend on the base frequency and the freq.
 ; factors.
-kfreq     init      312.2     ; freq, 20 to 2000
-kmodfactor init      3.14     ; modfactor, 0 to 20
+kfreq     init      312.2     ; Frequency, 20 to 2000
+kmodfactor init      3.14     ; Modulator: Frequency factor, 0 to 20
 
 ; Display spectrum
 aoutl, aoutr monitor
 
 ; Turn on or off according to checkbox
 
-kon       init      0         ; on, 0 to 1
+kon       init      0         ; On, 0 to 1
 ktrig     changed   kon
 
           if ktrig == 1 then

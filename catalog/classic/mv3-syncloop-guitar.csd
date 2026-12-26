@@ -32,10 +32,10 @@ ifun1     =         1            ; file audio in tabella
 ifun2     =         3            ; inviluppo grano
 iolaps    =         100          ; numero di sovrapposizioni
 
-kstart    =         1            ; sezione per il loop
+kstart    =         1            ; Sezione per il loop
 kend      =         2
 
-kprate    =         1            ; timescale
+kprate    =         1            ; Timescale
 
 al        syncloop  kamp, kfreq, kpitch, kgrsize, kprate, kstart, kend, ifun1, ifun2, iolaps
 ar        syncloop  kamp, kfreq, kpitch, kgrsize, kprate, kstart+0.2, kend-0.2, ifun1, ifun2, iolaps

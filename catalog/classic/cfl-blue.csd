@@ -18,17 +18,17 @@ nchnls    =         2
 ; ; www.csoundforlive.com
 gkcenttmp init      0     ; Cents, -100 to 100
 gksemi    init      0     ; Semitones, -12 to 12
-gkvoices  init      12    ; Num Of Voices, 1 to 24
-gkp8      init      5     ; Shaker Speed, 0 to 15
-gkp9      init      13    ; Range Of Harmonics, 5 to 15
-gkp10     init      1     ; Apreggio Speed, 0 to 3
-gkp3      init      1     ; Note Duration, 0.001 to 5
-gkp7      init      0.5   ; Reverb Time, 0 to 3
-gkpan     init      3     ; Reverb Pan Rate, 0 to 5
-gkatt     init      0.001 ; Attack, 0.001 to 1
-gkdec     init      1     ; Decay, 0 to 1
-gksus     init      1     ; Sustain, 0 to 1
-gkrel     init      1     ; Release, 0 to 3
+gkvoices  init      12    ; Number of voices, 1 to 24
+gkp8      init      5     ; Shaker speed, 0 to 15
+gkp9      init      13    ; Range of harmonics, 5 to 15
+gkp10     init      1     ; Arpeggio speed, 0 to 3
+gkp3      init      1     ; Note duration, 0.001 to 5
+gkp7      init      0.5   ; Reverb: Time, 0 to 3
+gkpan     init      3     ; Reverb: Pan rate, 0 to 5
+gkatt     init      0.001 ; Envelope: Attack, 0.001 to 1
+gkdec     init      1     ; Envelope: Decay, 0 to 1
+gksus     init      1     ; Envelope: Sustain, 0 to 1
+gkrel     init      1     ; Envelope: Release, 0 to 3
 gkspread  init      0.5   ; Spread, 0 to 1
 gkdetune  init      0     ; Detune, -0.5 to 0.5
 

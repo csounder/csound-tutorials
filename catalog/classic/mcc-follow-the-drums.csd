@@ -20,14 +20,14 @@ gkOnOff   init      1                             ; On/Off
 ; WIDTH | HEIGHT | X | Y
 
 ; MIN   |  MAX   | EXP | TYPE |  DISP       | WIDTH | HEIGHT | X |  Y
-gkatt     init      0.001                         ; Envelope Follow Attack, 0.001 to 0.5
-gkrel     init      0.2                           ; Envelope Follow Release, 0.001 to 0.5
-gksensitivity init      10000                     ; Envelope Follow Sensitivity (Hz.), 1 to 20000
-gkoffset  init      100                           ; Filter Cutoff Offset (Hz.), 20 to 15000
-gkres     init      0.5                           ; Filter Resonance, 0 to 1
-gkspeed   init      0.5                           ; File Playback Speed, 0.125 to 2
-gkmix     init      1                             ; Filter Dry/Wet Mix, 0 to 1
-gkamp     init      1                             ; Output Gain, 0 to 2
+gkatt     init      0.001                         ; Envelope follow attack, 0.001 to 0.5
+gkrel     init      0.2                           ; Envelope follow release, 0.001 to 0.5
+gksensitivity init      10000                     ; Envelope follow sensitivity hz., 1 to 20000
+gkoffset  init      100                           ; Filter cutoff offset hz., 20 to 15000
+gkres     init      0.5                           ; Filter resonance, 0 to 1
+gkspeed   init      0.5                           ; File playback speed, 0.125 to 2
+gkmix     init      1                             ; Filter dry/wet mix, 0 to 1
+gkamp     init      1                             ; Output gain, 0 to 2
 gkingain  init      0                             ; Live Input Gain, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 

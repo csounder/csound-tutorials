@@ -24,7 +24,7 @@ gftfn@global:i = ftgen(9, 0, 2, -2, gmorph1, gmorph2)
 instr 1
 
   ain:a = pinkish(0.8)
-  ftndx:k init 0  // morph
+  ftndx:k init 0  // Morph
   ftmorf ftndx, gftfn, gpitchtable
 
   cf1:k = table:k(0, gpitchtable)

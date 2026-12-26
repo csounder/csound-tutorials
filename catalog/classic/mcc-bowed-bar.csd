@@ -20,20 +20,20 @@ gkFLTK_MIDI init      0
 ; TEXT BOXES     TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; BUTTONS       ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR
-gkAmpLim  init      1              ; Amplitude Limit
+gkAmpLim  init      1              ; Amplitude limit
 
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                      MIN |   MAX  | EXP | TYPE |  DISP    | WIDTH | HEIGHT | X  | Y
 gkamp     init      0.3            ; Amplitude, 0 to 1
 gkfreq    init      400            ; Frequency, 20 to 20000
-gkpos     init      .7             ; Bow Position On Bar, 0 to 1
-gkbowpres init      3              ; Bow Pressure, .1 to 5
-gkgain    init      .95            ; Gain Of Filter, 0 to 1
-gkconst   init      0.2            ; Integration Constant, -1 to 1
+gkpos     init      .7             ; Bow position on bar, 0 to 1
+gkbowpres init      3              ; Bow pressure, .1 to 5
+gkgain    init      .95            ; Gain of filter, 0 to 1
+gkconst   init      0.2            ; Integration constant, -1 to 1
 gkbowpos  init      0              ; Bow Position Affecting Velocity Trajectory, -1 to 1
-gklow     init      20             ; Lowest Frequency Required, 20 to 2000
-gkOutGain init      0.4            ; Output Gain, 0 to 1
+gklow     init      20             ; Lowest frequency required, 20 to 2000
+gkOutGain init      0.4            ; Output gain, 0 to 1
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gktvel    init      0              ; Bow Velocity: 0=ADSR 1=Exponential, 0 to 1
 

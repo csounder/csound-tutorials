@@ -14,9 +14,9 @@ nchnls    =         2
 ; sr is set by the host
 
           instr     1
-kFDBack   init      0.2                 ; size, 0 to 1
-kFco      init      10000               ; fco, 0 to 22000
-kGain     init      0.5                 ; gain, 0 to 1
+kFDBack   init      0.2                 ; Size, 0 to 1
+kFco      init      10000               ; Cutoff, 0 to 22000
+kGain     init      0.5                 ; Gain, 0 to 1
 aInL      diskin2   "fox.wav", 1, 0, 1  ; the live input
 aInR      diskin2   "fox.wav", 1, 0, 1  ; the live input
 aOutL, aOutR reverbsc  aInL, aInR, kFDBack, kFco

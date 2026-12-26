@@ -30,7 +30,7 @@ ginput@global:k init 0
 // value display boxes   label  | width | height | x | y
 
 // sliders                   min | max | exp | type |     disp   | width | height | x   | y
-gOscFrq@global:k init 200              // Oscillator Frequency, 1 to 5000
+gOscFrq@global:k init 200              // Oscillator frequency, 1 to 5000
 // text boxes      type | font | size | width | height | x |  y
 
 // set initial values of fltk valuators  value | handle
@@ -43,9 +43,9 @@ gmode@global:k init 0                  // Type, 0 to 4
 gskip@global:k init 0                  // Initialisation 0-On 1-Off, 0 to 1
 
 // sliders                    min | max | exp | type | disp | width | height | x | y
-gfco@global:k init 1200                // Filter Cutoff, 20 to 20000
+gfco@global:k init 1200                // Filter cutoff, 20 to 20000
 gres@global:k init 12                  // Resonance, 1 to 100
-gamp@global:k init 0.5                 // Output Amplitude Scaling, 0 to 1
+gamp@global:k init 0.5                 // Output amplitude scaling, 0 to 1
 
 // set initial values of fltk valuators
 // value | handle

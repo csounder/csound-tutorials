@@ -65,8 +65,8 @@ Sname     strsub    Ssrc, icnt+1, -1                            ; Create a new s
           endop
 
           instr     1
-gkPlayStr init      0                                           ; PlayStr
-gkPlayNorm init      0                                          ; PlayNorm
+gkPlayStr init      0                                           ; Play str
+gkPlayNorm init      0                                          ; Play norm
 gkRecord  init      0                                           ; Record
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath                                ; if a new file is loaded generate a trigger
@@ -76,10 +76,10 @@ gkCents   init      0                                           ; Cents, -100 to
 gkTranspose =         gkSemitones + gkCents*0.01
 kporttime linseg    0, 0.01, 0.05
 gkTranspose portk     semitone(gkTranspose), kporttime
-gklock    init      0                                           ; lock
-gkStrFr   init      1                                           ; StrFr, 1 to 2: Stretch | Freeze
-gkAttack  init      0                                           ; beg
-gkLen     init      0                                           ; len
+gklock    init      0                                           ; Phase lock
+gkStrFr   init      1                                           ; Stretch/freeze, 1 to 2: Stretch | Freeze
+gkAttack  init      0                                           ; Beginning
+gkLen     init      0                                           ; Length
 gkRise    init      0.02                                        ; Rise, 0 to 8
 gkHarmony init      0                                           ; Harmony
 
@@ -148,7 +148,7 @@ iRelPnt   =         (i(gkAttack) == 0 ? 0.01 : ((i(gkAttack) + i(gkLen))/sr))
 
 iDuration =         3                                           ; Duration, 0.1 to 3600
 
-iFFTSize  =         5                                           ; FFTSize, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
+iFFTSize  =         5                                           ; FFT size, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
 iFFTSize  =         giFFTSizes[iFFTSize-1]
 
 ; File reading pointer main shape
@@ -161,8 +161,8 @@ p3        =         -1
 ; print scrubber
 
 ; File reading pointer jitter
-kJitDep   init      0.2                                         ; JitDep, 0 to 1
-kJitRte   init      2                                           ; JitRte, 0.5 to 100
+kJitDep   init      0.2                                         ; Jit depth, 0 to 1
+kJitRte   init      2                                           ; Jit rate, 0.5 to 100
 irise     =         0.01
 kJitEnv   linseg    0, iAttPnt, 0, irise, .1, p3-iAttPnt-(iFileLen-iRelPnt) - (2*irise), .1, irise, 0
 ajit      jspline   kJitDep*kJitEnv, kJitRte*0.5, kJitRte*2
@@ -264,7 +264,7 @@ SDate     sprintf   "%i", iDate
 SOutputName strcat    SOutputName, SDate                        ; Add date
 SOutputName strcat    SOutputName, ".wav"                       ; Add extension
 
-iFFTSize  =         5                                           ; FFTSize, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
+iFFTSize  =         5                                           ; FFT size, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
 iFFTSize  =         giFFTSizes[iFFTSize-1]
 
 iNKCycles =         (iDuration * sr) / ksmps
@@ -276,8 +276,8 @@ loop:
 aptr      linseg    0, iAttPnt, iAttPnt, p3-iAttPnt-(iFileLen-iRelPnt), iRelPnt, iFileLen-iRelPnt, iFileLen
 
 ; File reading pointer jitter
-kJitDep   init      0.2                                         ; JitDep, 0 to 1
-kJitRte   init      2                                           ; JitRte, 0.5 to 100
+kJitDep   init      0.2                                         ; Jit depth, 0 to 1
+kJitRte   init      2                                           ; Jit rate, 0.5 to 100
 irise     =         0.01
 kJitEnv   linseg    0, iAttPnt, 0, irise, .1, p3-iAttPnt-(iFileLen-iRelPnt) - (2*irise), .1, irise, 0
 ajit      jspline   kJitDep*kJitEnv, kJitRte*0.5, kJitRte*2

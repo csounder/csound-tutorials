@@ -21,19 +21,19 @@ instr 10                            // gui
   trig:k = metro(10)
   if (trig == 1) then
   // sliders
-  freq:k init 0.666606              // Freq, 0 to 1
+  freq:k init 0.666606              // Frequency, 0 to 1
   gfreq@global:k = tablei:k(freq, gExp1, 1)
 
-  gkcx@global:k init 0.2            // XCentre, 0 to 1
-  gkcy@global:k init 0.7            // YCentre, 0 to 1
-  gkrx@global:k init 0.3            // XRadius, 0 to 5
-  gkry@global:k init 0.3            // YRadius, 0 to 5
+  gkcx@global:k init 0.2            // X center, 0 to 1
+  gkcy@global:k init 0.7            // Y center, 0 to 1
+  gkrx@global:k init 0.3            // X radius, 0 to 5
+  gkry@global:k init 0.3            // Y radius, 0 to 5
   gamp@global:k init 0.4            // Amplitude, 0 to 1
-  gAtt@global:k init 1.2            // Attack, 0.01 to 10
+  gAtt@global:k init 1.2            // Attack time, 0.01 to 10
   gRel@global:k init 5              // Release, 0.01 to 10
-  gRvbSnd@global:k init 0.5         // Reverb, 0 to 1
-  gJitX@global:k init 0.05          // XJitter, 0 to 0.5
-  gJitY@global:k init 0.05          // YJitter, 0 to 0.5
+  gRvbSnd@global:k init 0.5         // Reverb amount, 0 to 1
+  gJitX@global:k init 0.05          // X radius jitter amount, 0 to 0.5
+  gJitY@global:k init 0.05          // Y radius jitter amount, 0 to 0.5
   // X Wave
   g1_1@global:k init 1              // 1_1, 0 to 1
   g1_2@global:k init 0              // 1_2, 0 to 1

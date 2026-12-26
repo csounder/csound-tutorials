@@ -40,19 +40,19 @@ Tab22@global:i = ftgen(22, 0, 9, -2, .001, .004, .007, .003, .002, .005, .009, .
 // ;  from "Trapped in Convert - 1979"
 // ; Adapted for CsoundForLive by Colman O'Reilly
 // ; www.csoundforlive.com
-gcenttmp@global:k init 0  // cents
-gsemi@global:k init 0     // semitones
-gvoices@global:k init 12  // Num Of Voices, 1 to 24
-gkp4@global:k init 5      // Phasor Speed, 0 to 20
-gkp3@global:k init 20     // Sweep Start, 20 to 500
-gkp6@global:k init 5000   // Sweep End, 500 to 8000
+gcenttmp@global:k init 0  // Cents
+gsemi@global:k init 0     // Semitones
+gvoices@global:k init 12  // Number of voices, 1 to 24
+gkp4@global:k init 5      // Phasor speed, 0 to 20
+gkp3@global:k init 20     // Sweep start, 20 to 500
+gkp6@global:k init 5000   // Sweep end, 500 to 8000
 gkp7@global:k init 0.1    // Bandwidth, 0.01 to 1
-gkp8@global:k init 0.5    // Reverb Time, 0 to 3
-gpan@global:k init 3      // Reverb Pan Rate, 0 to 5
-gatt@global:k init 1.2    // Attack, 0.02 to 6
-gdec@global:k init 1      // Decay, 0 to 1
-gsus@global:k init 1      // Sustain, 0 to 1
-grel@global:k init 1.5    // Release, 1.5 to 6
+gkp8@global:k init 0.5    // Reverb: Time, 0 to 3
+gpan@global:k init 3      // Reverb: Pan rate, 0 to 5
+gatt@global:k init 1.2    // Envelope: Attack, 0.02 to 6
+gdec@global:k init 1      // Envelope: Decay, 0 to 1
+gsus@global:k init 1      // Envelope: Sustain, 0 to 1
+grel@global:k init 1.5    // Envelope: Release, 1.5 to 6
 
 grvb@global:a init 0
 

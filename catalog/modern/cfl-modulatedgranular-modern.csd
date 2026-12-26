@@ -17,42 +17,42 @@ Tab1@global:i = ftgen(1, 0, 4096, 10, 1)
 // ;  ModulatedGranular
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
-gatt@global:k init 0.03                       // Attack, 0.005 to 6
-gdec@global:k init 0.8                        // Decay, 0 to 1
-gsus@global:k init 0.8                        // Sustain, 0 to 1
-grel@global:k init 0.01                       // Release, 0.01 to 6
-gatt1@global:k init 0.5                       // Mod Attack, 0.001 to 6
-gdec1@global:k init 0.35                      // Mod Decay, 0 to 1
-gsus1@global:k init 0.2                       // Mod Sustain, 0 to 1
-grel1@global:k init 0                         // Mod Release, 0 to 6
-gfqstart@global:k init 20000                  // Filt Start, 20 to 20000
+gatt@global:k init 0.03                       // Envelope: Attack, 0.005 to 6
+gdec@global:k init 0.8                        // Envelope: Decay, 0 to 1
+gsus@global:k init 0.8                        // Envelope: Sustain, 0 to 1
+grel@global:k init 0.01                       // Envelope: Release, 0.01 to 6
+gatt1@global:k init 0.5                       // Modulator: Modulation attack, 0.001 to 6
+gdec1@global:k init 0.35                      // Modulator: Modulation decay, 0 to 1
+gsus1@global:k init 0.2                       // Modulator: Modulation sustain, 0 to 1
+grel1@global:k init 0                         // Modulator: Modulation release, 0 to 6
+gfqstart@global:k init 20000                  // Filter: Start, 20 to 20000
 gfqtime@global:k init 0.015625                // Duration 1, 0.0001 to 3600
-gfqend@global:k init 20000                    // Filt End, 20 to 20000
-glfotype@global:k init 1                      // LFO Shape, 0 to 5
-gindex@global:k init 5                        // Mod Index, 0 to 50
-gCarRatio@global:k init 1                     // Car Ratio Master, 0 to 100
-gModRatio@global:k init 1                     // Mod Ratio Master, 0 to 100
+gfqend@global:k init 20000                    // Filter: End, 20 to 20000
+glfotype@global:k init 1                      // LFO: Shape, 0 to 5
+gindex@global:k init 5                        // Modulator: Modulation index, 0 to 50
+gCarRatio@global:k init 1                     // Carrier: Ratio master, 0 to 100
+gModRatio@global:k init 1                     // Modulator: Modulation ratio master, 0 to 100
 gspread@global:k init 0.5                     // Spread, 0 to 1
 gdetune@global:k init 0                       // Detune, -0.5 to 0.5
-glfoamp@global:k init 0                       // Lfo Amp, 0 to 50
-glforate@global:k init 4.7                    // Lfo Rate, 0 to 20
-gkq@global:k init 0.05                        // Filt Resonance, 0 to 0.99
+glfoamp@global:k init 0                       // LFO: Amplitude, 0 to 50
+glforate@global:k init 4.7                    // LFO: Rate, 0 to 20
+gkq@global:k init 0.05                        // Filter: Resonance, 0 to 0.99
 gcenttmp@global:k init 0                      // Cents, -100 to 100
 gsemi@global:k init 0                         // Semitones, -12 to 12
-gvoices@global:k init 0                       // voices
-gmoddens@global:k init 30                     // Mod Grain Rate, 1 to 100
-gmodampdev@global:k init 0.1                  // Mod Amp Deviation, 0 to 1
-gmodpitchdev@global:k init 0                  // Mod Pitch Deviation, -10 to 10
-gmodsize@global:k init 0.01                   // Mod Grain Size, 0.001 to 0.01
-gmodwave@global:k init 0                      // Modulator Wave Shape, 0 to 4
-gmodwin@global:k init 0                       // Modulator Window Shape, 0 to 8
-gcardens@global:k init 100                    // Car Grain Rate, 1 to 100
-gcarampdev@global:k init 0.1                  // Car Amp Deviation, 0 to 1
-gcarpitchdev@global:k init 0                  // Car Pitch Deviation, -10 to 10
-gcarsize@global:k init 0.09                   // Car Grain Size, 0.001 to 0.1
-gcarwave@global:k init 2                      // Carrier Waveshape, 0 to 4
-gcarwin@global:k init 0                       // Carrier Window Shape, 0 to 8
-gdelfo@global:k init 0.5                      // Lfo Onset Delay, 0 to 30
+gvoices@global:k init 0                       // Voices
+gmoddens@global:k init 30                     // Modulator: Modulation grain rate, 1 to 100
+gmodampdev@global:k init 0.1                  // Modulator: Modulation amplitude deviation, 0 to 1
+gmodpitchdev@global:k init 0                  // Modulator: Modulation pitch deviation, -10 to 10
+gmodsize@global:k init 0.01                   // Modulator: Modulation grain size, 0.001 to 0.01
+gmodwave@global:k init 0                      // Modulator: Wave shape, 0 to 4
+gmodwin@global:k init 0                       // Modulator: Window shape, 0 to 8
+gcardens@global:k init 100                    // Carrier: Grain rate, 1 to 100
+gcarampdev@global:k init 0.1                  // Carrier: Amplitude deviation, 0 to 1
+gcarpitchdev@global:k init 0                  // Carrier: Pitch deviation, -10 to 10
+gcarsize@global:k init 0.09                   // Carrier: Grain size, 0.001 to 0.1
+gcarwave@global:k init 2                      // Carrier: Waveshape, 0 to 4
+gcarwin@global:k init 0                       // Carrier: Window shape, 0 to 8
+gdelfo@global:k init 0.5                      // LFO: Onset delay, 0 to 30
 gporttime@global:k init 0.01                  // Glide, 0 to 1
 
 seed 0

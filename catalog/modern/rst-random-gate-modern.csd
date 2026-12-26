@@ -21,7 +21,7 @@ instr trig
   Dur:k init 2
   kTrig:k = metro(1 / Dur)
   kMin:k = 0.125                    // min. duration in seconds
-  kMax:k = 1                        // max. dur
+  kMax:k = 1                        // Maximum duration
   Dur = trandom(kTrig, kMin, kMax)  // create random dur each time metro triggers
   schedkwhen kTrig, 0, 2, 1, 0, Dur
 endin

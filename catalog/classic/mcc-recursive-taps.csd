@@ -14,27 +14,27 @@ nchnls    =         2
 ; FLTK INTERFACE CODE
 ; LABEL     | WIDTH | HEIGHT | X | Y
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X  | Y | OPCODE
-gkNTaps   init      30                                          ; No. of Taps, 1 to 128
+gkNTaps   init      30                                          ; No of taps, 1 to 128
 ; BORDERS    TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; SWITCHES                           ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkFiltOnOff init      1                                         ; Filter
+gkFiltOnOff init      1                                         ; Filter: On
 
 ; VALUE DISPLAY BOXES    WIDTH | HEIGHT |  X  |  Y
 
 ; SLIDERS                   MIN  | MAX | EXP | TYPE |   DISP    | WIDTH | HEIGHT | X | Y
-gkTotTime init      2.5                                         ; Total Time, 0.1 to 10
-gkTimeCurve init      -3                                        ; Time Curve, -8 to 8
-gkAmpEnv  init      0.3                                         ; Amp. Env., 0 to 1
-gkAmpCurve init      -3                                         ; Amp. Curve, -8 to 8
-gkLPFEnv  init      0.15                                        ; LPF Env., 0 to 1
-gkLPFCurve init      -3                                         ; LPF Curve, -8 to 8
-gkLPFOffset init      20                                        ; LPF Offset, 0 to 20
-gkLPFRes  init      0.5                                         ; LPF Resonance, 0 to 0.9
-gkPanDep  init      0.5                                         ; Pan Depth, 0 to 1
-gkDryGain init      0                                           ; Dry Gain, 0 to 1
-gkDelaysGain init      1                                        ; Delays Gain, 0 to 1
-gkInGain  init      0.5                                         ; Input Gain, 0 to 1
+gkTotTime init      2.5                                         ; Total time, 0.1 to 10
+gkTimeCurve init      -3                                        ; Time curve, -8 to 8
+gkAmpEnv  init      0.3                                         ; Amplitude: Envelope, 0 to 1
+gkAmpCurve init      -3                                         ; Amplitude: Curve, -8 to 8
+gkLPFEnv  init      0.15                                        ; Filter: Lowpass envelope, 0 to 1
+gkLPFCurve init      -3                                         ; Filter: Lowpass curve, -8 to 8
+gkLPFOffset init      20                                        ; Filter: Lowpass offset, 0 to 20
+gkLPFRes  init      0.5                                         ; Filter: Lowpass resonance, 0 to 0.9
+gkPanDep  init      0.5                                         ; Pan depth, 0 to 1
+gkDryGain init      0                                           ; Dry gain, 0 to 1
+gkDelaysGain init      1                                        ; Delays gain, 0 to 1
+gkInGain  init      0.5                                         ; Input gain, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS     TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR

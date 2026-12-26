@@ -22,9 +22,9 @@ gkOnOff   init      1                        // On/Off
 // SLIDERS                    MIN | MAX | EXP | TYPE | DISP       | WIDTH | HEIGHT | X | Y
 gkspeed   init      1                        // Speed, -3 to 3
 gkinskip  init      0                        // In skip, 0 to 1
-gkgain    init      0.7                      // Output Gain, 0 to 1
+gkgain    init      0.7                      // Output gain, 0 to 1
 // COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT |  X  | Y | OPCODE
-gksfile   init      1                        // Sound File, 1 to 2
+gksfile   init      1                        // Sound file, 1 to 2
 // TEXT BOXES                   TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 // GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE

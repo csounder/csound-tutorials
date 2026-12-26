@@ -31,7 +31,7 @@ giTbl     ftgen     100+ii, 0, 1024, 10, 1, ii/31, (31-ii)*ii/480, ii*ii/961
           endin
 
           instr     13
-kMtndx_   init      0     ; Mtndx, 0 to 30.99
+kMtndx_   init      0     ; Modulation index, 0 to 30.99
 kMtndx    =         kMtndx_
 kMtndx    port      kMtndx, .1, -1
           ftmorf    kMtndx, giMndx, giMres

@@ -35,10 +35,10 @@ ktrig     metro     10
 kthreshold init      0.51               ; Threshold, 0 to 1
 gkthreshold tablei    kthreshold, giExp32768, 1
 
-kcomp1    init      0.5                 ; Compr_Up, 0 to 1
+kcomp1    init      0.5                 ; Compression up, 0 to 1
 gkcomp1   tablei    kcomp1, giExp100, 1
 
-kcomp2    init      0.5                 ; Compr_Low, 0 to 1
+kcomp2    init      0.5                 ; Compression low, 0 to 1
 gkcomp2   tablei    kcomp2, giExp100, 1
 
 krtime    init      0                   ; Rise, 0 to 1

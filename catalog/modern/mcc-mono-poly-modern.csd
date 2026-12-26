@@ -28,54 +28,54 @@ maxalloc 2, 1                            // ensure that only 1 instance of instr
 // amplitude
 
 // knobs        min    |   max | exp|  type |  disp    | width | x | y
-ggliss@global:k init 0.005               // Port.Tim., 0 to 1
-gamp@global:k init 0.2                   // Amp., 0 to 1
-gtrmdep@global:k init 0                  // Trem.Amt., 0 to 1
-gvibdep@global:k init 0.1                // Vib.Amt., 0 to 1
-gmodfreq@global:k init 5                 // Mod.Frq., 0 to 20
+ggliss@global:k init 0.005               // Portamento time, 0 to 1
+gamp@global:k init 0.2                   // Amplitude, 0 to 1
+gtrmdep@global:k init 0                  // Tremolo amount, 0 to 1
+gvibdep@global:k init 0.1                // Vibrato amount, 0 to 1
+gmodfreq@global:k init 5                 // Modulation frequency, 0 to 20
 gkpw@global:k init 0.5
-gmul@global:k init 1                     // Mul., 0 to 2
+gmul@global:k init 1                     // Buzz parameters: Multiplier, 0 to 2
 // pitch
-gPStrLev@global:k init 1                 // Str.Lev., 0.125 to 2
-gPAttTim@global:k init 0.00001           // Att.Tim., 0.001 to 1
-gPAttLev@global:k init 1                 // Att.Lev., 0.125 to 2
-gPDecTim@global:k init 0.00001           // Dec.Tim., 0.001 to 1
-gPRelTim@global:k init 0.00001           // Rel.Tim., 0.001 to 5
-gPRelLev@global:k init 1                 // Rel.Lev., 0.125 to 2
+gPStrLev@global:k init 1                 // Pitch envelope: Start level, 0.125 to 2
+gPAttTim@global:k init 0.00001           // Pitch envelope: Attack time, 0.001 to 1
+gPAttLev@global:k init 1                 // Pitch envelope: Attack level, 0.125 to 2
+gPDecTim@global:k init 0.00001           // Pitch envelope: Decay time, 0.001 to 1
+gPRelTim@global:k init 0.00001           // Pitch envelope: Release time, 0.001 to 5
+gPRelLev@global:k init 1                 // Pitch envelope: Release level, 0.125 to 2
 // filter
-gFAttTim@global:k init 0.001             // Att.Tim., 0.001 to 8
-gFAttLev@global:k init 1                 // Att.Lev., 0 to 1
-gFDecTim@global:k init 0.8               // Dec.Tim., 0.001 to 8
-gFSusLev@global:k init 0.616             // Sus.Lev., 0 to 1
-gFRelTim@global:k init 0.1               // Rel.Tim., 0.001 to 8
-gFRelLev@global:k init 0                 // Rel.Lev., 0 to 1
-gFEnvAmt@global:k init 8                 // Env.Amt., 0 to 10
+gFAttTim@global:k init 0.001             // Filter envelope: Attack time, 0.001 to 8
+gFAttLev@global:k init 1                 // Filter envelope: Attack level, 0 to 1
+gFDecTim@global:k init 0.8               // Filter envelope: Decay time, 0.001 to 8
+gFSusLev@global:k init 0.616             // Filter envelope: Sustain level, 0 to 1
+gFRelTim@global:k init 0.1               // Filter envelope: Release time, 0.001 to 8
+gFRelLev@global:k init 0                 // Filter envelope: Release level, 0 to 1
+gFEnvAmt@global:k init 8                 // Filter envelope: Envelope amount, 0 to 10
 
-gBaseFrq@global:k init 2                 // Base.Frq., 4 to 14
-gRes@global:k init 0.7                   // Res., 0 to 1
+gBaseFrq@global:k init 2                 // Filter: Base frequency, 4 to 14
+gRes@global:k init 0.7                   // Filter: Resonance, 0 to 1
 // amplitude
-gAAttTim@global:k init 0.001             // Att.Tim., 0.001 to 5
-gAAttLev@global:k init 1                 // Att.Lev., 0 to 1
-gADecTim@global:k init 0.001             // Dec.Tim., 0.001 to 5
-gASusLev@global:k init 1                 // Sus.Lev., 0 to 1
-gARelTim@global:k init 0.001             // Rel.Tim., 0.001 to 5
+gAAttTim@global:k init 0.001             // Amplitude envelope: Attack time, 0.001 to 5
+gAAttLev@global:k init 1                 // Amplitude envelope: Attack level, 0 to 1
+gADecTim@global:k init 0.001             // Amplitude envelope: Decay time, 0.001 to 5
+gASusLev@global:k init 1                 // Amplitude envelope: Sustain level, 0 to 1
+gARelTim@global:k init 0.001             // Amplitude envelope: Release time, 0.001 to 5
 // delay
-gDlyAmt@global:k init 0.2                // Level, 0 to 1
-gDlyTim@global:k init 0.9                // Time, 0.01 to 2
-gDlyFB@global:k init 0.2                 // Feedback, 0 to 1
+gDlyAmt@global:k init 0.2                // Delay: Level, 0 to 1
+gDlyTim@global:k init 0.9                // Delay: Time, 0.01 to 2
+gDlyFB@global:k init 0.2                 // Delay: Feedback, 0 to 1
 // reverb
-gRvbAmt@global:k init 0.2                // Level, 0 to 1
-gRvbTim@global:k init 0.8                // Time, 0.4 to 0.99
+gRvbAmt@global:k init 0.2                // Reverb: Level, 0 to 1
+gRvbTim@global:k init 0.8                // Reverb: Time, 0.4 to 0.99
 // chorus
-gChoAmt@global:k init 0.5                // Level, 0 to 1
-gChoDep@global:k init 0.4                // Depth, 0 to 1
-gChoRte@global:k init 1                  // Rate, 0.001 to 10
+gChoAmt@global:k init 0.5                // Chorus: Level, 0 to 1
+gChoDep@global:k init 0.4                // Chorus: Depth, 0 to 1
+gChoRte@global:k init 1                  // Chorus: Rate, 0.001 to 10
 
 // flcounters          min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gBendRnge@global:k init 2                // Bend Range, 0 to 24
+gBendRnge@global:k init 2                // Bend range, 0 to 24
 gwave@global:k init 2                    // Waveform: 1-Saw 2-PW/Sq. 3-Tri/Saw/Ramp 4-Buzz, 1 to 4
-gharm@global:k init 30                   // Number of Harms., 1 to 100
-gklh@global:k init 0                     // Lowest Harm., 1 to 100
+gharm@global:k init 30                   // Buzz parameters: Number of harmonics, 1 to 100
+gklh@global:k init 0                     // Buzz parameters: Lowest harmonic, 1 to 100
 
 // general_text_settings   size | font |  align | red | green | blue
 

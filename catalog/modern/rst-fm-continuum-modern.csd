@@ -16,20 +16,20 @@ nchnls = 2
 // instrument will be triggered by keyboard widget
 
 instr 1                                              // FM synth
-  atk:k init 0.1                                     // attack, 0 to 3
-  dec:k init 0.1                                     // decay, 0 to 3
-  sus:k init 0.8                                     // sustain, 0 to 1
-  rel:k init 0.1                                     // release, 0 to 10
-  iatk:k init 0.1                                    // iattack, 0 to 10
-  idec:k init 0.1                                    // idecay, 0 to 10
-  isus:k init 0.8                                    // isustain, 0 to 1
-  irel:k init 0.1                                    // irelease, 0 to 3
-  lfoamt:k init 0                                    // lfoamt, 0 to 5
-  lfocps:k init 2                                    // lfocps, 0.1 to 20
-  gmodr@global:k init 1                              // modratio, 0 to 10
-  maxrate:k init 2                                   // maxrate, 0.1 to 20
-  randon:k init 0                                    // rand
-  index:k = 1                                        // index, 0 to 10
+  atk:k init 0.1                                     // Amplitude envelope: Attack, 0 to 3
+  dec:k init 0.1                                     // Amplitude envelope: Decay, 0 to 3
+  sus:k init 0.8                                     // Amplitude envelope: Sustain, 0 to 1
+  rel:k init 0.1                                     // Amplitude envelope: Release, 0 to 10
+  iatk:k init 0.1                                    // Index envelope: I attack, 0 to 10
+  idec:k init 0.1                                    // Index envelope: I decay, 0 to 10
+  isus:k init 0.8                                    // Index envelope: I sustain, 0 to 1
+  irel:k init 0.1                                    // Index envelope: I release, 0 to 3
+  lfoamt:k init 0                                    // LFO: Amount, 0 to 5
+  lfocps:k init 2                                    // LFO: Rate, 0.1 to 20
+  gmodr@global:k init 1                              // FM parameters: Modulation ratio, 0 to 10
+  maxrate:k init 2                                   // Random modulation: R rate, 0.1 to 20
+  randon:k init 0                                    // Random modulation: Modulation
+  index:k = 1                                        // FM parameters: Index, 0 to 10
 
   Env:k = madsr:k(i(atk), i(dec), i(sus), i(rel))    // amp envelope
   iEnv:k = madsr:k(i(iatk), i(idec), i(isus), i(irel)) // index envelope
@@ -133,7 +133,7 @@ endin
 
 instr 5                                              // drum sequencer
 
-  drums:k init 0                                     // drums
+  drums:k init 0                                     // Drums
 
   if gTrigger == 1 then
   drum:k = random:k(1, 4)
@@ -166,7 +166,7 @@ endin
 
 instr 100                                            // trigger melody
 
-  melody:k init 0                                    // melody
+  melody:k init 0                                    // Melody
   if melody == 1 then
   schedkwhen gTrigger, 0, 1, 20, 0, gdur, 0.8
   endif

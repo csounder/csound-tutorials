@@ -15,26 +15,26 @@ nchnls    =         2
 ; LABEL                   | WIDTH | HEIGHT | X | Y
 ; SWITCHES        ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
 gkOnOff   init      1                               ; On/Off
-gkWriteEnable init      1                           ; Write To Buffer
+gkWriteEnable init      1                           ; Write to buffer
 gkFreeze  init      0                               ; Freeze
 gkSyncToWrite init      0                           ; Sync to Write
-gkPhaseOSzero init      0                           ; Set To Zero
-gkZeroPch init      0                               ; Set To Zero
+gkPhaseOSzero init      0                           ; Set to zero
+gkZeroPch init      0                               ; Set to zero 2
 
 ; NUMBER DISPLAY BOXES  WIDTH | HEIGHT | X | Y
 
 ; SLIDERS              MIN     | MAX | EXP | TYPE |     DISP    | WIDTH | HEIGHT | X   | Y
-gkInGain  init      1                               ; Input Gain, 0 to 1
-gkbuflen  init      1                               ; Buffer Length (i-rate), 0.02 to 20
-gkphrange init      1                               ; Read Phasor Range, 0 to 1
-gkspeed   init      0                               ; Read Phasor Speed, -5 to 5
-gkPhOffset init      0                              ; Read Phasor Offset, -1 to 1
+gkInGain  init      1                               ; Input gain, 0 to 1
+gkbuflen  init      1                               ; Buffer length, 0.02 to 20
+gkphrange init      1                               ; Read phasor range, 0 to 1
+gkspeed   init      0                               ; Read phasor speed, -5 to 5
+gkPhOffset init      0                              ; Read phasor offset, -1 to 1
 gkscal    init      0                               ; Pitch Rescale (octaves), -2 to 2
-gkfbratio init      0                               ; Feedback Ratio, 0 to 1.5
+gkfbratio init      0                               ; Feedback ratio, 0 to 1.5
 gkdirect  init      0                               ; Direct, 0 to 1
-gkOutGain init      1                               ; Output Gain, 0 to 1
-gkwrite   init      0                               ; Write Pointer, 0 to 20
-gkread    init      0                               ; Read Pointer, 0 to 20
+gkOutGain init      1                               ; Output gain, 0 to 1
+gkwrite   init      0                               ; Write pointer, 0 to 20
+gkread    init      0                               ; Read pointer, 0 to 20
 
 ; INITIALISATION OF SLIDERS
 

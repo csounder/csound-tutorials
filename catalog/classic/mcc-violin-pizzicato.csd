@@ -29,7 +29,7 @@ gkMidiOut init      0                                   ; MidiOut
 
 ; TEXT BOXES   MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
 gkgap     init      0.1                                 ; Gap, 0 to 10
-gkdur     init      5                                   ; Dur., 0 to 10
+gkdur     init      5                                   ; Duration, 0 to 10
 
 ; KNOBS       MIN | MAX | EXP | TYPE | DISP | WIDTH | X | Y
 gkamp     init      0.25                                ; Level, 0 to 1

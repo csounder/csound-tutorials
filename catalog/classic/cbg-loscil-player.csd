@@ -19,12 +19,12 @@ gSfilepath =         "808loop.wav"
 gkTabLen  init      2
 
           instr     1
-gkloop    init      1                              ; loop, 1 to 3: None | Forward | Fwd./Bwd.
-kLoopStart init      0                             ; LoopStart, 0 to 1
-kLoopEnd  =         1                              ; LoopEnd, 0 to 1
+gkloop    init      1                              ; Looping mode, 1 to 3: None | Forward | Fwd./Bwd.
+kLoopStart init      0                             ; Start, 0 to 1
+kLoopEnd  =         1                              ; End, 0 to 1
 kLoopEnd  limit     kLoopEnd, kLoopStart+0.01, 1   ; limit loop end to prevent crashes
-kbeg      init      0                              ; beg
-klen      init      0                              ; len
+kbeg      init      0                              ; Beginning
+klen      init      0                              ; Length
 
 ; loop points defined by sliders or click and drag...
 kTrigSlid changed   kLoopStart, kLoopEnd
@@ -37,10 +37,10 @@ gkLoopStart =         kbeg/gkTabLen
 gkLoopEnd =         (kbeg+klen)/gkTabLen
           endif
 
-gkPlayStop init      0                             ; PlayStop
-gktranspose init      0                            ; transpose, -24 to 24
-gkspeed   init      1                              ; speed, 0 to 4
-gklevel   init      1                              ; level, 0 to 3
+gkPlayStop init      0                             ; Play/stop
+gktranspose init      0                            ; Transpose, -24 to 24
+gkspeed   init      1                              ; Speed, 0 to 4
+gklevel   init      1                              ; Level, 0 to 3
 
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath                   ; if a new file is loaded generate a trigger
@@ -80,8 +80,8 @@ ktrig     changed   gkloop, gkLoopStart, gkLoopEnd
           endif
 RESTART:
           if giReady = 1 then                      ; i.e. if a file has been loaded
-iAttTim   =         0                              ; AttTim, 0 to 5
-iRelTim   =         0.05                           ; RelTim, 0.01 to 5
+iAttTim   =         0                              ; Attack time, 0 to 5
+iRelTim   =         0.05                           ; Release time, 0.01 to 5
           if iAttTim>0 then                        ; is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0      ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else
@@ -108,8 +108,8 @@ iamp      =         1*p5/127                       ; read in midi velocity (as a
 iMidiRef  =         60                             ; MidiRef, 0 to 127
 
           if giReady = 1 then                      ; i.e. if a file has been loaded
-iAttTim   =         0                              ; AttTim, 0 to 5
-iRelTim   =         0.05                           ; RelTim, 0.01 to 5
+iAttTim   =         0                              ; Attack time, 0 to 5
+iRelTim   =         0.05                           ; Release time, 0.01 to 5
           if iAttTim>0 then                        ; is amplitude envelope attack time is greater than zero...
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0      ; create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
           else

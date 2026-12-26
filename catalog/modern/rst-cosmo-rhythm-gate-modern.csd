@@ -81,7 +81,7 @@ aR        =         aL
 kMix      init      0.6                 // Mix, 0 to 1
 
 // Use analog input 1 to control Freq
-kFreq     init      0.5                 // Freq, 0 to 1
+kFreq     init      0.5                 // Frequency, 0 to 1
 
 // All arguments are normalized (0-1)
 

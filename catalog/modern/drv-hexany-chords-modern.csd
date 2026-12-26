@@ -205,9 +205,9 @@ gi_tuning_tbl[] =         fillarray(gi_tab_0, gi_tab_1, gi_tab_2, gi_tab_3, gi_t
           gi_tab_16, gi_tab_17, gi_tab_18, gi_tab_19, gi_tab_20, gi_tab_21, gi_tab_22, gi_tab_23,
           gi_tab_24, gi_tab_25, gi_tab_28, gi_tab_26, gi_tab_27, gi_tab_29)
 
-gk_cnt    init      0                                           // master "clock"
-gk_tab    init      0                                           // current tuning table
-gk_done   init      0                                           // signals completion
+gk_cnt    init      0                                           // Master clock
+gk_tab    init      0                                           // Current tuning table
+gk_done   init      0                                           // Signals completion
 
 gk_coverage[] init      6
 gk_blanks[] init      6

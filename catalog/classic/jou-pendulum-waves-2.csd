@@ -19,7 +19,7 @@ nchnls    =         2
 gkRefresh metro     32                                        ; refresh rate
 gkFreqs[] init      12                                        ; array of pendulum frequency values
 gkRestart init      0                                         ; Restart
-gkMToPix  init      400                                       ; MToPix, 10 to 5000
+gkMToPix  init      400                                       ; Mto pix, 10 to 5000
 gkFreqs[0] =         49
 gkFreqs[1] =         50
 gkFreqs[2] =         51
@@ -46,12 +46,12 @@ loop:
 RESTART:
 ix_OS     =         150                                       ; x position offset
 iRad      =         7                                         ; radius of bob (visual only)
-iInitAngle =         -75                                      ; InitAngle, -90 to 90
+iInitAngle =         -75                                      ; Initial angle, -90 to 90
 iInitAngle /=        -90                                      ; in radians
-kSpeed    init      0.2                                       ; speed, -10 to 10
-kpause    init      0                                         ; pause
-ksync     init      0                                         ; sync
-kTrigAngle init      0                                        ; TrigAngle, -90 to 90
+kSpeed    init      0.2                                       ; Speed, -10 to 10
+kpause    init      0                                         ; Pause
+ksync     init      0                                         ; Sync
+kTrigAngle init      0                                        ; Trig angle, -90 to 90
 kDamping  init      0                                         ; Damping, 0 to 0.1
           if changed(kTrigAngle)==1 then                      ; if sound trigger angle is changed...
 Smsg      sprintfk  "rotate(%f, 1, 1)", -kTrigAngle/90 *1.57  ; create a new string for the Cabbage line widget

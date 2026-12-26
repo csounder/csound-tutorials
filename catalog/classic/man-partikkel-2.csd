@@ -58,7 +58,7 @@ iorig     =         1 / ifildur              ; original pitch
 kwavfreq  =         iorig * cent(icent + kcentrand)
 
 ; other pitch related (disabled)
-ksweepshape =         0                      ; no frequency sweep
+ksweepshape =         0                      ; No frequency sweep
 iwavfreqstarttab =         -1                ; default frequency sweep start
 iwavfreqendtab =         -1                  ; default frequency sweep end
 awavfm    =         0                        ; no FM input

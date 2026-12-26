@@ -19,14 +19,14 @@ Tab1@global:i = ftgen(1, 0, 16384, 10, 1)
 // ; www.csoundforlive.com
 // ; www.matthewhines.com
 
-gampcoarseL@global:k init 0   // Amp Smooth Coarse Left, 0 to 0.9
-gfrqcoarseL@global:k init 0   // Freq Smooth Coarse Left, 0 to 0.9
-gampfineL@global:k init 0.01  // Amp Smooth Fine Left, 0 to 0.1
-gfrqfineL@global:k init 0.01  // Freq Smooth Fine Left, 0 to 0.1
-gampcoarseR@global:k init 0   // Amp Smooth Coarse Right, 0 to 0.9
-gfrqcoarseR@global:k init 0   // Freq Smooth Coarse Right, 0 to 0.9
-gampfineR@global:k init 0.01  // Amp Smooth Fine Right, 0 to 0.1
-gfrqfineR@global:k init 0.01  // Freq Smooth Fine Right, 0 to 0.1
+gampcoarseL@global:k init 0   // Amplitude smooth coarse left, 0 to 0.9
+gfrqcoarseL@global:k init 0   // Frequency smooth coarse left, 0 to 0.9
+gampfineL@global:k init 0.01  // Amplitude smooth fine left, 0 to 0.1
+gfrqfineL@global:k init 0.01  // Frequency smooth fine left, 0 to 0.1
+gampcoarseR@global:k init 0   // Amplitude smooth coarse right, 0 to 0.9
+gfrqcoarseR@global:k init 0   // Frequency smooth coarse right, 0 to 0.9
+gampfineR@global:k init 0.01  // Amplitude smooth fine right, 0 to 0.1
+gfrqfineR@global:k init 0.01  // Frequency smooth fine right, 0 to 0.1
 seed 0
 instr 1999                    // the end
   event_i "e", 0, 30

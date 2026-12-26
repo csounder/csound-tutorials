@@ -25,10 +25,10 @@ gkskip    init      0                                          ; Initialisation 
 gkmode    init      0                                          ; 0-Peaking 1-Low_Shelving 2-High_Shelving, 0 to 2
 
 ; SLIDERS                   MIN | MAX | EXP | TYPE | DISP | WIDTH | HEIGHT | X | Y
-gkc       init      3000                                       ; Cutoff Frequency, 20 to 20000
-gkv       init      3                                          ; Parametric Gain, 0 to 20
+gkc       init      3000                                       ; Cutoff frequency, 20 to 20000
+gkv       init      3                                          ; Parametric gain, 0 to 20
 gkq       init      .707                                       ; Q, .707 to 20
-gkamp     init      .7                                         ; Output Amplitude, 0 to 4
+gkamp     init      .7                                         ; Output amplitude, 0 to 4
 
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE

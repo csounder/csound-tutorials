@@ -76,63 +76,63 @@ nchnls    =         2
 ; icps cpsmidi
 icps      =         cpsmidinn(p4)
 
-kop7amp   init      0.882873  ; op7amp, 0 to 1
-kop7ratio init      1         ; op7ratio, 0 to 12
+kop7amp   init      0.882873  ; Operator 7: Amplitude, 0 to 1
+kop7ratio init      1         ; Operator 7: Ratio, 0 to 12
 
-kop7att   init      1.85216   ; op7att, 1e-06 to 3
-kop7dec   init      0.12376   ; op7dec, 1e-06 to 2
-kop7sus   init      0.0154516 ; op7sus, 0 to 1
-kop7rel   init      1.01259   ; op7rel, 1e-06 to 4
+kop7att   init      1.85216   ; Operator 7: A, 1e-06 to 3
+kop7dec   init      0.12376   ; Operator 7: D, 1e-06 to 2
+kop7sus   init      0.0154516 ; Operator 7: S, 0 to 1
+kop7rel   init      1.01259   ; Operator 7: R, 1e-06 to 4
 
-kop6amp   init      0.61456   ; op6amp, 0 to 1
-kop6ratio init      5         ; op6ratio, 0 to 12
+kop6amp   init      0.61456   ; Operator 6: Amplitude, 0 to 1
+kop6ratio init      5         ; Operator 6: Ratio, 0 to 12
 
-kop6att   init      1.79552   ; op6att, 1e-06 to 3
-kop6dec   init      0.565831  ; op6dec, 1e-06 to 2
-kop6sus   init      0.704098  ; op6sus, 0 to 1
-kop6rel   init      0.916266  ; op6rel, 1e-06 to 4
+kop6att   init      1.79552   ; Operator 6: A, 1e-06 to 3
+kop6dec   init      0.565831  ; Operator 6: D, 1e-06 to 2
+kop6sus   init      0.704098  ; Operator 6: S, 0 to 1
+kop6rel   init      0.916266  ; Operator 6: R, 1e-06 to 4
 
-kop5amp   init      0.712429  ; op5amp, 0 to 1
-kop5ratio init      1         ; op5ratio, 0 to 12
+kop5amp   init      0.712429  ; Operator 5: Amplitude, 0 to 1
+kop5ratio init      1         ; Operator 5: Ratio, 0 to 12
 
-kop5att   init      1.51931   ; op5att, 1e-06 to 3
-kop5dec   init      0.760903  ; op5dec, 1e-06 to 2
-kop5sus   init      0.272951  ; op5sus, 0 to 1
-kop5rel   init      0.611716  ; op5rel, 1e-06 to 4
+kop5att   init      1.51931   ; Operator 5: A, 1e-06 to 3
+kop5dec   init      0.760903  ; Operator 5: D, 1e-06 to 2
+kop5sus   init      0.272951  ; Operator 5: S, 0 to 1
+kop5rel   init      0.611716  ; Operator 5: R, 1e-06 to 4
 
-kop4amp   init      0.0282205 ; op4amp, 0 to 1
-kop4ratio init      3         ; op4ratio, 0 to 12
+kop4amp   init      0.0282205 ; Operator 4: Amplitude, 0 to 1
+kop4ratio init      3         ; Operator 4: Ratio, 0 to 12
 
-kop4att   init      1.85547   ; op4att, 1e-06 to 3
-kop4dec   init      1.85547   ; op4dec, 1e-06 to 2
-kop4sus   init      1         ; op4sus, 0 to 1
-kop4rel   init      0.808821  ; op4rel, 1e-06 to 4
+kop4att   init      1.85547   ; Operator 4: A, 1e-06 to 3
+kop4dec   init      1.85547   ; Operator 4: D, 1e-06 to 2
+kop4sus   init      1         ; Operator 4: S, 0 to 1
+kop4rel   init      0.808821  ; Operator 4: R, 1e-06 to 4
 
-kop3amp   init      0.607939  ; op3amp, 0 to 1
-kop3ratio init      1         ; op3ratio, 0 to 12
+kop3amp   init      0.607939  ; Operator 3: Amplitude, 0 to 1
+kop3ratio init      1         ; Operator 3: Ratio, 0 to 12
 
-kop3att   init      0.876041  ; op3att, 1e-06 to 3
-kop3dec   init      0.685323  ; op3dec, 1e-06 to 2
-kop3sus   init      0.874917  ; op3sus, 0 to 1
-kop3rel   init      0.246831  ; op3rel, 1e-06 to 4
+kop3att   init      0.876041  ; Operator 3: A, 1e-06 to 3
+kop3dec   init      0.685323  ; Operator 3: D, 1e-06 to 2
+kop3sus   init      0.874917  ; Operator 3: S, 0 to 1
+kop3rel   init      0.246831  ; Operator 3: R, 1e-06 to 4
 
-kop2amp   init      0.822461  ; op2amp, 0 to 1
-kop2ratio init      2         ; op2ratio, 0 to 12
+kop2amp   init      0.822461  ; Operator 2: Amplitude, 0 to 1
+kop2ratio init      2         ; Operator 2: Ratio, 0 to 12
 
-kop2att   init      1.93253   ; op2att, 1e-06 to 3
-kop2dec   init      0.213936  ; op2dec, 1e-06 to 2
-kop2sus   init      0.919564  ; op2sus, 0 to 1
-kop2rel   init      1.47231   ; op2rel, 1e-06 to 4
+kop2att   init      1.93253   ; Operator 2: A, 1e-06 to 3
+kop2dec   init      0.213936  ; Operator 2: D, 1e-06 to 2
+kop2sus   init      0.919564  ; Operator 2: S, 0 to 1
+kop2rel   init      1.47231   ; Operator 2: R, 1e-06 to 4
 
-kop1amp   init      0.418431  ; op1amp, 0 to 1
-kop1ratio init      1         ; op1ratio, 0 to 12
+kop1amp   init      0.418431  ; Operator 1: Amplitude, 0 to 1
+kop1ratio init      1         ; Operator 1: Ratio, 0 to 12
 
-kop1att   init      0.25791   ; op1att, 1e-06 to 3
-kop1dec   init      0.32575   ; op1dec, 1e-06 to 2
-kop1sus   init      0.261185  ; op1sus, 0 to 1
-kop1rel   init      1.78433   ; op1rel, 1e-06 to 4
+kop1att   init      0.25791   ; Operator 1: A, 1e-06 to 3
+kop1dec   init      0.32575   ; Operator 1: D, 1e-06 to 2
+kop1sus   init      0.261185  ; Operator 1: S, 0 to 1
+kop1rel   init      1.78433   ; Operator 1: R, 1e-06 to 4
 
-kfb1      init      0         ; fb1, 0 to 1
+kfb1      init      0         ; Feedback, 0 to 1
 aop6      init      0
 
 afase7    phasor    icps*kop7ratio

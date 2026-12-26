@@ -30,11 +30,11 @@ giwn      =         60 / gibpm * 4
 
           instr     1
 
-kswitch   init      0     ; switch
+kswitch   init      0     ; Switch
 
 kfrq      init      2     ; Frequency, 0.01 to 200
 
-kinterp   init      1     ; toggle 2, 0 to 1
+kinterp   init      1     ; Toggle 2, 0 to 1
           if kinterp == 1 then
 kLFOout   oscili    1, kfrq, 2, 0
 ; kLFOout port kLFOout, 3
@@ -42,14 +42,14 @@ kLFOout   oscili    1, kfrq, 2, 0
 kLFOout   oscil     1, kfrq, 2, 0
           endif
 
-kplay     init      1     ; lfo Play
+kplay     init      1     ; Lfo Play
           chnset    kLFOout*kplay, "kLFOout"
 
           endin
 
 ; the wave of table 2 is a mixture of tables 3, 4 and 5
           instr     10
-kftindex  init      0     ; Morph Index, 0 to 1
+kftindex  init      0     ; Morph index, 0 to 1
 klf       lfo       .5, .13
           ftmorf    limit((kftindex*2) + 1 + klf*2, 0, 1.999), 1, 2
           endin

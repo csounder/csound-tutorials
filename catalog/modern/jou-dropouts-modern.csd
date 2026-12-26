@@ -20,7 +20,7 @@ instr 1                                                   // signal processing
 
   tinstr:k = timeinsts()
 
-  kin:k init 0                                            // in
+  kin:k init 0                                            // In
 
   if kin == 0 then
   SIG:a = soundin("demo.wav")

@@ -30,12 +30,12 @@ gifnaMorf ftgen     0, 0, 4, -2, gifnaMod2, gifnaMod1, gifnaMod2, gifnaMod1
 
 ain       diskin2   "fox.wav", 1, 0, 1                         ; the live input
 
-kWet      init      0.25                                       ; aDryWet, 0 to 1
-kRefLevel =         -9                                         ; RefLevel, -96 to 0
+kWet      init      0.25                                       ; Auto level: Dry wet, 0 to 1
+kRefLevel =         -9                                         ; Auto level: Ref level, -96 to 0
 kRefLevel =         ampdbfs(kRefLevel)*0.66
 kLevelRate =         2                                         ; how fast can the level adjustments happen
-kMaxLevelFact init      12                                     ; MaxFact, 1 to 20
-kLowThreshold =         -50                                    ; LowThresh, -96 to 0
+kMaxLevelFact init      12                                     ; Auto level: Maximum fact, 1 to 20
+kLowThreshold =         -50                                    ; Auto level: Low threshold, -96 to 0
 kLowThreshold =         ampdbfs(kLowThreshold)
 
 krmsOut   init      1
@@ -66,10 +66,10 @@ fsin      pvsanal   ain, gifftsize, gifftsize/4, gifftsize, iwtype
 kflag     pvsftw    fsin, gifna, gifnf                         ; export amps and freqs to table,
 
 ; input parameters
-kpvsNumBands init      3                                       ; NumBands, 1 to 20
-kpvsAmpMod init      0.61                                      ; Attenuation, 0 to 1
-kpvsResponseTime init      1.6                                 ; ResponseTime, 0.8 to 4
-kpvsSmoothTime init      0.45                                  ; SmoothTime, 0.01 to 0.5
+kpvsNumBands init      3                                       ; Adaptive EQ: Number of bands, 1 to 20
+kpvsAmpMod init      0.61                                      ; Adaptive EQ: Attenuation, 0 to 1
+kpvsResponseTime init      1.6                                 ; Adaptive EQ: Response time, 0.8 to 4
+kpvsSmoothTime init      0.45                                  ; Adaptive EQ: Smooth time, 0.01 to 0.5
 kpvsResponseCps divz      1, kpvsResponseTime, 1
 kmetro    metro     kpvsResponseCps
 kdoflag   init      0
@@ -135,14 +135,14 @@ a1        chnget    "audio1"
 adenorm   rnd31     1, 1
 a1        =         a1 + (adenorm*0.00000000000000000001)
 
-kWet      init      1                                          ; hDryWet, 0 to 1
-kFiltFreq init      0.4                                        ; HomingRate, 0.05 to 2
-kStrength1 init      0.4                                       ; FilterAmount1, 0 to 1
-kFiltQ1   init      0.55                                       ; FilterQ1, 0.01 to 0.8
-kStrength2 init      0.4                                       ; FilterAmount2, 0 to 1
-kFiltQ2   init      0.55                                       ; FilterQ2, 0.01 to 0.8
-kStrength3 init      0.4                                       ; FilterAmount3, 0 to 1
-kFiltQ3   init      0.55                                       ; FilterQ3, 0.01 to 0.8
+kWet      init      1                                          ; Homing filter: Dry wet, 0 to 1
+kFiltFreq init      0.4                                        ; Homing filter: Rate, 0.05 to 2
+kStrength1 init      0.4                                       ; Homing filter: Amount 1, 0 to 1
+kFiltQ1   init      0.55                                       ; Homing filter: Q1, 0.01 to 0.8
+kStrength2 init      0.4                                       ; Homing filter: Amount 2, 0 to 1
+kFiltQ2   init      0.55                                       ; Homing filter: Q2, 0.01 to 0.8
+kStrength3 init      0.4                                       ; Homing filter: Amount 3, 0 to 1
+kFiltQ3   init      0.55                                       ; Homing filter: Q3, 0.01 to 0.8
 
 kamp      rms       a1
 acps, alock plltrack  a1, 0.3, 20, 0.33, 20, 1500, 0.000000000000000000001

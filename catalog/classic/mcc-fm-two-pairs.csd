@@ -17,20 +17,20 @@ giExp20000 ftgen     0, 0, 129, -25, 0, 20.0, 128, 20000.0  ; TABLES FOR EXP SLI
           instr     10                                      ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-kbasefreq =         0.232959                                ; Base_Frequency, 0 to 1
+kbasefreq =         0.232959                                ; Base frequency, 0 to 1
 gkbasefreq tablei    kbasefreq, giExp20000, 1
 
-gkFTune1  init      0                                       ; Fine_Tune_1, -100 to 100
-gkFTune2  init      0                                       ; Fine_Tune_2, -100 to 100
-gkindex1  init      3                                       ; Modulation_Index_1, 0 to 50
-gkindex2  init      3                                       ; Modulation_Index_2, 0 to 50
-gkCar1Amp init      0.5                                     ; Carrier_Amplitude_1, 0 to 1
-gkCar2Amp init      0.5                                     ; Carrier_Amplitude_2, 0 to 1
-gkGain    init      0.8                                     ; Master_Gain, 0 to 1
-gkCar1Ratio init      0.125                                 ; Carrier1_Frequency, 0.125 to 20
-gkMod1Ratio init      0.125                                 ; Modulator1_Frequency, 0.125 to 20
-gkCar2Ratio init      0.125                                 ; Carrier2_Frequency, 0.125 to 20
-gkMod2Ratio init      0.125                                 ; Modulator2_Frequency, 0.125 to 20
+gkFTune1  init      0                                       ; Fine: Tune 1, -100 to 100
+gkFTune2  init      0                                       ; Fine: Tune 2, -100 to 100
+gkindex1  init      3                                       ; Modulation: Index 1, 0 to 50
+gkindex2  init      3                                       ; Modulation: Index 2, 0 to 50
+gkCar1Amp init      0.5                                     ; Carrier: Amplitude 1, 0 to 1
+gkCar2Amp init      0.5                                     ; Carrier: Amplitude 2, 0 to 1
+gkGain    init      0.8                                     ; Master gain, 0 to 1
+gkCar1Ratio init      0.125                                 ; Carrier 1 frequency, 0.125 to 20
+gkMod1Ratio init      0.125                                 ; Modulator 1 frequency, 0.125 to 20
+gkCar2Ratio init      0.125                                 ; Carrier 2 frequency, 0.125 to 20
+gkMod2Ratio init      0.125                                 ; Modulator 2 frequency, 0.125 to 20
           endif
           endin
 

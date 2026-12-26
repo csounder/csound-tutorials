@@ -18,7 +18,7 @@ nchnls = 2
 // value display boxes   width | height | x |  y
 
 // sliders                   min  |   max | exp | type |   disp     | width | height | x | y
-gporttime@global:k init 0.1                 // Portamento Time, 0 to 1
+gporttime@global:k init 0.1                 // Portamento time, 0 to 1
 gcurve@global:k init 2                      // Curve (s-curve), -8 to 8
 
 // general_text_settings   size | font |  align | red | green | blue

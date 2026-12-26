@@ -25,26 +25,26 @@ instr 1
   turnoff
   endif
 
-  gain_:k init -12    // Amp Gain, -96 to 0
+  gain_:k init -12    // Amplitude gain, -96 to 0
   kgain:k = gain_
   kgain = ampdbfs(kgain)
   ampvel:i = 1 * p5 / 127
-  atk:i = 0.05        // Amp Attack, 0.002 to 8
-  dcy:i = 0.002       // Amp Decay, 0.002 to 8
-  sus:i = 1           // Amp Sustain, 0 to 1
-  rel:i = 0.5         // Amp Release, 0.008 to 8
+  atk:i = 0.05        // Amplitude attack, 0.002 to 8
+  dcy:i = 0.002       // Amplitude decay, 0.002 to 8
+  sus:i = 1           // Amplitude sustain, 0 to 1
+  rel:i = 0.5         // Amplitude release, 0.008 to 8
   ampenv:a = madsr:a(atk, dcy, sus, rel)
   amp:k = kgain * ampvel * 0.06
 
   ifrq:i = cpsmidinn(p4)
   pchbnd:k init 0
 
-  pbrng:i = 2         // Pitchbend Range, 0 to 12
+  pbrng:i = 2         // Pitchbend range, 0 to 12
   kfrq:k = ifrq * powoftwo(pchbnd * pbrng / 12)
 
-  stereo:i = 0        // toggle 3, 0 to 1
-  LPFswitch:i = 0     // toggle, 0 to 1
-  bandwidth:k init 10 // BPF Bandwidth, 1 to 20000
+  stereo:i = 0        // Toggle 3, 0 to 1
+  LPFswitch:i = 0     // Toggle, 0 to 1
+  bandwidth:k init 10 // Bandpass bandwidth, 1 to 20000
 
   if stereo == 0 then
   sig:a = rand:a(amp)

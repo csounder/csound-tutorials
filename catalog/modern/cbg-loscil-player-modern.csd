@@ -19,12 +19,12 @@ gSfilepath@global:S = "808loop.wav"
 gTabLen@global:k init 2
 
 instr 1
-  gloop@global:k init 1                  // loop, 1 to 3: None | Forward | Fwd./Bwd.
-  LoopStart:k init 0                     // LoopStart, 0 to 1
-  LoopEnd:k = 1                          // LoopEnd, 0 to 1
+  gloop@global:k init 1                  // Looping mode, 1 to 3: None | Forward | Fwd./Bwd.
+  LoopStart:k init 0                     // Start, 0 to 1
+  LoopEnd:k = 1                          // End, 0 to 1
   LoopEnd = limit:k(LoopEnd, LoopStart + 0.01, 1) // limit loop end to prevent crashes
-  beg:k init 0                           // beg
-  len:k init 0                           // len
+  beg:k init 0                           // Beginning
+  len:k init 0                           // Length
 
   // loop points defined by sliders or click and drag...
   TrigSlid:k = changed(LoopStart, LoopEnd)
@@ -37,10 +37,10 @@ instr 1
   gLoopEnd = (beg + len) / gTabLen
   endif
 
-  gPlayStop@global:k init 0              // PlayStop
-  gtranspose@global:k init 0             // transpose, -24 to 24
-  gspeed@global:k init 1                 // speed, 0 to 4
-  glevel@global:k init 1                 // level, 0 to 3
+  gPlayStop@global:k init 0              // Play/stop
+  gtranspose@global:k init 0             // Transpose, -24 to 24
+  gspeed@global:k init 1                 // Speed, 0 to 4
+  glevel@global:k init 1                 // Level, 0 to 3
 
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath)     // if a new file is loaded generate a trigger
@@ -80,8 +80,8 @@ instr 2                                  // sample triggered by 'play/stop' butt
   endif
 RESTART:
   if gReady=1 then                       // i.e. if a file has been loaded
-  AttTim:i = 0                           // AttTim, 0 to 5
-  RelTim:i = 0.05                        // RelTim, 0.01 to 5
+  AttTim:i = 0                           // Attack time, 0 to 5
+  RelTim:i = 0.05                        // Release time, 0.01 to 5
   if AttTim > 0 then                     // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else
@@ -108,8 +108,8 @@ instr 3                                  // sample triggered by midi note
   MidiRef:i = 60                         // MidiRef, 0 to 127
 
   if gReady=1 then                       // i.e. if a file has been loaded
-  AttTim:i = 0                           // AttTim, 0 to 5
-  RelTim:i = 0.05                        // RelTim, 0.01 to 5
+  AttTim:i = 0                           // Attack time, 0 to 5
+  RelTim:i = 0.05                        // Release time, 0.01 to 5
   if AttTim > 0 then                     // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else

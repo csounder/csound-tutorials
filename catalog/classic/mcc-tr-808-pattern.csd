@@ -61,113 +61,113 @@ gkOnOff   =         0
           endif
 
 ; READ IN WIDGETS
-gklevel1  init      1                                       ; level1, 0 to 2
-gklevel2  init      1                                       ; level2, 0 to 2
-gklevel3  init      1                                       ; level3, 0 to 2
-gklevel4  init      1                                       ; level4, 0 to 2
-gklevel5  init      1                                       ; level5, 0 to 2
-gklevel6  init      1                                       ; level6, 0 to 2
-gklevel7  init      1                                       ; level7, 0 to 2
-gklevel8  init      1                                       ; level8, 0 to 2
-gklevel9  init      1                                       ; level9, 0 to 2
-gklevel10 init      1                                       ; level10, 0 to 2
-gklevel11 init      1                                       ; level11, 0 to 2
-gklevel12 init      1                                       ; level12, 0 to 2
-gklevel13 init      1                                       ; level13, 0 to 2
-gklevel14 init      1                                       ; level14, 0 to 2
-gklevel15 init      1                                       ; level15, 0 to 2
-gklevel16 init      1                                       ; level16, 0 to 2
-gktune1   init      0                                       ; tune1, -2 to 2
-gktune2   init      0                                       ; tune2, -2 to 2
-gktune3   init      0                                       ; tune3, -2 to 2
-gktune4   init      0                                       ; tune4, -2 to 2
-gktune5   init      0                                       ; tune5, -2 to 2
-gktune6   init      0                                       ; tune6, -2 to 2
-gktune7   init      0                                       ; tune7, -2 to 2
-gktune8   init      0                                       ; tune8, -2 to 2
-gktune9   init      0                                       ; tune9, -2 to 2
-gktune10  init      0                                       ; tune10, -2 to 2
-gktune11  init      0                                       ; tune11, -2 to 2
-gktune12  init      0                                       ; tune12, -2 to 2
-gktune13  init      0                                       ; tune13, -2 to 2
-gktune14  init      0                                       ; tune14, -2 to 2
-gktune15  init      0                                       ; tune15, -2 to 2
-gktune16  init      0                                       ; tune16, -2 to 2
-gkdur1    init      1                                       ; dur1, 0.25 to 2
-gkdur2    init      1                                       ; dur2, 0.25 to 2
-gkdur3    init      1                                       ; dur3, 0.25 to 2
-gkdur4    init      1                                       ; dur4, 0.25 to 2
-gkdur5    init      1                                       ; dur5, 0.25 to 2
-gkdur6    init      1                                       ; dur6, 0.25 to 2
-gkdur7    init      1                                       ; dur7, 0.25 to 2
-gkdur8    init      1                                       ; dur8, 0.25 to 2
-gkdur9    init      1                                       ; dur9, 0.25 to 2
-gkdur10   init      1                                       ; dur10, 0.25 to 2
-gkdur11   init      1                                       ; dur11, 0.25 to 2
-gkdur12   init      1                                       ; dur12, 0.25 to 2
-gkdur13   init      1                                       ; dur13, 0.25 to 2
-gkdur14   init      1                                       ; dur14, 0.25 to 2
-gkdur15   init      1                                       ; dur15, 0.25 to 2
-gkdur16   init      1                                       ; dur16, 0.25 to 2
-gkpan1    init      0.5                                     ; pan1, 0 to 1
-gkpan2    init      0.5                                     ; pan2, 0 to 1
-gkpan3    init      0.5                                     ; pan3, 0 to 1
-gkpan4    init      0.5                                     ; pan4, 0 to 1
-gkpan5    init      0.5                                     ; pan5, 0 to 1
-gkpan6    init      0.5                                     ; pan6, 0 to 1
-gkpan7    init      0.5                                     ; pan7, 0 to 1
-gkpan8    init      0.5                                     ; pan8, 0 to 1
-gkpan9    init      0.5                                     ; pan9, 0 to 1
-gkpan10   init      0.5                                     ; pan10, 0 to 1
-gkpan11   init      0.5                                     ; pan11, 0 to 1
-gkpan12   init      0.5                                     ; pan12, 0 to 1
-gkpan13   init      0.5                                     ; pan13, 0 to 1
-gkpan14   init      0.5                                     ; pan14, 0 to 1
-gkpan15   init      0.5                                     ; pan15, 0 to 1
-gkpan16   init      0.5                                     ; pan16, 0 to 1
-gksound   init      1                                       ; sound, 1 to 16: Bass Drum | Snare | Open HH | Cl. HH | Hi Tom | Mid Tom | Lo Tom | Cymbal | Rimshot | Claves | Cowbell | Clap | Maraca | Hi Conga | Mid Conga | Lo Conga
-gkOn1     init      1                                       ; On1
-gkOn2     init      0                                       ; On2
-gkOn3     init      0                                       ; On3
-gkOn4     init      1                                       ; On4
-gkOn5     init      1                                       ; On5
-gkOn6     init      0                                       ; On6
-gkOn7     init      0                                       ; On7
-gkOn8     init      0                                       ; On8
-gkOn9     init      1                                       ; On9
-gkOn10    init      0                                       ; On10
-gkOn11    init      0                                       ; On11
-gkOn12    init      1                                       ; On12
-gkOn13    init      0                                       ; On13
-gkOn14    init      1                                       ; On14
-gkOn15    init      0                                       ; On15
-gkOn16    init      0                                       ; On16
-gkAcc1    init      1                                       ; Acc1
-gkAcc2    init      0                                       ; Acc2
-gkAcc3    init      0                                       ; Acc3
-gkAcc4    init      0                                       ; Acc4
-gkAcc5    init      0                                       ; Acc5
-gkAcc6    init      0                                       ; Acc6
-gkAcc7    init      0                                       ; Acc7
-gkAcc8    init      0                                       ; Acc8
-gkAcc9    init      0                                       ; Acc9
-gkAcc10   init      0                                       ; Acc10
-gkAcc11   init      0                                       ; Acc11
-gkAcc12   init      0                                       ; Acc12
-gkAcc13   init      0                                       ; Acc13
-gkAcc14   init      0                                       ; Acc14
-gkAcc15   init      0                                       ; Acc15
-gkAcc16   init      0                                       ; Acc16
-gkclear   init      0                                       ; clear
-gksave    init      0                                       ; save
-gkload    init      0                                       ; load
-gkpattern init      1                                       ; pattern, 1 to 16: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16
-gkAccLev  init      0.4                                     ; AccLev, 0 to 1
-gktempo   init      70                                      ; tempo, 10 to 500
-gkswing   init      0                                       ; swing, 0 to 0.5
-gklevel   init      1                                       ; level, 0 to 2
+gklevel1  init      1                                       ; Bass drum: Level, 0 to 2
+gklevel2  init      1                                       ; Snare: Level, 0 to 2
+gklevel3  init      1                                       ; Open hi-hat: Level, 0 to 2
+gklevel4  init      1                                       ; Closed hi-hat: Level, 0 to 2
+gklevel5  init      1                                       ; High tom: Level, 0 to 2
+gklevel6  init      1                                       ; Mid tom: Level, 0 to 2
+gklevel7  init      1                                       ; Low tom: Level, 0 to 2
+gklevel8  init      1                                       ; Cymbal: Level, 0 to 2
+gklevel9  init      1                                       ; Rim shot: Level, 0 to 2
+gklevel10 init      1                                       ; Claves: Level, 0 to 2
+gklevel11 init      1                                       ; Cowbell: Level, 0 to 2
+gklevel12 init      1                                       ; Clap: Level, 0 to 2
+gklevel13 init      1                                       ; Maraca: Level, 0 to 2
+gklevel14 init      1                                       ; High conga: Level, 0 to 2
+gklevel15 init      1                                       ; Mid conga: Level, 0 to 2
+gklevel16 init      1                                       ; Low conga: Level, 0 to 2
+gktune1   init      0                                       ; Bass drum: Tune, -2 to 2
+gktune2   init      0                                       ; Snare: Tune, -2 to 2
+gktune3   init      0                                       ; Open hi-hat: Tune, -2 to 2
+gktune4   init      0                                       ; Closed hi-hat: Tune, -2 to 2
+gktune5   init      0                                       ; High tom: Tune, -2 to 2
+gktune6   init      0                                       ; Mid tom: Tune, -2 to 2
+gktune7   init      0                                       ; Low tom: Tune, -2 to 2
+gktune8   init      0                                       ; Cymbal: Tune, -2 to 2
+gktune9   init      0                                       ; Rim shot: Tune, -2 to 2
+gktune10  init      0                                       ; Claves: Tune, -2 to 2
+gktune11  init      0                                       ; Cowbell: Tune, -2 to 2
+gktune12  init      0                                       ; Clap: Tune, -2 to 2
+gktune13  init      0                                       ; Maraca: Tune, -2 to 2
+gktune14  init      0                                       ; High conga: Tune, -2 to 2
+gktune15  init      0                                       ; Mid conga: Tune, -2 to 2
+gktune16  init      0                                       ; Low conga: Tune, -2 to 2
+gkdur1    init      1                                       ; Bass drum: Decay, 0.25 to 2
+gkdur2    init      1                                       ; Snare: Decay, 0.25 to 2
+gkdur3    init      1                                       ; Open hi-hat: Decay, 0.25 to 2
+gkdur4    init      1                                       ; Closed hi-hat: Decay, 0.25 to 2
+gkdur5    init      1                                       ; High tom: Decay, 0.25 to 2
+gkdur6    init      1                                       ; Mid tom: Decay, 0.25 to 2
+gkdur7    init      1                                       ; Low tom: Decay, 0.25 to 2
+gkdur8    init      1                                       ; Cymbal: Decay, 0.25 to 2
+gkdur9    init      1                                       ; Rim shot: Decay, 0.25 to 2
+gkdur10   init      1                                       ; Claves: Decay, 0.25 to 2
+gkdur11   init      1                                       ; Cowbell: Decay, 0.25 to 2
+gkdur12   init      1                                       ; Clap: Decay, 0.25 to 2
+gkdur13   init      1                                       ; Maraca: Decay, 0.25 to 2
+gkdur14   init      1                                       ; High conga: Decay, 0.25 to 2
+gkdur15   init      1                                       ; Mid conga: Decay, 0.25 to 2
+gkdur16   init      1                                       ; Low conga: Decay, 0.25 to 2
+gkpan1    init      0.5                                     ; Bass drum: Pan, 0 to 1
+gkpan2    init      0.5                                     ; Snare: Pan, 0 to 1
+gkpan3    init      0.5                                     ; Open hi-hat: Pan, 0 to 1
+gkpan4    init      0.5                                     ; Closed hi-hat: Pan, 0 to 1
+gkpan5    init      0.5                                     ; High tom: Pan, 0 to 1
+gkpan6    init      0.5                                     ; Mid tom: Pan, 0 to 1
+gkpan7    init      0.5                                     ; Low tom: Pan, 0 to 1
+gkpan8    init      0.5                                     ; Cymbal: Pan, 0 to 1
+gkpan9    init      0.5                                     ; Rim shot: Pan, 0 to 1
+gkpan10   init      0.5                                     ; Claves: Pan, 0 to 1
+gkpan11   init      0.5                                     ; Cowbell: Pan, 0 to 1
+gkpan12   init      0.5                                     ; Clap: Pan, 0 to 1
+gkpan13   init      0.5                                     ; Maraca: Pan, 0 to 1
+gkpan14   init      0.5                                     ; High conga: Pan, 0 to 1
+gkpan15   init      0.5                                     ; Mid conga: Pan, 0 to 1
+gkpan16   init      0.5                                     ; Low conga: Pan, 0 to 1
+gksound   init      1                                       ; Sound, 1 to 16: Bass Drum | Snare | Open HH | Cl. HH | Hi Tom | Mid Tom | Lo Tom | Cymbal | Rimshot | Claves | Cowbell | Clap | Maraca | Hi Conga | Mid Conga | Lo Conga
+gkOn1     init      1                                       ; Steps: 1
+gkOn2     init      0                                       ; Steps: 2
+gkOn3     init      0                                       ; Steps: 3
+gkOn4     init      1                                       ; Steps: 4
+gkOn5     init      1                                       ; Steps: 5
+gkOn6     init      0                                       ; Steps: 6
+gkOn7     init      0                                       ; Steps: 7
+gkOn8     init      0                                       ; Steps: 8
+gkOn9     init      1                                       ; Steps: 9
+gkOn10    init      0                                       ; Steps: 10
+gkOn11    init      0                                       ; Steps: 11
+gkOn12    init      1                                       ; Steps: 12
+gkOn13    init      0                                       ; Steps: 13
+gkOn14    init      1                                       ; Steps: 14
+gkOn15    init      0                                       ; Steps: 15
+gkOn16    init      0                                       ; Steps: 16
+gkAcc1    init      1                                       ; Accents: 1
+gkAcc2    init      0                                       ; Accents: 2
+gkAcc3    init      0                                       ; Accents: 3
+gkAcc4    init      0                                       ; Accents: 4
+gkAcc5    init      0                                       ; Accents: 5
+gkAcc6    init      0                                       ; Accents: 6
+gkAcc7    init      0                                       ; Accents: 7
+gkAcc8    init      0                                       ; Accents: 8
+gkAcc9    init      0                                       ; Accents: 9
+gkAcc10   init      0                                       ; Accents: 10
+gkAcc11   init      0                                       ; Accents: 11
+gkAcc12   init      0                                       ; Accents: 12
+gkAcc13   init      0                                       ; Accents: 13
+gkAcc14   init      0                                       ; Accents: 14
+gkAcc15   init      0                                       ; Accents: 15
+gkAcc16   init      0                                       ; Accents: 16
+gkclear   init      0                                       ; Clear
+gksave    init      0                                       ; Save
+gkload    init      0                                       ; Load
+gkpattern init      1                                       ; Pattern, 1 to 16: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16
+gkAccLev  init      0.4                                     ; Accent level, 0 to 1
+gktempo   init      70                                      ; Tempo, 10 to 500
+gkswing   init      0                                       ; Swing, 0 to 0.5
+gklevel   init      1                                       ; Level, 0 to 2
 
-kcontrol  init      0                                       ; control
+kcontrol  init      0                                       ; Local control
           if kcontrol==1 then                               ; host control over start stop and tempo
 gktempo   chnget    "HOST_BPM"
 gkOnOff   chnget    "IS_PLAYING"

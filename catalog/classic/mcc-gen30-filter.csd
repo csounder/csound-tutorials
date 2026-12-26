@@ -15,7 +15,7 @@ nchnls    =         2
 ; LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SWITCHES                          ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR
-gkOnOff   init      1                                        ; Play Tone
+gkOnOff   init      1                                        ; Play tone
 gkinterp  init      0                                        ; Interpolate
 gknorm    init      -1                                       ; Normalise
 
@@ -23,12 +23,12 @@ gknorm    init      -1                                       ; Normalise
 
 ; SLIDERS       MIN  |  MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X   | Y
 gkfrq     init      440                                      ; Frequency, 1 to 5000
-gkminh    init      1                                        ; Lowest Harmonic, 1 to 80
-gkmaxh    init      10                                       ; Highest Harmonic, 1 to 80
+gkminh    init      1                                        ; Lowest harmonic, 1 to 80
+gkmaxh    init      10                                       ; Highest harmonic, 1 to 80
 ; TEXT BOXES     TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gksrc     init      1                                        ; , 1 to 3
+gksrc     init      1                                        ; Source, 1 to 3
 ; SET INITIAL VALUES OF FLTK VALUATORS  VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL

@@ -22,9 +22,9 @@ gOnOff@global:k init 1                        // On/Off
 // counters        min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gskip@global:k init 0                         // Initialisation 0-On 1-Off, 0 to 1
 // min | max | exp | type |   disp  | width | height | x   | y
-gfreq@global:k init 900                       // Filter Cutoff, 20 to 20000
+gfreq@global:k init 900                       // Filter cutoff, 20 to 20000
 gband@global:k init 300                       // Bandwidth, 1 to 10000
-ggain@global:k init 1                         // Output Amplitude Scaling, 0 to 2
+ggain@global:k init 1                         // Output amplitude scaling, 0 to 2
 // set initial values of fltk valuators  value | handle
 
 // instructions and info panel

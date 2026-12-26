@@ -31,22 +31,22 @@ gigaussian ftgen     0, 0, 4096, 20, 6, 1, 1              ; a gaussian distribut
 gaGMixL, gaGMixR init      0                              ; initialise stereo grain signal
 
           instr     1                                     ; grain triggering instrument
-kGSize1   init      0.01                                  ; GSize1, 0.005 to 2
-kGSize2   init      0.01                                  ; GSize2, 0.005 to 2
-kDens     init      50                                    ; Dens, 0.2 to 2000
-kDly1     init      0.01                                  ; Dly1, 0 to 5
-kDly2     init      0.01                                  ; Dly2, 0 to 5
-kTrns1    init      0                                     ; Trns1, -12 to 12
-kTrns2    init      0                                     ; Trns2, -12 to 12
-kPanSpread init      0.5                                  ; PanSpread, 0 to 1
-kAmpSpread init      0.5                                  ; AmpSpread, 0 to 1
-kFiltSpread init      0.5                                 ; FiltSpread, 0 to 1
-kreverse  init      0                                     ; reverse, 0 to 1
-kampdecay init      0.5                                   ; ampdecay, 0 to 1
-kwindow   init      1                                     ; window, 1 to 5: Hanning | Half Sine | Decay 1 | Decay 2 | Gate
-kDlyDst   init      1                                     ; DlyDst, 1 to 3: Exp. | Lin. | Log
-kmix      init      1                                     ; mix, 0 to 1
-klevel    init      1                                     ; level, 0 to 2
+kGSize1   init      0.01                                  ; Set 1: G size, 0.005 to 2
+kGSize2   init      0.01                                  ; Set 2: G size, 0.005 to 2
+kDens     init      50                                    ; Density, 0.2 to 2000
+kDly1     init      0.01                                  ; Set 1: Delay, 0 to 5
+kDly2     init      0.01                                  ; Set 2: Delay, 0 to 5
+kTrns1    init      0                                     ; Set 1: Transpose, -12 to 12
+kTrns2    init      0                                     ; Set 2: Transpose, -12 to 12
+kPanSpread init      0.5                                  ; Pan spread, 0 to 1
+kAmpSpread init      0.5                                  ; Amplitude: Spread, 0 to 1
+kFiltSpread init      0.5                                 ; Filter spread, 0 to 1
+kreverse  init      0                                     ; Reversal probability, 0 to 1
+kampdecay init      0.5                                   ; Amplitude: Decay, 0 to 1
+kwindow   init      1                                     ; Window, 1 to 5: Hanning | Half Sine | Decay 1 | Decay 2 | Gate
+kDlyDst   init      1                                     ; Delay distribution, 1 to 3: Exp. | Lin. | Log
+kmix      init      1                                     ; Mix, 0 to 1
+klevel    init      1                                     ; Level, 0 to 2
 
 aL        diskin2   "fox.wav", 1, 0, 1                    ; the live input
 aR        =         aL

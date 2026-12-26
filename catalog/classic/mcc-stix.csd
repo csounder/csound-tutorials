@@ -21,10 +21,10 @@ gkOnOff   init      0                                           ; Hit!
 
 ; SLIDERS                     MIN | MAX    | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X   | Y
 gkamp     init      0.5                                         ; Amplitude, 0 to 1
-gkdettack init      .01                                         ; idettack (i-rate), .001 to 1
-gknum     init      500                                         ; Number of Particles (i-rate), .0001 to 1000
-gkdamp    init      -1                                          ; Damping (i-rate), -5 to .05
-gkmaxshake init      0                                          ; Energy Feedback (i-rate), 0 to 1
+gkdettack init      .01                                         ; Detected attack, .001 to 1
+gknum     init      500                                         ; Number of particles, .0001 to 1000
+gkdamp    init      -1                                          ; Damping, -5 to .05
+gkmaxshake init      0                                          ; Energy feedback, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 

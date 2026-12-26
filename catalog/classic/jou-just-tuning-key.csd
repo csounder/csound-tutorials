@@ -18,7 +18,7 @@ giScale   ftgen     1, 0, -12, -2, 0, -34, -7, 10, -14, 3, -21, -3, -27, -10, 7,
           instr     1
 ikey      =         p4
 ivel      =         (p5/127*0dbfs)
-kreftone  init      0                        ; reftone
+kreftone  init      0                        ; Reftone
 ishift    =         12 - (i(kreftone) % 12)  ; amount of shift the key values for
 indx      =         (ikey+ishift) % 12       ; correct reading
 icent     tab_i     indx, 1

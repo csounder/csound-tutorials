@@ -19,7 +19,7 @@ nchnls    =         2
 
 ; SWITCHES                              ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR
 gkOnOff   init      1                               ; On/Off(MIDI)
-gkgrnd    init      0                               ; Pointer Random/Static
+gkgrnd    init      0                               ; Pointer random/static
 gkMIDIToPch init      0                             ; MIDI to Pitch
 gkMIDIToDens init      0                            ; MIDI to Density
 
@@ -30,18 +30,18 @@ gkamp     init      0.05                            ; Amplitude, 0 to 1
 gkdur     init      .25
 gkratio   init      1
 gkcps     init      cpsoct(8)
-gkfmd     init      0                               ; Pitch Randomization, 0 to .3
+gkfmd     init      0                               ; Pitch randomization, 0 to .3
 gkdens    init      20
-gkDensRnd init      0                               ; Density Randomize Amount, 0 to 10
-gkampoff  init      0                               ; Amplitude Offset, 0 to 1
-gkAtt     init      0.05                            ; Attack Time, 0.05 to 10
-gkRel     init      0.05                            ; Release, 0.05 to 10
-gkRvbAmt  init      0.1                             ; Level, 0 to 1
-gkRvbSize init      0.85                            ; Size, 0 to 1
+gkDensRnd init      0                               ; Density randomize amount, 0 to 10
+gkampoff  init      0                               ; Amplitude offset, 0 to 1
+gkAtt     init      0.05                            ; Grain cloud envelope: Attack time, 0.05 to 10
+gkRel     init      0.05                            ; Grain cloud envelope: Release, 0.05 to 10
+gkRvbAmt  init      0.1                             ; Reverb: Level, 0 to 1
+gkRvbSize init      0.85                            ; Reverb: Size, 0 to 1
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkwfn     init      1                               ; Grain Envelope, 1 to 6
-gksfn     init      1                               ; Sound File Input, 1 to 5
+gkwfn     init      1                               ; Grain envelope, 1 to 6
+gksfn     init      1                               ; Sound file input, 1 to 5
 
 ; TEXT BOXES                                              TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
@@ -55,7 +55,7 @@ gksfn     init      1                               ; Sound File Input, 1 to 5
 ; RECORD OUTPUT PANEL
 
 ; BUTTONS                         LABEL       | ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkfileopen init      0                              ; File Open
+gkfileopen init      0                              ; File open
 gkrecord  init      0                               ; Record
 
 garecL    init      0                               ; INITIALIZE RECORD SIGNAL AUDIO VARIABLE LEFT CHANNEL (TO ZERO / SILENCE)

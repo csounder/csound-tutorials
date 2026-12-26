@@ -23,28 +23,28 @@ gkFLTK_MIDI init      0
 
 ; SLIDERS              MIN | MAX | EXP | TYPE | DISP    | WIDTH | HEIGHT | X | Y
 gkcps     init      100                  ; Frequency, 2 to 10000
-gkleak    init      0                    ; Integrator Leak, 0 to 1
+gkleak    init      0                    ; Integrator leak, 0 to 1
 gknyx     init      0.5                  ; Number of Harmonics, 0 to 1
-gkpw      init      0.5                  ; Pulse Width, 0 to 1
-gkPWMamt  init      1                    ; PWM Modulation Amount, 0 to 1
-gkPWMspd  init      0.15                 ; PWM Modulation Speed, 0.001 to 50
+gkpw      init      0.5                  ; Pulse width, 0 to 1
+gkPWMamt  init      1                    ; PWM modulation amount, 0 to 1
+gkPWMspd  init      0.15                 ; PWM modulation speed, 0.001 to 50
 gkMVCFcf  init      12                   ; Moog VCF Cutoff Frequency (CC#1), 4 to 14
-gkMVCFres init      0.4                  ; Moog VCF Resonance, 0 to .9
-gkgain    init      0.5                  ; Output Gain, 0 to 1
+gkMVCFres init      0.4                  ; Moog VCF resonance, 0 to .9
+gkgain    init      0.5                  ; Output gain, 0 to 1
 
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkwave    init      2                    ; VCO Waveform:, 1 to 3
-gkPWMwave init      0                    ; PWM Modulation Source:, 0 to 8
+gkwave    init      2                    ; VCO waveform:, 1 to 3
+gkPWMwave init      0                    ; PWM modulation source:, 0 to 8
 
 ; TEXT BOXES      TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; kout,ihandle  FLtext "label",   imin, imax, istep, itype, iwidth, iheight, ix, iy
-gkAttTim  init      0.01                 ; Att.Tim., 0 to 1
-gkAttLev  init      0.9                  ; Att.Lev., 0 to 1
-gkDecTim  init      0.1                  ; Dec.Tim., 0 to 1
-gkSusLev  init      0.1                  ; Sus.Lev., 0 to 1
-gkRelTim  init      0.1                  ; Rel.Tim., 0 to 1
-gkRelLev  init      0                    ; Rel.Lev., 0 to 1
+gkAttTim  init      0.01                 ; Attack time, 0 to 1
+gkAttLev  init      0.9                  ; Attack level, 0 to 1
+gkDecTim  init      0.1                  ; Decay time, 0 to 1
+gkSusLev  init      0.1                  ; Sustain level, 0 to 1
+gkRelTim  init      0.1                  ; Release time, 0 to 1
+gkRelLev  init      0                    ; Release level, 0 to 1
 
 ; SET INITIAL VALUES  VALUE | HANDLE
 

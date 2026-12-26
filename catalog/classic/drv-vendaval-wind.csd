@@ -16,11 +16,11 @@ nchnls    =         2
           instr     Wooing
 ; CHNGET CHANNELS
 kWooingVolume =         1           ; Wooing, 0 to 1
-kCenterFrequency =         700      ; WooingFrequency, 200 to 1500
-kWooingRangeMultiplier =         1  ; WooingRange, 1 to 5
-kRateIntensity =         1          ; WooingRate, 0.5 to 3
-kBandwidth =         25             ; WooingBandwidth, 1 to 100
-kResonance =         0              ; WooingResonance, 0 to 1
+kCenterFrequency =         700      ; Wooing: Frequency, 200 to 1500
+kWooingRangeMultiplier =         1  ; Wooing: Range, 1 to 5
+kRateIntensity =         1          ; Wooing: Rate, 0.5 to 3
+kBandwidth =         25             ; Wooing: Bandwidth, 1 to 100
+kResonance =         0              ; Wooing: Resonance, 0 to 1
 
 ; PORTK
 kWooingVolume portk     kWooingVolume, 0.02
@@ -46,12 +46,12 @@ aWooing   =         (aNoiseBalanced * kVolume) * kWooingVolume
 
           instr     Background
 ; CHNGET CHANNELS
-kBackgroundVolume =         1       ; BackgroundVolume, 0 to 1
-kBandwidth =         100            ; BackgroundBandwidth, 100 to 250
-kCenterFrequency =         400      ; BackgroundFrequency, 250 to 800
-kJitterRangeMultiplier =         0.05 ; BackgroundRange, 1 to 3
-kRateMultiplier =         1         ; BackgroundRate, 0.5 to 3
-kResonance =         0              ; BackgroundResonance, 0 to 1
+kBackgroundVolume =         1       ; Background: Volume, 0 to 1
+kBandwidth =         100            ; Background: Bandwidth, 100 to 250
+kCenterFrequency =         400      ; Background: Frequency, 250 to 800
+kJitterRangeMultiplier =         0.05 ; Background: Range, 1 to 3
+kRateMultiplier =         1         ; Background: Rate, 0.5 to 3
+kResonance =         0              ; Background: Resonance, 0 to 1
 
 ; PORTK
 kBackgroundVolume portk     kBackgroundVolume, 0.02
@@ -77,12 +77,12 @@ aBackground =         (aNoiseBalanced * kVolume) * kBackgroundVolume
 
           instr     Gusts
 ; CHNGET CHANNELS
-kGustsVolume =         1            ; GustsVolume, 0 to 1
-kFrequency =         400            ; GustsFrequency, 300 to 700
-kRange    =         1.5             ; GustsRange, 1 to 4
-kRate     =         1               ; GustsRate, 0.5 to 3
-kBandwidth =         100            ; GustsBandwidth, 150 to 350
-kResonance =         0              ; GustsResonance, 0 to 1
+kGustsVolume =         1            ; Gusts: Volume, 0 to 1
+kFrequency =         400            ; Gusts: Frequency, 300 to 700
+kRange    =         1.5             ; Gusts: Range, 1 to 4
+kRate     =         1               ; Gusts: Rate, 0.5 to 3
+kBandwidth =         100            ; Gusts: Bandwidth, 150 to 350
+kResonance =         0              ; Gusts: Resonance, 0 to 1
 
 ; PORTK SMOOTHING
 kGustsVolume portk     kGustsVolume, 0.02
@@ -110,9 +110,9 @@ aGusts    =         (aNoiseBalance * kVolume) * kGustsVolume
 
           instr     Rumble
 ; CHNGET CHANNELS
-kRumbleVolume =         0           ; RumbleVolume, 0 to 1
-kRumbleDistortion =         0       ; RumbleDistortion, 0 to 1
-kRumbleCutoff =         200         ; RumbleCutoff, 60 to 200
+kRumbleVolume =         0           ; Rumble volume, 0 to 1
+kRumbleDistortion =         0       ; Distortion, 0 to 1
+kRumbleCutoff =         200         ; Rumble cutoff, 60 to 200
 
 ; PORTK SMOOTHING
 kRumbleVolume portk     kRumbleVolume, 0.02
@@ -129,8 +129,8 @@ aRumble   =         aLp * kRumbleVolume
 
           instr     Mixer
 ; CHNGET CHANNELS
-kGlobalVolume =         1           ; GlobalVolume, 0 to 1
-kGlobalCutoff =         10000       ; GlobalCutoff, 0 to 10000
+kGlobalVolume =         1           ; Global volume, 0 to 1
+kGlobalCutoff =         10000       ; Global cutoff, 0 to 10000
 aGlobalMix chnget    "GlobalMix"
 
 ; PORTK SMOOTHING
@@ -148,8 +148,8 @@ aMixerLimiter compress  aMixerSum, aMixerSum, -1, 87, 87, 100, 0.01, 0.01, .5
 
           instr     Reverb
 ; CHNGET CHANNELS
-kReverbMix =         0.2            ; ReverbMix, 0 to 1
-kReverbSize =         0.7           ; ReverbSize, 0 to 1
+kReverbMix =         0.2            ; Mix, 0 to 1
+kReverbSize =         0.7           ; Size, 0 to 1
 aMixerOut chnget    "MixerOut"
 
 ; PORTK SMOOTHING
@@ -169,10 +169,10 @@ aOutR     ntrpol    aDryHp, aVerbR, kReverbMix
 
           instr     Master
 ; CHNGET CHANNELS
-iAttackTime =         2             ; GlobalAttack, 0.1 to 10
-iDecayTime =         1              ; GlobalDecay, 0.1 to 10
-iSustainLevel =         1           ; GlobalSustain, 0 to 1
-iReleaseTime =         2            ; GlobalRelease, 0.1 to 10
+iAttackTime =         2             ; Envelope: Attack, 0.1 to 10
+iDecayTime =         1              ; Envelope: Decay, 0.1 to 10
+iSustainLevel =         1           ; Envelope: Sustain, 0 to 1
+iReleaseTime =         2            ; Envelope: Release, 0.1 to 10
 
 aOutL     chnget    "OutL"
 aOutR     chnget    "OutR"

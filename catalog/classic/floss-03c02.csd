@@ -25,7 +25,7 @@ kVol      init      0
           if kGate > 0.5 then    ; if kGate is larger than 0.5
 kVol      =         ampdb(kdB)   ; open gate
           else
-kVol      =         0            ; otherwise close gate
+kVol      =         0            ; Otherwise close gate
           endif
 kVol      port      kVol, .02    ; smooth volume curve to avoid clicks
 aOut      =         aSig * kVol

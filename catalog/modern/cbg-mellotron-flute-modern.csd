@@ -83,17 +83,17 @@ instr 1
   chnset Bend, "Pitch"                       // update widget
   endif
 
-  Volume:k init 1                            // Volume, 0 to 1
-  kTone:k = 15000                            // Tone, 50 to 15000
-  kPitch:k init 0                            // Pitch, -2 to 2
-  ResNoise:k init 0.5                        // ResNoise, 0 to 1
+  Volume:k init 1                            // Vibrato: Volume, 0 to 1
+  kTone:k = 15000                            // Vibrato: Tone, 50 to 15000
+  kPitch:k init 0                            // Vibrato: Pitch, -2 to 2
+  ResNoise:k init 0.5                        // Sound: Res/noise, 0 to 1
 
   // Upon note release...
   kCPS:k = iCPS * semitone(kPitch)           // tape glisses down when released
   kTone *= expsegr:k(1, 0.03, 0.01)          // tone cuts off when key is released
 
   // if 'Tape Strip' as opposed to 'Tape Loop' is chosen...
-  Strip:i = 1                                // Strip, 0 to 1: off | on
+  Strip:i = 1                                // Sound: Strip, 0 to 1: off | on
   if Strip == 1 then
   if timeinsts:k() >= 7.5 then               // if duration of this note exceeds 7.5 seconds (tape strips of the original were between 7 and 8 seconds.
   turnoff                                    // turn this instrument off
@@ -102,8 +102,8 @@ instr 1
   endif
 
   // Vibrato
-  ModDepth:k init 0.5                        // VibDepth, 0 to 1
-  ModRate:k init 4.8                         // VibRate, 1 to 8
+  ModDepth:k init 0.5                        // Vibrato: Depth, 0 to 1
+  ModRate:k init 4.8                         // Vibrato: Rate, 1 to 8
   VibEnv:k = cosseg:k(0, 1.2, 2)             // vibrato rises up after the note has begun
   // kout     vibrato   kAverageAmp,        kAverageFreq, kRandAmountAmp,        kRandAmountFreq, kAmpMinRate,  kAmpMaxRate,  kcpsMinRate,  kcpsMaxRate, ifn    [, iphs
   kMod:k = vibrato(VibEnv * ModDepth, ModRate, VibEnv * ModDepth * 0.5, ModRate * 0.01, ModRate, ModRate, ModRate * 0.5, ModRate * 2, gSine) // [, iphs
@@ -113,7 +113,7 @@ instr 1
   Vib:a = cent(aMod * 10)                    // create vibrato function
 
   // Wow
-  WowDepth:k init 0.2                        // Wow, 0 to 1
+  WowDepth:k init 0.2                        // Amount, 0 to 1
   Wow:a = rspline:a(0, WowDepth, 5 * WowDepth, 15 * WowDepth) // Wow function
   kCPS *= cent(k(Wow - WowDepth) * 20)       // create pitch change aspect of Wow
 
@@ -140,8 +140,8 @@ instr 1
   aMix *= Env                                // apply envelope
 
   // Crackle
-  CrackleMix:k init 0.1                      // CrackleLevel, 0 to 1
-  Density:k init 30                          // CrackleDensity, 1 to 1000
+  CrackleMix:k init 0.1                      // Crackle: Level, 0 to 1
+  Density:k init 30                          // Crackle: Density, 1 to 1000
   Crackle:a = dust2:a(32 * CrackleMix, Density) // generate crackle according to widget settings
   kCF:k = limit(cpsoct(rspline(6, 8, 1000, 5000)), 20, sr / 2 - 1000)
   aCF:a = interp(kCF)
@@ -164,9 +164,9 @@ instr 2                                      // Mains hum instrument. Only one i
   if active:k(1) == 0 then
   turnoff
   endif
-  kHum:k init 0.05                           // Hum, 0 to 1
-  k50Hz:k init 1                             // 50Hz
-  k60Hz:k init 0                             // 60Hz
+  kHum:k init 0.05                           // Hum: Level, 0 to 1
+  k50Hz:k init 1                             // Hum: 50 Hz
+  k60Hz:k init 0                             // Hum: 60 Hz
   Freq:k = k50Hz == 1 ? 50 : 60              // select 50/60 Hz
   Env:a = expsegr:a(0.001, 0.03, 1, 0.005, 0.001)
   aHum:a = vco2(0.23 * kHum, Freq, 4, 0.48)

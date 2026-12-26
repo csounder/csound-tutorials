@@ -12,18 +12,18 @@ nchnls    =         2
 0dbfs     =         1
 
           instr     1
-kmode     init      1                                 ; mode, 1 to 2: sliders | drawing
+kmode     init      1                                 ; Edit method, 1 to 2: sliders | drawing
           if kmode==1 then
 
 ; read in widgets
-gkval1    init      0                                 ; val1, 0 to 1
-gkval2    init      1                                 ; val2, 0 to 1
-gkval3    init      0                                 ; val3, 0 to 1
+gkval1    init      0                                 ; Value 1, 0 to 1
+gkval2    init      1                                 ; Value 2, 0 to 1
+gkval3    init      0                                 ; Value 3, 0 to 1
 
-gkdur1    init      0                                 ; dur1, 0 to 4096
-gkdur2    init      4096                              ; dur2, 0 to 4096
+gkdur1    init      0                                 ; Duration 1, 0 to 4096
+gkdur2    init      4096                              ; Duration 2, 0 to 4096
 
-gkoffset  init      0.001                             ; offset, 0.0001 to 0.1
+gkoffset  init      0.001                             ; Offset, 0.0001 to 0.1
 
 ; if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
 ktrig     changed   gkval1, gkval2, gkval3, gkdur1, gkdur2, gkoffset
@@ -46,10 +46,10 @@ gi1       ftgen     1, 0, 4096, -5, i(gkval1)+i(gkoffset), idur1, i(gkval2)+i(gk
           rireturn
           endif
 
-kTestGen  init      1                                 ; TestGen
-kspeed    init      1                                 ; speed, 0.25 to 8
-kamp      init      0.5                               ; lev, 0 to 1
-kfreq     init      500                               ; freq, 50 to 5000
+kTestGen  init      1                                 ; Test
+kspeed    init      1                                 ; Speed, 0.25 to 8
+kamp      init      0.5                               ; Level, 0 to 1
+kfreq     init      500                               ; Frequency, 50 to 5000
 aphasor   phasor    kspeed
 aenv      tablei    aphasor, gi1, 1
 asig      vco2      0.4*kamp*kTestGen, kfreq, 4, 0.5  ; triangle audio wave

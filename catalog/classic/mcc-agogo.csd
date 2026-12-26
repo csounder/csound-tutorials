@@ -21,10 +21,10 @@ gkOnOff   init      0                  ; Strike!
 ; SLIDERS                     MIN |  MAX  |  EXP | TYPE |  DISP  | WIDTH | HEIGHT | X   | Y
 gkamp     init      0.2                ; Amplitude, 0 to 1
 gkfreq    init      750                ; Frequency, 20 to 10000
-gkhrd     init      0.5                ; Stick Hardness, 0 to 1
-gkpos     init      0.65               ; Strike Position, 0 to 1
-gkvibf    init      5                  ; Vibrato Frequency, 0 to 15
-gkvamp    init      0                  ; Vibrato Amplitude, 0 to 1
+gkhrd     init      0.5                ; Stick hardness, 0 to 1
+gkpos     init      0.65               ; Strike position, 0 to 1
+gkvibf    init      5                  ; Vibrato frequency, 0 to 15
+gkvamp    init      0                  ; Vibrato amplitude, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS     TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR

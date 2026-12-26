@@ -20,21 +20,21 @@ gOnOff@global:k init 1          // On/Off
 // number display boxes  width | height | x  | y
 
 // sliders        min | max | exp | type |   disp      | width | height | x   | y
-gOutGain@global:k init 0.2      // Output Gain, 0 to 0.2
+gOutGain@global:k init 0.2      // Output gain, 0 to 0.2
 gFundMin@global:k init 0.5      // , 0.1 to 5000
-gFundMax@global:k init 60       // Fund. Rand. Range, 0.1 to 5000
+gFundMax@global:k init 60       // Fundamental random range, 0.1 to 5000
 gFundRateMin@global:k init 0.07 // , 0.01 to 2
-gFundRateMax@global:k init 0.2  // Fund. Rand. Rate, 0.01 to 2
-gFundDeReg@global:k init 0.001  // Fund. De-regulate, 0.001 to 0.101
+gFundRateMax@global:k init 0.2  // Fundamental random rate, 0.01 to 2
+gFundDeReg@global:k init 0.001  // Fundamental de-regulate, 0.001 to 0.101
 gFormMin@global:k init 5        // , 4 to 14
-gFormMax@global:k init 12       // Form. Rand. Range, 4 to 14
+gFormMax@global:k init 12       // Form random range, 4 to 14
 gFormRateMin@global:k init 0.07 // , 0.01 to 2
-gFormRateMax@global:k init 0.2  // Form. Rand. Rate, 0.01 to 2
-gFormDeReg@global:k init 0.001  // Form. De-regulate, 0 to 5
-gRvbSnd@global:k init 0.4       // Rvb. Send, 0 to 1
-gRvbTim@global:k init 0.85      // Rvb. Time, 0 to 1
-gAmpModDep@global:k init 0.2    // Amp. Mod. Depth, 0 to 1
-gPanModDep@global:k init 0.4    // Pan. Mod. Depth, 0 to 0.5
+gFormRateMax@global:k init 0.2  // Form random rate, 0.01 to 2
+gFormDeReg@global:k init 0.001  // Form de-regulate, 0 to 5
+gRvbSnd@global:k init 0.4       // Reverb send, 0 to 1
+gRvbTim@global:k init 0.85      // Reverb time, 0 to 1
+gAmpModDep@global:k init 0.2    // Amplitude modulation depth, 0 to 1
+gPanModDep@global:k init 0.4    // Pan modulation depth, 0 to 0.5
 gamp1@global:k init 0           // 1, 0 to 1
 gamp2@global:k init 1           // 2, 0 to 1
 gamp3@global:k init 1           // 3, 0 to 1
@@ -58,7 +58,7 @@ gamp20@global:k init 1          // 20, 0 to 1
 // text boxes     type | font | size | width | height | x | y
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gnum@global:k init 1            // Num. Wavelets, 1 to 64
+gnum@global:k init 1            // Number of wavelets, 1 to 64
 // initial values of sliders
 // opcode  value | handle
 

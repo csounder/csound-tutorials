@@ -158,33 +158,33 @@ instr 10                       // gui
   ginput@global:k init 0       // Input, 0 to 1: Impulse | Pink Noise
   gsound@global:k init 4       // Sound, 0 to 20: Single | Dahina | Banyan | Xylophone | Tibetan Bowl (180mm) | Spinel Sphere | Pot Lid | Red Cedar Wood Plate | Tubular Bell | Redwood Wood Plate | Douglas Fir Wood Plate | Uniform Wooden Bar | Uniform Aluminium Bar | Vibraphone 1 | Vibraphone 2 | Chalandi Plates | Tibetan Bowl (152mm) | Tibetan Bowl (140mm) | Wine Glass | Small Hand Bell | User
   gkmodes@global:k init 7      // Modes, 0 to 50
-  gDopOn@global:k init 0       // Doppler
+  gDopOn@global:k init 0       // Q
 
   // modal frequency ratio input boxes for user definable algorithm (algorithm 21)
-  grto1@global:k = 100         // Ratio01, 0 to 5000
-  grto2@global:k = 200         // Ratio02, 0 to 5000
-  grto3@global:k = 300         // Ratio03, 0 to 5000
-  grto4@global:k = 400         // Ratio04, 0 to 5000
-  grto5@global:k = 500         // Ratio05, 0 to 5000
-  grto6@global:k = 600         // Ratio06, 0 to 5000
-  grto7@global:k = 700         // Ratio07, 0 to 5000
-  grto8@global:k = 800         // Ratio08, 0 to 5000
-  grto9@global:k = 900         // Ratio09, 0 to 5000
-  grto10@global:k = 1000       // Ratio10, 0 to 5000
-  grto11@global:k = 1100       // Ratio11, 0 to 5000
-  grto12@global:k = 1200       // Ratio12, 0 to 5000
-  grto13@global:k = 1300       // Ratio13, 0 to 5000
-  grto14@global:k = 1400       // Ratio14, 0 to 5000
-  grto15@global:k = 1500       // Ratio15, 0 to 5000
-  grto16@global:k = 1600       // Ratio16, 0 to 5000
-  grto17@global:k = 1700       // Ratio17, 0 to 5000
-  grto18@global:k = 1800       // Ratio18, 0 to 5000
-  grto19@global:k = 1900       // Ratio19, 0 to 5000
-  grto20@global:k = 2000       // Ratio20, 0 to 5000
-  grto21@global:k = 2100       // Ratio21, 0 to 5000
-  grto22@global:k = 2200       // Ratio22, 0 to 5000
-  grto23@global:k = 2300       // Ratio23, 0 to 5000
-  grto24@global:k = 2400       // Ratio24, 0 to 5000
+  grto1@global:k = 100         // Ratios: 01, 0 to 5000
+  grto2@global:k = 200         // Ratios: 02, 0 to 5000
+  grto3@global:k = 300         // Ratios: 03, 0 to 5000
+  grto4@global:k = 400         // Ratios: 04, 0 to 5000
+  grto5@global:k = 500         // Ratios: 05, 0 to 5000
+  grto6@global:k = 600         // Ratios: 06, 0 to 5000
+  grto7@global:k = 700         // Ratios: 07, 0 to 5000
+  grto8@global:k = 800         // Ratios: 08, 0 to 5000
+  grto9@global:k = 900         // Ratios: 09, 0 to 5000
+  grto10@global:k = 1000       // Ratios: 10, 0 to 5000
+  grto11@global:k = 1100       // Ratios: 11, 0 to 5000
+  grto12@global:k = 1200       // Ratios: 12, 0 to 5000
+  grto13@global:k = 1300       // Ratios: 13, 0 to 5000
+  grto14@global:k = 1400       // Ratios: 14, 0 to 5000
+  grto15@global:k = 1500       // Ratios: 15, 0 to 5000
+  grto16@global:k = 1600       // Ratios: 16, 0 to 5000
+  grto17@global:k = 1700       // Ratios: 17, 0 to 5000
+  grto18@global:k = 1800       // Ratios: 18, 0 to 5000
+  grto19@global:k = 1900       // Ratios: 19, 0 to 5000
+  grto20@global:k = 2000       // Ratios: 20, 0 to 5000
+  grto21@global:k = 2100       // Ratios: 21, 0 to 5000
+  grto22@global:k = 2200       // Ratios: 22, 0 to 5000
+  grto23@global:k = 2300       // Ratios: 23, 0 to 5000
+  grto24@global:k = 2400       // Ratios: 24, 0 to 5000
 
   grto1 = grto1 * 0.01
   grto2 = grto2 * 0.01
@@ -212,77 +212,77 @@ instr 10                       // gui
   grto24 = grto24 * 0.01
 
   // sliders
-  kbase:k init 0.498           // BaseFreq, 0 to 1
+  kbase:k init 0.498           // Base frequency, 0 to 1
   gbase@global:k = tablei:k(kbase, gExp1, 1)
   chnset gbase, "BaseFreq_Value"
-  kQ:k init 0.782              // Q, 0 to 1
+  kQ:k init 0.782              // Q 2, 0 to 1
   gkQ = tablei:k(kQ, gExp2, 1)
   chnset gkQ, "Q_Value"
-  gdensity@global:k init 1     // Density, 0.0625 to 10
-  PinkLP:k init 1              // LPF, 0 to 1
+  gdensity@global:k init 1     // Impulse density, 0.0625 to 10
+  PinkLP:k init 1              // Pink noise lowpass filter, 0 to 1
   gPinkLP@global:k = tablei:k(PinkLP, gExp3, 1)
   chnset gPinkLP, "LPF_Value"
-  PinkHP:k init 0              // HPF, 0 to 1
+  PinkHP:k init 0              // Pink noise highpass filter, 0 to 1
   gPinkHP@global:k = tablei:k(PinkHP, gExp3, 1)
   chnset gPinkHP, "HPF_Value"
   gDopRate@global:k init 0.5   // Rate, 0 to 10
-  gDopDep@global:k init 0.0001 // DopplerDepth, 0.0001 to 0.005
-  gPanDep@global:k init 0.1    // PanDepth, 0 to 0.5
-  gRvbSnd@global:k init 0.3    // RvbSend, 0 to 1
-  gRvbSze@global:k init 0.8    // RvbSize, 0 to 1
-  gOutGain@global:k init 0.5   // OutGain, 0 to 1
+  gDopDep@global:k init 0.0001 // Doppler depth, 0.0001 to 0.005
+  gPanDep@global:k init 0.1    // Pan depth, 0 to 0.5
+  gRvbSnd@global:k init 0.3    // Reverb: Send, 0 to 1
+  gRvbSze@global:k init 0.8    // Reverb: Size, 0 to 1
+  gOutGain@global:k init 0.5   // Gain, 0 to 1
 
   // Q sliders
-  gkQ1@global:k init 1         // Q01, 0.0001 to 1
-  gkQ2@global:k init 1         // Q02, 0.0001 to 1
-  gkQ3@global:k init 1         // Q03, 0.0001 to 1
-  gkQ4@global:k init 1         // Q04, 0.0001 to 1
-  gkQ5@global:k init 1         // Q05, 0.0001 to 1
-  gkQ6@global:k init 1         // Q06, 0.0001 to 1
-  gkQ7@global:k init 1         // Q07, 0.0001 to 1
-  gkQ8@global:k init 1         // Q08, 0.0001 to 1
-  gkQ9@global:k init 1         // Q09, 0.0001 to 1
-  gQ10@global:k init 1         // Q10, 0.0001 to 1
-  gQ11@global:k init 1         // Q11, 0.0001 to 1
-  gQ12@global:k init 1         // Q12, 0.0001 to 1
-  gQ13@global:k init 1         // Q13, 0.0001 to 1
-  gQ14@global:k init 1         // Q14, 0.0001 to 1
-  gQ15@global:k init 1         // Q15, 0.0001 to 1
-  gQ16@global:k init 1         // Q16, 0.0001 to 1
-  gQ17@global:k init 1         // Q17, 0.0001 to 1
-  gQ18@global:k init 1         // Q18, 0.0001 to 1
-  gQ19@global:k init 1         // Q19, 0.0001 to 1
-  gQ20@global:k init 1         // Q20, 0.0001 to 1
-  gQ21@global:k init 1         // Q21, 0.0001 to 1
-  gQ22@global:k init 1         // Q22, 0.0001 to 1
-  gQ23@global:k init 1         // Q23, 0.0001 to 1
-  gQ24@global:k init 1         // Q24, 0.0001 to 1
+  gkQ1@global:k init 1         // Qs, 0.0001 to 1
+  gkQ2@global:k init 1         // Q of each mode: 2, 0.0001 to 1
+  gkQ3@global:k init 1         // Q of each mode: 3, 0.0001 to 1
+  gkQ4@global:k init 1         // Q of each mode: 4, 0.0001 to 1
+  gkQ5@global:k init 1         // Q of each mode: 5, 0.0001 to 1
+  gkQ6@global:k init 1         // Q of each mode: 6, 0.0001 to 1
+  gkQ7@global:k init 1         // Q of each mode: 7, 0.0001 to 1
+  gkQ8@global:k init 1         // Q of each mode: 8, 0.0001 to 1
+  gkQ9@global:k init 1         // Q of each mode: 9, 0.0001 to 1
+  gQ10@global:k init 1         // Q of each mode: 10, 0.0001 to 1
+  gQ11@global:k init 1         // Q of each mode: 11, 0.0001 to 1
+  gQ12@global:k init 1         // Q of each mode: 12, 0.0001 to 1
+  gQ13@global:k init 1         // Q of each mode: 13, 0.0001 to 1
+  gQ14@global:k init 1         // Q of each mode: 14, 0.0001 to 1
+  gQ15@global:k init 1         // Q of each mode: 15, 0.0001 to 1
+  gQ16@global:k init 1         // Q of each mode: 16, 0.0001 to 1
+  gQ17@global:k init 1         // Q of each mode: 17, 0.0001 to 1
+  gQ18@global:k init 1         // Q of each mode: 18, 0.0001 to 1
+  gQ19@global:k init 1         // Q of each mode: 19, 0.0001 to 1
+  gQ20@global:k init 1         // Q of each mode: 20, 0.0001 to 1
+  gQ21@global:k init 1         // Q of each mode: 21, 0.0001 to 1
+  gQ22@global:k init 1         // Q of each mode: 22, 0.0001 to 1
+  gQ23@global:k init 1         // Q of each mode: 23, 0.0001 to 1
+  gQ24@global:k init 1         // Q of each mode: 24, 0.0001 to 1
 
   // Amp sliders
-  gAmp1@global:k init 1        // Amp01, 0.0001 to 1
-  gAmp2@global:k init 1        // Amp02, 0.0001 to 1
-  gAmp3@global:k init 1        // Amp03, 0.0001 to 1
-  gAmp4@global:k init 1        // Amp04, 0.0001 to 1
-  gAmp5@global:k init 1        // Amp05, 0.0001 to 1
-  gAmp6@global:k init 1        // Amp06, 0.0001 to 1
-  gAmp7@global:k init 1        // Amp07, 0.0001 to 1
-  gAmp8@global:k init 1        // Amp08, 0.0001 to 1
-  gAmp9@global:k init 1        // Amp09, 0.0001 to 1
-  gAmp10@global:k init 1       // Amp10, 0.0001 to 1
-  gAmp11@global:k init 1       // Amp11, 0.0001 to 1
-  gAmp12@global:k init 1       // Amp12, 0.0001 to 1
-  gAmp13@global:k init 1       // Amp13, 0.0001 to 1
-  gAmp14@global:k init 1       // Amp14, 0.0001 to 1
-  gAmp15@global:k init 1       // Amp15, 0.0001 to 1
-  gAmp16@global:k init 1       // Amp16, 0.0001 to 1
-  gAmp17@global:k init 1       // Amp17, 0.0001 to 1
-  gAmp18@global:k init 1       // Amp18, 0.0001 to 1
-  gAmp19@global:k init 1       // Amp19, 0.0001 to 1
-  gAmp20@global:k init 1       // Amp20, 0.0001 to 1
-  gAmp21@global:k init 1       // Amp21, 0.0001 to 1
-  gAmp22@global:k init 1       // Amp22, 0.0001 to 1
-  gAmp23@global:k init 1       // Amp23, 0.0001 to 1
-  gAmp24@global:k init 1       // Amp24, 0.0001 to 1
+  gAmp1@global:k init 1        // Amps, 0.0001 to 1
+  gAmp2@global:k init 1        // Amplitude: 02, 0.0001 to 1
+  gAmp3@global:k init 1        // Amplitude: 03, 0.0001 to 1
+  gAmp4@global:k init 1        // Amplitude: 04, 0.0001 to 1
+  gAmp5@global:k init 1        // Amplitude: 05, 0.0001 to 1
+  gAmp6@global:k init 1        // Amplitude: 06, 0.0001 to 1
+  gAmp7@global:k init 1        // Amplitude: 07, 0.0001 to 1
+  gAmp8@global:k init 1        // Amplitude: 08, 0.0001 to 1
+  gAmp9@global:k init 1        // Amplitude: 09, 0.0001 to 1
+  gAmp10@global:k init 1       // Amplitude: 10, 0.0001 to 1
+  gAmp11@global:k init 1       // Amplitude: 11, 0.0001 to 1
+  gAmp12@global:k init 1       // Amplitude: 12, 0.0001 to 1
+  gAmp13@global:k init 1       // Amplitude: 13, 0.0001 to 1
+  gAmp14@global:k init 1       // Amplitude: 14, 0.0001 to 1
+  gAmp15@global:k init 1       // Amplitude: 15, 0.0001 to 1
+  gAmp16@global:k init 1       // Amplitude: 16, 0.0001 to 1
+  gAmp17@global:k init 1       // Amplitude: 17, 0.0001 to 1
+  gAmp18@global:k init 1       // Amplitude: 18, 0.0001 to 1
+  gAmp19@global:k init 1       // Amplitude: 19, 0.0001 to 1
+  gAmp20@global:k init 1       // Amplitude: 20, 0.0001 to 1
+  gAmp21@global:k init 1       // Amplitude: 21, 0.0001 to 1
+  gAmp22@global:k init 1       // Amplitude: 22, 0.0001 to 1
+  gAmp23@global:k init 1       // Amplitude: 23, 0.0001 to 1
+  gAmp24@global:k init 1       // Amplitude: 24, 0.0001 to 1
 
   trig1:k = changed(gsound)    // if sound choice changes generate a momentary '1' (bang)
   if trig1=1 then

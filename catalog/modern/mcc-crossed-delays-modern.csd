@@ -34,10 +34,10 @@ instr 1
   // klen  init ilen
 
   bpm:k = chnget:k("HOST_BPM")
-  ClockSource:k init 1          // ClockSource, 1 to 2: Cabbage | Host
+  ClockSource:k init 1          // Delays: Clock source, 1 to 2: Cabbage | Host
 
   if ClockSource == 1 then      // if internal clock source has been chosen...
-  ktempo:k = 60                 // Tempo, 20 to 500
+  ktempo:k = 60                 // Delays: Tempo, 20 to 500
   else
   ktempo = chnget:k("bpm")      // tempo taken from host BPM
   ktempo = limit:k(ktempo, 20, 500) // limit range of possible tempo values. i.e. a tempo of zero would result in a delay time of infinity.
@@ -47,14 +47,14 @@ instr 1
   aR:a = aL
   len:k = 60 * 2 / ktempo
 
-  Mix:k init 0.5                // Mix, 0 to 1
-  Feedback:k init 0.5           // Feedback, 0 to 3
-  ModOnOff:k init 1             // ModOnOff
-  Freq1:k init 200              // Freq1, -6000 to 6000
-  Freq2:k init 333              // Freq2, -6000 to 6000
-  Div1:k init 4                 // Div1, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
-  Div2:k init 3                 // Div2, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
-  ModType:k init 2              // ModType, 1 to 2: Ring Mod. | Freq.Shift
+  Mix:k init 0.5                // Delays: Mix, 0 to 1
+  Feedback:k init 0.5           // Delays: Feedback, 0 to 3
+  ModOnOff:k init 1             // Modulation: On
+  Freq1:k init 200              // Modulation: Frequency 1, -6000 to 6000
+  Freq2:k init 333              // Modulation: Frequency 2, -6000 to 6000
+  Div1:k init 4                 // Delays: Subdivision 1, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
+  Div2:k init 3                 // Delays: Subdivision 2, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
+  ModType:k init 2              // Modulation: Type, 1 to 2: Ring Mod. | Freq.Shift
 
   Tap1:a, Tap2:a init 0
 
@@ -87,9 +87,9 @@ instr 1
   Tap2 = clip(Tap2, 0, 0dbfs, 0dbfs)
   endif
 
-  Pan1:k init 0                 // Pan1, 0 to 1
-  kPan2:k init 1                // Pan2, 0 to 1
-  Level:k init 1                // Level, 0 to 1
+  Pan1:k init 0                 // Output: Pan 1, 0 to 1
+  kPan2:k init 1                // Output: Pan 2, 0 to 1
+  Level:k init 1                // Output: Level, 0 to 1
 
   MixL:a = ntrpol:a(aL, Tap1 * (1 - Pan1) + Tap2 * (1 - kPan2), Mix)
   MixR:a = ntrpol:a(aR, Tap1 * Pan1 + Tap2 * kPan2, Mix)

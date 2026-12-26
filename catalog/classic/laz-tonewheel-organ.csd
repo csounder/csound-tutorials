@@ -69,23 +69,23 @@ amix      vdelay    asig, adel, 2
           instr     100
           ToneWheel giwheels
 kbar[]    init      9
-kdraw0    init      0.8  ; Drawbar 16', 0 to 1
+kdraw0    init      0.8  ; Drawbar 16, 0 to 1
 kbar[0]   =         kdraw0
-kdraw1    init      0.6  ; Drawbar 5 1 3', 0 to 1
+kdraw1    init      0.6  ; Drawbar 5 1 3, 0 to 1
 kbar[1]   =         kdraw1
-kdraw2    init      1    ; Drawbar 8', 0 to 1
+kdraw2    init      1    ; Drawbar 8, 0 to 1
 kbar[2]   =         kdraw2
-kdraw3    init      0.7  ; Drawbar 4', 0 to 1
+kdraw3    init      0.7  ; Drawbar 4, 0 to 1
 kbar[3]   =         kdraw3
-kdraw4    init      0.3  ; Drawbar 2 2 3', 0 to 1
+kdraw4    init      0.3  ; Drawbar 2 2 3, 0 to 1
 kbar[4]   =         kdraw4
-kdraw5    init      0.4  ; Drawbar 2', 0 to 1
+kdraw5    init      0.4  ; Drawbar 2, 0 to 1
 kbar[5]   =         kdraw5
-kdraw6    init      0.2  ; Drawbar 1 3 5', 0 to 1
+kdraw6    init      0.2  ; Drawbar 1 3 5, 0 to 1
 kbar[6]   =         kdraw6
-kdraw7    init      0.1  ; Drawbar 1 1 3', 0 to 1
+kdraw7    init      0.1  ; Drawbar 1 1 3, 0 to 1
 kbar[7]   =         kdraw7
-kdraw8    init      0.3  ; Drawbar 1', 0 to 1
+kdraw8    init      0.3  ; Drawbar 1, 0 to 1
 kbar[8]   =         kdraw8
 kvib      init      2    ; Vibrato, 0 to 3
 asig      Mixer     kbar

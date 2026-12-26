@@ -14,30 +14,30 @@ nchnls = 2
 // Initialize the global variables.
 
 // VCO
-gk1@global:k init 0.732  // Amp, 0.001 to 20000
+gk1@global:k init 0.732  // Amplitude, 0.001 to 20000
 red1:i = 128
 green1:i = 255
 blue1:i = 255
 
-gk2@global:k init 200    // Freq, 20 to 8000
+gk2@global:k init 200    // Frequency, 20 to 8000
 red1 = 255
 green1 = 0
 blue1 = 0
 
-gk3@global:k init 0.5    // PulseWidth, 0.0001 to 1
+gk3@global:k init 0.5    // Pulse width, 0.0001 to 1
 red1 = 255
 green1 = 128
 blue1 = 0
 
 // portamento
 
-gk4@global:k init 0.001  // time, .001 to 1
+gk4@global:k init 0.001  // Time, .001 to 1
 red1 = 0
 green1 = 255
 blue1 = 0
 
 // Check box, Portamento On/Off
-gbut1@global:k init 0    // portamento
+gbut1@global:k init 0    // Portamento
 
 zakinit 3, 5
 instr 1

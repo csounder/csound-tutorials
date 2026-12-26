@@ -16,79 +16,79 @@ nchnls    =         2
 
 ; ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
 gkOnOff   init      1                        ; Tone On/Off
-gkvibrOnOff init      0                      ; vibr
-gkvibratoOnOff init      1                   ; vibrato
-gkjitterOnOff init      0                    ; jitter
-gkjitter2OnOff init      0                   ; jitter2
-gkjsplineOnOff init      0                   ; jspline
-gkgaussOnOff init      0                     ; gauss
-gkgaussiOnOff init      0                    ; gaussi
+gkvibrOnOff init      0                      ; Vibrato
+gkvibratoOnOff init      1                   ; Vibrato 2
+gkjitterOnOff init      0                    ; Jitter
+gkjitter2OnOff init      0                   ; Jitter 2
+gkjsplineOnOff init      0                   ; Jitter spline
+gkgaussOnOff init      0                     ; Gauss
+gkgaussiOnOff init      0                    ; Gaussian random
 ; FLsetColor2 255, 255, 50, ihOnOff ;SET SECONDARY COLOUR TO YELLOW
 ; VALUE_DISPLAY_BOXES      WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                 MIN | MAX | EXP | TYPE | DISP     | WIDTH | HEIGHT | X | Y
-gkToneFrq init      500                      ; Freq., 100 to 5000
-gkToneAmp init      1                        ; Amp., 0 to 1
+gkToneFrq init      500                      ; Frequency, 100 to 5000
+gkToneAmp init      1                        ; Amplitude, 0 to 1
 ; FLTABS TABSWIDTH | TABSHEIGHT | X | Y
 
 ; FLGROUP LABEL | TAB_WIDTH | TAB_HEIGHT | TAB_X | TAB_Y
 ; VALUE_DISPLAY_BOXES    WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                  MIN | MAX | EXP | TYPE | DISP     | WIDTH | HEIGHT | X | Y
-gkvibrAmp init      0.01                     ; Average Amplitude, 0 to 0.2
-gkvibrFrq init      4                        ; Average Frequency, 0 to 20
+gkvibrAmp init      0.01                     ; Vibrato: Average amplitude, 0 to 0.2
+gkvibrFrq init      4                        ; Vibrato: Average frequency, 0 to 20
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 
 ; FLGROUP LABEL | TAB_WIDTH | TAB_HEIGHT | TAB_X | TAB_Y
 ; VALUE_DISPLAY_BOXES    WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN | MAX | EXP | TYPE |     DISP          | WIDTH | HEIGHT | X | Y
-gkvibratoAvAmp init      0.01                ; Average Amplitude, 0 to 0.2
-gkvibratoAvFrq init      4                   ; Average Frequency, 0 to 20
-gkvibratoRndAmp init      1                  ; Random Amp Amount, 0 to 5
-gkvibratoRndFrq init      0.2                ; Random Freq Amount, 0 to 2
-gkvibratoAmpMinRate init      0.5            ; Amp Minimum Rate, 0 to 20
-gkvibratoAmpMaxRate init      1              ; Amp Maximum Rate, 0 to 20
-gkvibratocpsMinRate init      0.5            ; CPS Minimum Rate, 0 to 20
-gkvibratocpsMaxRate init      1              ; CPS Maximum Rate, 0 to 20
+gkvibratoAvAmp init      0.01                ; Vibrato: Average amplitude 2, 0 to 0.2
+gkvibratoAvFrq init      4                   ; Vibrato: Average frequency 2, 0 to 20
+gkvibratoRndAmp init      1                  ; Vibrato: Random amplitude amount, 0 to 5
+gkvibratoRndFrq init      0.2                ; Vibrato: Random frequency amount, 0 to 2
+gkvibratoAmpMinRate init      0.5            ; Vibrato: Amplitude minimum rate, 0 to 20
+gkvibratoAmpMaxRate init      1              ; Vibrato: Amplitude maximum rate, 0 to 20
+gkvibratocpsMinRate init      0.5            ; Vibrato: CPS minimum rate, 0 to 20
+gkvibratocpsMaxRate init      1              ; Vibrato: CPS maximum rate, 0 to 20
 ; SET_INITIAL_VALUES VALUE | HANDLE
 
 ; FLGROUP LABEL    | TAB_WIDTH | TAB_HEIGHT | TAB_X | TAB_Y
 ; VALUE_DISPLAY_BOXES   WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN | MAX | EXP | TYPE |     DISP      | WIDTH | HEIGHT | X | Y
-gkjitterAmp init      0.01                   ; Amplitude, 0 to 0.2
-gkjitterCpsmin init      4                   ; CPS Minimum, 0 to 20
-gkjitterCpsmax init      8                   ; CPS Maximum, 0 to 20
+gkjitterAmp init      0.01                   ; Jitter: Amplitude, 0 to 0.2
+gkjitterCpsmin init      4                   ; Jitter: CPS minimum, 0 to 20
+gkjitterCpsmax init      8                   ; Jitter: CPS maximum, 0 to 20
 ; SET_INITIAL_VALUES VALUE | HANDLE
 
 ; FLGROUP LABEL     | TAB_WIDTH | TAB_HEIGHT | TAB_X | TAB_Y
 ; VALUE_DISPLAY_BOXES   WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                    MIN | MAX | EXP | TYPE |     DISP       | WIDTH | HEIGHT |  X | Y
-gkjitter2Totamp init      0.04               ; Total Amplitude, 0 to 0.5
-gkjitter2Amp1 init      0.2                  ; Amplitude 1, 0 to 1
-gkjitter2Cps1 init      8                    ; CPS 1, 0.01 to 100
-gkjitter2Amp2 init      0.25                 ; Amplitude 2, 0 to 1
-gkjitter2Cps2 init      0.24                 ; CPS 2, 0.01 to 100
-gkjitter2Amp3 init      1                    ; Amplitude 3, 0 to 1
-gkjitter2Cps3 init      0.1                  ; CPS 3, 0.01 to 100
+gkjitter2Totamp init      0.04               ; Jitter 2: Total amplitude, 0 to 0.5
+gkjitter2Amp1 init      0.2                  ; Jitter 2: Amplitude 1, 0 to 1
+gkjitter2Cps1 init      8                    ; Jitter 2: CPS 1, 0.01 to 100
+gkjitter2Amp2 init      0.25                 ; Jitter 2: Amplitude 2, 0 to 1
+gkjitter2Cps2 init      0.24                 ; Jitter 2: CPS 2, 0.01 to 100
+gkjitter2Amp3 init      1                    ; Jitter 2: Amplitude 3, 0 to 1
+gkjitter2Cps3 init      0.1                  ; Jitter 2: CPS 3, 0.01 to 100
 ; SET_INITIAL_VALUES VALUE | HANDLE
 
 ; FLGROUP LABEL     | TAB_WIDTH | TAB_HEIGHT | TAB_X | TAB_Y
 ; VALUE_DISPLAY_BOXES    WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                   MIN | MAX | EXP | TYPE |     DISP        | WIDTH | HEIGHT |  X | Y
-gkjsplineAmp init      0.01                  ; Amplitude, 0 to 0.5
-gkjsplineCpsMin init      4                  ; CPS Minimum, 0.01 to 100
-gkjsplineCpsMax init      8                  ; CPS Maximum, 0.01 to 100
+gkjsplineAmp init      0.01                  ; Jitter spline: Amplitude, 0 to 0.5
+gkjsplineCpsMin init      4                  ; Jitter spline: CPS minimum, 0.01 to 100
+gkjsplineCpsMax init      8                  ; Jitter spline: CPS maximum, 0.01 to 100
 ; SET_INITIAL_VALUES VALUE | HANDLE
 
 ; FLGROUP LABEL     | TAB_WIDTH | TAB_HEIGHT | TAB_X | TAB_Y
 ; VALUE_DISPLAY_BOXES    WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                     MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT |  X | Y
-gkgaussAmp init      0.015                   ; Amplitude, 0 to 0.5
+gkgaussAmp init      0.015                   ; Gauss amplitude, 0 to 0.5
 gkgaussCPS init      10                      ; CPS, 0.01 to kr/2
 ; SET_INITIAL_VALUES VALUE | HANDLE
 
@@ -97,8 +97,8 @@ gkgaussCPS init      10                      ; CPS, 0.01 to kr/2
 ; VALUE_DISPLAY_BOXES    WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                     MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT |  X | Y
-gkgaussiRange init      1                    ; Range, 0 to 1
-gkgaussiAmp init      0.03                   ; Amplitude, 0 to 1
+gkgaussiRange init      1                    ; Gaussian random: Range, 0 to 1
+gkgaussiAmp init      0.03                   ; Gaussian random: Amplitude, 0 to 1
 gkgaussiCPS init      20                     ; CPS, 0.01 to kr/2
 ; SET_INITIAL_VALUES VALUE | HANDLE
 

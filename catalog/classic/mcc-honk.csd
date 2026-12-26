@@ -36,44 +36,44 @@ krms      rms       asig
           instr     1                          ; WGBOWEDBAR INSTRUMENT
 kporttime linseg    0, 0.001, 0.05             ; portamento time used to smooth value changes from widgets
 
-gkamp     =         0.85                       ; amp, 0 to 1
-gkvel     init      0.66                       ; vel, 0 to 1
+gkamp     =         0.85                       ; Input: Amplitude, 0 to 1
+gkvel     init      0.66                       ; Input: Velocity, 0 to 1
 
 ; BOW POSITION
-gkpos     init      0.7                        ; pos, 0 to 1
+gkpos     init      0.7                        ; Bowing position: Manual, 0 to 1
 kpos      portk     gkpos, kporttime
-gkPosModDep init      0.25                     ; PosModDep, 0 to 0.5
-gkPosModRte init      3                        ; PosModRte, 0.01 to 50
+gkPosModDep init      0.25                     ; Bowing position: Depth, 0 to 0.5
+gkPosModRte init      3                        ; Bowing position: Rate, 0.01 to 50
           if gkPosModDep>0 then                ; if modulation depth greater than zero...
 kPosMod   rspline   -gkPosModDep, gkPosModDep, gkPosModRte*0.5, gkPosModRte
 kpos      limit     kpos + kPosMod, 0, 1
           endif
 
 ; BOW PRESSURE
-gkbowpres init      0.45                       ; bowpres, 0 to 1
+gkbowpres init      0.45                       ; Bowing pressure: Manual, 0 to 1
 kbowpres  portk     gkbowpres, kporttime
-gkBowPresDep init      0.25                    ; BowPresDep, 0 to 0.5
-gkBowPresRte init      3.5                     ; BowPresRte, 0.01 to 50
+gkBowPresDep init      0.25                    ; Bowing pressure: Depth, 0 to 0.5
+gkBowPresRte init      3.5                     ; Bowing pressure: Rate, 0.01 to 50
           if gkBowPresDep>0 then               ; if modulation depth greater than zero...
 kBowPresMod rspline   -gkBowPresDep, gkBowPresDep, gkBowPresRte*0.5, gkBowPresRte
 kbowpres  limit     kbowpres + kBowPresMod, 0, 1
           endif
-iBowPresVel =         0                        ; BowPresVel, 0 to 1
+iBowPresVel =         0                        ; Bowing pressure: Velocity, 0 to 1
 iVelPres  =         iBowPresVel*p5/127         ; velocity to bow pressure
 kbowpres  limit     kbowpres + iVelPres, 0, 1  ; limit to prevent out of range values that could result from the combination of manual, random and velocity control of bow pressure
 kBowPresScale tablei    kbowpres, giPresScale, 1 ; read pressure amplitude scale value from table (n.b. higher bow pressure values demand amplitude scaling)
 kBowPresScale portk     kBowPresScale, kporttime ; smooth changes in bow pressure amplitude scaling
 kbowpres  scale     kbowpres, 0.2, 20.00       ; remap bow pressure value from 0 - 1 to 0.2 - 20
 
-gkAEnv    init      0                          ; AEnv, 0 to 1
-gkAAttTim init      0.1                        ; AAttTim, 0 to 2
-gkADecTim init      0.1                        ; ADecTim, 0.001 to 5
-gkASusLev init      1                          ; ASusLev, 0 to 1
-gkARelTim init      0.1                        ; ARelTim, 0 to 2
+gkAEnv    init      0                          ; Input: Envelope, 0 to 1
+gkAAttTim init      0.1                        ; Input: Attack time, 0 to 2
+gkADecTim init      0.1                        ; Input: Decay time, 0.001 to 5
+gkASusLev init      1                          ; Input: Sustain level, 0 to 1
+gkARelTim init      0.1                        ; Input: Release time, 0 to 2
 
-gkRvbSend init      0.2                        ; RvbSend, 0 to 1
-gkRvbSize init      0.6                        ; RvbSize, 0.5 to 0.99
-gkwidth   init      0.3                        ; width, 0 to 1
+gkRvbSend init      0.2                        ; Output: Reverb send, 0 to 1
+gkRvbSize init      0.6                        ; Output: Reverb size, 0.5 to 0.99
+gkwidth   init      0.3                        ; Output: Width, 0 to 1
 
 gkamp     portk     gkamp, kporttime
 
@@ -93,8 +93,8 @@ iamp      =         i(gkvel)*(-4)*p5/127
 gkamp     scale     gkamp, 0, 4
 kamp      limit     iamp + gkamp, 0, 10
 
-gkgain    init      0.95                       ; gain, 0 to 1
-gkconst   init      0.97                       ; const, 0 to 1
+gkgain    init      0.95                       ; Feedback: Feedback, 0 to 1
+gkconst   init      0.97                       ; Feedback: Discord, 0 to 1
 kSwitch   changed   gkconst
           if kSwitch=1 then                    ; IF I-RATE VARIABLE CHANGE TRIGGER IS '1'...
           reinit    UPDATE                     ; BEGIN A REINITIALISATION PASS FROM LABEL 'UPDATE'
@@ -104,7 +104,7 @@ abowedbar wgbowedbar kamp, icps, kpos, kbowpres, gkgain, i(gkconst), 0, 0, 20
           rireturn                             ; RETURN FROM REINITIALISATION PASS TO PERFORMANCE TIME PASSES
 
 ; OUTPUT LEVEL CONTROL
-gkOutGain init      0.5                        ; OutGain, 0 to 10
+gkOutGain init      0.5                        ; Output: Level, 0 to 10
 aenv      linsegr   1, i(gkARelTim), 0         ; ANTI-CLICK ENVELOPE
 abowedbar =         abowedbar * gkOutGain * aenv * kBowPresScale
 

@@ -17,7 +17,7 @@ nchnls    =         2
 ; Written by Rory Walsh, 2016.
 
           instr     1
-kGain     init      .5  ; gain, 0 to 1
+kGain     init      .5  ; Gain, 0 to 1
 
 aNoise    pinker
 

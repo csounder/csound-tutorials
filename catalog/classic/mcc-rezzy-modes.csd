@@ -23,9 +23,9 @@ gkOnOff   init      1                           ; On/Off
 gkmode    init      0                           ; Type, 0 to 1
 gkskip    init      0                           ; Initialisation 0-On 1-Off, 0 to 1
 ; SLIDERS                   MIN | MAX | EXP | TYPE | DISP | WIDTH | HEIGHT | X | Y
-gkfco     init      1200                        ; Filter Cutoff, 20 to 20000
+gkfco     init      1200                        ; Filter cutoff, 20 to 20000
 gkres     init      20                          ; Resonance, 1 to 100
-gkamp     init      1                           ; Amplitude Rescaling, 0 to 1
+gkamp     init      1                           ; Amplitude rescaling, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 

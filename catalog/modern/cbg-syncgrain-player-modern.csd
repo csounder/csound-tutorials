@@ -27,19 +27,19 @@ gwfn6@global:i = ftgen(0, 0, 131072, 5, 0.001, 128000, 1, 3072, 0.001) // revers
 
 instr 1
   gloop@global:k = chnget:k("loop")
-  gPlayStop@global:k init 0              // PlayStop
-  gtranspose@global:k init 0             // transpose, -24 to 24
-  gTransposeOS@global:k init 0           // TransposeOS, 0 to 12
-  gdensity@global:k init 40              // density, 0.5 to 400
-  gDensOS@global:k init 0                // DensOS, 0 to 5
-  ggrsize@global:k init 0.1              // grsize, 0.001 to 1
-  gSizeOS@global:k init 0                // SizeOS, 0 to 5
-  gshape@global:k init 1                 // shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
-  gspeed@global:k init 1                 // speed, -2 to 2
-  glevel@global:k init 1                 // level, 0 to 3
-  gfreeze@global:k = 0                   // freeze
+  gPlayStop@global:k init 0              // Play/stop
+  gtranspose@global:k init 0             // Transpose, -24 to 24
+  gTransposeOS@global:k init 0           // Transposition offset, 0 to 12
+  gdensity@global:k init 40              // Density, 0.5 to 400
+  gDensOS@global:k init 0                // Density offset, 0 to 5
+  ggrsize@global:k init 0.1              // Size, 0.001 to 1
+  gSizeOS@global:k init 0                // Size offset, 0 to 5
+  gshape@global:k init 1                 // Shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
+  gspeed@global:k init 1                 // Speed, -2 to 2
+  glevel@global:k init 1                 // Level, 0 to 3
+  gfreeze@global:k = 0                   // Freeze
   gfreeze = 1 - gfreeze
-  gPchBndRng@global:k init 2             // PchBnd, 0 to 24
+  gPchBndRng@global:k init 2             // Pitch bend, 0 to 24
 
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath)     // if a new file is loaded generate a trigger
@@ -66,8 +66,8 @@ instr 2                                  // triggered by 'play/stop' button
   turnoff
   endif
   if gReady=1 then                       // i.e. if a file has been loaded
-  AttTim:i = 0                           // AttTim, 0 to 5
-  RelTim:i = 0.05                        // RelTim, 0.01 to 5
+  AttTim:i = 0                           // Attack time, 0 to 5
+  RelTim:i = 0.05                        // Release time, 0.01 to 5
   if AttTim > 0 then                     // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else
@@ -115,16 +115,16 @@ endin
 instr 3
   cps:i = cpsmidinn(p4)                  // read in midi note data as cycles per second
   amp:i = 1 * p5 / 127                   // read in midi velocity (as a value within the range 0 - 1)
-  PchBnd:k = 0                           // read in pitch bend
+  PchBnd:k = 0                           // Read in pitch bend
   PchBnd *= gPchBndRng
-  AttTim:i = 0                           // AttTim, 0 to 5
-  RelTim:i = 0.05                        // RelTim, 0.01 to 5
+  AttTim:i = 0                           // Attack time, 0 to 5
+  RelTim:i = 0.05                        // Release time, 0.01 to 5
   MidiRef:i = 60                         // MidiRef, 0 to 127
   FrqRatio:i = cps / cpsmidinn(MidiRef)  // derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
 
   if gReady=1 then                       // i.e. if a file has been loaded
-  AttTim = 0                             // AttTim, 0 to 5
-  RelTim = 0.05                          // RelTim, 0.01 to 5
+  AttTim = 0                             // Attack time, 0 to 5
+  RelTim = 0.05                          // Release time, 0.01 to 5
   if AttTim > 0 then                     // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else

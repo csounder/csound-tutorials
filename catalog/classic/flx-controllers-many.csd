@@ -25,7 +25,7 @@ iMin      =         0                   ; equilibrium position
 kPchBnd   =         0                   ; pitch bend in semitones (range -2 to 2)
 kPchBnd   portk     kPchBnd, kPortTime  ; create a filtered version of kPchBnd
 aEnv      linsegr   0, 0.005, 1, 0.1, 0 ; amplitude envelope with release stage
-kMul      init      0                   ; read in aftertouch
+kMul      init      0                   ; Read in aftertouch
 kMul      portk     kMul, kPortTime     ; create a filtered version of kMul
 ; create an audio signal using the 'gbuzz' additive synthesis opcode
 aSig      gbuzz     iAmp*aVol*aEnv, cpsmidinn(iNum+kPchBnd), 70, 0, kMul, giCos

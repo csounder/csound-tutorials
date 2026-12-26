@@ -14,17 +14,17 @@ nchnls    =         2
 ; Author: Iain McCurdy (2012)
 
           instr     1
-kfback    init      0.8                ; fback, 0 to 1
-kdamp     init      20000              ; damp, 20 to 20000
-kmix      init      0.5                ; mix, 0 to 1
-klevel    init      1                  ; level, 0 to 1
+kfback    init      0.8                ; Feedback, 0 to 1
+kdamp     init      20000              ; Damping, 20 to 20000
+kmix      init      0.5                ; Mix, 0 to 1
+klevel    init      1                  ; Level, 0 to 1
 kbpm      chnget    "HOST_BPM"         ;
-kRhyMlt   init      4                  ; RhyMlt, 1 to 16
-kClockSource init      0               ; ClockSource
-kDelType  init      1                  ; DelType
-kwidth    init      1                  ; width, 0 to 1
+kRhyMlt   init      4                  ; Rhy mult, 1 to 16
+kClockSource init      0               ; Internal
+kDelType  init      1                  ; Simple
+kwidth    init      1                  ; Width, 0 to 1
           if kClockSource==0 then      ; if internal clock source has been chosen...
-ktempo    =         90                 ; tempo, 40 to 500
+ktempo    =         90                 ; Tempo, 40 to 500
           else
 ktempo    chnget    "bpm"              ; tempo taken from host BPM
 ktempo    limit     ktempo, 40, 500    ; limit range of possible tempo values. i.e. a tempo of zero would result in a delay time of infinity.

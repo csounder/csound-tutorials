@@ -31,7 +31,7 @@ ifun1     =         1                ; file audio in tabella
 ifun2     =         3                ; inviluppo grano
 iolaps    =         100              ; numero di sovrapposizioni
 
-kprate    =         1                ; timescale
+kprate    =         1                ; Timescale
 
 al        syncgrain iamp, kfreq1, kpitch, kgrsize1, kprate, ifun1, ifun2, iolaps
 ar        syncgrain iamp, kfreq2, kpitch, kgrsize2, kprate, ifun1, ifun2, iolaps

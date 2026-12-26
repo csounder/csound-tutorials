@@ -21,30 +21,30 @@ asig      butlp     asig, kcf
 
           instr     1
 ; read in widgets
-gkval1    init      0                         ; val1, 0 to 1
-gkval2    init      1                         ; val2, 0 to 1
-gkval3    init      0.2                       ; val3, 0 to 1
-gkval4    init      0                         ; val4, 0 to 1
+gkval1    init      0                         ; Set 1: Value, 0 to 1
+gkval2    init      1                         ; Set 2: Value, 0 to 1
+gkval3    init      0.2                       ; Set 3: Value, 0 to 1
+gkval4    init      0                         ; Value 4, 0 to 1
 
-gkdur1    init      80                        ; dur1, 1 to 4096
-gkdur2    init      1000                      ; dur2, 1 to 4096
-gkdur3    init      3016                      ; dur3, 1 to 4096
+gkdur1    init      80                        ; Set 1: Duration, 1 to 4096
+gkdur2    init      1000                      ; Set 2: Duration, 1 to 4096
+gkdur3    init      3016                      ; Set 3: Duration, 1 to 4096
 
-gkshp1    init      3                         ; shp1, -20 to 20
-gkshp2    init      -3                        ; shp2, -20 to 20
-gkshp3    init      1.5                       ; shp3, -20 to 20
+gkshp1    init      3                         ; Set 1: Shape, -20 to 20
+gkshp2    init      -3                        ; Set 2: Shape, -20 to 20
+gkshp3    init      1.5                       ; Set 3: Shape, -20 to 20
 
 ; if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
 ktrig     changed   gkval1, gkval2, gkval3, gkval4, gkdur1, gkdur2, gkdur3, gkshp1, gkshp2, gkshp3
           schedkwhen ktrig, 0, 0, 2, 0, 0.01  ; call instrument 2 to update tables and some widgets
 
-kspeed    init      0.5                       ; speed, 0.25 to 8
+kspeed    init      0.5                       ; Speed, 0.25 to 8
 aphs      phasor    kspeed
 aamp      tablei    aphs, 1, 1
 kphs      downsamp  aphs
 ; chnset kphs,"table"
-kamp      init      0.5                       ; lev, 0 to 1
-kfreq     init      300                       ; freq, 50 to 5000
+kamp      init      0.5                       ; Level, 0 to 1
+kfreq     init      300                       ; Frequency, 50 to 5000
 asig      vco2      kamp, kfreq
 acf       =         cpsoct((aamp*5)+7)
 asig      butlpsr   asig, acf

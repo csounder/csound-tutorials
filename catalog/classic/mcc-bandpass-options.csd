@@ -25,9 +25,9 @@ gkbalance init      1                       ; Balance On/Off
 gkspeed   init      1
 gkhp      init      4                       ; Balance Half Point (Hz), 1 to 20
 gkInGain  init      0.5                     ; Live Input Gain, 0 to 1
-gkAtt     init      0.05                    ; Attack Time, 0.05 to 10
+gkAtt     init      0.05                    ; Attack time, 0.05 to 10
 gkRel     init      0.05                    ; Release, 0.05 to 10
-gkgain    init      0.5                     ; Output Amplitude Scaling, 0 to 2
+gkgain    init      0.5                     ; Output amplitude scaling, 0 to 2
 ; NUMBER DISPLAY BOXES       WIDTH | HEIGHT | X | Y
 
 ; XY PANELS           MINX | MAXX | MINY | MAXY | EXPX | EXPY | DISPX | DISPY | WIDTH | HEIGHT | X | Y
@@ -50,7 +50,7 @@ gkinput   init      0
 ; RECORD OUTPUT PANEL
 
 ; BUTTONS                         LABEL       | ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkfileopen init      0                      ; File Open
+gkfileopen init      0                      ; File open
 gkrecord  init      0                       ; Record
 
 garecL    init      0                       ; INITIALIZE RECORD SIGNAL AUDIO VARIABLE LEFT CHANNEL (TO ZERO / SILENCE)

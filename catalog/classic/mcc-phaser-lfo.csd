@@ -61,17 +61,17 @@ aoutR     phaser1   ainR, cpsoct((klfo+(kdepth*0.5)+kfreq)), kstages, kfback ; P
 
           instr     1
 kporttime linseg    0, 0.001, 0.05
-krate     init      0.5                                         ; rate, 0 to 14
-kdepth    init      0.5                                         ; depth, 0 to 1
-kfreq     init      0.4                                         ; freq, 0 to 1
-kfback    init      0.4                                         ; fback, 0 to 1
-kstages   init      8                                           ; stages, 1 to 64
-klevel    init      1                                           ; level, 0 to 1
-kmix      init      0.5                                         ; mix, 0 to 1
-kshape    init      1                                           ; shape, 1 to 7: Triangle | Sine | Square | Saw | Saw | Rand.Int | Rand.S&H
+krate     init      0.5                                         ; Rate, 0 to 14
+kdepth    init      0.5                                         ; Depth, 0 to 1
+kfreq     init      0.4                                         ; Frequency, 0 to 1
+kfback    init      0.4                                         ; Feedback, 0 to 1
+kstages   init      8                                           ; Stages, 1 to 64
+klevel    init      1                                           ; Level, 0 to 1
+kmix      init      0.5                                         ; Mix, 0 to 1
+kshape    init      1                                           ; Shape, 1 to 7: Triangle | Sine | Square | Saw | Saw | Rand.Int | Rand.S&H
 
 ; INPUT
-kinput    init      1                                           ; input, 1 to 3: Live | Tone | Noise
+kinput    init      1                                           ; Input, 1 to 3: Live | Tone | Noise
           if kinput=1 then
 a1        diskin2   "fox.wav", 1, 0, 1                          ; the live input
 a2        =         a1

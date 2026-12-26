@@ -390,58 +390,58 @@ giTa20    ftgen     0, 0, -40, -2, 115, 1, 0.5, 1, 115, 1.5, 0.5, 1, 115, 2, 0.5
           endin
 
           instr     1                    ; read widgets
-gktempo   init      115                  ; tempo, 40 to 480
+gktempo   init      115                  ; Tempo, 40 to 480
 
 ; volume controls
-gkbassdrum init      0.6                 ; bassdrum, 0 to 1
-gksnare1  init      0.6                  ; snare1, 0 to 1
-gksnare2  init      0.6                  ; snare2, 0 to 1
-gkrimshot init      0.6                  ; rimshot, 0 to 1
-gkcymbal1 init      0.6                  ; cymbal1, 0 to 1
-gkcymbal2 init      0.6                  ; cymbal2, 0 to 1
-gkbongo1  init      0.6                  ; bongo1, 0 to 1
-gkbongo2  init      0.6                  ; bongo2, 0 to 1
-gkbongo3  init      0.6                  ; bongo3, 0 to 1
-gkclaves  init      0.6                  ; claves, 0 to 1
-gkcowbell init      0.6                  ; cowbell, 0 to 1
-gkguiro   init      0.6                  ; guiro, 0 to 1
-gkmaracas init      0.6                  ; maracas, 0 to 1
-gkquijada init      0.6                  ; quijada, 0 to 1
-gktambourine init      0.6               ; tambourine, 0 to 1
+gkbassdrum init      0.6                 ; Bass drum, 0 to 1
+gksnare1  init      0.6                  ; Snare 1, 0 to 1
+gksnare2  init      0.6                  ; Snare 2, 0 to 1
+gkrimshot init      0.6                  ; Rimshot, 0 to 1
+gkcymbal1 init      0.6                  ; Cymbal 1, 0 to 1
+gkcymbal2 init      0.6                  ; Cymbal 2, 0 to 1
+gkbongo1  init      0.6                  ; Bongo 1, 0 to 1
+gkbongo2  init      0.6                  ; Bongo 2, 0 to 1
+gkbongo3  init      0.6                  ; Bongo 3, 0 to 1
+gkclaves  init      0.6                  ; Claves, 0 to 1
+gkcowbell init      0.6                  ; Cowbell, 0 to 1
+gkguiro   init      0.6                  ; Guiro, 0 to 1
+gkmaracas init      0.6                  ; Maracas, 0 to 1
+gkquijada init      0.6                  ; Quijada, 0 to 1
+gktambourine init      0.6               ; Tambourine, 0 to 1
 
 ; mute switches
-gkmute1   init      0                    ; mute1
-gkmute2   init      0                    ; mute2
-gkmute3   init      0                    ; mute3
-gkmute4   init      0                    ; mute4
-gkmute5   init      0                    ; mute5
-gkmute6   init      0                    ; mute6
-gkmute7   init      0                    ; mute7
-gkmute8   init      0                    ; mute8
-gkmute9   init      0                    ; mute9
-gkmute10  init      0                    ; mute10
-gkmute11  init      0                    ; mute11
-gkmute12  init      0                    ; mute12
-gkmute13  init      0                    ; mute13
-gkmute14  init      0                    ; mute14
-gkmute15  init      0                    ; mute15
+gkmute1   init      0                    ; Mutes: 1
+gkmute2   init      0                    ; Mutes: 2
+gkmute3   init      0                    ; Mutes: 3
+gkmute4   init      0                    ; Mutes: 4
+gkmute5   init      0                    ; Mutes: 5
+gkmute6   init      0                    ; Mutes: 6
+gkmute7   init      0                    ; Mutes: 7
+gkmute8   init      0                    ; Mutes: 8
+gkmute9   init      0                    ; Mutes: 9
+gkmute10  init      0                    ; Mutes: 10
+gkmute11  init      0                    ; Mutes: 11
+gkmute12  init      0                    ; Mutes: 12
+gkmute13  init      0                    ; Mutes: 13
+gkmute14  init      0                    ; Mutes: 14
+gkmute15  init      0                    ; Mutes: 15
 
 ; solo switches
-gksolo1   init      0                    ; solo1
-gksolo2   init      0                    ; solo2
-gksolo3   init      0                    ; solo3
-gksolo4   init      0                    ; solo4
-gksolo5   init      0                    ; solo5
-gksolo6   init      0                    ; solo6
-gksolo7   init      0                    ; solo7
-gksolo8   init      0                    ; solo8
-gksolo9   init      0                    ; solo9
-gksolo10  init      0                    ; solo10
-gksolo11  init      0                    ; solo11
-gksolo12  init      0                    ; solo12
-gksolo13  init      0                    ; solo13
-gksolo14  init      0                    ; solo14
-gksolo15  init      0                    ; solo15
+gksolo1   init      0                    ; Solos: 1
+gksolo2   init      0                    ; Solos: 2
+gksolo3   init      0                    ; Solos: 3
+gksolo4   init      0                    ; Solos: 4
+gksolo5   init      0                    ; Solos: 5
+gksolo6   init      0                    ; Solos: 6
+gksolo7   init      0                    ; Solos: 7
+gksolo8   init      0                    ; Solos: 8
+gksolo9   init      0                    ; Solos: 9
+gksolo10  init      0                    ; Solos: 10
+gksolo11  init      0                    ; Solos: 11
+gksolo12  init      0                    ; Solos: 12
+gksolo13  init      0                    ; Solos: 13
+gksolo14  init      0                    ; Solos: 14
+gksolo15  init      0                    ; Solos: 15
 
 ; add up all solo switch values (if greater than '1' then a solo button must be active)
 kSoloSum  =         gksolo1+gksolo2+gksolo3+gksolo4+gksolo5+gksolo6+gksolo7+gksolo8+gksolo9+gksolo10+gksolo11+gksolo12+gksolo13+gksolo14+gksolo15
@@ -556,27 +556,27 @@ gkstatus15 =         (1-gkmute15)
           endif
 
 ; rhythm buttons
-gkbut1    init      0                    ; but1
-gkbut2    init      1                    ; but2
-gkbut3    init      0                    ; but3
-gkbut4    init      0                    ; but4
-gkbut5    init      0                    ; but5
-gkbut6    init      0                    ; but6
-gkbut7    init      0                    ; but7
-gkbut8    init      0                    ; but8
-gkbut9    init      0                    ; but9
-gkbut10   init      0                    ; but10
+gkbut1    init      0                    ; Buttons: 1
+gkbut2    init      1                    ; Buttons: 2
+gkbut3    init      0                    ; Buttons: 3
+gkbut4    init      0                    ; Buttons: 4
+gkbut5    init      0                    ; Buttons: 5
+gkbut6    init      0                    ; Buttons: 6
+gkbut7    init      0                    ; Buttons: 7
+gkbut8    init      0                    ; Buttons: 8
+gkbut9    init      0                    ; Buttons: 9
+gkbut10   init      0                    ; Buttons: 10
 
 ; derive a value for upper/lower row by using the two switches (r1 and r2) as radio buttons
-gkUpperLower init      1                 ; upper row 1 or lower row 2, 1 to 2
+gkUpperLower init      1                 ; Upper row 1 or lower row 2, 1 to 2
 
 ; miscellaneos controls
-gkvolume  init      .4                   ; volume, 0 to 1
-gkdist    init      0                    ; dist, 0 to 1
-gkcomp    init      0                    ; comp
-gkfold    =         0                    ; fold, 0 to 1
-gkOnOff   init      1                    ; OnOff
-gkcutup   init      0                    ; cutup
+gkvolume  init      .4                   ; Volume, 0 to 1
+gkdist    init      0                    ; Distortion, 0 to 1
+gkcomp    init      0                    ; Compressor
+gkfold    =         0                    ; Fold, 0 to 1
+gkOnOff   init      1                    ; On
+gkcutup   init      0                    ; Cut up
 
 ktrig1    trigger   gkOnOff, 0.5, 0      ; if on/off switch is turned 'on' generate a '1'
 ktrig2    trigger   gkcutup, 0.5, 0      ; if 'Mash' button is turned 'on' generate a '1'

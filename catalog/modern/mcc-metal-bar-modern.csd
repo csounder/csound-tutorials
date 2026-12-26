@@ -24,20 +24,20 @@ nchnls = 2
 // buttons      on | off | type | width | height | x | y | opcode | ins | starttim | dur
 gOnOff@global:k init 1      // Note On/Off
 gHoldT30@global:k init 0    // Hold
-gHoldHF@global:k init 0     // Hold
+gHoldHF@global:k init 0     // Hold 2
 gx100@global:k init 1       // *100
 
 // value display boxes label  | width | height | x |  y
 
 // sliders                     min |   max   | exp | type |   disp    | width | height | x  | y
-gkK@global:k init 130       // Stiffness (i-rate), 0.1 to 8000
-gT30@global:k init 20       // 30 dB Decay time (i-rate), .1 to 30
-gkb@global:k init 0.0775    // High Frequency Loss (i-rate), .00001 to 10
-gpos@global:k init 0.837    // Strike Position Along Bar (i-rate), .004 to .996
-gvel@global:k init 16000    // Normalised Strike Velocity (i-rate), 0 to 30000
-gscan@global:k init 0.775   // Scanning Frequency (k-rate), 0 to 1
-gwid@global:k init 0.0156   // Width of Strike (i-rate), 0.01 to 2
-gOutGain@global:k init 0.6  // Output Gain, 0 to 5
+gkK@global:k init 130       // Stiffness, 0.1 to 8000
+gT30@global:k init 20       // 30 decay time, .1 to 30
+gkb@global:k init 0.0775    // High frequency loss, .00001 to 10
+gpos@global:k init 0.837    // Strike position along bar, .004 to .996
+gvel@global:k init 16000    // Normalized strike velocity, 0 to 30000
+gscan@global:k init 0.775   // Scanning frequency, 0 to 1
+gwid@global:k init 0.0156   // Width of strike, 0.01 to 2
+gOutGain@global:k init 0.6  // Output gain, 0 to 5
 // ;;;;;;;;;;;;;;;;;;boundary conditions
 // GENERAL_TEXT_SETTINGS   isize, ifont, ialign, ired, igreen, iblue
 

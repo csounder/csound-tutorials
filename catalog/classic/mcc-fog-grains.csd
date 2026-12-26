@@ -18,12 +18,12 @@ nchnls    =         2
 ; TEXT BOXES                   TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gktransmode init      0                             ; Transposition Mode, 0 to 1
+gktransmode init      0                             ; Transposition mode, 0 to 1
 ; SWITCHES                             ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR
 gkOnOff   init      1                               ; On/Off(MIDI)
 gkMIDIToTrans init      0                           ; MIDI to Transposition
 gkMIDIToDens init      0                            ; MIDI to Density
-gkTransToUnison init      0                         ; To Unison
+gkTransToUnison init      0                         ; To unison
 
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 ; BUTTON BANKS         TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE
@@ -34,19 +34,19 @@ gkinput   init      0
 ; NUMBER DISPLAY BOXES  WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X   | Y
-gkoct     init      0                               ; Octaviation Index, 0 to 4
-gktrans   init      1                               ; Transposition Factor, -2 to 2
-gkTransRnd init      0                              ; Trans. Random, 0 to 1
-gkdur     init      .1                              ; Grain Duration, .01 to 2
-gkris     init      .01                             ; Grain Rise Time, .001 to .2
-gkdec     init      .01                             ; Grain Decay Time, .001 to .2
+gkoct     init      0                               ; Octaviation index, 0 to 4
+gktrans   init      1                               ; Transposition factor, -2 to 2
+gkTransRnd init      0                              ; Transposition random, 0 to 1
+gkdur     init      .1                              ; Grain duration, .01 to 2
+gkris     init      .01                             ; Grain rise time, .001 to .2
+gkdec     init      .01                             ; Grain decay time, .001 to .2
 gkband    init      10                              ; Bandwidth (Grain Exponential Decay), 0 to 100
 gkamp     init      0.2                             ; Amplitude, 0 to 1
-gkporttime init      0.1                            ; Portamento Amount, 0 to 1
-gkPtrRnd  init      0                               ; Pointer Randomness, 0 to 1
-gkDensRnd init      0                               ; Density Randomness, 0 to 3
-gkBwRnd   init      0                               ; Bandwidth Randomness, 0 to 3
-gkAtt     init      0.05                            ; Attack Time, 0.05 to 10
+gkporttime init      0.1                            ; Portamento amount, 0 to 1
+gkPtrRnd  init      0                               ; Pointer randomness, 0 to 1
+gkDensRnd init      0                               ; Density randomness, 0 to 3
+gkBwRnd   init      0                               ; Bandwidth randomness, 0 to 3
+gkAtt     init      0.05                            ; Attack time, 0.05 to 10
 gkRel     init      0.05                            ; Release, 0.05 to 10
 ; NUMBER DISPLAY BOXES   WIDTH | HEIGHT | X | Y
 
@@ -62,7 +62,7 @@ gkdens    init      20
 
 ; RECORD OUTPUT PANEL
 ; BUTTONS                         LABEL       | ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkfileopen init      0                              ; File Open
+gkfileopen init      0                              ; File open
 gkrecord  init      0                               ; Record
 
 ; END OF FLTK INTERFACE CODE

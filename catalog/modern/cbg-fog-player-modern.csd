@@ -61,39 +61,39 @@ endop
 
 instr 1
   kRampUp:k = linseg:k(0, 0.001, 1)
-  gport@global:k init 0.01                 // port, 0 to 30
+  gport@global:k init 0.01                 // Voice 2: Portamento, 0 to 30
   gloop@global:k = chnget:k("loop")
-  gPlayStop@global:k init 0                // PlayStop
-  gPhsMode@global:k init 2                 // PhsMode, 1 to 2: Manual | Speed
+  gPlayStop@global:k init 0                // Voice 2: Play/stop
+  gPhsMode@global:k init 2                 // Voice 2: Ptr mode, 1 to 2: Manual | Speed
 
-  glevel@global:k = 0.7                    // level, 0 to 3
+  glevel@global:k = 0.7                    // Control level, 0 to 3
   glevel = port(glevel, 0.05)
-  gpch@global:k = 1                        // pch, -2 to 2
+  gpch@global:k = 1                        // Voice 2: Transpose, -2 to 2
   gpch = portk(gpch, kRampUp * 1)          // 0.1
-  gspd@global:k init 1                     // spd, -2 to 2
-  gfreeze@global:k init 0                  // freeze
-  grange@global:k init 1                   // range, 0.01 to 1
-  gshape@global:k init 1                   // shape, 1 to 3: phasor | tri. | sine
-  gTransMode@global:k init 1               // TransMode, 1 to 2: Grain by Grain | Continuous
+  gspd@global:k init 1                     // Voice 2: Speed, -2 to 2
+  gfreeze@global:k init 0                  // Voice 2: Freeze
+  grange@global:k init 1                   // Voice 2: Range, 0.01 to 1
+  gshape@global:k init 1                   // Voice 2: Shape, 1 to 3: phasor | tri. | sine
+  gTransMode@global:k init 1               // Voice 2: Transposition mode, 1 to 2: Grain by Grain | Continuous
 
-  gOctDiv@global:k init 0                  // OctDiv, 0 to 8
-  gband@global:k init 3                    // band, 0 to 100
-  gris@global:k init 0.01                  // ris, 0.001 to 0.2
-  gdec@global:k init 0.01                  // dec, 0.001 to 0.2
-  gdur@global:k init 0.2                   // dur, 0.01 to 2
-  gfmd@global:k init 0                     // fmd, 0 to 1
-  gpmd@global:k init 0.0055                // pmd, 0 to 1
-  gDensRnd@global:k init 0                 // DensRnd, 0 to 2
-  gAmpRnd@global:k init 0                  // AmpRnd, 0 to 1
-  gDensLFODep@global:k init 0              // DensLFODep, -2 to 2
-  gAmpLFODep@global:k init 0               // AmpLFODep, -1 to 1
-  gLFORte@global:k init 0.1                // LFORte, 0.01 to 8
-  gDualOnOff@global:k init 0               // DualOnOff
+  gOctDiv@global:k init 0                  // Voice 2: Octave division, 0 to 8
+  gband@global:k init 3                    // Grain envelope: Bandwidth, 0 to 100
+  gris@global:k init 0.01                  // Grain envelope: Rise, 0.001 to 0.2
+  gdec@global:k init 0.01                  // Grain envelope: Decay, 0.001 to 0.2
+  gdur@global:k init 0.2                   // Grain envelope: Duration, 0.01 to 2
+  gfmd@global:k init 0                     // Randomize: Transposition modulation, 0 to 1
+  gpmd@global:k init 0.0055                // Randomize: Ptr modulation, 0 to 1
+  gDensRnd@global:k init 0                 // Randomize: Density modulation, 0 to 2
+  gAmpRnd@global:k init 0                  // Randomize: Amplitude modulation, 0 to 1
+  gDensLFODep@global:k init 0              // LFO: Density, -2 to 2
+  gAmpLFODep@global:k init 0               // LFO: Amplitude, -1 to 1
+  gLFORte@global:k init 0.1                // LFO: Rate, 0.01 to 8
+  gDualOnOff@global:k init 0               // Voice 2: On
   gDensRatio@global:k = ParallelWidgets("DensRatio", "DensRatioN")
   gPtrDiff@global:k = ParallelWidgets("PtrDiff", "PtrDiffN")
   gTransDiff@global:k = ParallelWidgets("TransDiff", "TransDiffN")
   gPtrDiff = port(gPtrDiff, 0.1)
-  gDelay@global:k = 0                      // Delay, 0 to 1
+  gDelay@global:k = 0                      // Voice 2: Delay, 0 to 1
   gDelay = port(gDelay, 0.1)
 
   if changed(gPhsMode) == 1 then
@@ -133,13 +133,13 @@ RAMP_FUNC:
   gdens@global:k = limit:k(((MOUSE_Y^3) * 502) - 2, 0, 500)
   schedkwhen StartScrub, 0, 0, 2, 0, -1
   else
-  gphs = 0                                 // phs, 0 to 1
+  gphs = 0                                 // Voice 2: Manual, 0 to 1
   gphs = portk(gphs, gport * kRampUp)
-  gdens init 50                            // dens, 1 to 500
+  gdens init 50                            // Voice 2: Density, 1 to 500
   endif
 
   // Record
-  RecOut:k init 0                          // RecOut
+  RecOut:k init 0                          // Voice 2: REC
   if changed:k(RecOut) == 1 then
   if RecOut == 1 then
   event "i", 1000, 0, -1
@@ -171,8 +171,8 @@ instr 2                                    // triggered by 'play/stop' button
   if gReady=1 then                         // i.e. if a file has been loaded
 
   // enelope
-  AttTim:i = 0                             // AttTim, 0 to 5
-  RelTim:i = 0.05                          // RelTim, 0.01 to 5
+  AttTim:i = 0                             // Envelope: Attack, 0 to 5
+  RelTim:i = 0.05                          // Envelope: Release, 0.01 to 5
   if AttTim > 0 then                       // is amplitude enelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude enelope with an attack, a sustain and a release segment (senses realtime release)
   else
@@ -267,14 +267,14 @@ instr 3
   cps:i = cpsmidinn(p4)                    // read in midi note data as cycles per second
   amp:i = 1 * p5 / 127                     // read in midi elocity (as a value within the range 0 - 1)
   Bend:k init 0
-  AttTim:i = 0                             // AttTim, 0 to 5
-  RelTim:i = 0.05                          // RelTim, 0.01 to 5
+  AttTim:i = 0                             // Envelope: Attack, 0 to 5
+  RelTim:i = 0.05                          // Envelope: Release, 0.01 to 5
   MidiRef:i = 60                           // MidiRef, 0 to 127
   FrqRatio:i = cps / cpsmidinn(MidiRef)    // derive playback speed from note played in relation to a reference note (MIDI note 60 / middle C)
 
   if gReady=1 then                         // i.e. if a file has been loaded
-  AttTim = 0                               // AttTim, 0 to 5
-  RelTim = 0.05                            // RelTim, 0.01 to 5
+  AttTim = 0                               // Envelope: Attack, 0 to 5
+  RelTim = 0.05                            // Envelope: Release, 0.01 to 5
   if AttTim > 0 then                       // is amplitude enelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude enelope with an attack, a sustain and a release segment (senses realtime release)
   else

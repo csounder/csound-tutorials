@@ -42,8 +42,8 @@ kvel      init      0
 kvel      =         gkVel * 0.76 + 0.2
           endif
 
-katt      init      1        ; att, 1 to 80
-krel      init      47.06    ; rel, 1 to 50
+katt      init      1        ; Attack, 1 to 80
+krel      init      47.06    ; Release, 1 to 50
 ; amplitude control
 kampraw   init      0
           if kon != 0 then
@@ -55,7 +55,7 @@ kenvramp  =         krel     ; 1 = slow release
           endif
 kamp      tonek     kampraw, kenvramp
 
-kpitchglide init      16.68  ; pitchglide, 1 to 50
+kpitchglide init      16.68  ; Glide, 1 to 50
 ipitchglide =         4      ; higher numbers cause faster glide
 kpitch    tonek     gkPitch, kpitchglide
 

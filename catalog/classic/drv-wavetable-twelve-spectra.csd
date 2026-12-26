@@ -40,20 +40,20 @@ gif18     ftgen     18, 0, 16384, 7, 1, 4096, 1, 0, -1, 12288, -1 ; pulse1/4
 
 ; ;;;;;;;;;;;;;;;afinador
 
-kfine     init      0                                           ; fine, -1 to 1
-krange    init      0                                           ; range, -3 to 3
-kcoarse   init      0                                           ; coarse, -12 to 12
+kfine     init      0                                           ; Tuner: Fine, -1 to 1
+krange    init      0                                           ; Tuner: Range, -3 to 3
+kcoarse   init      0                                           ; Tuner: Coarse, -12 to 12
 kfine     pow       2, (kfine / 12)
 kcoarse   pow       2, (kcoarse / 12)
 krange    pow       2, krange
 
 ; ;;;;;;;;;;;;;;;;;pitchEG
 
-iA2       =         0.001                                       ; A2, 0.001 to 10
-iD2       =         0.001                                       ; D2, 0.001 to 10
-iS2       =         0.8                                         ; S2, 0 to 1
-iR2       =         0.001                                       ; R2, 0.001 to 10
-kBPiEG    init      0                                           ; SwEG2
+iA2       =         0.001                                       ; Pitch envelope: Attack, 0.001 to 10
+iD2       =         0.001                                       ; Pitch envelope: Decay, 0.001 to 10
+iS2       =         0.8                                         ; Pitch envelope: Sustain, 0 to 1
+iR2       =         0.001                                       ; Pitch envelope: Release, 0.001 to 10
+kBPiEG    init      0                                           ; Pitch envelope: On
 
 kPiEG     madsr     iA2, iD2, iS2, iR2
 
@@ -66,16 +66,16 @@ kPiEG     =         1
 ; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;modulo de filtros
 
 ; ;;;;;;;;;;;;;;;;;;;;FILTROS
-kcutoff   init      20000                                       ; cutoff, 20 to 20000
-kreson    init      0.004                                       ; res, 0 to 1
+kcutoff   init      20000                                       ; Filters: Cutoff, 20 to 20000
+kreson    init      0.004                                       ; Filters: Resonance, 0 to 1
 
 ; ;;;;;;;;;;;;;;;;;AEGfiltros
 
-iA3       =         0.0001                                      ; A3, 0.001 to 10
-iD3       =         0.001                                       ; D3, 0.001 to 10
-iS3       =         1                                           ; S3, 0 to 1
-iR3       =         0.001                                       ; R3, 0.001 to 10
-kBFilEG   init      0                                           ; SwEG3
+iA3       =         0.0001                                      ; Amplitude envelope filter: Attack, 0.001 to 10
+iD3       =         0.001                                       ; Amplitude envelope filter: Decay, 0.001 to 10
+iS3       =         1                                           ; Amplitude envelope filter: Sustain, 0 to 1
+iR3       =         0.001                                       ; Amplitude envelope filter: Release, 0.001 to 10
+kBFilEG   init      0                                           ; Amplitude envelope filter: On
 
 kFilEG    madsr     iA3, iD3, iS3, iR3
 
@@ -89,16 +89,16 @@ kFilEG    =         1
 
 ; ;;;;;;;;;;;;;;;;amplitud
 
-kvol      init      0.8                                         ; vol, 0 to 1
-kpan      init      0.8                                         ; pan, 0 to 1
+kvol      init      0.8                                         ; Amplitude: Volume, 0 to 1
+kpan      init      0.8                                         ; Amplitude: Pan, 0 to 1
 
 ; ;;;;;;;;;;;;;;;;;AEGampli
 
-iA1       =         0.001                                       ; A1, 0.001 to 10
-iD1       =         0.001                                       ; D1, 0.001 to 10
-iS1       =         0.8                                         ; S1, 0 to 1
-iR1       =         0.001                                       ; R1, 0.001 to 10
-kBAEG     init      0                                           ; SwEG1
+iA1       =         0.001                                       ; Amplitude envelope: Attack, 0.001 to 10
+iD1       =         0.001                                       ; Amplitude envelope: Decay, 0.001 to 10
+iS1       =         0.8                                         ; Amplitude envelope: Sustain, 0 to 1
+iR1       =         0.001                                       ; Amplitude envelope: Release, 0.001 to 10
+kBAEG     init      0                                           ; Amplitude envelope: On
 
 kAEG      madsr     iA1, iD1, iS1, iR1
 
@@ -110,10 +110,10 @@ kAEG      =         1
 
 ; ;;;;;;;;;;;;;;;;;LFOampli
 
-kLsw1     init      0                                           ; Lsw1
-iLWF1     =         1                                           ; LWF1, 1 to 6: Sine | Tri | Sqr bi | Sqr uni | saw up | saw down
-kLrate1   init      2                                           ; Lrate1, 0 to 20
-kLamount1 init      0.25                                        ; Lamount1, 0 to 1
+kLsw1     init      0                                           ; LFO to amplitude: On
+iLWF1     =         1                                           ; LFO to amplitude: Wave, 1 to 6: Sine | Tri | Sqr bi | Sqr uni | saw up | saw down
+kLrate1   init      2                                           ; LFO to amplitude: Rate, 0 to 20
+kLamount1 init      0.25                                        ; LFO to amplitude: Amount, 0 to 1
 iLWF1     =         iLWF1 - 1                                   ; cabbage envia 1 cs necesita 0
 
 kLFO1     lfo       kLamount1, kLrate1, iLWF1
@@ -123,7 +123,7 @@ kLFO1     =         4 - (4 - 1)* (1 - kLFO1) * .5
 kLFO1     =         1
           endif
 
-iWF       =         1                                           ; OWF, 1 to 17: Sino | Sawx5 | Sqrx4 | EP1_deFuria | Ep1_gen9 | Ep2_deFuria | Vib_defuria | Timpani | Tingsha_bell | chaco_rock | Bell_tone | SAW_asc | SAW_dsc | tri_1 | tri_2 | square_line | pulse1/4
+iWF       =         1                                           ; Oscillator wave, 1 to 17: Sino | Sawx5 | Sqrx4 | EP1_deFuria | Ep1_gen9 | Ep2_deFuria | Vib_defuria | Timpani | Tingsha_bell | chaco_rock | Bell_tone | SAW_asc | SAW_dsc | tri_1 | tri_2 | square_line | pulse1/4
 a1        oscili    (p5/127*0dbfs)*kAEG* kLFO1, cpsmidinn(p4) *kfine * krange * kcoarse*kPiEG, iWF
 a2        moogladder a1, kcutoff * kFilEG, kreson
           outs      (a1 * kvol * (1-kpan))*.47, (a1 * kvol *kpan)*.47

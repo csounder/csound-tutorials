@@ -25,7 +25,7 @@ kTrig     =         kChange > iThresh ? 1 : 0 ; trigger if threshold exceeded
 kTimer    =         kTrig == 1 ? 0 : kTimer  ; reset timer when a trigger generated
           else                               ; otherwise (we are within the wait time buffer)
 kTimer    +=        ksmps                    ; increment timer
-kTrig     =         0                        ; cancel trigger
+kTrig     =         0                        ; Cancel trigger
           endif
           schedkwhen kTrig, 0, 0, 2, 0, 0.1  ; trigger a note event
           endin

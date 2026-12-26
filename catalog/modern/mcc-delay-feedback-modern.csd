@@ -29,10 +29,10 @@ ginput@global:k init 0
 
 // sliders                    min |  max | exp | type |      disp    | width | height | x | y
 gdlt@global:k init 0.5                 // Delay Time (sec), .001 to 1
-gmix@global:k init 0.5                 // Dry/Wet Mix, 0 to 1
-gfeedamt@global:k init 0.7             // Feedback Ratio, -1 to 1
-gamp@global:k init 0.7                 // Output Amplitude Rescaling, 0 to 1
-gporttime@global:k init 0.3            // Portamento Time, 0 to 2
+gmix@global:k init 0.5                 // Dry/wet mix, 0 to 1
+gfeedamt@global:k init 0.7             // Feedback ratio, -1 to 1
+gamp@global:k init 0.7                 // Output amplitude rescaling, 0 to 1
+gporttime@global:k init 0.3            // Portamento time, 0 to 2
 gingain@global:k init 0                // Live Input Gain, 0 to 1
 // set_initial_values  value | handle
 

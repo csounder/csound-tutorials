@@ -21,13 +21,13 @@ gkOnOff   init      -1    ; Shake!
 
 ; SLIDERS                     MIN | MAX    | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X   | Y
 gkamp     init      0.6   ; Amplitude, 0 to 1
-gkdettack init      .01   ; idettack (i-rate), .001 to 1
-gknum     init      1.25  ; Number of Bamboo Beads (i-rate), .0001 to 100
-gkdamp    init      0     ; Internal Damping (i-rate), -1 to .05
-gkmaxshake init      0    ; Energy Feedback (i-rate), 0 to 1
-gkfreq    init      2800  ; Main Resonant Frequency (i-rate), 200 to 8000
-gkfreq1   init      2240  ; 1st Resonant Frequency (i-rate), 200 to 8000
-gkfreq2   init      3360  ; 2nd Resonant Frequency (i-rate), 200 to 8000
+gkdettack init      .01   ; Detected attack, .001 to 1
+gknum     init      1.25  ; Number of bamboo beads, .0001 to 100
+gkdamp    init      0     ; Internal damping, -1 to .05
+gkmaxshake init      0    ; Energy feedback, 0 to 1
+gkfreq    init      2800  ; Main resonant frequency, 200 to 8000
+gkfreq1   init      2240  ; 1st resonant frequency, 200 to 8000
+gkfreq2   init      3360  ; 2nd resonant frequency, 200 to 8000
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE
 

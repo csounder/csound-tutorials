@@ -21,7 +21,7 @@ gkSyncCPS init      0                                     ; Sync Start Phase to 
 gkIntegerLoc init      0                                  ; Start All Grains at Integer Location
 gkLessZero init      0                                    ; Ignore Grains Starting at Phase<0
 gkInterp  init      8                                     ; Interpolate Window
-gkNoInterp init      0                                    ; No Interpolate Waveform
+gkNoInterp init      0                                    ; No interpolate waveform
 gkFreqCont init      0                                    ; Continual Freq. Modification
 gkSkipInit init      0                                    ; Skip Initialisation
 gkMIDIToPch init      0                                   ; MIDI to Pitch
@@ -32,26 +32,26 @@ gkfreeze  init      0                                     ; Freeze
 
 ; SLIDERS          MIN     |    MAX    | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X   | Y
 gkamp     init      0.25                                  ; Amplitude, 0 to 1
-gkdur     init      .25                                   ; Grain Duration (ms.), .001 to 1
-gkpch     init      1                                     ; Pitch, -4 to 2
-gkfmd     init      0                                     ; Pitch Offset, 0 to 2
+gkdur     init      .25                                   ; Grain: Duration ms., .001 to 1
+gkpch     init      1                                     ; Pitch: Pitch, -4 to 2
+gkfmd     init      0                                     ; Pitch: Offset, 0 to 2
 gkdens    init      100                                   ; Density, 1 to 500
 gkphs     init      0.45
 gkspd     init      1                                     ; Speed, -2 to 2
-gkpmd     init      0.0055                                ; Grain Phase Random Offset, 0 to 1
+gkpmd     init      0.0055                                ; Grain: Phase random offset, 0 to 1
 gkfrpow   init      0.000001                              ; Distribution of Random Frequency Variation, -2 to 2
 gkprpow   init      0                                     ; Distribution of Random Phase Variation, -2 to 2
 gkseedL   init      0                                     ; , 0 to 2147483646
-gkseedR   init      0                                     ; Seed Value L/R, 0 to 2147483646
-gkDensRnd init      0                                     ; Density Randomize Amount, 0 to 10
-gkAtt     init      0.05                                  ; Attack Time, 0.05 to 10
+gkseedR   init      0                                     ; Seed value L/R, 0 to 2147483646
+gkDensRnd init      0                                     ; Density randomize amount, 0 to 10
+gkAtt     init      0.05                                  ; Attack time, 0.05 to 10
 gkRel     init      0.05                                  ; Release, 0.05 to 10
 ; FLsetAlign ialign, ihandle
 
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkmaxolap init      600                                   ; Maximum Overlaps, 1 to 1000
-gkwfn     init      1                                     ; Grain Envelope, 1 to 6
-gksfn     init      1                                     ; Sound File Input, 1 to 3
+gkmaxolap init      600                                   ; Maximum overlaps, 1 to 1000
+gkwfn     init      1                                     ; Grain: Envelope, 1 to 6
+gksfn     init      1                                     ; Sound file input, 1 to 3
 ; gkPhsMode, ihPhsMode FLcount  "Grain Phase Mode 0=Manual 1=Speed_Control",  1,      3,    1,     100,     2,    150,     25,    50,300,   -1
 ; GENERAL_TEXT_SETTINGS   isize, ifont, ialign, ired, igreen, iblue
 
@@ -71,7 +71,7 @@ gkPhsMode init      0
 
 ; RECORD OUTPUT PANEL
 ; BUTTONS                         LABEL       | ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkfileopen init      0                                    ; File Open
+gkfileopen init      0                                    ; File open
 gkrecord  init      0                                     ; Record
 
 ; END OF FLTK INTERFACE CODE

@@ -34,53 +34,53 @@ opcode FreqShifter(ain:a, fshift:k, ifn:i):a
 endop
 
 instr 1                                     // read in widgets
-  gamplfo@global:k init 2                   // amplfo, 1 to 4: sine | splines | S+H | square
-  gbritelfo@global:k init 2                 // britelfo, 1 to 4: sine | splines | S+H | square
-  gChoMix@global:k init 1                   // ChoMix, 0 to 1
-  gChoDep@global:k init 0.01                // ChoDep, 0 to 0.1
-  gChoRte@global:k init 4                   // ChoRte, 0 to 20
-  gRvbMix@global:k init 0.3                 // RvbMix, 0 to 1
-  gRvbSize@global:k init 0.82               // RvbSize, 0 to 1
-  gFShift@global:k init -1000               // FShift, -1000 to 1000
-  gNRte@global:k init 1000                  // NRte, 16 to 10000
-  gNDep@global:k init 0.05                  // NDep, 0 to 1
-  gpitchlfo@global:k init 1                 // pitchlfo, 1 to 4: sine | splines | S+H | square
-  gPDel@global:k init 0                     // PDel, 0 to 2
-  gPRis@global:k init 0.1                   // PRis, 0 to 2
-  gPRte@global:k init 0                     // PRte, 0 to 16
-  gPDep@global:k init 0                     // PDep, 0 to 1
+  gamplfo@global:k init 2                   // Amplitude: Modulation shape, 1 to 4: sine | splines | S+H | square
+  gbritelfo@global:k init 2                 // Brightness: Modulation shape, 1 to 4: sine | splines | S+H | square
+  gChoMix@global:k init 1                   // Chorus: Mix, 0 to 1
+  gChoDep@global:k init 0.01                // Chorus: Depth, 0 to 0.1
+  gChoRte@global:k init 4                   // Chorus: Rate, 0 to 20
+  gRvbMix@global:k init 0.3                 // Reverb: Mix, 0 to 1
+  gRvbSize@global:k init 0.82               // Reverb: Size, 0 to 1
+  gFShift@global:k init -1000               // Frequency shift, -1000 to 1000
+  gNRte@global:k init 1000                  // Noise: Rate, 16 to 10000
+  gNDep@global:k init 0.05                  // Noise: Depth, 0 to 1
+  gpitchlfo@global:k init 1                 // Pitch modulation: Modulation shape, 1 to 4: sine | splines | S+H | square
+  gPDel@global:k init 0                     // Pitch modulation: Delay, 0 to 2
+  gPRis@global:k init 0.1                   // Pitch modulation: Rise, 0 to 2
+  gPRte@global:k init 0                     // Pitch modulation: Rate, 0 to 16
+  gPDep@global:k init 0                     // Pitch modulation: Depth, 0 to 1
 endin
 
 instr 2                                     // hsboscil instrument. MIDI notes are directed here.
   porttime:k = linseg:k(0, 0.001, 0.01)     // portamento time value rises quickly from zero to a held value
-  amp:k init 0.3                            // amp, 0 to 1
-  AAtt:i = 0.3                              // AAtt, 0 to 8
-  ADec:i = 0.01                             // ADec, 0 to 8
-  ASus:i = 0.5                              // ASus, 0 to 1
-  ARel:i = 0.3                              // ARel, 0.01 to 8
+  amp:k init 0.3                            // Amplitude: Amplitude, 0 to 1
+  AAtt:i = 0.3                              // Amplitude: Attack, 0 to 8
+  ADec:i = 0.01                             // Amplitude: Decay, 0 to 8
+  ASus:i = 0.5                              // Amplitude: Sustain, 0 to 1
+  ARel:i = 0.3                              // Amplitude: Release, 0.01 to 8
   env:a = linsegr:a(0.001, AAtt + 0.001, 1, ADec + 0.001, ASus, ARel + 0.001, 0.001) // amplitude envelope
-  ADel:i = 0                                // ADel, 0 to 2
-  ARis:i = 0.1                              // ARis, 0 to 2
-  ADep:k init 1                             // ADep, 0 to 1
-  ARte:k init 4                             // ARte, 0 to 16
-  brite:k = -2                              // brite, -6 to 6
+  ADel:i = 0                                // Amplitude: Delay, 0 to 2
+  ARis:i = 0.1                              // Amplitude: Rise, 0 to 2
+  ADep:k init 1                             // Amplitude: Depth, 0 to 1
+  ARte:k init 4                             // Amplitude: Rate, 0 to 16
+  brite:k = -2                              // Brightness: Brightness, -6 to 6
   brite = portk(brite, porttime)
-  octcnt:k init 3                           // octcnt, 2 to 20
-  BVelDep:i = 3                             // BVelDep, 0 to 6
+  octcnt:k init 3                           // Brightness: Octave cents, 2 to 20
+  BVelDep:i = 3                             // Brightness: Velocity, 0 to 6
 
-  BAtt:i = 0.1                              // BAtt, 0 to 8
-  BAttLev:i = 1                             // BAttLev, -6 to 6
-  BDec:i = 0.1                              // BDec, 0 to 8
-  BSus:i = 0                                // BSus, -6 to 6
-  BRel:i = 0.01                             // BRel, 0 to 8
-  BRelLev:i = 0                             // BRelLev, -4 to 4
+  BAtt:i = 0.1                              // Brightness: Attack, 0 to 8
+  BAttLev:i = 1                             // Brightness: Attack level, -6 to 6
+  BDec:i = 0.1                              // Brightness: Decay, 0 to 8
+  BSus:i = 0                                // Brightness: Sustain, -6 to 6
+  BRel:i = 0.01                             // Brightness: Release, 0 to 8
+  BRelLev:i = 0                             // Brightness: Release level, -4 to 4
   BEnv:k = linsegr:k(0, BAtt + 0.001, BAttLev, BDec + 0.001, BSus, BRel + 0.001, BRelLev) // 'brightness' envelope
-  BDel:i = 0.5                              // BDel, 0 to 2
-  BRis:i = 1.5                              // BRis, 0 to 4
-  BDep:k init 2                             // BDep, 0 to 6
-  BRte:k init 4                             // BRte, 0 to 30
+  BDel:i = 0.5                              // Brightness: Delay, 0 to 2
+  BRis:i = 1.5                              // Brightness: Rise, 0 to 4
+  BDep:k init 2                             // Brightness: Depth, 0 to 6
+  BRte:k init 4                             // Brightness: Rate, 0 to 30
 
-  TRate:k init 0                            // TRate, -3 to 3
+  TRate:k init 0                            // Pitch modulation: Risset, -3 to 3
 
   basfreq:i = cpsmidinn(p4)                 // read MIDI note pitch
 

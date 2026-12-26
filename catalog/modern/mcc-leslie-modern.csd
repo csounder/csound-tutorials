@@ -57,29 +57,29 @@ instr 99                                       // a Leslie speaker effect
   aR:a = aL
   Mix += aL + aR                               // mix both live audio in channels into the organ sound
 
-  CF_High:k init 800                           // CF_High, 20 to 8000
-  CF_Low:k init 800                            // CF_Low, 20 to 8000
+  CF_High:k init 800                           // Tweeter: Cutoff, 20 to 8000
+  CF_Low:k init 800                            // Woofer: Cutoff, 20 to 8000
 
-  HF_Slow:k init 48                            // HF_Slow, 5 to 1000
-  HF_Fast:k init 400                           // HF_Fast, 5 to 1000
+  HF_Slow:k init 48                            // Tweeter: RPM slow, 5 to 1000
+  HF_Fast:k init 400                           // Tweeter: RPM fast, 5 to 1000
 
-  LF_Slow:k init 40                            // LF_Slow, 5 to 1000
-  LF_Fast:k init 342                           // LF_Fast, 5 to 1000
+  LF_Slow:k init 40                            // Woofer: RPM slow, 5 to 1000
+  LF_Fast:k init 342                           // Woofer: RPM fast, 5 to 1000
 
-  HF_Damp:k init 0.5                           // HF_Damp, 0.01 to 8
-  LF_Damp:k init 1.5                           // LF_Damp, 0.01 to 8
+  HF_Damp:k init 0.5                           // Tweeter: Damping, 0.01 to 8
+  LF_Damp:k init 1.5                           // Woofer: Damping, 0.01 to 8
 
   HF_Trem:k = chnget:k("HF_Trem")              // tremolo modulation depth
   LF_Trem:k = chnget:k("LF_Trem")
 
-  HF_Dop:k init 0.2                            // HF_Dop, 0 to 2
-  LF_Dop:k init 0.1                            // LF_Dop, 0 to 2
+  HF_Dop:k init 0.2                            // Tweeter: Doppler, 0 to 2
+  LF_Dop:k init 0.1                            // Woofer: Doppler, 0 to 2
 
-  HF_Pan:k init 0.4                            // HF_Pan, 0 to 1
-  LF_Pan:k init 0.4                            // HF_Pan, 0 to 1
+  HF_Pan:k init 0.4                            // Tweeter: High frequency pan, 0 to 1
+  LF_Pan:k init 0.4                            // Tweeter: High frequency pan 2, 0 to 1
 
-  HF_Amp:k init 0.3                            // HF_Amp, 0 to 1
-  LF_Amp:k init 0.3                            // LF_Amp, 0 to 1
+  HF_Amp:k init 0.3                            // Tweeter: Amplitude, 0 to 1
+  LF_Amp:k init 0.3                            // Woofer: Amplitude, 0 to 1
 
   aLF:a = butlp(Mix, CF_Low)                   // woofer audio signal
   aHF:a = buthp(Mix, CF_High)                  // tweeter audio signal

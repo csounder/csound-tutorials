@@ -23,7 +23,7 @@ gkwet     init      0.4                 ; k Wet
 gkXsize   init      14                  ; k Xsize
 gkYsize   init      11                  ; k Ysize
 gkZsize   init      10                  ; k Zsize
-gktype    init      0                   ; type
+gktype    init      0                   ; Type
           seed      0
 
           instr     1999                ; the end

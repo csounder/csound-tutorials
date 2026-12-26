@@ -13,9 +13,9 @@ nchnls    =         2
 
 ; Esempio Cap.10.1_wgflute.csd
 
-gk1       init      0.02                    ; kjet, 0.1 to 0.9
+gk1       init      0.02                    ; Jet, 0.1 to 0.9
 
-gk2       init      0.1                     ; gain, 0.1 to 0.5
+gk2       init      0.1                     ; Gain, 0.1 to 0.5
 
 gk3       init      1                       ; Vibrato, .1 to 10
 ; valori iniziali

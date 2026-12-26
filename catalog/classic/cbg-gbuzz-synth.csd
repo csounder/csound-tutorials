@@ -66,24 +66,24 @@ kptr      limit     kptr+((ftlen(isspline)/(i(kporttime)*kr))*kspd), 0, ftlen(is
           instr     1                       ; read in widgets
 kporttime linseg    0, 0.001, 0.05
 
-gkmul     init      0.1                     ; mul, 0 to 0.97
-gklh      init      3                       ; lh, 1 to 40
-gknh      init      10                      ; nh, 1 to 200
-gkjitter  init      0.4                     ; jitter, 0 to 1
-gkwaveform init      3                      ; waveform, 1 to 3: cosine | sine | user
-gkoctave  init      0                       ; octave, -8 to 8
-gkpart1   init      1                       ; part1
-gkpart2   init      0                       ; part2
-gkpart3   init      1                       ; part3
-gkpart4   init      0                       ; part4
-gkpart5   init      0                       ; part5
-gkpart6   init      0                       ; part6
-gkpart7   init      1                       ; part7
-gkpart8   init      0                       ; part8
-gkpart9   init      0                       ; part9
-gkpart10  init      1                       ; part10
-gkpart11  init      1                       ; part11
-gkpart12  init      0                       ; part12
+gkmul     init      0.1                     ; Main: Power, 0 to 0.97
+gklh      init      3                       ; Main: Lowest, 1 to 40
+gknh      init      10                      ; Main: Number, 1 to 200
+gkjitter  init      0.4                     ; Main: Jitter, 0 to 1
+gkwaveform init      3                      ; Main: Waveform, 1 to 3: cosine | sine | user
+gkoctave  init      0                       ; Main: Octave, -8 to 8
+gkpart1   init      1                       ; Main: Partial 1
+gkpart2   init      0                       ; Main: Partial 2
+gkpart3   init      1                       ; Main: Partial 3
+gkpart4   init      0                       ; Main: Partial 4
+gkpart5   init      0                       ; Main: Partial 5
+gkpart6   init      0                       ; Main: Partial 6
+gkpart7   init      1                       ; Main: Partial 7
+gkpart8   init      0                       ; Main: Partial 8
+gkpart9   init      0                       ; Main: Partial 9
+gkpart10  init      1                       ; Main: Partial 10
+gkpart11  init      1                       ; Main: Partial 11
+gkpart12  init      0                       ; Main: Partial 12
 ktrig     changed   gkpart1, gkpart2, gkpart3, gkpart4, gkpart5, gkpart6, gkpart7, gkpart8, gkpart9, gkpart10, gkpart11, gkpart12
           if ktrig==1 then
           reinit    USER_WAVEFORM
@@ -93,45 +93,45 @@ giwave    ftgen     999, 0, 131073, 10, i(gkpart1), i(gkpart2), i(gkpart3), i(gk
                       i(gkpart7), i(gkpart8), i(gkpart9), i(gkpart10), i(gkpart11), i(gkpart12) ; USER WAVEFORM
           rireturn
 
-gkmonopoly init      1                      ; monopoly
-gkLegTim  init      0.05                    ; LegTim, 0.01 to 15
-gkPortMode init      1                      ; PortMode, 1 to 2: Fixed | Proportional
+gkmonopoly init      1                      ; Polyphony: On
+gkLegTim  init      0.05                    ; Polyphony: Legato time, 0.01 to 15
+gkPortMode init      1                      ; Polyphony: Mode, 1 to 2: Fixed | Proportional
 
-gkpan     init      0.5                     ; pan, 0 to 1
-gklevel   init      10                      ; level, 0 to 20
-gkRvbMix  init      0.3                     ; RvbMix, 0 to 1
-gkRvbSize init      0.7                     ; RvbSize, 0.3 to 1
+gkpan     init      0.5                     ; Main: Pan, 0 to 1
+gklevel   init      10                      ; Main: Level, 0 to 20
+gkRvbMix  init      0.3                     ; Reverb: Mix, 0 to 1
+gkRvbSize init      0.7                     ; Reverb: Size, 0.3 to 1
 
-gkMAtt    init      0.01                    ; MAtt, 0 to 8
-gkMLev    init      0.6                     ; MLev, 0 to 1
-gkMDec    init      3                       ; MDec, 0 to 8
-gkMSus    init      0                       ; MSus, 0 to 1
-gkMRel    init      0.1                     ; MRel, 0 to 8
+gkMAtt    init      0.01                    ; Multiplier envelope: Attack, 0 to 8
+gkMLev    init      0.6                     ; Multiplier envelope: Level, 0 to 1
+gkMDec    init      3                       ; Multiplier envelope: Decay, 0 to 8
+gkMSus    init      0                       ; Multiplier envelope: Sustain, 0 to 1
+gkMRel    init      0.1                     ; Multiplier envelope: Release, 0 to 8
 
-gkAAtt    init      0                       ; AAtt, 0 to 8
-gkALev    init      1                       ; ALev, 0 to 1
-gkADec    init      3                       ; ADec, 0 to 8
-gkASus    init      0                       ; ASus, 0 to 1
-gkARel    init      0.05                    ; ARel, 0 to 8
+gkAAtt    init      0                       ; Amplitude envelope: Attack, 0 to 8
+gkALev    init      1                       ; Amplitude envelope: Level, 0 to 1
+gkADec    init      3                       ; Amplitude envelope: Decay, 0 to 8
+gkASus    init      0                       ; Amplitude envelope: Sustain, 0 to 1
+gkARel    init      0.05                    ; Amplitude envelope: Release, 0 to 8
 
-gkLowCutOnOff init      0                   ; LowCutOnOff
-gkLowCut  init      0                       ; LowCut, 0 to 30
-gkLowPoles init      2                      ; LowPoles, 2 to 30
-gkHighCutOnOff init      1                  ; HighCutOnOff
-gkHighCut init      7                       ; HighCut, 1 to 100
-gkHighPoles init      8                     ; HighPoles, 2 to 30
+gkLowCutOnOff init      0                   ; Low cut: On
+gkLowCut  init      0                       ; Low cut: Cut, 0 to 30
+gkLowPoles init      2                      ; Low cut: Poles, 2 to 30
+gkHighCutOnOff init      1                  ; High cut: On
+gkHighCut init      7                       ; High cut: Cut, 1 to 100
+gkHighPoles init      8                     ; High cut: Poles, 2 to 30
 
-gkmod     init      0.7                     ; mod, 0 to 1
-gkVDel    init      0                       ; VDel, 0 to 4
-gkVRis    init      1.5                     ; VRis, 0 to 5
-gkVRate   init      2.7                     ; VRate, 0 to 30
-gkVRatRnd init      0.5                     ; VRatRnd, 0 to 2
-gkVibDep  init      0.2                     ; VibDep, 0 to 1
-gkTremDep init      0.3                     ; TremDep, 0 to 0.5
-gkToneDep init      0                       ; ToneDep, 0 to 4
+gkmod     init      0.7                     ; Modulation: Depth, 0 to 1
+gkVDel    init      0                       ; Modulation: Delay, 0 to 4
+gkVRis    init      1.5                     ; Modulation: Rise, 0 to 5
+gkVRate   init      2.7                     ; Modulation: Rate, 0 to 30
+gkVRatRnd init      0.5                     ; Modulation: Rate random, 0 to 2
+gkVibDep  init      0.2                     ; Modulation: Vibrato depth, 0 to 1
+gkTremDep init      0.3                     ; Modulation: Tremolo depth, 0 to 0.5
+gkToneDep init      0                       ; Modulation: Tone depth, 0 to 4
 
-gkNoiseAmp init      0                      ; NoiseAmp, 0 to 300
-gkNoiseDamp init      1000                  ; NoiseDamp, 15 to 10000
+gkNoiseAmp init      0                      ; Noise: Depth, 0 to 300
+gkNoiseDamp init      1000                  ; Noise: Damp, 15 to 10000
 
 gkPBend   init      0                       ; PBend, -1 to 1
 kMOUSE_DOWN_LEFT chnget    "MOUSE_DOWN_LEFT"
@@ -139,7 +139,7 @@ kOff      init      0
           if trigger(kMOUSE_DOWN_LEFT,0.5,1)==1 then
           chnset    kOff, "PBend"
           endif
-gkBendRange init      12                    ; BendRange, 1 to 24
+gkBendRange init      12                    ; Bend range, 1 to 24
 gkPchBend portk     (gkPBend)*gkBendRange, kporttime
           endin
 

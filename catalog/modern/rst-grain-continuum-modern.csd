@@ -22,7 +22,7 @@ gsquare@global:i = ftgen(0, 0, 16384, 10, 1, 0, 0.3, 0, 0.2, 0, 0.14, 0, 0.111) 
 gpulse@global:i = ftgen(0, 0, 16384, 10, 1, 1, 1, 1, 0.7, 0.5, 0.3, 0.1) // pulse
 
 instr 102
-  gwave@global:k init 1                                   // wave, 1 to 4: sine | saw | square | pulse
+  gwave@global:k init 1                                   // Grain: Wave, 1 to 4: sine | saw | square | pulse
 
 WAVE:
   if gwave == 1 then
@@ -47,21 +47,21 @@ endin
 
 instr 1
 
-  krandom:k init 0                                        // Random
+  krandom:k init 0                                        // Random modulation
   env:k = madsr:k(0.01, 0, 1, 0.001)
-  gdur:k init 0.02                                        // duration, 0.001 to 0.2
-  grate:k init 100                                        // grainrate, 0 to 5000
+  gdur:k init 0.02                                        // Grain: Duration, 0.001 to 0.2
+  grate:k init 100                                        // Grain: Rate, 0 to 5000
   gfreq:i = cpsmidinn(p4)
 
   // manually controlled amplitude of partials
   if krandom == 0 then
-  gamp:k init 0.5                                         // amplitude, 0 to 1
-  gamp2:k init 0                                          // amplitude2, 0 to 1
-  gamp3:k init 0                                          // amplitude3, 0 to 1
-  gamp4:k init 0                                          // amplitude4, 0 to 1
-  gamp5:k init 0                                          // amplitude5, 0 to 1
-  gamp6:k init 0                                          // amplitude6, 0 to 1
-  gamp7:k init 0                                          // amplitude7, 0 to 1
+  gamp:k init 0.5                                         // Amplitude: 1, 0 to 1
+  gamp2:k init 0                                          // Amplitude: 2, 0 to 1
+  gamp3:k init 0                                          // Amplitude: 3, 0 to 1
+  gamp4:k init 0                                          // Amplitude: 4, 0 to 1
+  gamp5:k init 0                                          // Amplitude: 5, 0 to 1
+  gamp6:k init 0                                          // Amplitude: 6, 0 to 1
+  gamp7:k init 0                                          // Amplitude: 7, 0 to 1
 
   // random modulation of amplitude of partial
   elseif krandom == 1 then

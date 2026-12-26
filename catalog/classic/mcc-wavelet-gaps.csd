@@ -19,14 +19,14 @@ nchnls    =         2
 gkOnOff   init      1                             ; On/Off
 
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gknwavelets init      1                           ; N.Wavelets, 1 to 100
+gknwavelets init      1                           ; Number of wavelets, 1 to 100
 gkmode    init      0                             ; Mode, 0 to 1
 
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS      MIN   | MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X | Y
-gkgap     init      0.02                          ; Gap (+0.001), 0.001 to 100
-gkspeed   init      1                             ; Speed/Pitch, 0.1 to 2
+gkgap     init      0.02                          ; Gap, 0.001 to 100
+gkspeed   init      1                             ; Speed/pitch, 0.1 to 2
 
 ; GENERAL_TEXT_SETTINGS   isize, ifont, ialign, ired, igreen, iblue
 

@@ -54,18 +54,18 @@ afwd      deltap3   atime                               ; FORWARD DELAY
           endop
 
           instr     1
-ktimeL    init      1                                   ; timeL, 0.01 to 4
-ktimeR    init      1                                   ; timeR, 0.01 to 4
-kspread   =         1                                   ; spread, 0 to 1
-kmix      init      1                                   ; mix, 0 to 1
-klevel    init      1                                   ; level, 0 to 1
-kreverse  init      1                                   ; reverse
-kforward  init      0                                   ; forward
-kTMod     init      0                                   ; TMod
-kPMod     init      0                                   ; PMod
+ktimeL    init      1                                   ; Time L, 0.01 to 4
+ktimeR    init      1                                   ; Time R, 0.01 to 4
+kspread   =         1                                   ; Spread, 0 to 1
+kmix      init      1                                   ; Mix, 0 to 1
+klevel    init      1                                   ; Level, 0 to 1
+kreverse  init      1                                   ; Reverse
+kforward  init      0                                   ; Forward
+kTMod     init      0                                   ; Time modulation
+kPMod     init      0                                   ; Pan modulation
 
 ; LINK
-klink     init      0                                   ; link
+klink     init      0                                   ; Link L&R
           if klink=1&&kTMod=0 then
 ktrigL    changed   ktimeL, klink
 ktrigR    changed   ktimeR

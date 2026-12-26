@@ -27,16 +27,16 @@ grev@global:a init 0
 instr 1
 
   // channel
-  speed:k init 2                                 // speed, 1 to 10
-  semi1:k init 0                                 // semi, -12 to 12
-  ktable:k init 4                                // partials, 3 to 8
-  att:i = 0.5                                    // att, 0.01 to 3
-  dec:i = 0.5                                    // dec, 0 to 1
-  sus:i = 0.8                                    // sus, 0 to 1
-  rel:i = 0.2                                    // rel, 0.01 to 3
-  lfoamp:k init 0                                // lfoamp, 0 to 20
-  lforate:k init 0                               // lforate, 0 to 20
-  cutoff:k init 1000                             // cutoff, 200 to 8000
+  speed:k init 2                                 // Speed, 1 to 10
+  semi1:k init 0                                 // Semitones, -12 to 12
+  ktable:k init 4                                // Partials, 3 to 8
+  att:i = 0.5                                    // ADSR amplitude: Attack, 0.01 to 3
+  dec:i = 0.5                                    // ADSR amplitude: Decay, 0 to 1
+  sus:i = 0.8                                    // ADSR amplitude: Sustain, 0 to 1
+  rel:i = 0.2                                    // ADSR amplitude: Release, 0.01 to 3
+  lfoamp:k init 0                                // LFO amplitude, 0 to 20
+  lforate:k init 0                               // LFO rate, 0 to 20
+  cutoff:k init 1000                             // Filter/reverb: Cutoff, 200 to 8000
 
   // midi
   midinn:i = p4
@@ -106,9 +106,9 @@ play:
 endin
 
 instr 3                                          // reverb
-  trig:k init 0                                  // onoff
-  level:k init 0.7                               // level, 0 to 1
-  size:k init 0.8                                // size, 0.1 to 0.99
+  trig:k init 0                                  // Filter/reverb: On
+  level:k init 0.7                               // Filter/reverb: Level, 0 to 1
+  size:k init 0.8                                // Filter/reverb: Size, 0.1 to 0.99
   if trig=1 then
 
   al:a, ar:a reverbsc grev, grev, size, 16000, sr, 0

@@ -30,11 +30,11 @@ endin
 
 instr 1
 
-  kswitch:k init 0  // switch
+  kswitch:k init 0  // Switch
 
   frq:k init 2      // Frequency, 0.01 to 200
 
-  kinterp:k init 1  // toggle 2, 0 to 1
+  kinterp:k init 1  // Toggle 2, 0 to 1
   if kinterp == 1 then
   LFOout:k = oscili:k(1, frq, 2, 0)
   // kLFOout port kLFOout, 3
@@ -42,14 +42,14 @@ instr 1
   LFOout = oscil:k(1, frq, 2, 0)
   endif
 
-  kplay:k init 1    // lfo Play
+  kplay:k init 1    // Lfo Play
   chnset LFOout * kplay, "kLFOout"
 
 endin
 
 // the wave of table 2 is a mixture of tables 3, 4 and 5
 instr 10
-  ftindex:k init 0  // Morph Index, 0 to 1
+  ftindex:k init 0  // Morph index, 0 to 1
   klf:k = lfo:k(0.5, 0.13)
   ftmorf limit((ftindex * 2) + 1 + klf * 2, 0, 1.999), 1, 2
 endin

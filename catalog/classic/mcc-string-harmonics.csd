@@ -26,32 +26,32 @@ aenv      linseg    1, 1/ifrq, 1, 0.001, 0
           endop
 
           instr     1                         ; read in widgets
-gkdetune  init      1.5                       ; detune, 0 to 50
-gkrelease init      0.15                      ; release, 0.01 to 12
-gkHarmRange init      0.645                   ; HarmRange, 0 to 2
-gkHarmOffset init      0                      ; HarmOffset, -1 to 1
-gkHarmKybd init      0                        ; HarmKybd, 0 to 1
-gkNumRange init      15                       ; NumRange, 0 to 127
-gkNumOffset init      30                      ; NumOffset, 0 to 127
-gkHammFrq init      100                       ; HammFrq, 1 to 4000
-gkHammTrk init      0.33                      ; HammTrk, 0 to 1
-gkRelHammAmp init      0.3                    ; RelHammAmp, 0 to 1
-gkRelHammFrq init      100                    ; RelHammFrq, 1 to 4000
-gkRelHammTrk init      0.4                    ; RelHammTrk, 0 to 1
-gkAmpVel  init      0.5                       ; AmpVel, 0 to 1
-gkAmp     init      0.3                       ; Amp, 0 to 1
-gkToneVel init      0.75                      ; ToneVel, 0 to 1
-gkDryWet  init      0.3                       ; RvbDryWet, 0 to 1
+gkdetune  init      1.5                       ; Strings: Detune, 0 to 50
+gkrelease init      0.15                      ; Strings: Release, 0.01 to 12
+gkHarmRange init      0.645                   ; Harmonic: Velocity, 0 to 2
+gkHarmOffset init      0                      ; Harmonic: Offset, -1 to 1
+gkHarmKybd init      0                        ; Harmonic: Keyboard track, 0 to 1
+gkNumRange init      15                       ; Fundamental: Range, 0 to 127
+gkNumOffset init      30                      ; Fundamental: Offset, 0 to 127
+gkHammFrq init      100                       ; Attack hammer: Offset, 1 to 4000
+gkHammTrk init      0.33                      ; Attack hammer: Keyboard track, 0 to 1
+gkRelHammAmp init      0.3                    ; Release hammer: Amplitude, 0 to 1
+gkRelHammFrq init      100                    ; Release hammer: Offset, 1 to 4000
+gkRelHammTrk init      0.4                    ; Release hammer: Keyboard track, 0 to 1
+gkAmpVel  init      0.5                       ; Amplitude: Velocity, 0 to 1
+gkAmp     init      0.3                       ; Amplitude: Amplitude, 0 to 1
+gkToneVel init      0.75                      ; Attack hammer: Velocity, 0 to 1
+gkDryWet  init      0.3                       ; Reverb: Dry/wet, 0 to 1
 gkDry     table     gkDryWet, giDryMap, 1     ; map dry/wet control
 gkWet     table     gkDryWet, giWetMap, 1     ;
-gkRvbSize init      0.55                      ; RvbSize, 0.4 to 0.999
-gkRvbLPF  init      3000                      ; RvbLPF, 50 to 20000
-gkStWidth init      0.01                      ; StWidth, 0.0001 to 0.1
+gkRvbSize init      0.55                      ; Reverb: Size, 0.4 to 0.999
+gkRvbLPF  init      3000                      ; Reverb: Damping, 50 to 20000
+gkStWidth init      0.01                      ; Stereo: Width, 0.0001 to 0.1
 
-gkStMix   init      0.5                       ; StMix, 0 to 1
-gkfeedback init      1                        ; feedback, 0 to 1
-gkcutoff  init      1                         ; cutoff, 0.001 to 1
-gkDoubleStrength init      0                  ; DoubleStrength
+gkStMix   init      0.5                       ; Stereo: Dry/wet, 0 to 1
+gkfeedback init      1                        ; Strings: Sustain, 0 to 1
+gkcutoff  init      1                         ; Strings: Damping, 0.001 to 1
+gkDoubleStrength init      0                  ; Harmonic: Double strength
           endin
 
           instr     2                         ; hammered string instrument

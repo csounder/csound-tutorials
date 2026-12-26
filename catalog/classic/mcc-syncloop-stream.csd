@@ -18,7 +18,7 @@ nchnls    =         2
 ; TEXT BOXES                 TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 ; SWITCHES                            ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkMIDItoDensity init      0                                 ; Density
-gkMIDItoPitch init      1                                   ; Pitch
+gkMIDItoPitch init      1                                   ; Pitch: On
 
 ; SWITCHES                           ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
 gkOnOff   init      1                                       ; On/Off(MIDI)
@@ -28,20 +28,20 @@ gkfreeze  init      1                                       ; Freeze
 
 ; SLIDERS                    MIN |   MAX  | EXP | TYPE |  DISP    | WIDTH | HEIGHT | X | Y
 gkamp     init      0.5                                     ; Amplitude, 0 to 1
-gkfreq    init      40                                      ; Density (Grain per Sec.), 1 to 200
-gkpitch   init      1                                       ; Pitch, -2 to 2
-gkprate   init      0.5                                     ; Progress Rate, -2 to 2
-gkgrsize  init      .05                                     ; Grain Size, .001 to 1
-gklstart  init      0                                       ; Loop Start, 0 to 1
-gklend    init      1                                       ; Loop End, 0 to 1
-gkfreqOS  init      0                                       ; Grain Density Offset, 0 to 1
-gksizeOS  init      0                                       ; Grain Size Random Offset, 0 to 1
+gkfreq    init      40                                      ; Density grain per sec., 1 to 200
+gkpitch   init      1                                       ; Pitch: Pitch, -2 to 2
+gkprate   init      0.5                                     ; Progress rate, -2 to 2
+gkgrsize  init      .05                                     ; Grain: Size, .001 to 1
+gklstart  init      0                                       ; Loop start, 0 to 1
+gklend    init      1                                       ; Loop end, 0 to 1
+gkfreqOS  init      0                                       ; Grain: Density offset, 0 to 1
+gksizeOS  init      0                                       ; Grain: Size random offset, 0 to 1
 gknoloop  init      0                                       ; Loop Start & End, 0 to 1
-gkAtt     init      0.05                                    ; Attack Time, 0.05 to 10
+gkAtt     init      0.05                                    ; Attack time, 0.05 to 10
 gkRel     init      0.05                                    ; Release, 0.05 to 10
 ; COUNTERS     MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X |  Y  | OPCODE P1 P2  P3
-gkwfn     init      1                                       ; Grain Envelope, 1 to 6
-gksfn     init      3                                       ; Source Sound, 1 to 3
+gkwfn     init      1                                       ; Grain: Envelope, 1 to 6
+gksfn     init      3                                       ; Source sound, 1 to 3
 ; TEXT BOXES                       TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; INSTRUCTIONS AND INFO PANEL
@@ -49,7 +49,7 @@ gksfn     init      3                                       ; Source Sound, 1 to
 
 ; RECORD OUTPUT PANEL
 ; BUTTONS                         LABEL       | ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkfileopen init      0                                      ; File Open
+gkfileopen init      0                                      ; File open
 gkrecord  init      0                                       ; Record
 
 ; END OF FLTK INTERFACE CODE

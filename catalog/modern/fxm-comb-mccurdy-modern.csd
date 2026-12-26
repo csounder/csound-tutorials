@@ -30,11 +30,11 @@ endop
 instr 10                                  // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gingain@global:k init 0.04              // LiveGain, 0 to 1
-  lpt:k init 0.45                         // LoopTime, 0 to 1
+  gingain@global:k init 0.04              // Live gain, 0 to 1
+  lpt:k init 0.45                         // Loop time, 0 to 1
   glpt@global:k = tablei:k(lpt, gExp1, 1)
 
-  rvt:k init 0.66                         // RvbTime, 0 to 1
+  rvt:k init 0.66                         // Reverb time, 0 to 1
   grvt@global:k = tablei:k(rvt, gExp2, 1)
 
   gamp@global:k init 0.7                  // Amplitude, 0 to 1

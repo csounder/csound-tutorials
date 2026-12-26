@@ -34,10 +34,10 @@ gisine    ftgen     0, 0, 131072, 10, 1
 ; klen  init ilen
 
 kbpm      chnget    "HOST_BPM"
-kClockSource init      1             ; ClockSource, 1 to 2: Cabbage | Host
+kClockSource init      1             ; Delays: Clock source, 1 to 2: Cabbage | Host
 
           if kClockSource==1 then    ; if internal clock source has been chosen...
-ktempo    =         60               ; Tempo, 20 to 500
+ktempo    =         60               ; Delays: Tempo, 20 to 500
           else
 ktempo    chnget    "bpm"            ; tempo taken from host BPM
 ktempo    limit     ktempo, 20, 500  ; limit range of possible tempo values. i.e. a tempo of zero would result in a delay time of infinity.
@@ -47,14 +47,14 @@ aL        diskin2   "fox.wav", 1, 0, 1 ; the live input
 aR        =         aL
 klen      =         60*2/ktempo
 
-kMix      init      0.5              ; Mix, 0 to 1
-kFeedback init      0.5              ; Feedback, 0 to 3
-kModOnOff init      1                ; ModOnOff
-kFreq1    init      200              ; Freq1, -6000 to 6000
-kFreq2    init      333              ; Freq2, -6000 to 6000
-kDiv1     init      4                ; Div1, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
-kDiv2     init      3                ; Div2, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
-kModType  init      2                ; ModType, 1 to 2: Ring Mod. | Freq.Shift
+kMix      init      0.5              ; Delays: Mix, 0 to 1
+kFeedback init      0.5              ; Delays: Feedback, 0 to 3
+kModOnOff init      1                ; Modulation: On
+kFreq1    init      200              ; Modulation: Frequency 1, -6000 to 6000
+kFreq2    init      333              ; Modulation: Frequency 2, -6000 to 6000
+kDiv1     init      4                ; Delays: Subdivision 1, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
+kDiv2     init      3                ; Delays: Subdivision 2, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
+kModType  init      2                ; Modulation: Type, 1 to 2: Ring Mod. | Freq.Shift
 
 aTap1, aTap2 init      0
 
@@ -87,9 +87,9 @@ aTap1     clip      aTap1, 0, 0dbfs, 0dbfs
 aTap2     clip      aTap2, 0, 0dbfs, 0dbfs
           endif
 
-kPan1     init      0                ; Pan1, 0 to 1
-kPan2     init      1                ; Pan2, 0 to 1
-kLevel    init      1                ; Level, 0 to 1
+kPan1     init      0                ; Output: Pan 1, 0 to 1
+kPan2     init      1                ; Output: Pan 2, 0 to 1
+kLevel    init      1                ; Output: Level, 0 to 1
 
 aMixL     ntrpol    aL, aTap1*(1-kPan1) + aTap2*(1-kPan2), kMix
 aMixR     ntrpol    aR, aTap1*kPan1 + aTap2*kPan2, kMix

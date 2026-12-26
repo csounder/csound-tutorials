@@ -18,15 +18,15 @@ gtriangle@global:i = ftgen(0, 0, 1024, 7, 0, 256, 1, 512, -1, 256, 0)
 instr 1
   setksmps 1
   // MAIN CONTROLS - Edit these values directly (all 0-1 range)
-  head_material:i = 0.3                    // sl1, 0 to 1
-  beater_material:i = 0.3                  // sl2, 0 to 1
-  shell_depth:i = 0.5                      // sl3, 0 to 1
-  shell_wood:i = 0.4                       // sl4, 0 to 1
-  head_tension:i = 0.6                     // sl5, 0 to 1
-  hit_force1:i = 0.007                     // sl6, 0 to 1
+  head_material:i = 0.3                    // Sl 1, 0 to 1
+  beater_material:i = 0.3                  // Sl 2, 0 to 1
+  shell_depth:i = 0.5                      // Sl 3, 0 to 1
+  shell_wood:i = 0.4                       // Sl 4, 0 to 1
+  head_tension:i = 0.6                     // Sl 5, 0 to 1
+  hit_force1:i = 0.007                     // Sl 6, 0 to 1
   hit_force:i = hit_force1 * 100
-  room_size:i = 0.4                        // sl7, 0 to 1
-  modulation_rate:i = 0.2                  // sl8, 0 to 1
+  room_size:i = 0.4                        // Sl 7, 0 to 1
+  modulation_rate:i = 0.2                  // Sl 8, 0 to 1
   dur:i = 0.5                              // Note duration in seconds
 
   // MIX CONTROLS - Volume levels for each component

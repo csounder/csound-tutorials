@@ -14,10 +14,10 @@ nchnls = 2
 // fltk interface code
 
 // on | off | type | width | height | x | y | opcode | ins | starttim | idur
-gOnOff@global:k init 1                    // Play Example
+gOnOff@global:k init 1                    // Play example
 // min | max | step | type | width | height | x  | y
-gVibratoDepth@global:k init 0             // Vibrato Depth, 0 to 2000
-gVibratoFreq@global:k init 0              // Vibrato Rate (Hz.), 0 to 2000
+gVibratoDepth@global:k init 0             // Vibrato depth, 0 to 2000
+gVibratoFreq@global:k init 0              // Vibrato rate hz., 0 to 2000
 
 // instructions and info panel
 // text boxes            type | font | size | width | height | x | y

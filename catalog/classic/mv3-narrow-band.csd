@@ -19,8 +19,8 @@ gk3       init      0     ; Exit
 
 ; flbox value for FLslider
 
-gkfreq    init      4000  ; filter freq, 100 to 20000
-gkband    init      10    ; bandpass, 1 to 400
+gkfreq    init      4000  ; Filter freq, 100 to 20000
+gkband    init      10    ; Bandpass, 1 to 400
 
 ; valori iniziali
 

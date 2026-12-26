@@ -24,8 +24,8 @@ gkamp     init      0.2      ; Amplitude, 0 to 1
 gkfreq    init      1        ; Frequency, .5 to 20000
 gkbeans   init      30       ; Number of Beans, 1 to 500
 gkdamp    init      0.99     ; Damping, 0.98 to 1
-gkdecay   init      0        ; Decay Time (i-rate), 0 to 1
-gkoutgain init      0.5      ; Output Gain, 0 to 10
+gkdecay   init      0        ; Decay time, 0 to 1
+gkoutgain init      0.5      ; Output gain, 0 to 10
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gktimes   init      5        ; Number of Shakes, 0 to 50
 ; SET INITIAL VALUES OF FLTK VALUATORS

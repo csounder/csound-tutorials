@@ -17,7 +17,7 @@ Tab1@global:i = ftgen(1, 0, 4096, 10, 1)  // function table one.
 // sr is set by the host
 
 instr 1
-  kGain:k init 0.5                                       // gain, 0 to 1
+  kGain:k init 0.5                                       // Gain, 0 to 1
   Env:a = linenr:a((p5 / 127 * 0dbfs), 0.1, 0.25, 0.01)  // envelope
   a1:a = oscili:a(Env, cpsmidinn(p4), 1)                 // oscillator, reading funtion table 1
   outs (a1 * kGain) * 0.68, (a1 * kGain) * 0.68          // outputs, multiplied by gain

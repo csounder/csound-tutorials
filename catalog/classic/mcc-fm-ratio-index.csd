@@ -20,17 +20,17 @@ gkOnOff   init      1                                           ; On/Off
 ; VALUE DISPLAY BOXES    WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                   MIN  |  MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkbasefreq init      100                                        ; Base Frequency, 20 to 20000
+gkbasefreq init      100                                        ; Base frequency, 20 to 20000
 ; XY PANELS          MINX | MAXX | MINY | MAXY | EXPX | EXPY |   DISPX   | DISPY  | WIDTH | HEIGHT | X | Y
 gkindex   init      3
 ; SLIDERS                   MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkCarAmp  init      0.2                                         ; Carrier Amplitude, 0 to 1
+gkCarAmp  init      0.2                                         ; Carrier amplitude, 0 to 1
 ; BORDERS    ITYPE, IFONT, ISIZE, IWIDTH, IHEIGHT, IX, IY
 
 ; TEXT BOXES         MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkCarRatio init      1                                          ; , .125 to 8
-gkModRatio init      1                                          ; , .125 to 8
-gkPeakDev init      0                                           ; Peak Deviation, 0 to 10000
+gkCarRatio init      1                                          ; Carrier frequency, .125 to 8
+gkModRatio init      1                                          ; Modulator frequency, .125 to 8
+gkPeakDev init      0                                           ; Peak deviation, 0 to 10000
 ; TEXT BOXES          TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; INSTRUCTIONS AND INFO PANEL

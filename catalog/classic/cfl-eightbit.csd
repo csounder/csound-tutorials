@@ -18,10 +18,10 @@ nchnls    =         2
           instr     1
           setksmps  1
 
-kparam1   init      12                  ; Param1, 0 to 255
-kparam2   init      8                   ; Param2, 0 to 255
-kparam3   init      63                  ; Param3, 0 to 255
-kparam4   init      4                   ; Param4, 0 to 255
+kparam1   init      12                  ; Param 1, 0 to 255
+kparam2   init      8                   ; Param 2, 0 to 255
+kparam3   init      63                  ; Param 3, 0 to 255
+kparam4   init      4                   ; Param 4, 0 to 255
 
 kSelector init      0                   ; Selector, 0 to 1
 

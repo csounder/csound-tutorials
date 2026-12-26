@@ -20,7 +20,7 @@ gOnOff@global:k init 1                                    // On/Off
 // value display boxes label | width | height | x | y
 
 // label                 | min | max | exp | type |  disp      | width | height | x  | y
-gfrq@global:k init 200                                    // Sine Freq., 30 to 3000
+gfrq@global:k init 200                                    // Sine frequency, 30 to 3000
 gpregain@global:k init 10                                 // Pregain, 0.001 to 100
 gpostgain@global:k init 0.4                               // Postgain, 0.001 to 1
 gshape1@global:k init 0                                   // Shape 1, 0 to 1

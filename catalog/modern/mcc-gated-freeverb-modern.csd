@@ -29,11 +29,11 @@ ginput@global:k init 0
 // value display boxes   label  | width | height | x | y
 
 // sliders                    min |  max | exp | type | disp         | width | height | x | y
-gRoomSize@global:k init 0.9                    // Room Size, 0 to 1
-gHFDamp@global:k init 0.2                      // High Frequency Damping, 0 to 1
-gmix@global:k init 0.75                        // Dry/Wet Mix, 0 to 1
-ggatethresh@global:k init 50                   // Gate Threshold, 0 to 90
-ggaterelease@global:k init 0.001               // Gate Release Time, 0.001 to 0.5
+gRoomSize@global:k init 0.9                    // Room size, 0 to 1
+gHFDamp@global:k init 0.2                      // High frequency damping, 0 to 1
+gmix@global:k init 0.75                        // Dry/wet mix, 0 to 1
+ggatethresh@global:k init 50                   // Gate threshold, 0 to 90
+ggaterelease@global:k init 0.001               // Gate release time, 0.001 to 0.5
 gingain@global:k init 0                        // Live Input Gain, 0 to 1
 gamp@global:k init 0.5                         // Amplitude, 0 to 1
 // set_initial_values  value | handle

@@ -35,8 +35,8 @@ gkindex   init      p4                              ; Index, -1000 to 1000
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; MIN  |   MAX | EXP | TYPE |    DISP   | WIDTH | HEIGHT | X | Y
-gkTrigFreq init      2                              ; Speed of Walk (Hz.), 0.1 to 20
-gkoutgain init      0.5                             ; Output Gain, 0 to 1
+gkTrigFreq init      2                              ; Speed of walk hz., 0.1 to 20
+gkoutgain init      0.5                             ; Output gain, 0 to 1
 
 ; INSTRUCTIONS AND INFO PANEL
 ; TEXT BOXES            TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y

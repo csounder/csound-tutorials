@@ -16,12 +16,12 @@ gkExit    init      0                                       ; Exit Example
 ; VALUE DISPLAY BOXES    WIDTH | HEIGHT | X |  Y
 
 ; MIN  | MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X | Y
-gkatt     init      0.01                                    ; Attack Time, 0.01 to 12
-gkdec     init      4                                       ; Decay Time, 0.01 to 8
-gksus     init      0.6                                     ; Sustain Level, 0 to 1
-gkrel     init      1                                       ; Release Time, 0.01 to 12
+gkatt     init      0.01                                    ; Attack time, 0.01 to 12
+gkdec     init      4                                       ; Decay time, 0.01 to 8
+gksus     init      0.6                                     ; Sustain level, 0 to 1
+gkrel     init      1                                       ; Release time, 0.01 to 12
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT  | X | Y | OPCODE
-gkPolyLimit init      1                                     ; Polyphony Limit, 1 to 127
+gkPolyLimit init      1                                     ; Polyphony limit, 1 to 127
 
 ; INSTRUCTIONS AND INFO PANEL
 ; TEXT BOXES            TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y

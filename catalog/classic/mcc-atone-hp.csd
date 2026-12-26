@@ -24,8 +24,8 @@ gkOnOff   init      1                           ; On/Off
 gkskip    init      0                           ; Initialisation 0-On 1-Off, 0 to 1
 
 ; SLIDERS                    MIN | MAX | EXP | TYPE |  DISP | WIDTH | HEIGHT | X | Y
-gkhp      init      2500                        ; Filter Cutoff, 20 to 20000
-gkgain    init      1                           ; Output Amplitude Scaling, 0 to 1
+gkhp      init      2500                        ; Filter cutoff, 20 to 20000
+gkgain    init      1                           ; Output amplitude scaling, 0 to 1
 
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE

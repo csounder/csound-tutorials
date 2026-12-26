@@ -69,7 +69,7 @@ step3:
   goto out
 step4:
   if kin4 != kin1 goto out  // If unequal go to output
-  gate1 = 1                 // Set gates
+  gate1 = 1                 // Set gates 2
   gate2 = 0
   gate3 = 0
   gate4 = 0

@@ -22,10 +22,10 @@ gOnOff@global:k init 1                   // On/Off(MIDI)
 // sliders                    min  |   max | exp | type |   disp     | width | height | x | y
 gamp@global:k init 0.03                  // Amplitude, 0 to 0.1
 gfreq@global:k init 400                  // Frequency, 20 to 20000
-gfiltq@global:k init 0.8                 // Filter Resonance, 0.8 to 0.9
-gfiltrate@global:k init 0.8              // Filter Rate, 0 to 0.0002
+gfiltq@global:k init 0.8                 // Filter resonance, 0.8 to 0.9
+gfiltrate@global:k init 0.8              // Filter rate, 0 to 0.0002
 gvibf@global:k init 5                    // Vibrato Frequency (hertz), 0 to 16
-gvamp@global:k init 0                    // Vibrato Amplitude, 0 to 0.1
+gvamp@global:k init 0                    // Vibrato amplitude, 0 to 0.1
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks    type | numx | numy | width | height | x | y | opcode | ins | starttim | dur

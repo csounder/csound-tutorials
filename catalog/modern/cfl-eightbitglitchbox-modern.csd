@@ -22,10 +22,10 @@ instr 1
   val:k init 0
   phase:k init 1
 
-  param1:k init 7    // Param1, 0 to 255
-  param2:k init 2    // Param2, 0 to 255
-  param3:k init 23   // Param3, 0 to 255
-  param4:k init 9    // Param4, 0 to 255
+  param1:k init 7    // Param 1, 0 to 255
+  param2:k init 2    // Param 2, 0 to 255
+  param3:k init 23   // Param 3, 0 to 255
+  param4:k init 9    // Param 4, 0 to 255
   Selector:k init 1  // Selector, 1 to 9
 
   // kval = (kt*((kt>>7|kt>>2)&23&kt>>9)) & 255

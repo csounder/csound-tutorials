@@ -15,119 +15,119 @@ nchnls    =         2
 ; ; by Iain McCurdy
 ; ; Adapted for CsoundForLive by Colman O'Reilly
 ; ; www.csoundforlive.com
-gkmodes   init      0.5   ; Num Of Modes, 0 to 50
+gkmodes   init      0.5   ; Number of modes, 0 to 50
 gksound   init      8     ; Sound, 0 to 19
-gklfoamp  init      0     ; Lfo Amp, 0 to 50
-gklforate init      4.7   ; Lfo Rate, 0 to 20
-gkq       init      0     ; Filter Q, 0 to 0.99
+gklfoamp  init      0     ; LFO: Amplitude, 0 to 50
+gklforate init      4.7   ; LFO: Rate, 0 to 20
+gkq       init      0     ; Filter: Q, 0 to 0.99
 gkcenttmp init      0     ; Cents, -100 to 100
 gksemi    init      0     ; Semitones, -12 to 12
-gkfqstart init      20000 ; Filt Start, 20 to 20000
-gkfqtime  init      1     ; Filt Dur, 0.01 to 5
-gkfqend   init      20000 ; Filt End, 20 to 20000
-gklfotype init      1     ; LFO Shape, 0 to 5
-gkatt     init      0.001 ; Attack, 0.001 to 1
-gkdec     init      1     ; Decay, 0 to 1
-gksus     init      1     ; Sustain, 0 to 1
-gkrel     init      0.3   ; Release, 0 to 1
-gkvoices  init      12    ; Num Of Voices, 1 to 16
-gkdelfo   init      0.5   ; Lfo Onset Delay, 0 to 30
-gkrto1_   init      0     ; Ratio01
+gkfqstart init      20000 ; Filter: Start, 20 to 20000
+gkfqtime  init      1     ; Filter: Duration, 0.01 to 5
+gkfqend   init      20000 ; Filter: End, 20 to 20000
+gklfotype init      1     ; LFO: Shape, 0 to 5
+gkatt     init      0.001 ; Envelope: Attack, 0.001 to 1
+gkdec     init      1     ; Envelope: Decay, 0 to 1
+gksus     init      1     ; Envelope: Sustain, 0 to 1
+gkrel     init      0.3   ; Envelope: Release, 0 to 1
+gkvoices  init      12    ; Number of voices, 1 to 16
+gkdelfo   init      0.5   ; LFO: Onset delay, 0 to 30
+gkrto1_   init      0     ; Ratios: 01
 gkrto1    init      0
-gkrto2_   init      0     ; Ratio02
+gkrto2_   init      0     ; Ratios: 02
 gkrto2    init      0
-gkrto3_   init      0     ; Ratio03
+gkrto3_   init      0     ; Ratios: 03
 gkrto3    init      0
-gkrto4_   init      0     ; Ratio04
+gkrto4_   init      0     ; Ratios: 04
 gkrto4    init      0
-gkrto5_   init      0     ; Ratio05
+gkrto5_   init      0     ; Ratios: 05
 gkrto5    init      0
-gkrto6_   init      0     ; Ratio06
+gkrto6_   init      0     ; Ratios: 06
 gkrto6    init      0
-gkrto7_   init      0     ; Ratio07
+gkrto7_   init      0     ; Ratios: 07
 gkrto7    init      0
-gkrto8_   init      0     ; Ratio08
+gkrto8_   init      0     ; Ratios: 08
 gkrto8    init      0
-gkrto9_   init      0     ; Ratio09
+gkrto9_   init      0     ; Ratios: 09
 gkrto9    init      0
-gkrto10_  init      1000  ; Ratio10, 0 to 5000
+gkrto10_  init      1000  ; Ratios: 10, 0 to 5000
 gkrto10   init      1000
-gkrto11_  init      1100  ; Ratio11, 0 to 5000
+gkrto11_  init      1100  ; Ratios: 11, 0 to 5000
 gkrto11   init      1100
-gkrto12_  init      1200  ; Ratio12, 0 to 5000
+gkrto12_  init      1200  ; Ratios: 12, 0 to 5000
 gkrto12   init      1200
-gkrto13_  init      1300  ; Ratio13, 0 to 5000
+gkrto13_  init      1300  ; Ratios: 13, 0 to 5000
 gkrto13   init      1300
-gkrto14_  init      1400  ; Ratio14, 0 to 5000
+gkrto14_  init      1400  ; Ratios: 14, 0 to 5000
 gkrto14   init      1400
-gkrto15_  init      1500  ; Ratio15, 0 to 5000
+gkrto15_  init      1500  ; Ratios: 15, 0 to 5000
 gkrto15   init      1500
-gkrto16_  init      100   ; Ratio16, 0 to 5000
+gkrto16_  init      100   ; Ratios: 16, 0 to 5000
 gkrto16   init      100
-gkrto17_  init      1700  ; Ratio17, 0 to 5000
+gkrto17_  init      1700  ; Ratios: 17, 0 to 5000
 gkrto17   init      1700
-gkrto18_  init      1800  ; Ratio18, 0 to 5000
+gkrto18_  init      1800  ; Ratios: 18, 0 to 5000
 gkrto18   init      1800
-gkrto19_  init      1900  ; Ratio19, 0 to 5000
+gkrto19_  init      1900  ; Ratios: 19, 0 to 5000
 gkrto19   init      1900
-gkrto20_  init      2000  ; Ratio20, 0 to 5000
+gkrto20_  init      2000  ; Ratios: 20, 0 to 5000
 gkrto20   init      2000
-gkrto21_  init      2100  ; Ratio21, 0 to 5000
+gkrto21_  init      2100  ; Ratios: 21, 0 to 5000
 gkrto21   init      2100
-gkrto22_  init      2200  ; Ratio22, 0 to 5000
+gkrto22_  init      2200  ; Ratios: 22, 0 to 5000
 gkrto22   init      2200
-gkrto23_  init      100   ; Ratio23, 0 to 5000
+gkrto23_  init      100   ; Ratios: 23, 0 to 5000
 gkrto23   init      100
-gkrto24_  init      100   ; Ratio24, 0 to 5000
+gkrto24_  init      100   ; Ratios: 24, 0 to 5000
 gkrto24   init      100
-gkQ1      init      1     ; Q1, 0.01 to 1
-gkQ2      init      1     ; Q2, 0.01 to 1
-gkQ3      init      1     ; Q3, 0.01 to 1
-gkQ4      init      1     ; Q4, 0.01 to 1
-gkQ5      init      1     ; Q5, 0.01 to 1
-gkQ6      init      1     ; Q6, 0.01 to 1
-gkQ7      init      1     ; Q7, 0.01 to 1
-gkQ8      init      1     ; Q8, 0.01 to 1
-gkQ9      init      1     ; Q9, 0.01 to 1
-gkQ10     init      1     ; Q10, 0.01 to 1
-gkQ11     init      1     ; Q11, 0.01 to 1
-gkQ12     init      1     ; Q12, 0.01 to 1
-gkQ13     init      1     ; Q13, 0.01 to 1
-gkQ14     init      1     ; Q14, 0.01 to 1
-gkQ15     init      1     ; Q15, 0.01 to 1
-gkQ16     init      1     ; Q16, 0.01 to 1
-gkQ17     init      1     ; Q17, 0.01 to 1
-gkQ18     init      1     ; Q18, 0.01 to 1
-gkQ19     init      1     ; Q19, 0.01 to 1
-gkQ20     init      1     ; Q20, 0.01 to 1
-gkQ21     init      1     ; Q21, 0.01 to 1
-gkQ22     init      1     ; Q22, 0.01 to 1
-gkQ23     init      1     ; Q23, 0.01 to 1
-gkQ24     init      1     ; Q24, 0.01 to 1
-gkAmp1    init      1     ; Amp1, 0.01 to 1
-gkAmp2    init      1     ; Amp2, 0.01 to 1
-gkAmp3    init      1     ; Amp3, 0.01 to 1
-gkAmp4    init      1     ; Amp4, 0.01 to 1
-gkAmp5    init      1     ; Amp5, 0.01 to 1
-gkAmp6    init      1     ; Amp6, 0.01 to 1
-gkAmp7    init      0     ; Amp7, 0 to 1
-gkAmp8    init      1     ; Amp8, 0.01 to 1
-gkAmp9    init      1     ; Amp9, 0.01 to 1
-gkAmp10   init      1     ; Amp10, 0.01 to 1
-gkAmp11   init      1     ; Amp11, 0.01 to 1
-gkAmp12   init      1     ; Amp12, 0.01 to 1
-gkAmp13   init      1     ; Amp13, 0.01 to 1
-gkAmp14   init      1     ; Amp14, 0.01 to 1
-gkAmp15   init      1     ; Amp15, 0.01 to 1
-gkAmp16   init      1     ; Amp16, 0.01 to 1
-gkAmp17   init      1     ; Amp17, 0.01 to 1
-gkAmp18   init      1     ; Amp18, 0.01 to 1
-gkAmp19   init      1     ; Amp19, 0.01 to 1
-gkAmp20   init      1     ; Amp20, 0.01 to 1
-gkAmp21   init      1     ; Amp21, 0.01 to 1
-gkAmp22   init      1     ; Amp22, 0.01 to 1
-gkAmp23   init      1     ; Amp23, 0.01 to 1
-gkAmp24   init      0.5   ; Amp24, 0.01 to 1
+gkQ1      init      1     ; Q of each mode: 1, 0.01 to 1
+gkQ2      init      1     ; Q of each mode: 2, 0.01 to 1
+gkQ3      init      1     ; Q of each mode: 3, 0.01 to 1
+gkQ4      init      1     ; Q of each mode: 4, 0.01 to 1
+gkQ5      init      1     ; Q of each mode: 5, 0.01 to 1
+gkQ6      init      1     ; Q of each mode: 6, 0.01 to 1
+gkQ7      init      1     ; Q of each mode: 7, 0.01 to 1
+gkQ8      init      1     ; Q of each mode: 8, 0.01 to 1
+gkQ9      init      1     ; Q of each mode: 9, 0.01 to 1
+gkQ10     init      1     ; Q of each mode: 10, 0.01 to 1
+gkQ11     init      1     ; Q of each mode: 11, 0.01 to 1
+gkQ12     init      1     ; Q of each mode: 12, 0.01 to 1
+gkQ13     init      1     ; Q of each mode: 13, 0.01 to 1
+gkQ14     init      1     ; Q of each mode: 14, 0.01 to 1
+gkQ15     init      1     ; Q of each mode: 15, 0.01 to 1
+gkQ16     init      1     ; Q of each mode: 16, 0.01 to 1
+gkQ17     init      1     ; Q of each mode: 17, 0.01 to 1
+gkQ18     init      1     ; Q of each mode: 18, 0.01 to 1
+gkQ19     init      1     ; Q of each mode: 19, 0.01 to 1
+gkQ20     init      1     ; Q of each mode: 20, 0.01 to 1
+gkQ21     init      1     ; Q of each mode: 21, 0.01 to 1
+gkQ22     init      1     ; Q of each mode: 22, 0.01 to 1
+gkQ23     init      1     ; Q of each mode: 23, 0.01 to 1
+gkQ24     init      1     ; Q of each mode: 24, 0.01 to 1
+gkAmp1    init      1     ; Amplitude: 1, 0.01 to 1
+gkAmp2    init      1     ; Amplitude: 2, 0.01 to 1
+gkAmp3    init      1     ; Amplitude: 3, 0.01 to 1
+gkAmp4    init      1     ; Amplitude: 4, 0.01 to 1
+gkAmp5    init      1     ; Amplitude: 5, 0.01 to 1
+gkAmp6    init      1     ; Amplitude: 6, 0.01 to 1
+gkAmp7    init      0     ; Amplitude: 7, 0 to 1
+gkAmp8    init      1     ; Amplitude: 8, 0.01 to 1
+gkAmp9    init      1     ; Amplitude: 9, 0.01 to 1
+gkAmp10   init      1     ; Amplitude: 10, 0.01 to 1
+gkAmp11   init      1     ; Amplitude: 11, 0.01 to 1
+gkAmp12   init      1     ; Amplitude: 12, 0.01 to 1
+gkAmp13   init      1     ; Amplitude: 13, 0.01 to 1
+gkAmp14   init      1     ; Amplitude: 14, 0.01 to 1
+gkAmp15   init      1     ; Amplitude: 15, 0.01 to 1
+gkAmp16   init      1     ; Amplitude: 16, 0.01 to 1
+gkAmp17   init      1     ; Amplitude: 17, 0.01 to 1
+gkAmp18   init      1     ; Amplitude: 18, 0.01 to 1
+gkAmp19   init      1     ; Amplitude: 19, 0.01 to 1
+gkAmp20   init      1     ; Amplitude: 20, 0.01 to 1
+gkAmp21   init      1     ; Amplitude: 21, 0.01 to 1
+gkAmp22   init      1     ; Amplitude: 22, 0.01 to 1
+gkAmp23   init      1     ; Amplitude: 23, 0.01 to 1
+gkAmp24   init      0.5   ; Amplitude: 24, 0.01 to 1
 
           zakinit   3, 3
 
@@ -239,7 +239,7 @@ gkrto24   =         gkrto24_ * 0.01
 
 kbase     =         440
 gkbase    tonek     kbase, 20
-kQ        init      1000  ; Q Main, 10 to 9999
+kQ        init      1000  ; Q main, 10 to 9999
 gkQ       tonek     kQ, 20
 
 gkdensity =         10

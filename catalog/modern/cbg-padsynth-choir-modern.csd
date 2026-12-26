@@ -23,25 +23,25 @@ Curve:i = -1
 gFadeMap@global:i = ftgen(54, 0, 6, -16, 0, 3, -Curve, 1, 3, Curve, 0)
 
 instr 1
-  gLegatoOnOff@global:k init 0                     // LegatoOnOff
-  gLegType@global:k init 1                         // LegType, 1 to 2: Line | Curve
-  gLegTime@global:k init 0.2                       // LegTime, 0 to 3
-  gPBRange@global:k init 2                         // PBRange, 0 to 48
+  gLegatoOnOff@global:k init 0                     // Legato: On
+  gLegType@global:k init 1                         // Legato: Type, 1 to 2: Line | Curve
+  gLegTime@global:k init 0.2                       // Legato: Time, 0 to 3
+  gPBRange@global:k init 2                         // Legato: Bend range, 0 to 48
 
   MOUSE_DOWN_LEFT:k = chnget:k("MOUSE_DOWN_LEFT")  // left click status (only allowing a reinit when the mouse button is released smooths interaction)
   if timeinstk() == 1 then
   MOUSE_DOWN_LEFT = 1
   endif
-  gVoice@global:k init 26                          // Voice, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
-  Voice2:i = 30                                    // Voice2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
+  gVoice@global:k init 26                          // Main: Voice, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
+  Voice2:i = 30                                    // Voice 2: Voice 2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
   gVoice2@global:k init Voice2
-  gVoiceMix@global:k init 0                        // VoiceMix, 0 to 1
+  gVoiceMix@global:k init 0                        // Voice 2: Manual, 0 to 1
   if trigger(MOUSE_DOWN_LEFT, 0.5, 1) == 1 then    // when left click is released update these values
-  gkBW@global:k init 100                           // BW, 1 to 999
-  gBW_V2@global:k init 200                         // BW_V2, 1 to 999
-  gkPartScal@global:k init 1                       // PartScal, 1 to 30
+  gkBW@global:k init 100                           // Main: Bandwidth, 1 to 999
+  gBW_V2@global:k init 200                         // Voice 2: Bandwidth, 1 to 999
+  gkPartScal@global:k init 1                       // Main: Partial scaling, 1 to 30
   gHarmStr@global:k = chnget:k("HarmStr")
-  gTabSize@global:k init 16                        // TabSize, 1 to 24
+  gTabSize@global:k init 16                        // Main: Table size, 1 to 24
   gBW1@global:k = limit(gkBW * table:k(24, gBW_Kybd), 1, 999)
   gBW2@global:k = limit(gkBW * table:k(27, gBW_Kybd), 1, 999)
   gBW3@global:k = limit(gkBW * table:k(30, gBW_Kybd), 1, 999)
@@ -110,26 +110,26 @@ instr 1
 
   endif
 
-  gAAtt@global:k init 0.5                          // AAtt, 0.001 to 5
-  gADec@global:k init 0.01                         // ADec, 0.001 to 5
-  gASus@global:k init 1                            // ASus, 0 to 1
-  gARel@global:k init 0.5                          // ARel, 0.001 to 5
-  gAGain@global:k init 0.4                         // AGain, 0 to 5
+  gAAtt@global:k init 0.5                          // Amplitude envelope: Attack, 0.001 to 5
+  gADec@global:k init 0.01                         // Amplitude envelope: Decay, 0.001 to 5
+  gASus@global:k init 1                            // Amplitude envelope: Sustain, 0 to 1
+  gARel@global:k init 0.5                          // Amplitude envelope: Release, 0.001 to 5
+  gAGain@global:k init 0.4                         // Meter gain, 0 to 5
 
-  gFOnOff@global:k init 1                          // FOnOff
-  gFiltLowCut@global:k init 20                     // FiltLowCut, 20 to 8000
-  gFiltCF@global:k init 150                        // FiltCF, 20 to 8000
-  gFiltBW@global:k init 1                          // FiltBW, 0.1 to 10
-  gFiltGain@global:k init 12                       // FiltGain, -24 to 24
-  gFiltHighCut@global:k init 20000                 // FiltHighCut, 100 to 20000
+  gFOnOff@global:k init 1                          // Filter envelope: On
+  gFiltLowCut@global:k init 20                     // Filter envelope: Low cut, 20 to 8000
+  gFiltCF@global:k init 150                        // Filter envelope: Frequency, 20 to 8000
+  gFiltBW@global:k init 1                          // Filter envelope: Bandwidth, 0.1 to 10
+  gFiltGain@global:k init 12                       // Filter envelope: Gain, -24 to 24
+  gFiltHighCut@global:k init 20000                 // Filter envelope: High cut, 100 to 20000
 
-  gRSend@global:k init 0.5                         // RSend, 0 to 1
-  gRSize@global:k init 0.85                        // RSize, 0 to 0.99
-  gR__CF@global:k init 8000                        // R__CF, 20 to 20000
+  gRSend@global:k init 0.5                         // Reverb: Send, 0 to 1
+  gRSize@global:k init 0.85                        // Reverb: Size, 0 to 0.99
+  gR__CF@global:k init 8000                        // Reverb: Damping, 20 to 20000
 
   gMonoStereo@global:k init 1
 
-  gExciterAmount@global:k init 0                   // ExciterAmount, 0 to 100
+  gExciterAmount@global:k init 0                   // Exciter: Amount, 0 to 100
   if trigger:k(gExciterAmount, 0.1, 2) == 1 then
   reinit UPDATE_EXCITER
   endif
@@ -139,12 +139,12 @@ UPDATE_EXCITER:
   else
 
   endif
-  gExciterFreq@global:k init 3000                  // ExciterFreq, 1000 to 10000
+  gExciterFreq@global:k init 3000                  // Exciter: Frequency, 1000 to 10000
 
-  gV2OnOff@global:k init 1                         // V2OnOff
+  gV2OnOff@global:k init 1                         // Voice 2: On
   if gV2OnOff == 1 then
 
-  gVoice2 init 30                                  // Voice2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
+  gVoice2 init 30                                  // Voice 2: Voice 2 2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
   endif
 endin
 

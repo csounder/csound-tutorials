@@ -22,9 +22,9 @@ gOnOff@global:k init 1                        // On/Off
 // sliders                   min   | max | exp | type |    disp   | width | height | x  | y
 gdepth@global:k init 0.95                     // Depth, 0 to 1
 ggain@global:k init 1                         // Gain, 0 to 20
-gLFOdepth@global:k init 0.1                   // LFO Depth, 0 to .5
-gLFOoffset@global:k init 0.11                 // LFO Offset, 0 to 1
-gLFOspeed@global:k init 0.17                  // LFO Speed, .001 to 2000
+gLFOdepth@global:k init 0.1                   // LFO depth, 0 to .5
+gLFOoffset@global:k init 0.11                 // LFO offset, 0 to 1
+gLFOspeed@global:k init 0.17                  // LFO speed, .001 to 2000
 // general_text_settings   size | font |  align | red | green | blue
 
 // flbutbank  type | numx | numy | width | height | x | y | opcode

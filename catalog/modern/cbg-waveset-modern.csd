@@ -16,15 +16,15 @@ nchnls = 2
 // Author: Iain McCurdy (2012)
 
 instr 1
-  rep:k init 1                                            // repeats, 1 to 100
-  mult:k init 1                                           // mult, 1 to 100
-  level:k init 0.7                                        // level, 0 to 1
-  reset:k init 0                                          // reset
-  thresh:k init 1                                         // thresh, 0 to 1
-  rate:k init 0                                           // rate, 0 to 5
+  rep:k init 1                                            // Repeats, 1 to 100
+  mult:k init 1                                           // Mult, 1 to 100
+  level:k init 0.7                                        // Level, 0 to 1
+  reset:k init 0                                          // Reset
+  thresh:k init 1                                         // Threshold, 0 to 1
+  rate:k init 0                                           // Rate, 0 to 5
   ktrigger:k = trigger(reset, 0.5, 0)
   kmetro:k = metro(rate, 0.99)
-  freeze:k init 0                                         // freeze
+  freeze:k init 0                                         // Freeze
   // asigL, asigR    diskin2    "Songpan.wav",1,0,1            ;USE SOUND FILE FOR TESTING
   sigL:a = diskin2:a("fox.wav", 1, 0, 1)                  // the live input
   sigR:a = sigL

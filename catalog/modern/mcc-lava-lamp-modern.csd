@@ -61,14 +61,14 @@ instr InitialiseXYpads
 endin
 
 instr 1
-  LFOspeed:k = 0                           // LFOspeed
-  LFO_OS:k = 0                             // lfo_os
-  LFOshape:k = 0                           // LFOshape
-  LFOdepth:k = 0                           // LFOdepth
-  kamp:k = 0                               // amp
-  kpan:k = 0                               // pan
-  DelTim:k = 0                             // DelTim
-  DelSnd:k = 0                             // DelSnd
+  LFOspeed:k = 0                           // LFO speed
+  LFO_OS:k = 0                             // LFO offset
+  LFOshape:k = 0                           // LFO shape
+  LFOdepth:k = 0                           // LFO depth
+  kamp:k = 0                               // Amplitude
+  kpan:k = 0                               // Pan
+  DelTim:k = 0                             // Delay time
+  DelSnd:k = 0                             // Delay sound
 
   LFOspeed = expcurve(LFOspeed, 6)
   LFOspeed = scale(LFOspeed, 40, 0.01)

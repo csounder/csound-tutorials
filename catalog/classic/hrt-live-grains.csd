@@ -103,11 +103,11 @@ kon       =         0
           instr     1                            ; master instrument
 ; ;get live input and write to buffer (ftable) giLiveBuf
 aLiveInPre diskin2   "fox.wav", 1, 0, 1          ; the live input
-kingaindb init      -7.47692                     ; ingaindb, -40 to 12
+kingaindb init      -7.47692                     ; Input gain, -40 to 12
 kLiveInGain =         ampdb(kingaindb)
 aLiveInPost =         aLiveInPre * kLiveInGain
 iphasfreq =         1 / (ftlen(giLiveBuf) / sr)  ; phasor frequency
-kfreeze   init      0                            ; freeze
+kfreeze   init      0                            ; Granular: On
 kphasfreq =         (kfreeze == 1 ? 0 : iphasfreq)
 awritpnt  phasor    kphasfreq
           tablew    aLiveInPost, awritpnt, giLiveBuf, 1, 0, 1
@@ -117,7 +117,7 @@ awritpnt  phasor    kphasfreq
 
 ; ;show live input
 gkTrigDisp metro     10
-gkshowdb  init      1                            ; showdb, 0 to 1: raw amps | dB
+gkshowdb  init      1                            ; Range, 0 to 1: raw amps | dB
 gkdbrange init      50                           ; dbrange, 1 to 1e+12
           ShowLED_a "LiveInPre", aLiveInPre, gkTrigDisp, gkshowdb, gkdbrange
           ShowOver_a "LiveInPreOver", aLiveInPre, gkTrigDisp, 2
@@ -125,7 +125,7 @@ gkdbrange init      50                           ; dbrange, 1 to 1e+12
           ShowOver_a "LiveInPostOver", aLiveInPost, gkTrigDisp, 2
 
 ; ;select shape of the grain envelope and show it
-kwinshape init      8                            ; winshape, 0 to 8: Hamming | von Hann | Triangle | Blackman | Blackman-Harris | Gauss | Kaiser | Rectangle | Sync
+kwinshape init      8                            ; Granular: Select window function, 0 to 8: Hamming | von Hann | Triangle | Blackman | Blackman-Harris | Gauss | Kaiser | Rectangle | Sync
 ; 5=Gauss, 6=Kaiser, 7=Rectangle, 8=Sync
           event_i   "i", 10, 0, -1, i(kwinshape)+1
 
@@ -139,7 +139,7 @@ kchanged  changed   kwinshape                    ; sends 1 if the windowshape ha
 
           instr     2                            ; creates the pointer for reading the buffer giLiveBuf
 iphasfreq =         p4                           ; usual phasor frequency (calculated and sent by instr 1)
-kfreeze   init      0                            ; freeze
+kfreeze   init      0                            ; Granular: On
 kphasfreq =         (kfreeze == 1 ? 0 : iphasfreq) ; otherwise use kphasfreq
 areadpnt  phasor    kphasfreq
           chnset    areadpnt, "readpnt"          ; sends areadpnt to the channel 'readpnt'
@@ -150,14 +150,14 @@ areadpnt  phasor    kphasfreq
 iwin      =         p4                           ; shape of the grain window
 ifiltab   =         giLiveBuf                    ; buffer to read
 apnt      init      0                            ; initializing the read pointer
-kgrainrate init      151.829                     ; grainrate, 1 to 1000
-kgrainsize init      100                         ; grainsize, 1 to 1000
-kcent     init      0                            ; transp, -10000 to 10000
-kgraindb  init      -2.55484                     ; outgaindb, -40 to 12
+kgrainrate init      151.829                     ; Granular: Grain rate, 1 to 1000
+kgrainsize init      100                         ; Granular: Grain size, 1 to 1000
+kcent     init      0                            ; Granular: Transposition, -10000 to 10000
+kgraindb  init      -2.55484                     ; Output gain, -40 to 12
 kgrainamp =         ampdb(kgraindb)
-kdist     init      1                            ; dist, 0 to 1
-kposrand  init      1.88679                      ; posrand, 0 to 1000
-kcentrand init      0                            ; centrand, 0 to 1000
+kdist     init      1                            ; Granular: Periodic, 0 to 1
+kposrand  init      1.88679                      ; Granular: Position random, 0 to 1000
+kcentrand init      0                            ; Granular: Cents random, 0 to 1000
 icosintab =         giCosine                     ; ftable with a cosine waveform
 idisttab  =         giDisttab                    ; ftable with values for scattered distribution
 apnt      chnget    "readpnt"                    ; pointer generated

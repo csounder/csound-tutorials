@@ -167,28 +167,28 @@ opcode sspline, k, Kiii
 endop
 
 instr 1                                    // read in widgets (always on)
-  gInput@global:k init 1                   // Input, 1 to 3: Rubbing | Strike | Live
-  gMovement@global:k init 1                // Movement, 1 to 2: Random | Circular
-  gkQ@global:k init 2000                   // Q, 1 to 10000
-  ImpDB:k init 0                           // ImpDB, -70 to 0
-  gHPF@global:k init 20                    // HPF, 20 to 20000
-  gLPF@global:k init 20000                 // LPF, 20 to 20000
-  gJitDep@global:k init 0.4                // JitDep, 0 to 5
-  gJitRte@global:k init 3                  // JitRte, 0.01 to 100
-  gbright = 0                              // bright, -4 to 4
-  gdetune@global:k = 0                     // detune, 0 to 5
+  gInput@global:k init 1                   // Excitation: Input, 1 to 3: Rubbing | Strike | Live
+  gMovement@global:k init 1                // Excitation: Movement, 1 to 2: Random | Circular
+  gkQ@global:k init 2000                   // Resonators: Q, 1 to 10000
+  ImpDB:k init 0                           // Excitation: Amplitude, -70 to 0
+  gHPF@global:k init 20                    // Excitation: Highpass, 20 to 20000
+  gLPF@global:k init 20000                 // Excitation: Lowpass, 20 to 20000
+  gJitDep@global:k init 0.4                // Excitation: Jit depth, 0 to 5
+  gJitRte@global:k init 3                  // Excitation: Jit rate, 0.01 to 100
+  gbright = 0                              // Resonators: Brightness, -4 to 4
+  gdetune@global:k = 0                     // Tuning: Detune, 0 to 5
   gdetune = portk(gdetune, 0.1)
-  gshift@global:k = 0                      // shift, 0 to 127
+  gshift@global:k = 0                      // Tuning: Shift, 0 to 127
   gshift = portk(gshift, 0.1)
-  gcompress@global:k = 0                   // compress, 0 to 1
+  gcompress@global:k = 0                   // Tuning: Compress, 0 to 1
   gcompress = portk(gcompress, 0.1)
-  gmonopoly@global:k init 0                // monopoly
-  gGlissTime@global:k init 0.1             // GlissTime, 0.005 to 5
-  gsound@global:k init 4                   // sound, 1 to 27: Single | Dahina | Banyan | Xylophone | Tibetan Bowl 180mm | Spinel Sphere | Pot Lid | Red Cedar Wood Plate | Tubular Bell | Redwood Wood Plate | Douglas Fir Wood Plate | Uniform Wooden Bar | Uniform Aluminium Bar | Vibraphone 1 | Vibraphone 2 | Chladni Plates | Tibetan Bowl 152mm | Tibetan Bowl 140mm | Wine Glass | Small Handbell | Albert Clock Bell | Wood Block | Harmonic 10 | Harmonic 20 | Harmonic 30 | Harmonic Odd 10 | Harmonic Odd 20
-  gChoMix@global:k init 0.5                // ChoMix, 0 to 1
-  gChoRte@global:k init 0.96               // ChoRte, 0 to 20
-  gChoDep@global:k init 0.01               // ChoDep, 0 to 0.1
-  gOutLev@global:k = 0.25                  // OutLev, 0 to 1
+  gmonopoly@global:k init 0                // Polyphony: Polyphonic
+  gGlissTime@global:k init 0.1             // Polyphony: Glide time, 0.005 to 5
+  gsound@global:k init 4                   // Resonators: Instrument, 1 to 27: Single | Dahina | Banyan | Xylophone | Tibetan Bowl 180mm | Spinel Sphere | Pot Lid | Red Cedar Wood Plate | Tubular Bell | Redwood Wood Plate | Douglas Fir Wood Plate | Uniform Wooden Bar | Uniform Aluminium Bar | Vibraphone 1 | Vibraphone 2 | Chladni Plates | Tibetan Bowl 152mm | Tibetan Bowl 140mm | Wine Glass | Small Handbell | Albert Clock Bell | Wood Block | Harmonic 10 | Harmonic 20 | Harmonic 30 | Harmonic Odd 10 | Harmonic Odd 20
+  gChoMix@global:k init 0.5                // Chorus: Mix, 0 to 1
+  gChoRte@global:k init 0.96               // Chorus: Rate, 0 to 20
+  gChoDep@global:k init 0.01               // Chorus: Depth, 0 to 0.1
+  gOutLev@global:k = 0.25                  // Output level, 0 to 1
   gOutLev = port(gOutLev, 0.05)
   gImpAmp@global:k = ampdbfs(ImpDB)        // convert from dB value to amp value
   gbright = port(gbright, 0.02)            // smooth changes using portamento
@@ -218,7 +218,7 @@ instr 3                                    // impulse and modal resonators instr
   inum:i = p4                              // note number
 
   // polyphony control
-  PolyLimit:i = 5                          // PolyLimit, 0 to 20
+  PolyLimit:i = 5                          // Polyphony: Limit, 0 to 20
   if PolyLimit > 0 then
   gactive init i(gactive) + 1              // increment note counter
   if gactive > PolyLimit then              // if polyphony is exceeded (through the addition of new note)
@@ -308,7 +308,7 @@ RESTART_INSTRUMENT2:
 
   // polyphony limit envelope
   if PolyLimit > 0 then
-  RelTim:i = 0.2                           // RelTim, 0.01 to 5
+  RelTim:i = 0.2                           // Polyphony: Release time, 0.01 to 5
   RelEnv:a = linsegr:a(1, RelTim, 0)
   modes = modes * RelEnv
   endif

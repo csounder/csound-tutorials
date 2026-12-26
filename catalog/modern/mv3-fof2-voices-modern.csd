@@ -27,7 +27,7 @@ instr 1
   bn1:k = line:k(p8, p3, p9)
 
   fund:k = p5  // frequenza fondamentale
-  oct:k = 0    // indice di ottavizzazione
+  oct:k = 0    // Indice di ottavizzazione
   // 0.003,0.02,0.007 valori consigliati per la sintesi vocale
   ris:k = 0.003
   kdur:k = 0.02

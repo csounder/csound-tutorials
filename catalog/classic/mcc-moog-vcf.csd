@@ -20,10 +20,10 @@ gkOnOff   init      1                          ; On/Off
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                    MIN | MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X   | Y
-gkfco     init      1200                       ; Filter Cutoff, 20 to 20000
+gkfco     init      1200                       ; Filter cutoff, 20 to 20000
 gkres     init      0.6                        ; Resonance, 0 to 1
-gkfrq     init      100                        ; Oscillator Frequency, 20 to 20000
-gkgain    init      0.5                        ; Output Amplitude Scaling, 0 to 1
+gkfrq     init      100                        ; Oscillator frequency, 20 to 20000
+gkgain    init      0.5                        ; Output amplitude scaling, 0 to 1
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkskip    init      0                          ; Initialisation 0-On 1-Off, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS  VALUE | HANDLE

@@ -21,16 +21,16 @@ gkOnOff   init      1                                ; On/Off
 ; VALUE DISPLAY BOXES     WIDTH | HEIGHT | X |  Y
 
 ; MIN  | MAX | EXP | TYPE |   DISP      | WIDTH | HEIGHT | X | Y
-gkClusterFrq init      0.5                           ; Cluster Frequency, .1 to 10
+gkClusterFrq init      0.5                           ; Cluster frequency, .1 to 10
 gkOctMin  init      9                                ; , 4 to 14
 gkOctMax  init      12                               ; Pitch Range (oct), 4 to 14
-gkSpread  init      0.5                              ; Event Spread, 0 to 10
+gkSpread  init      0.5                              ; Event spread, 0 to 10
 gkDurMin  init      1                                ; , 0.01 to 10
-gkDurMax  init      3                                ; Duration Range, 0.01 to 10
-gkPanSprd init      0.5                              ; Panning Spread, 0 to 0.5
+gkDurMax  init      3                                ; Duration range, 0.01 to 10
+gkPanSprd init      0.5                              ; Panning spread, 0 to 0.5
 gkGainMin init      0                                ; , 0 to 1
-gkGainMax init      1                                ; Gain Range, 0 to 1
-gkAttTim  init      0                                ; Attack Time, 0 to 0.5
+gkGainMax init      1                                ; Gain range, 0 to 1
+gkAttTim  init      0                                ; Attack time, 0 to 0.5
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X  | Y | OPCODE
 gkEvents  init      3                                ; Number of Events, 1 to 100
 

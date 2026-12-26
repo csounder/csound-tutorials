@@ -19,7 +19,7 @@ instr 1                                      // simple sine tone synthesizer wit
   amp:i = 0.2 * p5 / 127
 
   // pitch bend information is read
-  SemitoneBendRange:k init 12                // BendRange, 1 to 24
+  SemitoneBendRange:k init 12                // Bend range, 1 to 24
   imin:i = 0                                 // equilibrium position
   imax:i = i(SemitoneBendRange) * 0.0833333  // MAX PITCH DISPLACEMENT (IN oct FORMAT)
   bend:k init 0                              // PITCH BEND VARIABLE (IN oct FORMAT)

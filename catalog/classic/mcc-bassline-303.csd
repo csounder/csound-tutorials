@@ -41,99 +41,99 @@ kOnOff    =         0
           endif
 gkOnOff   init      0
 
-gkNote1   init      60                        ; Note1, 12 to 96
-gkNote2   init      60                        ; Note2, 12 to 96
-gkNote3   init      60                        ; Note3, 12 to 96
-gkNote4   init      60                        ; Note4, 12 to 96
-gkNote5   init      60                        ; Note5, 12 to 96
-gkNote6   init      60                        ; Note6, 12 to 96
-gkNote7   init      60                        ; Note7, 12 to 96
-gkNote8   init      60                        ; Note8, 12 to 96
-gkNote9   init      60                        ; Note9, 12 to 96
-gkNote10  init      60                        ; Note10, 12 to 96
-gkNote11  init      60                        ; Note11, 12 to 96
-gkNote12  init      60                        ; Note12, 12 to 96
-gkNote13  init      60                        ; Note13, 12 to 96
-gkNote14  init      60                        ; Note14, 12 to 96
-gkNote15  init      60                        ; Note15, 12 to 96
-gkNote16  init      60                        ; Note16, 12 to 96
-gkOn1     init      1                         ; On1
-gkOn2     init      0                         ; On2
-gkOn3     init      0                         ; On3
-gkOn4     init      0                         ; On4
-gkOn5     init      1                         ; On5
-gkOn6     init      0                         ; On6
-gkOn7     init      0                         ; On7
-gkOn8     init      0                         ; On8
-gkOn9     init      1                         ; On9
-gkOn10    init      0                         ; On10
-gkOn11    init      0                         ; On11
-gkOn12    init      0                         ; On12
-gkOn13    init      1                         ; On13
-gkOn14    init      0                         ; On14
-gkOn15    init      0                         ; On15
-gkOn16    init      0                         ; On16
-gkHold1   init      0                         ; Hold1
-gkHold2   init      0                         ; Hold2
-gkHold3   init      0                         ; Hold3
-gkHold4   init      0                         ; Hold4
-gkHold5   init      0                         ; Hold5
-gkHold6   init      0                         ; Hold6
-gkHold7   init      0                         ; Hold7
-gkHold8   init      0                         ; Hold8
-gkHold9   init      0                         ; Hold9
-gkHold10  init      0                         ; Hold10
-gkHold11  init      0                         ; Hold11
-gkHold12  init      0                         ; Hold12
-gkHold13  init      0                         ; Hold13
-gkHold14  init      0                         ; Hold14
-gkHold15  init      0                         ; Hold15
-gkHold16  init      0                         ; Hold16
-gkAcc1    init      0                         ; Acc1
-gkAcc2    init      0                         ; Acc2
-gkAcc3    init      0                         ; Acc3
-gkAcc4    init      0                         ; Acc4
-gkAcc5    init      0                         ; Acc5
-gkAcc6    init      0                         ; Acc6
-gkAcc7    init      0                         ; Acc7
-gkAcc8    init      0                         ; Acc8
-gkAcc9    init      0                         ; Acc9
-gkAcc10   init      0                         ; Acc10
-gkAcc11   init      0                         ; Acc11
-gkAcc12   init      0                         ; Acc12
-gkAcc13   init      0                         ; Acc13
-gkAcc14   init      0                         ; Acc14
-gkAcc15   init      0                         ; Acc15
-gkAcc16   init      0                         ; Acc16
-gkVol     init      1                         ; Vol, 0 to 5
-gkCfBase  =         0.3                       ; CfBase, 0 to 1
+gkNote1   init      60                        ; Notes: 1, 12 to 96
+gkNote2   init      60                        ; Notes: 2, 12 to 96
+gkNote3   init      60                        ; Notes: 3, 12 to 96
+gkNote4   init      60                        ; Notes: 4, 12 to 96
+gkNote5   init      60                        ; Notes: 5, 12 to 96
+gkNote6   init      60                        ; Notes: 6, 12 to 96
+gkNote7   init      60                        ; Notes: 7, 12 to 96
+gkNote8   init      60                        ; Notes: 8, 12 to 96
+gkNote9   init      60                        ; Notes: 9, 12 to 96
+gkNote10  init      60                        ; Notes: 10, 12 to 96
+gkNote11  init      60                        ; Notes: 11, 12 to 96
+gkNote12  init      60                        ; Notes: 12, 12 to 96
+gkNote13  init      60                        ; Notes: 13, 12 to 96
+gkNote14  init      60                        ; Notes: 14, 12 to 96
+gkNote15  init      60                        ; Notes: 15, 12 to 96
+gkNote16  init      60                        ; Notes: 16, 12 to 96
+gkOn1     init      1                         ; Steps: 1
+gkOn2     init      0                         ; Steps: 2
+gkOn3     init      0                         ; Steps: 3
+gkOn4     init      0                         ; Steps: 4
+gkOn5     init      1                         ; Steps: 5
+gkOn6     init      0                         ; Steps: 6
+gkOn7     init      0                         ; Steps: 7
+gkOn8     init      0                         ; Steps: 8
+gkOn9     init      1                         ; Steps: 9
+gkOn10    init      0                         ; Steps: 10
+gkOn11    init      0                         ; Steps: 11
+gkOn12    init      0                         ; Steps: 12
+gkOn13    init      1                         ; Steps: 13
+gkOn14    init      0                         ; Steps: 14
+gkOn15    init      0                         ; Steps: 15
+gkOn16    init      0                         ; Steps: 16
+gkHold1   init      0                         ; Hold
+gkHold2   init      0                         ; Holds: 2
+gkHold3   init      0                         ; Holds: 3
+gkHold4   init      0                         ; Holds: 4
+gkHold5   init      0                         ; Holds: 5
+gkHold6   init      0                         ; Holds: 6
+gkHold7   init      0                         ; Holds: 7
+gkHold8   init      0                         ; Holds: 8
+gkHold9   init      0                         ; Holds: 9
+gkHold10  init      0                         ; Holds: 10
+gkHold11  init      0                         ; Holds: 11
+gkHold12  init      0                         ; Holds: 12
+gkHold13  init      0                         ; Holds: 13
+gkHold14  init      0                         ; Holds: 14
+gkHold15  init      0                         ; Holds: 15
+gkHold16  init      0                         ; Holds: 16
+gkAcc1    init      0                         ; Accents: 1
+gkAcc2    init      0                         ; Accents: 2
+gkAcc3    init      0                         ; Accents: 3
+gkAcc4    init      0                         ; Accents: 4
+gkAcc5    init      0                         ; Accents: 5
+gkAcc6    init      0                         ; Accents: 6
+gkAcc7    init      0                         ; Accents: 7
+gkAcc8    init      0                         ; Accents: 8
+gkAcc9    init      0                         ; Accents: 9
+gkAcc10   init      0                         ; Accents: 10
+gkAcc11   init      0                         ; Accents: 11
+gkAcc12   init      0                         ; Accents: 12
+gkAcc13   init      0                         ; Accents: 13
+gkAcc14   init      0                         ; Accents: 14
+gkAcc15   init      0                         ; Accents: 15
+gkAcc16   init      0                         ; Accents: 16
+gkVol     init      1                         ; Volume, 0 to 5
+gkCfBase  =         0.3                       ; Filter: Cutoff, 0 to 1
 gkCfBase  portk     gkCfBase, kporttime*5
-gkCfEnv   =         0.38                      ; CfEnv, -1 to 1
+gkCfEnv   =         0.38                      ; Envelope modulation, -1 to 1
 gkCfEnv   portk     gkCfEnv, kporttime*5
-gkCfFol   init      0                         ; CfFol, 0 to 1
-gkFiltType init      2                        ; FiltType, 1 to 2: Moog | LPF18
-gkRes     init      0.45                      ; Res, 0 to 0.98
-gkDist    init      0                         ; Dist, 0 to 1
+gkCfFol   init      0                         ; Follow, 0 to 1
+gkFiltType init      2                        ; Filter: Filter, 1 to 2: Moog | LPF18
+gkRes     init      0.45                      ; Filter: Resonance, 0 to 0.98
+gkDist    init      0                         ; Distortion: Distortion, 0 to 1
 gkDecay   init      0.5                       ; Decay, 0.01 to 5
 gkAccent  init      .5                        ; Accent, 0 to 1
-gkNoteGliss init      0.01                    ; NoteGliss, 0 to 0.03
-gkDist_LPF init      4000                     ; Dist_LPF, 50 to 20000
-gkBPF_StaticCF init      100                  ; BPF_StaticCF, 50 to 3000
-gkBPF_StaticBW init      1                    ; BPF_StaticBW, 0.1 to 99
-gkBPF_StaticBal init      1                   ; BPF_StaticBal, 0 to 2
-gkBPF_StaticMix init      0.3                 ; BPF_StaticMix, 0 to 1
+gkNoteGliss init      0.01                    ; Glide, 0 to 0.03
+gkDist_LPF init      4000                     ; Distortion: Lowpass, 50 to 20000
+gkBPF_StaticCF init      100                  ; Bandpass cutoff frequency, 50 to 3000
+gkBPF_StaticBW init      1                    ; Bandpass bandwidth, 0.1 to 99
+gkBPF_StaticBal init      1                   ; Bandpass balance, 0 to 2
+gkBPF_StaticMix init      0.3                 ; Bandpass mix, 0 to 1
 gkAttack  init      0.01                      ; Attack, 0 to 1
-gkPhrLen  init      16                        ; PhrLen, 1 to 16
+gkPhrLen  init      16                        ; Phrase length, 1 to 16
 gkWaveform init      1                        ; Waveform, 1 to 5: Saw | Square | Triangle | PWM | Noise
-kpw       =         0.25                      ; pw, 0.01 to 0.99
-ksub      init      0                         ; sub
+kpw       =         0.25                      ; Pulse width, 0.01 to 0.99
+ksub      init      0                         ; Sub
 gkReset   init      0                         ; Reset
-gkRnd     init      0                         ; Rnd
-kSemiDn   init      0                         ; SemiDn
-kSemiUp   init      0                         ; SemiUp
-kOctDn    init      0                         ; OctDn
-kOctUp    init      0                         ; OctUp
-kClockSource init      0                      ; ClockSource
+gkRnd     init      0                         ; Random
+kSemiDn   init      0                         ; Semitones down
+kSemiUp   init      0                         ; Semitones up
+kOctDn    init      0                         ; Octave down
+kOctUp    init      0                         ; Octave up
+kClockSource init      0                      ; Clock, internal
 
           if trigger(gkDist,0.0005,2)==1 then
 kvis      =         gkDist>0?1 : 0

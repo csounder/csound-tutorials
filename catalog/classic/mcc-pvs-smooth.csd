@@ -22,10 +22,10 @@ gkOnOff   init      1                         ; On/Off
 ; VALUE DISPLAY BOXES  LABEL | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS       MIN | MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X  | Y
-gkacf     init      1                         ; Amplitude Cutoff Frequency, 0 to 1
-gkfcf     init      1                         ; Frequencies Cutoff Frequency, 0 to 1
-gkgain    init      1                         ; Output Gain, 0 to 8
-gkdrywet  init      1                         ; Dry Wet Mix, 0 to 1
+gkacf     init      1                         ; Amplitude cutoff frequency, 0 to 1
+gkfcf     init      1                         ; Frequencies cutoff frequency, 0 to 1
+gkgain    init      1                         ; Output gain, 0 to 8
+gkdrywet  init      1                         ; Dry wet mix, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; FLBUTBANK  TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE

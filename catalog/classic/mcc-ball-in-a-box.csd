@@ -14,23 +14,23 @@ nchnls    =         2
 ; Author: Iain McCurdy (2015)
 
           instr     1                ; read widgets
-gkrx      init      5                ; rx, 0.1 to 20
-gkry      init      6                ; ry, 0.1 to 20
-gkrz      init      4                ; rz, 0.1 to 20
-gksrcx    init      0.131            ; srcx, 0 to 1
-gksrcy    init      0.243            ; srcy, 0 to 1
-gksrcz    init      0.717            ; srcz, 0 to 1
-gkdiff    init      1                ; diff, 0.01 to 1
-gkdecay   init      0.3              ; decay, 0.01 to 1
-gkrdistance init      0.3            ; rdistance, 0.001 to 9
-gkhydecay init      0.1              ; hydecay, 0.001 to 1
-gkdirect  init      0.5              ; direct, 0 to 1
-gkearly_diff init      0.8           ; early_diff, 0 to 1
-gkrcvx    init      7.331            ; rcvx, -10 to 10
-gkrcvy    init      -3.973           ; rcvy, -10 to 10
-gkrcvz    init      6.791            ; rcvz, -10 to 10
-gkmix     init      0.5              ; mix, 0 to 1
-gklevel   init      0.5              ; level, 0 to 1
+gkrx      init      5                ; Rx, 0.1 to 20
+gkry      init      6                ; Ry, 0.1 to 20
+gkrz      init      4                ; Rz, 0.1 to 20
+gksrcx    init      0.131            ; Source: X, 0 to 1
+gksrcy    init      0.243            ; Source: Y, 0 to 1
+gksrcz    init      0.717            ; Source: Z, 0 to 1
+gkdiff    init      1                ; Diffusion, 0.01 to 1
+gkdecay   init      0.3              ; Decay, 0.01 to 1
+gkrdistance init      0.3            ; Distance, 0.001 to 9
+gkhydecay init      0.1              ; High frequency decay, 0.001 to 1
+gkdirect  init      0.5              ; Direct, 0 to 1
+gkearly_diff init      0.8           ; Early diffusion, 0 to 1
+gkrcvx    init      7.331            ; Receiver: X, -10 to 10
+gkrcvy    init      -3.973           ; Receiver: Y, -10 to 10
+gkrcvz    init      6.791            ; Receiver: Z, -10 to 10
+gkmix     init      0.5              ; Mix, 0 to 1
+gklevel   init      0.5              ; Level, 0 to 1
           endin
 
           instr     2                ; REVERB

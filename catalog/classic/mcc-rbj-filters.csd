@@ -19,12 +19,12 @@ nchnls    =         2
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X |  Y  | OPCODE
 gkskip    init      0                                     ; Initialisation 0-On 1-Off, 0 to 1
 ; SLIDERS                   MIN | MAX | EXP | TYPE |    DISP | WIDTH | HEIGHT | X | Y
-gkSawFrq  init      200                                   ; Sawtooth Frequency, 20 to 5000
-gkfco     init      1200                                  ; Cutoff Frequency, 20 to 20000
+gkSawFrq  init      200                                   ; Sawtooth frequency, 20 to 5000
+gkfco     init      1200                                  ; Cutoff frequency, 20 to 20000
 gklvl     init      1                                     ; Gain, 0.001 to 16
 gkQ       init      .1                                    ; Q, .0001 to 0.1
 gkS       init      1                                     ; Slope, 0 to 1
-gkamp     init      0.4                                   ; Output Gain, 0 to 1
+gkamp     init      0.4                                   ; Output gain, 0 to 1
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 
 ; BUTTON BANKS    TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR

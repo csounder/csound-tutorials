@@ -24,10 +24,10 @@ gkFLTK_MIDI init      0
 ; SLIDERS             MIN | MAX | EXP | TYPE | DISP | WIDTH | HEIGHT | X | Y
 gkamp     init      0.1                     ; Amplitude, 0 to 1
 gkcps     init      100                     ; Frequency (Hertz), 2 to 10000
-gkleak    init      0                       ; Integrator Leak, 0 to 1
+gkleak    init      0                       ; Integrator leak, 0 to 1
 gknyx     init      sr/2                    ; Number of Harmonics, 20 to sr/2
 gkpw      init      .5                      ; Pulse Width (CC#1), 0 to 1
-gkphs     init      0                       ; Initial Phase, 0 to 1
+gkphs     init      0                       ; Initial phase, 0 to 1
 ; COUNTERS      MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkwave    init      2                       ; Waveform, 1 to 3
 ; TEXT BOXES         TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y

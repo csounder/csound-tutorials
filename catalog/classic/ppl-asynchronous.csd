@@ -85,7 +85,7 @@ isamplepos2 =         0                              ; initial phase for wave so
 isamplepos3 =         0                              ; initial phase for wave source 3
 isamplepos4 =         0                              ; initial phase for wave source 4
 
-kTimeRate =         1                                ; time pointer rate
+kTimeRate =         1                                ; Time pointer rate
 asamplepos1 phasor    kTimeRate / kfildur1           ; phasor from 0 to 1, scaled to the length of the first source waveform
 asamplepos2 phasor    kTimeRate / kfildur2           ; same as above, scaled for source wave 2
 asamplepos3 phasor    kTimeRate / kfildur3           ; same as above, scaled for source wave 3

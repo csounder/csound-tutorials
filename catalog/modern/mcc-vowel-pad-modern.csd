@@ -108,22 +108,22 @@ gSBWO@global:i = ftgen(0, 0, 8, -2, 5, 130, 150, 120, 130, 180) // band width
 gSBWU@global:i = ftgen(0, 0, 8, -2, 5, 140, 200, 120, 135, 200) // band width
 
 instr 1
-  gkx@global:k init 0                                     // x
-  gky@global:k init 0                                     // y
-  gkf1@global:k init 1                                    // f1, 0 to 1
-  gkf2@global:k init 1                                    // f2, 0 to 1
-  gkf3@global:k init 1                                    // f3, 0 to 1
-  gkf4@global:k init 1                                    // f4, 0 to 1
-  gkf5@global:k init 1                                    // f5, 0 to 1
-  gvoice@global:k init 1                                  // voice, 1 to 5: bass | tenor | countertenor | alto | soprano
+  gkx@global:k init 0                                     // X
+  gky@global:k init 0                                     // Y
+  gkf1@global:k init 1                                    // F1, 0 to 1
+  gkf2@global:k init 1                                    // F2, 0 to 1
+  gkf3@global:k init 1                                    // F3, 0 to 1
+  gkf4@global:k init 1                                    // F4, 0 to 1
+  gkf5@global:k init 1                                    // F5, 0 to 1
+  gvoice@global:k init 1                                  // Voice, 1 to 5: bass | tenor | countertenor | alto | soprano
 
-  gBWMlt@global:k init 1                                  // BWMlt, 0.01 to 4
-  gFrqMlt@global:k init 1                                 // FrqMlt, 0.25 to 4
-  gmix@global:k init 1                                    // mix, 0 to 1
-  ggain@global:k init 1                                   // gain, 0 to 5
-  gfilter@global:k init 1                                 // filter, 1 to 3: reson 1 | reson 2 | butterworth
-  gbalance@global:k init 0                                // balance
-  ginput@global:k init 1                                  // input, 1 to 2: Live | Noise
+  gBWMlt@global:k init 1                                  // Bandwidth mult, 0.01 to 4
+  gFrqMlt@global:k init 1                                 // Frequency mult, 0.25 to 4
+  gmix@global:k init 1                                    // Mix, 0 to 1
+  ggain@global:k init 1                                   // Gain, 0 to 5
+  gfilter@global:k init 1                                 // Filter, 1 to 3: reson 1 | reson 2 | butterworth
+  gbalance@global:k init 0                                // Balance
+  ginput@global:k init 1                                  // Input source, 1 to 2: Live | Noise
 
 endin
 

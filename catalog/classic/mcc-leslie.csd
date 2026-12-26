@@ -58,29 +58,29 @@ aL        diskin2   "fox.wav", 1, 0, 1                 ; the live input
 aR        =         aL
 aMix      +=        aL+aR                              ; mix both live audio in channels into the organ sound
 
-kCF_High  init      800                                ; CF_High, 20 to 8000
-kCF_Low   init      800                                ; CF_Low, 20 to 8000
+kCF_High  init      800                                ; Tweeter: Cutoff, 20 to 8000
+kCF_Low   init      800                                ; Woofer: Cutoff, 20 to 8000
 
-kHF_Slow  init      48                                 ; HF_Slow, 5 to 1000
-kHF_Fast  init      400                                ; HF_Fast, 5 to 1000
+kHF_Slow  init      48                                 ; Tweeter: RPM slow, 5 to 1000
+kHF_Fast  init      400                                ; Tweeter: RPM fast, 5 to 1000
 
-kLF_Slow  init      40                                 ; LF_Slow, 5 to 1000
-kLF_Fast  init      342                                ; LF_Fast, 5 to 1000
+kLF_Slow  init      40                                 ; Woofer: RPM slow, 5 to 1000
+kLF_Fast  init      342                                ; Woofer: RPM fast, 5 to 1000
 
-kHF_Damp  init      0.5                                ; HF_Damp, 0.01 to 8
-kLF_Damp  init      1.5                                ; LF_Damp, 0.01 to 8
+kHF_Damp  init      0.5                                ; Tweeter: Damping, 0.01 to 8
+kLF_Damp  init      1.5                                ; Woofer: Damping, 0.01 to 8
 
 kHF_Trem  chnget    "HF_Trem"                          ; tremolo modulation depth
 kLF_Trem  chnget    "LF_Trem"
 
-kHF_Dop   init      0.2                                ; HF_Dop, 0 to 2
-kLF_Dop   init      0.1                                ; LF_Dop, 0 to 2
+kHF_Dop   init      0.2                                ; Tweeter: Doppler, 0 to 2
+kLF_Dop   init      0.1                                ; Woofer: Doppler, 0 to 2
 
-kHF_Pan   init      0.4                                ; HF_Pan, 0 to 1
-kLF_Pan   init      0.4                                ; HF_Pan, 0 to 1
+kHF_Pan   init      0.4                                ; Tweeter: High frequency pan, 0 to 1
+kLF_Pan   init      0.4                                ; Tweeter: High frequency pan 2, 0 to 1
 
-kHF_Amp   init      0.3                                ; HF_Amp, 0 to 1
-kLF_Amp   init      0.3                                ; LF_Amp, 0 to 1
+kHF_Amp   init      0.3                                ; Tweeter: Amplitude, 0 to 1
+kLF_Amp   init      0.3                                ; Woofer: Amplitude, 0 to 1
 
 aLF       butlp     aMix, kCF_Low                      ; woofer audio signal
 aHF       buthp     aMix, kCF_High                     ; tweeter audio signal

@@ -234,7 +234,7 @@ kTime     init      0.5                            ; Time, 0 to 1
 kFeed     init      0.5                            ; Feed, 0 to 1
 
 ; Use analog input 3 to control Filt
-kFilt     init      0.5                            ; Filt, 0 to 1
+kFilt     init      0.5                            ; Filter, 0 to 1
 
 ; All arguments are normalized (0-1)
 

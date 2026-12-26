@@ -31,22 +31,22 @@ opcode SHREDULATOR_LAYER, a, kkkkkkkikkp
 endop
 
 instr 1
-  MaxDelay:k init 3.7                                // MaxDelay, 0.1 to 8
+  MaxDelay:k init 3.7                                // Delay: Maximum delay, 0.1 to 8
 
-  Semitones:k init 5                                 // Semitones, -12 to 12
-  Cents:k init 0                                     // Cents, -100 to 100
-  TransRand:k init 0.35                              // TransRand, 0 to 1
-  Depth:k init 0.2                                   // Depth, 0 to 1
-  Rate:k init 10                                     // Rate, 0.1 to 500
+  Semitones:k init 5                                 // Transpose: Semitones, -12 to 12
+  Cents:k init 0                                     // Transpose: Cents, -100 to 100
+  TransRand:k init 0.35                              // Transpose: Randomize, 0 to 1
+  Depth:k init 0.2                                   // Delay: Depth, 0 to 1
+  Rate:k init 10                                     // Delay: Rate, 0.1 to 500
   Transpose:k = Semitones + Cents * 0.01
-  Feedback:k init 0.5                                // Feedback, 0 to 1
-  Width:k init 1                                     // Width, 0 to 1
-  DryWetMix:k init 1                                 // DryWetMix, 0 to 1
-  Level:k init 1                                     // Level, 0 to 1
-  FFTindex:k init 4                                  // FFTindex, 1 to 6: 128 | 256 | 512 | 1024 | 2048 | 4096
+  Feedback:k init 0.5                                // Delay: Feedback, 0 to 1
+  Width:k init 1                                     // Output: Width, 0 to 1
+  DryWetMix:k init 1                                 // Output: Dry/wet mix, 0 to 1
+  Level:k init 1                                     // Output: Level, 0 to 1
+  FFTindex:k init 4                                  // Delay: FFT size, 1 to 6: 128 | 256 | 512 | 1024 | 2048 | 4096
 
-  Granulation:k init 0.2                             // Granulation, 0 to 1
-  PrePost:k init 2                                   // PrePost, 1 to 2: Pre | Post
+  Granulation:k init 0.2                             // Delay: Granulation, 0 to 1
+  PrePost:k init 2                                   // Transpose: Pre/post, 1 to 2: Pre | Post
 
   iFFTsizes:i[] = fillarray:i(128, 256, 512, 1024, 2048, 4096) // array of FFT size values
 

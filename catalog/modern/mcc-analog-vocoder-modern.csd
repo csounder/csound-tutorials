@@ -19,9 +19,9 @@ nchnls = 2
 // text boxes       type | font | size | width | height | x |  y
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gbase@global:k init 40                  // Base Note, 24 to 80
-gnum@global:k init 50                   // Num. Bands, 1 to 100
-g12_24@global:k init 24                 // dB per Oct, 12 to 24
+gbase@global:k init 40                  // Base note, 24 to 80
+gnum@global:k init 50                   // Number of bands, 1 to 100
+g12_24@global:k init 24                 // Per octave, 12 to 24
 // value_display_boxes    width | height | x | y
 
 // general_text_settings   size | font |  align | red | green | blue
@@ -35,10 +35,10 @@ gSynType@global:k init 0
 // sliders     min | max | exp | type |  disp | width | height | x | y
 gkbw@global:k init 0.25                 // Bandwidth (octaves), 0.01 to 1
 gincr@global:k init 1.5                 // Band Spacing (semitones), 1 to 12
-gBPGain@global:k init 2                 // Bandpass Filters Gain, 0.1 to 50
-gHPGain@global:k init 15                // Highpass Filter Gain, 0.1 to 50
-gLPF@global:k init 5000                 // LPF, 40 to 10000
-gres@global:k init 0                    // Res, 0 to 1
+gBPGain@global:k init 2                 // Bandpass filters gain, 0.1 to 50
+gHPGain@global:k init 15                // Highpass filter gain, 0.1 to 50
+gLPF@global:k init 5000                 // Lowpass, 40 to 10000
+gres@global:k init 0                    // Resonance, 0 to 1
 
 // set_initial_values  value | handle
 

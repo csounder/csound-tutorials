@@ -62,14 +62,14 @@ kval      =         0.5
           endin
 
           instr     1
-kLFOspeed =         0                        ; LFOspeed
-kLFO_OS   =         0                        ; LFO_OS
-kLFOshape =         0                        ; LFOshape
-kLFOdepth =         0                        ; LFOdepth
-kamp      =         0                        ; amp
-kpan      =         0                        ; pan
-kDelTim   =         0                        ; DelTim
-kDelSnd   =         0                        ; DelSnd
+kLFOspeed =         0                        ; LFO speed
+kLFO_OS   =         0                        ; LFO offset
+kLFOshape =         0                        ; LFO shape
+kLFOdepth =         0                        ; LFO depth
+kamp      =         0                        ; Amplitude
+kpan      =         0                        ; Pan
+kDelTim   =         0                        ; Delay time
+kDelSnd   =         0                        ; Delay sound
 
 kLFOspeed expcurve  kLFOspeed, 6
 kLFOspeed scale     kLFOspeed, 40, 0.01

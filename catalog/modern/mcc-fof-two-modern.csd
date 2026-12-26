@@ -24,8 +24,8 @@ gamp@global:k init 0.05                   // Amplitude, 0 to 1
 goct@global:k init 0.5
 gband@global:k init 5.4                   // Bandwidth, 0 to 100
 gdur@global:k init 0.13                   // Duration, 0.017 to 1
-gris@global:k init 0.003                  // Rise Time, 0.001 to 0.05
-gdec@global:k init 0.007                  // Decay Time, 0.001 to 0.05
+gris@global:k init 0.003                  // Rise time, 0.001 to 0.05
+gdec@global:k init 0.007                  // Decay time, 0.001 to 0.05
 gphs@global:k init 0                      // Phase, 0 to 1
 ggliss@global:k init 3
 // number display boxes   width | height | x | y

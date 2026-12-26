@@ -18,12 +18,12 @@ instr 1
 
   // read in widgets
   Drips:k = chnget:k("Drips")
-  gDripsDens@global:k init 3                              // DripsDens, 0 to 600
-  DripsDur:k = 0.5                                        // DripsDur, 0.2 to 2
+  gDripsDens@global:k init 3                              // TAP, 0 to 600
+  DripsDur:k = 0.5                                        // Duration, 0.2 to 2
   DripsDur *= 0.01
   DripsDur = DripsDur * 2^(exprand:k(0.3))
-  DripsPitch:k init 2000                                  // DripsPitch, 1000 to 8000
-  DripsDiverg:k init 1                                    // DripsDiverg, 0 to 8
+  DripsPitch:k init 2000                                  // Pitch, 1000 to 8000
+  DripsDiverg:k init 1                                    // Spread, 0 to 8
 
   gDripNum@global:k init 1
   Trig:k = dust:k(1, limit:k(gDripsDens, 0, 50))

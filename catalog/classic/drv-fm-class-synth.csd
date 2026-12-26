@@ -18,21 +18,21 @@ nchnls    =         2
 
 ; ;;;;;;;; AEG
 
-kC        init      1      ; Carrier, 0 to 10
-kM        init      1      ; Modulator, 0 to 10
-kI        init      1      ; Index, 0 to 50
-iA1       =         0.001  ; A1, 0.001 to 10
-iD1       =         0.001  ; D1, 0.001 to 10
-iS1       =         0.8    ; S1, 0 to 1
-iR1       =         0.001  ; R1, 0.001 to 10
+kC        init      1      ; Simple FM: Carrier, 0 to 10
+kM        init      1      ; Simple FM: Modulator, 0 to 10
+kI        init      1      ; Simple FM: Index, 0 to 50
+iA1       =         0.001  ; Amplitude envelope: Attack, 0.001 to 10
+iD1       =         0.001  ; Amplitude envelope: Decay, 0.001 to 10
+iS1       =         0.8    ; Amplitude envelope: Sustain, 0 to 1
+iR1       =         0.001  ; Amplitude envelope: Release, 0.001 to 10
 kAEG      madsr     iA1, iD1, iS1, iR1
 
 ; ;;;;;;;; LFO To A
 
-kamount1  init      0      ; Lamount1, 0 to 1
-krate1    init      0      ; Lrate1, 0 to 20
-iwf1      =         1      ; LWF1, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
-ksw1      init      0      ; Lsw1
+kamount1  init      0      ; LFO to amplitude envelope: Amount, 0 to 1
+krate1    init      0      ; LFO to amplitude envelope: Rate, 0 to 20
+iwf1      =         1      ; LFO to amplitude envelope: Wave, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
+ksw1      init      0      ; LFO to amplitude envelope: On
           if ksw1 == 0 then
 kLFOA     =         1
           else
@@ -42,27 +42,27 @@ kLFOA     =         1 - (kamount1 - kLFOA) * .5 * kamount1
 
 ; ;;;;;;; Master
 
-kvol      init      0.8    ; masterV, 0 to 1
-kpan      init      0.5    ; masterPan, 0 to 1
+kvol      init      0.8    ; Master: Master, 0 to 1
+kpan      init      0.5    ; Master: Pan, 0 to 1
 
 ; ;;;;;;; Tuner
 
-kfine     init      0      ; FINE, -1 to 1
-kcoarse   init      0      ; COARSE, -12 to 12
-krange    init      0      ; RANGE, -2 to 3
+kfine     init      0      ; Tuner: Fine, -1 to 1
+kcoarse   init      0      ; Tuner: Coarse, -12 to 12
+krange    init      0      ; Tuner: Range, -2 to 3
 kfine     pow       2, kfine/12
 kcoarse   pow       2, kcoarse/12
 krange    pow       2, krange
 
 ; ;;;;;;; Pitch EG
 
-iA2       =         0.001  ; A2, 0.001 to 10
-iD2       =         0.001  ; D2, 0.001 to 10
-iS2       =         0.8    ; S2, 0 to 1
-iR2       =         0.001  ; R2, 0.001 to 10
-kmax2     init      2      ; max2, 0.5 to 4
-kmin2     init      1      ; min2, 0.5 to 4
-kSwEG2    init      0      ; SwEG2
+iA2       =         0.001  ; Pitch envelope: Attack, 0.001 to 10
+iD2       =         0.001  ; Pitch envelope: Decay, 0.001 to 10
+iS2       =         0.8    ; Pitch envelope: Sustain, 0 to 1
+iR2       =         0.001  ; Pitch envelope: Release, 0.001 to 10
+kmax2     init      2      ; Pitch envelope: Maximum, 0.5 to 4
+kmin2     init      1      ; Pitch envelope: Minimum, 0.5 to 4
+kSwEG2    init      0      ; Pitch envelope: On
 
 kPEG      madsr     iA2, iD2, iS2, iR2
 kPEG      =         kmax2 - (kmax2 - kmin2) * (1-kPEG) * .5
@@ -72,12 +72,12 @@ kPEG      =         1
 
 ; ;;;;;;;;; LFO To Pitch EG
 
-kamount2  init      0      ; Lamount2, 0 to 1
-krate2    init      0      ; Lrate2, 0 to 20
-kmin2     init      0      ; Lmin2, 0 to 4
-kmax2     init      2      ; Lmax2, 0 to 4
-iwf2      =         1      ; LWF2, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
-ksw2      init      0      ; Lsw2
+kamount2  init      0      ; LFO to pitch: Amount, 0 to 1
+krate2    init      0      ; LFO to pitch: Rate, 0 to 20
+kmin2     init      0      ; LFO to pitch: Minimum, 0 to 4
+kmax2     init      2      ; LFO to pitch: Maximum, 0 to 4
+iwf2      =         1      ; LFO to pitch: Wave, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
+ksw2      init      0      ; LFO to pitch: On
           if ksw2 == 0 then
 kLFOP     =         1
           else
@@ -87,15 +87,15 @@ kLFOP     =         kmax2 - (kmax2 - kmin2) * (kamount2 - kLFOP) * .5 * kamount2
 
 ; ;;;;;;;; Filter EG
 
-kcuto     init      20000  ; CUTOFF, 20 to 20000
-kres      init      1      ; RES, 0 to 1
-kFsw      init      0      ; Fsw
+kcuto     init      20000  ; Filter: Cutoff, 20 to 20000
+kres      init      1      ; Filter: Resonance, 0 to 1
+kFsw      init      0      ; Filter: On
 
-iA3       =         0.001  ; A3, 0.001 to 1
-iD3       =         0.001  ; D3, 0.001 to 1
-iS3       =         0.8    ; S3, 0 to 1
-iR3       =         0.001  ; R3, 0.001 to 1
-kSwEG3    init      0      ; SwEG3
+iA3       =         0.001  ; Filter amplitude envelope: Attack, 0.001 to 1
+iD3       =         0.001  ; Filter amplitude envelope: Decay, 0.001 to 1
+iS3       =         0.8    ; Filter amplitude envelope: Sustain, 0 to 1
+iR3       =         0.001  ; Filter amplitude envelope: Release, 0.001 to 1
+kSwEG3    init      0      ; Filter amplitude envelope: On
 kFilterEG madsr     iA3, iD3, iS3, iR3
           if kSwEG3 == 0 then
 kFilterEG =         1
@@ -103,10 +103,10 @@ kFilterEG =         1
 
 ; ;;;;;;;;; LFO To Filter
 
-kamount3  init      0      ; Lamount3, 0 to 1
-krate3    init      0      ; Lrate3, 0 to 20
-iwf3      =         1      ; LWF3, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
-ksw3      init      0      ; Lsw3
+kamount3  init      0      ; LFO to filter: Amount, 0 to 1
+krate3    init      0      ; LFO to filter: Rate, 0 to 20
+iwf3      =         1      ; LFO to filter: Wave, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
+ksw3      init      0      ; LFO to filter: On
           if ksw3 == 0 then
 kLFOFilter =         1
           else

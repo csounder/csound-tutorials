@@ -25,9 +25,9 @@ gbalance@global:k init 1               // Balance On/Off
 gspeed@global:k init 1
 gkhp@global:k init 4                   // Balance Half Point (Hz), 1 to 20
 gInGain@global:k init 0.5              // Live Input Gain, 0 to 1
-gAtt@global:k init 0.05                // Attack Time, 0.05 to 10
+gAtt@global:k init 0.05                // Attack time, 0.05 to 10
 gRel@global:k init 0.05                // Release, 0.05 to 10
-ggain@global:k init 0.5                // Output Amplitude Scaling, 0 to 2
+ggain@global:k init 0.5                // Output amplitude scaling, 0 to 2
 // number display boxes       width | height | x | y
 
 // xy panels           minx | maxx | miny | maxy | expx | expy | dispx | dispy | width | height | x | y
@@ -50,7 +50,7 @@ ginput@global:k init 0
 // record output panel
 
 // buttons                         label       | on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gfileopen@global:k init 0              // File Open
+gfileopen@global:k init 0              // File open
 grecord@global:k init 0                // Record
 
 grecL@global:a init 0                  // initialize record signal audio variable left channel (to zero / silence)

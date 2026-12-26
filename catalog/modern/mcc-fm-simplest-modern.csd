@@ -20,11 +20,11 @@ gOnOff@global:k init 1                              // On/Off
 // value display boxes     width | height | x |  y
 
 // min  |  max  | exp | type |   disp   | width | height | x | y
-gModAmp@global:k init 1000                          // Modulator Amplitude, 0 to 1
-gCarrAmp@global:k init 0.854                        // Carrier Amplitude, 0 to 1
+gModAmp@global:k init 1000                          // Modulator amplitude, 0 to 1
+gCarrAmp@global:k init 0.854                        // Carrier amplitude, 0 to 1
 // min | max | step | type | width | height | x  | y
-gModFreq@global:k init 200                          // Modulator Frequency, 0 to 20000
-gCarrFreq@global:k init 200                         // Carrier Frequency, 0 to 20000
+gModFreq@global:k init 200                          // Modulator frequency, 0 to 20000
+gCarrFreq@global:k init 200                         // Carrier frequency, 0 to 20000
 
 // instructions and info panel
 

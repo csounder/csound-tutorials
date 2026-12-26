@@ -19,7 +19,7 @@ Tab3@global:i = ftgen(3, 0, 8192, -20, 2)  // Hanning
 
 instr 1
 
-  amp:k = 1                            // ampiezza
+  amp:k = 1                            // Amplitude
 
   freq1:k = randomi:k(0.1, 50, 0.5)    // density grain
   freq2:k = randomi:k(0.1, 50, 2)      // density grain
@@ -32,7 +32,7 @@ instr 1
   fun2:i = 3                           // inviluppo grano
   olaps:i = 100                        // numero di sovrapposizioni
 
-  prate:k = 1                          // timescale
+  prate:k = 1                          // Timescale
 
   al:a = syncgrain(amp, freq1, pitch1, grsize1, prate, fun1, fun2, olaps)
   ar:a = syncgrain(amp, freq2, pitch2, grsize2, prate, fun1, fun2, olaps)

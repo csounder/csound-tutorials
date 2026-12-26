@@ -21,16 +21,16 @@ gOnOff@global:k init 1                      // On/Off
 // value display boxes     width | height | x |  y
 
 // min  | max | exp | type |   disp      | width | height | x | y
-gClusterFrq@global:k init 0.5               // Cluster Frequency, .1 to 10
+gClusterFrq@global:k init 0.5               // Cluster frequency, .1 to 10
 gOctMin@global:k init 9                     // , 4 to 14
 gOctMax@global:k init 12                    // Pitch Range (oct), 4 to 14
-gSpread@global:k init 0.5                   // Event Spread, 0 to 10
+gSpread@global:k init 0.5                   // Event spread, 0 to 10
 gDurMin@global:k init 1                     // , 0.01 to 10
-gDurMax@global:k init 3                     // Duration Range, 0.01 to 10
-gPanSprd@global:k init 0.5                  // Panning Spread, 0 to 0.5
+gDurMax@global:k init 3                     // Duration range, 0.01 to 10
+gPanSprd@global:k init 0.5                  // Panning spread, 0 to 0.5
 gGainMin@global:k init 0                    // , 0 to 1
-gGainMax@global:k init 1                    // Gain Range, 0 to 1
-gAttTim@global:k init 0                     // Attack Time, 0 to 0.5
+gGainMax@global:k init 1                    // Gain range, 0 to 1
+gAttTim@global:k init 0                     // Attack time, 0 to 0.5
 // counters        min | max | STEP1 | STEP2 | type | width | height | x  | y | opcode
 gEvents@global:k init 3                     // Number of Events, 1 to 100
 

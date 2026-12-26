@@ -40,99 +40,99 @@ instr 1                             // bassline instrument
   endif
   gOnOff@global:k init 0
 
-  gNote1@global:k init 60           // Note1, 12 to 96
-  gNote2@global:k init 60           // Note2, 12 to 96
-  gNote3@global:k init 60           // Note3, 12 to 96
-  gNote4@global:k init 60           // Note4, 12 to 96
-  gNote5@global:k init 60           // Note5, 12 to 96
-  gNote6@global:k init 60           // Note6, 12 to 96
-  gNote7@global:k init 60           // Note7, 12 to 96
-  gNote8@global:k init 60           // Note8, 12 to 96
-  gNote9@global:k init 60           // Note9, 12 to 96
-  gNote10@global:k init 60          // Note10, 12 to 96
-  gNote11@global:k init 60          // Note11, 12 to 96
-  gNote12@global:k init 60          // Note12, 12 to 96
-  gNote13@global:k init 60          // Note13, 12 to 96
-  gNote14@global:k init 60          // Note14, 12 to 96
-  gNote15@global:k init 60          // Note15, 12 to 96
-  gNote16@global:k init 60          // Note16, 12 to 96
-  gOn1@global:k init 1              // On1
-  gOn2@global:k init 0              // On2
-  gOn3@global:k init 0              // On3
-  gOn4@global:k init 0              // On4
-  gOn5@global:k init 1              // On5
-  gOn6@global:k init 0              // On6
-  gOn7@global:k init 0              // On7
-  gOn8@global:k init 0              // On8
-  gOn9@global:k init 1              // On9
-  gOn10@global:k init 0             // On10
-  gOn11@global:k init 0             // On11
-  gOn12@global:k init 0             // On12
-  gOn13@global:k init 1             // On13
-  gOn14@global:k init 0             // On14
-  gOn15@global:k init 0             // On15
-  gOn16@global:k init 0             // On16
-  gHold1@global:k init 0            // Hold1
-  gHold2@global:k init 0            // Hold2
-  gHold3@global:k init 0            // Hold3
-  gHold4@global:k init 0            // Hold4
-  gHold5@global:k init 0            // Hold5
-  gHold6@global:k init 0            // Hold6
-  gHold7@global:k init 0            // Hold7
-  gHold8@global:k init 0            // Hold8
-  gHold9@global:k init 0            // Hold9
-  gHold10@global:k init 0           // Hold10
-  gHold11@global:k init 0           // Hold11
-  gHold12@global:k init 0           // Hold12
-  gHold13@global:k init 0           // Hold13
-  gHold14@global:k init 0           // Hold14
-  gHold15@global:k init 0           // Hold15
-  gHold16@global:k init 0           // Hold16
-  gAcc1@global:k init 0             // Acc1
-  gAcc2@global:k init 0             // Acc2
-  gAcc3@global:k init 0             // Acc3
-  gAcc4@global:k init 0             // Acc4
-  gAcc5@global:k init 0             // Acc5
-  gAcc6@global:k init 0             // Acc6
-  gAcc7@global:k init 0             // Acc7
-  gAcc8@global:k init 0             // Acc8
-  gAcc9@global:k init 0             // Acc9
-  gAcc10@global:k init 0            // Acc10
-  gAcc11@global:k init 0            // Acc11
-  gAcc12@global:k init 0            // Acc12
-  gAcc13@global:k init 0            // Acc13
-  gAcc14@global:k init 0            // Acc14
-  gAcc15@global:k init 0            // Acc15
-  gAcc16@global:k init 0            // Acc16
-  gVol@global:k init 1              // Vol, 0 to 5
-  gCfBase@global:k = 0.3            // CfBase, 0 to 1
+  gNote1@global:k init 60           // Notes: 1, 12 to 96
+  gNote2@global:k init 60           // Notes: 2, 12 to 96
+  gNote3@global:k init 60           // Notes: 3, 12 to 96
+  gNote4@global:k init 60           // Notes: 4, 12 to 96
+  gNote5@global:k init 60           // Notes: 5, 12 to 96
+  gNote6@global:k init 60           // Notes: 6, 12 to 96
+  gNote7@global:k init 60           // Notes: 7, 12 to 96
+  gNote8@global:k init 60           // Notes: 8, 12 to 96
+  gNote9@global:k init 60           // Notes: 9, 12 to 96
+  gNote10@global:k init 60          // Notes: 10, 12 to 96
+  gNote11@global:k init 60          // Notes: 11, 12 to 96
+  gNote12@global:k init 60          // Notes: 12, 12 to 96
+  gNote13@global:k init 60          // Notes: 13, 12 to 96
+  gNote14@global:k init 60          // Notes: 14, 12 to 96
+  gNote15@global:k init 60          // Notes: 15, 12 to 96
+  gNote16@global:k init 60          // Notes: 16, 12 to 96
+  gOn1@global:k init 1              // Steps: 1
+  gOn2@global:k init 0              // Steps: 2
+  gOn3@global:k init 0              // Steps: 3
+  gOn4@global:k init 0              // Steps: 4
+  gOn5@global:k init 1              // Steps: 5
+  gOn6@global:k init 0              // Steps: 6
+  gOn7@global:k init 0              // Steps: 7
+  gOn8@global:k init 0              // Steps: 8
+  gOn9@global:k init 1              // Steps: 9
+  gOn10@global:k init 0             // Steps: 10
+  gOn11@global:k init 0             // Steps: 11
+  gOn12@global:k init 0             // Steps: 12
+  gOn13@global:k init 1             // Steps: 13
+  gOn14@global:k init 0             // Steps: 14
+  gOn15@global:k init 0             // Steps: 15
+  gOn16@global:k init 0             // Steps: 16
+  gHold1@global:k init 0            // Hold
+  gHold2@global:k init 0            // Holds: 2
+  gHold3@global:k init 0            // Holds: 3
+  gHold4@global:k init 0            // Holds: 4
+  gHold5@global:k init 0            // Holds: 5
+  gHold6@global:k init 0            // Holds: 6
+  gHold7@global:k init 0            // Holds: 7
+  gHold8@global:k init 0            // Holds: 8
+  gHold9@global:k init 0            // Holds: 9
+  gHold10@global:k init 0           // Holds: 10
+  gHold11@global:k init 0           // Holds: 11
+  gHold12@global:k init 0           // Holds: 12
+  gHold13@global:k init 0           // Holds: 13
+  gHold14@global:k init 0           // Holds: 14
+  gHold15@global:k init 0           // Holds: 15
+  gHold16@global:k init 0           // Holds: 16
+  gAcc1@global:k init 0             // Accents: 1
+  gAcc2@global:k init 0             // Accents: 2
+  gAcc3@global:k init 0             // Accents: 3
+  gAcc4@global:k init 0             // Accents: 4
+  gAcc5@global:k init 0             // Accents: 5
+  gAcc6@global:k init 0             // Accents: 6
+  gAcc7@global:k init 0             // Accents: 7
+  gAcc8@global:k init 0             // Accents: 8
+  gAcc9@global:k init 0             // Accents: 9
+  gAcc10@global:k init 0            // Accents: 10
+  gAcc11@global:k init 0            // Accents: 11
+  gAcc12@global:k init 0            // Accents: 12
+  gAcc13@global:k init 0            // Accents: 13
+  gAcc14@global:k init 0            // Accents: 14
+  gAcc15@global:k init 0            // Accents: 15
+  gAcc16@global:k init 0            // Accents: 16
+  gVol@global:k init 1              // Volume, 0 to 5
+  gCfBase@global:k = 0.3            // Filter: Cutoff, 0 to 1
   gCfBase = portk(gCfBase, porttime * 5)
-  gCfEnv@global:k = 0.38            // CfEnv, -1 to 1
+  gCfEnv@global:k = 0.38            // Envelope modulation, -1 to 1
   gCfEnv = portk(gCfEnv, porttime * 5)
-  gCfFol@global:k init 0            // CfFol, 0 to 1
-  gFiltType@global:k init 2         // FiltType, 1 to 2: Moog | LPF18
-  gRes@global:k init 0.45           // Res, 0 to 0.98
-  gDist@global:k init 0             // Dist, 0 to 1
+  gCfFol@global:k init 0            // Follow, 0 to 1
+  gFiltType@global:k init 2         // Filter: Filter, 1 to 2: Moog | LPF18
+  gRes@global:k init 0.45           // Filter: Resonance, 0 to 0.98
+  gDist@global:k init 0             // Distortion: Distortion, 0 to 1
   gDecay@global:k init 0.5          // Decay, 0.01 to 5
   gAccent@global:k init 0.5         // Accent, 0 to 1
-  gNoteGliss@global:k init 0.01     // NoteGliss, 0 to 0.03
-  gDist_LPF@global:k init 4000      // Dist_LPF, 50 to 20000
-  gBPF_StaticCF@global:k init 100   // BPF_StaticCF, 50 to 3000
-  gBPF_StaticBW@global:k init 1     // BPF_StaticBW, 0.1 to 99
-  gBPF_StaticBal@global:k init 1    // BPF_StaticBal, 0 to 2
-  gBPF_StaticMix@global:k init 0.3  // BPF_StaticMix, 0 to 1
+  gNoteGliss@global:k init 0.01     // Glide, 0 to 0.03
+  gDist_LPF@global:k init 4000      // Distortion: Lowpass, 50 to 20000
+  gBPF_StaticCF@global:k init 100   // Bandpass cutoff frequency, 50 to 3000
+  gBPF_StaticBW@global:k init 1     // Bandpass bandwidth, 0.1 to 99
+  gBPF_StaticBal@global:k init 1    // Bandpass balance, 0 to 2
+  gBPF_StaticMix@global:k init 0.3  // Bandpass mix, 0 to 1
   gAttack@global:k init 0.01        // Attack, 0 to 1
-  gPhrLen@global:k init 16          // PhrLen, 1 to 16
+  gPhrLen@global:k init 16          // Phrase length, 1 to 16
   gWaveform@global:k init 1         // Waveform, 1 to 5: Saw | Square | Triangle | PWM | Noise
-  kpw:k = 0.25                      // pw, 0.01 to 0.99
-  ksub:k init 0                     // sub
+  kpw:k = 0.25                      // Pulse width, 0.01 to 0.99
+  ksub:k init 0                     // Sub
   gReset@global:k init 0            // Reset
-  gRnd@global:k init 0              // Rnd
-  SemiDn:k init 0                   // SemiDn
-  SemiUp:k init 0                   // SemiUp
-  OctDn:k init 0                    // OctDn
-  OctUp:k init 0                    // OctUp
-  ClockSource:k init 0              // ClockSource
+  gRnd@global:k init 0              // Random
+  SemiDn:k init 0                   // Semitones down
+  SemiUp:k init 0                   // Semitones up
+  OctDn:k init 0                    // Octave down
+  OctUp:k init 0                    // Octave up
+  ClockSource:k init 0              // Clock, internal
 
   if trigger(gDist, 0.0005, 2) == 1 then
   vis:k = gDist > 0 ? 1 : 0

@@ -24,7 +24,7 @@ ktrig     metro     10
           if (ktrig == 1) then
 ; SLIDERS
 gkrate    init      0.009                           ; Rate, -0.1 to 0.1
-kGSpeed   init      0.5                             ; GSpeed, 0 to 1
+kGSpeed   init      0.5                             ; Global speed, 0 to 1
 gkGSpeed  tablei    kGSpeed, giExp1, 1
 
 gk1       init      0.48888889                      ; K1, 0 to 1
@@ -36,17 +36,17 @@ gk6       init      0.48888889                      ; K6, 0 to 1
 gk7       init      0.48888889                      ; K7, 0 to 1
 gk8       init      0.48888889                      ; K8, 0 to 1
 
-gkOutGain init      0.2                             ; OutGain, 0 to 1
+gkOutGain init      0.2                             ; Output gain, 0 to 1
 
 ; COUNTERS
-gklayers  init      8                               ; Layers, 2 to 8
+gklayers  init      8                               ; No of layers, 2 to 8
 ktrig_layer changed   gklayers
           schedkwhen ktrig_layer, 0, 0, 2, 0, .1    ; RESTART INSTRUMENT 2
 
-gkSineOnOff init      0                             ; SineOnOff
+gkSineOnOff init      0                             ; Sine on off
 
 ; MENUS
-gkAmpWindow init      0                             ; AmpWindow, 0 to 2: Half-sine | Bartlett (triangle) | Blackman-Harris
+gkAmpWindow init      0                             ; Amplitude windows, 0 to 2: Half-sine | Bartlett (triangle) | Blackman-Harris
 
 ; AUDIO FILE CHANGE / LOAD IN TABLES
 Sfile_new strcpy    ""                              ; INIT TO EMPTY STRING

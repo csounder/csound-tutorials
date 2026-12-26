@@ -30,12 +30,12 @@ instr 91
 
   ain:a = diskin2:a("fox.wav", 1, 0, 1)                   // the live input
 
-  Wet:k init 0.25                                         // aDryWet, 0 to 1
-  RefLevel:k = -9                                         // RefLevel, -96 to 0
+  Wet:k init 0.25                                         // Auto level: Dry wet, 0 to 1
+  RefLevel:k = -9                                         // Auto level: Ref level, -96 to 0
   RefLevel = ampdbfs(RefLevel) * 0.66
   LevelRate:k = 2                                         // how fast can the level adjustments happen
-  MaxLevelFact:k init 12                                  // MaxFact, 1 to 20
-  LowThreshold:k = -50                                    // LowThresh, -96 to 0
+  MaxLevelFact:k init 12                                  // Auto level: Maximum fact, 1 to 20
+  LowThreshold:k = -50                                    // Auto level: Low threshold, -96 to 0
   LowThreshold = ampdbfs(LowThreshold)
 
   rmsOut:k init 1
@@ -66,10 +66,10 @@ instr 93
   flag:k = pvsftw(fsin, gfna, gfnf)                       // export amps and freqs to table,
 
   // input parameters
-  pvsNumBands:k init 3                                    // NumBands, 1 to 20
-  pvsAmpMod:k init 0.61                                   // Attenuation, 0 to 1
-  pvsResponseTime:k init 1.6                              // ResponseTime, 0.8 to 4
-  pvsSmoothTime:k init 0.45                               // SmoothTime, 0.01 to 0.5
+  pvsNumBands:k init 3                                    // Adaptive EQ: Number of bands, 1 to 20
+  pvsAmpMod:k init 0.61                                   // Adaptive EQ: Attenuation, 0 to 1
+  pvsResponseTime:k init 1.6                              // Adaptive EQ: Response time, 0.8 to 4
+  pvsSmoothTime:k init 0.45                               // Adaptive EQ: Smooth time, 0.01 to 0.5
   pvsResponseCps:k = divz:k(1, pvsResponseTime, 1)
   kmetro:k = metro(pvsResponseCps)
   doflag:k init 0
@@ -135,14 +135,14 @@ instr 95
   adenorm:a = rnd31:a(1, 1)
   a1 = a1 + (adenorm * 0.00000000000000000001)
 
-  Wet:k init 1                                            // hDryWet, 0 to 1
-  FiltFreq:k init 0.4                                     // HomingRate, 0.05 to 2
-  Strength1:k init 0.4                                    // FilterAmount1, 0 to 1
-  FiltQ1:k init 0.55                                      // FilterQ1, 0.01 to 0.8
-  Strength2:k init 0.4                                    // FilterAmount2, 0 to 1
-  FiltQ2:k init 0.55                                      // FilterQ2, 0.01 to 0.8
-  Strength3:k init 0.4                                    // FilterAmount3, 0 to 1
-  FiltQ3:k init 0.55                                      // FilterQ3, 0.01 to 0.8
+  Wet:k init 1                                            // Homing filter: Dry wet, 0 to 1
+  FiltFreq:k init 0.4                                     // Homing filter: Rate, 0.05 to 2
+  Strength1:k init 0.4                                    // Homing filter: Amount 1, 0 to 1
+  FiltQ1:k init 0.55                                      // Homing filter: Q1, 0.01 to 0.8
+  Strength2:k init 0.4                                    // Homing filter: Amount 2, 0 to 1
+  FiltQ2:k init 0.55                                      // Homing filter: Q2, 0.01 to 0.8
+  Strength3:k init 0.4                                    // Homing filter: Amount 3, 0 to 1
+  FiltQ3:k init 0.55                                      // Homing filter: Q3, 0.01 to 0.8
 
   amp:k = rms(a1)
   acps:a, lock:a plltrack a1, 0.3, 20, 0.33, 20, 1500, 0.000000000000000000001

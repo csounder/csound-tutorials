@@ -16,7 +16,7 @@ ga2@global:a init 0
 
 instr Input
   InputGain:k init 1     // Input gain, 0 to 1
-  DelayLvl:k init 0.9    // Delay, 0 to 1
+  DelayLvl:k init 0.9    // Delay: Delay, 0 to 1
 
   // audio input
   aL:a = diskin2:a("fox.wav", 1, 0, 1) // in place of the live input
@@ -35,14 +35,14 @@ endin
 
 instr FBReverbMixer      // after Steven Yi
   DryWet:k init 0.96     // Dry/wet, 0 to 1
-  DelayLvl:k init 0.9    // Delay, 0 to 1
-  DelayTimeL:k init 600  // Delay time left, 200 to 3000
-  DelayFbL:k init 0.9    // Delay feedback left, 0.5 to 0.99
-  DelayTimeR:k init 700  // Delay time right, 200 to 3000
-  DelayFbR:k init 0.9    // Delay feedback right, 0.5 to 0.99
-  VerbLvl:k init 0.95    // Reverb, 0 to 1
-  VerbSize:k init 0.9    // Reverb size, 0.2 to 1
-  VerbDamp:k init 10000  // Reverb damp, 100 to 12000
+  DelayLvl:k init 0.9    // Delay: Delay, 0 to 1
+  DelayTimeL:k init 600  // Delay: Time left, 200 to 3000
+  DelayFbL:k init 0.9    // Delay: Feedback left, 0.5 to 0.99
+  DelayTimeR:k init 700  // Delay: Time right, 200 to 3000
+  DelayFbR:k init 0.9    // Delay: Feedback right, 0.5 to 0.99
+  VerbLvl:k init 0.95    // Reverb: Reverb, 0 to 1
+  VerbSize:k init 0.9    // Reverb: Size, 0.2 to 1
+  VerbDamp:k init 10000  // Reverb: Damp, 100 to 12000
   denorm ga1, ga2
 
   fb0:a init 0

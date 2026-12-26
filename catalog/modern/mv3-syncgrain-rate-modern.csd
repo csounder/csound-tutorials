@@ -19,7 +19,7 @@ Tab3@global:i = ftgen(3, 0, 8192, -20, 2)  // Hanning
 
 instr 1
 
-  amp:k = 1      // ampiezza
+  amp:k = 1      // Amplitude
 
   freq:k = 20    // density grain
 

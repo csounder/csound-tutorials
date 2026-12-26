@@ -18,7 +18,7 @@ nchnls    =         2
 ; VALUE DISPLAY BOXES   WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                   MIN  |   MAX | EXP | TYPE |   DISP     | WIDTH | HEIGHT | X | Y
-gkporttime init      0.1                          ; Portamento Time, 0 to 1
+gkporttime init      0.1                          ; Portamento time, 0 to 1
 gkcurve   init      2                             ; Curve (s-curve), -8 to 8
 
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE

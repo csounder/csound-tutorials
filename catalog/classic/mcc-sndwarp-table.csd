@@ -30,20 +30,20 @@ gkOnOff   init      1                                       ; On/Off(MIDI)
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X  |  Y | OPCODE
 gkolap    init      8                                       ; Number of Overlaps, 1 to 200
 gkmode    init      0                                       ; 0-Warp 1-Pointer, 0 to 1
-gkwfn     init      1                                       ; Grain Envelope, 1 to 6
-gkinput   init      3                                       ; Sound File Input, 1 to 3
+gkwfn     init      1                                       ; Grain envelope, 1 to 6
+gkinput   init      3                                       ; Sound file input, 1 to 3
 ; TEXT BOXES                       TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                MIN | MAX | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X   | Y
 gkamp     init      0.3                                     ; Amplitude (Portamento Applied), 0 to 1
 gkptr     init      .1                                      ; Pointer (Portamento Applied), 0 to 1
-gkstretch init      5                                       ; Stretch Factor, 1 to 50
+gkstretch init      5                                       ; Stretch factor, 1 to 50
 gkpch     init      1                                       ; Pitch (Portamento Applied), 0.01 to 8
-gkwsize   init      1500                                    ; Window Size (i-rate), 1 to 40000
-gkrnd     init      1000                                    ; Randomization Factor (i-rate), 0 to 10000
+gkwsize   init      1500                                    ; Window size, 1 to 40000
+gkrnd     init      1000                                    ; Randomization factor, 0 to 10000
 gkbeg     init      0                                       ; Inskip into Source Sound File (i-rate), 0 to 1
-gkporttime init      0.02                                   ; Portamento Amount, 0 to 1
-gkAtt     init      0.05                                    ; Attack Time, 0.05 to 10
+gkporttime init      0.02                                   ; Portamento amount, 0 to 1
+gkAtt     init      0.05                                    ; Attack time, 0.05 to 10
 gkRel     init      0.05                                    ; Release, 0.05 to 10
 ; INITIALISATION OF SLIDERS AND COUNTERS
 
@@ -53,7 +53,7 @@ gkRel     init      0.05                                    ; Release, 0.05 to 1
 
 ; RECORD OUTPUT PANEL
 ; BUTTONS                         LABEL       | ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkfileopen init      0                                      ; File Open
+gkfileopen init      0                                      ; File open
 gkrecord  init      0                                       ; Record
 
 garecL    init      0                                       ; INITIALIZE RECORD SIGNAL AUDIO VARIABLE LEFT CHANNEL (TO ZERO / SILENCE)

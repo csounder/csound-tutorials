@@ -71,7 +71,7 @@ instr 3
   isamplepos3:i = 0
   isamplepos4:i = 0
 
-  TimeRate:k = 1                                          // time pointer rate
+  TimeRate:k = 1                                          // Time pointer rate
   asamplepos1:a = phasor:a(TimeRate / fildur1)
   asamplepos2:a = phasor:a(TimeRate / fildur2)
   asamplepos3:a = phasor:a(TimeRate / fildur3)

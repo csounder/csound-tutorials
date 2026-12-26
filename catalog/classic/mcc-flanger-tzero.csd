@@ -38,14 +38,14 @@ aout      sum       ain*0.5, adelsig*0.5                        ; create dry/wet
           endop
 
           instr     1
-krate     init      0.15                                        ; rate, 0.001 to 40
-kdepth    init      0.005                                       ; depth, 0 to 0.01
-kdelay    =         0.0001                                      ; delay, 0.0001 to 0.1
-kfback    init      0                                           ; fback, -1 to 1
-klevel    init      1                                           ; level, 0 to 1
-klfoshape init      1                                           ; lfoshape, 1 to 5: parabola | sine | triangle | randomi | randomh
-kThruZero init      1                                           ; ThruZero
-kmix      init      0.5                                         ; mix, 0 to 1
+krate     init      0.15                                        ; Rate, 0.001 to 40
+kdepth    init      0.005                                       ; Depth, 0 to 0.01
+kdelay    =         0.0001                                      ; Delay, 0.0001 to 0.1
+kfback    init      0                                           ; Feedback, -1 to 1
+klevel    init      1                                           ; Level, 0 to 1
+klfoshape init      1                                           ; LFO shape, 1 to 5: parabola | sine | triangle | randomi | randomh
+kThruZero init      1                                           ; Thru zero
+kmix      init      0.5                                         ; Mix, 0 to 1
 
 ; a1,a2 ins     ;read live stereo audio input
 a1        pinkish   0.2                                         ; for testing...

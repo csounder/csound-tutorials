@@ -27,20 +27,20 @@ Sname     strsub    Ssrc, icnt+1, -1                ; Create a new string of jus
           endop
 
           instr     1
-gkPlayStop init      1                              ; PlayStop
-gkloop    init      0                               ; loop
-gktranspose init      0                             ; transpose, -48 to 24
-gkspeed   init      1                               ; speed, -4 to 4
-gkinterp  init      3                               ; interp, 1 to 4: No interp. | Linear | Cubic | Point Sinc
-gkreverse init      0                               ; reverse
-gklevel   init      1                               ; level, 0 to 3
+gkPlayStop init      1                              ; Controls: Play/stop
+gkloop    init      0                               ; Controls: Loop
+gktranspose init      0                             ; Controls: Transpose, -48 to 24
+gkspeed   init      1                               ; Controls: Speed, -4 to 4
+gkinterp  init      3                               ; Controls: Interpolation, 1 to 4: No interp. | Linear | Cubic | Point Sinc
+gkreverse init      0                               ; Controls: Reverse
+gklevel   init      1                               ; Controls: Level, 0 to 3
 gSfilepath =         "808loop.wav"                  ; filename
-gkStretchOnOff init      0                          ; StretchOnOff
-gkstretchratio init      0.25                       ; stretchratio, 0.01 to 8
-gkthreshold init      0.005                         ; threshold, 0 to 1
-gkModRange init      0                              ; ModRange, 0 to 4
-gkRate1   init      1                               ; Rate1, 0 to 30
-gkRate2   init      2                               ; Rate2, 0 to 30
+gkStretchOnOff init      0                          ; Stretch: On
+gkstretchratio init      0.25                       ; Stretch: Str ratio, 0.01 to 8
+gkthreshold init      0.005                         ; Stretch: Threshold, 0 to 1
+gkModRange init      0                              ; Speed modulation: Modulation range, 0 to 4
+gkRate1   init      1                               ; Speed modulation: Rate 1, 0 to 30
+gkRate2   init      2                               ; Speed modulation: Rate 2, 0 to 30
 
           if changed:k(gSfilepath)==1 then          ; call instrument to update waveform viewer
           event     "i", 99, 0, 0
@@ -66,8 +66,8 @@ ktrig2    changed   gkspeed                         ; if 'speed' button is chang
           endif
 iStrLen   strlen    gSfilepath                      ; derive string length
           if iStrLen > 0 then                       ; if string length is greater than zero (i.e. a file has been selected) then...
-iAttTim   =         0                               ; AttTim, 0 to 5
-iRelTim   =         0.05                            ; RelTim, 0.01 to 5
+iAttTim   =         0                               ; Controls: Attack time, 0 to 5
+iRelTim   =         0.05                            ; Controls: Release time, 0.01 to 5
           if iAttTim>0 then                         ;
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0
           else
@@ -77,8 +77,8 @@ kenv      expcurve  kenv, 8                         ; remap amplitude value with
 aenv      interp    kenv                            ; interpolate and create a-rate envelope
 iFileLen  filelen   gSfilepath                      ; derive chosen sound file length
 iNChns    filenchnls gSfilepath                     ; derive the number of channels (mono=1 / stereo=2) from the chosen sound file
-iinskip   =         0                               ; inskip, 0 to 1
-iloop     =         0                               ; loop, 0 to 1: off | on
+iinskip   =         0                               ; Controls: In skip, 0 to 1
+iloop     =         0                               ; Controls: Loop 2, 0 to 1: off | on
 ktrig     changed   gkloop, gkinterp                ; if loop setting or interpolation mode setting
           if ktrig==1 then                          ; if loop setting has been changed...
           reinit    RESTART                         ; reinitialise from label RESTART
@@ -119,10 +119,10 @@ iamp      =         1*p5/127                        ; read in midi velocity (as 
 iStrLen   strlen    gSfilepath                      ; derive string length
           if iStrLen > 0 then                       ; if string length is greater than zero (i.e. a file has been selected) then...
 iMidiRef  =         60                              ; MidiRef, 0 to 127
-iinskip   =         0                               ; inskip, 0 to 1
-iloop     =         0                               ; loop, 0 to 1: off | on
-iAttTim   =         0                               ; AttTim, 0 to 5
-iRelTim   =         0.05                            ; RelTim, 0.01 to 5
+iinskip   =         0                               ; Controls: In skip, 0 to 1
+iloop     =         0                               ; Controls: Loop 2, 0 to 1: off | on
+iAttTim   =         0                               ; Controls: Attack time, 0 to 5
+iRelTim   =         0.05                            ; Controls: Release time, 0.01 to 5
           if iAttTim>0 then                         ;
 kenv      linsegr   0, iAttTim, 1, iRelTim, 0
           else

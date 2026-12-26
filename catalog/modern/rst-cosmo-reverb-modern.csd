@@ -123,13 +123,13 @@ aL        diskin2   "fox.wav", 1, 0, 1             // the live input
 aR        =         aL
 
 // Use analog input 0 to control VerbMix
-kVerbMix  init      0.6                            // VerbMix, 0 to 1
+kVerbMix  init      0.6                            // Reverb mix, 0 to 1
 
 // Use analog input 1 to control VerbDecay
-kVerbDecay init      0.5                           // VerbDecay, 0 to 1
+kVerbDecay init      0.5                           // Reverb decay, 0 to 1
 
 // Use analog input 2 to control VerbDamp
-kVerbDamp init      0.5                            // VerbDamp, 0 to 1
+kVerbDamp init      0.5                            // Reverb damp, 0 to 1
 
 // All arguments are normalized (0-1)
 

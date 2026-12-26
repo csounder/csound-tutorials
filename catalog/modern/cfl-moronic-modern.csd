@@ -19,22 +19,22 @@ Tab1@global:i = ftgen(1, 0, 4096, 10, 1)
 // ; Adapted by Matthew Hines and Colman O'Reilly
 // ; www.matthewhines.com
 // ; www.csoundforlive.com
-gatt@global:k init 0.01       // Attack, 0.005 to 6
-gdec@global:k init 1          // Decay, 0 to 1
-gsus@global:k init 1          // Sustain, 0 to 1
-grel@global:k init 0.045      // Release, 0.045 to 6.045
+gatt@global:k init 0.01       // Envelope: Attack, 0.005 to 6
+gdec@global:k init 1          // Envelope: Decay, 0 to 1
+gsus@global:k init 1          // Envelope: Sustain, 0 to 1
+grel@global:k init 0.045      // Envelope: Release, 0.045 to 6.045
 gspread@global:k init 0.5     // Spread, 0 to 1
-gwave1@global:k init 1        // Waveshape1, 1 to 3
-gwave2@global:k init 1        // Waveshape2, 1 to 3
-gamp1@global:k init 1         // Filt LFO Depth, 0.001 to 1
-gamp2@global:k init 1         // Pitch LFO Depth, 0.001 to 10
-glforate1@global:k init 0.03  // Filt LFO Rate, 0 to 10
-glforate2@global:k init 0     // Pitch LFO Rate, 0 to 10
-gfco@global:k init 11516      // Filter Cut Off, 100 to 20000
-gkQ@global:k init 0           // Resonance, 0 to 0.1
+gwave1@global:k init 1        // Waveshape 1, 1 to 3
+gwave2@global:k init 1        // Waveshape 2, 1 to 3
+gamp1@global:k init 1         // Filter: LFO depth, 0.001 to 1
+gamp2@global:k init 1         // Pitch: LFO depth, 0.001 to 10
+glforate1@global:k init 0.03  // Filter: LFO rate, 0 to 10
+glforate2@global:k init 0     // Pitch: LFO rate, 0 to 10
+gfco@global:k init 11516      // Filter: Cut off, 100 to 20000
+gkQ@global:k init 0           // Filter: Resonance, 0 to 0.1
 gcenttmp@global:k init 0      // Cents, -12 to 12
 gsemi@global:k init 0         // Semitones, -12 to 12
-gporttime@global:k init 0     // Pitch Glide, 0 to 1
+gporttime@global:k init 0     // Pitch: Glide, 0 to 1
 
 maxalloc 3, 1
 instr 1999                    // the end

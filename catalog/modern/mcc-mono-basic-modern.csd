@@ -20,7 +20,7 @@ maxalloc 2, 1
 // value display boxes     width | height | x |  y
 
 // sliders                    min  |   max | exp | type |   disp     | width | height | x | y
-gporttime@global:k init 0.01              // Portamento Time, 0 to 1
+gporttime@global:k init 0.01              // Portamento time, 0 to 1
 
 // set initial values   value | handle
 

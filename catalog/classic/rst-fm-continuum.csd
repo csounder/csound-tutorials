@@ -16,20 +16,20 @@ nchnls    =         2
 ; instrument will be triggered by keyboard widget
 
           instr     1                                   ; FM synth
-katk      init      0.1                                 ; attack, 0 to 3
-kdec      init      0.1                                 ; decay, 0 to 3
-ksus      init      0.8                                 ; sustain, 0 to 1
-krel      init      0.1                                 ; release, 0 to 10
-kiatk     init      0.1                                 ; iattack, 0 to 10
-kidec     init      0.1                                 ; idecay, 0 to 10
-kisus     init      0.8                                 ; isustain, 0 to 1
-kirel     init      0.1                                 ; irelease, 0 to 3
-klfoamt   init      0                                   ; lfoamt, 0 to 5
-klfocps   init      2                                   ; lfocps, 0.1 to 20
-gkmodr    init      1                                   ; modratio, 0 to 10
-kmaxrate  init      2                                   ; maxrate, 0.1 to 20
-krandon   init      0                                   ; rand
-kindex    =         1                                   ; index, 0 to 10
+katk      init      0.1                                 ; Amplitude envelope: Attack, 0 to 3
+kdec      init      0.1                                 ; Amplitude envelope: Decay, 0 to 3
+ksus      init      0.8                                 ; Amplitude envelope: Sustain, 0 to 1
+krel      init      0.1                                 ; Amplitude envelope: Release, 0 to 10
+kiatk     init      0.1                                 ; Index envelope: I attack, 0 to 10
+kidec     init      0.1                                 ; Index envelope: I decay, 0 to 10
+kisus     init      0.8                                 ; Index envelope: I sustain, 0 to 1
+kirel     init      0.1                                 ; Index envelope: I release, 0 to 3
+klfoamt   init      0                                   ; LFO: Amount, 0 to 5
+klfocps   init      2                                   ; LFO: Rate, 0.1 to 20
+gkmodr    init      1                                   ; FM parameters: Modulation ratio, 0 to 10
+kmaxrate  init      2                                   ; Random modulation: R rate, 0.1 to 20
+krandon   init      0                                   ; Random modulation: Modulation
+kindex    =         1                                   ; FM parameters: Index, 0 to 10
 
 kEnv      madsr     i(katk), i(kdec), i(ksus), i(krel)  ; amp envelope
 kiEnv     madsr     i(kiatk), i(kidec), i(kisus), i(kirel) ; index envelope
@@ -133,7 +133,7 @@ afilt     butterhp  asig*(0.05+rnd(0.3))+asnare, kpitchenv
 
           instr     5                                   ; drum sequencer
 
-kdrums    init      0                                   ; drums
+kdrums    init      0                                   ; Drums
 
           if gkTrigger == 1 then
 kdrum     random    1, 4
@@ -166,7 +166,7 @@ khats     =         1
 
           instr     100                                 ; trigger melody
 
-kmelody   init      0                                   ; melody
+kmelody   init      0                                   ; Melody
           if kmelody == 1 then
           schedkwhen gkTrigger, 0, 1, 20, 0, gkdur, 0.8
           endif

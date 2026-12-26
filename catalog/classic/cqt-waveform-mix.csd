@@ -97,10 +97,10 @@ iftlen    =         4097                              ; length of a function tab
 ; GENERATE SINE WAVEFORM
 giftsin   ftgen     1, 0, iftlen, 10, 1
 ; RECEIVE NUMBER OF PARTIALS FOR SAW, SQUARE, TRIANGLE AN IMPULSE
-knp_saw   init      4                                 ; np_saw, 1 to 60
-knp_squ   init      4                                 ; np_squ, 1 to 60
-knp_tri   init      4                                 ; np_tri, 1 to 60
-knp_imp   init      4                                 ; np_imp, 1 to 60
+knp_saw   init      4                                 ; Np: Saw, 1 to 60
+knp_squ   init      4                                 ; Np: Square, 1 to 60
+knp_tri   init      4                                 ; Np: Triangle, 1 to 60
+knp_imp   init      4                                 ; Np: Impulse, 1 to 60
 
 ; LOOK IF AN OF THIS VALUES HAS CHANGED
 knewsaw   changed   knp_saw
@@ -144,12 +144,12 @@ giftimp   SinesToSSTI 4, inp_imp, iftlen, 5
           rireturn
 
 ; RECEIVE RELATIVE AMPLITUDES, AND MASTER VOLUME FROM THE GUI
-gkamp_sin =         0.32258100                        ; amp_sin, 0 to 1
-gkamp_saw =         0.32258100                        ; amp_saw, 0 to 1
-gkamp_squ =         0.32258100                        ; amp_squ, 0 to 1
-gkamp_tri =         0.32258100                        ; amp_tri, 0 to 1
-gkamp_imp =         0.32258100                        ; amp_imp, 0 to 1
-gk_vol    =         1.26061                           ; vol, 0 to 2
+gkamp_sin =         0.32258100                        ; Amplitude: Sine, 0 to 1
+gkamp_saw =         0.32258100                        ; Amplitude: Saw, 0 to 1
+gkamp_squ =         0.32258100                        ; Amplitude: Square, 0 to 1
+gkamp_tri =         0.32258100                        ; Amplitude: Triangle, 0 to 1
+gkamp_imp =         0.32258100                        ; Amplitude: Impulse, 0 to 1
+gk_vol    =         1.26061                           ; Volume, 0 to 2
 ; SMOOTH AMPLTUDE CHANGES
 gkamp_sin port      gkamp_sin, .1
 gkamp_saw port      gkamp_saw, .1

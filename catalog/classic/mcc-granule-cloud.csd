@@ -22,28 +22,28 @@ gkOnOff   init      1                                   ; On/Off(MIDI)
 
 ; SLIDERS              MIN   | MAX  | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X   | Y
 gkamp     init      0.3                                 ; Amplitude, 0 to 1
-gkratio   init      1                                   ; Playback Ratio (i-rate), 0.0001 to 2
+gkratio   init      1                                   ; Playback ratio, 0.0001 to 2
 gkgap     init      .01
-gkgapos   init      50                                  ; Grain Gap Offset (i-rate), 0 to 100
+gkgapos   init      50                                  ; Grain: Gap offset, 0 to 100
 gksize    init      .02
-gksizeos  init      30                                  ; Grain Size Offset, 0 to 100
-gkatt     init      30                                  ; Attack, 0 to 100
-gkdec     init      30                                  ; Decay, 0 to 100
-gkpch1    init      1                                   ; Pitch1, .5 to 2
-gkpch2    init      1                                   ; Pitch2, .5 to 2
-gkpch3    init      1                                   ; Pitch3, .5 to 2
-gkpch4    init      1                                   ; Pitch4, .5 to 2
+gksizeos  init      30                                  ; Grain: Size offset, 0 to 100
+gkatt     init      30                                  ; Envelope: Attack, 0 to 100
+gkdec     init      30                                  ; Envelope: Decay, 0 to 100
+gkpch1    init      1                                   ; Pitch: 1, .5 to 2
+gkpch2    init      1                                   ; Pitch: 2, .5 to 2
+gkpch3    init      1                                   ; Pitch: 3, .5 to 2
+gkpch4    init      1                                   ; Pitch: 4, .5 to 2
 gkseedL   init      .4                                  ; Seed Value (left), 0 to 1
 gkseedR   init      .5                                  ; Seed Value (right), 0 to 1
-gkskip    init      0                                   ; Inskip, 0 to 1
-gkskipos  init      0                                   ; Inskip Offset, 0 to 1
-gkAtt     init      0.05                                ; Attack Time, 0.05 to 10
-gkRel     init      0.05                                ; Release, 0.05 to 10
+gkskip    init      0                                   ; Start in the file, 0 to 1
+gkskipos  init      0                                   ; Start in the file offset, 0 to 1
+gkAtt     init      0.05                                ; Envelope: Attack time, 0.05 to 10
+gkRel     init      0.05                                ; Envelope: Release, 0.05 to 10
 ; COUNTERS            MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkvoices  init      16                                  ; Number of Voices, 1 to 128
-gkptrmode init      1                                   ; Pointer Mode, -1 to 1
-gknumpchs init      1                                   ; No. of Pitches, 0 to 4
-gkinput   init      1                                   ; Sound File Input, 1 to 3
+gkptrmode init      1                                   ; Pointer mode, -1 to 1
+gknumpchs init      1                                   ; No of pitches, 0 to 4
+gkinput   init      1                                   ; Sound file input, 1 to 3
 ; TEXT BOXES                     TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; INITIALISATION OF SLIDERS
@@ -54,7 +54,7 @@ gkinput   init      1                                   ; Sound File Input, 1 to
 
 ; RECORD OUTPUT PANEL
 ; BUTTONS                         LABEL       | ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkfileopen init      0                                  ; File Open
+gkfileopen init      0                                  ; File open
 gkrecord  init      0                                   ; Record
 
 ; END OF FLTK INTERFACE CODE

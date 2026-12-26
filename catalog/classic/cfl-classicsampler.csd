@@ -31,24 +31,24 @@ ichnum    =         giChannels
 
 iamp      =         1*p5/127
 
-kgain_    init      -12    ; amp gain, -96 to 6
+kgain_    init      -12    ; Amp gain, -96 to 6
 kgain     =         kgain_
 kgain     =         ampdbfs(kgain)
 
-iatk      =         0.002  ; atk, 0.002 to 8
-idcy      =         1      ; dec, 0.002 to 8
-isus      =         1      ; sus, 0 to 1
-irel      =         1      ; rel, 0.008 to 12
+iatk      =         0.002  ; Attack, 0.002 to 8
+idcy      =         1      ; Decay, 0.002 to 8
+isus      =         1      ; Sustain, 0 to 1
+irel      =         1      ; Release, 0.008 to 12
 
 kampenv   madsr     iatk, idcy, isus, irel
 
 kamp      =         kgain * iamp * kampenv
 
-ipbrng    =         2      ; pbrange, 0 to 12
+ipbrng    =         2      ; Pitch bend range, 0 to 12
 
 kcps      =         cpsmidinn(p4)
 
-ibase     =         0      ; basenote, -60 to 68
+ibase     =         0      ; Base note, -60 to 68
 ifm       =         powoftwo(ibase / 12)
 
 kpitch    =         kcps * ifm

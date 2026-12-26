@@ -30,8 +30,8 @@ aR        =         aR*32768
           instr     1                        ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkinput   init      1                        ; Input
-gkbitdepth init      1.84                    ; Bit_Depth, 1 to 16
+gkinput   init      1                        ; Voice
+gkbitdepth init      1.84                    ; Bit depth, 1 to 16
 
 Sdisp     sprintfk  "%02d", gkbitdepth
 

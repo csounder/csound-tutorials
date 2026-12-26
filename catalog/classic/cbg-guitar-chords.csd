@@ -18,11 +18,11 @@ iDetuneRange =         0.025
 gidetune  ftgen     0, 0, 8, -21, 6, iDetuneRange  ; table of detuning values for each string in a 12 string guitar configuration
 
           instr     2                              ; string pluck
-kdamp     init      0.17                           ; damp, 0.01 to 0.99
-iplk      =         0.02                           ; pos, 0.0001 to 0.5
+kdamp     init      0.17                           ; Damp, 0.01 to 0.99
+iplk      =         0.02                           ; Position, 0.0001 to 0.5
 iamp      random    0.1, 0.2
 
-iGuitarType =         1                            ; GuitarType, 1 to 2: 6 String | 12 String
+iGuitarType =         1                            ; Guitar type, 1 to 2: 6 String | 12 String
           if(iGuitarType==2) then                  ; if 12 string guitar...
 kmvt1     jspline   0.15, 0.2, 0.4                 ; a bit of random pick-up movement animates the tone of the guitar
 kmvt2     jspline   0.15, 0.2, 0.4

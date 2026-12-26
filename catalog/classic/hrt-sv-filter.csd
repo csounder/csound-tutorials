@@ -34,16 +34,16 @@ ktrig     metro     10
 
 Sfile_new strcpy    ""                                          ; INIT TO EMPTY STRING
 
-kcf       init      0.27                                        ; Filter_Cutoff, 0 to 1
+kcf       init      0.27                                        ; Filter cutoff, 0 to 1
 gkcf      tablei    kcf, giExp20000, 1
 
 kq        init      0.552                                       ; Q, 0 to 1
 gkq       tablei    kq, giExp500, 1
 
-gkLowGain init      0.764                                       ; Low, 0 to 1
+gkLowGain init      0.764                                       ; Filter output gains: Low, 0 to 1
 gkHighGain init      0.93                                       ; High
-gkBandGain init      0.274                                      ; Band, 0 to 1
-gkGlobalGain init      0.27                                     ; Amplitude, 0 to 1
+gkBandGain init      0.274                                      ; Filter output gains: Band, 0 to 1
+gkGlobalGain init      0.27                                     ; Global amplitude rescale, 0 to 1
 
 gkscl     init      0                                           ; Scaling
 

@@ -20,7 +20,7 @@ opcode f2m(freq:k):k
 endop
 
 instr 1
-  bend:k = 0.14   // bend, -1 to 1
+  bend:k = 0.14   // Bend, -1 to 1
   bend = port(bend, 0.1)
   freq:k = cpsmidinn(g_pitch)
   untuned:k = freq * (1 + bend)

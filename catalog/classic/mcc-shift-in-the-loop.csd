@@ -32,10 +32,10 @@ gkPSmethod init      0
 
 ; SLIDERS                    MIN |  MAX | EXP | TYPE |      DISP    | WIDTH | HEIGHT | X | Y
 gkdlt     init      0.31                      ; Delay Time (sec), 0.001 to 5
-gkmix     init      0.7                       ; Dry/Wet Mix, 0 to 1
-gkfeedamt init      0.8                       ; Feedback Amount, 0 to 0.99
-gkamp     init      0.7                       ; Output Amplitude Rescaling, 0 to 1
-gkporttime init      0.3                      ; Portamento Time, 0 to 2
+gkmix     init      0.7                       ; Dry/wet mix, 0 to 1
+gkfeedamt init      0.8                       ; Feedback amount, 0 to 0.99
+gkamp     init      0.7                       ; Output amplitude rescaling, 0 to 1
+gkporttime init      0.3                      ; Portamento time, 0 to 2
 gkPS      init      2                         ; Pitch Shift (semitones), -12 to 12
 gkingain  init      0                         ; Live Input Gain, 0 to 1
 

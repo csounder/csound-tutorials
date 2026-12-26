@@ -14,7 +14,7 @@ nchnls = 2
 // fltk interface code
 // label  | width | height | x | y
 // switches                          on | off | type | width | height | x | y | opcode | ins | starttim | idur
-gOnOff@global:k init 1   // Play Tone
+gOnOff@global:k init 1   // Play tone
 
 // text boxes     type | font | size | width | height | x | y
 // counters            min | max | STEP1 | STEP2 | type | width | height | x | y | opcode

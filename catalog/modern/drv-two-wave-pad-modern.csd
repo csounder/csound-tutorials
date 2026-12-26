@@ -15,12 +15,12 @@ nchnls = 2
 
 // instrument will be triggered by keyboard widget
 instr 1
-  kGain:k init 0.7       // gain, 0 to 1
-  SawGain:k init 0.7     // sawG, 0 to 1
-  SawLFO:k init 0.7      // sawLFO, 0 to 1
-  SquareGain:k init 0.7  // squareG, 0 to 1
+  kGain:k init 0.7       // Gain, 0 to 1
+  SawGain:k init 0.7     // Saw G, 0 to 1
+  SawLFO:k init 0.7      // Saw LFO, 0 to 1
+  SquareGain:k init 0.7  // Square G, 0 to 1
 
-  SquareLFO:k init 0.7   // squareLFO, 0 to 1
+  SquareLFO:k init 0.7   // Square LFO, 0 to 1
 
   Env:k = madsr:k(0.1, 0.2, 0.6, 0.4)
   LFO1:k = lfo:k(SawLFO, 1, 1)

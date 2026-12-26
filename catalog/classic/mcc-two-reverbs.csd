@@ -14,14 +14,14 @@ nchnls    =         2
 ; Author: Iain McCurdy (2012)
 
           instr     1
-kscType   init      1                  ; scType
-kfreeType init      0                  ; freeType
+kscType   init      1                  ; Reverbsc
+kfreeType init      0                  ; Freeverb
 ktype     =         (kscType==1?0 : 1)
-kfblvl    init      0.8                ; fblvl, 0 to 1
-kfco      =         0.6                ; fco, 0 to 1
-kpitchm   init      1                  ; pitchm, 0 to 20
-kmix      init      1                  ; mix, 0 to 1
-kamp      init      1                  ; amp, 0 to 1
+kfblvl    init      0.8                ; Size, 0 to 1
+kfco      =         0.6                ; Damping, 0 to 1
+kpitchm   init      1                  ; Pitch modulation, 0 to 20
+kmix      init      1                  ; Mix, 0 to 1
+kamp      init      1                  ; Level, 0 to 1
 
           if changed(ktype)==1||timeinstk()==1 then
 Smsg      sprintfk  "visible(%d)", 1-ktype

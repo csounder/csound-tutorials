@@ -15,8 +15,8 @@ nchnls    =         2
 ; LABEL       | WIDTH | HEIGHT | X | Y
 ; SWITCHES      ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
 gkOnOff   init      1                      ; On/Off(MIDI)
-gkq2one   init      0                      ; To '1'
-gksep2one init      0                      ; To '1'
+gkq2one   init      0                      ; To 1
+gksep2one init      0                      ; To 1 2
 gkbal     init      0                      ; Balance
 
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
@@ -37,7 +37,7 @@ gkfeedback init      .87                   ; Feedback, -0.999 to 0.999
 gkampscale init      1                     ; Amplitude, 0.001 to 2
 gkingain  init      0                      ; Live Input Gain, 0 to 1
 ; COUNTERS     MIN |  MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkord     init      8                      ; No. of Ordinates, 1 to 2499
+gkord     init      8                      ; No of ordinates, 1 to 2499
 gkmode    init      2                      ; Mode, 1 to 2
 
 ; INSTRUCTIONS AND INFO PANEL

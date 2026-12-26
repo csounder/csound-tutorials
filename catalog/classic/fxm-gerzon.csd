@@ -81,10 +81,10 @@ aout2     =         -a2*kwidth + a1
 
           instr     1                   ; Inputs and control
 gainput   diskin2   "fox.wav", 1, 0, 1  ; the live input
-gkon_gerzon init      1                 ; on_gerzon, 0 to 1
-gkwidth_gerzon init      0.384892       ; width_gerzon, 0 to 1
-gklevel_gerzon init      0.53           ; level_gerzon, 0 to 1
-gkmode_gerzon init      6               ; mode_gerzon, 0 to 6: 2-pole | 4-pole | 6-pole | 8-pole | 10-pole | 12-pole | 14-pole
+gkon_gerzon init      1                 ; Gerzon method: On gerzon, 0 to 1
+gkwidth_gerzon init      0.384892       ; Gerzon method: Enable, 0 to 1
+gklevel_gerzon init      0.53           ; Gerzon method: Level, 0 to 1
+gkmode_gerzon init      6               ; Second filter mode, 0 to 6: 2-pole | 4-pole | 6-pole | 8-pole | 10-pole | 12-pole | 14-pole
           endin
 
           instr     2                   ; flag filter coefficients reinit

@@ -17,17 +17,17 @@ gMuteThresh@global:k init 0.9
 gVelCurve@global:i = ftgen(0, 0, 128, -16, 0, 128, 4, 1) // velocity curve. adjust curve value according to the hardware keyboard used!
 
 instr 1                // read in widgets
-  rattle1:k init 1     // rattle1
-  posRat1:k init 0.6   // posRat1, 0 to 1
-  MDRRat1:k init 1000  // MDRRat1, 0 to 10000
-  FrqRat1:k init 30    // FrqRat1, 0.1 to 10000
-  LenRat1:k init 0.001 // LenRat1, 0.001 to 1
+  rattle1:k init 1     // Rattle 1
+  posRat1:k init 0.6   // Position ratio 1, 0 to 1
+  MDRRat1:k init 1000  // MDR ratio 1, 0 to 10000
+  FrqRat1:k init 30    // Frequency ratio 1, 0.1 to 10000
+  LenRat1:k init 0.001 // Length ratio 1, 0.001 to 1
 
-  rubber1:k init 1     // rubber1
-  posRub1:k init 0.7   // posRub1, 0 to 1
-  MDRRub1:k init 1000  // MDRRub1, 0 to 10000
-  FrqRub1:k init 40    // FrqRub1, 0.1 to 10000
-  LosRub1:k init 1000  // LosRub1, 0 to 10000
+  rubber1:k init 1     // Rubber 1
+  posRub1:k init 0.7   // Position rub 1, 0 to 1
+  MDRRub1:k init 1000  // MDR rub 1, 0 to 10000
+  FrqRub1:k init 40    // Frequency rub 1, 0.1 to 10000
+  LosRub1:k init 1000  // Los rub 1, 0 to 10000
 
   if changed(rattle1, posRat1, MDRRat1, FrqRat1, LenRat1, rubber1, posRub1, MDRRub1, FrqRub1, LosRub1) == 1 then
   reinit RebuildTables
@@ -38,7 +38,7 @@ RebuildTables:
   rireturn
 
   // presets
-  preset:k init 1      // preset
+  preset:k init 1      // Preset
 
   if changed(preset) == 1 then
   // preset N.Str|Detn|Stiff|Decay|Rel|Hi.F.Loss|Uppr Lim.|Hamm.Mass|Hamm.Freq.|Str.Pos.|Str.Vel.|Scan.Frq.|Scan.Sprd.|OctShift|BC.L.1|BC.L.2|BC.L.3|BC.R.1|BC.R.2|BC.R.3|rattle|posRat|MDRRat|FrqRat|LenRat|rubber|posRub|MDRRub|FrqRub|LosRub
@@ -368,9 +368,9 @@ endin
 
 instr 2
   num:i = p4
-  OctShift:i = 0       // OctShift, -4 to 0
+  OctShift:i = 0       // Octave shift, -4 to 0
   num -= num - (OctShift * 12)
-  UpperLim:i = 127     // UpperLim, 0 to 127
+  UpperLim:i = 127     // Upper limit, 0 to 127
   if num > UpperLim then
   turnoff
   igoto END
@@ -380,13 +380,13 @@ instr 2
   iK:i = 1             // K, 1 to 40
   T30:i = 12           // T30, 0.1 to 30
   iB:i = 0.002         // B, 0.0001 to 1
-  sfreq:i = 0          // sfreq, 0 to 100
-  sspread:i = 0.1      // sspread, 0 to 1
-  irel:i = 0.1         // rel, 0.001 to 8
+  sfreq:i = 0          // Strike frequency, 0 to 100
+  sspread:i = 0.1      // Strike spread, 0 to 1
+  irel:i = 0.1         // Release, 0.001 to 8
   freqH:i = 20000.1    // freqH, 1 to 4e+06
-  mass:i = 1           // mass, 0.0001 to 1000
-  pos:i = 0.09         // pos, 0.004 to 0.996
-  vel:i = 50           // vel, 0 to 1000
+  mass:i = 1           // Mass, 0.0001 to 1000
+  pos:i = 0.09         // Position, 0.004 to 0.996
+  vel:i = 50           // Velocity, 0 to 1000
   BCL1:i = 0           // BCL1
   BCL2:i = 1           // BCL2
   BCL3:i = 0           // BCL3

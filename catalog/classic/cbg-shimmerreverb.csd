@@ -58,18 +58,18 @@ aGFB      =         (afil1 + afil2 + afil3 + afil4 + afil5 + afil6 + afil7 + afi
 kPortTime linseg    0, 0.001, 0.1
 
 ; READ IN WIDGETS
-kInputGain init      0.95                     ; InputGain, 0 to 1
-kRvbTime  init      7                         ; RvbTime, 0.1 to 18
-kInterval =         12                        ; Interval, -24 to 24
-kDelTime  =         0.5                       ; DelTime, 0.05 to 5
-kPitchMix init      1                         ; PitchMix, 0 to 1
-kDamping  init      18000                     ; Damping, 200 to 18000
-kDryWet   init      0.5                       ; DryWet, 0 to 1
-kPreDelay init      0.01                      ; PreDelay, 0.01 to 1
-kSmear    init      1                         ; Smear, 0.01 to 3
-kModRate  init      1                         ; ModRate, 0.1 to 6
-kModDep   init      1                         ; ModDep, 0 to 10
-kSize     =         1                         ; Size, 0.1 to 10
+kInputGain init      0.95                     ; Mix: Input gain, 0 to 1
+kRvbTime  init      7                         ; Reverb: Time, 0.1 to 18
+kInterval =         12                        ; Pitch shift: Interval, -24 to 24
+kDelTime  =         0.5                       ; Pitch shift: Delay time, 0.05 to 5
+kPitchMix init      1                         ; Mix: Pitch mix, 0 to 1
+kDamping  init      18000                     ; Reverb: Damping, 200 to 18000
+kDryWet   init      0.5                       ; Mix: Dry/wet, 0 to 1
+kPreDelay init      0.01                      ; Reverb: Pre delay, 0.01 to 1
+kSmear    init      1                         ; Reverb: Smear, 0.01 to 3
+kModRate  init      1                         ; Reverb: Modulation rate, 0.1 to 6
+kModDep   init      1                         ; Reverb: Modulation depth, 0 to 10
+kSize     =         1                         ; Reverb: Size, 0.1 to 10
 
 ; SMOOTH CHANGES IN SELECTED VARIABLES
 kInterval portk     kInterval, kPortTime

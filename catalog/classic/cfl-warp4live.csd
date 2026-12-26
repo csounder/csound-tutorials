@@ -82,7 +82,7 @@ kwindtype init      1
 kfftsize  init      2048                ; fftsize
 kol       init      2                   ; ol
 kwindmult init      2                   ; window
-kwindtype init      0                   ; windtype
+kwindtype init      0                   ; Window type
 
 ktrig     changed   kfftsize, kol, kwindmult, kwindtype
           if ktrig = 1 then
@@ -106,16 +106,16 @@ ihop      =         ihop / 2
 ihop      =         16
           endif
 
-kdry      =         0                   ; chnget "dry"
+kdry      =         0                   ; Chnget dry
 ; kdry port kdry, 0.01
-kwet      =         1                   ; chnget "wet"
+kwet      =         1                   ; Chnget wet
 ; kwet port kwet, 0.01
 ain1      diskin2   "fox.wav", 1, 0, 1  ; the live input
 ain2      =         ain1
 ; ain1 diskin2 "/Applications/Max5/examples/sounds/cherokee.aif", 1, 0, 1
 
-klock     init      0                   ; lock
-kfreez    init      0                   ; freez
+klock     init      0                   ; Lock
+kfreez    init      0                   ; Freeze
           denorm    ain1
           denorm    ain2
 

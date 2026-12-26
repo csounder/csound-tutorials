@@ -19,7 +19,7 @@ ihopsize  =         256                 ; hopsize
 ifftsize  =         1024                ; FFT size
 iolaps    =         ifftsize/ihopsize   ; overlaps
 ibw       =         sr/ifftsize         ; bin bandwidth
-kcnt      init      0                   ; counting vars
+kcnt      init      0                   ; Counting vars
 krow      init      0
 
 kOla[]    init      ifftsize            ; overlap-add buffer

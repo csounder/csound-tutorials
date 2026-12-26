@@ -32,9 +32,9 @@ play:
           reinit    play
 continua:
 
-ktrigger  =         1                 ; zero bypassa,1 attiva
+ktrigger  =         1                 ; Zero bypassa,1 attiva
 kinsnum   =         2                 ; suona lo strumento numero 2
-kwhen     =         0                 ; p2,inizio dell'evento
+kwhen     =         0                 ; P2,inizio dell'evento
 
           schedwhen ktrigger, kinsnum, kwhen, kgrainsize, iamp, ifreq
 

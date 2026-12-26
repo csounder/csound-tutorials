@@ -34,35 +34,35 @@ aenv      linseg    1, 1/ifrq, 1, 0.001, 0
 
           instr     1                                   ; Read in widgets
 iporttime =         0.05
-gkmod     =         2.29                                ; mod, 1 to 17
+gkmod     =         2.29                                ; Modulator: Ratio, 1 to 17
 gkmod     port      gkmod, iporttime
-gkNdxVel  init      1                                   ; NdxVel, 0 to 2
-gkDur     init      12                                  ; Dur, 0.1 to 24
-gkFiltFund init      1                                  ; FiltFund
-gkNdxCurve init      16                                 ; NdxCurve, 8 to 256
-gkLPF     init      16                                  ; LPF, 1 to 16
-gkModDep  init      0.1                                 ; ModDep, 0 to 1
-gkModRte  init      3                                   ; ModRte, 0 to 32
-gkModRteKyb init      0                                 ; ModRteKyb, -4 to 4
-gkModMix  init      1                                   ; ModMix, 0 to 1
-gkSustain init      1                                   ; Sustain
-gkCarKyb  init      0                                   ; CarKyb, -4 to 4
-gkStWidth init      0.01                                ; StWidth, 0 to 0.2
+gkNdxVel  init      1                                   ; Modulator: Index, 0 to 2
+gkDur     init      12                                  ; Amplitude: Duration, 0.1 to 24
+gkFiltFund init      1                                  ; Filter: Fundamental
+gkNdxCurve init      16                                 ; Modulator: Decay, 8 to 256
+gkLPF     init      16                                  ; Filter: Lowpass, 1 to 16
+gkModDep  init      0.1                                 ; LFO: Depth, 0 to 1
+gkModRte  init      3                                   ; LFO: Rate, 0 to 32
+gkModRteKyb init      0                                 ; LFO: Keyboard follow, -4 to 4
+gkModMix  init      1                                   ; LFO: Mix, 0 to 1
+gkSustain init      1                                   ; Amplitude: Sustain
+gkCarKyb  init      0                                   ; Keyboard scale, -4 to 4
+gkStWidth init      0.01                                ; Stereo: Width, 0 to 0.2
 
-gkStMix   init      0.5                                 ; StMix, 0 to 1
-gkDryWet  init      0.3                                 ; RvbDryWet, 0 to 1
+gkStMix   init      0.5                                 ; Stereo: Dry/wet, 0 to 1
+gkDryWet  init      0.3                                 ; Reverb: Dry/wet, 0 to 1
 gkDry     table     gkDryWet, giDryMap, 1               ; map dry/wet control
 gkWet     table     gkDryWet, giWetMap, 1               ;
-gkRvbSize init      0.55                                ; RvbSize, 0 to 1
-gkDetune  init      1.5                                 ; Detune, 0 to 25
-gkDtnMix  init      1                                   ; DtnMix, 0 to 1
-gkAmp     =         0.5                                 ; Amp, 0 to 8
+gkRvbSize init      0.55                                ; Reverb: Size, 0 to 1
+gkDetune  init      1.5                                 ; Detune: Amount, 0 to 25
+gkDtnMix  init      1                                   ; Detune: Mix, 0 to 1
+gkAmp     =         0.5                                 ; Amplitude: Level, 0 to 8
 gkAmp     port      gkAmp, iporttime
-gkAttTim  init      0                                   ; AttTim, 0 to 0.1
-gkAttVel  init      0                                   ; AttVel, 0 to 1
-gkNseAmp  init      1000                                ; NseAmp, 0 to 2000
-gkNseBW   init      0.001                               ; NseBW, 0.0005 to 1
-gkNseFllw init      0                                   ; NseFllw
+gkAttTim  init      0                                   ; Amplitude: Attack, 0 to 0.1
+gkAttVel  init      0                                   ; Amplitude: Velocity attack, 0 to 1
+gkNseAmp  init      1000                                ; Noise: Amount, 0 to 2000
+gkNseBW   init      0.001                               ; Noise: Filter, 0.0005 to 1
+gkNseFllw init      0                                   ; Noise: Follow modulator
           endin
 
           instr     2                                   ; Sound producing instrument. Triggered by MIDI notes.
@@ -176,7 +176,7 @@ aL, aR    freeverb  gaSendL, gaSendR, gkRvbSize, 1
           endin
 
           instr     1000
-gkpreset  init      1                                   ; preset, 1 to 13: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
+gkpreset  init      1                                   ; Presets select, 1 to 13: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
 ktrig     changed   gkpreset
 
           if ktrig==1 then

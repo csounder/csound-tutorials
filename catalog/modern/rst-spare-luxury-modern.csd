@@ -61,14 +61,14 @@ gdelmax@global:i = 0.3  // Maximum delay time for all delays.
 gal@global:a init 0     // Left and right head mix accumulators.
 gar@global:a init 0
 
-gkhx@global:k init 0    // X location of head.
-gkhy@global:k init 0    // Y location of head.
+gkhx@global:k init 0    // X location of head
+gkhy@global:k init 0    // Y location of head
 gkha@global:k init 0    // Angle of rotation of head 0 - 2pi ACW.
 
-ghxl@global:k init 0    // X position of left ear.
-ghyl@global:k init 0    // Y position of left ear.
-ghxr@global:k init 0    // X position of right ear.
-ghyr@global:k init 0    // Y position of right ear.
+ghxl@global:k init 0    // X position of left ear
+ghyl@global:k init 0    // Y position of left ear
+ghxr@global:k init 0    // X position of right ear
+ghyr@global:k init 0    // Y position of right ear
 ghxf@global:k init 0    // X position of front reference point.
 ghyf@global:k init 0    // Y position of front reference point.
 ghxb@global:k init 0    // X position of rear reference point.

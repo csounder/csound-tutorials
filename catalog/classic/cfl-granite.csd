@@ -14,35 +14,35 @@ nchnls    =         2
 ; ;  Granite
 ; ; by Colman O'Reilly
 ; ; www.csoundforlive.com
-gkatt     init      0.001                  ; Attack, 0.001 to 6
-gkdec     init      1                      ; Decay, 0 to 1
-gksus     init      1                      ; Sustain, 0 to 1
-gkrel     init      0.4                    ; Release, 0 to 6
-gkfqstart init      0                      ; fqstart
-gkfqtime  init      0                      ; fqtime
-gkfqend   init      0                      ; fqend
+gkatt     init      0.001                  ; Envelope: Attack, 0.001 to 6
+gkdec     init      1                      ; Envelope: Decay, 0 to 1
+gksus     init      1                      ; Envelope: Sustain, 0 to 1
+gkrel     init      0.4                    ; Envelope: Release, 0 to 6
+gkfqstart init      0                      ; Start frequency
+gkfqtime  init      0                      ; Frequency: Time
+gkfqend   init      0                      ; End frequency
 gkq       init      0                      ; Resonance, 0 to 1
 gkspread  init      0.5                    ; Spread, 0 to 1
 gkdetune  init      0                      ; Detune, -0.5 to 0.5
-gklfoamp  init      0                      ; Lfo Amp, 0 to 50
-gklforate init      4.7                    ; Lfo Rate, 0 to 20
-gklfotype init      1                      ; LFO Shape, 0 to 5
+gklfoamp  init      0                      ; LFO: Amplitude, 0 to 50
+gklforate init      4.7                    ; LFO: Rate, 0 to 20
+gklfotype init      1                      ; LFO: Shape, 0 to 5
 gkcenttmp init      0                      ; Cents, -100 to 100
 gksemi    init      0                      ; Semitones, -12 to 12
-gkvoices  init      8                      ; Num Of Voices, 1 to 16
-gkgrrate  init      100                    ; Grain Rate, 1 to 200
-gkfrpow   init      0                      ; Frq Distribution, -1 to 1
-gkwave    init      2                      ; Wave Shape, 0 to 4
-gkwin     init      3                      ; Envelope Shape, 1 to 9
-gkgdur    init      0.07                   ; Grain Size, 0.001 to 0.1
-gkrandfrq init      0.01                   ; Frq Variation, 0.001 to 2
-gkdelfo   init      0.5                    ; Lfo Onset Delay, 0 to 30
-gkfco     init      20000                  ; Filter Cutoff Freq, 20 to 20000
-gkfiltatt init      1                      ; Filter Attack, 0.001 to 6
-gkfiltdec init      1                      ; Filter Sustain, 0 to 1
-gkfiltsus init      1                      ; Filter Decay, 0 to 1
-gkfiltrel init      0.5                    ; Filter Release, 0.001 to 6
-gkfiltadsrbypass init      0               ; Filtadsrbypass, 0 to 1
+gkvoices  init      8                      ; Number of voices, 1 to 16
+gkgrrate  init      100                    ; Grain: Rate, 1 to 200
+gkfrpow   init      0                      ; Frequency: Distribution, -1 to 1
+gkwave    init      2                      ; Wave shape, 0 to 4
+gkwin     init      3                      ; Envelope shape, 1 to 9
+gkgdur    init      0.07                   ; Grain: Size, 0.001 to 0.1
+gkrandfrq init      0.01                   ; Frequency: Variation, 0.001 to 2
+gkdelfo   init      0.5                    ; LFO: Onset delay, 0 to 30
+gkfco     init      20000                  ; Filter: Cutoff frequency, 20 to 20000
+gkfiltatt init      1                      ; Filter: Attack, 0.001 to 6
+gkfiltdec init      1                      ; Filter: Sustain, 0 to 1
+gkfiltsus init      1                      ; Filter: Decay, 0 to 1
+gkfiltrel init      0.5                    ; Filter: Release, 0.001 to 6
+gkfiltadsrbypass init      0               ; Filter: ADSR bypass, 0 to 1
 
 giWin1    ftgen     1, 0, 4096, 20, 1, 1   ; Hamming
 giWin2    ftgen     2, 0, 4096, 20, 2, 1   ; von Hann

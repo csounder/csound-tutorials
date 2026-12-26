@@ -35,10 +35,10 @@ instr 10                    // gui
   threshold:k init 0.51     // Threshold, 0 to 1
   gthreshold@global:k = tablei:k(threshold, gExp32768, 1)
 
-  comp1:k init 0.5          // Compr_Up, 0 to 1
+  comp1:k init 0.5          // Compression up, 0 to 1
   gcomp1@global:k = tablei:k(comp1, gExp100, 1)
 
-  comp2:k init 0.5          // Compr_Low, 0 to 1
+  comp2:k init 0.5          // Compression low, 0 to 1
   gcomp2@global:k = tablei:k(comp2, gExp100, 1)
 
   rtime:k init 0            // Rise, 0 to 1

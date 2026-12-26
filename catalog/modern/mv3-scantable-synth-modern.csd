@@ -43,19 +43,19 @@ instr 1
 
   // channel
   condfn:k init 50
-  semi1:k init -12   // semi, -24 to 12
-  detune:k init 0    // detune, -2 to 2
-  cut:k init 4500    // cutoff, 60 to 22000
+  semi1:k init -12   // Semitones, -24 to 12
+  detune:k init 0    // Detune, -2 to 2
+  cut:k init 4500    // Cutoff, 60 to 22000
   reso:k = chnget:k("reso")
-  spread:k init 0.5  // spread, 0 to 1
-  att:i = 0.5        // att, 0.01 to 3
-  dec:i = 0.5        // dec, 0 to 1
-  sus:i = 0.8        // sus, 0 to 1
-  rel:i = 0.2        // rel, 0.01 to 3
-  lfoamp:k init 0    // lfoamp, 0 to 20
-  lforate:k init 0   // lforate, 0.1 to 20
-  lfoamp2:k init 0   // lfoamp2, 0 to 2000
-  lforate2:k init 0  // lforate2, 0 to 20
+  spread:k init 0.5  // Spread, 0 to 1
+  att:i = 0.5        // ADSR amplitude: Attack, 0.01 to 3
+  dec:i = 0.5        // ADSR amplitude: Decay, 0 to 1
+  sus:i = 0.8        // ADSR amplitude: Sustain, 0 to 1
+  rel:i = 0.2        // ADSR amplitude: Release, 0.01 to 3
+  lfoamp:k init 0    // LFO: Amplitude, 0 to 20
+  lforate:k init 0   // LFO: Rate, 0.1 to 20
+  lfoamp2:k init 0   // LFO filter: Amplitude, 0 to 2000
+  lforate2:k init 0  // LFO filter: Rate, 0 to 20
   // midi
   midinn:i = p4
   amp:i = 1 * p5 / 127
@@ -65,7 +65,7 @@ instr 1
   freq1:k = cpsmidinn(midinn + bend + int(semi1)) + klfo // controllo midi
   freq2:k = cpsmidinn(midinn + bend + detune + int(semi1)) + klfo
 
-  condfn init 50     // init, 50 to 59
+  condfn init 50     // Initial, 50 to 59
   trig:k = changed(condfn)
   if trig=1 then
   reinit play

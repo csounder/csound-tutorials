@@ -21,16 +21,16 @@ gOnOff@global:k init 1                    // Bow / Off (MIDI)
 
 glegato@global:k init 0                   // Legato (MIDI)
 // sliders                 min |   max   | exp | type | disp | width | height | x  | y
-gporttime@global:k init 0.1               // Port.Time, 0.01 to 3
+gporttime@global:k init 0.1               // Portamento time, 0.01 to 3
 // value display boxes label  | width | height | x |  y
 
 // sliders                      min |   max   | exp | type |   disp    | width | height | x  | y
 gamp@global:k init 0.3                    // Amplitude, 0 to 1
 gfreq@global:k init 170                   // Frequency, 20 to 4000
-gpres@global:k init 3                     // Bow Pressure, 0.01 to 90
+gpres@global:k init 3                     // Bow pressure, 0.01 to 90
 gminfreq@global:k init 20                 // Minimum Frequency (i-rate and optional), 20 to 20000
-gRvbSend@global:k init 0.2                // Reverb Send, 0 to 1
-gRvbSize@global:k init 0.8                // Reverb Size, 0.5 to 0.99
+gRvbSend@global:k init 0.2                // Reverb send, 0 to 1
+gRvbSize@global:k init 0.8                // Reverb size, 0.5 to 0.99
 
 // borders    type | font | size | width | height | x | y
 
@@ -42,13 +42,13 @@ gPresEnv@global:k init 0                  // On / Off
 // value display boxes label  | width | height | x |  y
 
 // knobs       min    |   max | exp|  type |  disp    | width | x |  y
-gPlev1@global:k init 90                   // Lev.1, 0.01 to 90
-gPtim1@global:k init 0.1                  // Time.1, 0.001 to 5
-gPlev2@global:k init 1                    // Lev.2, 0.01 to 90
-gPtim2@global:k init 0.1                  // Time.2, 0.001 to 5
-gPSusLev@global:k init 90                 // Sus.Lev., 0.01 to 90
-gPRelTim@global:k init 0.1                // Rel.Time, 0.001 to 5
-gPRelLev@global:k init 90                 // Rel.Lev, 0.01 to 90
+gPlev1@global:k init 90                   // Bow pressure envelope: Level 1, 0.01 to 90
+gPtim1@global:k init 0.1                  // Bow pressure envelope: Time 1, 0.001 to 5
+gPlev2@global:k init 1                    // Bow pressure envelope: Level 2, 0.01 to 90
+gPtim2@global:k init 0.1                  // Bow pressure envelope: Time 2, 0.001 to 5
+gPSusLev@global:k init 90                 // Bow pressure envelope: Sustain level, 0.01 to 90
+gPRelTim@global:k init 0.1                // Bow pressure envelope: Release time, 0.001 to 5
+gPRelLev@global:k init 90                 // Bow pressure envelope: Release level, 0.01 to 90
 
 // borders    type | font | size | width | height | x | y
 
@@ -57,10 +57,10 @@ gPRelLev@global:k init 90                 // Rel.Lev, 0.01 to 90
 // value display boxes label  | width | height | x |  y
 
 // knobs        min   | max | exp|  type |  disp    | width | x |  y
-grat@global:k init 0.127236               // Position, 0.006 to 0.988
-gPosA@global:k init 0                     // Mod.Amp, 0 to 1
-gPosF@global:k init 0.5                   // Mod.Freq., 0.1 to 50
-gPosIRnd@global:k init 0                  // Init.Rand., 0 to 1
+grat@global:k init 0.127236               // Bow position: Position, 0.006 to 0.988
+gPosA@global:k init 0                     // Bow position: Modulation amplitude, 0 to 1
+gPosF@global:k init 0.5                   // Bow position: Modulation frequency, 0.1 to 50
+gPosIRnd@global:k init 0                  // Bow position: Initial random, 0 to 1
 
 // borders    type | font | size | width | height | x | y
 
@@ -69,11 +69,11 @@ gPosIRnd@global:k init 0                  // Init.Rand., 0 to 1
 // value display boxes label  | width | height | x |  y
 
 // knobs       min | max | exp|  type |   disp  | width | x | y
-gvibf@global:k init 4.5                   // Vib.Freq., 0 to 30
-gvibamp@global:k init 0.008               // Vib.Amp., 0 to 0.1
-gVibDel@global:k init 1.5                 // Delay, 0 to 7
-gDeReg@global:k init 0                    // Dereg., 0 to 1
-gTriSq@global:k init 0.2                  // Tri/Sq., 0 to 1
+gvibf@global:k init 4.5                   // Vibrato: Frequency, 0 to 30
+gvibamp@global:k init 0.008               // Vibrato: Amplitude, 0 to 0.1
+gVibDel@global:k init 1.5                 // Vibrato: Delay, 0 to 7
+gDeReg@global:k init 0                    // Vibrato: Deregulate, 0 to 1
+gTriSq@global:k init 0.2                  // Vibrato: Tri/sq, 0 to 1
 
 // set initial values for valuators
 

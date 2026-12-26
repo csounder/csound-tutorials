@@ -29,8 +29,8 @@ ginput@global:k init 0
 
 // sliders                    min | max | exp | type | disp   | width | height | x | y
 gdlt@global:k init 0.5      // Delay Time (sec), .001 to 5
-gmix@global:k init 0.5      // Dry/Wet Mix, 0 to 1
-ggain@global:k init 1       // Output Gain, 0 to 1
+gmix@global:k init 0.5      // Dry/wet mix, 0 to 1
+ggain@global:k init 1       // Output gain, 0 to 1
 gingain@global:k init 0     // Live Input Gain, 0 to 1
 // set_initial_values  value | handle
 

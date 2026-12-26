@@ -26,14 +26,14 @@ instr 10                                   // gui
   kmode:k init 1                           // Waveform, 0 to 7: Sawtooth | Square / PWM | Sawtooth / Triangle / Ramp | Pulse | 4 * x * (1 - x) (i.e. integrated sawtooth) | Square Wave (no PWM - faster) | Triangle (no ramp - faster) | User Defined Waveform
   // sliders
   gamp@global:k init 0.1                   // Amplitude, 0 to 1
-  cps:k init 0.45927                       // Frequency, 0 to 1
+  cps:k init 0.45927                       // Frequency hertz, 0 to 1
   gcps@global:k = tablei:k(cps, gExp1, 1)
 
-  gnyx@global:k init 0.25                  // Harmonics, 0 to 0.5
-  gkpw@global:k = 0.5                      // PW, 0 to 1
-  gphs@global:k init 0                     // InitPhase, 0 to 1
-  gphsDep@global:k init 0                  // PhaseDepth, 0 to 1
-  gphsRte@global:k init 0.001              // PhaseRate, 0.001 to 50
+  gnyx@global:k init 0.25                  // Number of harmonics, 0 to 0.5
+  gkpw@global:k = 0.5                      // Pulse width, 0 to 1
+  gphs@global:k init 0                     // Initial phase, 0 to 1
+  gphsDep@global:k init 0                  // Phase modulation depth, 0 to 1
+  gphsRte@global:k init 0.001              // Phase modulation rate, 0.001 to 50
 
   gmode@global:k = (kmode * 2) + gKPhs
   endif

@@ -15,13 +15,13 @@ nchnls = 2
 
 instr 1
   kAz:k init 0                           // Az
-  Elev:k init 0                          // Elev
-  type:k init 2                          // type, 1 to 2: hrtfmove | hrtfmove2
-  L_R_In:k init 0                        // L_R_In, 0 to 1
-  koverlap:k init 3                      // overlap, 1 to 7: 1 | 2 | 4 | 8 | 16 | 32 | 64
-  radius:k init 9                        // radius, 1 to 30
+  Elev:k init 0                          // Elevation
+  type:k init 2                          // Type, 1 to 2: hrtfmove | hrtfmove2
+  L_R_In:k init 0                        // L R in, 0 to 1
+  koverlap:k init 3                      // Overlap, 1 to 7: 1 | 2 | 4 | 8 | 16 | 32 | 64
+  radius:k init 9                        // Radius, 1 to 30
 
-  TestSound:k init 1                     // TestSound
+  TestSound:k init 1                     // Test sound
   if TestSound=1 then                    // generate a test sound...
   aL:a = pinkish(0.3)                    // generate some pink noise
   oct:k = rspline:k(8, 12, 0.3, 1)       // randomly moving pitch (oct format)

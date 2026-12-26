@@ -58,7 +58,7 @@ instr 1
   wavfreq:k = orig * cent(icent + kcentrand)
 
   // other pitch related (disabled)
-  sweepshape:k = 0                    // no frequency sweep
+  sweepshape:k = 0                    // No frequency sweep
   wavfreqstarttab:i = -1              // default frequency sweep start
   wavfreqendtab:i = -1                // default frequency sweep end
   wavfm:a = a(0)                      // no FM input

@@ -24,12 +24,12 @@ gkOnOff   init      1                                     ; On/Off(MIDI)
 
 ; SLIDERS                    MIN   |  MAX  | EXP | TYPE |  DISP | WIDTH | HEIGHT | X  |  Y
 gkamp     init      0.2                                   ; Amplitude, 0 to 1
-gkcps     init      200                                   ; Base Frequency, 20 to 20000
+gkcps     init      200                                   ; Base frequency, 20 to 20000
 gkndx     init      5                                     ; Index, 0 to 20
 
 ; VALUE BOXES         MIN | MAX | STEP | TYPE | WIDTH | HEIGHT | X  | Y
-gkcar     init      1                                     ; , .125 to 8
-gkmod     init      1                                     ; , .125 to 8
+gkcar     init      1                                     ; Carrier frequency, .125 to 8
+gkmod     init      1                                     ; Modulator frequency, .125 to 8
 
 ; TEXT BOXES          TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 

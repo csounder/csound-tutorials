@@ -20,12 +20,12 @@ gkOnOff   init      1                                     ; On/Off
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT |  X  | Y | OPCODE
-gkscl     init      1                                     ; Scaling Mode, 0 to 2
+gkscl     init      1                                     ; Scaling mode, 0 to 2
 gkskip    init      0                                     ; Initialisation 0-On 1-Off, 0 to 1
 ; SLIDERS                    MIN | MAX | EXP | TYPE |  DISP | WIDTH | HEIGHT | X   | Y
-gkcf      init      1200                                  ; Filter Centre Frequency, 20 to 20000
+gkcf      init      1200                                  ; Filter center frequency, 20 to 20000
 gkbw      init      1500                                  ; Bandwidth, .1 to 10000
-gkamp     init      1                                     ; Output Amplitude Scaling, 0 to 1
+gkamp     init      1                                     ; Output amplitude scaling, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS  VALUE | HANDLE
 
 ; TEXT BOXES                ITYPE, IFONT, ISIZE, IWIDTH, IHEIGHT, IX, IY

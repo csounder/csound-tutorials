@@ -27,15 +27,15 @@ gaccelerometerx@global:k init 0
 gaccelerometery@global:k init 0
 gaccelerometerz@global:k init 0
 
-gslider1 init 1           // slider1, 0 to 1
+gslider1 init 1           // Slider 1, 0 to 1
 
-gslider2 init 0.5         // slider2, 0 to 1
+gslider2 init 0.5         // Slider 2, 0 to 1
 
 gslider3 init (1 - 0.5) / (8 - 0.5) // slider3, 0 to 1
 
-gslider4 init 0           // slider4, 0 to 1
+gslider4 init 0           // Slider 4, 0 to 1
 
-gslider5 init 0           // slider5, 0 to 1
+gslider5 init 0           // Slider 5, 0 to 1
 
 gtrackpadx init 0.5
 gtrackpady init (0.75 - 0.5) / (1 - 0.5)
@@ -723,11 +723,11 @@ endin
 
 instr Controls
 
-  gslider1 init 0.582     // slider1, 0 to 1
-  gslider2 init 0.444     // slider2, 0 to 1
-  gslider3 init 0.219     // slider3, 0 to 1
-  gslider4 init 0.171     // slider4, 0 to 1
-  gslider5 init 0.0657371 // slider5, 0 to 1
+  gslider1 init 0.582     // Slider 1 2, 0 to 1
+  gslider2 init 0.444     // Slider 2 2, 0 to 1
+  gslider3 init 0.219     // Slider 4 2, 0 to 1
+  gslider4 init 0.171     // Slider 4 3, 0 to 1
+  gslider5 init 0.0657371 // Slider 5 2, 0 to 1
   gbutt1 init 0           // butt1
   gbutt2 init 0           // butt2
   gbutt3 init 0           // butt3
@@ -739,11 +739,11 @@ instr Controls
   gaccelerometery init 0  // accelerometerY
   gaccelerometerz init 0  // accelerometerZ
 
-  gslider1 init 0.582     // slider1, 0 to 1
-  gslider2 init 0.444     // slider2, 0 to 1
-  gslider3 init 0.219     // slider3, 0 to 1
-  gslider4 init 0.171     // slider4, 0 to 1
-  gslider5 init 0.0657371 // slider5, 0 to 1
+  gslider1 init 0.582     // Slider 1 2, 0 to 1
+  gslider2 init 0.444     // Slider 2 2, 0 to 1
+  gslider3 init 0.219     // Slider 4 2, 0 to 1
+  gslider4 init 0.171     // Slider 4 3, 0 to 1
+  gslider5 init 0.0657371 // Slider 5 2, 0 to 1
   gbutt1 init 0           // butt1
   gbutt2 init 0           // butt2
   gbutt3 init 0           // butt3

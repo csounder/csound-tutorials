@@ -31,38 +31,38 @@ scal:i = ftgen(0, 0, 1024, -16, 20, 1024, -8, 0)
 // sliders      min | max | exp | type | disp | width | height | x | y
 glevel@global:k init 0.5                  // Level, 0 to 1
 // knobs       min    | max | exp|  type |  disp    | width | x  | y
-gfco1@global:k init 2500                  // FCO.1, 50 to 5000
-ggain1@global:k init 3                    // Gain.1, 0.5 to 30
-gkQ1@global:k init 1.25                   // Q.1, 0.5 to 30
-gfco2@global:k init 1000                  // FCO.2, 50 to 5000
-ggain2@global:k init 2.3                  // Gain.2, 0.5 to 30
-gkQ2@global:k init 1                      // Q.2, 0.5 to 30
-gfco3@global:k init 500                   // FCO.3, 50 to 5000
-ggain3@global:k init 1.3                  // Gain.3, 0.5 to 30
-gkQ3@global:k init 1                      // Q.3, 0.5 to 30
-gfco4@global:k init 200                   // FCO.4, 50 to 5000
-ggain4@global:k init 1.4                  // Gain.4, 0.5 to 30
-gkQ4@global:k init 2                      // Q.4, 0.5 to 30
-gpickA@global:k init 0.25                 // Pick A, 0 to 1
-gModA@global:k init 0.03                  // Mod.A, 0 to 0.5
-gRateA@global:k init 0.2                  // Rate.A, 0.001 to 20
-gEnvA@global:k init 0                     // Env.A, 0 to 0.5
-gTimeA@global:k init 0.05                 // Time.A, 0 to 0.5
-gpickB@global:k init 0.07                 // Pick B, 0 to 1
-gModB@global:k init 0.03                  // Mod.B, 0 to 0.5
-gRateB@global:k init 0.15                 // Rate.B, 0.001 to 20
-gEnvB@global:k init 0                     // Env.B, 0 to 0.5
-gTimeB@global:k init 0.05                 // Time.B, 0 to 0.5
-gRelAmpl@global:k init 2                  // Ampl., 0 to 20
+gfco1@global:k init 2500                  // Band 1: Cutoff, 50 to 5000
+ggain1@global:k init 3                    // Band 1: Gain, 0.5 to 30
+gkQ1@global:k init 1.25                   // Band 1: Q, 0.5 to 30
+gfco2@global:k init 1000                  // Band 2: Cutoff, 50 to 5000
+ggain2@global:k init 2.3                  // Band 2: Gain, 0.5 to 30
+gkQ2@global:k init 1                      // Band 2: Q, 0.5 to 30
+gfco3@global:k init 500                   // Band 3: Cutoff, 50 to 5000
+ggain3@global:k init 1.3                  // Band 3: Gain, 0.5 to 30
+gkQ3@global:k init 1                      // Band 3: Q, 0.5 to 30
+gfco4@global:k init 200                   // Band 4: Cutoff, 50 to 5000
+ggain4@global:k init 1.4                  // Band 4: Gain, 0.5 to 30
+gkQ4@global:k init 2                      // Band 4: Q, 0.5 to 30
+gpickA@global:k init 0.25                 // Set A: Pick, 0 to 1
+gModA@global:k init 0.03                  // Set A: Modulation, 0 to 0.5
+gRateA@global:k init 0.2                  // Set A: Rate, 0.001 to 20
+gEnvA@global:k init 0                     // Set A: Envelope, 0 to 0.5
+gTimeA@global:k init 0.05                 // Set A: Time, 0 to 0.5
+gpickB@global:k init 0.07                 // Set B: Pick, 0 to 1
+gModB@global:k init 0.03                  // Set B: Modulation, 0 to 0.5
+gRateB@global:k init 0.15                 // Set B: Rate, 0.001 to 20
+gEnvB@global:k init 0                     // Set B: Envelope, 0 to 0.5
+gTimeB@global:k init 0.05                 // Set B: Time, 0 to 0.5
+gRelAmpl@global:k init 2                  // Amplitude, 0 to 20
 gRelTone@global:k init 1000               // Tone, 100 to 8000
-gRelDTime@global:k init 0.01              // D.Time, 0.001 to 1
+gRelDTime@global:k init 0.01              // D time, 0.001 to 1
 gRelDamp@global:k init 0.95               // Damp, 0.1 to 0.99
-gRelATime@global:k init 0.05              // A.Time, 0.01 to 2
+gRelATime@global:k init 0.05              // A time, 0.01 to 2
 gplk@global:k init 0.005                  // Pluck, 0 to 1
-gSusDamp@global:k init 0                  // Damp, 0 to 1
-gHPF@global:k init 0                      // HPF, 0 to 16
-gLPF@global:k init 72                     // LPF, 1 to 72
-ginharm@global:k init 0                   // Inharm., -0.99 to 0.99
+gSusDamp@global:k init 0                  // Damp 2, 0 to 1
+gHPF@global:k init 0                      // Filter: Highpass, 0 to 16
+gLPF@global:k init 72                     // Filter: Lowpass, 1 to 72
+ginharm@global:k init 0                   // Inharmonicity, -0.99 to 0.99
 // set_initial_values value | handle
 
 // instructions and info panel

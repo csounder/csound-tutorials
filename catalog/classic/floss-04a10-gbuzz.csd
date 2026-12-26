@@ -16,7 +16,7 @@ gicos     ftgen     0, 0, 2^10, 11, 1
 
           instr     1
 knh       line      1, p3, 20  ; number of harmonics
-klh       =         1          ; lowest harmonic
+klh       =         1          ; Lowest harmonic
 kmul      =         1          ; amplitude coefficient multiplier
 asig      gbuzz     1, 100, knh, klh, kmul, gicos
           outs      asig*.85, asig*.85

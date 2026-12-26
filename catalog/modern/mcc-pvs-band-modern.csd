@@ -28,11 +28,11 @@ gOnOff@global:k init 1                           // On/Off
 // value display boxes  label | width | height | x | y
 
 // sliders                  min   | max | exp | type |   disp   | width | height | x  | y
-glowcut@global:k init 500                        // Low Cut, 20 to 20000
-glowfull@global:k init 550                       // Low Full, 20 to 20000
-ghighcut@global:k init 1000                      // High Cut, 20 to 20000
-ghighfull@global:k init 900                      // High Full, 20 to 20000
-gtype@global:k init 0                            // Curve Type, -5 to 5
+glowcut@global:k init 500                        // Low cut, 20 to 20000
+glowfull@global:k init 550                       // Low full, 20 to 20000
+ghighcut@global:k init 1000                      // High cut, 20 to 20000
+ghighfull@global:k init 900                      // High full, 20 to 20000
+gtype@global:k init 0                            // Curve type, -5 to 5
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks         type | numx | numy | width | height | x | y | opcode

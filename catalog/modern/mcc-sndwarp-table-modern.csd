@@ -30,20 +30,20 @@ gOnOff@global:k init 1                              // On/Off(MIDI)
 // counters       min | max | STEP1 | STEP2 | type | width | height | x  |  y | opcode
 golap@global:k init 8                               // Number of Overlaps, 1 to 200
 gmode@global:k init 0                               // 0-Warp 1-Pointer, 0 to 1
-gwfn@global:k init 1                                // Grain Envelope, 1 to 6
-ginput@global:k init 3                              // Sound File Input, 1 to 3
+gwfn@global:k init 1                                // Grain envelope, 1 to 6
+ginput@global:k init 3                              // Sound file input, 1 to 3
 // text boxes                       type | font | size | width | height | x | y
 
 // sliders                min | max | exp | type |   disp   | width | height | x   | y
 gamp@global:k init 0.3                              // Amplitude (Portamento Applied), 0 to 1
 gptr@global:k init 0.1                              // Pointer (Portamento Applied), 0 to 1
-gstretch@global:k init 5                            // Stretch Factor, 1 to 50
+gstretch@global:k init 5                            // Stretch factor, 1 to 50
 gpch@global:k init 1                                // Pitch (Portamento Applied), 0.01 to 8
-gwsize@global:k init 1500                           // Window Size (i-rate), 1 to 40000
-grnd@global:k init 1000                             // Randomization Factor (i-rate), 0 to 10000
+gwsize@global:k init 1500                           // Window size, 1 to 40000
+grnd@global:k init 1000                             // Randomization factor, 0 to 10000
 gbeg@global:k init 0                                // Inskip into Source Sound File (i-rate), 0 to 1
-gporttime@global:k init 0.02                        // Portamento Amount, 0 to 1
-gAtt@global:k init 0.05                             // Attack Time, 0.05 to 10
+gporttime@global:k init 0.02                        // Portamento amount, 0 to 1
+gAtt@global:k init 0.05                             // Attack time, 0.05 to 10
 gRel@global:k init 0.05                             // Release, 0.05 to 10
 // initialisation of sliders and counters
 
@@ -53,7 +53,7 @@ gRel@global:k init 0.05                             // Release, 0.05 to 10
 
 // record output panel
 // buttons                         label       | on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gfileopen@global:k init 0                           // File Open
+gfileopen@global:k init 0                           // File open
 grecord@global:k init 0                             // Record
 
 grecL@global:a init 0                               // initialize record signal audio variable left channel (to zero / silence)

@@ -81,7 +81,7 @@ aMixR     =         0
 
           instr     1
 kporttime linseg    0, 0.001, 0.05
-kTotTim   =         1.7                                         ; TotalTime, 0.01 to 4
+kTotTim   =         1.7                                         ; Total time, 0.01 to 4
 kTotTim   portk     kTotTim, kporttime
 kNumber   init      10                                          ; Number, 1 to 32
 
@@ -89,12 +89,12 @@ kWarp     init      1                                           ; Warp, -3 to 3
 kWarp     portk     octave(kWarp), kporttime
 
 kFeedback init      0                                           ; Feedback, 0 to 1
-kAmpCurve init      0                                           ; AmpCurve, -1 to 1
+kAmpCurve init      0                                           ; Amplitude curve, -1 to 1
 
-kLPFCurve init      -0.8                                        ; LPFCurve, -1 to 1
-kLPFType  init      2                                           ; LPFType, 1 to 3: Bypass | 6dB/oct | 12dB/oct
-kHPFCurve init      0                                           ; HPFCurve, -1 to 1
-kHPFType  init      1                                           ; HPFType, 1 to 3: Bypass | 6dB/oct | 12dB/oct
+kLPFCurve init      -0.8                                        ; Lowpass filter: Curve, -1 to 1
+kLPFType  init      2                                           ; Lowpass filter: Slope, 1 to 3: Bypass | 6dB/oct | 12dB/oct
+kHPFCurve init      0                                           ; Highpass filter: Curve, -1 to 1
+kHPFType  init      1                                           ; Highpass filter: Slope, 1 to 3: Bypass | 6dB/oct | 12dB/oct
 kMix      init      0.5                                         ; Mix, 0 to 1
 kLevel    init      1                                           ; Level, 0 to 1
 

@@ -25,7 +25,7 @@ gkskip    init      0                                           ; Initialisation
 ; SLIDERS                    MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X  | Y
 gkcutoff  init      1500                                        ; Filter Cutoff (Not in Hertz!), 1 to 5000
 gkresonance init      6                                         ; Resonance, .001 to 500
-gkamp     init      0.5                                         ; Output Amplitude Scaling, .001 to 1
+gkamp     init      0.5                                         ; Output amplitude scaling, .001 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS  VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL

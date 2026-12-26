@@ -338,14 +338,14 @@ endop
 
 instr UpdateTableNumbers                      // set values for instrument presets according to button bank choice
   porttime:k = linseg:k(0, 0.001, 0.1)
-  gmonopoly@global:k init 1                   // monopoly
-  gLegTim@global:k init 0.002                 // LegTim, 0.001 to 2
-  gModRte@global:k init 4.25                  // ModRte, 0 to 16
-  gshift@global:k = 0                         // shift, -36 to 36
+  gmonopoly@global:k init 1                   // Polyphony: On
+  gLegTim@global:k init 0.002                 // Polyphony: Legato time, 0.001 to 2
+  gModRte@global:k init 4.25                  // Modulation: Rate, 0 to 16
+  gshift@global:k = 0                         // Output: Shift, -36 to 36
   gshift = portk(gshift, porttime)
-  gNoiseAmp@global:k init 0.01                // NoiseAmp, 0 to 5
-  gEQ_Lo@global:k init 2000                   // EQ_Lo, 500 to 10000
-  gEQ_Hi@global:k init 200                    // EQ_Hi, 20 to 5000
+  gNoiseAmp@global:k init 0.01                // Quality: Noise, 0 to 5
+  gEQ_Lo@global:k init 2000                   // Quality: EQ low, 500 to 10000
+  gEQ_Hi@global:k init 200                    // Quality: EQ high, 20 to 5000
 
   gPBend@global:k init 0                      // PBend, -1 to 1
   MOUSE_DOWN_LEFT:k = chnget:k("MOUSE_DOWN_LEFT")
@@ -356,12 +356,12 @@ instr UpdateTableNumbers                      // set values for instrument prese
   gBendRange@global:k = chnget:k("BendRange")
   gBend@global:k = portk((gPBend) * gBendRange, porttime)
 
-  gpan@global:k init 0.5                      // pan, 0 to 1
-  glevel@global:k init 1                      // level, 0 to 2
-  gRvbMix@global:k init 1                     // RvbMix, 0 to 1
-  gRvbSize@global:k init 0.4                  // RvbSize, 0.3 to 1
+  gpan@global:k init 0.5                      // Output: Pan, 0 to 1
+  glevel@global:k init 1                      // Output: Level, 0 to 2
+  gRvbMix@global:k init 1                     // Reverb: Mix, 0 to 1
+  gRvbSize@global:k init 0.4                  // Reverb: Size, 0.3 to 1
 
-  kInstr:k init 1                             // Instr, 1 to 18: Clarinet | Bass Clarinet | C.bass Clarinet | Oboe | Bassoon | C.bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Horn P | Horn F | B.Trb.Harmon Mute | B.Trb.Cup Mute | B.Trb.Open
+  kInstr:k init 1                             // Instrument, 1 to 18: Clarinet | Bass Clarinet | C.bass Clarinet | Oboe | Bassoon | C.bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Horn P | Horn F | B.Trb.Harmon Mute | B.Trb.Cup Mute | B.Trb.Open
   trig:k = changed(kInstr)
   if trig == 1 then
   reinit UPDATE
@@ -428,7 +428,7 @@ endin
 
 instr 2                                       // triggered via MIDI
   gNoteTrig@global:k init 1                   // at the beginning of a new note set note trigger flag to '1'
-  ijitter:i = 0.4                             // jitter, 0 to 1
+  ijitter:i = 0.4                             // Output: Jitter, 0 to 1
   num:i = p4                                  // read in midi note number
   num = num + ijitter * 0.2                   // random fixed pitch offset
   gvel@global:i = veloc(0, 1)                 // read in midi note velocity
@@ -467,15 +467,15 @@ instr 3                                       // waveguide instrument. MIDI note
   endif
   vel:i = gvel
 
-  vibdep:k init 0.15                          // vibdep, 0 to 1
-  tremdep:k init 0.4                          // tremdep, 0 to 1
-  tonedep:k init 2                            // tonedep, 0 to 4
+  vibdep:k init 0.15                          // Modulation: Vibrato, 0 to 1
+  tremdep:k init 0.4                          // Modulation: Tremolo, 0 to 1
+  tonedep:k init 2                            // Modulation: Tone, 0 to 4
   porttime = linseg:k(0, 0.001, 0.02)         // create a function that rises rapidly from zero to a fixed value that will be used for portamento time
-  kjitter:k init 0.4                          // jitter, 0 to 1
-  NAttAmp:i = 0.5                             // NAttAmp, 0 to 4
-  NAttTim:i = 0.05                            // NAttTim, 0.001 to 0.5
-  idrop:i = 0.05                              // drop, 0 to 0.5
-  ModDly:i = 1                                // ModDly, 0.01 to 3
+  kjitter:k init 0.4                          // Output: Jitter 2, 0 to 1
+  NAttAmp:i = 0.5                             // Attack: Amplitude, 0 to 4
+  NAttTim:i = 0.05                            // Attack: Time, 0.001 to 0.5
+  idrop:i = 0.05                              // Quality: Drop, 0 to 0.5
+  ModDly:i = 1                                // Modulation: Delay, 0.01 to 3
 
   // amplitude modulation (tremolo), vibrato and tone modulation
   if gNoteTrig == 1 && gmonopoly == 1 then    // if a new note is beginning and if we are in monophonic mode...
@@ -483,7 +483,7 @@ instr 3                                       // waveguide instrument. MIDI note
   endif
 RESTART_ENVELOPE:
   iphs:i = random:i(0, 1)                     // random initial phase for each note
-  moddep:k = 0.4                              // moddep, 0 to 1
+  moddep:k = 0.4                              // Modulation: Modulation, 0 to 1
   modenv:k = expseg:k(0.01, ModDly, 1, 1, 1)  // MODULATION ENVELOPE. MODULATION WILL RISE FROM NEAR ZERO TO ITS REQUIRED VALUE OVER THE DURATION OF 'irisetime' FOR EACH NEW NOTE
   rireturn
   modenv = portk(modenv, 0.05)                // smooth changes in modulation envelope. This is needed if the envelope is restarted in monophonic mode
@@ -526,7 +526,7 @@ RESTART_ENVELOPE:
   endif
 
   att:i = table:i(vel, gattscl, 1)            // READ A VALUE MAPPED FROM KEY VELOCITY TO ATTACK TIME. (SEE TABLE giattscl)
-  build:i = 0.001                             // build, 0.001 to 0.5
+  build:i = 0.001                             // Attack: Build, 0.001 to 0.5
   att = limit:i(att, build, 10)
   aenv:a = linsegr:a(0, att, 1, 0.05, 0)      // amplitude envelope
   kenv:k = linsegr:k(0, att, 1, 0.05, 0)      // k-rate version of the above
@@ -548,7 +548,7 @@ RESTART_ENVELOPE:
   AmpNoise = buthp(AmpNoise, gEQ_Hi)
 
   sig:a = poscil:a((aenv * trem * AmpJit * 0.1) * (1 + AmpNoise), cps, morphtab) // create the audio oscillator from the morphed function table (if multi-table mode is selected)
-  bright:k = 1                                // bright, 0 to 1
+  bright:k = 1                                // Output: Tone, 0 to 1
   bright = portk(bright, porttime)            // smooth movements of the brightness control
   freq:a = interp(cpsoct((kenv * 4 * bright) + 8 + tonemod))
   sig = butlpsr(sig, freq)                    // lowpass filter the sound (call udo)

@@ -16,17 +16,17 @@ gisine    ftgen     0, 0, 4096, 10, 1                ; A SINE WAVE
           instr     10                               ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkClusterFrq init      0.5                           ; ClusterFreq, 0.1 to 10
-gkOctMin  init      9                                ; OctMin, 4 to 14
-gkOctMax  init      12                               ; OctMax, 4 to 14
-gkSpread  init      0.5                              ; EvtSprd, 0 to 10
-gkDurMin  init      1                                ; DurMin, 0.01 to 10
-gkDurMax  init      3                                ; DurMax, 0.01 to 10
-gkPanSprd init      0.5                              ; PanSprd, 0 to 0.5
-gkGainMin init      0.1                              ; GainMin, 0 to 1
-gkGainMax init      0.9                              ; GainMax, 0 to 1
-gkAttTim  init      0                                ; Attack, 0 to 0.5
-gkEvents  init      3                                ; NbEvts, 1 to 100
+gkClusterFrq init      0.5                           ; Cluster frequency, 0.1 to 10
+gkOctMin  init      9                                ; Octave minimum, 4 to 14
+gkOctMax  init      12                               ; Octave maximum, 4 to 14
+gkSpread  init      0.5                              ; Event spread, 0 to 10
+gkDurMin  init      1                                ; Duration minimum, 0.01 to 10
+gkDurMax  init      3                                ; Duration maximum, 0.01 to 10
+gkPanSprd init      0.5                              ; Panning spread, 0 to 0.5
+gkGainMin init      0.1                              ; Gain minimum, 0 to 1
+gkGainMax init      0.9                              ; Gain maximum, 0 to 1
+gkAttTim  init      0                                ; Attack time, 0 to 0.5
+gkEvents  init      3                                ; Number of events, 1 to 100
           endif
           endin
 

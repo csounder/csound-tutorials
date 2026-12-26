@@ -29,35 +29,35 @@ gkrubber1 init      1      ; On/Off
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; TEXT BOX INPUT      MIN | MAX |  STEP | TYPE | WIDTH | HEIGHT | X | Y
-gkposRat1 init      0.6    ; Position, 0 to 1
-gkMDRRat1 init      1000   ; Mass Density Ratio, 0 to 10000
-gkFrqRat1 init      30     ; Frequency, 0.1 to 1000
-gkLenRat1 init      0.001  ; Length, 0 to 1
-gkposRub1 init      0.7    ; Position, 0 to 1
-gkMDRRub1 init      1000   ; Mass Density Ratio, 0 to 10000
-gkFrqRub1 init      40     ; Frequency, 0 to 1000
-gkLosRub1 init      1000   ; Loss, 0 to 10000
+gkposRat1 init      0.6    ; Rattle 1: Position, 0 to 1
+gkMDRRat1 init      1000   ; Rattle 1: Mass density ratio, 0 to 10000
+gkFrqRat1 init      30     ; Rattle 1: Frequency, 0.1 to 1000
+gkLenRat1 init      0.001  ; Rattle 1: Length, 0 to 1
+gkposRub1 init      0.7    ; Rubber 1: Position, 0 to 1
+gkMDRRub1 init      1000   ; Rubber 1: Mass density ratio, 0 to 10000
+gkFrqRub1 init      40     ; Rubber 1: Frequency, 0 to 1000
+gkLosRub1 init      1000   ; Rubber 1: Loss, 0 to 10000
 ; SET INITIAL VALUES  VALUE | HANDLE
 
 ; SLIDERS                     MIN |   MAX   | EXP | TYPE |   DISP    | WIDTH | HEIGHT | X  | Y
-gkMuteThresh init      0.9 ; Mute Thresh., 0.1 to 1
-gkmute    init      0      ; MUTE, 0 to 1
+gkMuteThresh init      0.9 ; Mute threshold, 0.1 to 1
+gkmute    init      0      ; Mute, 0 to 1
 
-gkreinit  init      0      ; REINIT., 0 to 1
+gkreinit  init      0      ; Reinit, 0 to 1
 
-gkfreqS   init      100    ; String Frequency (i-rate), 20 to 10000
-gkD       init      0      ; Detuning (i-rate), 0 to 5000
-gkK       init      1      ; Stiffness (i-rate), 1 to 1000
-gkT30     init      12     ; 30 dB Decay time (i-rate), .1 to 30
-gkB       init      0.002  ; High Frequency Loss (i-rate), 0.0001 to 1
-gkmass    init      1      ; Hammer Mass (i-rate), 0.0001 to 10
-gkfreqH   init      10000  ; Hammer Frequency (i-rate), 20 to 40000
-gkinit    init      -0.01  ; Hammer Initial Position (i-rate), 0 to 0.5
-gkpos     init      0.09   ; Hammer Position Along String (i-rate), .004 to .996
-gkvel     init      50     ; Normalised String Velocity (i-rate), 0 to 100
-gksfreq   init      0      ; Scanning Frequency (i-rate), 0 to 100
-gksspread init      0.1    ; Scanning Frequency Spread (i-rate), 0 to 1
-gkOutGain init      0.75   ; Output Gain, 0 to 1
+gkfreqS   init      100    ; String frequency, 20 to 10000
+gkD       init      0      ; Detuning, 0 to 5000
+gkK       init      1      ; Stiffness, 1 to 1000
+gkT30     init      12     ; 30 decay time, .1 to 30
+gkB       init      0.002  ; High frequency loss, 0.0001 to 1
+gkmass    init      1      ; Hammer mass, 0.0001 to 10
+gkfreqH   init      10000  ; Hammer frequency, 20 to 40000
+gkinit    init      -0.01  ; Hammer initial position, 0 to 0.5
+gkpos     init      0.09   ; Hammer position along string, .004 to .996
+gkvel     init      50     ; Normalized string velocity, 0 to 100
+gksfreq   init      0      ; Scanning frequency, 0 to 100
+gksspread init      0.1    ; Scanning frequency spread, 0 to 1
+gkOutGain init      0.75   ; Output gain, 0 to 1
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkNS      init      3      ; Number of Strings, 1 to 50
 

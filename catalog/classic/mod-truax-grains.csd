@@ -18,17 +18,17 @@ nchnls    =         2
 ; ORCHESTRA HEADER
 ; NOTE: for a better audio quality ksmps = 1
 ; Global control variables initialization
-gkdur     init      0                           ; average grain duration
+gkdur     init      0                           ; Average grain duration
 gkdurr    init      0                           ; grain duration random variation
-gkdel     init      0                           ; average grain delay
+gkdel     init      0                           ; Average grain delay
 gkdelr    init      0                           ; grain delay random variation
-gkramp    init      0                           ; ramp ratio
+gkramp    init      0                           ; Ramp ratio
 gkfreq    init      0                           ; audio signal average frequency
 gkfreqr   init      0                           ; audio signal frequency random variation
-gkphase   init      0                           ; audio signal phase
+gkphase   init      0                           ; Audio signal phase
 gkphaser  init      0                           ; audio signal phase random variation
-gkamp     init      0                           ; global amplitude
-gkran     init      0                           ; instant random frequency
+gkamp     init      0                           ; Global amplitude
+gkran     init      0                           ; Instant random frequency
 gkrnd1    init      0                           ; instant grain random duration (VOICE #1)
 gkrnd2    init      0                           ; (VOICE #2)
 gkrnd3    init      0                           ; (VOICE #3)

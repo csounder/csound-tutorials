@@ -23,15 +23,15 @@ gkMonoStereo init      1                      ; Mono / Stereo
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; SLIDERS                      MIN |   MAX  | EXP | TYPE |  DISP    | WIDTH | HEIGHT | X  | Y
-gkamp     init      0.2                       ; Amplitude, 0 to 1
+gkamp     init      0.2                       ; Amplitude: Amplitude, 0 to 1
 gkfreq    init      750                       ; Frequency, 20 to 20000
-gkjet     init      .34                       ; Air Jet, 0 to 10
-gkatt     init      .1                        ; Attack Time (i-rate in seconds), 0 to 1
-gkdek     init      .1                        ; Decay Time (i-rate in seconds), 0 to 1
-gkngain   init      .1                        ; Amplitude of Breath Noise, 0 to 1
-gkvibf    init      5                         ; Vibrato Frequency, -30 to 30
-gkvibamp  init      .1                        ; Vibrato Amplitude, 0 to 3
-gkminfreq init      20                        ; Minimum Frequency (i-rate), 20 to 20000
+gkjet     init      .34                       ; Air jet, 0 to 10
+gkatt     init      .1                        ; Attack time, 0 to 1
+gkdek     init      .1                        ; Decay time, 0 to 1
+gkngain   init      .1                        ; Amplitude: Amplitude of Breath Noise, 0 to 1
+gkvibf    init      5                         ; Vibrato: Frequency, -30 to 30
+gkvibamp  init      .1                        ; Vibrato: Amplitude, 0 to 3
+gkminfreq init      20                        ; Minimum frequency, 20 to 20000
 gkjetrf   init      .08                       ; Amount of Reflection of Breath Jet (i-rate), 0 to 1
 gkendrf   init      1                         ; Breath Jet Reflection Coefficient (i-rate), 0 to 1
 
@@ -46,25 +46,25 @@ gkNseEnv  init      0                         ; On / Off
 ; VALUE DISPLAY BOXES LABEL  | WIDTH | HEIGHT | X |  Y
 
 ; KNOBS       MIN    |   MAX | EXP|  TYPE |  DISP    | WIDTH | X |  Y
-gkJlev1   init      1                         ; Lev.1, 0.005 to 10
-gkJtim1   init      0.1                       ; Time.1, 0.001 to 5
-gkJlev2   init      10                        ; Lev.2, 0.005 to 10
-gkJtim2   init      0.1                       ; Time.2, 0.001 to 5
-gkJSusLev init      1                         ; Sus.Lev., 0.005 to 10
-gkJRelTim init      0.1                       ; Rel.Time, 0.001 to 5
-gkJRelLev init      1                         ; Rel.Lev, 0.005 to 10
-gkNAttLev init      1                         ; Att.Lev, -1 to 1
-gkNAttTim init      0.15                      ; Att.Time, 0.001 to 5
-gkNSusLev init      0                         ; Sus.Lev., -1 to 1
-gkNRelTim init      0.05                      ; Rel.Time, 0.001 to 5
-gkNRelLev init      0.5                       ; Rel.Lev, -1 to 1
-gkHPF     init      100                       ; HPF, 20 to 20000
-gkLPF     init      4000                      ; LPF, 20 to 20000
-gkAAttTim init      0.1                       ; Att.Time, 0.001 to 5
-gkASusLev init      0.141                     ; Sus.Lev., 0 to 1
-gkARelTim init      0.1                       ; Rel.Time, 0.001 to 5
-gkRvbSend init      0.2                       ; Send, 0 to 1
-gkRvbSize init      0.8                       ; Size, 0.5 to 0.99
+gkJlev1   init      1                         ; Jet envelope: Level 1, 0.005 to 10
+gkJtim1   init      0.1                       ; Jet envelope: Time 1, 0.001 to 5
+gkJlev2   init      10                        ; Jet envelope: Level 2, 0.005 to 10
+gkJtim2   init      0.1                       ; Jet envelope: Time 2, 0.001 to 5
+gkJSusLev init      1                         ; Jet envelope: Sustain level, 0.005 to 10
+gkJRelTim init      0.1                       ; Jet envelope: Release time, 0.001 to 5
+gkJRelLev init      1                         ; Jet envelope: Release level, 0.005 to 10
+gkNAttLev init      1                         ; Noise envelope: Attack level, -1 to 1
+gkNAttTim init      0.15                      ; Noise envelope: Attack time, 0.001 to 5
+gkNSusLev init      0                         ; Noise envelope: Sustain level, -1 to 1
+gkNRelTim init      0.05                      ; Noise envelope: Release time, 0.001 to 5
+gkNRelLev init      0.5                       ; Noise envelope: Release level, -1 to 1
+gkHPF     init      100                       ; Filter: Highpass, 20 to 20000
+gkLPF     init      4000                      ; Filter: Lowpass, 20 to 20000
+gkAAttTim init      0.1                       ; Amplitude envelope: Attack time, 0.001 to 5
+gkASusLev init      0.141                     ; Amplitude envelope: Sustain level, 0 to 1
+gkARelTim init      0.1                       ; Amplitude envelope: Release time, 0.001 to 5
+gkRvbSend init      0.2                       ; Reverb: Send, 0 to 1
+gkRvbSize init      0.8                       ; Reverb: Size, 0.5 to 0.99
 
 ; SET INITIAL VALUES FOR VALUATORS
 

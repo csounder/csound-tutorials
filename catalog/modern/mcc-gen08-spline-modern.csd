@@ -18,14 +18,14 @@ gwave@global:i = ftgen(1, 0, 512, 8, 0, 512 / 16, rnd(2) - 1, 512 / 16, rnd(2) -
 
 instr 1
   // read in widgets
-  gnodes@global:k init 16                        // nodes, 1 to 16
+  gnodes@global:k init 16                        // Nodes, 1 to 16
 
-  kwrap:k init 16                                // wrap, 2 to 16
+  kwrap:k init 16                                // Wrap, 2 to 16
 
-  speed:k init 1                                 // speed, 1 to 5
-  glevel@global:k init 0.1                       // level, 0 to 1
-  greverb@global:k init 0.1                      // reverb, 0 to 1
-  gEnvShape@global:k init 0.5                    // EnvShape, 0 to 2
+  speed:k init 1                                 // Speed, 1 to 5
+  glevel@global:k init 0.1                       // Level, 0 to 1
+  greverb@global:k init 0.1                      // Reverb, 0 to 1
+  gEnvShape@global:k init 0.5                    // Envelope shape, 0 to 2
 
   iftlen:i = ftlen(1)                            // length of function table
 

@@ -43,18 +43,18 @@ Tab22@global:i = ftgen(22, 0, 9, -2, .001, .004, .007, .003, .002, .005, .009, .
 // ; www.csoundforlive.com
 gcenttmp@global:k init 0  // Cents, -100 to 100
 gsemi@global:k init 0     // Semitones, -12 to 12
-gvoices@global:k init 12  // Num Of Voices, 1 to 24
-gp11@global:k init 5      // Mod Index, 1 to 20
-gkp9@global:k init 0.24   // Carrier Gliss, 0 to 2
-gkp3@global:k init 2.7    // Mod Attack, 0.5 to 10
-gp10@global:k init 3.5    // Mod Sustain, 1 to 20
-gkp8@global:k init 0.5    // Pan Direction, 0 to 1
-grev@global:k init 0.23   // Reverb Time, 0 to 1
-gpan@global:k init 2.02   // Reverb Pan Rate, 0 to 5
-gatt@global:k init 0.37   // Attack, 0.001 to 10
-gdec@global:k init 1      // Decay, 0 to 1
-gsus@global:k init 0.74   // Sustain, 0 to 1
-grel@global:k init 1      // Release, 0 to 10
+gvoices@global:k init 12  // Number of voices, 1 to 24
+gp11@global:k init 5      // Modulator: Modulation index, 1 to 20
+gkp9@global:k init 0.24   // Carrier glide, 0 to 2
+gkp3@global:k init 2.7    // Modulator: Modulation attack, 0.5 to 10
+gp10@global:k init 3.5    // Modulator: Modulation sustain, 1 to 20
+gkp8@global:k init 0.5    // Pan direction, 0 to 1
+grev@global:k init 0.23   // Reverb: Time, 0 to 1
+gpan@global:k init 2.02   // Reverb: Pan rate, 0 to 5
+gatt@global:k init 0.37   // Envelope: Attack, 0.001 to 10
+gdec@global:k init 1      // Envelope: Decay, 0 to 1
+gsus@global:k init 0.74   // Envelope: Sustain, 0 to 1
+grel@global:k init 1      // Envelope: Release, 0 to 10
 gspread@global:k init 0.5 // Spread, -1 to 1
 gdetune@global:k init -0.02 // Detune, -0.5 to 0.5
 
@@ -129,7 +129,7 @@ instr 3
 
   kpan:k = linsegr:k(int(i(gkp8)), i(gkp3) * 0.7, frac(i(gkp8)), p3 * 0.3, int(i(gkp8)), 0, 0.001)
 
-  mgate:k = 1             // linsegr 0, .1, 1, 1, 0
+  mgate:k = 1             // Linsegr 0 1 1 1 0
 
   out1:a = a1 * kpan * mgate
   out2:a = a2 * (1 - kpan) * mgate

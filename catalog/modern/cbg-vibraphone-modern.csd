@@ -45,13 +45,13 @@ instr 1
   Vel:i = 1 * (p5 / 127)                                // read in MIDI velocity
 
   // Mallet
-  MalletMix:i = 2                                       // MMix, 0 to 4
+  MalletMix:i = 2                                       // Mallet: Prominence, 0 to 4
   Vel = Vel * 0.8 + 0.2                                 // map velocity range
   MSize:i = 2^((0.5 * 2) - 1)                           // read in mallet size widget and remap the value
   Env:k = expon:k(1, 0.01 * MSize, 0.001)               // a quickly decaying amplitude envelope for the impulse sound
   Imp:a = rand:a(Env * Vel^2 * 0.3 * ampdbfs(rnd:i(3))) // generate some noise
   Imp = buthp(Imp, CPS * 0.5)                           // remove some low frequencies
-  MHardness:i = 0.75                                    // MHardness, 0 to 1
+  MHardness:i = 0.75                                    // Mallet: Hardness, 0 to 1
   iCF:i = (MHardness * 5) + 7.5 + rnd:i(0.5)            // lowpass filter cutoff frequency for mallet sound, controls nature of mallet/beater
   Imp = butlp(Imp * ampdbfs((1 - MHardness) * 16), cpsoct(iCF) * Vel^3) // remove high frequencies according to the note velocity
 
@@ -60,8 +60,8 @@ instr 1
   if trigger:k(release:k(), 0.5, 0) == 1 then
   RelRMS:k = kRMS
   endif
-  PTime:i = 0.1                                         // PTime, 0.01 to 0.2
-  PMix:i = 1                                            // PMix, 0 to 4
+  PTime:i = 0.1                                         // Pedal: Time, 0.01 to 0.2
+  PMix:i = 1                                            // Pedal: Noise, 0 to 4
   RelIndx:a = linsegr:a(0, PTime, 1)
   RelEnv:a = tablei:a(RelIndx, gEnv, 1, 0, 0)
   Rel:a = rand:a(RelEnv)
@@ -70,10 +70,10 @@ instr 1
   Rel *= RelRMS * PMix
 
   // Bars
-  BSus:i = 0                                            // BSus, -2 to 2
+  BSus:i = 0                                            // Bars: Sustain, -2 to 2
   BSus = 2^BSus
-  BRel:i = 0.01                                         // BRel, 0.005 to 0.05
-  BLev:k init 1                                         // BLev, 0 to 2
+  BRel:i = 0.01                                         // Bars: Release, 0.005 to 0.05
+  BLev:k init 1                                         // Bars: Level, 0 to 2
   Sus:k = linsegr:k(1, 0.1, BRel)                       // damping upon note release
   xtratim (174.614 * BRel * BSus) / (CPS * 0.01) + 0.1  // extend duration to allow note releases to complete
   // call mode partials... (a recursive UDO)
@@ -102,9 +102,9 @@ instr 2                                                 // vibrato, reverb and a
   chnclear "SendR"
 
   // modulation controller (mod wheel)
-  kVibrato:k = 0                                        // Vibrato, 0 to 1
-  VDepth:k init 0.5                                     // VDepth, 0.2 to 1
-  VRate:k init 4.2                                      // VRate, 0.5 to 11
+  kVibrato:k = 0                                        // Vibrato: Vibrato, 0 to 1
+  VDepth:k init 0.5                                     // Vibrato: Depth, 0.2 to 1
+  VRate:k init 4.2                                      // Vibrato: Rate, 0.5 to 11
 
   kMod:k init 0                                         // controller 1, 0 to 1
   if changed:k(kMod) == 1 then
@@ -133,9 +133,9 @@ instr 2                                                 // vibrato, reverb and a
   outs TapL * 2.4, TapR * 2.4
 
   // reverb
-  RDist:k init 0.6                                      // RDist, 0 to 1
-  RSize:k init 0.4                                      // RSize, 0.3 to 0.7
-  RColour:k init 3000                                   // RColour, 500 to 8000
+  RDist:k init 0.6                                      // Room: Distance, 0 to 1
+  RSize:k init 0.4                                      // Room: Size, 0.3 to 0.7
+  RColour:k init 3000                                   // Room: Colour, 500 to 8000
 
   aL, aR reverbsc TapL * RDist, TapR * RDist, RSize, RColour // stereo reverb
   outs aL * 2.4, aR * 2.4

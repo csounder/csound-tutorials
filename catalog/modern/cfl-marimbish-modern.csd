@@ -18,32 +18,32 @@ Tab2@global:i = ftgen(2, 0, 16384, 10, 1)
 // ; Marimbish
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
-gatt@global:k init 0.001    // Attack, 0.001 to 0.25
-gdec@global:k init 1        // Decay, 0 to 1
-gsus@global:k init 1        // Sustain, 0 to 1
-grel@global:k init 1        // Release, 0.001 to 6
-glfotype@global:k init 1    // LFO Shape, 0 to 5
+gatt@global:k init 0.001    // Envelope: Attack, 0.001 to 0.25
+gdec@global:k init 1        // Envelope: Decay, 0 to 1
+gsus@global:k init 1        // Envelope: Sustain, 0 to 1
+grel@global:k init 1        // Envelope: Release, 0.001 to 6
+glfotype@global:k init 1    // LFO: Shape, 0 to 5
 gspread@global:k init 0.5   // Spread, 0 to 1
 gdetune@global:k init 0     // Detune, -0.5 to 0.5
-glfoamp@global:k init 0     // Lfo Amp, 0 to 50
-glforate@global:k init 4.7  // Lfo Rate, 0 to 20
+glfoamp@global:k init 0     // LFO: Amplitude, 0 to 50
+glforate@global:k init 4.7  // LFO: Rate, 0 to 20
 gkq@global:k init 0         // Resonance, 0 to 1
 gcenttmp@global:k init 0    // Cents, -100 to 100
 gsemi@global:k init 0       // Semitones, -12 to 12
-gvoices@global:k init 12    // Num Of Voices, 1 to 24
-gstick@global:k init 0.5    // Mallet Hardness, 0.001 to 1
-gpos@global:k init 0.4      // Pluck Position, 0.001 to 1
-gvibf@global:k init 0.99    // Vibrato Rate, 0 to 12
-gvibamp@global:k init 2     // Vibrato Depth, 0 to 12
-grev@global:k init 0.8      // Reverb Amount, 0.001 to 1
-gmix@global:k init 0.5      // Reverb Mix, 0.001 to 1
-gdelfo@global:k init 0.5    // Lfo Onset Delay, 0 to 30
-gfco@global:k init 20000    // Filter Cutoff Freq, 20 to 20000
-gfiltatt@global:k init 1    // Filter Attack, 0.001 to 1
-gfiltdec@global:k init 1    // Filter Decay, 0 to 1
-gfiltsus@global:k init 1    // Filter Sustain, 0 to 1
-gfiltrel@global:k init 0.5  // Filter Release, 0.001 to 6
-gfiltadsrbypass@global:k init 0 // Filt End, 0 to 1
+gvoices@global:k init 12    // Number of voices, 1 to 24
+gstick@global:k init 0.5    // Mallet hardness, 0.001 to 1
+gpos@global:k init 0.4      // Pluck position, 0.001 to 1
+gvibf@global:k init 0.99    // Vibrato: Rate, 0 to 12
+gvibamp@global:k init 2     // Vibrato: Depth, 0 to 12
+grev@global:k init 0.8      // Reverb: Amount, 0.001 to 1
+gmix@global:k init 0.5      // Reverb: Mix, 0.001 to 1
+gdelfo@global:k init 0.5    // LFO: Onset delay, 0 to 30
+gfco@global:k init 20000    // Filter: Cutoff frequency, 20 to 20000
+gfiltatt@global:k init 1    // Filter: Attack, 0.001 to 1
+gfiltdec@global:k init 1    // Filter: Decay, 0 to 1
+gfiltsus@global:k init 1    // Filter: Sustain, 0 to 1
+gfiltrel@global:k init 0.5  // Filter: Release, 0.001 to 6
+gfiltadsrbypass@global:k init 0 // Filter: End, 0 to 1
 
 turnon 2
 turnon 3

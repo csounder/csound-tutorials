@@ -11,41 +11,41 @@ ksmps     =         32
 nchnls    =         2
 0dbfs     =         1
 
-gkkpan    init      0     ; Kick Pan, -1 to 1
-gkspan    init      0     ; Snare Pan, -1 to 1
-gkhpan    init      0     ; Hat Pan, -1 to 1
-gktpan    init      0     ; Tone Pan, -1 to 1
-gkkpitch_ init      1     ; Kick Pitch, 0.1 to 3
+gkkpan    init      0     ; Kick: Pan, -1 to 1
+gkspan    init      0     ; Snare: Pan, -1 to 1
+gkhpan    init      0     ; Hat: Pan, -1 to 1
+gktpan    init      0     ; Tone: Pan, -1 to 1
+gkkpitch_ init      1     ; Kick: Pitch, 0.1 to 3
 gkkpitch  init      1
-gkkattack_ init      1    ; Kick Attack, 0.1 to 5
+gkkattack_ init      1    ; Kick: Attack, 0.1 to 5
 gkkattack init      1
-gkklength_ init      1    ; Kick Length, 0.5 to 3
+gkklength_ init      1    ; Kick: Length, 0.5 to 3
 gkklength init      1
-gkspitch_ init      1     ; Snare Pitch, 0.1 to 15
+gkspitch_ init      1     ; Snare: Pitch, 0.1 to 15
 gkspitch  init      1
-gkslength_ init      1    ; Snare Length, 0.1 to 3
+gkslength_ init      1    ; Snare: Length, 0.1 to 3
 gkslength init      1
-gksfilter_ init      1    ; Snare Filter, 0.25 to 4
+gksfilter_ init      1    ; Snare: Filter, 0.25 to 4
 gksfilter init      1
-gkhpitch_ init      1     ; Hat Pitch, 0.1 to 5
+gkhpitch_ init      1     ; Hat: Pitch, 0.1 to 5
 gkhpitch  init      1
-gkhattack_ init      1    ; Hat Attack, 0.5 to 5
+gkhattack_ init      1    ; Hat: Attack, 0.5 to 5
 gkhattack init      1
-gkhlength init      1     ; Hat Length, 0.1 to 25
-gktpitch_ init      1     ; Tone Pitch, 0.1 to 5
+gkhlength init      1     ; Hat: Length, 0.1 to 25
+gktpitch_ init      1     ; Tone: Pitch, 0.1 to 5
 gktpitch  init      1
-gktattack_ init      1    ; Tone Attack, 0.5 to 5
+gktattack_ init      1    ; Tone: Attack, 0.5 to 5
 gktattack init      1
-gktlength_ init      1    ; Tone Length, 0.1 to 5
+gktlength_ init      1    ; Tone: Length, 0.1 to 5
 gktlength init      1
-gkkdist   init      0     ; kickdist
-gksdist   init      0     ; snaredist
-gkhdist   init      0     ; hatdist
-gktdist   init      0     ; tonedist
-gkklevel  init      0.75  ; Kick Level, 0.001 to 1
-gkslevel  init      0.75  ; Snare Level, 0 to 1
-gkhlevel  init      0.75  ; Hat Level, 0 to 1
-gktlevel  init      0.75  ; Tone Level, 0 to 1
+gkkdist   init      0     ; Kick: Distortion
+gksdist   init      0     ; Snare: Distortion
+gkhdist   init      0     ; Hat: Distortion
+gktdist   init      0     ; Tone: Distortion
+gkklevel  init      0.75  ; Kick: Level, 0.001 to 1
+gkslevel  init      0.75  ; Snare: Level, 0 to 1
+gkhlevel  init      0.75  ; Hat: Level, 0 to 1
+gktlevel  init      0.75  ; Tone: Level, 0 to 1
 
           seed      0
 
@@ -58,12 +58,12 @@ giften    ftgen     1, 0, 4096, 10, 1
 
           instr     10
 
-kr1amount init      0     ; Kick Random Atten, 0 to 1
-kr2amount init      0     ; Snare Rand Atten, 0 to 1
-kr3amount init      0     ; Hat Rand Atten, 0 to 1
-kr4amount init      0     ; Tone Random Atten, 0 to 1
+kr1amount init      0     ; Kick: Random attenuation, 0 to 1
+kr2amount init      0     ; Snare: Random attenuation, 0 to 1
+kr3amount init      0     ; Hat: Random attenuation, 0 to 1
+kr4amount init      0     ; Tone: Random attenuation, 0 to 1
 
-kfreq     init      0     ; Random Frequency, 0 to 400
+kfreq     init      0     ; Random frequency, 0 to 400
 
 krand1    gaussi    10, 1, kfreq
 krand2    gaussi    100, .5, kfreq

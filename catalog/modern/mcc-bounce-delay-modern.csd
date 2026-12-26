@@ -81,7 +81,7 @@ endop
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
-  TotTim:k = 1.7                         // TotalTime, 0.01 to 4
+  TotTim:k = 1.7                         // Total time, 0.01 to 4
   TotTim = portk(TotTim, porttime)
   kNumber:k init 10                      // Number, 1 to 32
 
@@ -89,12 +89,12 @@ instr 1
   Warp = portk(octave(Warp), porttime)
 
   Feedback:k init 0                      // Feedback, 0 to 1
-  kAmpCurve:k init 0                     // AmpCurve, -1 to 1
+  kAmpCurve:k init 0                     // Amplitude curve, -1 to 1
 
-  LPFCurve:k init -0.8                   // LPFCurve, -1 to 1
-  LPFType:k init 2                       // LPFType, 1 to 3: Bypass | 6dB/oct | 12dB/oct
-  HPFCurve:k init 0                      // HPFCurve, -1 to 1
-  HPFType:k init 1                       // HPFType, 1 to 3: Bypass | 6dB/oct | 12dB/oct
+  LPFCurve:k init -0.8                   // Lowpass filter: Curve, -1 to 1
+  LPFType:k init 2                       // Lowpass filter: Slope, 1 to 3: Bypass | 6dB/oct | 12dB/oct
+  HPFCurve:k init 0                      // Highpass filter: Curve, -1 to 1
+  HPFType:k init 1                       // Highpass filter: Slope, 1 to 3: Bypass | 6dB/oct | 12dB/oct
   Mix:k init 0.5                         // Mix, 0 to 1
   Level:k init 1                         // Level, 0 to 1
 

@@ -23,16 +23,16 @@ endin
 
 instr 1
 
-  gain_:k init -18     // Amp Gain, -96 to 0
+  gain_:k init -18     // Amplitude: Gain, -96 to 0
   kgain:k = gain_
   kgain = ampdbfs(kgain)
 
   ampvel:i = 1 * p5 / 127
 
-  atk:i = 3            // Amp Attack, 0.002 to 8
-  dcy:i = 0.002        // Amp Decay, 0.002 to 8
-  sus:i = 1            // Amp Sustain, 0 to 1
-  rel:i = 2            // Amp Release, 0.008 to 8
+  atk:i = 3            // Amplitude: Attack, 0.002 to 8
+  dcy:i = 0.002        // Amplitude: Decay, 0.002 to 8
+  sus:i = 1            // Amplitude: Sustain, 0 to 1
+  rel:i = 2            // Amplitude: Release, 0.008 to 8
   ampenv:k = madsr:k(atk, dcy, sus, rel)
 
   amp:k = kgain * ampvel * ampenv
@@ -41,16 +41,16 @@ instr 1
 
   kpb:k init 0
 
-  pbrng:i = 2          // Pitchbend Range, 0 to 12
+  pbrng:i = 2          // Pitchbend range, 0 to 12
   kpb = powoftwo(kpb * pbrng / 12)
 
   kfrq:k = ifrq * kpb
 
-  voices:i = 2         // Voice Layer, 1 to 4
-  detune_:k init 0.047245 // Voice Detune, 0 to 1
+  voices:i = 2         // Voice: Layer, 1 to 4
+  detune_:k init 0.047245 // Voice: Detune, 0 to 1
   detune:k = detune_
   detune = detune * 0.05
-  spread_:k init 1     // Voice Spread, 0 to 1
+  spread_:k init 1     // Voice: Spread, 0 to 1
   spread:k = spread_
   spread = spread * 0.5
 
@@ -115,7 +115,7 @@ instr 1
   sigR = sig1R + sig2R + sig3R + sig4R
   endif
 
-  LPFfrq_:k init 2200  // LPF Freq, 200 to 22000
+  LPFfrq_:k init 2200  // Lowpass frequency, 200 to 22000
   LPFfrq:k = LPFfrq_
   LPFfrq = port(LPFfrq, 0.01, -1)
   sigL = butlp(sigL, LPFfrq)

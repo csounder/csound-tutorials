@@ -36,44 +36,44 @@ ares      =         (amod1 - amod2)                             ; MIX OUTPUTS (I
           instr     2
 inote     =         p4
 
-iKybdNote =         64                                          ; KybdNote, 0 to 127
-iKybdAmt  =         3.5                                         ; KybdScal, 0 to 5
+iKybdNote =         64                                          ; Scale: Note, 0 to 127
+iKybdAmt  =         3.5                                         ; Scale: Amount, 0 to 5
 iKybdScal limit     1 + ( ((iKybdNote-inote)/127) *  iKybdAmt), 0, 5 ; scaling value
 
 iDurScal  limit     1 + ( ((64-inote)/127) * 3), 0.01, 5        ; duration scaling (higher notes shorter, lower notes longer). No user control.
 
 iNoteOS   table     inote, girnd                                ; random fundemental offset value from table
-iRndTune  =         0.1                                         ; RndTune, 0 to 10
+iRndTune  =         0.1                                         ; Random: Fundamental, 0 to 10
 inote     +=        iNoteOS * iRndTune                          ; add random offset
 
 iSpecOS   table     inote+128, girnd                            ; spectral offset value from table
-iRndSpec  =         0.1                                         ; RndSpec, 0 to 10
+iRndSpec  =         0.1                                         ; Random: Spectrum, 0 to 10
 iSpec     =         iSpecOS * iRndSpec                          ; scale random value from table by GUI control
 
-iVelAmt   =         0.4                                         ; VelAmt, 0 to 1
-iVelOS    =         0                                           ; VelOS, 0 to 1
+iVelAmt   =         0.4                                         ; Velocity: Amount, 0 to 1
+iVelOS    =         0                                           ; Velocity: Offset, 0 to 1
 
 ivel      =         (p5/127)^4                                  ; velocity response shaped by being raised to the power of 4
-iDec      =         2                                           ; Dec, 0.01 to 12
-iPDec     =         0.2                                         ; PDec, 0.001 to 1
-iRDec     =         0.1                                         ; MDec, 0.001 to 1
-iRel      =         0.2                                         ; Rel, 0.01 to 12
+iDec      =         2                                           ; Osc 1: Decay, 0.01 to 12
+iPDec     =         0.2                                         ; Osc 2: Decay, 0.001 to 1
+iRDec     =         0.1                                         ; Modulation: Decay, 0.001 to 1
+iRel      =         0.2                                         ; Osc 1: Release, 0.01 to 12
 
 ; FREQUENCY RATIOS
 if0       =         1                                           ; 1st partial (fundemental)
-if1       =         3.37                                        ; PRat, 0.1 to 30
-imod      =         2.77                                        ; MRat, 0.1 to 30
+if1       =         3.37                                        ; Osc 2: Ratio, 0.1 to 30
+imod      =         2.77                                        ; Modulation: Ratio, 0.1 to 30
 
 ; AMPLITUDE ENVELOPES
-iSusLev   =         0                                           ; SusLev, 0 to 1
+iSusLev   =         0                                           ; Global: Sustain level, 0 to 1
 iSusLev   +=        0.0001
 aenv1     expsegr   1, iDec*iDurScal, iSusLev, iRel, 0.0001     ; f0
 aenv2     expsegr   1, iPDec*iDec*iDurScal, iSusLev, iRel, 0.0001 ; f1
 aenv3     expsegr   1, iRDec*iDec*iDurScal, iSusLev, iRel, 0.0001 ; mod
 
 ; ENVELOPE SMOOTHING (SPECIFICALLY ATTACK)
-iAttTim   =         0                                           ; AttTim, 0 to 0.5
-iAttSmooth =         0.5                                        ; AttSmooth, 0 to 1
+iAttTim   =         0                                           ; Attack: Time, 0 to 0.5
+iAttSmooth =         0.5                                        ; Attack: Smoothing, 0 to 1
           if iAttTim>0 then
 aenv1     delay     aenv1, rnd(iAttTim*0.5)+(iAttTim*0.5)
 aenv2     delay     aenv2, rnd(iAttTim*0.5)+(iAttTim*0.5)
@@ -94,13 +94,13 @@ amix      sum       (apart1 + apart2) * ivel * 0.3              ; mix the two ma
 
 ; RING MODULATION
 amod      poscil    aenv3, cpsmidinn(inote+iSpec) * imod, gisine ; ring modulation oscillators
-iLevel    =         0.7                                         ; Level, 0 to 1
+iLevel    =         0.7                                         ; Global: Level, 0 to 1
 amix      =         amix * iLevel * (1 - (amod*((ivel*iVelAmt)+iVelOS)*iKybdScal)) ; amount of ring modulation dependent upon velocity
 
 ; DETUNING
-iDtnRnd   =         0                                           ; DtnRnd, 0 to 100
-iDtnMan   =         0                                           ; DtnMan, -50 to 50
-iDtnVel   =         0                                           ; DtnVel, 0 to 1
+iDtnRnd   =         0                                           ; Detune: Random, 0 to 100
+iDtnMan   =         0                                           ; Detune: Manual, -50 to 50
+iDtnVel   =         0                                           ; Detune: Velocity, 0 to 1
           if (iDtnRnd>0) || (iDtnMan!=0) then
 iFSfrq    table     inote+256, girnd
 iFSfrq    ntrpol    iDtnMan + (iFSfrq*iDtnRnd), (iDtnMan + (iFSfrq*iDtnRnd))*ivel, iDtnVel
@@ -108,8 +108,8 @@ aFS       FreqShifterSimple amix, iFSfrq, gisine
 amix      =         (amix + aFS) * 0.8
           endif
 
-iSpatMix  =         1                                           ; SpatMix, 0 to 1
-iSpatWidth =         0.03                                       ; SpatWidth, 0.001 to 0.05
+iSpatMix  =         1                                           ; Space: Mix, 0 to 1
+iSpatWidth =         0.03                                       ; Space: Width, 0.001 to 0.05
 iDelL     =         0.0001 + ((1-(inote/127)) * iSpatWidth)     ; derive delay times according to note played
 iDelR     =         0.0001 + ((inote/127) * iSpatWidth)
 aCL       comb      amix, 0.01, iDelL
@@ -123,7 +123,7 @@ aR        ntrpol    amix, aCR, iSpatMix
           instr     3                                           ; output instrument (always on)
 aL        zar       1
 aR        zar       2
-kLPF      init      12000                                       ; LPF, 100 to 12000
+kLPF      init      12000                                       ; Global: High cut, 100 to 12000
           if kLPF<12000 then                                    ; low pass filter if control is below maximum
 aL        butlp     aL, kLPF
 aR        butlp     aR, kLPF
@@ -134,7 +134,7 @@ aR        butlp     aR, kLPF
 
           instr     99
 
-kpreset   init      1                                           ; preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+kpreset   init      1                                           ; Global: Preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
           if changed(kpreset)==1 then
           reinit    UPDATE
           endif

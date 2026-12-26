@@ -13,11 +13,11 @@ nchnls = 2
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
-  onoff:k init 1             // onoff
+  onoff:k init 1             // On
   if onoff == 0 goto SKIP    // if on/off switch is off jump to skip label
-  amp:k = 0.1                // amp, 0 to 1
+  amp:k = 0.1                // Amplitude, 0 to 1
   amp = portk(amp, porttime)
-  beta:k init 0              // beta, -0.999 to 0.999
+  beta:k init 0              // Beta, -0.999 to 0.999
   sigL:a = noise(amp, beta)  // generate white noise
   sigR:a = noise(amp, beta)  // generate white noise
   outs sigL * 11, sigR * 11  // send audio signal to output

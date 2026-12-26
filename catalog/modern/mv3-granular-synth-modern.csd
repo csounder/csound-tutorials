@@ -37,14 +37,14 @@ gbarlett@global:i = ftgen(300, 0, 8192, -20, 3)  // Bartlett (Triangle)
 
 instr 1
 
-  gfn1@global:k init 14                          // func1, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
-  gfn2@global:k init 5                           // func2, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
+  gfn1@global:k init 14                          // Func 1, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
+  gfn2@global:k init 5                           // Func 2, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
   // grain
   cps:k = p5 * 0.5                               // grain freq
-  fmd:k init 200                                 // random, 1 to 2000
-  gdur:k init 0.02                               // size, 0.005 to 0.2
-  ovrlp:i = 1                                    // density, 1 to 10
-  freq:k init 0                                  // freq, 0 to 30
+  fmd:k init 200                                 // Random, 1 to 2000
+  gdur:k init 0.02                               // Size, 0.005 to 0.2
+  ovrlp:i = 1                                    // Density, 1 to 10
+  freq:k init 0                                  // Frequency, 0 to 30
 
   wfn1:i = 200                                   // inviluppo a1
   wfn2:i = 300                                   // inviluppo a2
@@ -76,7 +76,7 @@ instr 1
 endin
 
 instr 3
-  level:k init 0                                 // reverb, 0 to 1
+  level:k init 0                                 // Reverb, 0 to 1
   al:a, ar:a reverbsc gsig1 * 0.5, gsig2 * 0.5, 0.85, 16000, sr, 0
   pan1:k = randomi:k(0, 1, 4)
   kpan2:k = randomi:k(0, 1, 8)

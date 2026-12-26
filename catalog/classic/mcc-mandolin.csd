@@ -21,7 +21,7 @@ gkOnOff   init      0                              ; Pluck!
 ; SLIDERS                     MIN  | MAX   | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X   | Y
 gkamp     init      0.3                            ; Amplitude, 0 to 1
 gkfreq    init      250                            ; Frequency, 20 to 10000
-gkpluck   init      0.1                            ; Pluck Position, 0.001 to 1
+gkpluck   init      0.1                            ; Pluck position, 0.001 to 1
 gkdetune  init      0.9                            ; Detune, 0.9 to 2
 gkgain    init      0.97                           ; Gain, 0.97 to 1
 gksize    init      1                              ; Size, 0.004 to 2

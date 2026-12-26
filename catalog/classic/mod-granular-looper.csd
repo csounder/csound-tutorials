@@ -38,13 +38,13 @@ gkndx     init      0
           instr     1                            ; audio input / gui
 
 ga1       diskin2   "fox.wav", 1, 0, 1           ; the live input
-gkmode    init      1                            ; mode, 0 to 1: syncgrain | soundwarp
-gkon      init      0                            ; b_on
-gkthreshold init      0.0171698                  ; threshold, 0 to 0.5
+gkmode    init      1                            ; Mode, 0 to 1: syncgrain | soundwarp
+gkon      init      0                            ; B on
+gkthreshold init      0.0171698                  ; Threshold, 0 to 0.5
 ; printk 0.1, gkon
-gkLoopEnd init      0.00000000                   ; LoopEnd, 0 to 1
-gkphsr    init      0                            ; phsr, 0 to 2: forward | for-back | backward
-gknotelen init      3.65854                      ; notelen, 0.1 to 10
+gkLoopEnd init      0.00000000                   ; Loop end, 0 to 1
+gkphsr    init      0                            ; Pointer path, 0 to 2: forward | for-back | backward
+gknotelen init      3.65854                      ; Note length, 0.1 to 10
 gimodulo  =         10
 itablen   tableng   giaudio                      ; samples
 gktablen  =         itablen*(gkLoopEnd)
@@ -71,7 +71,7 @@ gkTrig    =         kChange > kThresh ? 1 : 0    ; trigger if threshold exceeded
 kTimer    =         gkTrig == 1 ? 0 : kTimer     ; reset timer when a trigger generated
           else                                   ; otherwise (we are within the wait time buffer)
 kTimer    +=        ksmps                        ; increment timer
-gkTrig    =         0                            ; cancel trigger
+gkTrig    =         0                            ; Cancel trigger
           endif
           if gkTrig=1 then
 gkpoly    +=        1

@@ -31,17 +31,17 @@ Tab1@global:i = ftgen(1, 0, 1024, 10, 0.6, 0.8, 1, 0.5, 0.3, 0.5, 0.7)
 // orchestra header
 // NOTE: for a better audio quality ksmps = 1
 // Global control variables initialization
-gdur@global:k init 0                  // average grain duration
+gdur@global:k init 0                  // Average grain duration
 gdurr@global:k init 0                 // grain duration random variation
-gdel@global:k init 0                  // average grain delay
+gdel@global:k init 0                  // Average grain delay
 gdelr@global:k init 0                 // grain delay random variation
-gramp@global:k init 0                 // ramp ratio
+gramp@global:k init 0                 // Ramp ratio
 gfreq@global:k init 0                 // audio signal average frequency
 gfreqr@global:k init 0                // audio signal frequency random variation
-gphase@global:k init 0                // audio signal phase
+gphase@global:k init 0                // Audio signal phase
 gphaser@global:k init 0               // audio signal phase random variation
-gamp@global:k init 0                  // global amplitude
-gran@global:k init 0                  // instant random frequency
+gamp@global:k init 0                  // Global amplitude
+gran@global:k init 0                  // Instant random frequency
 grnd1@global:k init 0                 // instant grain random duration (VOICE #1)
 grnd2@global:k init 0                 // (voice #2)
 grnd3@global:k init 0                 // (voice #3)

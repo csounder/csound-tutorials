@@ -23,25 +23,25 @@ iCurve    =         -1
 giFadeMap ftgen     54, 0, 6, -16, 0, 3, -iCurve, 1, 3, iCurve, 0
 
           instr     1
-gkLegatoOnOff init      0                                  ; LegatoOnOff
-gkLegType init      1                                      ; LegType, 1 to 2: Line | Curve
-gkLegTime init      0.2                                    ; LegTime, 0 to 3
-gkPBRange init      2                                      ; PBRange, 0 to 48
+gkLegatoOnOff init      0                                  ; Legato: On
+gkLegType init      1                                      ; Legato: Type, 1 to 2: Line | Curve
+gkLegTime init      0.2                                    ; Legato: Time, 0 to 3
+gkPBRange init      2                                      ; Legato: Bend range, 0 to 48
 
 kMOUSE_DOWN_LEFT chnget    "MOUSE_DOWN_LEFT"               ; left click status (only allowing a reinit when the mouse button is released smooths interaction)
           if timeinstk()==1 then
 kMOUSE_DOWN_LEFT =         1
           endif
-gkVoice   init      26                                     ; Voice, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
-iVoice2   =         30                                     ; Voice2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
+gkVoice   init      26                                     ; Main: Voice, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
+iVoice2   =         30                                     ; Voice 2: Voice 2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
 gkVoice2  init      iVoice2
-gkVoiceMix init      0                                     ; VoiceMix, 0 to 1
+gkVoiceMix init      0                                     ; Voice 2: Manual, 0 to 1
           if trigger(kMOUSE_DOWN_LEFT,0.5,1)==1 then       ; when left click is released update these values
-gkBW      init      100                                    ; BW, 1 to 999
-gkBW_V2   init      200                                    ; BW_V2, 1 to 999
-gkPartScal init      1                                     ; PartScal, 1 to 30
+gkBW      init      100                                    ; Main: Bandwidth, 1 to 999
+gkBW_V2   init      200                                    ; Voice 2: Bandwidth, 1 to 999
+gkPartScal init      1                                     ; Main: Partial scaling, 1 to 30
 gkHarmStr chnget    "HarmStr"
-gkTabSize init      16                                     ; TabSize, 1 to 24
+gkTabSize init      16                                     ; Main: Table size, 1 to 24
 gkBW1     =         limit(gkBW*table:k(24, giBW_Kybd), 1, 999)
 gkBW2     =         limit(gkBW*table:k(27, giBW_Kybd), 1, 999)
 gkBW3     =         limit(gkBW*table:k(30, giBW_Kybd), 1, 999)
@@ -110,26 +110,26 @@ gkPS21    =         limit(gkPartScal*table:k(84, giPS_Kybd), 1, 30)
 
           endif
 
-gkAAtt    init      0.5                                    ; AAtt, 0.001 to 5
-gkADec    init      0.01                                   ; ADec, 0.001 to 5
-gkASus    init      1                                      ; ASus, 0 to 1
-gkARel    init      0.5                                    ; ARel, 0.001 to 5
-gkAGain   init      0.4                                    ; AGain, 0 to 5
+gkAAtt    init      0.5                                    ; Amplitude envelope: Attack, 0.001 to 5
+gkADec    init      0.01                                   ; Amplitude envelope: Decay, 0.001 to 5
+gkASus    init      1                                      ; Amplitude envelope: Sustain, 0 to 1
+gkARel    init      0.5                                    ; Amplitude envelope: Release, 0.001 to 5
+gkAGain   init      0.4                                    ; Meter gain, 0 to 5
 
-gkFOnOff  init      1                                      ; FOnOff
-gkFiltLowCut init      20                                  ; FiltLowCut, 20 to 8000
-gkFiltCF  init      150                                    ; FiltCF, 20 to 8000
-gkFiltBW  init      1                                      ; FiltBW, 0.1 to 10
-gkFiltGain init      12                                    ; FiltGain, -24 to 24
-gkFiltHighCut init      20000                              ; FiltHighCut, 100 to 20000
+gkFOnOff  init      1                                      ; Filter envelope: On
+gkFiltLowCut init      20                                  ; Filter envelope: Low cut, 20 to 8000
+gkFiltCF  init      150                                    ; Filter envelope: Frequency, 20 to 8000
+gkFiltBW  init      1                                      ; Filter envelope: Bandwidth, 0.1 to 10
+gkFiltGain init      12                                    ; Filter envelope: Gain, -24 to 24
+gkFiltHighCut init      20000                              ; Filter envelope: High cut, 100 to 20000
 
-gkRSend   init      0.5                                    ; RSend, 0 to 1
-gkRSize   init      0.85                                   ; RSize, 0 to 0.99
-gkR__CF   init      8000                                   ; R__CF, 20 to 20000
+gkRSend   init      0.5                                    ; Reverb: Send, 0 to 1
+gkRSize   init      0.85                                   ; Reverb: Size, 0 to 0.99
+gkR__CF   init      8000                                   ; Reverb: Damping, 20 to 20000
 
 gkMonoStereo init      1
 
-gkExciterAmount init      0                                ; ExciterAmount, 0 to 100
+gkExciterAmount init      0                                ; Exciter: Amount, 0 to 100
           if trigger:k(gkExciterAmount,0.1,2)==1 then
           reinit    UPDATE_EXCITER
           endif
@@ -139,12 +139,12 @@ UPDATE_EXCITER:
           else
 
           endif
-gkExciterFreq init      3000                               ; ExciterFreq, 1000 to 10000
+gkExciterFreq init      3000                               ; Exciter: Frequency, 1000 to 10000
 
-gkV2OnOff init      1                                      ; V2OnOff
+gkV2OnOff init      1                                      ; Voice 2: On
           if gkV2OnOff==1 then
 
-gkVoice2  init      30                                     ; Voice2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
+gkVoice2  init      30                                     ; Voice 2: Voice 2 2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
           endif
           endin
 

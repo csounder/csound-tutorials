@@ -20,12 +20,12 @@ gkOnOff   init      1                                           ; On/Off
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 
 ; MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X  | Y
-gkbeg1    init      .37                                         ; Loop Beginning 1 (i-rate), 0 to 1
-gkend1    init      .42                                         ; Loop End 1 (i-rate), 0 to 1
-gkbeg2    init      .5                                          ; Loop Beginning 2 (i-rate), 0 to 1
-gkend2    init      .55                                         ; Loop End 2 (i-rate), 0 to 1
+gkbeg1    init      .37                                         ; Loop beginning 1, 0 to 1
+gkend1    init      .42                                         ; Loop end 1, 0 to 1
+gkbeg2    init      .5                                          ; Loop beginning 2, 0 to 1
+gkend2    init      .55                                         ; Loop end 2, 0 to 1
 gkspeed   init      1                                           ; Speed, 0 to 2
-gkrelease init      10                                          ; Release Time, .001 to 15
+gkrelease init      10                                          ; Release time, .001 to 15
 gkgain    init      0.7                                         ; Gain, 0 to 1
 ; COUNTERS             MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkfn      init      2                                           ; Function Table 1=Drums 2=Voice (i-rate), 1 to 2

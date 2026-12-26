@@ -20,11 +20,11 @@ gOnOff@global:k init 1              // On/Off
 // value display boxes   label  | width | height | x | y
 
 // sliders                    min | max | exp | type |  disp | width | height | x  | y
-gfco@global:k init 900              // Filter Cutoff, 20 to 19000
+gfco@global:k init 900              // Filter cutoff, 20 to 19000
 gres@global:k init 0.6              // Resonance, 0 to 1
 gdist@global:k init 1.5             // Distortion, 0 to 11
-gfrq@global:k init 100              // Oscillator Frequency, 20 to 20000
-ggain@global:k init 0.5             // Output Amplitude Scaling, 0 to 1
+gfrq@global:k init 100              // Oscillator frequency, 20 to 20000
+ggain@global:k init 0.5             // Output amplitude scaling, 0 to 1
 // set initial values of fltk valuators  value | handle
 
 // instructions and info panel

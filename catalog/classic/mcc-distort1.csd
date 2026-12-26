@@ -20,7 +20,7 @@ gkOnOff   init      1                                           ; On/Off
 ; VALUE DISPLAY BOXES LABEL | WIDTH | HEIGHT | X | Y
 
 ; LABEL                 | MIN | MAX | EXP | TYPE |  DISP      | WIDTH | HEIGHT | X  | Y
-gkfrq     init      200                                         ; Sine Freq., 30 to 3000
+gkfrq     init      200                                         ; Sine frequency, 30 to 3000
 gkpregain init      10                                          ; Pregain, 0.001 to 100
 gkpostgain init      .4                                         ; Postgain, 0.001 to 1
 gkshape1  init      0                                           ; Shape 1, 0 to 1

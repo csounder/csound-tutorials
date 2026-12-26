@@ -32,15 +32,15 @@ aout      vdelay3   ain, kdelay *(1.00001 + amod), imaxtime
           instr     1          ; Inputs and control
 gainput   diskin2   "fox.wav", 1, 0, 1 ; the live input
 ; gainput diskin2 "file.wav", 1
-gkflutter_type init      0     ; flutter_type, 0 to 2: Jitter | Sine | Triangle
-gkflutter_freq init      9.6   ; flutter_freq, 4 to 60
-gkflutter_amt init      0.008  ; flutter_amt, 0 to 0.2
-gkwow_type init      2         ; wow_type, 0 to 2: Jitter | Sine | Triangle
-gkwow_freq init      4.348     ; wow_freq, 0.1 to 6
-gkwow_amt init      0.008      ; wow_amt, 0 to 0.2
-gkdelay_adt init      4.658    ; delay_adt, 0.1 to 10
-gkon_adt  init      1          ; on_adt, 0 to 1
-gklevel_adt init      0.81     ; level_adt, 0 to 1
+gkflutter_type init      0     ; Flutter type, 0 to 2: Jitter | Sine | Triangle
+gkflutter_freq init      9.6   ; Flutter frequency, 4 to 60
+gkflutter_amt init      0.008  ; Flutter amount, 0 to 0.2
+gkwow_type init      2         ; Wow type, 0 to 2: Jitter | Sine | Triangle
+gkwow_freq init      4.348     ; Wow frequency, 0.1 to 6
+gkwow_amt init      0.008      ; Wow amount, 0 to 0.2
+gkdelay_adt init      4.658    ; Enable, 0.1 to 10
+gkon_adt  init      1          ; On adt, 0 to 1
+gklevel_adt init      0.81     ; Level, 0 to 1
           endin
 
           instr     16         ; ADT method

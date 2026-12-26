@@ -15,9 +15,9 @@ nchnls    =         2
 ; ; by Colman O'Reilly
 ; ; www.csoundforlive.com
 
-gkfrq1    init      550                 ; Reson Fq1, 0 to 1000
-gkfrq2    init      53                  ; Reson Fq2, 0 to 250
-gkfeed    init      0.75                ; Feedback Gain, 0 to 0.9
+gkfrq1    init      550                 ; Resonance frequency 1, 0 to 1000
+gkfrq2    init      53                  ; Resonance frequency 2, 0 to 250
+gkfeed    init      0.75                ; Feedback gain, 0 to 0.9
           seed      0
 
           turnon    1

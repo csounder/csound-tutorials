@@ -16,12 +16,12 @@ giExp1    ftgen     0, 0, 129, -25, 0, 1.0, 128, 2000.0 ; TABLE FOR EXP SLIDER
 
           instr     10                                 ; GUI
 gkamp     init      0.284                              ; Amplitude, 0 to 1
-kfreq     init      0.51                               ; Frequency, 0 to 1
+kfreq     init      0.51                               ; Oscillator frequency, 0 to 1
 gkfreq    tablei    kfreq, giExp1, 1
 
-gkmul     init      0                                  ; AmpMult, 0 to 2
-gklh      init      5                                  ; LowestHarm, 1 to 100
-gkharm    init      9                                  ; Harmonics, 1 to 100
+gkmul     init      0                                  ; Amplitude multiplier, 0 to 2
+gklh      init      5                                  ; Lowest harmonic, 1 to 100
+gkharm    init      9                                  ; No of harmonics, 1 to 100
           endin
 
           instr     1                                  ; MIDI INPUT INSTRUMENT

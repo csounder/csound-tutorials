@@ -16,15 +16,15 @@ nchnls    =         2
 ; Author: Iain McCurdy (2012)
 
           instr     1
-krep      init      1                                           ; repeats, 1 to 100
-kmult     init      1                                           ; mult, 1 to 100
-klevel    init      0.7                                         ; level, 0 to 1
-kreset    init      0                                           ; reset
-kthresh   init      1                                           ; thresh, 0 to 1
-krate     init      0                                           ; rate, 0 to 5
+krep      init      1                                           ; Repeats, 1 to 100
+kmult     init      1                                           ; Mult, 1 to 100
+klevel    init      0.7                                         ; Level, 0 to 1
+kreset    init      0                                           ; Reset
+kthresh   init      1                                           ; Threshold, 0 to 1
+krate     init      0                                           ; Rate, 0 to 5
 ktrigger  trigger   kreset, 0.5, 0                              ;
 kmetro    metro     krate, 0.99
-kfreeze   init      0                                           ; freeze
+kfreeze   init      0                                           ; Freeze
 ; asigL, asigR    diskin2    "Songpan.wav",1,0,1            ;USE SOUND FILE FOR TESTING
 asigL     diskin2   "fox.wav", 1, 0, 1                          ; the live input
 asigR     =         asigL

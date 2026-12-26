@@ -24,9 +24,9 @@ ival      =         (ival * (imax-imin)) + imin
 kPhsrSpd  =         0.1                        ; initial phasor speed
 kSpeed    init      1                          ; Speed, 0.1 to 16
 kphasor   phasor    kPhsrSpd                   ; phasor that moves the 'ball'
-kAmpMod   init      0.2                        ; AmpRte, 0.1 to 5
-kPhsMod   init      0.2                        ; PhsRte, 0.1 to 5
-kDCMod    init      0.2                        ; DCRte, 0.1 to 5
+kAmpMod   init      0.2                        ; Amplitude rate, 0.1 to 5
+kPhsMod   init      0.2                        ; Phase rate, 0.1 to 5
+kDCMod    init      0.2                        ; DC rate, 0.1 to 5
 kNorm     init      1                          ; Norm
 kSound    init      1                          ; Sound
 kFriction init      0.03                       ; Friction, 0 to 1

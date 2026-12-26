@@ -18,13 +18,13 @@ nchnls = 2
 
 // switches                                              on | off | type | width | height | x  | y | opcode | ins | starttim | dur
 gOnOff@global:k init 1                           // On/Off
-gswap@global:k init 0                            // Swap Sources
+gswap@global:k init 0                            // Swap sources
 
 // counters           min | max | STEP1 | STEP2 | type | width | height | x  | y | opcode
-gcoefs@global:k init 80                          // Num. Coefs., 1 to 200
-goctave@global:k init 0                          // Octave, -3 to 3
-gsemitone@global:k init 0                        // Semitones, -12 to 12
-gcents@global:k init 0                           // Cents, -100 to 200
+gcoefs@global:k init 80                          // Number of coefficients, 1 to 200
+goctave@global:k init 0                          // Pitch rescaling: Octave, -3 to 3
+gsemitone@global:k init 0                        // Pitch rescaling: Semitones, -12 to 12
+gcents@global:k init 0                           // Pitch rescaling: Cents, -100 to 200
 // value display boxes  label | width | height | x | y
 
 // sliders                   min   | max | exp | type |  disp   | width | height | x  | y
@@ -32,7 +32,7 @@ gdepth@global:k init 1                           // Depth of Cross Synthesis, 0 
 ggain@global:k init 2                            // Gain, 0 to 50
 gspeed1@global:k init 0.75                       // Speed 1, -2 to 2
 gspeed2@global:k init -1                         // Speed 2, -2 to 2
-grvb@global:k init 0.15                          // Reverb Mix, 0 to 1
+grvb@global:k init 0.15                          // Reverb mix, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks    type | numx | numy | width | height | x | y | opcode | ins | starttim | dur

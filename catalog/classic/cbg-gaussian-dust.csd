@@ -14,16 +14,16 @@ nchnls    =         2
 ; sr set by host
 
           instr     1
-konoff    init      1             ; onoff
+konoff    init      1             ; On
           if konoff==0 goto SKIP  ; if on/off switch is off jump to skip label
-kamp      init      0.5           ; amp, 0 to 1
-kfreq     init      40            ; freq, 0.1 to 500
-kdev      =         1             ; dev, 0 to 10
+kamp      init      0.5           ; Amplitude, 0 to 1
+kfreq     init      40            ; Frequency, 0.1 to 500
+kdev      =         1             ; Dev, 0 to 10
 kporttime linseg    0, 0.01, 0.1
 kdev      portk     kdev, kporttime
-kmode     =         2             ; mode, 1 to 2: Held | Reinit
+kmode     =         2             ; Mode, 1 to 2: Held | Reinit
 kmode     =         kmode - 1
-kspread   init      1             ; spread, 0 to 1
+kspread   init      1             ; Spread, 0 to 1
 ktrig     changed   kmode         ; IF gkmode COUNTER IS CHANGED GENERATE A MOMENTARY '1' IMPULSE
           if ktrig==1 then        ; THEREFORE IF gkmode HAS BEEN CHANGED...
           reinit    UPDATE        ; BEGIN A REINITIALISATION PASS AT LABEL 'UPDATE'
@@ -35,7 +35,7 @@ asigL, asigR pan2      asig, kpan
           rireturn                ; RETURN FROM REINITIALISATION PASS
 
 ; tone variation
-kToneVar  init      0             ; ToneVar, 0 to 1
+kToneVar  init      0             ; Tone var, 0 to 1
           if(kToneVar>0) then
 kcfoct    random    14-(kToneVar*10), 14
 asig      tonex     asig, cpsoct(kcfoct), 1
@@ -46,10 +46,10 @@ asigL, asigR pan2      asig, kpan
 
 kporttime linseg    0, 0.001, 0.05
 
-kLPF      =         14            ; LPF, 4 to 14
-kLPF_pad  init      0             ; LPF_pad
-kHPF      =         4             ; HPF, 4 to 14
-kHPF_pad  init      0             ; HPF_pad
+kLPF      =         14            ; Lowpass, 4 to 14
+kLPF_pad  init      0             ; Lowpass pad
+kHPF      =         4             ; Highpass, 4 to 14
+kHPF_pad  init      0             ; Highpass pad
 
           if changed:k(kLPF_pad)==1 then
           chnset    scale:k(kLPF_pad, 14, 4), "LPF"

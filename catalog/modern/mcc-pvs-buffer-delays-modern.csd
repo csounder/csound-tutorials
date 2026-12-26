@@ -15,26 +15,26 @@ nchnls = 2
 // label                   | width | height | x | y
 // switches        on | off | type | width | height | x | y | opcode | ins | starttim | dur
 gOnOff@global:k init 1                      // On/Off
-gWriteEnable@global:k init 1                // Write To Buffer
+gWriteEnable@global:k init 1                // Write to buffer
 gFreeze@global:k init 0                     // Freeze
 gSyncToWrite@global:k init 0                // Sync to Write
-gPhaseOSzero@global:k init 0                // Set To Zero
-gZeroPch@global:k init 0                    // Set To Zero
+gPhaseOSzero@global:k init 0                // Set to zero
+gZeroPch@global:k init 0                    // Set to zero 2
 
 // number display boxes  width | height | x | y
 
 // sliders              min     | max | exp | type |     disp    | width | height | x   | y
-gInGain@global:k init 1                     // Input Gain, 0 to 1
-gbuflen@global:k init 1                     // Buffer Length (i-rate), 0.02 to 20
-gphrange@global:k init 1                    // Read Phasor Range, 0 to 1
-gspeed@global:k init 0                      // Read Phasor Speed, -5 to 5
-gPhOffset@global:k init 0                   // Read Phasor Offset, -1 to 1
+gInGain@global:k init 1                     // Input gain, 0 to 1
+gbuflen@global:k init 1                     // Buffer length, 0.02 to 20
+gphrange@global:k init 1                    // Read phasor range, 0 to 1
+gspeed@global:k init 0                      // Read phasor speed, -5 to 5
+gPhOffset@global:k init 0                   // Read phasor offset, -1 to 1
 gscal@global:k init 0                       // Pitch Rescale (octaves), -2 to 2
-gfbratio@global:k init 0                    // Feedback Ratio, 0 to 1.5
+gfbratio@global:k init 0                    // Feedback ratio, 0 to 1.5
 gdirect@global:k init 0                     // Direct, 0 to 1
-gOutGain@global:k init 1                    // Output Gain, 0 to 1
-gwrite@global:k init 0                      // Write Pointer, 0 to 20
-gread@global:k init 0                       // Read Pointer, 0 to 20
+gOutGain@global:k init 1                    // Output gain, 0 to 1
+gwrite@global:k init 0                      // Write pointer, 0 to 20
+gread@global:k init 0                       // Read pointer, 0 to 20
 
 // initialisation of sliders
 

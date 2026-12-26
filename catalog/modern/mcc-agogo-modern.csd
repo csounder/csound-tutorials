@@ -21,10 +21,10 @@ gOnOff@global:k init 0              // Strike!
 // sliders                     min |  max  |  exp | type |  disp  | width | height | x   | y
 gamp@global:k init 0.2              // Amplitude, 0 to 1
 gfreq@global:k init 750             // Frequency, 20 to 10000
-ghrd@global:k init 0.5              // Stick Hardness, 0 to 1
-gpos@global:k init 0.65             // Strike Position, 0 to 1
-gvibf@global:k init 5               // Vibrato Frequency, 0 to 15
-gvamp@global:k init 0               // Vibrato Amplitude, 0 to 1
+ghrd@global:k init 0.5              // Stick hardness, 0 to 1
+gpos@global:k init 0.65             // Strike position, 0 to 1
+gvibf@global:k init 5               // Vibrato frequency, 0 to 15
+gvamp@global:k init 0               // Vibrato amplitude, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks     type | numx | numy | width | height | x | y | opcode | ins | starttim | dur

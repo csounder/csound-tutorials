@@ -20,11 +20,11 @@ aR        =         aL
 kfreeze   lfo       1, .4, 3                                  ; the freeze button goes on and off by itself
 
 koffset   init      0
-kInGain   init      1                                         ; InGain, 0 to 8
+kInGain   init      1                                         ; Input gain, 0 to 8
 aL        *=        kInGain
 aR        *=        kInGain
-kDryGain  init      1                                         ; DryGain, 0 to 8
-kFreezeGain init      1                                       ; FreezeGain, 0 to 8
+kDryGain  init      1                                         ; Dry gain, 0 to 8
+kFreezeGain init      1                                       ; Freeze gain, 0 to 8
 
           if kfreeze==0 then                                  ; if writing to table mode...
 
@@ -51,7 +51,7 @@ kval      table     kcount+1, giDispBuffer
 
           else                                                ; otherwise freeze/read mode
 
-kptr      =         1                                         ; ptr, 0 to 1
+kptr      =         1                                         ; Pointer, 0 to 1
 kporttime linseg    0, 0.001, 0.01
 kptr      portk     kptr, kporttime
 kptr      wrap      kptr+koffset, 0, 1

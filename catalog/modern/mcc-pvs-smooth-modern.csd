@@ -22,10 +22,10 @@ gOnOff@global:k init 1                   // On/Off
 // value display boxes  label | width | height | x | y
 
 // sliders       min | max | exp | type |  disp  | width | height | x  | y
-gacf@global:k init 1                     // Amplitude Cutoff Frequency, 0 to 1
-gfcf@global:k init 1                     // Frequencies Cutoff Frequency, 0 to 1
-ggain@global:k init 1                    // Output Gain, 0 to 8
-gdrywet@global:k init 1                  // Dry Wet Mix, 0 to 1
+gacf@global:k init 1                     // Amplitude cutoff frequency, 0 to 1
+gfcf@global:k init 1                     // Frequencies cutoff frequency, 0 to 1
+ggain@global:k init 1                    // Output gain, 0 to 8
+gdrywet@global:k init 1                  // Dry wet mix, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 
 // flbutbank  type | numx | numy | width | height | x | y | opcode

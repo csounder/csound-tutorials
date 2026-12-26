@@ -81,32 +81,32 @@ aR        =         aL
 ; aL diskin2 "loop.wav",1,0,1
 ; aR = aL
 
-kMinTime  =         1        ; MinTime, 0.001 to 10
-kMaxTime  =         1        ; MaxTime, 0.001 to 10
+kMinTime  =         1        ; Minimum: Time, 0.001 to 10
+kMaxTime  =         1        ; Maximum: Time, 0.001 to 10
 kMinTime  portk     kMinTime, kMinTime
 kMaxTime  portk     kMaxTime, kMaxTime
-kspread   init      1        ; spread, 0 to 4
-kMinRate  init      1        ; MinRate, 0.001 to 10
-kMaxRate  init      1        ; MaxRate, 0.001 to 10
-kMinFB    init      0.95     ; MinFB, 0 to 0.999
-kMaxFB    init      0.95     ; MaxFB, 0 to 0.999
-kwidth    init      0.5      ; width, 0 to 0.5
-kMinTone  init      11       ; MinTone, 4 to 14
-kMaxTone  init      11       ; MaxTone, 4 to 14
+kspread   init      1        ; Spread, 0 to 4
+kMinRate  init      1        ; Minimum: Rate, 0.001 to 10
+kMaxRate  init      1        ; Maximum: Rate, 0.001 to 10
+kMinFB    init      0.95     ; Minimum: Feedback, 0 to 0.999
+kMaxFB    init      0.95     ; Maximum: Feedback, 0 to 0.999
+kwidth    init      0.5      ; Pan width, 0 to 0.5
+kMinTone  init      11       ; Minimum: Tone, 4 to 14
+kMaxTone  init      11       ; Maximum: Tone, 4 to 14
 kres      chnget    "res"
-klayers   init      1        ; layers, 1 to 22
+klayers   init      1        ; Layers, 1 to 22
 
-kdry      init      0        ; dry, 0 to 4
-kwet      init      1        ; wet, 0 to 4
+kdry      init      0        ; Dry, 0 to 4
+kwet      init      1        ; Wet, 0 to 4
 kGateActive init      1      ; GateActive
-kOnThreshold init      0.05  ; OnThreshold, 0 to 1
-kOffThreshold init      0.01 ; OffThreshold, 0 to 1
-kRiseTime init      1        ; RiseTime, 0 to 10
-kRelTime  init      0.01     ; RelTime, 0 to 10
+kOnThreshold init      0.05  ; On threshold, 0 to 1
+kOffThreshold init      0.01 ; Off threshold, 0 to 1
+kRiseTime init      1        ; Rise time, 0 to 10
+kRelTime  init      0.01     ; Release time, 0 to 10
 
-kRvbAmt   init      0.06     ; RvbAmt, 0 to 0.2
-kRvbTime  init      7        ; RvbTime, 0.01 to 10
-kdamping  init      0.5      ; damping, 0 to 1
+kRvbAmt   init      0.06     ; Amount, 0 to 0.2
+kRvbTime  init      7        ; Time, 0.01 to 10
+kdamping  init      0.5      ; Damping, 0 to 1
 
 ; GATE
           if kGateActive=1 then

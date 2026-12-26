@@ -36,7 +36,7 @@ gPartAmp10@global:k init 1 - 0.3  // 10, 0 to 1
 
 // sliders                   min | max  | exp | type | disp  | width | height | x | y
 gfund@global:k init 437           // Fundemental (Hertz), 20 to 10000
-gamp@global:k init 0.3            // Global Amplitude, 0 to 1
+gamp@global:k init 0.3            // Global amplitude, 0 to 1
 // value boxes         min | max | step | type | width | height | x  | y
 gratio1@global:k init 272 / 437   // Ratio 1, .125 to 8
 gratio2@global:k init 538 / 437   // Ratio 2, .125 to 8

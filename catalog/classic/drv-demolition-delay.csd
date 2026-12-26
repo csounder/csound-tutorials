@@ -19,14 +19,14 @@ nchnls    =         2
 aIn, aIn2 diskin2   "808loop.wav", 1, 0, 1  ; the live input
 aIn       =         aIn
 
-kTime     =         0.2                     ; DelayTime, 0.1 to 2
+kTime     =         0.2                     ; Delay: Time, 0.1 to 2
 kPortTime linseg    0, 0.01, 0.1
 kTime     portk     kTime, kPortTime
-kFB       init      0.8                     ; Feedback, 0 to 1
+kFB       init      0.8                     ; Delay: Feedback, 0 to 1
 iMaxTime  =         4
 
-kpre      init      4                       ; DisPre, 0.1 to 100
-kpost     init      1                       ; DisPost, 0.1 to 1
+kpre      init      4                       ; Drive: Pre-gain, 0.1 to 100
+kpost     init      1                       ; Drive: Post-gain, 0.1 to 1
 kshap1    init      .3
 kshap2    init      .3
 aDis      distort1  aIn, kpre, kpost, kshap1, kshap2, 1
@@ -43,7 +43,7 @@ aBufR     delayr    iMaxTime
 aTapR     deltapi   a(kTime) * 2
           delayw    aInDel + (aTapR * kFB)
 
-kFXLevel  init      1                       ; FXLevel, 0 to 1
+kFXLevel  init      1                       ; Delay: Fx level, 0 to 1
 
           outs      (aDisB + (aTapL * kFXLevel))*.21, (aDisB + (((aTapR * ceil(kFB)) + aInDel) * kFXLevel))*.21
 

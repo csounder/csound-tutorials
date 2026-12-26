@@ -18,13 +18,13 @@ i_:i = ftgen(1000, 0, 256, 10, 1)
 // Author: Iain McCurdy (2012)
 
 instr 1
-  InGain:k init 1                        // InGain, 1 to 10
-  GainComp:k init 0                      // GainComp
-  klimit:k init 1                        // limit, 0.001 to 1
-  method:k init 1                        // method, 1 to 3: B.D.J. | Sine | Tanh
+  InGain:k init 1                        // Input gain, 1 to 10
+  GainComp:k init 0                      // Gain compressor
+  klimit:k init 1                        // Limit, 0.001 to 1
+  method:k init 1                        // Method, 1 to 3: B.D.J. | Sine | Tanh
 
-  karg:k init 0.5                        // arg, 0 to 1
-  level:k init 0.7                       // level, 0 to 10
+  karg:k init 0.5                        // Argument, 0 to 1
+  level:k init 0.7                       // Level, 0 to 10
   aIn:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   sigL:a = aIn * InGain
   sigR:a = aIn * InGain

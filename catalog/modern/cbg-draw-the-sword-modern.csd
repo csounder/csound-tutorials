@@ -15,7 +15,7 @@ nchnls = 2
 // sr is set by the host
 
 instr 1                  // read button an trigger a note event accordingly
-  gPlaySound@global:k init 1 // PlaySound
+  gPlaySound@global:k init 1 // Draw sword
   if trigger:k(gPlaySound, 0.5, 0) == 1 then
   event "i", 2, 0, -1
   endif
@@ -35,12 +35,12 @@ endop
 instr 2                  // 'drawing a sword' sound effect
 
   // drawing of the sword part of the sound
-  DrawDur:i = 0.7        // DrawDuration, 0.01 to 2
-  Roughness:i = 1000     // TexturalDensity, 100 to 10000
+  DrawDur:i = 0.7        // Drawing sword: Duration, 0.01 to 2
+  Roughness:i = 1000     // Drawing sword: Density, 100 to 10000
   Env:k = expseg:k(0.1, 0.3 * (DrawDur / 0.7), 1, DrawDur - 0.4, 1, 0.1 * (DrawDur / 0.7), 0.1, 1, 0.1)
   Draw:a = dust2:a(0.1 * (Env - 0.1), Roughness)
   Draw = reson(Draw, 8000, 3000, 1)
-  iFB:i = 0.17           // Feedback, 0 to 0.249
+  iFB:i = 0.17           // Drawing sword: Feedback, 0 to 0.249
   Freq1:a = expseg:a(300, (0.3 * (DrawDur / 0.7)) + (DrawDur - 0.4), 811, 1, 811)
   Freq2:a = expseg:a(717, (0.3 * (DrawDur / 0.7)) + (DrawDur - 0.4), 933, 1, 933)
   Draw = wguide2(Draw, Freq1, Freq2, 10000, 10000, iFB, iFB)
@@ -51,8 +51,8 @@ instr 2                  // 'drawing a sword' sound effect
   // ringing
   seed 879
   aQ:a = linseg:a(1, (0.3 * (DrawDur / 0.7)) + (DrawDur - 0.4), 1, 0.05, 800)
-  ResFreqBase:i = 1400   // RingFreqBase, 500 to 6000
-  ResFreqRange:i = 5880  // RingFreqRange, 500 to 12000
+  ResFreqBase:i = 1400   // Ringing: Frequency base, 500 to 6000
+  ResFreqRange:i = 5880  // Ringing: Frequency range, 500 to 12000
   NPartials:i = 10
   Ring:a = PARTIAL(Draw, aQ, ResFreqBase, ResFreqRange, 2, 20)
   Ring *= 1

@@ -22,28 +22,28 @@ gOnOff@global:k init 1             // On/Off(MIDI)
 
 // sliders              min   | max  | exp | type |  disp   | width | height | x   | y
 gamp@global:k init 0.3             // Amplitude, 0 to 1
-gratio@global:k init 1             // Playback Ratio (i-rate), 0.0001 to 2
+gratio@global:k init 1             // Playback ratio, 0.0001 to 2
 ggap@global:k init 0.01
-ggapos@global:k init 50            // Grain Gap Offset (i-rate), 0 to 100
+ggapos@global:k init 50            // Grain: Gap offset, 0 to 100
 gsize@global:k init 0.02
-gsizeos@global:k init 30           // Grain Size Offset, 0 to 100
-gkatt@global:k init 30             // Attack, 0 to 100
-gdec@global:k init 30              // Decay, 0 to 100
-gpch1@global:k init 1              // Pitch1, .5 to 2
-gpch2@global:k init 1              // Pitch2, .5 to 2
-gpch3@global:k init 1              // Pitch3, .5 to 2
-gpch4@global:k init 1              // Pitch4, .5 to 2
+gsizeos@global:k init 30           // Grain: Size offset, 0 to 100
+gkatt@global:k init 30             // Envelope: Attack, 0 to 100
+gdec@global:k init 30              // Envelope: Decay, 0 to 100
+gpch1@global:k init 1              // Pitch: 1, .5 to 2
+gpch2@global:k init 1              // Pitch: 2, .5 to 2
+gpch3@global:k init 1              // Pitch: 3, .5 to 2
+gpch4@global:k init 1              // Pitch: 4, .5 to 2
 gseedL@global:k init 0.4           // Seed Value (left), 0 to 1
 gseedR@global:k init 0.5           // Seed Value (right), 0 to 1
-gskip@global:k init 0              // Inskip, 0 to 1
-gskipos@global:k init 0            // Inskip Offset, 0 to 1
-gkAtt@global:k init 0.05           // Attack Time, 0.05 to 10
-gRel@global:k init 0.05            // Release, 0.05 to 10
+gskip@global:k init 0              // Start in the file, 0 to 1
+gskipos@global:k init 0            // Start in the file offset, 0 to 1
+gkAtt@global:k init 0.05           // Envelope: Attack time, 0.05 to 10
+gRel@global:k init 0.05            // Envelope: Release, 0.05 to 10
 // counters            min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gvoices@global:k init 16           // Number of Voices, 1 to 128
-gptrmode@global:k init 1           // Pointer Mode, -1 to 1
-gnumpchs@global:k init 1           // No. of Pitches, 0 to 4
-ginput@global:k init 1             // Sound File Input, 1 to 3
+gptrmode@global:k init 1           // Pointer mode, -1 to 1
+gnumpchs@global:k init 1           // No of pitches, 0 to 4
+ginput@global:k init 1             // Sound file input, 1 to 3
 // text boxes                     type | font | size | width | height | x | y
 
 // initialisation of sliders
@@ -54,7 +54,7 @@ ginput@global:k init 1             // Sound File Input, 1 to 3
 
 // record output panel
 // buttons                         label       | on | off | type | width | height | x | y | opcode | ins | starttim | dur
-gfileopen@global:k init 0          // File Open
+gfileopen@global:k init 0          // File open
 grecord@global:k init 0            // Record
 
 // end of fltk interface code

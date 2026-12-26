@@ -259,7 +259,7 @@ iGrundtonA random    giGrundtonMin, giGrundtonMax
           instr     Steuerung
 
 ; die gewÃ¼nschte intervallzeit in Minuten von dem widget empfangen
-kIntvMin  init      0.5                    ; minuten, 0.5 to 20
+kIntvMin  init      0.5                    ; Minutes, 0.5 to 20
 kIntvSek  init      i(kIntvMin) * 60
 
 ; nach dieser zeit instr Ereignis auslÃ¶sen und unregelmaessigkeit setzen
@@ -321,7 +321,7 @@ kZaehl    init      0
 ; fuer die erste haelfte (ausweitung)
           if kZaehl < iLoopLenA then
 ; fuer die ersten kZaehl elemente aus iTeilOrdA den rtm spalten
-kReadIndx =         1                      ; lesen aus giRtmTabA
+kReadIndx =         1                      ; Lesen aus gi rtm tab A
 kWriteIndx =         1                     ; an pos 0 kommt anzahl der zu lesenden elemente
 varianteA:
 kRtmVal   table     kReadIndx, giRtmTabA
@@ -343,7 +343,7 @@ kWriteIndx =         kWriteIndx + 1
 ; fuer die zweite haelfte (zusammenziehung)
           else
 ; fuer die ersten iSchritteReal-kZaehl elemente aus iTeilOrdB den rtm spalten
-kReadIndx =         1                      ; lesen aus giRtmTabB
+kReadIndx =         1                      ; Lesen aus gi rtm tab B
 kWriteIndx =         1
 varianteB:
 kRtmVal   table     kReadIndx, giRtmTabB

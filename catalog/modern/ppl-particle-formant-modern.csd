@@ -75,7 +75,7 @@ instr 1
   isamplepos3:i = 0                                   // initial phase for wave source 3
   isamplepos4:i = 0                                   // initial phase for wave source 4
 
-  TimeRate:k = 1                                      // time pointer rate
+  TimeRate:k = 1                                      // Time pointer rate
   asamplepos1:a = phasor:a(TimeRate / fildur1)        // phasor from 0 to 1, scaled to the length of the first source waveform
   asamplepos2:a = phasor:a(TimeRate / fildur2)        // same as above, scaled for source wave 2
   asamplepos3:a = phasor:a(TimeRate / fildur3)        // same as above, scaled for source wave 3

@@ -28,14 +28,14 @@ instr 10                      // gui
   trig:k = metro(10)
   if (trig == 1) then
   gingain@global:k init 0.092 // LiveGain, 0 to 1
-  gmix@global:k init 0.5      // Mix, 0 to 1
-  gkrx@global:k init 5        // RoomX, 0.1 to 20
-  gkry@global:k init 6        // RoomY, 0.1 to 20
-  gkrz@global:k init 4        // RoomZ, 0.1 to 20
-  gsrcx@global:k init 0.5     // SourceX, 0 to 1
-  gsrcy@global:k init 0.5     // SourceY, 0 to 1
-  gsrcz@global:k init 0.5     // SourceZ, 0 to 1
-  gdiff@global:k init 1       // Diffusion, 0 to 1
+  gmix@global:k init 0.5      // Dry/wet mix, 0 to 1
+  gkrx@global:k init 5        // Room size: X, 0.1 to 20
+  gkry@global:k init 6        // Room size: Y, 0.1 to 20
+  gkrz@global:k init 4        // Room size: Z, 0.1 to 20
+  gsrcx@global:k init 0.5     // Source location: X, 0 to 1
+  gsrcy@global:k init 0.5     // Source location: Y, 0 to 1
+  gsrcz@global:k init 0.5     // Source location: Z, 0 to 1
+  gdiff@global:k init 1       // High frequency diffusion, 0 to 1
 
   ginput@global:k init 0      // Input
   endif

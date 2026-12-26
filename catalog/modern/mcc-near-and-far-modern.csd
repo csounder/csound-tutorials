@@ -13,21 +13,21 @@ nchnls = 2
 
 instr 1
   PortTime:k = linseg:k(0, 0.001, 0.2)
-  Amp1:k init 1       // Amp1, 0 to 1
-  Amp2:k init 0.25    // Amp2, 0 to 1
-  Rvb1:k init 0       // Rvb1, 0 to 1
-  Rvb2:k init 1       // Rvb2, 0 to 1
-  RvbSize:k init 0.8  // RvbSize, 0 to 0.999
-  RvbLPF:k init 5000  // RvbLPF, 20 to 20000
-  LPF1:k init 0       // LPF1, 0 to 1
-  LPF2:k init 1       // LPF2, 0 to 1
-  LPF_CF:k init 5000  // LPF_CF, 20 to 20000
-  HPF1:k init 0       // HPF1, 0 to 1
-  HPF2:k init 1       // HPF2, 0 to 1
-  HPF_CF:k init 150   // HPF_CF, 20 to 20000
-  Wid1:k init 1       // Wid1, 0 to 1
-  Wid2:k init 1       // Wid2, 0 to 1
-  Mor:k = 0           // Mor, 0 to 1
+  Amp1:k init 1       // Set 1: Amplitude, 0 to 1
+  Amp2:k init 0.25    // Set 2: Amplitude, 0 to 1
+  Rvb1:k init 0       // Set 1: Reverb, 0 to 1
+  Rvb2:k init 1       // Set 2: Reverb, 0 to 1
+  RvbSize:k init 0.8  // Size, 0 to 0.999
+  RvbLPF:k init 5000  // Reverb lowpass, 20 to 20000
+  LPF1:k init 0       // Set 1: Lowpass, 0 to 1
+  LPF2:k init 1       // Set 2: Lowpass, 0 to 1
+  LPF_CF:k init 5000  // Filter: Lowpass cutoff frequency, 20 to 20000
+  HPF1:k init 0       // Set 1: Highpass, 0 to 1
+  HPF2:k init 1       // Set 2: Highpass, 0 to 1
+  HPF_CF:k init 150   // Filter: Highpass cutoff frequency, 20 to 20000
+  Wid1:k init 1       // Set 1: Width, 0 to 1
+  Wid2:k init 1       // Set 2: Width, 0 to 1
+  Mor:k = 0           // Morph, 0 to 1
   Mor = portk(Mor, PortTime)
 
   aL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input

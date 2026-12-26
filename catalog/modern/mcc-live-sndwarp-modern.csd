@@ -18,30 +18,30 @@ nchnls = 2
 
 // counters       min | max | STEP1 | STEP2 | type | width | height | x  | y  | opcode
 golap@global:k init 10                           // Number of Overlaps, 1 to 200
-gwfn@global:k init 1                             // Grain Envelope:, 1 to 6
-gmonostereo@global:k init 1                      // mono, 1 to 3
+gwfn@global:k init 1                             // Grain envelope:, 1 to 6
+gmonostereo@global:k init 1                      // Mono, 1 to 3
 
 // switches                           on | off | type | width | height | x | y | opcode
 gbalance@global:k init 0                         // Balance
-gclip@global:k init 1                            // clip
-gpch2uni@global:k init 0                         // to unison
-gfreeze@global:k init 0                          // freeze
+gclip@global:k init 1                            // Clip
+gpch2uni@global:k init 0                         // To unison
+gfreeze@global:k init 0                          // Freeze
 // set button 'on' colours to yellow
 
 // number display boxes  width | height | x | y
 
 // sliders                  min |  max  | exp | type |   disp   | width | height | x   | y
-gInGain@global:k init 0.5                        // Input Gain, 0 to 1
-gamp@global:k init 0.7                           // Output Gain, 0 to 1
-gmix@global:k init 1                             // Dry/Wet Mix, 0 to 1
+gInGain@global:k init 0.5                        // Input gain, 0 to 1
+gamp@global:k init 0.7                           // Output gain, 0 to 1
+gmix@global:k init 1                             // Dry/wet mix, 0 to 1
 gwsize@global:k init 7000                        // Window (Grain) Size in samples (i-rate), 1 to sr*2
 grnd@global:k init 1000                          // Window (Grain) Size Randomization Factor (i-rate), 0 to 10000
-gpch@global:k init 1                             // Pitch Ratio, 0.01 to 8
+gpch@global:k init 1                             // Pitch ratio, 0.01 to 8
 gdly@global:k init 0                             // Range (seconds), 0 to 5
 gbeta@global:k init 1                            // Distribution Shape (Uniform - Linear - Exponential), 1 to 16
 gfback@global:k init 0                           // Feedback (caution!), 0 to 1
 gManPtrPort@global:k init 0.5                    // Portamento, 0 to 1
-gManPtr@global:k init 0                          // Manual Pointer Offset, -1 to 0
+gManPtr@global:k init 0                          // Manual pointer offset, -1 to 0
 
 // initialisation of sliders and counters
 

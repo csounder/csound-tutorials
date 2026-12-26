@@ -33,25 +33,25 @@ aout      sum       ain*kDry, ain*aMod*kWet        ; MIX DRY AND WET SIGNALS
 
           instr     1
 kporttime linseg    0, 0.001, 0.1
-gkfreq    =         800                            ; freq, 0 to 15000
+gkfreq    =         800                            ; Frequency, 0 to 15000
 gkfreq    portk     gkfreq, kporttime
-gkmix     init      1                              ; mix, 0 to 1
-gkwidth   init      0.3                            ; width, 0 to 1
-gkenv     init      0.5                            ; env, 0 to 1
-gkatt     init      0.01                           ; att, 0.001 to 2
-gkdec     init      0.1                            ; dec, 0.001 to 2
-gkthresh  init      0                              ; thresh, 0 to 1
-gkmin     init      5                              ; min, 0 to 13
-gkmax     init      8                              ; max, 0 to 13
-gklevel   init      1                              ; level, 0 to 1
-gkharms   init      1                              ; harms, 1 to 40
-gkoffset  init      0                              ; offset, 0 to 20
+gkmix     init      1                              ; Mix, 0 to 1
+gkwidth   init      0.3                            ; Width, 0 to 1
+gkenv     init      0.5                            ; Envelope, 0 to 1
+gkatt     init      0.01                           ; Attack, 0.001 to 2
+gkdec     init      0.1                            ; Decay, 0.001 to 2
+gkthresh  init      0                              ; Threshold, 0 to 1
+gkmin     init      5                              ; Minimum, 0 to 13
+gkmax     init      8                              ; Maximum, 0 to 13
+gklevel   init      1                              ; Level, 0 to 1
+gkharms   init      1                              ; Harmonics, 1 to 40
+gkoffset  init      0                              ; Offset, 0 to 20
 
 ga1       diskin2   "fox.wav", 1, 0, 1             ; the live input
 ga2       =         ga1
 ; ga1,ga2 diskin2 "808loop.wav",1,0,1
 
-gkinput   init      1                              ; input
+gkinput   init      1                              ; Input
 
           if changed(gkinput)==1&&gkinput==1 then
           event     "i", 2, 0, -1

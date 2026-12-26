@@ -15,10 +15,10 @@ instr 10                      // gui
   trig:k = metro(10)
   if (trig == 1) then
   gamp@global:k init 0.5      // Amplitude
-  gfreqratio@global:k init 1  // FreqRatio
-  gloop@global:k init 0       // LoopBegin
-  gend@global:k init 1        // LoopEnd
-  gphs@global:k init 0        // InitPhase
+  gfreqratio@global:k init 1  // Frequency ratio
+  gloop@global:k init 0       // Loop begin
+  gend@global:k init 1        // Loop end
+  gphs@global:k init 0        // Initial phase
   endif
 endin
 

@@ -34,7 +34,7 @@ kincr     init      0.24                 ; Foldover, 0 to 1
 gkincr    tablei    kincr, giExp1024, 1
 
 gkgain    init      0.62                 ; Output_Gain
-gkinput   init      1                    ; Input
+gkinput   init      1                    ; Voice
           endif
           endin
 

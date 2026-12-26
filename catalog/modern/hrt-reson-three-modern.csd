@@ -34,7 +34,7 @@ instr 1                             // gui
 
   Sfile_new:S = strcpy("")          // init to empty string
 
-  kcf:k init 0.302                  // Filter_Cutoff, 0 to 1
+  kcf:k init 0.302                  // Filter cutoff, 0 to 1
   gkcf@global:k = tablei:k(kcf, gExp20000, 1)
 
   kbw:k init 0.864                  // Bandwidth, 0 to 1
@@ -42,9 +42,9 @@ instr 1                             // gui
 
   gamp@global:k init 0.03           // Amplitude
 
-  gopcode@global:k init 0           // Opcode
+  gopcode@global:k init 0           // Resonance
   gskip@global:k init 0             // Initialisation
-  gscl@global:k init 0              // Mode
+  gscl@global:k init 0              // Scaling mode
 
   gSfile@global:S = "Seashore.wav"  // _Browse
   Sfile_old:S = strcpyk(Sfile_new)

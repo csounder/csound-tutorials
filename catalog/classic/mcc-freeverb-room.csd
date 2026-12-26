@@ -32,9 +32,9 @@ gkinput   init      0
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkskip    init      0                     ; Initialisation 0-On 1-Off, 0 to 1
 ; SLIDERS                    MIN | MAX | EXP | TYPE | DISP   | WIDTH | HEIGHT | X | Y
-gkRoomSize init      .5                   ; Room Size, 0 to 1
-gkHFDamp  init      .5                    ; High Frequency Damping, 0 to 1
-gkmix     init      .5                    ; Dry/Wet Mix, 0 to 1
+gkRoomSize init      .5                   ; Room size, 0 to 1
+gkHFDamp  init      .5                    ; High frequency damping, 0 to 1
+gkmix     init      .5                    ; Dry/wet mix, 0 to 1
 gkingain  init      0                     ; Live Input Gain, 0 to 1
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 

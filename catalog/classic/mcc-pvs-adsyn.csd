@@ -22,11 +22,11 @@ gkOnOff   init      1                                           ; On/Off
 ; VALUE DISPLAY BOXES  LABEL | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                  MIN   | MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X  | Y
-gkfmod    init      1                                           ; Rescale Frequencies, 0.25 to 2
+gkfmod    init      1                                           ; Rescale frequencies, 0.25 to 2
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X |  Y  | OPCODE
-gknoscs   init      256                                         ; No. Oscs., 1 to 2048
-gkbinoffset init      1                                         ; Bin Offset, 0 to 2048
-gkbinincr init      4                                           ; Bin Increment, 1 to 2048
+gknoscs   init      256                                         ; No oscillators, 1 to 2048
+gkbinoffset init      1                                         ; Bin offset, 0 to 2048
+gkbinincr init      4                                           ; Bin increment, 1 to 2048
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 ; BUTTON BANKS         TYPE | NUMX | NUMY | WIDTH | HEIGHT | X | Y | OPCODE
 gkFFTattributes init      1

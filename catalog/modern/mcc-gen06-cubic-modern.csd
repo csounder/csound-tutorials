@@ -20,8 +20,8 @@ gOnOff@global:k init 1           // Oscillator On/Off
 // value display boxes   label  | width | height | x | y
 
 // sliders                   min |  max | exp | type |  disp    | width | height | x   | y
-gfrq@global:k init 440           // Oscillator Frequency, 1 to 5000
-gamp@global:k init 0.3           // Global Amp., 0 to 1
+gfrq@global:k init 440           // Oscillator frequency, 1 to 5000
+gamp@global:k init 0.3           // Global amplitude, 0 to 1
 gval1@global:k init 0            // Value 1, -1 to 1
 gdur1@global:k init 1024         // Duration 1, 0 to 4096
 gPOI1@global:k init 0.5          // Point of Inflexion 1, -1 to 1

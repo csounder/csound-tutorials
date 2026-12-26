@@ -66,14 +66,14 @@ aoutR     ntrpol    ainR*0.6, aChoR*0.6, kmix    ; MIX DRY AND WET SIGNAL (RIGHT
 
           instr     1
 kporttime linseg    0, 0.001, 0.05
-krate     init      0.5                          ; rate, 0.001 to 7
-kdereg    =         0                            ; dereg, 0 to 4
-kdepth    init      0.2                          ; depth, 0 to 1
-koffset   =         0.001                        ; offset, 0.0001 to 0.1
-kwidth    init      0.75                         ; width, 0 to 1
-klevel    =         1                            ; level, 0 to 1
-kmix      =         0.5                          ; mix, 0 to 1
-ktype     init      1                            ; type, 1 to 2: Sine | RSpline
+krate     init      0.5                          ; Rate, 0.001 to 7
+kdereg    =         0                            ; Deregulate, 0 to 4
+kdepth    init      0.2                          ; Depth, 0 to 1
+koffset   =         0.001                        ; Offset, 0.0001 to 0.1
+kwidth    init      0.75                         ; Width, 0 to 1
+klevel    =         1                            ; Level, 0 to 1
+kmix      =         0.5                          ; Mix, 0 to 1
+ktype     init      1                            ; Type, 1 to 2: Sine | RSpline
 
 kmix      portk     kmix, kporttime
 klevel    portk     klevel, kporttime

@@ -21,13 +21,13 @@ giG       ftgen     3, 0, -700, -27, 0, 255, 200, 255, 300, 130, 400, 40, 700, 1
 giB       ftgen     4, 0, -700, -27, 0, 255, 200, 255, 300, 130, 400, 0, 700, 1
 
           instr     1
-konoff    init      1    ; onoff
-kamp      =         0.2  ; amp, 0 to 2
+konoff    init      1    ; On
+kamp      =         0.2  ; Amplitude, 0 to 2
 kamp      port      kamp, 0.01
-kbeta     =         0    ; beta, -2 to 5
+kbeta     =         0    ; Beta, -2 to 5
 kbeta     port      kbeta, 0.1
 kbeta     init      0
-kwidth    =         0    ; width, 0 to 0.05
+kwidth    =         0    ; Width, 0 to 0.05
 kwidth    portk     kwidth, 0.05
 kscal     table     (kbeta+2)/7, giFracScal, 1
 aL        fractalnoise kscal*0.5*konoff, kbeta

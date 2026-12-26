@@ -18,34 +18,34 @@ Tab1@global:i = ftgen(1, 0, 4096, 10, 1)
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
 // ; Inspired by the work of John Chowning
-gatt@global:k init 0.005    // Attack, 0.005 to 6
-gdec@global:k init 0.8      // Decay, 0 to 1
-gsus@global:k init 0.8      // Sustain, 0 to 1
-grel@global:k init 0.5      // Release, 0 to 6
-gatt1@global:k init 0.001   // Mod Attack, 0.001 to 6
-gdec1@global:k init 0.8     // Mod Decay, 0 to 1
-gsus1@global:k init 0.8     // Mod Sustain, 0 to 1
-grel1@global:k init 0.5     // Mod Release, 0 to 6
-glfotype@global:k init 1    // LFO Shape, 0 to 5
-gindex@global:k init 11     // Mod Index, 0 to 40
-gCarRatio@global:k init 1   // Car Ratio Master, 0 to 100
-gModRatio@global:k init 1   // Mod Ratio Master, 0 to 100
+gatt@global:k init 0.005    // Envelope: Attack, 0.005 to 6
+gdec@global:k init 0.8      // Envelope: Decay, 0 to 1
+gsus@global:k init 0.8      // Envelope: Sustain, 0 to 1
+grel@global:k init 0.5      // Envelope: Release, 0 to 6
+gatt1@global:k init 0.001   // Modulation: Attack, 0.001 to 6
+gdec1@global:k init 0.8     // Modulation: Decay, 0 to 1
+gsus1@global:k init 0.8     // Modulation: Sustain, 0 to 1
+grel1@global:k init 0.5     // Modulation: Release, 0 to 6
+glfotype@global:k init 1    // LFO: Shape, 0 to 5
+gindex@global:k init 11     // Modulation: Index, 0 to 40
+gCarRatio@global:k init 1   // Carrier ratio master, 0 to 100
+gModRatio@global:k init 1   // Modulation: Ratio master, 0 to 100
 gspread@global:k init 0.5   // Spread, 0 to 1
 gdetune@global:k init 0     // Detune, -0.5 to 0.5
-glfoamp@global:k init 0     // Lfo Amp, 0 to 50
-glforate@global:k init 4.7  // Lfo Rate, 0 to 20
+glfoamp@global:k init 0     // LFO: Amplitude, 0 to 50
+glforate@global:k init 4.7  // LFO: Rate, 0 to 20
 gkq@global:k init 0         // Resonance, 0 to 1
 gcenttmp@global:k init 0    // Cents, -100 to 100
 gsemi@global:k init 0       // Semitones, -12 to 12
-gvoices@global:k init 12    // Num Of Voices, 1 to 24
-gdelfo@global:k init 0.5    // Lfo Onset Delay, 0 to 30
-gfco@global:k init 20000    // Filter Cutoff Freq, 20 to 20000
-gfiltatt@global:k init 1    // Filter Attack, 0.001 to 6
-gfiltdec@global:k init 1    // Filter Decay, 0 to 1
-gfiltsus@global:k init 1    // Filter Sustain, 0 to 1
-gfiltrel@global:k init 0.5  // Filter Release, 0.001 to 6
-gfqstart@global:k init 0    // fqstart
-gfiltadsrbypass@global:k init 0 // Filtadsrbypass, 0 to 1
+gvoices@global:k init 12    // Number of voices, 1 to 24
+gdelfo@global:k init 0.5    // LFO: Onset delay, 0 to 30
+gfco@global:k init 20000    // Filter: Cutoff frequency, 20 to 20000
+gfiltatt@global:k init 1    // Filter: Attack, 0.001 to 6
+gfiltdec@global:k init 1    // Filter: Decay, 0 to 1
+gfiltsus@global:k init 1    // Filter: Sustain, 0 to 1
+gfiltrel@global:k init 0.5  // Filter: Release, 0.001 to 6
+gfqstart@global:k init 0    // Start frequency
+gfiltadsrbypass@global:k init 0 // Filter: ADSR bypass, 0 to 1
 
 turnon 3
 instr 1999                  // the end

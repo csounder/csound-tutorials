@@ -23,33 +23,33 @@ instr 1
   turnoff
   endif
 
-  gain_:k init -12    // Amp Gain, -96 to 0
+  gain_:k init -12    // Amplitude: Gain, -96 to 0
   kgain:k = gain_
   kgain = ampdbfs(kgain)
   ampvel:i = 1 * p5 / 127
-  atk:i = 0.002       // Amp Attack, 0.002 to 8
-  dcy:i = 0.002       // Amp Decay, 0.002 to 8
-  sus:i = 1           // Amp Sustain, 0 to 1
-  rel:i = 0.008       // Amp Release, 0.008 to 8
+  atk:i = 0.002       // Amplitude: Attack, 0.002 to 8
+  dcy:i = 0.002       // Amplitude: Decay, 0.002 to 8
+  sus:i = 1           // Amplitude: Sustain, 0 to 1
+  rel:i = 0.008       // Amplitude: Release, 0.008 to 8
   ampenv:a = madsr:a(atk, dcy, sus, rel)
   amp:a = kgain * ampenv * ampvel
 
   ifrq:i = cpsmidinn(p4)
   pchbnd:k init 0
 
-  pbrng:i = 2         // Pitchbend Range, 0 to 12
+  pbrng:i = 2         // Pitchbend range, 0 to 12
   kfrq:k = ifrq * powoftwo(pchbnd * pbrng / 12)
 
-  syncrate_:k init 2.5 // Sync Rate, 1 to 64
+  syncrate_:k init 2.5 // Sync: Rate, 1 to 64
   syncrate:k = syncrate_
   portenv:k = madsr:k(0.01, 0, 1, 0.002)
   syncrate = portk(syncrate, 0.08 * portenv, 1)
 
-  satk:i = 0.002      // Sync Attack, 0.002 to 8
-  sdcy:i = 0.002      // Sync Decay, 0.002 to 8
-  ssus:i = 1          // Sync Sustain, 0 to 1
-  srel:i = 0.008      // Sync Release, 0 to 8
-  sEnvModeSel:i = 0   // Sync Envelope, 0 to 1
+  satk:i = 0.002      // Sync: Attack, 0.002 to 8
+  sdcy:i = 0.002      // Sync: Decay, 0.002 to 8
+  ssus:i = 1          // Sync: Sustain, 0 to 1
+  srel:i = 0.008      // Sync: Release, 0 to 8
+  sEnvModeSel:i = 0   // Sync: Envelope, 0 to 1
 
   if sEnvModeSel == 1 then
   syncenv:k = adsr:k(satk, sdcy, ssus, srel)
@@ -57,21 +57,21 @@ instr 1
   syncenv = madsr:k(satk, sdcy, ssus, srel)
   endif
 
-  lfoamp:k init 0.6   // LFO Amp, -63 to 63
-  lfofrq:k init 0.4   // LFO Freq, 0.01 to 20000
-  lfoshp:i = 0        // LFO Shape, 0 to 5
+  lfoamp:k init 0.6   // LFO: Amplitude, -63 to 63
+  lfofrq:k init 0.4   // LFO: Frequency, 0.01 to 20000
+  lfoshp:i = 0        // LFO: Shape, 0 to 5
   alfo:a = lfo:a(lfoamp, lfofrq, lfoshp)
 
   sync:a = (syncrate - 1) * syncenv + 1 + alfo
 
-  voices:i = 3        // Unison Voices, 1 to 4
-  detune_:k init 0.1  // Unison Detune, 0 to 1
+  voices:i = 3        // Unison: Voices, 1 to 4
+  detune_:k init 0.1  // Unison: Detune, 0 to 1
   detune:k = detune_
   detune = detune * 0.03
-  spread_:k init 1    // Unison Spread, 0 to 1
+  spread_:k init 1    // Unison: Spread, 0 to 1
   spread:k = spread_
   spread = spread * 0.5
-  tabsize:i = 2048    // Table Size, 8 to 4096
+  tabsize:i = 2048    // Table size, 8 to 4096
 
   if voices == 1 then
   phase:a = phasor:a(kfrq)
@@ -154,13 +154,13 @@ instr 1
   sigR = sig1R + sig2R + sig3R + sig4R
   endif
 
-  LPFfrq_:k init 22000 // LPF Freq, 200 to 22000
+  LPFfrq_:k init 22000 // Lowpass frequency, 200 to 22000
   LPFfrq:k = LPFfrq_
   LPFfrq = tonek(LPFfrq, 20)
   sigL = butlp(sigL, LPFfrq)
   sigR = butlp(sigR, LPFfrq)
 
-  DCswitch:i = 0      // DC Offset Removal, 0 to 1
+  DCswitch:i = 0      // DC offset removal, 0 to 1
   if DCswitch == 1 then
   sigL = dcblock(sigL)
   sigR = dcblock(sigR)

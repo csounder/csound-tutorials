@@ -44,15 +44,15 @@ opcode SwitchPort(kin:k, upport:i, dnport:i):k
 endop
 
 instr 1
-  sens:k init 0.65                          // sens, 0 to 1
-  att:k init 0.01                           // att, 0.001 to 0.5
-  rel:k init 0.2                            // rel, 0.001 to 0.5
-  freq:k init 1000                          // freq, 10 to 10000
-  type:k init 1                             // type, 1 to 4: lpf18 | moogladder | butlp | tone
+  sens:k init 0.65                          // Sensitivity, 0 to 1
+  att:k init 0.01                           // Attack, 0.001 to 0.5
+  rel:k init 0.2                            // Release, 0.001 to 0.5
+  freq:k init 1000                          // Frequency, 10 to 10000
+  type:k init 1                             // Type, 1 to 4: lpf18 | moogladder | butlp | tone
 
-  res:k init 0.75                           // res, 0 to 1
-  dist:k init 0                             // dist, 0 to 1
-  level:k init 1                            // level, 0 to 1
+  res:k init 0.75                           // Resonance, 0 to 1
+  dist:k init 0                             // Distortion, 0 to 1
+  level:k init 1                            // Level, 0 to 1
   a1:a = diskin2:a("fox.wav", 1, 0, 1)      // the live input
   a2:a = a1
   // a1,a2 diskin2 "808loop.wav",1,0,1

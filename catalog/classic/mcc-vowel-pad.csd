@@ -108,22 +108,22 @@ giSBWO    ftgen     0, 0, 8, -2, 5, 130, 150, 120, 130, 180     ; BAND WIDTH
 giSBWU    ftgen     0, 0, 8, -2, 5, 140, 200, 120, 135, 200     ; BAND WIDTH
 
           instr     1
-gkx       init      0                                           ; x
-gky       init      0                                           ; y
-gkf1      init      1                                           ; f1, 0 to 1
-gkf2      init      1                                           ; f2, 0 to 1
-gkf3      init      1                                           ; f3, 0 to 1
-gkf4      init      1                                           ; f4, 0 to 1
-gkf5      init      1                                           ; f5, 0 to 1
-gkvoice   init      1                                           ; voice, 1 to 5: bass | tenor | countertenor | alto | soprano
+gkx       init      0                                           ; X
+gky       init      0                                           ; Y
+gkf1      init      1                                           ; F1, 0 to 1
+gkf2      init      1                                           ; F2, 0 to 1
+gkf3      init      1                                           ; F3, 0 to 1
+gkf4      init      1                                           ; F4, 0 to 1
+gkf5      init      1                                           ; F5, 0 to 1
+gkvoice   init      1                                           ; Voice, 1 to 5: bass | tenor | countertenor | alto | soprano
 
-gkBWMlt   init      1                                           ; BWMlt, 0.01 to 4
-gkFrqMlt  init      1                                           ; FrqMlt, 0.25 to 4
-gkmix     init      1                                           ; mix, 0 to 1
-gkgain    init      1                                           ; gain, 0 to 5
-gkfilter  init      1                                           ; filter, 1 to 3: reson 1 | reson 2 | butterworth
-gkbalance init      0                                           ; balance
-gkinput   init      1                                           ; input, 1 to 2: Live | Noise
+gkBWMlt   init      1                                           ; Bandwidth mult, 0.01 to 4
+gkFrqMlt  init      1                                           ; Frequency mult, 0.25 to 4
+gkmix     init      1                                           ; Mix, 0 to 1
+gkgain    init      1                                           ; Gain, 0 to 5
+gkfilter  init      1                                           ; Filter, 1 to 3: reson 1 | reson 2 | butterworth
+gkbalance init      0                                           ; Balance
+gkinput   init      1                                           ; Input source, 1 to 2: Live | Noise
 
           endin
 

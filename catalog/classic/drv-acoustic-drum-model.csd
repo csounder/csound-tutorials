@@ -18,15 +18,15 @@ gitriangle ftgen     0, 0, 1024, 7, 0, 256, 1, 512, -1, 256, 0
           instr     1
           setksmps  1
 ; MAIN CONTROLS - Edit these values directly (all 0-1 range)
-ihead_material =         0.3                       ; sl1, 0 to 1
-ibeater_material =         0.3                     ; sl2, 0 to 1
-ishell_depth =         0.5                         ; sl3, 0 to 1
-ishell_wood =         0.4                          ; sl4, 0 to 1
-ihead_tension =         0.6                        ; sl5, 0 to 1
-ihit_force1 =         0.007                        ; sl6, 0 to 1
+ihead_material =         0.3                       ; Sl 1, 0 to 1
+ibeater_material =         0.3                     ; Sl 2, 0 to 1
+ishell_depth =         0.5                         ; Sl 3, 0 to 1
+ishell_wood =         0.4                          ; Sl 4, 0 to 1
+ihead_tension =         0.6                        ; Sl 5, 0 to 1
+ihit_force1 =         0.007                        ; Sl 6, 0 to 1
 ihit_force =         ihit_force1*100
-iroom_size =         0.4                           ; sl7, 0 to 1
-imodulation_rate =         0.2                     ; sl8, 0 to 1
+iroom_size =         0.4                           ; Sl 7, 0 to 1
+imodulation_rate =         0.2                     ; Sl 8, 0 to 1
 idur      init      .5                             ; Note duration in seconds
 
 ; MIX CONTROLS - Volume levels for each component

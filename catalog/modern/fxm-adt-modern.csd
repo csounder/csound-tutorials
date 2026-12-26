@@ -35,15 +35,15 @@ endop
 instr 1                             // Inputs and control
   ginput@global:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   // gainput diskin2 "file.wav", 1
-  gflutter_type@global:k init 0     // flutter_type, 0 to 2: Jitter | Sine | Triangle
-  gflutter_freq@global:k init 9.6   // flutter_freq, 4 to 60
-  gflutter_amt@global:k init 0.008  // flutter_amt, 0 to 0.2
-  gwow_type@global:k init 2         // wow_type, 0 to 2: Jitter | Sine | Triangle
-  gwow_freq@global:k init 4.348     // wow_freq, 0.1 to 6
-  gwow_amt@global:k init 0.008      // wow_amt, 0 to 0.2
-  gdelay_adt@global:k init 4.658    // delay_adt, 0.1 to 10
-  gon_adt@global:k init 1           // on_adt, 0 to 1
-  glevel_adt@global:k init 0.81     // level_adt, 0 to 1
+  gflutter_type@global:k init 0     // Flutter type, 0 to 2: Jitter | Sine | Triangle
+  gflutter_freq@global:k init 9.6   // Flutter frequency, 4 to 60
+  gflutter_amt@global:k init 0.008  // Flutter amount, 0 to 0.2
+  gwow_type@global:k init 2         // Wow type, 0 to 2: Jitter | Sine | Triangle
+  gwow_freq@global:k init 4.348     // Wow frequency, 0.1 to 6
+  gwow_amt@global:k init 0.008      // Wow amount, 0 to 0.2
+  gdelay_adt@global:k init 4.658    // Enable, 0.1 to 10
+  gon_adt@global:k init 1           // On adt, 0 to 1
+  glevel_adt@global:k init 0.81     // Level, 0 to 1
 endin
 
 instr 16                            // ADT method

@@ -428,16 +428,16 @@ aright    =         aout1 + aout2
           endin
 
           instr     Controls
-gkslider1 init      0.771         ; slider1, 0 to 1
-gkslider2 init      0.663         ; slider2, 0 to 1
-gkslider3 init      0.494         ; slider3, 0 to 1
-gkslider4 init      0.972         ; slider4, 0 to 1
-gkslider5 init      0.90239       ; slider5, 0 to 1
-gkbutt1   init      0             ; butt1
-gkbutt2   init      0             ; butt2
-gkbutt3   init      0             ; butt3
-gkbutt4   init      0             ; butt4
-gkbutt5   init      0             ; butt5
+gkslider1 init      0.771         ; Slider 2, 0 to 1
+gkslider2 init      0.663         ; Slider 3, 0 to 1
+gkslider3 init      0.494         ; Slider 4, 0 to 1
+gkslider4 init      0.972         ; Slider 4 2, 0 to 1
+gkslider5 init      0.90239       ; Slider 5, 0 to 1
+gkbutt1   init      0             ; Button 1
+gkbutt2   init      0             ; Button 2
+gkbutt3   init      0             ; Button 3
+gkbutt4   init      0             ; Button 4
+gkbutt5   init      0             ; Button 5
 gktrackpadx init      0.586       ; trackpad x
 gktrackpady init      0.541       ; trackpad y
 gkaccelerometerx chnget    "accelerometerX"

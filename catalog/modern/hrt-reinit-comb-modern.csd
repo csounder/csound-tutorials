@@ -16,8 +16,8 @@ Tab1@global:i = ftgen(1, 0, 1024, 10, 1)
 
 instr 100
 
-  RevTime:k init 0.1                     // revTime, 0 to 10
-  LoopTime:k init 0.5                    // loopTime, 0 to 0.5
+  RevTime:k init 0.1                     // Reverb time, 0 to 10
+  LoopTime:k init 0.5                    // Loop time, 0 to 0.5
   LoopUpdated:k = changed(LoopTime)
 
   // grab our input signal

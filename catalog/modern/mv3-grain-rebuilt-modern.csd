@@ -32,9 +32,9 @@ play:
   reinit play
 continua:
 
-  ktrigger:k = 1                    // zero bypassa,1 attiva
+  ktrigger:k = 1                    // Zero bypassa,1 attiva
   insnum:k = 2                      // suona lo strumento numero 2
-  when:k = 0                        // p2,inizio dell'evento
+  when:k = 0                        // P2,inizio dell'evento
 
   schedwhen ktrigger, insnum, when, grainsize, amp, freq
 

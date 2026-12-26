@@ -16,14 +16,14 @@ gFFTsizes@global:i = ftgen(0, 0, 8, -2, 128, 256, 512, 1024, 2048, 4096, 8192) /
 instr 10                                  // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gptr@global:k init 0.1                  // Manual_Pointer, 0 to 1
-  gspeed@global:k init 1                  // Pointer_Speed, -2 to 2
+  gptr@global:k init 0.1                  // Manual pointer, 0 to 1
+  gspeed@global:k init 1                  // Pointer speed, -2 to 2
   gpitch@global:k init 1                  // Pitch, 0.125 to 4
-  gamp@global:k init 1                    // Amp, 0 to 5
+  gamp@global:k init 1                    // Amplitude, 0 to 5
 
   glock@global:k init 0                   // Lock
-  gPtrMode@global:k init 1                // PtrMode, 0 to 1: Manual | Speed
-  gFFTsize@global:k init 3                // FFTsize, 0 to 5: 128 | 512 | 1024 | 2048 | 4096 | 8192
+  gPtrMode@global:k init 1                // Pointer mode, 0 to 1: Manual | Speed
+  gFFTsize@global:k init 3                // FFT size, 0 to 5: 128 | 512 | 1024 | 2048 | 4096 | 8192
   endif
 endin
 

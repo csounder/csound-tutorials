@@ -17,11 +17,11 @@ nchnls    =         2
 
 iamp      =         1*p5/127
 ifreq     =         cpsmidinn(p4)
-kjet      init      0.08                     ; jet, 0.08 to 0.56
-kvibf     init      1                        ; vib, 0 to 12
-kngain    init      0.1                      ; noise, 0 to 0.6
+kjet      init      0.08                     ; Jet, 0.08 to 0.56
+kvibf     init      1                        ; Vibrato, 0 to 12
+kngain    init      0.1                      ; Noise, 0 to 0.6
 kstiff    chnget    "stiff"
-kvamp     init      0                        ; vibamp, 0 to 1
+kvamp     init      0                        ; Vibrato amplitude, 0 to 1
 
 iatt      =         0.1
 idetk     =         0.1

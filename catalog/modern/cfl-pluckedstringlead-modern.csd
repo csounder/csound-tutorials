@@ -14,28 +14,28 @@ nchnls = 2
 // ; Pluck Lead
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
-gatt@global:k init 0.001    // Attack, 0.001 to 6
-gdec@global:k init 1        // Decay, 0 to 1
-gsus@global:k init 1        // Sustain, 0 to 1
-grel@global:k init 0        // Release, 0 to 6
-gatt1@global:k init 0       // att1
-gdec1@global:k init 0       // dec1
-gsus1@global:k init 0       // sus1
-grel1@global:k init 0       // rel1
-gfqstart@global:k init 20000 // Filt Start, 20 to 20000
+gatt@global:k init 0.001    // Envelope: Attack, 0.001 to 6
+gdec@global:k init 1        // Envelope: Decay, 0 to 1
+gsus@global:k init 1        // Envelope: Sustain, 0 to 1
+grel@global:k init 0        // Envelope: Release, 0 to 6
+gatt1@global:k init 0       // Envelope: Attack 2
+gdec1@global:k init 0       // Envelope: Decay 2
+gsus1@global:k init 0       // Envelope: Sustain 2
+grel1@global:k init 0       // Envelope: Release 2
+gfqstart@global:k init 20000 // Filter: Start, 20 to 20000
 gfqtime@global:k init 0.25  // Duration, 0.0001 to 3600
-gfqend@global:k init 20000  // Filt End, 20 to 20000
-glfotype@global:k init 1    // LFO Shape, 0 to 5
+gfqend@global:k init 20000  // Filter: End, 20 to 20000
+glfotype@global:k init 1    // LFO: Shape, 0 to 5
 gmeth1@global:k init 1      // Method, 0 to 6
-gkfn@global:k init 0        // Table Number, 0 to 10
+gkfn@global:k init 0        // Table number, 0 to 10
 gspread@global:k init 0.5   // Spread, 0 to 1
 gdetune@global:k init 0     // Detune, -0.5 to 0.5
-glfoamp@global:k init 0     // Lfo Amp, 0 to 50
-glforate@global:k init 4.7  // Lfo Rate, 0 to 20
+glfoamp@global:k init 0     // LFO: Amplitude, 0 to 50
+glforate@global:k init 4.7  // LFO: Rate, 0 to 20
 gkq@global:k init 0.05      // Q, 0 to 0.99
 gcenttmp@global:k init 0    // Cents, -100 to 100
 gsemi@global:k init 0       // Semitones, -12 to 12
-gvoices@global:k init 0     // voices
+gvoices@global:k init 0     // Voices
 gporttime@global:k init 0   // Glide, 0 to 0.5
 
 gWin1@global:i = ftgen(1, 0, 16384, 10, 1)

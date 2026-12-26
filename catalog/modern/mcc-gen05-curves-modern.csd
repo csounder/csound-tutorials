@@ -15,18 +15,18 @@ nchnls = 2
 Tab1@global:i = ftgen(1, 0, 4096, -16, 1, 0, 0)
 
 instr 1
-  kmode:k init 1                        // mode, 1 to 2: sliders | drawing
+  kmode:k init 1                        // Edit method, 1 to 2: sliders | drawing
   if kmode == 1 then
 
   // read in widgets
-  gval1@global:k init 0                 // val1, 0 to 1
-  gval2@global:k init 1                 // val2, 0 to 1
-  gval3@global:k init 0                 // val3, 0 to 1
+  gval1@global:k init 0                 // Value 1, 0 to 1
+  gval2@global:k init 1                 // Value 2, 0 to 1
+  gval3@global:k init 0                 // Value 3, 0 to 1
 
-  gdur1@global:k init 0                 // dur1, 0 to 4096
-  gdur2@global:k init 4096              // dur2, 0 to 4096
+  gdur1@global:k init 0                 // Duration 1, 0 to 4096
+  gdur2@global:k init 4096              // Duration 2, 0 to 4096
 
-  goffset@global:k init 0.001           // offset, 0.0001 to 0.1
+  goffset@global:k init 0.001           // Offset, 0.0001 to 0.1
 
   // if any of the variables in the input list are changed, a momentary '1' trigger is generated at the output. This trigger is used to update function tables.
   trig:k = changed(gval1, gval2, gval3, gdur1, gdur2, goffset)
@@ -49,10 +49,10 @@ UPDATE:
   rireturn
   endif
 
-  TestGen:k init 1                      // TestGen
-  speed:k init 1                        // speed, 0.25 to 8
-  amp:k init 0.5                        // lev, 0 to 1
-  freq:k init 500                       // freq, 50 to 5000
+  TestGen:k init 1                      // Test
+  speed:k init 1                        // Speed, 0.25 to 8
+  amp:k init 0.5                        // Level, 0 to 1
+  freq:k init 500                       // Frequency, 50 to 5000
   aphasor:a = phasor:a(speed)
   env:a = tablei:a(aphasor, gi1, 1)
   sig:a = vco2(0.4 * amp * TestGen, freq, 4, 0.5) // triangle audio wave

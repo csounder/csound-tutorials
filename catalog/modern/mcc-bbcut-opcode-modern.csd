@@ -22,20 +22,20 @@ gOnOff@global:k init 1                       // On/Off
 
 // counters      min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gsubdiv@global:k init 8                      // Sub-division, 1 to 512
-gbarlen@global:k init 2                      // Bar Length, 1 to 16
+gbarlen@global:k init 2                      // Bar length, 1 to 16
 gphrase@global:k init 8                      // Phrase, .1 to 512
 grepeats@global:k init 2                     // Repeats, 1 to 32
-gstutspd@global:k init 4                     // Stutter Speed, 1 to 32
-gstutchnc@global:k init 1                    // Stutter Chance, 0 to 1
+gstutspd@global:k init 4                     // Stutter speed, 1 to 32
+gstutchnc@global:k init 1                    // Stutter chance, 0 to 1
 gBPM@global:k init 110                       // BPM, 20 to 500
-gfltdiv@global:k init 1                      // Filter Div., 1 to 16
+gfltdiv@global:k init 1                      // Filter division, 1 to 16
 // sliders                  min | max | exp | type | disp  | width | height | x   | y
-gDry@global:k init 0.5                       // Dry Signal Gain, 0 to 1
-gWet@global:k init 0.5                       // BBCut Signal Gain, 0 to 1
-gFltMix@global:k init 0.9                    // Filter Mix, 0 to 1
+gDry@global:k init 0.5                       // Dry signal gain, 0 to 1
+gWet@global:k init 0.5                       // BB cut signal gain, 0 to 1
+gFltMix@global:k init 0.9                    // Filter mix, 0 to 1
 gkbw@global:k init 0.3                       // Bandwidth, 0.01 to 10
 gcfmin@global:k init 400                     // , 50 to 10000
-gcfmax@global:k init 5000                    // Cutoff Freq., 50 to 10000
+gcfmax@global:k init 5000                    // Cutoff frequency, 50 to 10000
 gi_h@global:k init 1                         // Interpolate<=>S&H, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 // flbutbank  type | numx | numy | width | height | x | y | opcode

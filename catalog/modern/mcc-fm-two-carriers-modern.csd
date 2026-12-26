@@ -17,16 +17,16 @@ gExp20000@global:i = ftgen(0, 0, 129, -25, 0, 20.0, 128, 20000.0) // tables for 
 instr 10                                         // gui
   trig:k = metro(10)
   if (trig == 1) then
-  basefreq:k = 0.232959                          // Base_Frequency, 0 to 1
+  basefreq:k = 0.232959                          // Base frequency, 0 to 1
   gbasefreq@global:k = tablei:k(basefreq, gExp20000, 1)
 
-  gindex@global:k init 3                         // Modulation_Index, 0 to 50
-  gCar1Amp@global:k init 0.124                   // Carrier1_Amplitude, 0 to 1
-  gCar2Amp@global:k init 0.124                   // Carrier2_Amplitude, 0 to 1
-  gCar1Ratio@global:k init 0.125                 // Carrier1_Frequency, 0.125 to 20
-  gCar2Ratio@global:k init 0.125                 // Carrier2_Frequency, 0.125 to 20
-  gModRatio@global:k init 0.125                  // Modulator_Frequency, 0.125 to 20
-  gGain@global:k init 0.7                        // Master_Gain, 0 to 1
+  gindex@global:k init 3                         // Modulation index, 0 to 50
+  gCar1Amp@global:k init 0.124                   // Carrier 1 amplitude, 0 to 1
+  gCar2Amp@global:k init 0.124                   // Carrier 2 amplitude, 0 to 1
+  gCar1Ratio@global:k init 0.125                 // Carrier 1 frequency, 0.125 to 20
+  gCar2Ratio@global:k init 0.125                 // Carrier 2 frequency, 0.125 to 20
+  gModRatio@global:k init 0.125                  // Modulator frequency, 0.125 to 20
+  gGain@global:k init 0.7                        // Master gain, 0 to 1
   endif
 endin
 

@@ -19,12 +19,12 @@ nchnls = 2
 // counters           min | max | STEP1 | STEP2 | type | width | height | x |  y  | opcode
 gskip@global:k init 0                              // Initialisation 0-On 1-Off, 0 to 1
 // sliders                   min | max | exp | type |    disp | width | height | x | y
-gSawFrq@global:k init 200                          // Sawtooth Frequency, 20 to 5000
-gfco@global:k init 1200                            // Cutoff Frequency, 20 to 20000
+gSawFrq@global:k init 200                          // Sawtooth frequency, 20 to 5000
+gfco@global:k init 1200                            // Cutoff frequency, 20 to 20000
 glvl@global:k init 1                               // Gain, 0.001 to 16
 gkQ@global:k init 0.1                              // Q, .0001 to 0.1
 gkS@global:k init 1                                // Slope, 0 to 1
-gamp@global:k init 0.4                             // Output Gain, 0 to 1
+gamp@global:k init 0.4                             // Output gain, 0 to 1
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks    type | numx | numy | width | height | x | y | opcode | ins | starttim | dur

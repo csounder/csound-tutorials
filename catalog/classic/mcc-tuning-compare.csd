@@ -30,8 +30,8 @@ idur      =         3600
 
 ; FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk1       init      0                          ; C
-gk2       init      0                          ; C
+gk1       init      0                          ; Partial strengths: C
+gk2       init      0                          ; Partial strengths: C 2
 gk3       init      0                          ; C
 ix        =         ix + iwidth
 
@@ -44,8 +44,8 @@ gk6       init      0
 ; FLlabel isize, ifont, ialign, ired, igreen, iblue
 
 ix        =         ix + iwidth
-gk7       init      0                          ; D
-gk8       init      0                          ; D 9/8
+gk7       init      0                          ; Partial strengths: D
+gk8       init      0                          ; Partial strengths: D 9/8
 gk9       init      0                          ; D 9/8
 ix        =         ix + iwidth
 
@@ -58,12 +58,12 @@ ix        =         ix + iwidth
 
 ; FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk13      init      0                          ; E
-gk14      init      0                          ; E 5/4
+gk13      init      0                          ; Partial strengths: E
+gk14      init      0                          ; Partial strengths: E 5/4
 gk15      init      0                          ; E 81/64
 ix        =         ix + iwidth
-gk16      init      0                          ; F
-gk17      init      0                          ; F 4/3
+gk16      init      0                          ; Partial strengths: F
+gk17      init      0                          ; Partial strengths: F 4/3
 gk18      init      0                          ; F 4/3
 ix        =         ix + iwidth
 
@@ -76,8 +76,8 @@ ix        =         ix + iwidth
 
 ; FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk22      init      0                          ; G
-gk23      init      0                          ; G 3/2
+gk22      init      0                          ; Partial strengths: G
+gk23      init      0                          ; Partial strengths: G 3/2
 gk24      init      0                          ; G 3/2
 ix        =         ix + iwidth
 
@@ -90,8 +90,8 @@ ix        =         ix + iwidth
 
 ; FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk28      init      0                          ; A
-gk29      init      0                          ; A 5/3
+gk28      init      0                          ; Partial strengths: A
+gk29      init      0                          ; Partial strengths: A 5/3
 gk30      init      0                          ; A 27/16
 ix        =         ix + iwidth
 
@@ -104,12 +104,12 @@ ix        =         ix + iwidth
 
 ; FLlabel isize, ifont, ialign, ired, igreen, iblue
 
-gk34      init      0                          ; B
-gk35      init      0                          ; B 15/8
+gk34      init      0                          ; Partial strengths: B
+gk35      init      0                          ; Partial strengths: B 15/8
 gk36      init      0                          ; B 243/128
 ix        =         ix + iwidth
-gk37      init      0                          ; C
-gk38      init      0                          ; C 2
+gk37      init      0                          ; Partial strengths: C 3
+gk38      init      0                          ; Partial strengths: C 4
 gk39      init      0                          ; C 2
 
 ; BORDERS    ITYPE, IFONT, ISIZE, IWIDTH, IHEIGHT, IX, IY
@@ -185,7 +185,7 @@ gkamp16   init      1/16
 ix        =         ix + iwidth
 
 ; SLIDERS       MIN  |   MAX | EXP | TYPE | DISP | WIDTH | HEIGHT | X | Y
-gkGlobAmp init      0.7                        ; Global Amplitude, 0 to 1
+gkGlobAmp init      0.7                        ; Global amplitude, 0 to 1
 
 ; INSTRUCTIONS AND INFO PANEL
 

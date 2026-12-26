@@ -92,14 +92,14 @@ endin
 
 instr 2                                                   // convolution reverb instrument
 
-  FwdBwd:k init 0                                         // FwdBwd
-  resize:k init 0                                         // resize
-  mix:k init 0.25                                         // mix, 0 to 1
-  level:k init 0.4                                        // level, 0 to 1
-  CompRat:k init 1                                        // CompRat, 0 to 1
+  FwdBwd:k init 0                                         // Forward
+  resize:k init 0                                         // Normal
+  mix:k init 0.25                                         // Mix, 0 to 1
+  level:k init 0.4                                        // Level, 0 to 1
+  CompRat:k init 1                                        // Size ratio, 0 to 1
   Curve:k init 0                                          // Curve, -8 to 8
-  kskipsamples:k init 0                                   // skipsamples, 0 to 1
-  DelayOS:k init 0                                        // DelayOS, -1 to 1
+  kskipsamples:k init 0                                   // In skip, 0 to 1
+  DelayOS:k init 0                                        // Delay offset, -1 to 1
 
   inL:a = diskin2:a("fox.wav", 1, 0, 1)                   // the live input
   inR:a = inL

@@ -2171,59 +2171,59 @@ kptr      limit     kptr+((ftlen(isspline)/(i(kdur)*kr))*kspd), 0, ftlen(issplin
 kporttime linseg    0, 0.001, 0.1
 
 ; OSCILLATOR
-gkamp     init      0.2                                        ; amp, 0 to 1
-gkNOscs   init      10                                         ; NOscs, 1 to 100
-gkfmd     init      0.005                                      ; fmd, 0 to 10
-gkSEAmt   init      0                                          ; SEAmt, 0 to 1
-gkSEAtt   init      0.5                                        ; SEAtt, 0 to 15
-gkSEDec   init      0.5                                        ; SEDec, 0 to 15
-gkSESus   init      1                                          ; SESus, 0 to 1
-gkSERel   init      0.5                                        ; SERel, 0 to 15
-gkSEInv   init      0                                          ; SEInv
+gkamp     init      0.2                                        ; Oscillators: Amplitude, 0 to 1
+gkNOscs   init      10                                         ; Oscillators: Number of oscillators, 1 to 100
+gkfmd     init      0.005                                      ; Oscillators: Spread, 0 to 10
+gkSEAmt   init      0                                          ; Oscillators: Amount, 0 to 1
+gkSEAtt   init      0.5                                        ; Oscillators: Attack, 0 to 15
+gkSEDec   init      0.5                                        ; Oscillators: Decay, 0 to 15
+gkSESus   init      1                                          ; Oscillators: Sustain, 0 to 1
+gkSERel   init      0.5                                        ; Oscillators: Release, 0 to 15
+gkSEInv   init      0                                          ; Oscillators: Inv
 
-gkmvt     init      1                                          ; mvt, 0 to 1000
-gkwaveform init      1                                         ; waveform, 1 to 24: saw | square | sine | organ | Clarinet | Bass Clarinet | C.Bass Clarinet | Oboe | Bassoon | C.Bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Ooh | Eee | Horn P | Horn F | B.Tbn.Harmon | B.Tbn.Straight | B.Tbn.Open
+gkmvt     init      1                                          ; Oscillators: Speed, 0 to 1000
+gkwaveform init      1                                         ; Oscillators: Waveform, 1 to 24: saw | square | sine | organ | Clarinet | Bass Clarinet | C.Bass Clarinet | Oboe | Bassoon | C.Bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Ooh | Eee | Horn P | Horn F | B.Tbn.Harmon | B.Tbn.Straight | B.Tbn.Open
 
-gkwidth   init      1                                          ; width, 0 to 1
-gkWTableShift =         0                                      ; WTableShift, -36 to 36
+gkwidth   init      1                                          ; Oscillators: Width, 0 to 1
+gkWTableShift =         0                                      ; Oscillators: T shift, -36 to 36
 gkPBend   init      0                                          ; PBend, -1 to 1
 kMOUSE_DOWN_LEFT chnget    "MOUSE_DOWN_LEFT"
 kOff      init      0
           if trigger(kMOUSE_DOWN_LEFT,0.5,1)==1 then
           chnset    kOff, "PBend"
           endif
-gkBendRange init      12                                       ; BendRange, 1 to 24
+gkBendRange init      12                                       ; Bend range, 1 to 24
 gkPchBend portk     (gkPBend)*gkBendRange, kporttime
 
 gkWTableShift portk     gkWTableShift, kporttime
-gkFiltLayers init      8                                       ; FiltLayers, 1 to 10
-gkFiltRes init      0                                          ; FiltRes, 0 to 1
+gkFiltLayers init      8                                       ; Filter: Layers, 1 to 10
+gkFiltRes init      0                                          ; Filter: Resonance, 0 to 1
 
-gkFlfoType init      2                                         ; FlfoType, 1 to 4: sine | splines | S+H | square
-gkFRte    init      4                                          ; FRte, 0 to 16
-gkFDep    init      0                                          ; FDep, 0 to 4
-gkFDel    init      0                                          ; FDel, 0 to 2
-gkFRis    init      0.1                                        ; FRis, 0 to 2
+gkFlfoType init      2                                         ; Filter LFO: Shape, 1 to 4: sine | splines | S+H | square
+gkFRte    init      4                                          ; Filter LFO: Rate, 0 to 16
+gkFDep    init      0                                          ; Filter LFO: Depth, 0 to 4
+gkFDel    init      0                                          ; Filter LFO: Delay, 0 to 2
+gkFRis    init      0.1                                        ; Filter LFO: Rise, 0 to 2
 
-gkcfoct   init      8                                          ; cf, 0 to 10
-gkFEnvAmt init      1.16                                       ; FEnvAmt, 0 to 10
-gkFAtt    init      0.1                                        ; FAtt, 0 to 8
-gkFDec    init      1                                          ; FDec, 0 to 8
-gkFSus    init      4                                          ; FSus, 0 to 1
-gkFRel    init      1.3                                        ; FRel, 0.01 to 8
+gkcfoct   init      8                                          ; Filter: Manual, 0 to 10
+gkFEnvAmt init      1.16                                       ; Filter: Envelope, 0 to 10
+gkFAtt    init      0.1                                        ; Filter: Attack, 0 to 8
+gkFDec    init      1                                          ; Filter: Decay, 0 to 8
+gkFSus    init      4                                          ; Filter: Sustain, 0 to 1
+gkFRel    init      1.3                                        ; Filter: Release, 0.01 to 8
 
-gkRvbMix  init      0.5                                        ; RvbMix, 0 to 1
+gkRvbMix  init      0.5                                        ; Reverb: Send, 0 to 1
 
-gkAAtt    init      0.13                                       ; AAtt, 0 to 8
-gkADec    init      0.01                                       ; ADec, 0 to 8
-gkASus    init      1.00                                       ; ASus, 0 to 1
-gkARel    init      1.67                                       ; ARel, 0.01 to 8
+gkAAtt    init      0.13                                       ; Amplitude envelope: Attack, 0 to 8
+gkADec    init      0.01                                       ; Amplitude envelope: Decay, 0 to 8
+gkASus    init      1.00                                       ; Amplitude envelope: Sustain, 0 to 1
+gkARel    init      1.67                                       ; Amplitude envelope: Release, 0.01 to 8
 
-gklegato  init      0                                          ; legato
-gkLegTim  init      0.09                                       ; LegTim, 0 to 4
-gkmono    init      0                                          ; mono
+gklegato  init      0                                          ; Oscillators: Legato
+gkLegTim  init      0.09                                       ; Oscillators: Time, 0 to 4
+gkmono    init      0                                          ; Oscillators: Mono
 
-gkExciterAmount init      0                                    ; ExciterAmount, 0 to 100
+gkExciterAmount init      0                                    ; Exciter: Amount, 0 to 100
           if trigger:k(gkExciterAmount,0.1,2)==1 then
           reinit    UPDATE_EXCITER
           endif
@@ -2233,7 +2233,7 @@ UPDATE_EXCITER:
           else
 
           endif
-gkExciterFreq init      3000                                   ; ExciterFreq, 1000 to 10000
+gkExciterFreq init      3000                                   ; Exciter: Frequency, 1000 to 10000
           endin
 
           instr     1                                          ; triggered via midi
@@ -2500,7 +2500,7 @@ kmvt      jspline   gkmvt, gkmvt, gkmvt
 kcps      =         cpsmidinn(knum)
 
 ; RANDOM SEED
-iSeedMode =         2                                          ; seed, 1 to 6: Clock M. | Clock St. | Note M. | Note St. | Fixed M | Fixed St
+iSeedMode =         2                                          ; Oscillators: Random seed, 1 to 6: Clock M. | Clock St. | Note M. | Note St. | Fixed M | Fixed St
           if iSeedMode==1 then                                 ; clock mono
 iseedL    =         times:i()
 iseedR    =         iseedL
@@ -2568,8 +2568,8 @@ gasendR   =         gasendR+(aR*gkRvbMix)
           endin
 
           instr     4                                          ; reverb
-gkRvbSize init      0.77                                       ; RvbSize, 0 to 1
-gkRvbCF   init      7000                                       ; RvbCF, 50 to 20000
+gkRvbSize init      0.77                                       ; Reverb: Size, 0 to 1
+gkRvbCF   init      7000                                       ; Reverb: Cutoff, 50 to 20000
           if gkRvbMix==0 goto SKIP_REVERB
 aL, aR    reverbsc  gasendL, gasendR, gkRvbSize, gkRvbCF
           outs      aL*2.4, aR*2.4

@@ -18,9 +18,9 @@ nchnls = 2
 // ; And influenced by the examples of Ãyvind Brandtsegg
 // ;    Adapted for CsoundForLive by Colman O'Reilly
 // ;    www.csoundforlive.com
-ggrs1@global:k init 100                // Grain Size, 1 to 100
-ggrr1@global:k init 200                // Grain Rate, 0 to 200
-gspeed1@global:k init 1                // Speed1, -5 to 5
+ggrs1@global:k init 100                // Grain size, 1 to 100
+ggrr1@global:k init 200                // Grain rate, 0 to 200
+gspeed1@global:k init 1                // Speed 1, -5 to 5
 
 turnon 1
 gsamplepos@global:k init 0
@@ -47,7 +47,7 @@ instr 1
   trig:k = metro(100)
   if (trig == 1) then
 
-  change:k init 0                      // change
+  change:k init 0                      // Change
 
   endif
 

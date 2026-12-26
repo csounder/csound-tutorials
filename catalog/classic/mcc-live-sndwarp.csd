@@ -18,30 +18,30 @@ nchnls    =         2
 
 ; COUNTERS       MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X  | Y  | OPCODE
 gkolap    init      10                                      ; Number of Overlaps, 1 to 200
-gkwfn     init      1                                       ; Grain Envelope:, 1 to 6
-gkmonostereo init      1                                    ; mono, 1 to 3
+gkwfn     init      1                                       ; Grain envelope:, 1 to 6
+gkmonostereo init      1                                    ; Mono, 1 to 3
 
 ; SWITCHES                           ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
 gkbalance init      0                                       ; Balance
-gkclip    init      1                                       ; clip
-gkpch2uni init      0                                       ; to unison
-gkfreeze  init      0                                       ; freeze
+gkclip    init      1                                       ; Clip
+gkpch2uni init      0                                       ; To unison
+gkfreeze  init      0                                       ; Freeze
 ; set button 'on' colours to yellow
 
 ; NUMBER DISPLAY BOXES  WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                  MIN |  MAX  | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X   | Y
-gkInGain  init      0.5                                     ; Input Gain, 0 to 1
-gkamp     init      0.7                                     ; Output Gain, 0 to 1
-gkmix     init      1                                       ; Dry/Wet Mix, 0 to 1
+gkInGain  init      0.5                                     ; Input gain, 0 to 1
+gkamp     init      0.7                                     ; Output gain, 0 to 1
+gkmix     init      1                                       ; Dry/wet mix, 0 to 1
 gkwsize   init      7000                                    ; Window (Grain) Size in samples (i-rate), 1 to sr*2
 gkrnd     init      1000                                    ; Window (Grain) Size Randomization Factor (i-rate), 0 to 10000
-gkpch     init      1                                       ; Pitch Ratio, 0.01 to 8
+gkpch     init      1                                       ; Pitch ratio, 0.01 to 8
 gkdly     init      0                                       ; Range (seconds), 0 to 5
 gkbeta    init      1                                       ; Distribution Shape (Uniform - Linear - Exponential), 1 to 16
 gkfback   init      0                                       ; Feedback (caution!), 0 to 1
 gkManPtrPort init      0.5                                  ; Portamento, 0 to 1
-gkManPtr  init      0                                       ; Manual Pointer Offset, -1 to 0
+gkManPtr  init      0                                       ; Manual pointer offset, -1 to 0
 
 ; INITIALISATION OF SLIDERS AND COUNTERS
 

@@ -49,22 +49,22 @@ endop
 instr 1
   a1:a = diskin2:a("drumsMlp.wav", 1, 0, 1)    // the live input
 
-  noiseFloor_dB:k init -40                     // noisefloor, -90 to 0
-  atck:k init 0.01                             // attack, 0.01 to 1
-  dec:k init 0.5                               // decay, 0.01 to 2
-  dec_ice:k init 0.5                           // ice_decay, 0.01 to 2
+  noiseFloor_dB:k init -40                     // Noise floor, -90 to 0
+  atck:k init 0.01                             // Climb, 0.01 to 1
+  dec:k init 0.5                               // Fall, 0.01 to 2
+  dec_ice:k init 0.5                           // Ice decay, 0.01 to 2
 
-  pre:k init 12                                // predelay, 0 to 20
+  pre:k init 12                                // Predelay, 0 to 20
 
   response:i = 10                              // transient detect response time in milliseconds (set and forget)
-  tthresh:k init 2.5                           // trans_thresh, 0 to 30
-  lowThresh:k init -30                         // low_trans, -50 to -5
-  doubleLimit:k init 0.05                      // double_limit, 0.01 to 0.5
-  decThresh:k init 2                           // retrig_thresh, 0 to 30
-  shape:k init 1                               // shape, 0.3 to 3
-  compress_transients:k init 0                 // compress_trans, 0 to 12
-  compress_sustain:k init 0                    // compress_sustain, 0 to 12
-  compress_makeup:k init 0.5                   // compress_makeup, 0 to 1
+  tthresh:k init 2.5                           // T threshold, 0 to 30
+  lowThresh:k init -30                         // T lower limit, -50 to -5
+  doubleLimit:k init 0.05                      // T dbl limit, 0.01 to 0.5
+  decThresh:k init 2                           // T retrigger, 0 to 30
+  shape:k init 1                               // Shape, 0.3 to 3
+  compress_transients:k init 0                 // Level peaks, 0 to 12
+  compress_sustain:k init 0                    // Flatwater, 0 to 12
+  compress_makeup:k init 0.5                   // Makeup, 0 to 1
 
   // empirical/adhoc adjustment
   trans_makeup:k = (compress_makeup * (compress_transients + 2) * 0.5) + (1 - compress_makeup)
@@ -122,7 +122,7 @@ instr 1
   spectrans:a = pvsynth(fspec_trans)           // ice
 
   trans_in:k = (k(flux_env2)^shape)
-  amp_trans:k init 1                           // amp_trans, 0 to 1
+  amp_trans:k init 1                           // Amplitude amount, 0 to 1
   trans_in = trans_in * amp_trans * k(env) + trans_in * (1 - amp_trans) // mix in amp anvelope
   ttrans, tdiff:k TransientDetect dbfsamp(trans_in), response, tthresh, lowThresh, decThresh, doubleLimit
   ttrans *= gate
@@ -145,7 +145,7 @@ instr 1
   // aout = atransients*ktransientlevel+atransients_ice*kspectranslevel+asustain*ksustainlevel
   trans:a = transients * transientlevel + transients_ice * spectranslevel
   sus:a = sustain * sustainlevel
-  width:k init 0.5                             // panwidth, 0 to 1
+  width:k init 0.5                             // Pan width, 0 to 1
   left:a = trans * (0.5 + (width * 0.5)) + sus * (0.5 - (width * 0.5))
   right:a = sus * (0.5 + (width * 0.5)) + trans * (0.5 - (width * 0.5))
   outs left * 2.5, right * 2.5

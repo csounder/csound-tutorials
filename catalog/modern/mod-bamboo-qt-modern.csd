@@ -21,13 +21,13 @@ gOnOff@global:k init -1    // Shake!
 
 // sliders                     min | max    | exp | type |   disp     | width | height | x   | y
 gamp@global:k init 0.6     // Amplitude, 0 to 1
-gdettack@global:k init 0.01 // idettack (i-rate), .001 to 1
-gnum@global:k init 1.25    // Number of Bamboo Beads (i-rate), .0001 to 100
-gdamp@global:k init 0      // Internal Damping (i-rate), -1 to .05
-gmaxshake@global:k init 0  // Energy Feedback (i-rate), 0 to 1
-gfreq@global:k init 2800   // Main Resonant Frequency (i-rate), 200 to 8000
-gfreq1@global:k init 2240  // 1st Resonant Frequency (i-rate), 200 to 8000
-gfreq2@global:k init 3360  // 2nd Resonant Frequency (i-rate), 200 to 8000
+gdettack@global:k init 0.01 // Detected attack, .001 to 1
+gnum@global:k init 1.25    // Number of bamboo beads, .0001 to 100
+gdamp@global:k init 0      // Internal damping, -1 to .05
+gmaxshake@global:k init 0  // Energy feedback, 0 to 1
+gfreq@global:k init 2800   // Main resonant frequency, 200 to 8000
+gfreq1@global:k init 2240  // 1st resonant frequency, 200 to 8000
+gfreq2@global:k init 3360  // 2nd resonant frequency, 200 to 8000
 // set initial values of fltk valuators
 // value | handle
 

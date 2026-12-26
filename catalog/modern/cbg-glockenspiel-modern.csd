@@ -55,13 +55,13 @@ instr 1
   Vel:i = 1 * (p5 / 127)                               // read in MIDI velocity
   Note:i = p4
 
-  BSus:k init 0                                        // BSus, -4 to 4
-  BRel:k init 0                                        // BRel, -8 to 0
-  BLev:k init 1                                        // BLev, 0 to 2
+  BSus:k init 0                                        // Bars: Sustain, -4 to 4
+  BRel:k init 0                                        // Bars: Release, -8 to 0
+  BLev:k init 1                                        // Bars: Level, 0 to 2
 
   // impulse sound
-  MHard:k init 0.75                                    // MHard, 0 to 1
-  MDamp:i = 0                                          // MDamp, 0 to 1
+  MHard:k init 0.75                                    // Mallet: Hardness, 0 to 1
+  MDamp:i = 0                                          // Mallet: Hold damping, 0 to 1
   Env:k = expon:k(1, 0.001, 0.001)                     // a quickly decaying amplitude envelope for the impulse sound
   Imp:a = rand:a(Env)                                  // create some noise
   Imp = buthp(Imp, CPS)                                // remove some low frequencies

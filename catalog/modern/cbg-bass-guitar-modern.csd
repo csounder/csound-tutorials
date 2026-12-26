@@ -35,17 +35,17 @@ opcode PluckedElectricString(iPlk:i, iFund:i, aFund:a, Pickup:a, Refl:k, cutoff:
 endop
 
 instr 1                                  // read in widgets - this instrument runs constantly during performance
-  gfeedback@global:k init 0.999          // feedback, 0.9 to 1
-  gFiltRatio@global:k init 1             // FiltRatio, 0.5 to 32
-  gkbw@global:k init 16                  // bw, 1 to 32
-  gatt@global:k init 0.16                // att, 0 to 3
-  glegato@global:k init 1                // legato
-  gLegSpeed@global:k init 0.05           // LegSpeed, 0.01 to 1
-  gVibDep@global:k init 0.25             // VibDep, 0 to 1
-  gVibRte@global:k init 3                // VibRte, 0.5 to 20
-  glevel@global:k init 0.7               // level, 0 to 1
-  gPickupPos@global:k = 0.1              // PickupPos, 0.01 to 0.99
-  gInharm@global:k init 0                // Inharm
+  gfeedback@global:k init 0.999          // Sustain, 0.9 to 1
+  gFiltRatio@global:k init 1             // Filter ratio, 0.5 to 32
+  gkbw@global:k init 16                  // B width, 1 to 32
+  gatt@global:k init 0.16                // Attack, 0 to 3
+  glegato@global:k init 1                // Legato
+  gLegSpeed@global:k init 0.05           // Legato speed, 0.01 to 1
+  gVibDep@global:k init 0.25             // Vibrato depth, 0 to 1
+  gVibRte@global:k init 3                // Vibrato rate, 0.5 to 20
+  glevel@global:k init 0.7               // Level, 0 to 1
+  gPickupPos@global:k = 0.1              // Pickup position, 0.01 to 0.99
+  gInharm@global:k init 0                // Inharmonicity
 endin
 
 instr 2                                  // triggered via MIDI
@@ -73,7 +73,7 @@ endin
 instr 3
   porttime:k = linseg:k(0, 0.001, 1)     // portamento time function rises quickly from zero to a held value
   porttime = porttime * gLegSpeed        // scale portamento time function with value from GUI knob widget
-  Plk:i = 0.1                            // Plk, 0.01 to 0.99
+  Plk:i = 0.1                            // Pluck position, 0.01 to 0.99
 
   if i(glegato) == 1 then                // if we are in legato mode...
   rel:k = release()                      // sense when note has been released

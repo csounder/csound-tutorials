@@ -27,24 +27,24 @@ gfreq@global:k init 400                                 // Frequency (FLTK mode)
 gShapeAmount@global:k init 0.6                          // Phase Distortion Amount (FLTK mode), -1 to 1
 // knobs       min  | max | exp | type |   disp   | width | x | y
 gstrlevS@global:k init 0                                // Level, -1 to 1
-gatttimS@global:k init 0.005                            // Attack, .001 to 8
-gattlevS@global:k init 1                                // Level, -1 to 1
-gdectimS@global:k init 1                                // Decay, .001 to 8
-gsuslevS@global:k init 0                                // Sustain, -1 to 1
-greltimS@global:k init 0.5                              // Release, 0 to 8
-grellevS@global:k init 0                                // Level, -1 to 1
+gatttimS@global:k init 0.005                            // Envelope: Attack, .001 to 8
+gattlevS@global:k init 1                                // Level 2, -1 to 1
+gdectimS@global:k init 1                                // Envelope: Decay, .001 to 8
+gsuslevS@global:k init 0                                // Envelope: Sustain, -1 to 1
+greltimS@global:k init 0.5                              // Envelope: Release, 0 to 8
+grellevS@global:k init 0                                // Level 3, -1 to 1
 gvel@global:k init 1                                    // Velocity, 0 to 1
-gstrlevA@global:k init 0                                // Level, 0 to 1
-gatttimA@global:k init 0.005                            // Attack, .001 to 8
-gattlevA@global:k init 1                                // Level, 0 to 1
-gdectimA@global:k init 1                                // Decay, .001 to 8
-gsuslevA@global:k init 1                                // Sustain, 0 to 1
-greltimA@global:k init 0.5                              // Release, 0 to 8
-grellevA@global:k init 0                                // Level, 0 to 1
-gLFOdepS@global:k init 0                                // Depth, 0 to 1
-gLFOratS@global:k init 1                                // Rate, 0 to 16
-gLFOdelS@global:k init 0                                // Delay, 0 to 5
-gLFOrisS@global:k init 0                                // Rise, 0 to 5
+gstrlevA@global:k init 0                                // Amplitude envelope: Level, 0 to 1
+gatttimA@global:k init 0.005                            // Amplitude envelope: Attack, .001 to 8
+gattlevA@global:k init 1                                // Amplitude envelope: Level 2, 0 to 1
+gdectimA@global:k init 1                                // Amplitude envelope: Decay, .001 to 8
+gsuslevA@global:k init 1                                // Amplitude envelope: Sustain, 0 to 1
+greltimA@global:k init 0.5                              // Amplitude envelope: Release, 0 to 8
+grellevA@global:k init 0                                // Amplitude envelope: Level 3, 0 to 1
+gLFOdepS@global:k init 0                                // Shape amount LFO: Depth, 0 to 1
+gLFOratS@global:k init 1                                // Shape amount LFO: Rate, 0 to 16
+gLFOdelS@global:k init 0                                // Shape amount LFO: Delay, 0 to 5
+gLFOrisS@global:k init 0                                // Shape amount LFO: Rise, 0 to 5
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks    type | numx | numy | width | height | x |  y | opcode

@@ -20,11 +20,11 @@ instr 1
   freeze:k = lfo:k(1, 0.4, 3)                   // the freeze button goes on and off by itself
 
   offset:k init 0
-  InGain:k init 1                               // InGain, 0 to 8
+  InGain:k init 1                               // Input gain, 0 to 8
   aL *= InGain
   aR *= InGain
-  DryGain:k init 1                              // DryGain, 0 to 8
-  FreezeGain:k init 1                           // FreezeGain, 0 to 8
+  DryGain:k init 1                              // Dry gain, 0 to 8
+  FreezeGain:k init 1                           // Freeze gain, 0 to 8
 
   if freeze == 0 then                           // if writing to table mode...
 
@@ -51,7 +51,7 @@ loop:
 
   else                                          // otherwise freeze/read mode
 
-  kptr:k = 1                                    // ptr, 0 to 1
+  kptr:k = 1                                    // Pointer, 0 to 1
   porttime:k = linseg:k(0, 0.001, 0.01)
   kptr = portk(kptr, porttime)
   kptr = wrap:k(kptr + offset, 0, 1)

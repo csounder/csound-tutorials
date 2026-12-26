@@ -20,11 +20,11 @@ gOnOff@global:k init 1                    // On/Off
 // value display boxes   label  | width | height | x | y
 
 // sliders                   min | max | exp | type |     disp   | width | height | x  | y
-gloopbegin@global:k init 0                // Loop Begin Point, 0 to 1
-gloopend@global:k init 1                  // Loop End Point, 0 to 1
+gloopbegin@global:k init 0                // Loop begin point, 0 to 1
+gloopend@global:k init 1                  // Loop end point, 0 to 1
 gspeed@global:k init 1                    // Speed, -2 to 2
 ggain@global:k init 0.7                   // Gain, 0 to 1
-gporttime@global:k init 0                 // Portamento Time, 0 to 1
+gporttime@global:k init 0                 // Portamento time, 0 to 1
 // counters         min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
 gkfn@global:k init 1                      // Function Table 1=Drums 2=Voice, 1 to 2
 gloopfn@global:k init 1                   // 1=Normal_Looping 2=Fwd_Bwd_Looping, 1 to 2

@@ -29,11 +29,11 @@ gkinput   init      0
 ; VALUE_DISPLAY_BOXES   WIDTH | HEIGHT | X | Y
 
 ; COUNTERS      MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkord     init      50                            ; No. of Ordinates (i-rate), 1 to 4999
+gkord     init      50                            ; No of ordinates, 1 to 4999
 ; SLIDERS       MIN  |  MAX  | EXP | TYPE |   DISP    | WIDTH | HEIGHT | X | Y
 gkfreq    init      550                           ; Frequency, 20 to 20000
 gkfeedback init      .5                           ; Feedback, -0.999 to 0.999
-gkoutgain init      1                             ; Output Gain, 0.01 to 2
+gkoutgain init      1                             ; Output gain, 0.01 to 2
 gkingain  init      0                             ; Live Input Gain, 0 to 1
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 

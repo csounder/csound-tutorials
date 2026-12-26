@@ -15,18 +15,18 @@ nchnls    =         2
 ; LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SWITCHES                          ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR
-gkOnOff   init      1                 ; Play Tone
-gkSclFrq  init      0                 ; Rescale Frq.
+gkOnOff   init      1                 ; Play tone
+gkSclFrq  init      0                 ; Rescale frequency
 
 ; VALUE DISPLAY BOXES  LABEL  | WIDTH | HEIGHT | X | Y
 
 ; SLIDERS      MIN  |  MAX | EXP | TYPE |  DISP  | WIDTH | HEIGHT | X   | Y
 gkfrq     init      440               ; Frequency, 1 to 5000
-gkamp     init      0.3               ; Global Amp., 0 to 1
-gkr       init      1                 ; Amp.Power, 0 to 4
+gkamp     init      0.3               ; Global amplitude, 0 to 1
+gkr       init      1                 ; Amplitude power, 0 to 4
 ; COUNTERS           MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gknh      init      8                 ; Num.Harms., 1 to 500
-gklh      init      1                 ; Lowest Harm., 1 to 500
+gknh      init      8                 ; Number of harmonics, 1 to 500
+gklh      init      1                 ; Lowest harmonic, 1 to 500
 ; SET INITIAL VALUES OF FLTK VALUATORS  VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL

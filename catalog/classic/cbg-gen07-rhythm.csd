@@ -16,16 +16,16 @@ nchnls    =         2
 giTabLen  =         1024
 
           instr     1
-kmode     init      1                                   ; mode, 1 to 2: sliders | drawing
+kmode     init      1                                   ; Edit method, 1 to 2: sliders | drawing
           if kmode==1 then
 
 ; read in widgets
-gkval1    init      0                                   ; val1, 0 to 1
-gkval2    init      1                                   ; val2, 0 to 1
-gkval3    init      0                                   ; val3, 0 to 1
+gkval1    init      0                                   ; Value 1, 0 to 1
+gkval2    init      1                                   ; Value 2, 0 to 1
+gkval3    init      0                                   ; Value 3, 0 to 1
 
-gkdur1    =         0.2                                 ; dur1, 0 to 1
-gkdur2    =         0.8                                 ; dur2, 0 to 1
+gkdur1    =         0.2                                 ; Duration 1, 0 to 1
+gkdur2    =         0.8                                 ; Duration 2, 0 to 1
 
 gkdur1    *=        giTabLen
 gkdur2    *=        giTabLen
@@ -51,10 +51,10 @@ gi1       ftgen     1, 0, giTabLen, -7, i(gkval1), idur1, i(gkval2), idur2, i(gk
           rireturn
           endif
 
-kTestGen  init      1                                   ; TestGen
-kspeed    init      1                                   ; speed, 0.25 to 8
-kamp      init      0.5                                 ; lev, 0 to 1
-kfreq     init      500                                 ; freq, 50 to 5000
+kTestGen  init      1                                   ; Test
+kspeed    init      1                                   ; Speed, 0.25 to 8
+kamp      init      0.5                                 ; Level, 0 to 1
+kfreq     init      500                                 ; Frequency, 50 to 5000
 aphasor   phasor    kspeed
 aenv      tablei    aphasor, gi1, 1
 asig      vco2      0.4*kamp*kTestGen, kfreq, 4, 0.5    ; triangle audio wave

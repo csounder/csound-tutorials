@@ -33,18 +33,18 @@ gtype@global:k init 1
 
 // sliders                    min   | max | exp | type |  disp     | width | height | x   | y
 gfreq@global:k init 150                  // Frequency, 20 to 10000
-gcutoff@global:k init 8000               // LPF Cutoff Frequency, 20 to 20000
+gcutoff@global:k init 8000               // Lowpass cutoff frequency, 20 to 20000
 gfeedback@global:k init 0.99             // Feedback, -0.999 to 0.999
 ginterval@global:k init 0.25             // Interval, -12 to 12
 gHPF@global:k init 20                    // Highpass Filter, 20 to sr/2
 gLPF@global:k init sr / 2                // Lowpass Filter, 20 to sr/2
-gAtt@global:k init 0.05                  // Attack Time, 0.05 to 10
-gRel@global:k init 2                     // Release Time, 0.05 to 10
-gamp@global:k init 0.05                  // Output Amplitude Scaling, 0.0001 to 1
+gAtt@global:k init 0.05                  // Attack time, 0.05 to 10
+gRel@global:k init 2                     // Release time, 0.05 to 10
+gamp@global:k init 0.05                  // Output amplitude scaling, 0.0001 to 1
 gingain@global:k init 0                  // Live Input Gain, 0 to 1
 
 // counters             min | max | STEP1 | STEP2 | type | width | height |  x | y  | opcode
-gmax@global:k init 14                    // Num. wguide1s, 1 to 100
+gmax@global:k init 14                    // Number of wguide 1s, 1 to 100
 gmin@global:k init 1                     // Lowest, 1 to 100
 
 // set initial values of fltk valuators

@@ -29,38 +29,38 @@ gkFiltOnOff init      1                             ; On/Off
 ; VALUATOR OUTPUT DISPLAY BOXES    WIDTH | HEIGHT |  X   | Y
 
 ; SLIDERS                    MIN   |   MAX   |   EXP | TYPE |   DISP     | WIDTH | HEIGHT |  X  | Y
-gkgain    init      0.3                             ; Output Amplitude, 0 to 1
-gkampdepth init      0                              ; Amplitude Random Offset, 0 to 1
-gkwidth   init      .25                             ; Random Panning Amount, 0 to .5
-gkptr     init      .5                              ; Pointer, 0 to 1
-gkptr_OS  init      .00263                          ; Grain Pointer Offset, 0 to .5
-gkLFOamp  init      1                               ; Pointer LFO Amplitude, 0 to 1
-gkLFOfrq  init      .0025                           ; Pointer LFO Frequency, .00001 to 1
-gkGPS     init      100                             ; Grains per Second, 0.5 to 1000
-gkgap_OS  init      0.838                           ; Grain Gap Jitter, 0 to 2
+gkgain    init      0.3                             ; Output amplitude, 0 to 1
+gkampdepth init      0                              ; Amplitude random offset, 0 to 1
+gkwidth   init      .25                             ; Random panning amount, 0 to .5
+gkptr     init      .5                              ; Grain pointer: Pointer, 0 to 1
+gkptr_OS  init      .00263                          ; Grain pointer: Offset, 0 to .5
+gkLFOamp  init      1                               ; Grain pointer: Pointer LFO amplitude, 0 to 1
+gkLFOfrq  init      .0025                           ; Grain pointer: Pointer LFO frequency, .00001 to 1
+gkGPS     init      100                             ; Grain density and grain size: Grains per Second, 0.5 to 1000
+gkgap_OS  init      0.838                           ; Grain density and grain size: Gap jitter, 0 to 2
 gkdurMin  init      .6                              ; , .003 to 1
-gkdurMax  init      .6                              ; Grain Duration, .003 to 1
-gkatt     init      .4                              ; Attack, .0001 to 0.999
-gkdec     init      .5                              ; Decay, .0001 to 0.999
-gkEnvType init      0                               ; Envelope Lin:Exp, 0 to 1
-gkoct     init      0                               ; Pitch (oct), -3 to 3
+gkdurMax  init      .6                              ; Grain density and grain size: Duration, .003 to 1
+gkatt     init      .4                              ; Grain envelope: Attack, .0001 to 0.999
+gkdec     init      .5                              ; Grain envelope: Decay, .0001 to 0.999
+gkEnvType init      0                               ; Grain envelope: Envelope lin:exp, 0 to 1
+gkoct     init      0                               ; Grain pitch: Pitch (oct), -3 to 3
 gkrndoctavemin init      -2                         ; , -3 to 3
-gkrndoctavemax init      0                          ; Random Octave, -3 to 3
-gkpchosrange init      0                            ; Pitch Offset Range (Octaves), 0 to 3
-gkRMmix   init      0                               ; Mix, 0 to 1
+gkrndoctavemax init      0                          ; Grain pitch: Random octave, -3 to 3
+gkpchosrange init      0                            ; Grain pitch: Pitch Offset Range (Octaves), 0 to 3
+gkRMmix   init      0                               ; Grain-by-grain ring modulation: Mix, 0 to 1
 gkRMfreqmin init      500                           ; , 1 to 10000
-gkRMfreqmax init      8000                          ; Random RM Frequency, 1 to 10000
-gkBPFmix  init      0                               ; Mix, 0 to 1
+gkRMfreqmax init      8000                          ; Grain-by-grain ring modulation: Random ring modulation frequency, 1 to 10000
+gkBPFmix  init      0                               ; Grain-by-grain band-pass filtering: Mix, 0 to 1
 gkBPFcutmin init      6                             ; , 4 to 14
-gkBPFcutmax init      14                            ; Cutoff, 4 to 14
+gkBPFcutmax init      14                            ; Grain-by-grain band-pass filtering: Cutoff, 4 to 14
 gkBPFbwmin init      0.005                          ; , 0.001 to 10
-gkBPFbwmax init      0.01                           ; Bandwidth, 0.001 to 30
-gkBPFgain init      19                              ; Gain, 0 to 30
-gkHPFcf   init      20                              ; HPF Cutoff, 20 to 20000
-gkLPFcf   init      20000                           ; LPF Cutoff, 20 to 20000
-gkRvbDryWet init      .4                            ; Mix, 0 to 1
-gkfblvl   init      .9                              ; Size, 0 to 1
-gkfco     init      10000                           ; Cutoff, 20 to 20000
+gkBPFbwmax init      0.01                           ; Grain-by-grain band-pass filtering: Bandwidth, 0.001 to 30
+gkBPFgain init      19                              ; Grain-by-grain band-pass filtering: Gain, 0 to 30
+gkHPFcf   init      20                              ; Global filtering: Highpass cutoff, 20 to 20000
+gkLPFcf   init      20000                           ; Global filtering: Lowpass cutoff, 20 to 20000
+gkRvbDryWet init      .4                            ; Reverb: Mix, 0 to 1
+gkfblvl   init      .9                              ; Reverb: Size, 0 to 1
+gkfco     init      10000                           ; Reverb: Cutoff, 20 to 20000
 ; SET INITIAL VALUES FOR VALUATORS
 
 ; INSTRUCTIONS AND INFO PANEL
@@ -69,7 +69,7 @@ gkfco     init      10000                           ; Cutoff, 20 to 20000
 
 ; RECORD OUTPUT PANEL
 ; BUTTONS                         LABEL       | ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | DUR
-gkfileopen init      0                              ; File Open
+gkfileopen init      0                              ; File open
 gkrecord  init      0                               ; Record
 
 gasendL   init      0                               ; INITIALIZE GLOBAL AUDIO VARIABLES USED TO SEND AUDIO FROM GRAIN RENDERING INSTRUMENT

@@ -14,7 +14,7 @@ nchnls    =         2
 ; example written by Iain McCurdy
 
           instr     1       ; play audio from disk using diskin2 opcode
-kSpeed    init      1       ; playback speed
+kSpeed    init      1       ; Playback speed
 iSkip     init      0       ; inskip into file (in seconds)
 iLoop     init      0       ; looping switch (0=off 1=on)
 ; READ AUDIO FROM DISK

@@ -25,11 +25,11 @@ gInput@global:k init 0
 // value_display_boxes     width | height | x | y
 
 // sliders                    min | max  | exp | type | disp     | width | height | x | y
-gFreq@global:k init 3000                     // Frequency Minimum, 20 to 20000
-gCeil@global:k init 20000                    // Frequency Maximum, 20 to 20000
-gHarmonics@global:k init 10                  // Harmonics Amount, 0.1 to 10
-gBlend@global:k init 10                      // 2nd/3rd Order Harm. Blend, -10 to 10
-gMix@global:k init 0.5                       // Dry/Wet Mix, 0 to 1
+gFreq@global:k init 3000                     // Frequency minimum, 20 to 20000
+gCeil@global:k init 20000                    // Frequency maximum, 20 to 20000
+gHarmonics@global:k init 10                  // Harmonics amount, 0.1 to 10
+gBlend@global:k init 10                      // 2nd/3rd order harmonic blend, -10 to 10
+gMix@global:k init 0.5                       // Dry/wet mix, 0 to 1
 gGain@global:k init 1                        // Gain, 0 to 5
 // set_initial_values  value | handle
 

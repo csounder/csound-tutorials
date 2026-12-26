@@ -29,9 +29,9 @@ gkinput   init      0
 
 ; SLIDERS                    MIN     | MAX | EXP | TYPE |  DISP   | WIDTH | HEIGHT | X   | Y
 gklpt     init      .0096               ; Loop Time (i-rate), 1/sr to 0.1
-gkrvt     init      .06                 ; Reverb Time, 0.000001 to 10
+gkrvt     init      .06                 ; Reverb time, 0.000001 to 10
 gkmix     init      0.5                 ; Dry / Wet Mix, 0 to 1
-gkamp     init      5                   ; Output Amplitude Scaling, 0 to 10
+gkamp     init      5                   ; Output amplitude scaling, 0 to 10
 gkingain  init      0                   ; Live Input Gain, 0 to 1
 ; SET INITIAL VALUES OF FLTK VALUATORS
 ; VALUE | HANDLE

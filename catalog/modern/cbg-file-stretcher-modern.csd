@@ -51,8 +51,8 @@ ESCAPE:                                                   // Escape point once t
 endop
 
 instr 1
-  gPlayStr@global:k init 0                                // PlayStr
-  gPlayNorm@global:k init 0                               // PlayNorm
+  gPlayStr@global:k init 0                                // Play str
+  gPlayNorm@global:k init 0                               // Play norm
   gRecord@global:k init 0                                 // Record
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath)                      // if a new file is loaded generate a trigger
@@ -62,10 +62,10 @@ instr 1
   gTranspose@global:k = gSemitones + gCents * 0.01
   porttime:k = linseg:k(0, 0.01, 0.05)
   gTranspose = portk(semitone(gTranspose), porttime)
-  glock@global:k init 0                                   // lock
-  gStrFr@global:k init 1                                  // StrFr, 1 to 2: Stretch | Freeze
-  gAttack@global:k init 0                                 // beg
-  gLen@global:k init 0                                    // len
+  glock@global:k init 0                                   // Phase lock
+  gStrFr@global:k init 1                                  // Stretch/freeze, 1 to 2: Stretch | Freeze
+  gAttack@global:k init 0                                 // Beginning
+  gLen@global:k init 0                                    // Length
   gRise@global:k init 0.02                                // Rise, 0 to 8
   gHarmony@global:k init 0                                // Harmony
 
@@ -134,7 +134,7 @@ instr 2                                                   // play stretched
 
   Duration:i = 3                                          // Duration, 0.1 to 3600
 
-  FFTSize:i = 5                                           // FFTSize, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
+  FFTSize:i = 5                                           // FFT size, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
   FFTSize = giFFTSizes[FFTSize - 1]
 
   // File reading pointer main shape
@@ -147,8 +147,8 @@ instr 2                                                   // play stretched
   // print scrubber
 
   // File reading pointer jitter
-  JitDep:k init 0.2                                       // JitDep, 0 to 1
-  JitRte:k init 2                                         // JitRte, 0.5 to 100
+  JitDep:k init 0.2                                       // Jit depth, 0 to 1
+  JitRte:k init 2                                         // Jit rate, 0.5 to 100
   rise:i = 0.01
   JitEnv:k = linseg:k(0, AttPnt, 0, rise, 0.1, p3 - AttPnt - (iFileLen - RelPnt) - (2 * rise), 0.1, rise, 0)
   jit:a = jspline:a(JitDep * JitEnv, JitRte * 0.5, JitRte * 2)
@@ -250,7 +250,7 @@ instr 4                                                   // record/render
   SOutputName = strcat(SOutputName, SDate)                // Add date
   SOutputName = strcat(SOutputName, ".wav")               // Add extension
 
-  FFTSize:i = 5                                           // FFTSize, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
+  FFTSize:i = 5                                           // FFT size, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
   FFTSize = giFFTSizes[FFTSize - 1]
 
   NKCycles:i = (Duration * sr) / ksmps
@@ -262,8 +262,8 @@ loop:
   ptr:a = linseg:a(0, AttPnt, AttPnt, p3 - AttPnt - (iFileLen - RelPnt), RelPnt, iFileLen - RelPnt, iFileLen)
 
   // File reading pointer jitter
-  JitDep:k init 0.2                                       // JitDep, 0 to 1
-  JitRte:k init 2                                         // JitRte, 0.5 to 100
+  JitDep:k init 0.2                                       // Jit depth, 0 to 1
+  JitRte:k init 2                                         // Jit rate, 0.5 to 100
   rise:i = 0.01
   JitEnv:k = linseg:k(0, AttPnt, 0, rise, 0.1, p3 - AttPnt - (iFileLen - RelPnt) - (2 * rise), 0.1, rise, 0)
   jit:a = jspline:a(JitDep * JitEnv, JitRte * 0.5, JitRte * 2)

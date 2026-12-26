@@ -21,14 +21,14 @@ gOnOff@global:k init 1                         // On/Off
 
 // sliders       min | max | exp | type | disp    |  width | height | x |  y
 gptr@global:k init 0.5                         // Pointer, 0 to 1
-gfmod@global:k init 0.5                        // Pitch Modulation, 0.25 to 4
+gfmod@global:k init 0.5                        // Pitch modulation, 0.25 to 4
 gspeed@global:k init 0.1                       // Speed, -2 to 2
-gporttime@global:k init 0.01                   // Portamento Time, 0 to 1
-gRvbAmt@global:k init 0                        // Reverb Amount, 0 to 1
+gporttime@global:k init 0.01                   // Portamento time, 0 to 1
+gRvbAmt@global:k init 0                        // Reverb amount, 0 to 1
 // counters       min | max | STEP1 | STEP2 | type | width | height | pos_x | pos_y | opcode
 gpartials@global:k init 30                     // Partials, 1 to 317
-gpartialoffset@global:k init 8                 // P. Offset, 0 to 200
-gpartialincr@global:k init 7                   // P. Incr., 1 to 200
+gpartialoffset@global:k init 8                 // P offset, 0 to 200
+gpartialincr@global:k init 7                   // P increment, 1 to 200
 // general_text_settings   size | font |  align | red | green | blue
 
 // button banks     type | numx | numy | width | height | x | y | opcode | ins | starttim | dur

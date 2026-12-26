@@ -23,7 +23,7 @@ kcps      =         p5                  ; grain freq
 kfmd      =         p6                  ; variazione random in Hz.
 kgdur     =         p7                  ; durata dei grani in secondi
 iovrlp    =         1                   ; numero di grani sovrapposti
-kfn       =         1                   ; grain waveform
+kfn       =         1                   ; Grain waveform
 iwfn      =         1                   ; inviluppo a1
 
 a1        grain2    kcps, kfmd, kgdur, iovrlp, kfn, iwfn

@@ -98,21 +98,21 @@ endop
 
 instr 1
 
-  test:k init 0      // test
+  test:k init 0      // In/out: Test
 
-  mono:k init 0      // mono
-  kbypass:k init 0   // bypass
+  mono:k init 0      // In/out: On
+  kbypass:k init 0   // In/out: OL
   postgain:k = ampdb(0)
-  drywet:k init 1    // drywet, -1 to 1
-  kbalance:k init 0  // balance, -1 to 1
+  drywet:k init 1    // In/out: Dry/wet, -1 to 1
+  kbalance:k init 0  // In/out: Balance, -1 to 1
 
-  fscale:k init 1    // fscale, 0.01 to 20000
-  ascale:k init 1    // ascale, 0.01 to 100
-  split:k init 0     // split
-  freq1:k init 0.5   // freq1, 0.01 to 1
-  freq2:k init 0.75  // freq2, 0.01 to 1
-  amp1:k init 0.5    // amp1, 0 to 1
-  amp2:k init 0.25   // amp2, 0 to 1
+  fscale:k init 1    // Controls: Frequency scale, 0.01 to 20000
+  ascale:k init 1    // Controls: Amplitude scale, 0.01 to 100
+  split:k init 0     // Controls: On
+  freq1:k init 0.5   // Lfo 1: Frequency, 0.01 to 1
+  freq2:k init 0.75  // Lfo 2: Frequency, 0.01 to 1
+  amp1:k init 0.5    // Lfo 1: Amplitude, 0 to 1
+  amp2:k init 0.25   // Lfo 2: Amplitude, 0 to 1
 
   // change bypass text
   if changed(kbypass) == 1 then

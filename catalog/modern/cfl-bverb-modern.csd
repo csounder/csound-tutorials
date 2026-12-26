@@ -22,9 +22,9 @@ Tab1@global:i = ftgen(1, 0, 16384, 10, 1)
 // ; www.csoundforlive.com
 
 gpan@global:k init 5                     // Wet L, 0 to 20
-grvt@global:k init 0.9                   // Reverb Time, 0.001 to 1
-gmix@global:k init 0.5                   // Incoming Mix, 0 to 1
-gfco@global:k init 12000                 // HFdamp, 1000 to 18000
+grvt@global:k init 0.9                   // Reverb time, 0.001 to 1
+gmix@global:k init 0.5                   // Incoming mix, 0 to 1
+gfco@global:k init 12000                 // H fdamp, 1000 to 18000
 seed 0
 
 turnon 10

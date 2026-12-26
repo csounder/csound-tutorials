@@ -56,13 +56,13 @@ iCPS      =         cpsmidinn(p4)                          ; read in MIDI note p
 iVel      =         1*(p5/127)                             ; read in MIDI velocity
 iNote     =         p4
 
-kBSus     init      0                                      ; BSus, -4 to 4
-kBRel     init      0                                      ; BRel, -8 to 0
-kBLev     init      1                                      ; BLev, 0 to 2
+kBSus     init      0                                      ; Bars: Sustain, -4 to 4
+kBRel     init      0                                      ; Bars: Release, -8 to 0
+kBLev     init      1                                      ; Bars: Level, 0 to 2
 
 ; IMPULSE SOUND
-kMHard    init      0.75                                   ; MHard, 0 to 1
-iMDamp    =         0                                      ; MDamp, 0 to 1
+kMHard    init      0.75                                   ; Mallet: Hardness, 0 to 1
+iMDamp    =         0                                      ; Mallet: Hold damping, 0 to 1
 kEnv      expon     1, 0.001, 0.001                        ; a quickly decaying amplitude envelope for the impulse sound
 aImp      rand      kEnv                                   ; create some noise
 aImp      buthp     aImp, iCPS                             ; remove some low frequencies

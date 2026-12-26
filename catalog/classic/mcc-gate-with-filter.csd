@@ -24,20 +24,20 @@ kold      =         kout
 
           instr     1
 ; READ IN WIDGETS
-kOnThresh init      0.01                        ; OnThresh, 0 to 0.1
-kOffThresh init      0.007                      ; OffThresh, 0 to 0.1
-kAttTime  init      0.04                        ; AttTime, 0 to 0.3
-kRelTime  init      0.03                        ; RelTime, 0 to 0.3
-kAtten    init      90                          ; Atten, 0 to 90
-kGain     =         1                           ; Gain, 0 to 2
-kFilterGate init      1                         ; FilterGate, 1 to 3: Bypass | 12 dB/Oct | 24 dB/Oct
-kFiltGateMin init      2                        ; FiltGateMin, 2 to 14
-kFiltGateMax init      14                       ; FiltGateMax, 2 to 14
-kInputMode init      1                          ; InputMode, 1 to 3: Stereo Mixed | Stereo Separate | Right Channel Side Chain
-kHPF      init      0                           ; HPF, 20 to 20000
-kLPF      init      0                           ; LPF, 20 to 20000
+kOnThresh init      0.01                        ; On threshold: Level, 0 to 0.1
+kOffThresh init      0.007                      ; Off threshold: Level, 0 to 0.1
+kAttTime  init      0.04                        ; On threshold: Time, 0 to 0.3
+kRelTime  init      0.03                        ; Off threshold: Time, 0 to 0.3
+kAtten    init      90                          ; Master: Attenuation, 0 to 90
+kGain     =         1                           ; Master: Gain, 0 to 2
+kFilterGate init      1                         ; Filter gate: Gate, 1 to 3: Bypass | 12 dB/Oct | 24 dB/Oct
+kFiltGateMin init      2                        ; Filter gate: Minimum, 2 to 14
+kFiltGateMax init      14                       ; Filter gate: Maximum, 2 to 14
+kInputMode init      1                          ; Processing configuration mode, 1 to 3: Stereo Mixed | Stereo Separate | Right Channel Side Chain
+kHPF      init      0                           ; Highpass, 20 to 20000
+kLPF      init      0                           ; Lowpass, 20 to 20000
 kPreFiltOnOff init      0                       ; PreFiltOnOff
-kDelTim   init      0                           ; DelTim, 0 to 0.1
+kDelTim   init      0                           ; Master: Delay, 0 to 0.1
 
 kporttime linseg    0, 0.001, 0.05              ;
 kGain     portk     kGain, kporttime

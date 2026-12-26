@@ -36,44 +36,44 @@ endop
 instr 2
   note:i = p4
 
-  KybdNote:i = 64                                         // KybdNote, 0 to 127
-  KybdAmt:i = 3.5                                         // KybdScal, 0 to 5
+  KybdNote:i = 64                                         // Scale: Note, 0 to 127
+  KybdAmt:i = 3.5                                         // Scale: Amount, 0 to 5
   KybdScal:i = limit:i(1 + (((KybdNote - note) / 127) * KybdAmt), 0, 5) // scaling value
 
   DurScal:i = limit:i(1 + (((64 - note) / 127) * 3), 0.01, 5) // duration scaling (higher notes shorter, lower notes longer). No user control.
 
   NoteOS:i = table:i(note, grnd)                          // random fundemental offset value from table
-  RndTune:i = 0.1                                         // RndTune, 0 to 10
+  RndTune:i = 0.1                                         // Random: Fundamental, 0 to 10
   note += NoteOS * RndTune                                // add random offset
 
   SpecOS:i = table:i(note + 128, grnd)                    // spectral offset value from table
-  RndSpec:i = 0.1                                         // RndSpec, 0 to 10
+  RndSpec:i = 0.1                                         // Random: Spectrum, 0 to 10
   Spec:i = SpecOS * RndSpec                               // scale random value from table by GUI control
 
-  VelAmt:i = 0.4                                          // VelAmt, 0 to 1
-  VelOS:i = 0                                             // VelOS, 0 to 1
+  VelAmt:i = 0.4                                          // Velocity: Amount, 0 to 1
+  VelOS:i = 0                                             // Velocity: Offset, 0 to 1
 
   vel:i = (p5 / 127)^4                                    // velocity response shaped by being raised to the power of 4
-  Dec:i = 2                                               // Dec, 0.01 to 12
-  PDec:i = 0.2                                            // PDec, 0.001 to 1
-  RDec:i = 0.1                                            // MDec, 0.001 to 1
-  Rel:i = 0.2                                             // Rel, 0.01 to 12
+  Dec:i = 2                                               // Osc 1: Decay, 0.01 to 12
+  PDec:i = 0.2                                            // Osc 2: Decay, 0.001 to 1
+  RDec:i = 0.1                                            // Modulation: Decay, 0.001 to 1
+  Rel:i = 0.2                                             // Osc 1: Release, 0.01 to 12
 
   // frequency ratios
   if0:i = 1                                               // 1st partial (fundemental)
-  if1:i = 3.37                                            // PRat, 0.1 to 30
-  imod:i = 2.77                                           // MRat, 0.1 to 30
+  if1:i = 3.37                                            // Osc 2: Ratio, 0.1 to 30
+  imod:i = 2.77                                           // Modulation: Ratio, 0.1 to 30
 
   // amplitude envelopes
-  SusLev:i = 0                                            // SusLev, 0 to 1
+  SusLev:i = 0                                            // Global: Sustain level, 0 to 1
   SusLev += 0.0001
   env1:a = expsegr:a(1, Dec * DurScal, SusLev, Rel, 0.0001) // f0
   env2:a = expsegr:a(1, PDec * Dec * DurScal, SusLev, Rel, 0.0001) // f1
   env3:a = expsegr:a(1, RDec * Dec * DurScal, SusLev, Rel, 0.0001) // mod
 
   // envelope smoothing (specifically attack)
-  AttTim:i = 0                                            // AttTim, 0 to 0.5
-  AttSmooth:i = 0.5                                       // AttSmooth, 0 to 1
+  AttTim:i = 0                                            // Attack: Time, 0 to 0.5
+  AttSmooth:i = 0.5                                       // Attack: Smoothing, 0 to 1
   if AttTim > 0 then
   env1 = delay(env1, rnd(AttTim * 0.5) + (AttTim * 0.5))
   env2 = delay(env2, rnd(AttTim * 0.5) + (AttTim * 0.5))
@@ -94,13 +94,13 @@ instr 2
 
   // ring modulation
   amod:a = poscil:a(env3, cpsmidinn(note + Spec) * imod, gsine) // ring modulation oscillators
-  Level:i = 0.7                                           // Level, 0 to 1
+  Level:i = 0.7                                           // Global: Level, 0 to 1
   mix = mix * Level * (1 - (amod * ((vel * VelAmt) + VelOS) * KybdScal)) // amount of ring modulation dependent upon velocity
 
   // detuning
-  DtnRnd:i = 0                                            // DtnRnd, 0 to 100
-  DtnMan:i = 0                                            // DtnMan, -50 to 50
-  DtnVel:i = 0                                            // DtnVel, 0 to 1
+  DtnRnd:i = 0                                            // Detune: Random, 0 to 100
+  DtnMan:i = 0                                            // Detune: Manual, -50 to 50
+  DtnVel:i = 0                                            // Detune: Velocity, 0 to 1
   if (DtnRnd > 0) || (DtnMan != 0) then
   FSfrq:i = table:i(note + 256, grnd)
   FSfrq = ntrpol:i(DtnMan + (FSfrq * DtnRnd), (DtnMan + (FSfrq * DtnRnd)) * vel, DtnVel)
@@ -108,8 +108,8 @@ instr 2
   mix = (mix + aFS) * 0.8
   endif
 
-  SpatMix:i = 1                                           // SpatMix, 0 to 1
-  SpatWidth:i = 0.03                                      // SpatWidth, 0.001 to 0.05
+  SpatMix:i = 1                                           // Space: Mix, 0 to 1
+  SpatWidth:i = 0.03                                      // Space: Width, 0.001 to 0.05
   DelL:i = 0.0001 + ((1 - (note / 127)) * SpatWidth)      // derive delay times according to note played
   DelR:i = 0.0001 + ((note / 127) * SpatWidth)
   aCL:a = comb(mix, 0.01, DelL)
@@ -123,7 +123,7 @@ endin
 instr 3                                                   // output instrument (always on)
   aL:a = zar(1)
   aR:a = zar(2)
-  LPF:k init 12000                                        // LPF, 100 to 12000
+  LPF:k init 12000                                        // Global: High cut, 100 to 12000
   if LPF < 12000 then                                     // low pass filter if control is below maximum
   aL = butlp(aL, LPF)
   aR = butlp(aR, LPF)
@@ -134,7 +134,7 @@ endin
 
 instr 99
 
-  preset:k init 1                                         // preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+  preset:k init 1                                         // Global: Preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
   if changed(preset) == 1 then
   reinit UPDATE
   endif

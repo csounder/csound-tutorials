@@ -15,36 +15,36 @@ nchnls    =         2
 
 ; LFO
 
-gk1       init      50                   ; Amp, 0.001 to 100
+gk1       init      50                   ; Amplitude, 0.001 to 100
 ired1     =         128
 igreen1   =         255
 iblue1    =         255
 
-gk2       init      3                    ; Freq, 0.001 to 50
+gk2       init      3                    ; Frequency, 0.001 to 50
 ired1     =         255
 igreen1   =         0
 iblue1    =         0
 
 ; VCO
 
-gk3       init      1000                 ; Amp, 0.001 to 32767
+gk3       init      1000                 ; Amplitude 2, 0.001 to 32767
 ired1     =         128
 igreen1   =         255
 iblue1    =         255
 
-gk4       init      200                  ; Freq, 20 to 10000
+gk4       init      200                  ; Frequency 2, 20 to 10000
 ired1     =         255
 igreen1   =         0
 iblue1    =         0
 
-gk5       init      0.5                  ; PulseWidth, 0.0001 to 1
+gk5       init      0.5                  ; Pulse width, 0.0001 to 1
 ired1     =         0
 igreen1   =         255
 iblue1    =         0
 
 ; NOISE
 
-gk6       init      200                  ; Amp, 0.001 to 10000
+gk6       init      200                  ; Amplitude 3, 0.001 to 10000
 ired1     =         128
 igreen1   =         255
 iblue1    =         255
@@ -58,7 +58,7 @@ iblue1    =         0
 
 ; VCA w/envelope
 
-gk10      init      10                   ; Amp, 0.001 to 10000
+gk10      init      10                   ; Amplitude 4, 0.001 to 10000
 ired1     =         128
 igreen1   =         255
 iblue1    =         255

@@ -16,7 +16,7 @@ nchnls    =         2
 ; VALUE DISPLAY BOXES  LABEL | WIDTH | HEIGHT | X  | Y
 
 ; SLIDERS                  MIN   |  MAX | EXP | TYPE |   DISP   | WIDTH | HEIGHT | X  | Y
-gkBWMlt   init      1                                          ; Bandwidths Multiply, 0.01 to 4
+gkBWMlt   init      1                                          ; Bandwidths multiply, 0.01 to 4
 
 ; XY PANELS     MINX | MAXX | MINY | MAXY | EXPX | EXPY | DISPX | DISPY | WIDTH | HEIGHT | X | Y
 gkx       init      0

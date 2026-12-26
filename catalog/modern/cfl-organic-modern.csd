@@ -22,27 +22,27 @@ Tab3@global:i = ftgen(3, 0, 16384, 9, 1, 3, 0, 3, 1, 0, 9, 0.3333, 180)  // squa
 // ; www.matthewhines.com
 // ; www.csoundforlive.com
 
-gos1@global:k init 0      // Oscillator1, 0 to 1
-gos2@global:k init 0.75   // Oscillator2, 0 to 1
-gos3@global:k init 0      // Oscillator3 Fundamental, 0 to 1
-gos4@global:k init 0.25   // Oscillator4, 0 to 1
-gos5@global:k init 0.48   // Oscillator5, 0 to 1
-gos6@global:k init 0.13   // Oscillator6, 0 to 1
-gos7@global:k init 0.54   // Oscillator7, 0 to 1
-gos8@global:k init 0.02   // Oscillator8, 0 to 1
-gos9@global:k init 0      // Oscillator9, 0 to 1
+gos1@global:k init 0      // Oscillators: 1, 0 to 1
+gos2@global:k init 0.75   // Oscillators: 2, 0 to 1
+gos3@global:k init 0      // Oscillator 3 fundamental, 0 to 1
+gos4@global:k init 0.25   // Oscillators: 4, 0 to 1
+gos5@global:k init 0.48   // Oscillators: 5, 0 to 1
+gos6@global:k init 0.13   // Oscillators: 6, 0 to 1
+gos7@global:k init 0.54   // Oscillators: 7, 0 to 1
+gos8@global:k init 0.02   // Oscillators: 8, 0 to 1
+gos9@global:k init 0      // Oscillators: 9, 0 to 1
 gwave@global:k init 1     // Waveshape, 1 to 3
-gfco@global:k init 18000  // Filter Cut Off, 20 to 18000
-gkQ@global:k init 0       // Resonance, 0 to 0.1
-glforate@global:k init 0.06 // Phaser Rate, 0 to 1
-gfeed@global:k init 0.16  // Phaser Amount, 0 to 0.95
-gatt@global:k init 0.005  // Attack, 0.001 to 6
-gdec@global:k init 1      // Decay, 0.001 to 6
-gsus@global:k init 1      // Sustain, 0.001 to 6
-grel@global:k init 0.28   // Release, 0.031 to 6.03
+gfco@global:k init 18000  // Filter: Cut off, 20 to 18000
+gkQ@global:k init 0       // Filter: Resonance, 0 to 0.1
+glforate@global:k init 0.06 // Phaser: Rate, 0 to 1
+gfeed@global:k init 0.16  // Phaser: Amount, 0 to 0.95
+gatt@global:k init 0.005  // Envelope: Attack, 0.001 to 6
+gdec@global:k init 1      // Envelope: Decay, 0.001 to 6
+gsus@global:k init 1      // Envelope: Sustain, 0.001 to 6
+grel@global:k init 0.28   // Envelope: Release, 0.031 to 6.03
 gspread@global:k init 0.53 // Spread, 0 to 1
 gdetune@global:k init 0.02 // Detune, -0.5 to 0.5
-gvoices@global:k init 12  // Num Of Voices, 1 to 16
+gvoices@global:k init 12  // Number of voices, 1 to 16
 gcenttmp@global:k init 0  // Cents, -100 to 100
 gsemi@global:k init 0     // Semitones, -12 to 12
 seed 0

@@ -27,9 +27,9 @@ instr PLAYsOUND
 
   RotorOut:a, StatorOut:a, BrushOut:a init 0
 
-  BrushAmp:k init 0.46               // brushAmp, 0 to 1
-  RotorAmp:k init 0.64               // rotorAmp, 0 to 1
-  TopRPM:k = 820                     // topRPM, 0 to 5000
+  BrushAmp:k init 0.46               // Brush, 0 to 1
+  RotorAmp:k init 0.64               // Rotor, 0 to 1
+  TopRPM:k = 820                     // Top RPM, 0 to 5000
   TopRPM = portk(TopRPM, 0.1)        // smoothes RPM slider movement
 
   // creates a logarithmic curve for the attack

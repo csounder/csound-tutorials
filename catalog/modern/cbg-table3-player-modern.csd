@@ -37,11 +37,11 @@ instr 1                                      // Read in widgets
 
   gloop@global:k = chnget:k("loop")
 
-  gLoopStart@global:k init 0                 // beg
-  gLoopLen@global:k init 0                   // len
+  gLoopStart@global:k init 0                 // Beginning
+  gLoopLen@global:k init 0                   // Length
 
-  gLoopStart2@global:k init 0                // LoopStart, 0 to 1
-  gLoopEnd2@global:k init 1                  // LoopEnd, 0 to 1
+  gLoopStart2@global:k init 0                // Start, 0 to 1
+  gLoopEnd2@global:k init 1                  // End, 0 to 1
   gPortamento@global:k init 0.01             // Portamento, 0 to 0.1
 
   gMOUSE_DOWN_LEFT@global:k = chnget:k("MOUSE_DOWN_LEFT")
@@ -53,12 +53,12 @@ instr 1                                      // Read in widgets
   gEditMode = 2                              // sliders
   endif
 
-  gPlayStop@global:k init 0                  // PlayStop
-  gtranspose@global:k = 0                    // transpose, -24 to 24
-  gspeed@global:k init 1                     // speed, 0 to 4
-  gPchBndRng@global:k init 2                 // PchBnd, 0 to 24
-  glevel@global:k init 1                     // level, 0 to 3
-  gmode@global:k init 1                      // mode, 1 to 3: Forward | Backward | Fwd./Bwd.
+  gPlayStop@global:k init 0                  // Play/stop
+  gtranspose@global:k = 0                    // Transpose, -24 to 24
+  gspeed@global:k init 1                     // Speed, 0 to 4
+  gPchBndRng@global:k init 2                 // Pitch bend, 0 to 24
+  glevel@global:k init 1                     // Level, 0 to 3
+  gmode@global:k init 1                      // Mode, 1 to 3: Forward | Backward | Fwd./Bwd.
 
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath)         // if a new file is loaded generate a trigger
@@ -125,8 +125,8 @@ instr 2                                      // Sample triggered by 'play/stop' 
 
   if gReady=1 then                           // i.e. if a file has been loaded
 
-  AttTim:i = 0.01                            // AttTim, 0 to 5
-  RelTim:i = 0.05                            // RelTim, 0.01 to 5
+  AttTim:i = 0.01                            // Attack time, 0 to 5
+  RelTim:i = 0.05                            // Release time, 0.01 to 5
   if AttTim > 0 then                         // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else
@@ -211,13 +211,13 @@ instr 3                                      // sample triggered by midi note
   cps:i = cpsmidinn(p4)                      // read in midi note data as cycles per second
   amp:i = 1 * p5 / 127                       // read in midi velocity (as a value within the range 0 - 1)
   MidiRef:i = 60                             // MidiRef, 0 to 127
-  PchBnd:k = 0                               // read in pitch bend
+  PchBnd:k = 0                               // Read in pitch bend
   PchBnd *= gPchBndRng
   PchBnd = portk(PchBnd, porttime)
 
   if gReady=1 then                           // i.e. if a file has been loaded
-  AttTim:i = 0.01                            // AttTim, 0 to 5
-  RelTim:i = 0.05                            // RelTim, 0.01 to 5
+  AttTim:i = 0.01                            // Attack time, 0 to 5
+  RelTim:i = 0.05                            // Release time, 0.01 to 5
   if AttTim > 0 then                         // is amplitude envelope attack time is greater than zero...
   kenv:k = linsegr:k(0, AttTim, 1, RelTim, 0) // create an amplitude envelope with an attack, a sustain and a release segment (senses realtime release)
   else

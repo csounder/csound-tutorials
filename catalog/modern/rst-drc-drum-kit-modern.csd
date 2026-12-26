@@ -14,16 +14,16 @@ nchnls = 2
 seed 0
 
 // kit controls (a live version drives these)
-gTune@global:k init 1     // kit tune
-gDecay@global:k init 1    // overall decay multiplier
+gTune@global:k init 1     // Kit tune
+gDecay@global:k init 1    // Overall decay multiplier
 gHard@global:k init 0.5   // stick/mallet hardness
 gWires@global:k init 0.6  // snare wire rattle
 gKickTune@global:k init 1
 gKickDec@global:k init 1
 gSnareTune@global:k init 1
 gTomTune@global:k init 1
-gHatDec@global:k init 1   // open hat length
-gCymDec@global:k init 1   // crash/ride length
+gHatDec@global:k init 1   // Open hat length
+gCymDec@global:k init 1   // Crash/ride length
 gRoom@global:k init 0.45
 gRoomDec@global:k init 0.82
 gDrive@global:k init 0.25

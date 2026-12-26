@@ -14,17 +14,17 @@ nchnls    =         2
 ; Author: Iain McCurdy (2012)
 
           instr     1
-ktime     =         0.4                      ; time, 0.001 to 10
-kcutoff   init      20000                    ; cutoff, 20 to 20000
-kfeedback init      0.5                      ; feedback, 0 to 1
-kmix      init      0.5                      ; mix, 0 to 1
-klevel    init      0.7                      ; level, 0 to 1
+ktime     =         0.4                      ; Time: Time, 0.001 to 10
+kcutoff   init      20000                    ; Cutoff, 20 to 20000
+kfeedback init      0.5                      ; Time: Feedback, 0 to 1
+kmix      init      0.5                      ; Mix: Mix, 0 to 1
+klevel    init      0.7                      ; Mix: Level, 0 to 1
 asigL     diskin2   "fox.wav", 1, 0, 1       ; the live input
 asigR     =         asigL
 kporttime linseg    0, 0.01, 0.03            ; CREATE A VARIABLE THAT WILL BE USED FOR PORTAMENTO TIME
 ktime     portk     ktime, kporttime         ; PORTAMENTO SMOOTHING OF DELAT TIME
 atime     interp    ktime                    ; INTERPOLATED A-RATE VERSION OF DELAY TIME
-ktype     init      1                        ; type, 1 to 2: Ping Pong | Stereo
+ktype     init      1                        ; Time: Type, 1 to 2: Ping Pong | Stereo
           if ktype==1 then
 aL_OS     vdelay    asigL, (atime*1000)/2, (10*1000)/2 ; DELAYED OFFSET OF LEFT CHANNEL (FIRST 'PING')
 ; LEFT CHANNEL

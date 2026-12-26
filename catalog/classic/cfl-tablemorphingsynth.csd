@@ -25,7 +25,7 @@ giwav3    ftgen     5, 0, 1024, 10, 1, .5, .333, .25, .2, .167, .143, .125, .111
           endin
 
           instr     10
-kftindex  init      0      ; Morph Index, 0 to 1
+kftindex  init      0      ; Morph index, 0 to 1
 klf       lfo       .5, .13
           ftmorf    limit((kftindex*2) + 1 + klf*2, 0, 1.999), 1, 2
           endin
@@ -34,30 +34,30 @@ klf       lfo       .5, .13
 
           instr     1
 
-kswitch   init      0      ; switch
+kswitch   init      0      ; Switch
 
-kgain_    init      -12    ; Amp Gain, -96 to 0
+kgain_    init      -12    ; Amplitude: Gain, -96 to 0
 kgain     =         kgain_
 kgain     =         ampdbfs(kgain)
 iampvel   =         1*p5/127
-iatk      =         0.002  ; Amp Attack, 0.002 to 8
-idcy      =         0.002  ; Amp Decay, 0.002 to 8
-isus      =         1      ; Amp Sustain, 0 to 1
-irel      =         0.008  ; Amp Release, 0.008 to 8
+iatk      =         0.002  ; Amplitude: Attack, 0.002 to 8
+idcy      =         0.002  ; Amplitude: Decay, 0.002 to 8
+isus      =         1      ; Amplitude: Sustain, 0 to 1
+irel      =         0.008  ; Amplitude: Release, 0.008 to 8
 aampenv   madsr     iatk, idcy, isus, irel
 aamp      =         kgain * aampenv * iampvel
 
 ifrq      =         cpsmidinn(p4)
 kpchbnd   init      0
 
-ipbrng    =         2      ; Pitchbend Range, 0 to 12
+ipbrng    =         2      ; Pitchbend range, 0 to 12
 kfrq      =         ifrq * powoftwo(kpchbnd * ipbrng / 12)
 
-ivoices   =         3      ; Voice Layer, 1 to 4
-kdetune_  init      0.1    ; Voice Detune, 0 to 1
+ivoices   =         3      ; Voice: Layer, 1 to 4
+kdetune_  init      0.1    ; Voice: Detune, 0 to 1
 kdetune   =         kdetune_
 kdetune   =         kdetune * 0.03
-kspread_  init      1      ; Voice Spread, 0 to 1
+kspread_  init      1      ; Voice: Spread, 0 to 1
 kspread   =         kspread_
 kspread   =         kspread * 0.5
 
@@ -122,7 +122,7 @@ asigL     =         asig1L + asig2L + asig3L + asig4L
 asigR     =         asig1R + asig2R + asig3R + asig4R
           endif
 
-kLPFfrq_  init      22000  ; LPF Freq, 200 to 22000
+kLPFfrq_  init      22000  ; Lowpass frequency, 200 to 22000
 kLPFfrq   =         kLPFfrq_
 kLPFfrq   port      kLPFfrq, .01, -1
 asigL     butlp     asigL, kLPFfrq

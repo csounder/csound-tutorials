@@ -30,8 +30,8 @@ endop
 instr 1                                 // gui
   trig:k = metro(10)
   if (trig == 1) then
-  ginput@global:k init 1                // Input
-  gbitdepth@global:k init 1.84          // Bit_Depth, 1 to 16
+  ginput@global:k init 1                // Voice
+  gbitdepth@global:k init 1.84          // Bit depth, 1 to 16
 
   Sdisp:S = sprintfk("%02d", gbitdepth)
 

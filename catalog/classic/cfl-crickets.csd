@@ -16,8 +16,8 @@ nchnls    =         2
 ; ; Adapted for CsoundForLive by Colman O'Reilly
 ; ; www.csoundforlive.com
 
-gkloop    init      0.5                                 ; Loop Time, 0.1 to 4
-gkrand    init      0                                   ; rand
+gkloop    init      0.5                                 ; Loop time, 0.1 to 4
+gkrand    init      0                                   ; Random
           seed      0
 
           turnon    10

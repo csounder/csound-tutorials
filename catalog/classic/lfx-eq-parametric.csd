@@ -27,16 +27,16 @@ aR        =         aL
           instr     EQpar3
 kDryWetMixKnob init      0.99  ; Dry/wet, 0 to 1
 kLowCutKnob init      80       ; Low cutoff, 20 to 300
-kMidCutKnob init      400      ; Mid cutoff, 300 to 1250
+kMidCutKnob init      400      ; Mid: Cutoff, 300 to 1250
 kHiCutKnob init      2000      ; Hi cutoff, 1000 to 15000
-kSweepCutKnob init      900    ; Sweep cutoff, 40 to 12000
-kMidQKnob init      0          ; Mid Q, -0.6 to 40
-kHiQKnob  init      0          ; Hi Q, -0.6 to 2
-kSweepQKnob init      0        ; Sweep Q, -0.6 to 40
+kSweepCutKnob init      900    ; Sweep: Cutoff, 40 to 12000
+kMidQKnob init      0          ; Mid: Q, -0.6 to 40
+kHiQKnob  init      0          ; High Q, -0.6 to 2
+kSweepQKnob init      0        ; Sweep: Q, -0.6 to 40
 kLowGainKnob init      -3      ; Low gain, -32 to 12
-kMidGainKnob init      -3      ; Mid gain, -32 to 18
+kMidGainKnob init      -3      ; Mid: Gain, -32 to 18
 kHiGainKnob init      -3       ; Hi gain, -32 to 12
-kSweepGainKnob init      -3    ; Sweep gain, -32 to 18
+kSweepGainKnob init      -3    ; Sweep: Gain, -32 to 18
           denorm    gaParEqL, gaParEqR
 gaMixIn   =         (gaParEqL+gaParEqR) * .5
 

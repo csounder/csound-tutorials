@@ -29,11 +29,11 @@ ginput@global:k init 0
 // value_display_boxes   width | height | x | y
 
 // counters      min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gord@global:k init 50                     // No. of Ordinates (i-rate), 1 to 4999
+gord@global:k init 50                     // No of ordinates, 1 to 4999
 // sliders       min  |  max  | exp | type |   disp    | width | height | x | y
 gfreq@global:k init 550                   // Frequency, 20 to 20000
 gfeedback@global:k init 0.5               // Feedback, -0.999 to 0.999
-goutgain@global:k init 1                  // Output Gain, 0.01 to 2
+goutgain@global:k init 1                  // Output gain, 0.01 to 2
 gingain@global:k init 0                   // Live Input Gain, 0 to 1
 // set_initial_values  value | handle
 

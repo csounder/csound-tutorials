@@ -16,7 +16,7 @@ gcos@global:i = ftgen(0, 0, 2^10, 11, 1)
 
 instr 1
   knh:k = line:k(1, p3, 20)  // number of harmonics
-  klh:k = 1                  // lowest harmonic
+  klh:k = 1                  // Lowest harmonic
   mul:k = 1                  // amplitude coefficient multiplier
   sig:a = gbuzz(1, 100, knh, klh, mul, gcos)
   outs sig * 0.85, sig * 0.85

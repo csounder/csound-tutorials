@@ -12,25 +12,25 @@ nchnls = 2
 0dbfs = 1
 
 instr 1
-  RateMin:k init 0.5 // RateMin, 0.01 to 20
-  RateMax:k init 3   // RateMax, 0.01 to 20
-  LPFtype:k init 3   // LPFtype, 1 to 5: Bypass | 6 db/oct | 12 db/oct | 24 db/oct | Resonant
-  LPFres:k init 0.3  // LPFres, 0 to 1
-  LPFmin:k init 6    // LPFmin, 4 to 14
-  LPFmax:k init 14   // LPFmax, 4 to 14
+  RateMin:k init 0.5 // Rate: Minimum, 0.01 to 20
+  RateMax:k init 3   // Rate: Maximum, 0.01 to 20
+  LPFtype:k init 3   // Lowpass: Type, 1 to 5: Bypass | 6 db/oct | 12 db/oct | 24 db/oct | Resonant
+  LPFres:k init 0.3  // Lowpass: Resonance, 0 to 1
+  LPFmin:k init 6    // Lowpass: Minimum, 4 to 14
+  LPFmax:k init 14   // Lowpass: Maximum, 4 to 14
 
-  HPFtype:k init 3   // HPFtype, 1 to 5: Bypass | 6 db/oct | 12 db/oct | 24 db/oct | Resonant
-  HPFres:k init 0.3  // HPFres, 0 to 1
-  HPFmin:k init 4    // HPFmin, 4 to 14
-  HPFmax:k init 6    // HPFmax, 4 to 14
+  HPFtype:k init 3   // Highpass: Type, 1 to 5: Bypass | 6 db/oct | 12 db/oct | 24 db/oct | Resonant
+  HPFres:k init 0.3  // Highpass: Resonance, 0 to 1
+  HPFmin:k init 4    // Highpass: Minimum, 4 to 14
+  HPFmax:k init 6    // Highpass: Maximum, 4 to 14
 
-  PanWidth:k init 1  // PanWidth, 0 to 1
-  PanDepth:k init 1  // PanDepth, 0 to 1
+  PanWidth:k init 1  // Panning: Width, 0 to 1
+  PanDepth:k init 1  // Panning: Depth, 0 to 1
 
-  AmpMin:k init 0.4  // AmpMin, 0 to 2
-  AmpMax:k init 0.8  // AmpMax, 0 to 2
+  AmpMin:k init 0.4  // Amplitude: Minimum, 0 to 2
+  AmpMax:k init 0.8  // Amplitude: Maximum, 0 to 2
 
-  Bypass:k init 0    // Bypass
+  Bypass:k init 0    // Rate: Bypass
 
   aL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   aR:a = aL

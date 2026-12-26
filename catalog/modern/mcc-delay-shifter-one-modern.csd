@@ -30,7 +30,7 @@ ginput@global:k init 0
 // sliders                     min |  max | exp | type | disp    | width | height | x | y
 gGain@global:k init 0.5            // Gain, 0 to 1
 gtrans@global:k init 0             // Transposition (semitones), -24 to 24
-gdlt@global:k init 0.05            // Delay Time, .001 to .2
+gdlt@global:k init 0.05            // Delay time, .001 to .2
 // set_initial_values  value | handle
 
 // instructions and info panel

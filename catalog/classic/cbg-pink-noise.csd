@@ -14,12 +14,12 @@ nchnls    =         2
 ; sr set by host
 
           instr     1
-konoff    init      1                   ; onoff
+konoff    init      1                   ; On
           if konoff==0 goto SKIP        ; if on/off switch is off jump to skip label
-kmethod   =         1                   ; method, 1 to 3: Gardner | Kellet | Kellet 2
+kmethod   =         1                   ; Method, 1 to 3: Gardner | Kellet | Kellet 2
 kmethod   =         kmethod - 1
-knumbands init      20                  ; numbands, 4 to 32
-kamp      init      0.5                 ; amp, 0 to 1
+knumbands init      20                  ; Number of bands, 4 to 32
+kamp      init      0.5                 ; Amplitude, 0 to 1
 ktrig     changed   kmethod, knumbands  ; GENERATE BANG (A MOMENTARY '1') IF ANY OF THE INPUT VARIABLES CHANGE
           if ktrig==1 then              ; IF AN I-RATE VARIABLE HAS CHANGED
           reinit    UPDATE              ; BEGIN A REINITIALISATION PASS FROM LABEL 'UPDATE'

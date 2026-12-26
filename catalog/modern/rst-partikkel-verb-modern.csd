@@ -48,7 +48,7 @@ endop
 instr 1
   a1:a = diskin2:a("fox.wav", 1, 0, 1)                    // the live input
   chnset a1, "audio_in"
-  mix:k init 0.7                                          // mix, 0 to 1
+  mix:k init 0.7                                          // Mix, 0 to 1
   dry:k = tonek(sqrt(1 - mix), 1)
   aout:a = a1 * dry
   outs aout * 0.068, aout * 0.068                         // dry output
@@ -61,7 +61,7 @@ instr 2
   chnset a0, "audio_in"                                   // clear audio chn
 
   aFeed:a = chnget:a("partikkelFeedback")                 // audio feedback from partikkel audio output
-  kFeed:k init 0.6                                        // feed, 0 to 1.1
+  kFeed:k init 0.6                                        // Feed, 0 to 1.1
   a1 = a1 + (aFeed * kFeed)                               // mix feedback with live input
 
   // write audio to table
@@ -81,16 +81,16 @@ instr 3
   fildur1:k = tableng(waveform1) / sr                     // length in seconds, for the first source waveform
 
   // grain clock
-  GrainRate:k init 110                                    // grainrate, 15 to 500
+  GrainRate:k init 110                                    // Grain: Rate, 15 to 500
   sync:a = a(0.0)                                         // set the sync input to zero (disable external sync)
 
   // grain shape
-  GrainDur:k init 7                                       // graindur, 1.5 to 10
+  GrainDur:k init 7                                       // Grain: Duration, 1.5 to 10
   duration:k = (GrainDur * 1000) / GrainRate              // grain dur in milliseconds, relative to grain rate
 
   // grain pitch (transpose, or "playback speed")
-  wavfreq:k init 1.0                                      // pitch, 0.5 to 2
-  pitchmod:k init 0.005                                   // pitchmod, 0 to 0.1
+  wavfreq:k init 1.0                                      // Pitch: Pitch, 0.5 to 2
+  pitchmod:k init 0.005                                   // Pitch: Modulation, 0 to 0.1
   pitchdev1:k = randh:k(pitchmod, 1, 0.1)
   pitchdev2:k = randh:k(pitchmod, 1, 0.2)
   pitchdev3:k = randh:k(pitchmod, 1, 0.3)
@@ -105,9 +105,9 @@ instr 3
   // samplepos is in the range of 0.0 to 1.0, in fraction of the live input buffer
   // the delay time in seconds can be calculated as samplepos*bufferlength
 
-  playbackspeed:k init 0.25                               // playrate, 0.01 to 1
-  overlaprate:k init 1.0                                  // overlaprate, 0.3 to 1
-  overlap:k init 0.8                                      // overlap, 0.5 to 1
+  playbackspeed:k init 0.25                               // Play rate, 0.01 to 1
+  overlaprate:k init 1.0                                  // Overlap rate, 0.3 to 1
+  overlap:k init 0.8                                      // Overlap, 0.5 to 1
   overlaptrig1:k = metro(overlaprate, 0)                  // four metros with quarter phase offset, resetting time pointers for source wave sequentially
   overlaptrig2:k = metro(overlaprate, 0.75)
   overlaptrig3:k = metro(overlaprate, 0.5)
@@ -146,7 +146,7 @@ timepointer4:
   ampwav4:k = oscil1i(timenv1 * 0.1, 1, timenv4, gSigmoWin)
   rireturn
 
-  timedev_ms:k init 12                                    // timedev, 0 to 300
+  timedev_ms:k init 12                                    // Time deviation, 0 to 300
   timedev:k = timedev_ms / (gLiveFeedLenSec * 1000)
   devpos1:k = rnd31:k(timedev, 1)
   devpos2:k = rnd31:k(timedev, 1)
@@ -204,25 +204,25 @@ timepointer4:
 
   a1:a, a2:a partikkel GrainRate, 0, -1, sync, 0, -1, gSigmoRise, gSigmoFall, 0, 0.5, duration, 1, -1, wavfreq, 0.5, wavfreqstarttab, wavfreqendtab, wavfm, -1, -1, gCosine, 1, 1, 1, channelmasks, 0, waveform1, waveform1, waveform1, waveform1, waveamptab, asamplepos1, asamplepos2, asamplepos3, asamplepos4, wavekey1, wavekey2, wavekey3, wavekey4, 100
 
-  locut:k init 100                                        // LoCut, 20 to 3000
+  locut:k init 100                                        // Low cut, 20 to 3000
   a1 = butterhp(a1, locut)
   a2 = butterhp(a2, locut)
 
   // audio feedback in granular processing
   Feed:a = dcblock((a1 + a2) * 0.7)
   fsig:f = pvsanal(Feed, 1024, 256, 1024, 1)
-  shift:k init 0.0                                        // shift, -500 to 500
-  kscale:k init 1.0                                       // scale, 0.5 to 2
-  kwarp:k init 0.0                                        // warp, 0 to 1
+  shift:k init 0.0                                        // Warp shift, -500 to 500
+  kscale:k init 1.0                                       // Warp scale, 0.5 to 2
+  kwarp:k init 0.0                                        // Warp mix, 0 to 1
   ftps:f = pvswarp(fsig, kscale, shift)
   awarp:a = pvsynth(ftps)
   Feed = (Feed * sqrt(1 - kwarp)) + (awarp * sqrt(kwarp))
-  HFdamp:k init 10000                                     // HFdamp, 300 to 15000
+  HFdamp:k init 10000                                     // H fdamp, 300 to 15000
   Feed = butterlp(Feed, HFdamp)
   feedadjust:k = sqrt((divz(1, GrainDur, 1) * 5)) * divz(1, sqrt(overlap), 1) * pow(limit((timedev_ms + 5) / 7, 0, 1), 1.2) * 0.87
   Feed = Feed * feedadjust                                // empirical adjustment feedback scaling according to grain overlap, time deviation etc, to approach endless reverb when feedback = 1.0 in instr 2
   chnset Feed, "partikkelFeedback"
-  mix:k init 0.7                                          // mix, 0 to 1
+  mix:k init 0.7                                          // Mix, 0 to 1
   revbAmp:k = tonek(sqrt(mix), 1)
   outs (a1 * revbAmp) * 0.068, (a2 * revbAmp) * 0.068
 

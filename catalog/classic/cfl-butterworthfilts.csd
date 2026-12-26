@@ -16,9 +16,9 @@ nchnls    =         2
 ; ; www.csoundforlive.com
 
 gktype    init      2                   ; Type, 0 to 3
-gkfreq    init      200                 ; Freq Box 2, 20 to 18000
+gkfreq    init      200                 ; Frequency box 2, 20 to 18000
 gkband    init      1026                ; Bandwidth, 5 to 2000
-gkgain    init      1                   ; Make Up Gain, 0.001 to 4
+gkgain    init      1                   ; Make up gain, 0.001 to 4
           seed      0
           instr     1999                ; the end
           event_i   "e", 0, 30

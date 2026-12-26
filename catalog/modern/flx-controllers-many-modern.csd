@@ -25,7 +25,7 @@ instr 1
   PchBnd:k = 0                           // pitch bend in semitones (range -2 to 2)
   PchBnd = portk(PchBnd, PortTime)       // create a filtered version of kPchBnd
   Env:a = linsegr:a(0, 0.005, 1, 0.1, 0) // amplitude envelope with release stage
-  Mul:k init 0                           // read in aftertouch
+  Mul:k init 0                           // Read in aftertouch
   Mul = portk(Mul, PortTime)             // create a filtered version of kMul
   // create an audio signal using the 'gbuzz' additive synthesis opcode
   Sig:a = gbuzz(Amp * aVol * Env, cpsmidinn(Num + PchBnd), 70, 0, Mul, gCos)

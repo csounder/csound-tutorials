@@ -197,17 +197,17 @@ endop
 
 instr 1
 
-  test:k init 0                          // test
+  test:k init 0                          // Test
 
-  mono:k init 0                          // mono
-  kbypass:k init 0                       // bypass
+  mono:k init 0                          // Mono
+  kbypass:k init 0                       // OL
   pregain:k = ampdb(0)
   postgain:k = ampdb(0)
-  drywet:k init 1                        // drywet, -1 to 1
-  kbalance:k init 0                      // balance, -1 to 1
+  drywet:k init 1                        // Dry/wet, -1 to 1
+  kbalance:k init 0                      // Balance, -1 to 1
 
-  drive:k init 0                         // drive, 0 to 10
-  blend:k init 0                         // blend, -10 to 10
+  drive:k init 0                         // Tube warmth: Drive, 0 to 10
+  blend:k init 0                         // Tube warmth: Blend, -10 to 10
 
   // change bypass text
   if changed(kbypass) == 1 then

@@ -22,9 +22,9 @@ gkingain  init      0                        ; Live Input Gain, 0 to 1
 ; BORDERS     TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y
 
 ; SWITCHES                           ON | OFF | TYPE | WIDTH | HEIGHT | X | Y | OPCODE | INS | STARTTIM | IDUR,  LPT1   LPT2     LPT3    LPT4   RVT1  RVT2  RVT3  RVT4    LPT5      LPT6   RVT5  RVT6  MIX
-gkLHall   init      0                        ; Large Hall
-gkHall    init      0                        ; Med. Hall
-gkRoom    init      0                        ; Med. Room
+gkLHall   init      0                        ; Large hall
+gkHall    init      0                        ; Med hall
+gkRoom    init      0                        ; Med room
 
 ; TEXT INPUT BOXES     MIN   | MAX  | STEP  | TYPE | WIDTH | HEIGHT | X   |  Y
 gklpt1    init      p4                       ; Loop Time 1, 0.0001 to 0.5

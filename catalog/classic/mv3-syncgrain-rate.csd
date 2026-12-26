@@ -15,7 +15,7 @@ nchnls    =         2
 
           instr     1
 
-kamp      =         1     ; ampiezza
+kamp      =         1     ; Amplitude
 
 kfreq     =         20    ; density grain
 

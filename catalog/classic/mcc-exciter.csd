@@ -25,11 +25,11 @@ gkInput   init      0
 ; VALUE_DISPLAY_BOXES     WIDTH | HEIGHT | X | Y
 
 ; SLIDERS                    MIN | MAX  | EXP | TYPE | DISP     | WIDTH | HEIGHT | X | Y
-gkFreq    init      3000                             ; Frequency Minimum, 20 to 20000
-gkCeil    init      20000                            ; Frequency Maximum, 20 to 20000
-gkHarmonics init      10                             ; Harmonics Amount, 0.1 to 10
-gkBlend   init      10                               ; 2nd/3rd Order Harm. Blend, -10 to 10
-gkMix     init      0.5                              ; Dry/Wet Mix, 0 to 1
+gkFreq    init      3000                             ; Frequency minimum, 20 to 20000
+gkCeil    init      20000                            ; Frequency maximum, 20 to 20000
+gkHarmonics init      10                             ; Harmonics amount, 0.1 to 10
+gkBlend   init      10                               ; 2nd/3rd order harmonic blend, -10 to 10
+gkMix     init      0.5                              ; Dry/wet mix, 0 to 1
 gkGain    init      1                                ; Gain, 0 to 5
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 

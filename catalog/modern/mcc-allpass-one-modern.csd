@@ -29,9 +29,9 @@ ginput@global:k init 0
 
 // sliders                    min     | max | exp | type |  disp   | width | height | x   | y
 glpt@global:k init 0.0096    // Loop Time (i-rate), 1/sr to 0.1
-grvt@global:k init 0.06      // Reverb Time, 0.000001 to 10
+grvt@global:k init 0.06      // Reverb time, 0.000001 to 10
 gmix@global:k init 0.5       // Dry / Wet Mix, 0 to 1
-gamp@global:k init 5         // Output Amplitude Scaling, 0 to 10
+gamp@global:k init 5         // Output amplitude scaling, 0 to 10
 gingain@global:k init 0      // Live Input Gain, 0 to 1
 // set initial values of fltk valuators
 // value | handle

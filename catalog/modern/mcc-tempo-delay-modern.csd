@@ -14,17 +14,17 @@ nchnls = 2
 // Author: Iain McCurdy (2012)
 
 instr 1
-  fback:k init 0.8                   // fback, 0 to 1
-  damp:k init 20000                  // damp, 20 to 20000
-  mix:k init 0.5                     // mix, 0 to 1
-  level:k init 1                     // level, 0 to 1
+  fback:k init 0.8                   // Feedback, 0 to 1
+  damp:k init 20000                  // Damping, 20 to 20000
+  mix:k init 0.5                     // Mix, 0 to 1
+  level:k init 1                     // Level, 0 to 1
   bpm:k = chnget:k("HOST_BPM")
-  RhyMlt:k init 4                    // RhyMlt, 1 to 16
-  ClockSource:k init 0               // ClockSource
-  DelType:k init 1                   // DelType
-  width:k init 1                     // width, 0 to 1
+  RhyMlt:k init 4                    // Rhy mult, 1 to 16
+  ClockSource:k init 0               // Internal
+  DelType:k init 1                   // Simple
+  width:k init 1                     // Width, 0 to 1
   if ClockSource == 0 then           // if internal clock source has been chosen...
-  ktempo:k = 90                      // tempo, 40 to 500
+  ktempo:k = 90                      // Tempo, 40 to 500
   else
   ktempo = chnget:k("bpm")           // tempo taken from host BPM
   ktempo = limit:k(ktempo, 40, 500)  // limit range of possible tempo values. i.e. a tempo of zero would result in a delay time of infinity.

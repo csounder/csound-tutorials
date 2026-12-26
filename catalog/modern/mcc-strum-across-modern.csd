@@ -13,19 +13,19 @@ nchnls = 2
 
 gsine@global:i = ftgen(0, 0, 4096, 10, 1)  // sine wave
 gRvbSendL@global:a, gRvbSendR@global:a init 0 // initialise reverb stereo send global audio signal
-gactive@global:k init 0                    // number of active notes
+gactive@global:k init 0                    // Number of active notes
 
 instr 1
   kx:k = rspline:k(0.1, 0.9, 0.1, 0.3)
   ky:k = lfo:k(0.55, 0.35, 1)              // the mouse of the original moved up and down here
   ky = ky + 0.5
-  notes:k init 5                           // notes, 1 to 50
-  goffset@global:k init 48                 // offset, 24 to 72
-  gspacing@global:k init 1                 // spacing, 0.25 to 6
-  gshift@global:k init 12                  // shift, -24 to 24
-  gPolyLimit@global:k init 3               // PolyLimit, 1 to 24
-  glev@global:k init 0.3                   // lev, 0 to 1
-  IncludeEdges:k init 0                    // IncludeEdges
+  notes:k init 5                           // Notes, 1 to 50
+  goffset@global:k init 48                 // Offset, 24 to 72
+  gspacing@global:k init 1                 // Spacing, 0.25 to 6
+  gshift@global:k init 12                  // Shift, -24 to 24
+  gPolyLimit@global:k init 3               // Polyphony, 1 to 24
+  glev@global:k init 0.3                   // Level, 0 to 1
+  IncludeEdges:k init 0                    // Include edges
   trig1:k = 0                              // ktrig1 and ktrig2 can be added to ktrig to include triggerings at the boundaries
   trig2:k = 0
   Oldy:k init 0
@@ -35,12 +35,12 @@ instr 1
   if VertDir == 0 then                     // if vertical direction is bottom to top...
   trig1 = trigger(ky, Oldy, 1)             // if current y position is less than previous y position - i.e. top edge barrier has been bounced against - generate a trigger
   if trig1 == 1 then                       // if bounce against top edge has been detected...
-  VertDir = 1                              // change direction
+  VertDir = 1                              // Change direction
   endif
   elseif VertDir == 1 then                 // if vertical direction is top to bottom...
   trig2 = trigger(ky, Oldy, 0)             // if current y position is greater than previous y position - i.e. bottom edge barrier has been bounced against - generate a trigger
   if trig2 == 1 then                       // if bounce against bottom edge has been detected...
-  VertDir = 0                              // change direction
+  VertDir = 0                              // Change direction 2
   endif
   endif
   Oldy = ky                                // previous y position equals current y position (for the next k pass)

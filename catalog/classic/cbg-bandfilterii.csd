@@ -91,19 +91,19 @@ aR        moogladder aR, cpsoct(kLPF), kLPF_res
 kshift    init      0.5    ; shift
 kwidth    init      0.3    ; width
 kgain     init      1      ; Gain, 0 to 1
-kPassRej  init      1      ; PassRej, 1 to 3: Bandpass | Bandreject | Bypass
+kPassRej  init      1      ; Pass rej, 1 to 3: Bandpass | Bandreject | Bypass
 
-kTestSound init      0     ; TestSound
+kTestSound init      0     ; Test sound
 kSmoothing init      0.03  ; Smoothing, 0 to 0.1
 
 kLPF_type init      2      ; LPF type
 kHPF_type init      2      ; HPF type
 
-kLPF_res  init      0      ; LPF res, 0 to 1
-kHPF_res  init      0      ; HPF res, 0 to 1
+kLPF_res  init      0      ; Lowpass resonance, 0 to 1
+kHPF_res  init      0      ; Highpass resonance, 0 to 1
 
-kLPF_active init      1    ; LPF active
-kHPF_active init      1    ; HPF active
+kLPF_active init      1    ; Lowpass active
+kHPF_active init      1    ; Highpass active
 
           if changed(kHPF_type)==1 then
           if kHPF_type==6 then

@@ -30,11 +30,11 @@ gkmode    init      0
 
 ; SLIDERS                     MIN      |  MAX | EXP | TYPE |      DISP    | WIDTH | HEIGHT | X | Y
 gkdlt     init      .0001                            ; Delay Time (sec), ksmps/sr to 1
-gkmix     init      .5                               ; Dry/Wet Mix, 0 to 1
-gkfeedamt init      .9                               ; Feedback Amount, -.99 to .99
-gkamp     init      .2                               ; Output Amplitude Rescaling, 0 to 1
+gkmix     init      .5                               ; Dry/wet mix, 0 to 1
+gkfeedamt init      .9                               ; Feedback amount, -.99 to .99
+gkamp     init      .2                               ; Output amplitude rescaling, 0 to 1
 gkFlaDepth init      .005                            ; Flanger Modulation Depth (sec), 0 to .2
-gkFlaRate init      .05                              ; Flanger Modulation Rate (hz.), .001 to 7
+gkFlaRate init      .05                              ; Flanger modulation rate hz., .001 to 7
 gkingain  init      0                                ; Live Input Gain, 0 to 1
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 

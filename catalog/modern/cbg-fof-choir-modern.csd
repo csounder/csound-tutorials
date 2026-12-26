@@ -244,33 +244,33 @@ opcode ChoVoice(ain:a, DtnDep:k, DtnRte:k, ifn:i, icount:i, nvoices:i):a
 endop
 
 instr 1                                                   // instrument that continuously scans widgets
-  gmonopoly@global:k init 1                               // monopoly
-  gDtnDep@global:k init 1                                 // DtnDep, 0 to 4
-  gDtnRte@global:k init 0.2                               // DtnRte, 0.01 to 40
-  gvibdep@global:k init 0.35                              // vibdep, 0 to 2
-  gmodrte@global:k init 5                                 // modrte, 0.1 to 20
-  gtrmdep@global:k init 0.2                               // trmdep, 0 to 1
-  glevel@global:k init 0.6                                // lev, 0 to 5
-  gvowel@global:k = 0                                     // vowel, 0 to 1
-  goct@global:k = 0                                       // oct
-  gLegTim@global:k init 0.025                             // LegTim, 0.005 to 0.3
-  gRvbMix@global:k init 0.15                              // RvbMix, 0 to 1
-  gRvbSize@global:k init 0.82                             // RvbSize, 0.5 to 1
+  gmonopoly@global:k init 1                               // Polyphonic
+  gDtnDep@global:k init 1                                 // Detune depth, 0 to 4
+  gDtnRte@global:k init 0.2                               // Detune rate, 0.01 to 40
+  gvibdep@global:k init 0.35                              // Vibrato depth, 0 to 2
+  gmodrte@global:k init 5                                 // Modulator: Modulation rate, 0.1 to 20
+  gtrmdep@global:k init 0.2                               // Tremolo depth, 0 to 1
+  glevel@global:k init 0.6                                // Level, 0 to 5
+  gvowel@global:k = 0                                     // Vowel, 0 to 1
+  goct@global:k = 0                                       // Octave
+  gLegTim@global:k init 0.025                             // Legato time, 0.005 to 0.3
+  gRvbMix@global:k init 0.15                              // Reverb: Mix, 0 to 1
+  gRvbSize@global:k init 0.82                             // Reverb: Size, 0.5 to 1
   porttime:k = linseg:k(0, 0.001, 0.1)                    // portamento time (ramps up quickly from zero to a held value)
   gvowel = portk(gvowel, porttime)                        // apply portamento smoothing
   goct = portk(goct, porttime)
   gFiltOnOff@global:k init 0                              // FiltOnOff
-  gkcf@global:k = 0                                       // cf
-  gkbw@global:k = 0                                       // bw
+  gkcf@global:k = 0                                       // Filter: Cutoff frequency
+  gkbw@global:k = 0                                       // Bandwidth
   gkcf = portk(cpsoct(gkcf), porttime)                    // apply portamento smoothing
   gkbw = portk(gkbw * gkcf, porttime)                     // apply portamento smoothing
-  gFormScale@global:k init 1                              // FormScale, 0.25 to 4
-  gBWScale@global:k init 1                                // BWScale, 0.5 to 8
-  gFAmp1@global:k init 1                                  // FAmp1, 0 to 1
-  gFAmp2@global:k init 1                                  // FAmp2, 0 to 1
-  gFAmp3@global:k init 1                                  // FAmp3, 0 to 1
-  gFAmp4@global:k init 1                                  // FAmp4, 0 to 1
-  gFAmp5@global:k init 1                                  // FAmp5, 0 to 1
+  gFormScale@global:k init 1                              // Frequency scale, 0.25 to 4
+  gBWScale@global:k init 1                                // Bandwidth scale, 0.5 to 8
+  gFAmp1@global:k init 1                                  // F amplitude 1, 0 to 1
+  gFAmp2@global:k init 1                                  // F amplitude 2, 0 to 1
+  gFAmp3@global:k init 1                                  // F amplitude 3, 0 to 1
+  gFAmp4@global:k init 1                                  // F amplitude 4, 0 to 1
+  gFAmp5@global:k init 1                                  // F amplitude 5, 0 to 1
 endin
 
 instr 2                                                   // triggered via MIDI
@@ -295,10 +295,10 @@ instr 2                                                   // triggered via MIDI
 endin
 
 instr 3
-  ivoice:i = 5                                            // voice, 1 to 5: Bass | Tenor | Countertenor | Alto | Soprano
-  moddel:i = 0.3                                          // moddel, 0 to 2
-  modris:i = 2                                            // modris, 0 to 4
-  nvoices:i = 6                                           // nvoices, 1 to 50
+  ivoice:i = 5                                            // Voice, 1 to 5: Bass | Tenor | Countertenor | Alto | Soprano
+  moddel:i = 0.3                                          // Modulator: Modulation delay, 0 to 2
+  modris:i = 2                                            // Modulator: Modulation rise, 0 to 4
+  nvoices:i = 6                                           // Number of voices, 1 to 50
 
   porttime:k = linseg:k(0, 0.001, 1)                      // portamento time function rises quickly from zero to a held value
   porttime = porttime * gLegTim                           // scale portamento time function with value from GUI knob widget

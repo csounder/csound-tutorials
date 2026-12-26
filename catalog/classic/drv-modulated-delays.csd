@@ -45,7 +45,7 @@ giwave    ftgen     20, 0, 512, 8, 0, 512/16, rnd(2)-1, 512/16, rnd(2)-1, 512/16
 
           instr     1
 
-kAstr     init      1                                       ; presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
+kAstr     init      1                                       ; Presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
           if(changed(kAstr)==1) then
 
           endif
@@ -55,58 +55,58 @@ kTun      init      1                                       ; Tuning, 1 to 12: 5
 
           endif
 
-iatt      =         1.174                                   ; att, 0.001 to 3
-idec      =         3.219                                   ; decay, 0.001 to 2
+iatt      =         1.174                                   ; Envelope: Attack, 0.001 to 3
+idec      =         3.219                                   ; Envelope: Decay, 0.001 to 2
 isust     chnget    "sust"
-irel      =         5                                       ; rel, 0.001 to 3
+irel      =         5                                       ; Envelope: Release, 0.001 to 3
 
-ifiltatt  =         2.549                                   ; filtatt, 0.001 to 3
-ifiltdecay =         1.846                                  ; filtdecay, 0.001 to 2
-ifiltsust =         6.97                                    ; filtsust, 0.001 to 1
-ifiltrel  =         2.67                                    ; filtrel, 0.001 to 3
+ifiltatt  =         2.549                                   ; Filter: Attack, 0.001 to 3
+ifiltdecay =         1.846                                  ; Filter: Decay, 0.001 to 2
+ifiltsust =         6.97                                    ; Filtsust, 0.001 to 1
+ifiltrel  =         2.67                                    ; Filtrel, 0.001 to 3
 
-kvol1     init      0.05                                    ; vol1, 0 to 0.1
-kvol2     init      0.05                                    ; vol2, 0 to 0.1
-koct      init      1                                       ; oct, 1 to 8
+kvol1     init      0.05                                    ; Volume 1, 0 to 0.1
+kvol2     init      0.05                                    ; Volume 2, 0 to 0.1
+koct      init      1                                       ; Octave, 1 to 8
 
-kfilt     init      5000                                    ; LP, 50 to 7000
+kfilt     init      5000                                    ; Filter: Lowpass, 50 to 7000
 
-klfo      init      0                                       ; PWspeed, 0 to 7
-kres      init      0.072                                   ; res, 0 to 0.5
-klfo2     init      0                                       ; lfo, 0.001 to 1
+klfo      init      0                                       ; Pulse width speed, 0 to 7
+kres      init      0.072                                   ; Filter: Resonance, 0 to 0.5
+klfo2     init      0                                       ; LFO, 0.001 to 1
 
-gkTuning  init      1                                       ; Tuning, 1 to 12: 5-tone ET | 6-tone ET | 7-tone ET | 8-tone ET | 9-tone ET | 10-tone ET | 11-tone ET | Third-tone | Quarter-tone | Just Intonation | Pythagorean | Custom
+gkTuning  init      1                                       ; Tuning 2, 1 to 12: 5-tone ET | 6-tone ET | 7-tone ET | 8-tone ET | 9-tone ET | 10-tone ET | 11-tone ET | Third-tone | Quarter-tone | Just Intonation | Pythagorean | Custom
 giwave    =         0                                       ; oscWave
-kviba     init      0.481                                   ; viba, 0 to 5
-kvibf     init      1.297                                   ; vibf, 0 to 10
+kviba     init      0.481                                   ; Amount, 0 to 5
+kvibf     init      1.297                                   ; Frequency, 0 to 10
 
-gkpreset  init      1                                       ; presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
+gkpreset  init      1                                       ; Presets 2, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
 
-gkStWidth init      0.107                                   ; StWidth, 0 to 0.2
+gkStWidth init      0.107                                   ; Width, 0 to 0.2
 gkStWidth init      0.01
-gkStMix   init      0.476                                   ; StMix, 0 to 1
+gkStMix   init      0.476                                   ; Mix, 0 to 1
 
-gkrvrb    init      1                                       ; Reverb, 0 to 1
-gkrvrbsize init      0                                      ; RevSize, 0 to 1
-gkhp      init      0.745                                   ; HP, 20 to 8000
+gkrvrb    init      1                                       ; Dry/wet, 0 to 1
+gkrvrbsize init      0                                      ; Size, 0 to 1
+gkhp      init      0.745                                   ; Filter: Highpass, 20 to 8000
 
-kmod      init      2                                       ; mod, 0.001 to 2
-kindex    init      30                                      ; index, 0.001 to 20
+kmod      init      2                                       ; Modulation, 0.001 to 2
+kindex    init      30                                      ; Index, 0.001 to 20
 
-khigh     init      1000                                    ; highpass, 20 to 10000
+khigh     init      1000                                    ; Filter: Highpass 2, 20 to 10000
 
-kcentsC   init      0                                       ; tuneC, -100 to 100
-kcentsCs  init      0                                       ; tuneC, -100 to 100
-kcentsD   init      0                                       ; tuneD, -100 to 100
-kcentsDs  init      0                                       ; tuneD, -100 to 100
-kcentsE   init      0                                       ; tuneE, -100 to 100
-kcentsF   init      0                                       ; tuneF, -100 to 100
-kcentsFs  init      0                                       ; tuneF, -100 to 100
-kcentsG   init      0                                       ; tuneG, -100 to 100
-kcentsGs  init      0                                       ; tuneG, -100 to 100
-kcentsA   init      0                                       ; tuneA, -100 to 100
-kcentsAs  init      0                                       ; tuneA, -100 to 100
-kcentsB   init      0                                       ; tuneB, -100 to 100
+kcentsC   init      0                                       ; Tune C, -100 to 100
+kcentsCs  init      0                                       ; Tune C 2, -100 to 100
+kcentsD   init      0                                       ; Tune D, -100 to 100
+kcentsDs  init      0                                       ; Tune D 2, -100 to 100
+kcentsE   init      0                                       ; Tune E, -100 to 100
+kcentsF   init      0                                       ; Tune F, -100 to 100
+kcentsFs  init      0                                       ; Tune F 2, -100 to 100
+kcentsG   init      0                                       ; Tune G, -100 to 100
+kcentsGs  init      0                                       ; Tune G 2, -100 to 100
+kcentsA   init      0                                       ; Tune A, -100 to 100
+kcentsAs  init      0                                       ; Tune A 2, -100 to 100
+kcentsB   init      0                                       ; B, -100 to 100
 
 imidi     =         cpsmidinn(p4)
 inote     =         imidi % 12
@@ -161,7 +161,7 @@ krand     randh     .3, klfo
 
 kfiltlfo  lfo       300, klfo2
 
-ktype     init      0                                       ; filtertype
+ktype     init      0                                       ; Filter: Type
 
 ain1      vco2      kgate, (icps*koct*kf)+kvib, 2, krand
 ain2      vco2      kgate, ((icps+(icps*0.01))*koct*kf)+kvib, 2, krand ; PW osc

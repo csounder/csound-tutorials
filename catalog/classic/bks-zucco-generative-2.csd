@@ -19,7 +19,7 @@ krndtime  linseg    .1, p3/4, 4, p3/4, .2, p3/4, 10, p3/4, .1
 krnddur   random    .02, .1   ; durata random di ogni evento
 ktrig1    metro     krndtime  ; intervallo tra un evento e il successivo
 kdur      =         krnddur   ; durata di ogni evento (p3 nella score)
-kwhen     =         0         ; attacco (p2 nella score)
+kwhen     =         0         ; Attacco (p2 nella score)
           schedkwhennamed ktrig1, 0, 100, "percussion1", kwhen, kdur
           schedkwhennamed ktrig1, 0, 100, "percussion2", kwhen+4, kdur
           schedkwhennamed ktrig1, 0, 100, "percussion3", kwhen+8, kdur

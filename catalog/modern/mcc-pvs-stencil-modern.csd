@@ -22,8 +22,8 @@ gOnOff@global:k init 1                        // On/Off
 // sliders       min | max | exp | type |     disp   | width | height | x  | y
 ggain@global:k init 0                         // Gain, 0 to 1
 glevel@global:k init 10                       // Level, 0 to 100
-gDryWet@global:k init 1                       // Dry/Wet Mix, 0 to 1
-gOutGain@global:k init 1                      // Output Gain, 0 to 2
+gDryWet@global:k init 1                       // Dry/wet mix, 0 to 1
+gOutGain@global:k init 1                      // Output gain, 0 to 2
 // set initial values for valuators value | handle
 
 // instructions and info panel                 width | height | x | y

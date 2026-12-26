@@ -24,7 +24,7 @@ gkinput   init      0
 ; GENERAL_TEXT_SETTINGS   SIZE | FONT |  ALIGN | RED | GREEN | BLUE
 ; VALUE DISPLAY BOXES   LABEL  | WIDTH | HEIGHT | X | Y
 ; SLIDERS                   MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X   | Y
-gkOscFrq  init      200                                         ; Oscillator Frequency, 1 to 5000
+gkOscFrq  init      200                                         ; Oscillator frequency, 1 to 5000
 ; TEXT BOXES      TYPE | FONT | SIZE | WIDTH | HEIGHT | X |  Y
 
 ; ////FILTER SECTION////
@@ -34,11 +34,11 @@ gkOscFrq  init      200                                         ; Oscillator Fre
 ; COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X  | Y | OPCODE
 gktype    init      0                                           ; Type, 0 to 1
 gknpol    init      6                                           ; Number of Poles, 2 to 80
-gkkind    init      0                                           ; Filter Design, 0 to 3
+gkkind    init      0                                           ; Filter design, 0 to 3
 gkskip    init      0                                           ; Initialisation 0-On 1-Off, 0 to 1
 ; SLIDERS                        MIN | MAX | EXP | TYPE |     DISP   | WIDTH | HEIGHT | X   | Y
-gkfreq    init      900                                         ; Filter Cutoff, 20 to 20000
-gkamp     init      1                                           ; Output Amplitude Rescaling, 0 to 10
+gkfreq    init      900                                         ; Filter cutoff, 20 to 20000
+gkamp     init      1                                           ; Output amplitude rescaling, 0 to 10
 gkpbr     init      1                                           ; Pass Band Ripple (Chebyshev Type I and Elliptical), 0.1 to 50
 gksba     init      -60                                         ; Stop Band Attenuation (Chebyshev Type II and Elliptical), -120 to -1
 ; SET INITIAL VALUES OF FLTK VALUATORS  VALUE | HANDLE

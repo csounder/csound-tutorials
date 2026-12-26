@@ -30,10 +30,10 @@ grel@global:k init 1                                  // Release, 0.001 to 6
 gcenttmp@global:k init 0                              // Cents, -100 to 100
 gsemi@global:k init 0                                 // Semitones, -12 to 12
 gdetune@global:k init 0                               // Detune, -0.5 to 0.5
-gvoices@global:k init 12                              // Num Of Voices, 1 to 24
+gvoices@global:k init 12                              // Number of voices, 1 to 24
 gspread@global:k init 1                               // Spread, 0 to 1
-grand@global:k init 200                               // Rand Frq, 20 to 400
-grandamp@global:k init 20                             // Rand Amp, 1 to 72
+grand@global:k init 200                               // Random frequency, 20 to 400
+grandamp@global:k init 20                             // Random amplitude, 1 to 72
 seed 0
 
 turnon 22

@@ -18,8 +18,8 @@ Tab1@global:i = ftgen(1, 0, 4096, 10, 1)
 // ; by Colman O'Reilly
 // ; www.csoundforlive.com
 
-gbrr@global:k init 7                      // Bit Rate Release, 2 to 7
-glpfilt@global:k init 1800                // Low Pass, 20 to 5000
+gbrr@global:k init 7                      // Bit rate release, 2 to 7
+glpfilt@global:k init 1800                // Low pass, 20 to 5000
 gcenttmp@global:k init 0                  // Cents, -100 to 100
 gsemi@global:k init 0                     // Semitones, -12 to 12
 seed 0

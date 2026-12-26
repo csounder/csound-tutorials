@@ -36,12 +36,12 @@ asigR     limit     asigR, -1*icliplev, icliplev
           instr     1
 
 ; read widget inputs
-ktest     init      0                   ; test
-kdelay    =         0                   ; amount, 0 to 1
-kspread   init      0                   ; spread, -1 to 1
-kdrywet   init      1                   ; drywet, -1 to 1
-kbalance  init      0                   ; balance, -1 to 1
-kbypass   init      0                   ; bypass
+ktest     init      0                   ; Test
+kdelay    =         0                   ; Doubler: Amount, 0 to 1
+kspread   init      0                   ; Doubler: L/R spread, -1 to 1
+kdrywet   init      1                   ; Dry/wet, -1 to 1
+kbalance  init      0                   ; Balance, -1 to 1
+kbypass   init      0                   ; Input, mono L+R
 kgain     =         ampdb(0)
 
 ; change bypass text

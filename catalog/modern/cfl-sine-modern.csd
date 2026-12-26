@@ -22,15 +22,15 @@ gcenttmp@global:k init 0   // Cents, -100 to 100
 gsemi@global:k init 0      // Semitones, -12 to 12
 gspread@global:k init 0.5  // Spread, 0 to 1
 gdetune@global:k init 0    // Detune, -0.5 to 0.5
-glfoamp@global:k init 0    // Lfo Amp, 0 to 20
-glforate@global:k init 4.7 // Lfo Rate, 0 to 20
-gdelfo@global:k init 0.5   // Lfo Onset Delay, 0 to 30
-glfotype@global:k init 1   // LFO Shape, 0 to 5
-gatt@global:k init 0.02    // Attack, 0.001 to 6
-gdec@global:k init 0       // Decay, 0 to 1
-gsus@global:k init 1       // Sustain, 0 to 1
-grel@global:k init 1       // Release, 0.001 to 6
-gvoices@global:k init 12   // Num Of Voices, 1 to 24
+glfoamp@global:k init 0    // LFO: Amplitude, 0 to 20
+glforate@global:k init 4.7 // LFO: Rate, 0 to 20
+gdelfo@global:k init 0.5   // LFO: Onset delay, 0 to 30
+glfotype@global:k init 1   // LFO: Shape, 0 to 5
+gatt@global:k init 0.02    // Envelope: Attack, 0.001 to 6
+gdec@global:k init 0       // Envelope: Decay, 0 to 1
+gsus@global:k init 1       // Envelope: Sustain, 0 to 1
+grel@global:k init 1       // Envelope: Release, 0.001 to 6
+gvoices@global:k init 12   // Number of voices, 1 to 24
 seed 0
 
 turnon 22

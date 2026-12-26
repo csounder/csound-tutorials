@@ -29,15 +29,15 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
           instr     10                   ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkingain  init      0.13                 ; LiveGain, 0 to 1
-gkfblvl   init      0.7                  ; FBLevel, 0 to 1
-kfco      init      0.89965              ; CutFreq, 0 to 1
+gkingain  init      0.13                 ; Live gain, 0 to 1
+gkfblvl   init      0.7                  ; Feedback level, 0 to 1
+kfco      init      0.89965              ; Cut frequency, 0 to 1
 gkfco     tablei    kfco, giExp1, 1
 
 gkpitchm  init      1                    ; Modulation, 0 to 20
 gkmix     init      0.5                  ; Mix, 0 to 1
 gkamp     init      0.6                  ; Amplitude, 0 to 1
-gkskip    init      0                    ; Init
+gkskip    init      0                    ; Initial
 gkinput   init      0                    ; Input
           endif
           endin

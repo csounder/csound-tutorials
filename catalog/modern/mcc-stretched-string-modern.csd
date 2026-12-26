@@ -19,18 +19,18 @@ gOnOff@global:k init 0                   // fltk/midi
 gStrTun@global:k init 0                  // Stretched Octave Tuning On/Off
 
 // counters       min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gnparts@global:k init 20                 // N.Partials, 1 to 100
-gpartsOS@global:k init 0                 // Partials Offset, 0 to 30
+gnparts@global:k init 20                 // Number of partials, 1 to 100
+gpartsOS@global:k init 0                 // Partials offset, 0 to 30
 // value input boxes       min |  max  |  step   | type | width | height | x  | y
 gstretch@global:k init 1.003             // Stretch, -9999 to 9999
 // value display boxes   label  | width | height | x | y
 
 // sliders        min | max | exp | type |  disp    | width | height | x | y
-gbrite@global:k init 0.2                 // Attenuate Higher Partials, 0 to 100
+gbrite@global:k init 0.2                 // Attenuate higher partials, 0 to 100
 gdamp@global:k init 5                    // Damping, 0 to 50
-gattstr@global:k init 0                  // Attack Stretch, 0 to 0.2
-gdur@global:k init 12                    // Decay Time, 1 to 30
-grel@global:k init 0.5                   // Release Time, 0.01 to 10
+gattstr@global:k init 0                  // Attack stretch, 0 to 0.2
+gdur@global:k init 12                    // Decay time, 1 to 30
+grel@global:k init 0.5                   // Release time, 0.01 to 10
 gfundfrq@global:k init 150               // Fundemental Frequency (FLTK), 20 to 8000
 gvelsens@global:k init 1                 // Velocity Sensitivity (MIDI), 0 to 1
 ggain@global:k init 1                    // Gain, 0.001 to 10

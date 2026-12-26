@@ -12,15 +12,15 @@ nchnls    =         2
 0dbfs     =         1
 
           instr     1
-konoff    init      1             ; onoff
+konoff    init      1             ; On
           if konoff==0 goto SKIP  ; if on/off switch is off jump to 'SKIP' label
-kamp      init      0.5           ; amp, 0 to 1
-kfreq     init      500           ; freq, 0.1 to 20000
-kspread   init      1             ; spread, 0 to 1
+kamp      init      0.5           ; Amplitude, 0 to 1
+kfreq     init      500           ; Frequency, 0.1 to 20000
+kspread   init      1             ; Spread, 0 to 1
 asig      dust2     kamp, kfreq   ; GENERATE 'dust2' IMPULSES
 
 ; tone variation
-kToneVar  init      0             ; ToneVar, 0 to 1
+kToneVar  init      0             ; Tone var, 0 to 1
           if(kToneVar>0) then
 kcfoct    random    14-(kToneVar*10), 14
 asig      tonex     asig, cpsoct(kcfoct), 1
@@ -32,7 +32,7 @@ asigL, asigR pan2      asig, kpan
 kporttime linseg    0, 0.001, 0.05
 
 ; Lowpass Filter
-kLPF      =         20000         ; LPF, 20 to 20000
+kLPF      =         20000         ; Lowpass, 20 to 20000
           if kLPF<20000 then
 kLPF      portk     kLPF, kporttime
 asigL     clfilt    asigL, kLPF, 0, 2
@@ -40,7 +40,7 @@ asigR     clfilt    asigR, kLPF, 0, 2
           endif
 
 ; Highpass Filter
-kHPF      =         20            ; HPF, 20 to 20000
+kHPF      =         20            ; Highpass, 20 to 20000
           if kHPF>20 then
 kHPF      limit     kHPF, 20, kLPF
 kHPF      portk     kHPF, kporttime

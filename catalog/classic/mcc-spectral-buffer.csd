@@ -57,20 +57,20 @@ amix      ntrpol    ain, aresyn, kmix                   ; CREATE DRY/WET MIX
 ainL      diskin2   "fox.wav", 1, 0, 1                  ; the live input
 ainR      =         ainL
 ; ainL,ainR diskin "SynthPad.wav",1,0,1 ;USE FOR TESTING
-kspeed    init      1                                   ; speed, 0 to 4
-kbuflen   init      1                                   ; buflen, 0.1 to 20
-ksemis    init      0                                   ; semis, -24 to 24
-kcents    init      0                                   ; cents, -100 to 100
+kspeed    init      1                                   ; Speed, 0 to 4
+kbuflen   init      1                                   ; Buf size, 0.1 to 20
+ksemis    init      0                                   ; Semitones, -24 to 24
+kcents    init      0                                   ; Cents, -100 to 100
 
 kscale    =         semitone(ksemis)*cent(kcents)
 kscale    init      1
 
-kmix      init      1                                   ; mix, 0 to 1
-kfeedback init      0                                   ; FB, 0 to 1.5
-klev      init      0.5                                 ; lev, 0 to 1
+kmix      init      1                                   ; Mix, 0 to 1
+kfeedback init      0                                   ; Feedback, 0 to 1.5
+klev      init      0.5                                 ; Level, 0 to 1
 
 ; SET FFT ATTRIBUTES
-katt_table init      5                                  ; att_table, 1 to 8
+katt_table init      5                                  ; FFT size, 1 to 8
 
 ktrig     changed   katt_table
           if ktrig==1 then

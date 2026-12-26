@@ -21,7 +21,7 @@ gasig2    init      0
 
 kcps      =         p5                   ; frequenza
 knh       =         p6                   ; numero di armoniche
-klh       =         1                    ; armonica piï¿½ bassa
+klh       =         1                    ; Armonica piï¿½ bassa
 kmul      linseg    0, p3/2, 1, p3/2, 0  ; incrementa l'ampiezza delle parziali
 
 kvib      lfo       8, 2

@@ -29,12 +29,12 @@ gkinput   init      0
 
 ; SLIDERS                    MIN |  MAX | EXP | TYPE |      DISP    | WIDTH | HEIGHT | X | Y
 gkdlt     init      .31                          ; Delay Time (sec), .001 to 5
-gkmix     init      .5                           ; Dry/Wet Mix, 0 to 1
-gkfeedamt init      1.08                         ; Feedback Amount, 0 to 2
-gkamp     init      .7                           ; Output Amplitude Rescaling, 0 to 1
-gkporttime init      0.3                         ; Portamento Time, 0 to 2
-gkHPFcf   init      2000                         ; High Pass Filter Cutoff, 20 to 20000
-gkLPFcf   init      7000                         ; Low Pass Filter Cutoff, 20 to 20000
+gkmix     init      .5                           ; Dry/wet mix, 0 to 1
+gkfeedamt init      1.08                         ; Feedback amount, 0 to 2
+gkamp     init      .7                           ; Output amplitude rescaling, 0 to 1
+gkporttime init      0.3                         ; Portamento time, 0 to 2
+gkHPFcf   init      2000                         ; High pass filter cutoff, 20 to 20000
+gkLPFcf   init      7000                         ; Low pass filter cutoff, 20 to 20000
 gkingain  init      0                            ; Live Input Gain, 0 to 1
 ; SET_INITIAL_VALUES  VALUE | HANDLE
 

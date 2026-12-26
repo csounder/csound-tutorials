@@ -15,8 +15,8 @@ nchnls    =         2
 ; ; by Colman O'Reilly
 ; ; www.csoundforlive.com
 
-gkbrr     init      7                         ; Bit Rate Release, 2 to 7
-gklpfilt  init      1800                      ; Low Pass, 20 to 5000
+gkbrr     init      7                         ; Bit rate release, 2 to 7
+gklpfilt  init      1800                      ; Low pass, 20 to 5000
 gkcenttmp init      0                         ; Cents, -100 to 100
 gksemi    init      0                         ; Semitones, -12 to 12
           seed      0

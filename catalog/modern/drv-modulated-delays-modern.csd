@@ -39,7 +39,7 @@ gwave@global:i = ftgen(20, 0, 512, 8, 0, 512 / 16, rnd(2) - 1, 512 / 16, rnd(2) 
 
 instr 1
 
-  Astr:k init 1                             // presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
+  Astr:k init 1                             // Presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
   if (changed(Astr) == 1) then
 
   endif
@@ -49,58 +49,58 @@ instr 1
 
   endif
 
-  att:i = 1.174                             // att, 0.001 to 3
-  dec:i = 3.219                             // decay, 0.001 to 2
+  att:i = 1.174                             // Envelope: Attack, 0.001 to 3
+  dec:i = 3.219                             // Envelope: Decay, 0.001 to 2
   sust:i = chnget:i("sust")
-  rel:i = 5                                 // rel, 0.001 to 3
+  rel:i = 5                                 // Envelope: Release, 0.001 to 3
 
-  filtatt:i = 2.549                         // filtatt, 0.001 to 3
-  filtdecay:i = 1.846                       // filtdecay, 0.001 to 2
-  filtsust:i = 6.97                         // filtsust, 0.001 to 1
-  filtrel:i = 2.67                          // filtrel, 0.001 to 3
+  filtatt:i = 2.549                         // Filter: Attack, 0.001 to 3
+  filtdecay:i = 1.846                       // Filter: Decay, 0.001 to 2
+  filtsust:i = 6.97                         // Filtsust, 0.001 to 1
+  filtrel:i = 2.67                          // Filtrel, 0.001 to 3
 
-  vol1:k init 0.05                          // vol1, 0 to 0.1
-  vol2:k init 0.05                          // vol2, 0 to 0.1
-  oct:k init 1                              // oct, 1 to 8
+  vol1:k init 0.05                          // Volume 1, 0 to 0.1
+  vol2:k init 0.05                          // Volume 2, 0 to 0.1
+  oct:k init 1                              // Octave, 1 to 8
 
-  filt:k init 5000                          // LP, 50 to 7000
+  filt:k init 5000                          // Filter: Lowpass, 50 to 7000
 
-  klfo:k init 0                             // PWspeed, 0 to 7
-  res:k init 0.072                          // res, 0 to 0.5
-  lfo2:k init 0                             // lfo, 0.001 to 1
+  klfo:k init 0                             // Pulse width speed, 0 to 7
+  res:k init 0.072                          // Filter: Resonance, 0 to 0.5
+  lfo2:k init 0                             // LFO, 0.001 to 1
 
-  gTuning@global:k init 1                   // Tuning, 1 to 12: 5-tone ET | 6-tone ET | 7-tone ET | 8-tone ET | 9-tone ET | 10-tone ET | 11-tone ET | Third-tone | Quarter-tone | Just Intonation | Pythagorean | Custom
+  gTuning@global:k init 1                   // Tuning 2, 1 to 12: 5-tone ET | 6-tone ET | 7-tone ET | 8-tone ET | 9-tone ET | 10-tone ET | 11-tone ET | Third-tone | Quarter-tone | Just Intonation | Pythagorean | Custom
   gwave = 0                                 // oscWave
-  viba:k init 0.481                         // viba, 0 to 5
-  vibf:k init 1.297                         // vibf, 0 to 10
+  viba:k init 0.481                         // Amount, 0 to 5
+  vibf:k init 1.297                         // Frequency, 0 to 10
 
-  gpreset@global:k init 1                   // presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
+  gpreset@global:k init 1                   // Presets 2, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
 
-  gStWidth@global:k init 0.107              // StWidth, 0 to 0.2
+  gStWidth@global:k init 0.107              // Width, 0 to 0.2
   gStWidth init 0.01
-  gStMix@global:k init 0.476                // StMix, 0 to 1
+  gStMix@global:k init 0.476                // Mix, 0 to 1
 
-  grvrb@global:k init 1                     // Reverb, 0 to 1
-  grvrbsize@global:k init 0                 // RevSize, 0 to 1
-  gkhp@global:k init 0.745                  // HP, 20 to 8000
+  grvrb@global:k init 1                     // Dry/wet, 0 to 1
+  grvrbsize@global:k init 0                 // Size, 0 to 1
+  gkhp@global:k init 0.745                  // Filter: Highpass, 20 to 8000
 
-  mod:k init 2                              // mod, 0.001 to 2
-  index:k init 30                           // index, 0.001 to 20
+  mod:k init 2                              // Modulation, 0.001 to 2
+  index:k init 30                           // Index, 0.001 to 20
 
-  high:k init 1000                          // highpass, 20 to 10000
+  high:k init 1000                          // Filter: Highpass 2, 20 to 10000
 
-  centsC:k init 0                           // tuneC, -100 to 100
-  centsCs:k init 0                          // tuneC, -100 to 100
-  centsD:k init 0                           // tuneD, -100 to 100
-  centsDs:k init 0                          // tuneD, -100 to 100
-  centsE:k init 0                           // tuneE, -100 to 100
-  centsF:k init 0                           // tuneF, -100 to 100
-  centsFs:k init 0                          // tuneF, -100 to 100
-  centsG:k init 0                           // tuneG, -100 to 100
-  centsGs:k init 0                          // tuneG, -100 to 100
-  centsA:k init 0                           // tuneA, -100 to 100
-  centsAs:k init 0                          // tuneA, -100 to 100
-  centsB:k init 0                           // tuneB, -100 to 100
+  centsC:k init 0                           // Tune C, -100 to 100
+  centsCs:k init 0                          // Tune C 2, -100 to 100
+  centsD:k init 0                           // Tune D, -100 to 100
+  centsDs:k init 0                          // Tune D 2, -100 to 100
+  centsE:k init 0                           // Tune E, -100 to 100
+  centsF:k init 0                           // Tune F, -100 to 100
+  centsFs:k init 0                          // Tune F 2, -100 to 100
+  centsG:k init 0                           // Tune G, -100 to 100
+  centsGs:k init 0                          // Tune G 2, -100 to 100
+  centsA:k init 0                           // Tune A, -100 to 100
+  centsAs:k init 0                          // Tune A 2, -100 to 100
+  centsB:k init 0                           // B, -100 to 100
 
   midi:i = cpsmidinn(p4)
   note:i = midi % 12
@@ -155,7 +155,7 @@ instr 1
 
   filtlfo:k = lfo:k(300, lfo2)
 
-  type:k init 0                             // filtertype
+  type:k init 0                             // Filter: Type
 
   in1:a = vco2(gate, (cps * oct * kf) + vib, 2, krand)
   in2:a = vco2(gate, ((cps + (cps * 0.01)) * oct * kf) + vib, 2, krand) // PW osc

@@ -20,17 +20,17 @@ gOnOff@global:k init 1                      // On/Off
 // value display boxes    width | height | x |  y
 
 // sliders                   min  |  max | exp | type |   disp     | width | height | x | y
-gbasefreq@global:k init 100                 // Base Frequency, 20 to 20000
+gbasefreq@global:k init 100                 // Base frequency, 20 to 20000
 // xy panels          minx | maxx | miny | maxy | expx | expy |   dispx   | dispy  | width | height | x | y
 gindex@global:k init 3
 // sliders                   min  |   max | exp | type |   disp     | width | height | x | y
-gCarAmp@global:k init 0.2                   // Carrier Amplitude, 0 to 1
+gCarAmp@global:k init 0.2                   // Carrier amplitude, 0 to 1
 // borders    itype, ifont, isize, iwidth, iheight, ix, iy
 
 // text boxes         min | max | step | type | width | height | x  | y
 gCarRatio@global:k init 1                   // , .125 to 8
 gModRatio@global:k init 1                   // , .125 to 8
-gPeakDev@global:k init 0                    // Peak Deviation, 0 to 10000
+gPeakDev@global:k init 0                    // Peak deviation, 0 to 10000
 // text boxes          type | font | size | width | height | x | y
 
 // instructions and info panel

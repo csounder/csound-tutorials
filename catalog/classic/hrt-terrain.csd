@@ -21,19 +21,19 @@ giExp1    ftgen     0, 0, 129, -25, 0, 1.0, 128, 8000.0 ; TABLE FOR EXP SLIDER
 ktrig     metro     10
           if (ktrig == 1) then
 ; SLIDERS
-kfreq     init      0.666606              ; Freq, 0 to 1
+kfreq     init      0.666606              ; Frequency, 0 to 1
 gkfreq    tablei    kfreq, giExp1, 1
 
-gkcx      init      0.2                   ; XCentre, 0 to 1
-gkcy      init      0.7                   ; YCentre, 0 to 1
-gkrx      init      0.3                   ; XRadius, 0 to 5
-gkry      init      0.3                   ; YRadius, 0 to 5
+gkcx      init      0.2                   ; X center, 0 to 1
+gkcy      init      0.7                   ; Y center, 0 to 1
+gkrx      init      0.3                   ; X radius, 0 to 5
+gkry      init      0.3                   ; Y radius, 0 to 5
 gkamp     init      0.4                   ; Amplitude, 0 to 1
-gkAtt     init      1.2                   ; Attack, 0.01 to 10
+gkAtt     init      1.2                   ; Attack time, 0.01 to 10
 gkRel     init      5                     ; Release, 0.01 to 10
-gkRvbSnd  init      0.5                   ; Reverb, 0 to 1
-gkJitX    init      0.05                  ; XJitter, 0 to 0.5
-gkJitY    init      0.05                  ; YJitter, 0 to 0.5
+gkRvbSnd  init      0.5                   ; Reverb amount, 0 to 1
+gkJitX    init      0.05                  ; X radius jitter amount, 0 to 0.5
+gkJitY    init      0.05                  ; Y radius jitter amount, 0 to 0.5
 ; X Wave
 gk1_1     init      1                     ; 1_1, 0 to 1
 gk1_2     init      0                     ; 1_2, 0 to 1
