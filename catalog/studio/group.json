@@ -1,0 +1,94 @@
+[
+ {
+  "t": "The pioneers",
+  "s": "Risset, Chowning, Dodge and Jerse wrote these for a computer that took minutes to answer. Now they answer to a key.",
+  "l": [
+   "risset-rissetbell",
+   "risset-rissetclarinet",
+   "dodge-326a",
+   "dodge-48br1",
+   "dodge-48wd1",
+   "dodge-48cl",
+   "dodge-411b",
+   "dodge-string",
+   "accci-20_10_1",
+   "accci-33_01_2",
+   "book-chowningfm"
+  ]
+ },
+ {
+  "t": "Synthesizers that had only a score",
+  "s": "Analog models, pads and moving waves. Every number in the score is a fader.",
+  "l": [
+   "cook-analogsynth",
+   "cook-steppedwave",
+   "cook-scanner",
+   "cook-waveosc",
+   "cook-buzz",
+   "comajuncosas-solinapad",
+   "comajuncosas-analogpad1",
+   "comajuncosas-iteratedsine",
+   "mikelson-analog1",
+   "mikelson-anbass2"
+  ]
+ },
+ {
+  "t": "Voices, strings and pipes",
+  "s": "Formants and physical models.",
+  "l": [
+   "cook-chant",
+   "cook-soprano",
+   "mikelson-femahh",
+   "mikelson-myguitar",
+   "mikelson-cookwgclar",
+   "book-pinkston",
+   "accci-15_01_4"
+  ]
+ },
+ {
+  "t": "The DX7 in Csound",
+  "s": "The electric pianos, harpsichord, strings and basses of the famous synthesizer. The operators are in the tables of the score.",
+  "l": [
+   "varo-05elecpiano1",
+   "varo-07harpsichord",
+   "varo-13marimba",
+   "varo-15bells",
+   "varo-17drawbar",
+   "varo-35pluckbass",
+   "varo-50strings2",
+   "varo-53synvocals1"
+  ]
+ },
+ {
+  "t": "Each key plays another note of the score",
+  "s": "Textures, bells, drums and voices. Every note has its own settings, so the keyboard is a row of presets.",
+  "l": [
+   "book-trapped",
+   "cps-boulanger-genbell-3",
+   "costello-surface",
+   "mit-mcadams1",
+   "man-fmvoice",
+   "accci-02_01_3",
+   "cps-ffitch-stalactite",
+   "net-hurican1",
+   "washington-ins2",
+   "mikelson-crickets",
+   "rst-electric-priest"
+  ],
+  "km": 1
+ },
+ {
+  "t": "Keyboards of the Library, now with the rack",
+  "s": "These had a keyboard before. The Studio adds the sequencer, presets, recording and effects.",
+  "l": [
+   "cfl-blue",
+   "cfl-emerald",
+   "cfl-taupe",
+   "cbg-fof-choir",
+   "cqt-b6-hammond",
+   "mcc-clavinet",
+   "knk-deep-gong",
+   "syl-supersaw"
+  ]
+ }
+]
