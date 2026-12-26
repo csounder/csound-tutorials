@@ -15,9 +15,9 @@ gWavesetL@global:a init 0
 gWavesetR@global:a init 0
 
 instr LiveFX1
-  WavesetLvl:k init 0.96                 // Waveset, 0 to 1
-  InputGain:k init 1                     // Input gain, 0 to 1
-  aL:a = diskin2:a("sing.wav", 1, 0, 1)  // in place of the live input
+  WavesetLvl:k init 0.96                                  // Waveset, 0 to 1
+  InputGain:k init 1                                      // Input gain, 0 to 1
+  aL:a = diskin2:a("sing.wav", 1, 0, 1)                   // in place of the live input
   aR:a = aL
 
   aL = aL * InputGain
@@ -28,9 +28,9 @@ instr LiveFX1
 endin
 
 instr Waveset
-  WavesetModL:k init 3                   // Waveset change left, 1.1 to 14
-  WavesetModR:k init 14                  // Waveset change right, 1.2 to 24
-  DryWetKnob:k init 0.99                 // Dry/wet, 0 to 1
+  WavesetModL:k init 3                                    // Waveset change left, 1.1 to 14
+  WavesetModR:k init 14                                   // Waveset change right, 1.2 to 24
+  DryWetKnob:k init 0.99                                  // Dry/wet, 0 to 1
   denorm gWavesetL, gWavesetR
   MovedL:k = changed2(WavesetModL)
   if MovedL=1 then
@@ -47,8 +47,8 @@ instr Waveset
 UPDATE:
   Gate:k = adsr:k(0.1, 0.1, 1, 0.1)
 
-  aL:a = waveset(gWavesetL * Gate, WavesetModL)
-  aR:a = waveset(gWavesetR * Gate, WavesetModR)
+  aL:a = waveset(gWavesetL * Gate, WavesetModL, 44100 * 12) // memory for twelve seconds
+  aR:a = waveset(gWavesetR * Gate, WavesetModR, 44100 * 12) // memory for twelve seconds
 
   DryWet:k = DryWetKnob
 

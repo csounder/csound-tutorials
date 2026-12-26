@@ -1,4 +1,4 @@
-import{mylist}from'./mylist.js';import{counts}from'./counts.js';
+import{mylist}from'./mylist.js';import{counts}from'./counts.js';import{lists}from'./lists.js';
 const TOTAL=4641,AUTH=402;
 /* The Csound Catalogue: browse, listen, compare, change and play */
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],app=$('#app');
@@ -35,6 +35,7 @@ const row=e=>`<li>${pv(e.id)}<div><h3><a href="#/i/${e.id}">${es(e.t)}</a></h3><
 const MOVED={'book-twoinc1':'cps-boulanger-two-movements'};
 const CT=counts({mem,by,online:/^csound-tutorials\.netlify\.app$/.test(location.hostname)&&!MGR});
 const ML=mylist({heart:(i,on)=>{CT.heart(i,on);const c=$('#ct');if(c&&location.hash.startsWith('#/i/'+i))c.textContent=CT.line(i)},$,$$,es,by,mem,pv,app,load:i=>load(i),file:(n,b)=>file(n,b),moved:MOVED,style:()=>style,mark:()=>mark()});
+const LS=lists({$,$$,es,L,by,moved:MOVED,pv,mark:()=>{mark();ML.paint()},heart:i=>ML.heart(i),addAll:l=>ML.add(l),manager:MGR});
 const opt=(l,v,all)=>`<option value="">${all}</option>`+l.map(([k,n])=>`<option value="${es(k)}"${k===v?' selected':''}>${es(n)}</option>`).join('');
 const TYPES=()=>[...new Set(['Instrument','Composition','Etude','Sketch',...L.map(e=>e.w)])];
 function browse(){
@@ -76,9 +77,9 @@ const drc=()=>{app.innerHTML=`<div class="w"><div class="hero"><h1>For Dr.C, and
 const cache={};
 async function load(id){if(cache[id])return cache[id];const x=ED[id],[j,c]=await Promise.all([fetch(`i/${id}.json`).then(r=>r.json()),x?.c?fetch(`${EDITS}?id=${id}`).then(r=>r.json()).catch(()=>({})):{}]);j.near=j.near.filter(([i])=>by[i]);if(x)for(const k of['about','tryit','note','noteBy']){j['_'+k]=j[k];if(x[k]!=null)j[k]=x[k]}for(const k of['classic','modern'])if(c[k]){j[k]=c[k];j.edited=1}return cache[id]=j}
 async function inst(id){if(MOVED[id]){location.replace('#/i/'+MOVED[id]);return{}}const e=by[id];if(!e){app.innerHTML='<div class="w hero"><h1>Not here</h1><p>There is no instrument with this name. <a href="#/">Go to the catalog</a>.</p></div>';return{}}
- const j=await load(id),P=D.paths.find(p=>p.id===Q.path&&p.l.includes(id)),n=P?.l.indexOf(id);if(route.now!==location.hash)return{};
+ if(Q.path.startsWith('list:'))await LS.ready;const j=await load(id),PL=Q.path.startsWith('list:')?LS.get(Q.path.slice(5)):null,P=PL?.l.includes(id)?{...PL,id:Q.path}:D.paths.find(p=>p.id===Q.path&&p.l.includes(id)),n=P?.l.indexOf(id);if(route.now!==location.hash)return{};
  const text={},code=()=>text[style]??j[style];
- app.innerHTML=`<div class="w">${P?`<div class="pathnav"><span>${es(P.t)}: ${n+1} of ${P.l.length}</span>${n?`<a class="btn" href="#/i/${P.l[n-1]}?path=${P.id}">Back</a>`:''}${P.l[n+1]?`<a class="btn" href="#/i/${P.l[n+1]}?path=${P.id}">Next: ${es(by[P.l[n+1]].t)}</a>`:'<a class="btn" href="#/paths">All paths</a>'}</div>`:'<p class="cr"><a href="#/">Catalog</a></p>'}
+ app.innerHTML=`<div class="w">${P?`<div class="pathnav"><span>${es(P.t)}: ${n+1} of ${P.l.length}</span>${n?`<a class="btn" href="#/i/${P.l[n-1]}?path=${P.id}">Back</a>`:''}${P.l[n+1]?`<a class="btn" href="#/i/${P.l[n+1]}?path=${P.id}">Next: ${es(by[P.l[n+1]].t)}</a>`:PL?`<a class="btn" href="${PL.u}/${PL.id}">Back to the list</a>`:'<a class="btn" href="#/paths">All paths</a>'}</div>`:'<p class="cr"><a href="#/">Catalog</a></p>'}
  <div class="hero" style="padding-top:14px"><h1>${es(e.t)}</h1><p class="ui" style="font:600 17px Archivo,Arial;margin:0 0 14px">${es(e.by)}<br><a href="#/?src=${encodeURIComponent(e.r)}" style="font-weight:400">${es(D.src[e.r][0])}</a>${bookof(e.bk||e.r)}${bylinks(e.by)}</p><p class="lead">${es(j.about)}</p></div>
  <div class="facts"><a href="#/?type=${encodeURIComponent(e.w)}">${es(e.w)}</a><a href="#/?kind=${encodeURIComponent(e.k)}">${es(KN[e.k])}</a>${e.q.filter(t=>TN[t]!==KN[e.k]).map(t=>`<a href="#/?tech=${t}">${TN[t]}</a>`).join('')}<span>${lev[e.l]}</span>${e.f?'<a href="#/?fav=1">Dr. B\'s favorite</a>':''}${ML.button(id)}</div>
  <p class="ui" id="ct" style="font-size:15px;color:var(--soft);margin:8px 0 0"></p>
@@ -136,7 +137,13 @@ function knobs(csd){const L=csd.split('\n'),K=[],head=[];let TYN={},ins=null,on=
   const T=mod?`${m[1]}${m[2]}${m[3]||''}${m[4]||(ty?'':rate==='k'?':k':':i')}${m[5]||''}`:m[1]+m[2],at0=rate==='k'; /* i(kx) must find the value too */
   return mod?(at0?`${T} init chnget:i("${id}")\n${m[1]}${m[2]} = chnget:k("${id}")`:`${T} = chnget:${rate}("${id}")`):(at0?`${T} init chnget:i("${id}")\n`:'')+`${T} chnget "${id}"`});
  if(K.length&&H>=0)O[H]+='\n'+K.map(k=>`chnset ${k.v}, "${k.id}"`).join('\n');
- return{K,ph,bend,code:O.join('\n').replace(/(<CsScore>)([\s\S]*)(<\/CsScore>)/,(_,a,s,c)=>a+'\ni 9990 0 36000\n'+(ph?ph.rest(s)+'\nf 0 36000':hold(s))+'\n'+c)}}
+ return{K,ph,bend,code:held3(O.join('\n'),ph).replace(/(<CsScore>)([\s\S]*)(<\/CsScore>)/,(_,a,s,c)=>a+'\ni 9990 0 36000\n'+(ph?ph.rest(s)+'\nf 0 36000':hold(s))+'\n'+c)}}
+/* an instrument that shapes the sound with the length of the note (p3) needs one: a held key gets a long note, and a fade when the key goes up */
+function held3(code,ph){if(!ph||!/^\d+$/.test(ph.n))return code;const re=new RegExp('(^[ \\t]*instr[ \\t]+'+ph.n+'\\b[^\\n]*\\n)([\\s\\S]*?)(^[ \\t]*endin)','m'),m=code.match(re);if(!m)return code;let t=m[2].replace(/(;|\/\/).*/g,'');for(const o of code.matchAll(/^[ \t]*opcode[ \t]+(\w+)([\s\S]*?)^[ \t]*endop/gm))if(new RegExp('\\b'+o[1]+'\\b').test(m[2])&&/\bp3\b/.test(o[2]))t+=o[2].replace(/(;|\/\/).*/g,'');
+ if(!/\bp3\b|\bdeclick\b/.test(t)||/linsegr|expsegr|transegr|cossegr|madsr|mxadsr|linenr|envlpxr|xtratim|release|^\s*p3\s*(:i)?\s*=/m.test(t))return code;
+ const falls=t.split('\n').some(l=>/\bp3\b/.test(l)&&/expon|expseg|transeg|cosseg/.test(l)&&!/([\w.* ]+),\s*p3[^,]*,\s*\1\s*[,)]/.test(l))||/linseg:a\([^)]*p3[^,]*, ?0\)/.test(t),len=falls?6:3600;
+ const body=m[2].replace(/^([ \t]*)(outs|outall|out)([ \t]+|\()([^\n;]*?)(\)?)([ \t]*(?:;|\/\/)[^\n]*)?$/gm,(q,i,o,b,x,z,c)=>{if(b!=='(')x+=z;const A=[];let d=0,w='';for(const h of x){if(h===','&&!d){A.push(w);w='';continue}if('(['.includes(h))d++;if(')]'.includes(h))d--;w+=h}A.push(w);const y=A.map(v=>`(${v.trim()})*aknrel`).join(', ');return`${i}${o}${b==='('?`(${y})`:' '+y}`});if(body===m[2])return code;
+ return code.replace(re,(q,h,b,e)=>h+'aknrel linsegr 1, 1, 1, .12, 0\n'+body+e).replace(`event_i "i", ${ph.n}+p4/1000, 0, -1, p4, p5`,`event_i "i", ${ph.n}+p4/1000, 0, ${len}, p4, p5`).replace(`event_i "i", -(${ph.n}+p4/1000), 0, 0, p4, 0`,`turnoff2 ${ph.n}+p4/1000, 4, 1`)}
 /* instruments that were made for a MIDI keyboard carry a phrase in the score: p4 = key, p5 = velocity */
 function phrase(csd){const sc=(csd.match(/<CsScore>([\s\S]*)<\/CsScore>/)||[])[1]||'',i=sc.search(/(?:;|\/\/) *a phrase for the keyboard/);if(i<0){const d=sc.match(/a MIDI keyboard can play instrument (\d+):[^\n]*\n\s*(i[ \t]*(\d+)[ \t]+0[ \t]+\d+[ \t]+0[ \t]+0[^\n]*)/);if(!d)return null;const N=[[0,.6,48,100],[.6,.6,55,80],[1.2,.6,60,90],[1.8,.6,63,85],[2.4,.6,67,95],[3,.6,72,110],[3.6,.6,70,90],[4.2,1.2,67,80],[5.4,2.6,48,85],[5.4,2.6,60,85],[5.4,2.6,63,85],[5.4,2.6,67,85]];return{n:d[1],N,len:8.2,drone:d[3],rest:s=>hold(s.replace(d[2],''))}}const L=sc.slice(i).split('\n'),N=[];let n=null;
  for(const l of L.slice(1)){const m=l.match(/^[ \t]*i[ \t]*("?[\w]+"?)[ \t]+([\d.]+)[ \t]+([\d.]+)[ \t]+(\d+)[ \t]+(\d+)[ \t]*$/);if(!m||n&&m[1]!==n)continue;n=m[1];N.push([+m[2],+m[3],+m[4],+m[5]])}
@@ -226,9 +233,9 @@ async function saveWav(src,need,name,b,say,con){hush();if(run)await stop();let o
 let page=null;
 async function route(){const h=route.now=location.hash,[,v='',id='']=h.split('?')[0].split('/');wav?.();if(run)stop();hush();
  $$('nav [data-v]').forEach(a=>a.dataset.v===(v==='i'?'':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const V={'':browse,map,same,paths,families:fams,sources,drc,mine:ML.page};
- try{page=v==='i'?await inst(decodeURIComponent(id)):(V[v]||browse)()}catch(e){app.innerHTML='<div class="w hero"><h1>This page did not load</h1><p>Check the connection and try again.</p></div>'}
+ const V={'':browse,map,same,paths,families:fams,sources,drc,mine:ML.page,favorites:LS.page,top10:LS.page};
+ try{page=v==='i'?await inst(decodeURIComponent(id)):await(V[v]||browse)()}catch(e){app.innerHTML='<div class="w hero"><h1>This page did not load</h1><p>Check the connection and try again.</p></div>'}
  const t=$('h1',app)?.textContent;document.title=(t&&t!=='Dr.B\'s Csound Instrument Library'?t+' | ':'')+'Dr.B\'s Csound Instrument Library';mark();ML.paint()}
 let first=1;addEventListener('hashchange',()=>{scrollTo(0,0);route().then(()=>app.focus({preventScroll:true}))});route();
-self.catalog={get run(){return run},get style(){return style},D,by,load,types:TYPES,orig:id=>OR[id]||(({f,t,by:b,s,w,k,r})=>({f,t,by:b,s,w,k,r,p:JSON.stringify(D.paths.filter(p=>p.l.includes(id)).map(p=>p.id).sort())}))(by[id]||{})};
+self.catalog={lists:LS,get run(){return run},get style(){return style},D,by,load,types:TYPES,orig:id=>OR[id]||(({f,t,by:b,s,w,k,r})=>({f,t,by:b,s,w,k,r,p:JSON.stringify(D.paths.filter(p=>p.l.includes(id)).map(p=>p.id).sort())}))(by[id]||{})};
 if(MGR)import('./manager.js').then(m=>m.start(self.catalog)).catch(()=>{});
