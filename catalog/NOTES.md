@@ -153,3 +153,7 @@ Tests: own/bulk.py N OFFSET (all originals of the Library), own/test.py, own/tes
 ## Panels: sliders, choices and presets (December 26, 2026)
 A knob in the code is a line such as: kcut init 800 ; Cutoff, 100 to 5000. A choice has names: kwave init 2 ; Wave, 0 to 3: sine | saw | square | triangle. The page and the Studio show a menu for it. The same variable, title, range and value twice is one knob. gui/restore.py put the ranges and names of the original CsoundQt and Cabbage panels back (149 instruments), and the presets of ten CsoundQt instruments (j.pre in catalog/i, gui/pre.json): Pipe Synth 21, B6 Hammond 11, Phase Mod Synth 9, the FM instruments by McCurdy. gui/apply.py brings changes of out/ to the pages. The faders of the Studio find the knobs of the modern code by their names.
 gui/hand.py: block diagrams drawn by hand for 43 instruments that dia.py could not draw. Every instrument of the Library has a diagram now.
+
+## Save as standalone (December 26, 2026)
+studio/alone.js makes one HTML file from the panel of the Studio: the data of STU.build with the faders and CC numbers as they are, the presets of the user as "My presets", the sound files as data URLs, midi.js, and csound.js packed with gzip (about 5 MB). It works from file:// without the internet. Test: open it in a browser that is offline.
+Panels with more than 14 knobs fill all three columns (core.js, occ).
