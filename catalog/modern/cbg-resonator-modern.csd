@@ -93,12 +93,12 @@ endop
 
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.005, 1, 0.05)         // create a variable function that rapidly ramps up to a set value
-  basemode:k init 1                                       // basemode
+  basemode:k init 1                                       // basemode, 1 to 2: Dial | MIDI
   gDetune@global:k init 0                                 // Detune
   gDetuneAmt@global:k init -10                            // DetuneAmt, -50 to 50
   gHPFres@global:k init 0                                 // HPFres, 0 to 1
   gLPFres@global:k init 0                                 // LPFres, 0 to 1
-  gBPFmode@global:k init 1                                // BPFmode
+  gBPFmode@global:k init 1                                // BPFmode, 1 to 6: Off | 12 dB/oct | 24 dB/oct | 36 dB/oct | 48 dB/oct | 60 dB/oct
   gBPF_Ratio@global:k = 1.5                               // BPF_Ratio, 0.1 to 32
   gBPF_Ratio = portk(gBPF_Ratio, porttime)
   gBPFBW@global:k init 0.1                                // BPFBW, 0.01 to 2
@@ -126,16 +126,16 @@ loop:
   gnum@global:k init 10                                   // num, 1 to 80
   gsep@global:k init 2                                    // sep, -11 to 11
 
-  gsepmode@global:k = 1                                   // sepmode
+  gsepmode@global:k = 1                                   // sepmode, 1 to 3: octs.total | hertz | octs.adjacent
   gsepmode = gsepmode - 1
 
-  gscl@global:k = 2                                       // scl
+  gscl@global:k = 2                                       // scl, 1 to 3: none | peak response | RMS
   gscl = gscl - 1
 
-  ginput@global:k init 1                                  // input
-  gHPFmode@global:k init 1                                // HPFmode
+  ginput@global:k init 1                                  // input, 1 to 2: Live | Noise
+  gHPFmode@global:k init 1                                // HPFmode, 1 to 7: Off | 12dB/oct | 24dB/oct | 36dB/oct | 48dB/oct | 60dB/oct | Resonant
   HPF_Ratio:k = 0.1                                       // HPF_Ratio, 0.1 to 16
-  gLPFmode@global:k init 1                                // LPFmode
+  gLPFmode@global:k init 1                                // LPFmode, 1 to 7: Off | 12dB/oct | 24dB/oct | 36dB/oct | 48dB/oct | 60dB/oct | Resonant
   LPF_Ratio:k = 32                                        // LPF_Ratio, 0.1 to 32
   kbf = portk(kbf, porttime)                              // smooth movement of slider variables
   sep:k = portk(gsep, porttime)
@@ -179,7 +179,7 @@ loop:
   mididefault 1, MIDIflag                                 // IF NOTE IS MIDI ACTIVATED REPLACE iMIDIflag WITH '1'
 
   if MIDIflag == 1 then                                   // if this is a MIDI activated note...
-  Tuning:i = 1                                            // Tuning
+  Tuning:i = 1                                            // Tuning, 1 to 18: 12-TET | 24-TET | 12-TET rev. | 24-TET rev. | 10-TET | 36-TET | Just C | Just C# | Just D | Just D# | Just E | Just F | Just F# | Just G | Just G# | Just A | Just A# | Just B
   cps:i = cpstuni(p4, gTTable1 + Tuning - 1)
   Bend:k init 0
   Bend = portk(Bend, porttime * 5)

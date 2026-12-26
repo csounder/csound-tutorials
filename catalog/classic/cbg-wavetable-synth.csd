@@ -1981,7 +1981,7 @@ gklevel   init      1                                           ; level, 0 to 2
 gkRvbMix  init      1                                           ; RvbMix, 0 to 1
 gkRvbSize init      0.4                                         ; RvbSize, 0.3 to 1
 
-kInstr    init      1                                           ; Instr
+kInstr    init      1                                           ; Instr, 1 to 18: Clarinet | Bass Clarinet | C.bass Clarinet | Oboe | Bassoon | C.bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Horn P | Horn F | B.Trb.Harmon Mute | B.Trb.Cup Mute | B.Trb.Open
 ktrig     changed   kInstr
           if ktrig==1 then
           reinit    UPDATE

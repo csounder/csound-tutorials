@@ -23,7 +23,7 @@ giLongSine ftgen     0, 0, 131073, 9, 1200, 1, 0
 ktrig     metro     10
           if (ktrig == 1) then
 ; SLIDERS
-gkrate    init      0.009                           ; Rate
+gkrate    init      0.009                           ; Rate, -0.1 to 0.1
 kGSpeed   init      0.5                             ; GSpeed, 0 to 1
 gkGSpeed  tablei    kGSpeed, giExp1, 1
 
@@ -36,7 +36,7 @@ gk6       init      0.48888889                      ; K6, 0 to 1
 gk7       init      0.48888889                      ; K7, 0 to 1
 gk8       init      0.48888889                      ; K8, 0 to 1
 
-gkOutGain init      0.2                             ; OutGain
+gkOutGain init      0.2                             ; OutGain, 0 to 1
 
 ; COUNTERS
 gklayers  init      8                               ; Layers, 2 to 8
@@ -46,7 +46,7 @@ ktrig_layer changed   gklayers
 gkSineOnOff init      0                             ; SineOnOff
 
 ; MENUS
-gkAmpWindow init      0                             ; AmpWindow
+gkAmpWindow init      0                             ; AmpWindow, 0 to 2: Half-sine | Bartlett (triangle) | Blackman-Harris
 
 ; AUDIO FILE CHANGE / LOAD IN TABLES
 Sfile_new strcpy    ""                              ; INIT TO EMPTY STRING

@@ -91,7 +91,7 @@ aR        moogladder aR, cpsoct(kLPF), kLPF_res
 kshift    init      0.5    ; shift
 kwidth    init      0.3    ; width
 kgain     init      1      ; Gain, 0 to 1
-kPassRej  init      1      ; PassRej
+kPassRej  init      1      ; PassRej, 1 to 3: Bandpass | Bandreject | Bypass
 
 kTestSound init      0     ; TestSound
 kSmoothing init      0.03  ; Smoothing, 0 to 0.1

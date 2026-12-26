@@ -31,7 +31,7 @@ instr 1
   gloop@global:k init 0                  // loop
   gtranspose@global:k init 0             // transpose, -48 to 24
   gspeed@global:k init 1                 // speed, -4 to 4
-  ginterp@global:k init 3                // interp
+  ginterp@global:k init 3                // interp, 1 to 4: No interp. | Linear | Cubic | Point Sinc
   greverse@global:k init 0               // reverse
   glevel@global:k init 1                 // level, 0 to 3
   gSfilepath = "808loop.wav"             // filename
@@ -78,7 +78,7 @@ instr 2
   iFileLen:i = filelen(gSfilepath)       // derive chosen sound file length
   NChns:i = filenchnls(gSfilepath)       // derive the number of channels (mono=1 / stereo=2) from the chosen sound file
   inskip:i = 0                           // inskip, 0 to 1
-  loop:i = 0                             // loop
+  loop:i = 0                             // loop, 0 to 1: off | on
   trig:k = changed(gloop, ginterp)       // if loop setting or interpolation mode setting
   if trig == 1 then                      // if loop setting has been changed...
   reinit RESTART                         // reinitialise from label RESTART
@@ -120,7 +120,7 @@ instr 3
   if iStrLen > 0 then                    // if string length is greater than zero (i.e. a file has been selected) then...
   MidiRef:i = 60                         // MidiRef, 0 to 127
   inskip:i = 0                           // inskip, 0 to 1
-  loop:i = 0                             // loop
+  loop:i = 0                             // loop, 0 to 1: off | on
   AttTim:i = 0                           // AttTim, 0 to 5
   RelTim:i = 0.05                        // RelTim, 0.01 to 5
   if AttTim > 0 then

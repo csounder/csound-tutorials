@@ -14,12 +14,12 @@ nchnls = 2
 gsine@global:i = ftgen(0, 0, 4096, 10, 1)   // a sine wave function table is defined
 
 instr 10                                    // gui
-  gfreq@global:k init 0.2                   // Frequency_Rotation
+  gfreq@global:k init 0.2                   // Frequency_Rotation, -5 to 5
   gAmpDepth@global:k init 0.702             // Central_Edge, 0 to 1
   gAmpPhase@global:k init 0.5               // Orientation, 0 to 1
-  gPanDepth@global:k init 0.518             // Panning_Width
+  gPanDepth@global:k init 0.518             // Panning_Width, 0 to 1
   gDopDep@global:k init 0.0418              // Doppler_Depth, 0 to 0.1
-  gOutGain@global:k init 0.7                // Output_Gain
+  gOutGain@global:k init 0.7                // Output_Gain, 0 to 1
 endin
 
 instr 1

@@ -32,11 +32,11 @@ endop
 instr 10                     // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gInGain@global:k init 0.5  // Live_Gain
-  gDetGain@global:k init 0   // Detect_Gain
-  gthresh@global:k init 0    // Gate_Threshold
-  gloknee@global:k init 48   // Low_Knee
-  ghiknee@global:k init 60   // High_Knee
+  gInGain@global:k init 0.5  // Live_Gain, 0 to 1
+  gDetGain@global:k init 0   // Detect_Gain, 0 to 1
+  gthresh@global:k init 0    // Gate_Threshold, 0 to 120
+  gloknee@global:k init 48   // Low_Knee, 0 to 100
+  ghiknee@global:k init 60   // High_Knee, 0 to 100
   ratio:k init 0.552         // Ratio, 0 to 1
   gratio@global:k = tablei:k(ratio, gExp100, 1)
 
@@ -46,12 +46,12 @@ instr 10                     // gui
   rel:k init 0.666           // Release, 0 to 1
   grel@global:k = tablei:k(rel, gExp1, 1)
 
-  glook@global:k init 0.1    // Look_Ahead
+  glook@global:k init 0.1    // Look_Ahead, 0 to 1
   kgain:k init 0.964         // Gain, 0 to 1
   ggain@global:k = tablei:k(kgain, gExp2, 1)
 
-  ginput@global:k init 1     // Input
-  gdetect@global:k init 1    // Detect
+  ginput@global:k init 1     // Input, 0 to 1: Live Input | Audio File
+  gdetect@global:k init 1    // Detect, 0 to 1: Live Input | Audio File
   endif
 endin
 

@@ -32,9 +32,9 @@ kTrem     init      0    ; trem, 0 to 5
 kFtrem    init      5    ; ftrem, 0.1 to 20
 iDim      =         8    ; dim, 2 to 8
 iSeq1     =         4    ; seq1
-iSeq2     =         3    ; seq2
+iSeq2     =         3    ; seq2, 1 to 3: all | 0 | odd
 iFexp     =         1    ; fexp, 0 to 3
-iXmode    =         0    ; xmode
+iXmode    =         0    ; xmode, 0 to 1: off | on
 iXarat    =         0    ; xarat, -0.99 to 0.99
 iArat     =         1    ; arat, 0.001 to 999
 ifdamp    =         0    ; pdecay, 0 to 1

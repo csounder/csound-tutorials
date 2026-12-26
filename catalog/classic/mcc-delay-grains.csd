@@ -43,8 +43,8 @@ kAmpSpread init      0.5                                  ; AmpSpread, 0 to 1
 kFiltSpread init      0.5                                 ; FiltSpread, 0 to 1
 kreverse  init      0                                     ; reverse, 0 to 1
 kampdecay init      0.5                                   ; ampdecay, 0 to 1
-kwindow   init      1                                     ; window
-kDlyDst   init      1                                     ; DlyDst
+kwindow   init      1                                     ; window, 1 to 5: Hanning | Half Sine | Decay 1 | Decay 2 | Gate
+kDlyDst   init      1                                     ; DlyDst, 1 to 3: Exp. | Lin. | Log
 kmix      init      1                                     ; mix, 0 to 1
 klevel    init      1                                     ; level, 0 to 2
 

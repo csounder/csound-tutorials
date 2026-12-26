@@ -68,10 +68,10 @@ instr 1
   stages:k init 8                                         // stages, 1 to 64
   level:k init 1                                          // level, 0 to 1
   mix:k init 0.5                                          // mix, 0 to 1
-  shape:k init 1                                          // shape
+  shape:k init 1                                          // shape, 1 to 7: Triangle | Sine | Square | Saw | Saw | Rand.Int | Rand.S&H
 
   // input
-  input:k init 1                                          // input
+  input:k init 1                                          // input, 1 to 3: Live | Tone | Noise
   if input=1 then
   a1:a = diskin2:a("fox.wav", 1, 0, 1)                    // the live input
   a2:a = a1

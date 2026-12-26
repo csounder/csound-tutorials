@@ -233,8 +233,8 @@ kNIter    init      1                             ; NIter, 1 to 10
 
 kDelay    =         0.1                           ; Delay, 0.01 to 4
 kSmooth   init      0                             ; Smooth, 0 to 99
-kMode     init      1                             ; Mode
-kIntervalMode init      1                         ; IntervalMode
+kMode     init      1                             ; Mode, 1 to 3: Feedback | Iteration | Harmonic
+kIntervalMode init      1                         ; IntervalMode, 1 to 2: Semitone | Ratio
 
           if changed(kIntervalMode)==1 then       ; semitones mode
           if kIntervalMode==1 then
@@ -283,7 +283,7 @@ kSemitones =         log2(kRatio)*12
           endif
 
 iMaxDelay =         4
-kWindow   init      1                             ; Window
+kWindow   init      1                             ; Window, 1 to 7: Hanning | Triangle | Half Sine | Square | Pulse | Perc. | Rev.Perc.
 
           if changed(kWindow)==1 then
           reinit    UPDATE
@@ -292,7 +292,7 @@ UPDATE:
 iWfn      =         giHanning + i(kWindow) - 1
 
           if kMode==1 then
-kFBMethod init      1                             ; FBMethod
+kFBMethod init      1                             ; FBMethod, 1 to 2: Indiv. | Global
 
           if kFBMethod==1 then
 aPS_L, aPS_R pitchshifter aInL, aInR, kRatio, kFeedback, kDelay, kSmooth, iMaxDelay, iWfn

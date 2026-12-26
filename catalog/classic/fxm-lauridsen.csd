@@ -27,7 +27,7 @@ aright    =         ain + adelay1
 gainput   diskin2   "fox.wav", 1, 0, 1  ; the live input
 ; gainput diskin2 "file.wav", 1
 gkon_lauridsen init      1              ; on_lauridsen, 0 to 1
-gkdelay_lauridsen init      2.16        ; delay_lauridsen
+gkdelay_lauridsen init      2.16        ; delay_lauridsen, 0.1 to 18
 gklevel_lauridsen init      0.97        ; level_lauridsen, 0 to 1
           endin
 

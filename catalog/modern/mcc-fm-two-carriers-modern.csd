@@ -20,9 +20,9 @@ instr 10                                         // gui
   basefreq:k = 0.232959                          // Base_Frequency, 0 to 1
   gbasefreq@global:k = tablei:k(basefreq, gExp20000, 1)
 
-  gindex@global:k init 3                         // Modulation_Index
+  gindex@global:k init 3                         // Modulation_Index, 0 to 50
   gCar1Amp@global:k init 0.124                   // Carrier1_Amplitude, 0 to 1
-  gCar2Amp@global:k init 0.124                   // Carrier2_Amplitude
+  gCar2Amp@global:k init 0.124                   // Carrier2_Amplitude, 0 to 1
   gCar1Ratio@global:k init 0.125                 // Carrier1_Frequency, 0.125 to 20
   gCar2Ratio@global:k init 0.125                 // Carrier2_Frequency, 0.125 to 20
   gModRatio@global:k init 0.125                  // Modulator_Frequency, 0.125 to 20

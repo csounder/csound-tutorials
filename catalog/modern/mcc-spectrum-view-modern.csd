@@ -15,7 +15,7 @@ gcos@global:i = ftgen(0, 0, 131072, 11, 1)
 giFFTSizes@global:i[] = fillarray:i(512, 1024, 2048, 4096, 8192)
 
 instr 1
-  FFTIndex:k init 2  // FFTSize
+  FFTIndex:k init 2  // FFTSize, 1 to 5: 512 | 1024 | 2048 | 4096 | 8192
   kFFTSize:k = giFFTSizes[FFTIndex - 1]
   kFFTSize init 1024
   porttime:k = linseg:k(0, 0.01, 0.05)

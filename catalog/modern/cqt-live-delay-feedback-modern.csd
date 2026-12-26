@@ -64,13 +64,13 @@ instr 1                               // master instrument
   // ;get live input
   inchnl:k init 1                     // inchnl, 1 to 1e+12
   LiveInPre:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
-  ingaindb:k init 0                   // ingaindb, -1e+12 to 1e+12
+  ingaindb:k init 0                   // ingaindb, -40 to 12
   LiveInGain:k = ampdb(ingaindb)
   LiveInPost:a = LiveInPre * LiveInGain
 
   // ;show live input
   gTrigDisp@global:k = metro(10)
-  gshowdb@global:k init 1             // showdb
+  gshowdb@global:k init 1             // showdb, 0 to 1: raw amps | dB
   gdbrange@global:k init 0            // dbrange, 1 to 1e+12
   ShowLED_a "LiveInPre", LiveInPre, gTrigDisp, gshowdb, gdbrange
   ShowOver_a "LiveInPreOver", LiveInPre, gTrigDisp, 2
@@ -87,7 +87,7 @@ instr 1                               // master instrument
 
   // ;mix and output
   kmix:k init 0                       // mix, 0 to 1
-  outgaindb:k init 0                  // outgaindb, -1e+12 to 1e+12
+  outgaindb:k init 0                  // outgaindb, -40 to 12
   kgain:k = ampdb(outgaindb)
   amix:a = del * kmix + LiveInPost * (1 - kmix)
   aout:a = amix * kgain

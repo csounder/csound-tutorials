@@ -28,7 +28,7 @@ instr 10                           // gui
 
   gTempo@global:k init 70          // Tempo, 1 to 999
   gNoteVal@global:k init 1         // Beat, 1 to 4
-  gMetroGain@global:k init 1       // Metronone
+  gMetroGain@global:k init 1       // Metronone, 0 to 1
 endin
 
 instr 1                            // MIDI triggered instrument

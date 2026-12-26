@@ -34,7 +34,7 @@ instr 1
   // klen  init ilen
 
   bpm:k = chnget:k("HOST_BPM")
-  ClockSource:k init 1          // ClockSource
+  ClockSource:k init 1          // ClockSource, 1 to 2: Cabbage | Host
 
   if ClockSource == 1 then      // if internal clock source has been chosen...
   ktempo:k = 60                 // Tempo, 20 to 500
@@ -52,9 +52,9 @@ instr 1
   ModOnOff:k init 1             // ModOnOff
   Freq1:k init 200              // Freq1, -6000 to 6000
   Freq2:k init 333              // Freq2, -6000 to 6000
-  Div1:k init 4                 // Div1
-  Div2:k init 3                 // Div2
-  ModType:k init 2              // ModType
+  Div1:k init 4                 // Div1, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
+  Div2:k init 3                 // Div2, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
+  ModType:k init 2              // ModType, 1 to 2: Ring Mod. | Freq.Shift
 
   Tap1:a, Tap2:a init 0
 

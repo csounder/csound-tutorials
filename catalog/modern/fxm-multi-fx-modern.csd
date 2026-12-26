@@ -489,7 +489,7 @@ instr 22                                       // pantrem
   k1PANTREM = tablei:k(k1PANTREM, Exp1, 1)
   k2PANTREM:k init 0.82                        // PANTREM_Depth, 0 to 1
   k3PANTREM:k init 0                           // pan_trem
-  k4PANTREM:k init 0                           // PANTREM_Wave
+  k4PANTREM:k init 0                           // PANTREM_Wave, 0 to 2: Sine | Tri | Sq
 
   endif
 

@@ -38,13 +38,13 @@ gkndx     init      0
           instr     1                            ; audio input / gui
 
 ga1       diskin2   "fox.wav", 1, 0, 1           ; the live input
-gkmode    init      1                            ; mode
+gkmode    init      1                            ; mode, 0 to 1: syncgrain | soundwarp
 gkon      init      0                            ; b_on
-gkthreshold init      0.0171698                  ; threshold, -1e+12 to 1e+12
+gkthreshold init      0.0171698                  ; threshold, 0 to 0.5
 ; printk 0.1, gkon
 gkLoopEnd init      0.00000000                   ; LoopEnd, 0 to 1
-gkphsr    init      0                            ; phsr
-gknotelen init      3.65854                      ; notelen, -1e+12 to 1e+12
+gkphsr    init      0                            ; phsr, 0 to 2: forward | for-back | backward
+gknotelen init      3.65854                      ; notelen, 0.1 to 10
 gimodulo  =         10
 itablen   tableng   giaudio                      ; samples
 gktablen  =         itablen*(gkLoopEnd)

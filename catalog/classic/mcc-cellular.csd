@@ -85,7 +85,7 @@ NEW_RANDOM_ROW:
 girnd     ftgen     999, 0, 128, 21, 1             ; set random distribution (32 uniform random values in the range 0-1)
 
           rireturn
-ksync     init      2                              ; sync
+ksync     init      2                              ; sync, 1 to 2: Free | Sync.
 
           if changed(ksync)==1 then
           if ksync==1 then

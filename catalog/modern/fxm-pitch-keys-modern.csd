@@ -20,17 +20,17 @@ instr 10                                  // gui
   trig:k = metro(10)
   if (trig == 1) then
 
-  gdlt@global:k init 0.394                // Grain_Size
-  gfeedback@global:k init 0.386           // Feedback
-  dry:k init 0                            // Dry
-  gwet@global:k init 1                    // Wet
+  gdlt@global:k init 0.394                // Grain_Size, 0.001 to 1
+  gfeedback@global:k init 0.386           // Feedback, 0 to 1
+  dry:k init 0                            // Dry, 0 to 1
+  gwet@global:k init 1                    // Wet, 0 to 1
   att:k init 0.5                          // Attack, 0 to 1
   gatt@global:k = tablei:k(att, gExp10, 1)
 
   rel:k init 0.5                          // Release, 0 to 1
   grel@global:k = tablei:k(rel, gExp10, 1)
 
-  gamp@global:k init 1                    // Amplitude
+  gamp@global:k init 1                    // Amplitude, 0 to 2
   endif
 
   // audio input

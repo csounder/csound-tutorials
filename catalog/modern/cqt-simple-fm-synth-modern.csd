@@ -21,7 +21,7 @@ instr 1                   // Simple two operator FM synth
 
   freq:i = cpsmidinn(p4)  // From cpsmidinn(p4) in the score or cps from MIDI note
 
-  modfactor:k init 3.14   // modfactor, -1e+12 to 1e+12
+  modfactor:k init 3.14   // modfactor, 0 to 20
   modindex:k init 1.885   // modindex, 0 to 5
   // Mod envelope
   modatt:k init 0.220001  // modatt, 1e-06 to 1
@@ -53,7 +53,7 @@ instr 1                   // Simple two operator FM synth
 endin
 
 instr 98                  // Trigger instrument from button
-  freq:k init 312.2       // freq, -1e+12 to 1e+14
+  freq:k init 312.2       // freq, 20 to 2000
   event "i", 1, 0, p3, freq
   turnoff
 endin
@@ -62,8 +62,8 @@ instr 99                  // Always on instrument
   // This instrument updates the modulator's frequencies
   // which depend on the base frequency and the freq.
   // factors.
-  freq:k init 312.2       // freq, -1e+12 to 1e+14
-  modfactor:k init 3.14   // modfactor, -1e+12 to 1e+12
+  freq:k init 312.2       // freq, 20 to 2000
+  modfactor:k init 3.14   // modfactor, 0 to 20
 
   // Display spectrum
   outl:a, outr:a monitor

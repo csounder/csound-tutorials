@@ -32,16 +32,16 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
 ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-kingain   init      0.504                ; InputGain
+kingain   init      0.504                ; InputGain, 0 to 1
 kfreq     init      0.482                ; Frequency, 0 to 1
 gkfreq    tablei    kfreq, giExp1, 1
 
 kcutoff   init      0.62                 ; Cutoff, 0 to 1
 gkcutoff  tablei    kcutoff, giExp2, 1
 
-gkfeedback init      0.691               ; Feedback
-gkamp     init      0.636                ; Amplitude
-kinput    init      0                    ; Input
+gkfeedback init      0.691               ; Feedback, 0 to 0.999
+gkamp     init      0.636                ; Amplitude, 0 to 1
+kinput    init      0                    ; Input, 0 to 2: Audio File | Live Input | Impulses
 
 Sfile_new strcpy    ""                   ; INIT TO EMPTY STRING
 Sfile     =         "Seashore.wav"       ; _Browse

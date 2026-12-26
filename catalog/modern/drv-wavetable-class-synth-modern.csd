@@ -69,7 +69,7 @@ instr 15
   RES:k init 0.5       // RES, 0 to 1
   CUTOFF:k init 20000  // CUTOFF, 0 to 20000
   Fsw:k init 0         // Fsw
-  iA3:i = 0            // A3
+  iA3:i = 0            // A3, 0.001 to 10
   iD3:i = 0.001        // D3, 0.001 to 10
   iS3:i = 0.8          // S3, 0 to 1
   iR3:i = 0.001        // R3, 0.001 to 10
@@ -77,7 +77,7 @@ instr 15
   Lsw3:k init 0        // Lsw3
   Lrate3:k init 0.2    // Lrate3, 0 to 20
   Lamount3:k init 0.5  // Lamount3, 0 to 1
-  LWF3:i = 1           // LWF3
+  LWF3:i = 1           // LWF3, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
 
   if Fsw == 0 then
   CUTOFF = 20000
@@ -100,7 +100,7 @@ instr 15
   // ;;;;;;;;; LFO => Amplificador - TREMOLOS
 
   Lsw1:k init 0        // Lsw1
-  LWF1:i = 1           // LWF1
+  LWF1:i = 1           // LWF1, 1 to 6: Sine | Tri | Sqr 1 | Sqr 2 | Saw Up | Saw Down
   Lrate1:k init 0.2    // Lrate1, 0 to 20
   Lamount1:k init 0.5  // Lamount1, 0 to 1
 
@@ -138,7 +138,7 @@ instr 15
   // ;;;;;;;LFO ==> Pitch "SIRENAS"
 
   Lsw2:k init 0        // Lsw2
-  LWF2:i = 1           // LWF2
+  LWF2:i = 1           // LWF2, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
   Lrate2:k init 0.2    // Lrate2, 0 to 20
   Lamount2:k init 0.5  // Lamount2, 0 to 1
 

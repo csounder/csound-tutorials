@@ -98,7 +98,7 @@ instr 1
   gLev@global:k init 0.05                             // Lev, 0 to 1
 
   // update view of main waveform
-  gWaveform@global:k init 3                           // Waveform
+  gWaveform@global:k init 3                           // Waveform, 1 to 13: Sine | Triangle | Square | Sawtooth | Pulse | Half-Sine | Add 1 | Add 2 | Add 3 | Add 4 | Add 5 | Add 6 | Add 7
   if changed(gWaveform) == 1 then
   reinit SEND_WAVEFORM_VIEW
 SEND_WAVEFORM_VIEW:
@@ -108,7 +108,7 @@ SEND_WAVEFORM_VIEW:
   endif
 
   // update view of LFO waveform
-  gLFO_Shape@global:k init 2                          // LFO_Shape
+  gLFO_Shape@global:k init 2                          // LFO_Shape, 1 to 6: Sine | Triangle | Square | Saw-up | Saw-Down | Random
   if changed(gLFO_Shape) == 1 then
   reinit SEND_LFO_SHAPE_VIEW
 SEND_LFO_SHAPE_VIEW:
@@ -117,7 +117,7 @@ SEND_LFO_SHAPE_VIEW:
   rireturn
   endif
 
-  preset:k init 1                                     // preset
+  preset:k init 1                                     // preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
   trig:k = changed(preset)
   if trig == 1 then
   reinit PRESET

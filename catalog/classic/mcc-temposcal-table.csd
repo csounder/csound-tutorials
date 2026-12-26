@@ -17,14 +17,14 @@ giExp4    ftgen     0, 0, 129, -25, 0, 0.125, 128, 4.0 ; TABLE FOR EXP SLIDER
           instr     10                                ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gktimescal init      1                                ; Time_Scaling
+gktimescal init      1                                ; Time_Scaling, -2 to 2
 kpitch    init      0.6                               ; Pitch, 0 to 1
 gkpitch   tablei    kpitch, giExp4, 1
 
-gkamp     init      0.5                               ; Amp
+gkamp     init      0.5                               ; Amp, 0 to 5
 
 gklock    init      0                                 ; Lock
-gkFFTsize init      3                                 ; FFTsize
+gkFFTsize init      3                                 ; FFTsize, 0 to 5: 128 | 512 | 1024 | 2048 | 4096 | 8192
           endif
           endin
 

@@ -30,16 +30,16 @@ endop
 instr 10                                  // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gingain@global:k init 0.544             // Live_Input_Gain
+  gingain@global:k init 0.544             // Live_Input_Gain, 0 to 1
   dlt:k init 0.106                        // Delay_Time, 0 to 1
   gdlt@global:k = tablei:k(dlt, gExp1, 1)
 
   gmix@global:k init 0.816                // Mix, 0 to 1
-  gfeedamt@global:k init 0.733            // Feedback_Amount
-  gamp@global:k init 0.73                 // Output_Amplitude_Rescaling
+  gfeedamt@global:k init 0.733            // Feedback_Amount, -0.99 to 0.99
+  gamp@global:k init 0.73                 // Output_Amplitude_Rescaling, 0 to 1
   gFlaDepth@global:k init 0.00484         // Flanger_Modulation_Depth, 0 to 0.01
   gFlaRate@global:k init -0.496           // Flanger_Modulation_Rate, -1 to 1
-  ginput@global:k init 0                  // Input
+  ginput@global:k init 0                  // Input, 0 to 1: Audio File | Live Input
   gmode@global:k init 0                   // Mode
 
   endif

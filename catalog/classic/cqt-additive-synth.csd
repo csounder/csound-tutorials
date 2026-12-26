@@ -71,33 +71,33 @@ kresettrig changed   kreset
           endif
           endif
 
-kamp1     init      1         ; amp1, -1e+12 to 1e+12
-kamp2     init      0.5       ; amp2, -1e+12 to 1e+12
-kamp3     init      0.333333  ; amp3, -1e+12 to 1e+12
-kamp4     init      0.25      ; amp4, -1e+12 to 1e+12
-kamp5     init      0.2       ; amp5, -1e+12 to 1e+12
-kamp6     init      0.166667  ; amp6, -1e+12 to 1e+12
-kamp7     init      0.142857  ; amp7, -1e+12 to 1e+12
-kamp8     init      0.125     ; amp8, -1e+12 to 1e+12
-kamp9     init      0.111111  ; amp9, -1e+12 to 1e+12
-kamp10    init      0.1       ; amp10, -1e+12 to 1e+12
-kamp11    init      0.090909  ; amp11, -1e+12 to 1e+12
-kamp12    init      0.083333  ; amp12, -1e+12 to 1e+12
+kamp1     init      1         ; amp1, 0 to 1
+kamp2     init      0.5       ; amp2, 0 to 1
+kamp3     init      0.333333  ; amp3, 0 to 1
+kamp4     init      0.25      ; amp4, 0 to 1
+kamp5     init      0.2       ; amp5, 0 to 1
+kamp6     init      0.166667  ; amp6, 0 to 1
+kamp7     init      0.142857  ; amp7, 0 to 1
+kamp8     init      0.125     ; amp8, 0 to 1
+kamp9     init      0.111111  ; amp9, 0 to 1
+kamp10    init      0.1       ; amp10, 0 to 1
+kamp11    init      0.090909  ; amp11, 0 to 1
+kamp12    init      0.083333  ; amp12, 0 to 1
 
-kfactor1  init      1         ; fac1, -1e+12 to 1e+12
-kfactor2  init      2         ; fac2, -1e+12 to 1e+12
-kfactor3  init      3         ; fac3, -1e+12 to 1e+12
-kfactor4  init      4         ; fac4, -1e+12 to 1e+12
-kfactor5  init      5         ; fac5, -1e+12 to 1e+12
-kfactor6  init      6         ; fac6, -1e+12 to 1e+12
-kfactor7  init      7         ; fac7, -1e+12 to 1e+12
-kfactor8  init      8         ; fac8, -1e+12 to 1e+12
-kfactor9  init      9         ; fac9, -1e+12 to 1e+12
-kfactor10 init      10        ; fac10, -1e+12 to 1e+12
-kfactor11 init      11        ; fac11, -1e+12 to 1e+12
-kfactor12 init      12        ; fac12, -1e+12 to 1e+12
+kfactor1  init      1         ; fac1, 0 to 24
+kfactor2  init      2         ; fac2, 0 to 24
+kfactor3  init      3         ; fac3, 0 to 24
+kfactor4  init      4         ; fac4, 0 to 24
+kfactor5  init      5         ; fac5, 0 to 24
+kfactor6  init      6         ; fac6, 0 to 24
+kfactor7  init      7         ; fac7, 0 to 24
+kfactor8  init      8         ; fac8, 0 to 24
+kfactor9  init      9         ; fac9, 0 to 24
+kfactor10 init      10        ; fac10, 0 to 24
+kfactor11 init      11        ; fac11, 0 to 24
+kfactor12 init      12        ; fac12, 0 to 24
 
-kfreq     =         440       ; freq
+kfreq     =         440       ; freq, 100 to 1500
 kfreq     portk     kfreq, 0.02, i(kfreq) ; Smooth frequency values
 
 kfreq1    =         kfreq * kfactor1
@@ -147,8 +147,8 @@ klevel    init      0.09      ; level, 0 to 0.5
 
           instr     99        ; Always on
 krel      init      -1
-krel      init      0         ; rel
-kfreq     init      440       ; freq
+krel      init      0         ; rel, 0 to 4: all harmonics | even harmonics | inharmonic1 | inharmonic2 | inharmonic3
+kfreq     init      440       ; freq, 100 to 1500
 
 ktrig     changed   krel
 

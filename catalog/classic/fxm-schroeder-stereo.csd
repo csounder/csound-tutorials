@@ -28,7 +28,7 @@ aright    =         ain + (2 * adelay1) + adelay2
 gainput   diskin2   "fox.wav", 1, 0, 1  ; the live input
 ; gainput diskin2 "file.wav", 1
 gkon_schroeder init      1              ; on_schroeder, 0 to 1
-gkdelay_schroeder init      2.165       ; delay_schroeder
+gkdelay_schroeder init      2.165       ; delay_schroeder, 0.1 to 10
 gklevel_schroeder init      0.9         ; level_schroeder, 0 to 1
           endin
 

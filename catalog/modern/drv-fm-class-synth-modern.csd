@@ -31,7 +31,7 @@ instr 1
 
   amount1:k init 0 // Lamount1, 0 to 1
   rate1:k init 0  // Lrate1, 0 to 20
-  wf1:i = 1       // LWF1
+  wf1:i = 1       // LWF1, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
   sw1:k init 0    // Lsw1
   if sw1 == 0 then
   LFOA:k = 1
@@ -76,7 +76,7 @@ instr 1
   rate2:k init 0  // Lrate2, 0 to 20
   min2 init 0     // Lmin2, 0 to 4
   max2 init 2     // Lmax2, 0 to 4
-  wf2:i = 1       // LWF2
+  wf2:i = 1       // LWF2, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
   sw2:k init 0    // Lsw2
   if sw2 == 0 then
   LFOP:k = 1
@@ -105,7 +105,7 @@ instr 1
 
   amount3:k init 0 // Lamount3, 0 to 1
   rate3:k init 0  // Lrate3, 0 to 20
-  wf3:i = 1       // LWF3
+  wf3:i = 1       // LWF3, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
   sw3:k init 0    // Lsw3
   if sw3 == 0 then
   LFOFilter:k = 1

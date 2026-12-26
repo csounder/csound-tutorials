@@ -58,11 +58,11 @@ kLayers   init      8                          ; Layers, 1 to 60
 kShape    init      0                          ; Shape, 0 to 3
 kHPF      init      20                         ; HPF, 20 to 20000
 kLPF      init      20000                      ; LPF, 20 to 20000
-kSepMode  init      1                          ; SepMode
+kSepMode  init      1                          ; SepMode, 1 to 2: Linear | Exponential
 kPostHPF  init      20                         ; PostHPF, 20 to 20000
 kPostLPF  init      20000                      ; PostLPF, 20 to 20000
 kMix      init      1                          ; Mix, 0 to 1
-kPrePostFilter init      2                     ; PrePostFilter
+kPrePostFilter init      2                     ; PrePostFilter, 1 to 2: Pre-mix | Post-mix
 kTestNoise init      0                         ; TestNoise
 
           if kTestNoise==1 then

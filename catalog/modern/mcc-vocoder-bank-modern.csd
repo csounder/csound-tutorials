@@ -43,15 +43,15 @@ SKIP:                                 // label
 endop                                 // end of udo
 
 instr 1                               // read in widgets
-  gCarSource@global:k init 1          // CarSource
+  gCarSource@global:k init 1          // CarSource, 1 to 2: synth | external
   gbase@global:k init 40              // base, 24 to 80
   gnum@global:k init 16               // num, 1 to 100
   gkbw@global:k init 0.1              // bw, 0.01 to 1
   gincr@global:k init 5               // incr, 1 to 12
   gBPGain@global:k init 0.6           // BPGain, 0 to 1
   gHPGain@global:k init 0.25          // HPGain, 0 to 1
-  gsteepness@global:k init 2          // steepness
-  gSynType@global:k init 1            // SynType
+  gsteepness@global:k init 2          // steepness, 1 to 2: 12dB/oct | 24dB/oct
+  gSynType@global:k init 1            // SynType, 1 to 4: saw | square | pulse | noise
   ggate@global:k init 0               // gate
   glevel@global:k init 1              // level, 0 to 5
 endin

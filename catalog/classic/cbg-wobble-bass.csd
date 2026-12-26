@@ -95,7 +95,7 @@ aoutR     =         (1 - imix) * adryR  + imix * awetR
           instr     1
 iCoeff    =         .5                                         ; coeffSlider, 0.01 to 2
 iCps      =         cpsmidinn(p4)
-iFilterType =         1                                        ; filerTypeCombo
+iFilterType =         1                                        ; filerTypeCombo, 1 to 14: MOOG_LADDER | MOOG_VCF | LPF18 | BQREZ | CLFILT | BUTTERLP | LOWRES | REZZY | SVFILTER | VLOWRES | STATEVAR | MVCLPF1 | MVCLPF2 | MVCLPF3
 
 aWave     Wave      iCps
 aOut      Filter    aWave, iFilterType, iCoeff, iCps

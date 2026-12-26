@@ -37,8 +37,8 @@ gbarlett@global:i = ftgen(300, 0, 8192, -20, 3)  // Bartlett (Triangle)
 
 instr 1
 
-  gfn1@global:k init 14                          // func1
-  gfn2@global:k init 5                           // func2
+  gfn1@global:k init 14                          // func1, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
+  gfn2@global:k init 5                           // func2, 1 to 14: wt1 | wt2 | wt3 | wt4 | wt5 | wt6 | wt7 | wt8 | wt9 | wt10 | wt11 | wt12 | wt13 | wt14
   // grain
   cps:k = p5 * 0.5                               // grain freq
   fmd:k init 200                                 // random, 1 to 2000

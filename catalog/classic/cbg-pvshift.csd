@@ -49,7 +49,7 @@ kmix      init      1                         ; mix, 0 to 1
 klev      init      0.5                       ; lev, 0 to 1
 
 ; SET FFT ATTRIBUTES
-kFFT      init      4                         ; FFT
+kFFT      init      4                         ; FFT, 1 to 7: 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
 
           if changed:k(kFFT)==1 then
           reinit    update

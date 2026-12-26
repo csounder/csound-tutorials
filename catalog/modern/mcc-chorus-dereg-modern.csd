@@ -73,7 +73,7 @@ instr 1
   width:k init 0.75                              // width, 0 to 1
   level:k = 1                                    // level, 0 to 1
   mix:k = 0.5                                    // mix, 0 to 1
-  type:k init 1                                  // type
+  type:k init 1                                  // type, 1 to 2: Sine | RSpline
 
   mix = portk(mix, porttime)
   level = portk(level, porttime)

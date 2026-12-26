@@ -70,7 +70,7 @@ instr 1                              // read in widgets
   gklh@global:k init 3               // lh, 1 to 40
   gknh@global:k init 10              // nh, 1 to 200
   gjitter@global:k init 0.4          // jitter, 0 to 1
-  gwaveform@global:k init 3          // waveform
+  gwaveform@global:k init 3          // waveform, 1 to 3: cosine | sine | user
   goctave@global:k init 0            // octave, -8 to 8
   gpart1@global:k init 1             // part1
   gpart2@global:k init 0             // part2
@@ -94,7 +94,7 @@ USER_WAVEFORM:
 
   gmonopoly@global:k init 1          // monopoly
   gLegTim@global:k init 0.05         // LegTim, 0.01 to 15
-  gPortMode@global:k init 1          // PortMode
+  gPortMode@global:k init 1          // PortMode, 1 to 2: Fixed | Proportional
 
   gpan@global:k init 0.5             // pan, 0 to 1
   glevel@global:k init 10            // level, 0 to 20

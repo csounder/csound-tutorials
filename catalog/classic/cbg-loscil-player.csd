@@ -19,7 +19,7 @@ gSfilepath =         "808loop.wav"
 gkTabLen  init      2
 
           instr     1
-gkloop    init      1                              ; loop
+gkloop    init      1                              ; loop, 1 to 3: None | Forward | Fwd./Bwd.
 kLoopStart init      0                             ; LoopStart, 0 to 1
 kLoopEnd  =         1                              ; LoopEnd, 0 to 1
 kLoopEnd  limit     kLoopEnd, kLoopStart+0.01, 1   ; limit loop end to prevent crashes

@@ -73,7 +73,7 @@ koffset   =         0.001                        ; offset, 0.0001 to 0.1
 kwidth    init      0.75                         ; width, 0 to 1
 klevel    =         1                            ; level, 0 to 1
 kmix      =         0.5                          ; mix, 0 to 1
-ktype     init      1                            ; type
+ktype     init      1                            ; type, 1 to 2: Sine | RSpline
 
 kmix      portk     kmix, kporttime
 klevel    portk     klevel, kporttime

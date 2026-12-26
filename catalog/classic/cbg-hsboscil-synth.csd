@@ -34,8 +34,8 @@ aFS       =         (amod1 - amod2)
           endop
 
           instr     1                           ; read in widgets
-gkamplfo  init      2                           ; amplfo
-gkbritelfo init      2                          ; britelfo
+gkamplfo  init      2                           ; amplfo, 1 to 4: sine | splines | S+H | square
+gkbritelfo init      2                          ; britelfo, 1 to 4: sine | splines | S+H | square
 gkChoMix  init      1                           ; ChoMix, 0 to 1
 gkChoDep  init      0.01                        ; ChoDep, 0 to 0.1
 gkChoRte  init      4                           ; ChoRte, 0 to 20
@@ -44,7 +44,7 @@ gkRvbSize init      0.82                        ; RvbSize, 0 to 1
 gkFShift  init      -1000                       ; FShift, -1000 to 1000
 gkNRte    init      1000                        ; NRte, 16 to 10000
 gkNDep    init      0.05                        ; NDep, 0 to 1
-gkpitchlfo init      1                          ; pitchlfo
+gkpitchlfo init      1                          ; pitchlfo, 1 to 4: sine | splines | S+H | square
 gkPDel    init      0                           ; PDel, 0 to 2
 gkPRis    init      0.1                         ; PRis, 0 to 2
 gkPRte    init      0                           ; PRte, 0 to 16

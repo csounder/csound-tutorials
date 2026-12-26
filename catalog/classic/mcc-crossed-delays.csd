@@ -34,7 +34,7 @@ gisine    ftgen     0, 0, 131072, 10, 1
 ; klen  init ilen
 
 kbpm      chnget    "HOST_BPM"
-kClockSource init      1             ; ClockSource
+kClockSource init      1             ; ClockSource, 1 to 2: Cabbage | Host
 
           if kClockSource==1 then    ; if internal clock source has been chosen...
 ktempo    =         60               ; Tempo, 20 to 500
@@ -52,9 +52,9 @@ kFeedback init      0.5              ; Feedback, 0 to 3
 kModOnOff init      1                ; ModOnOff
 kFreq1    init      200              ; Freq1, -6000 to 6000
 kFreq2    init      333              ; Freq2, -6000 to 6000
-kDiv1     init      4                ; Div1
-kDiv2     init      3                ; Div2
-kModType  init      2                ; ModType
+kDiv1     init      4                ; Div1, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
+kDiv2     init      3                ; Div2, 1 to 14: 1/1 | 1/2 | 1/3 | 1/4 | 1/6 | 1/8 | 1/12 | 1/16 | 1/24 | 1/32 | 1/48 | 1/64 | 1/96 | 1/128
+kModType  init      2                ; ModType, 1 to 2: Ring Mod. | Freq.Shift
 
 aTap1, aTap2 init      0
 

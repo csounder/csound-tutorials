@@ -89,7 +89,7 @@ instr 1
   shift:k init 0.5     // shift
   width:k init 0.3     // width
   kgain:k init 1       // Gain, 0 to 1
-  PassRej:k init 1     // PassRej
+  PassRej:k init 1     // PassRej, 1 to 3: Bandpass | Bandreject | Bypass
 
   TestSound:k init 0   // TestSound
   Smoothing:k init 0.03 // Smoothing, 0 to 0.1

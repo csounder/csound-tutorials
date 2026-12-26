@@ -20,9 +20,9 @@ ktrig     metro     10
 kbasefreq =         0.232959                                ; Base_Frequency, 0 to 1
 gkbasefreq tablei    kbasefreq, giExp20000, 1
 
-gkindex1  init      3                                       ; Modulation_Index_1
+gkindex1  init      3                                       ; Modulation_Index_1, 0 to 50
 gkindex2  init      3                                       ; Modulation_Index_2, 0 to 50
-gkindex3  init      3                                       ; Modulation_Index_3
+gkindex3  init      3                                       ; Modulation_Index_3, 0 to 50
 gkCarRatio init      0.125                                  ; Carrier_Frequency, 0.125 to 20
 gkMod1Ratio init      0.125                                 ; Modulator1_Frequency, 0.125 to 20
 gkMod2Ratio init      0.125                                 ; Modulator2_Frequency, 0.125 to 20

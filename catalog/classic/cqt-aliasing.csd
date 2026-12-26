@@ -20,12 +20,12 @@ nchnls    =         2
           chn_k     "vco2type", 1
 
           instr     1
-kfreq     init      457.2  ; freq
-klvl      init      0.09   ; lvl
-kfamily   init      0      ; family
-ktype     init      2      ; type
-kvco2type init      1      ; vco2type
-ktable    init      8      ; table
+kfreq     init      457.2  ; freq, 40 to 6000
+klvl      init      0.09   ; lvl, 0 to 1
+kfamily   init      0      ; family, 0 to 1: oscil | vco2
+ktype     init      2      ; type, 0 to 2: no interp | linear | cubic
+kvco2type init      1      ; vco2type, 0 to 1: saw | square
+ktable    init      8      ; table, 0 to 8: sine 128 pts | sine 256 pts | sine 512 pts | sine 1024 pts | sine 2048 pts | square 128 | square 2048 | saw 128 | saw 2048
 ktrig     changed   ktable, kvco2type
           if ktrig == 1 then
           reinit    contin

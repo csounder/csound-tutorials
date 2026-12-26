@@ -175,7 +175,7 @@ instr 99                                        // Reverb (always on)
 endin
 
 instr 1000
-  gpreset@global:k init 1                       // preset
+  gpreset@global:k init 1                       // preset, 1 to 13: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
   trig:k = changed(gpreset)
 
   if trig == 1 then

@@ -31,7 +31,7 @@ gkPlayStop init      1                              ; PlayStop
 gkloop    init      0                               ; loop
 gktranspose init      0                             ; transpose, -48 to 24
 gkspeed   init      1                               ; speed, -4 to 4
-gkinterp  init      3                               ; interp
+gkinterp  init      3                               ; interp, 1 to 4: No interp. | Linear | Cubic | Point Sinc
 gkreverse init      0                               ; reverse
 gklevel   init      1                               ; level, 0 to 3
 gSfilepath =         "808loop.wav"                  ; filename
@@ -78,7 +78,7 @@ aenv      interp    kenv                            ; interpolate and create a-r
 iFileLen  filelen   gSfilepath                      ; derive chosen sound file length
 iNChns    filenchnls gSfilepath                     ; derive the number of channels (mono=1 / stereo=2) from the chosen sound file
 iinskip   =         0                               ; inskip, 0 to 1
-iloop     =         0                               ; loop
+iloop     =         0                               ; loop, 0 to 1: off | on
 ktrig     changed   gkloop, gkinterp                ; if loop setting or interpolation mode setting
           if ktrig==1 then                          ; if loop setting has been changed...
           reinit    RESTART                         ; reinitialise from label RESTART
@@ -120,7 +120,7 @@ iStrLen   strlen    gSfilepath                      ; derive string length
           if iStrLen > 0 then                       ; if string length is greater than zero (i.e. a file has been selected) then...
 iMidiRef  =         60                              ; MidiRef, 0 to 127
 iinskip   =         0                               ; inskip, 0 to 1
-iloop     =         0                               ; loop
+iloop     =         0                               ; loop, 0 to 1: off | on
 iAttTim   =         0                               ; AttTim, 0 to 5
 iRelTim   =         0.05                            ; RelTim, 0.01 to 5
           if iAttTim>0 then                         ;

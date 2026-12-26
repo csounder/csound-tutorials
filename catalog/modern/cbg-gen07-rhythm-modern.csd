@@ -16,7 +16,7 @@ nchnls = 2
 gTabLen@global:i = 1024
 
 instr 1
-  kmode:k init 1                           // mode
+  kmode:k init 1                           // mode, 1 to 2: sliders | drawing
   if kmode == 1 then
 
   // read in widgets

@@ -48,7 +48,7 @@ instr 1
   lev:k init 0.5                             // lev, 0 to 1
 
   // set FFT attributes
-  kFFT:k init 4                              // FFT
+  kFFT:k init 4                              // FFT, 1 to 7: 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
 
   if changed:k(kFFT) == 1 then
   reinit update

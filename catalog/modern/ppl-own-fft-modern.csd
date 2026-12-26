@@ -29,7 +29,7 @@ instr FFT_live
   fSound:f = my_pvsanal(Sound)
 
   // now we transpose the sound in the frequency domain
-  Transpose:k init 500  // transposition, -1e+12 to 1e+12
+  Transpose:k init 500  // transposition, -1000 to 2000
   fTranspose:f = pvscale(fSound, cent(Transpose))
 
   // i go back to time domain

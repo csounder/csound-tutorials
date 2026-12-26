@@ -111,7 +111,7 @@ instr 07
   // ;;;;;;;;;;;;;;;;;LFOampli
 
   Lsw1:k init 0                                           // Lsw1
-  LWF1:i = 1                                              // LWF1
+  LWF1:i = 1                                              // LWF1, 1 to 6: Sine | Tri | Sqr bi | Sqr uni | saw up | saw down
   Lrate1:k init 2                                         // Lrate1, 0 to 20
   Lamount1:k init 0.25                                    // Lamount1, 0 to 1
   LWF1 = LWF1 - 1                                         // cabbage envia 1 cs necesita 0

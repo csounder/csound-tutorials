@@ -16,15 +16,15 @@ gisine    ftgen     0, 0, 4096, 10, 1                ; A SINE WAVE
           instr     10                               ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkClusterFrq init      0.5                           ; ClusterFreq
-gkOctMin  init      9                                ; OctMin
-gkOctMax  init      12                               ; OctMax
+gkClusterFrq init      0.5                           ; ClusterFreq, 0.1 to 10
+gkOctMin  init      9                                ; OctMin, 4 to 14
+gkOctMax  init      12                               ; OctMax, 4 to 14
 gkSpread  init      0.5                              ; EvtSprd, 0 to 10
-gkDurMin  init      1                                ; DurMin
-gkDurMax  init      3                                ; DurMax
+gkDurMin  init      1                                ; DurMin, 0.01 to 10
+gkDurMax  init      3                                ; DurMax, 0.01 to 10
 gkPanSprd init      0.5                              ; PanSprd, 0 to 0.5
-gkGainMin init      0.1                              ; GainMin
-gkGainMax init      0.9                              ; GainMax
+gkGainMin init      0.1                              ; GainMin, 0 to 1
+gkGainMax init      0.9                              ; GainMax, 0 to 1
 gkAttTim  init      0                                ; Attack, 0 to 0.5
 gkEvents  init      3                                ; NbEvts, 1 to 100
           endif

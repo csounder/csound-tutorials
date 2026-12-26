@@ -99,7 +99,7 @@ instr 1                                   // read in widgets. always on.
   endif
 
   // presets
-  preset:k init 1                         // preset
+  preset:k init 1                         // preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 
   if changed(preset) == 1 then
   // N 'PAtt'PAttLev'PDec'PSus'PRel'BowPos  'PosIRnd'PosA'PosF'KybdScale'KybdShift'vibamp'vibf'VibRise'Dereg'legato'LegMode'LegTime'RvbDryWet'RvbSize'PanWidth'level'Layers'IntSemis'Detune
@@ -412,7 +412,7 @@ instr 3
   reinit S_CURVE_2                        // begin a reinitialisation pass from label
   endif                                   // end of conditional branch
 S_CURVE_2:                                // a label. reinitialisation begins from here.
-  LegMode:i = 1                           // LegMode
+  LegMode:i = 1                           // LegMode, 1 to 2: Fixed Rate | Fixed Time
   idiff:i = LegMode == 0 ? 1 + abs(i(gnum) - i(OldNum)) : 1 // absolute difference between old note and new note in steps (+ 1)
   num:k = sspline((gLegTime * idiff) + ksmps / sr, i(OldNum), i(gnum), 1) // CALL sspline UDO (PORTAMENTO TIME MULTIPLIED BY NOTE GAP (idiff))
   rireturn                                // return from initialisation pass

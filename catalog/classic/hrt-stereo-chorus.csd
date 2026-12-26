@@ -16,17 +16,17 @@ giExp3000 ftgen     0, 0, 129, -25, 0, 20.0, 128, 3000.0 ; TABLE FOR EXP SLIDER
 giExp20000 ftgen     0, 0, 129, -25, 0, 20.0, 128, 20000.0 ; TABLE FOR EXP SLIDER
 
           instr     10                                ; GUI
-gkOscGain init      0.26                              ; Oscillator_Gain
+gkOscGain init      0.26                              ; Oscillator_Gain, 0 to 1
 kOscFrq   init      0.218                             ; Oscillator_Freq, 0 to 1
 gkOscFrq  tablei    kOscFrq, giExp3000, 1
 
 kOscLPF   init      0.398                             ; Tone, 0 to 1
 gkOscLPF  tablei    kOscLPF, giExp20000, 1
 
-gkOscRes  init      0.714                             ; Resonance
+gkOscRes  init      0.714                             ; Resonance, 0 to 1
 gkmix     init      0.562                             ; Mix, 0 to 1
-gkChoDepth init      0.012                            ; Chorus_Modulation_Depth
-gkChoRate init      0.785                             ; Chorus_Modulation_Rate
+gkChoDepth init      0.012                            ; Chorus_Modulation_Depth, 0 to 0.05
+gkChoRate init      0.785                             ; Chorus_Modulation_Rate, 0.001 to 14
 gkphs     init      0.854                             ; Right_Channel_Phase, 0 to 1
           endin
 

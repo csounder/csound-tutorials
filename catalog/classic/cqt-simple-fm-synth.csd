@@ -18,7 +18,7 @@ nchnls    =         2
 
 ifreq     =         cpsmidinn(p4) ; From cpsmidinn(p4) in the score or cps from MIDI note
 
-kmodfactor init      3.14     ; modfactor, -1e+12 to 1e+12
+kmodfactor init      3.14     ; modfactor, 0 to 20
 kmodindex init      1.885     ; modindex, 0 to 5
 ; Mod envelope
 kmodatt   init      0.220001  ; modatt, 1e-06 to 1
@@ -50,7 +50,7 @@ klevel    init      0.212121  ; level, 0 to 1
           endin
 
           instr     98        ; Trigger instrument from button
-kfreq     init      312.2     ; freq, -1e+12 to 1e+14
+kfreq     init      312.2     ; freq, 20 to 2000
           event     "i", 1, 0, p3, kfreq
           turnoff
           endin
@@ -59,8 +59,8 @@ kfreq     init      312.2     ; freq, -1e+12 to 1e+14
 ; This instrument updates the modulator's frequencies
 ; which depend on the base frequency and the freq.
 ; factors.
-kfreq     init      312.2     ; freq, -1e+12 to 1e+14
-kmodfactor init      3.14     ; modfactor, -1e+12 to 1e+12
+kfreq     init      312.2     ; freq, 20 to 2000
+kmodfactor init      3.14     ; modfactor, 0 to 20
 
 ; Display spectrum
 aoutl, aoutr monitor

@@ -31,7 +31,7 @@ kAEG      madsr     iA1, iD1, iS1, iR1
 
 kamount1  init      0      ; Lamount1, 0 to 1
 krate1    init      0      ; Lrate1, 0 to 20
-iwf1      =         1      ; LWF1
+iwf1      =         1      ; LWF1, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
 ksw1      init      0      ; Lsw1
           if ksw1 == 0 then
 kLFOA     =         1
@@ -76,7 +76,7 @@ kamount2  init      0      ; Lamount2, 0 to 1
 krate2    init      0      ; Lrate2, 0 to 20
 kmin2     init      0      ; Lmin2, 0 to 4
 kmax2     init      2      ; Lmax2, 0 to 4
-iwf2      =         1      ; LWF2
+iwf2      =         1      ; LWF2, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
 ksw2      init      0      ; Lsw2
           if ksw2 == 0 then
 kLFOP     =         1
@@ -105,7 +105,7 @@ kFilterEG =         1
 
 kamount3  init      0      ; Lamount3, 0 to 1
 krate3    init      0      ; Lrate3, 0 to 20
-iwf3      =         1      ; LWF3
+iwf3      =         1      ; LWF3, 1 to 6: Sine | Triangle | Square Bi | Square Uni | Saw Up | Saw Down
 ksw3      init      0      ; Lsw3
           if ksw3 == 0 then
 kLFOFilter =         1

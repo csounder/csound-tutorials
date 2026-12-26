@@ -92,9 +92,9 @@ kFeedback init      0                                           ; Feedback, 0 to
 kAmpCurve init      0                                           ; AmpCurve, -1 to 1
 
 kLPFCurve init      -0.8                                        ; LPFCurve, -1 to 1
-kLPFType  init      2                                           ; LPFType
+kLPFType  init      2                                           ; LPFType, 1 to 3: Bypass | 6dB/oct | 12dB/oct
 kHPFCurve init      0                                           ; HPFCurve, -1 to 1
-kHPFType  init      1                                           ; HPFType
+kHPFType  init      1                                           ; HPFType, 1 to 3: Bypass | 6dB/oct | 12dB/oct
 kMix      init      0.5                                         ; Mix, 0 to 1
 kLevel    init      1                                           ; Level, 0 to 1
 

@@ -125,7 +125,7 @@ gkpan13   init      0.5                                     ; pan13, 0 to 1
 gkpan14   init      0.5                                     ; pan14, 0 to 1
 gkpan15   init      0.5                                     ; pan15, 0 to 1
 gkpan16   init      0.5                                     ; pan16, 0 to 1
-gksound   init      1                                       ; sound
+gksound   init      1                                       ; sound, 1 to 16: Bass Drum | Snare | Open HH | Cl. HH | Hi Tom | Mid Tom | Lo Tom | Cymbal | Rimshot | Claves | Cowbell | Clap | Maraca | Hi Conga | Mid Conga | Lo Conga
 gkOn1     init      1                                       ; On1
 gkOn2     init      0                                       ; On2
 gkOn3     init      0                                       ; On3
@@ -161,7 +161,7 @@ gkAcc16   init      0                                       ; Acc16
 gkclear   init      0                                       ; clear
 gksave    init      0                                       ; save
 gkload    init      0                                       ; load
-gkpattern init      1                                       ; pattern
+gkpattern init      1                                       ; pattern, 1 to 16: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16
 gkAccLev  init      0.4                                     ; AccLev, 0 to 1
 gktempo   init      70                                      ; tempo, 10 to 500
 gkswing   init      0                                       ; swing, 0 to 0.5

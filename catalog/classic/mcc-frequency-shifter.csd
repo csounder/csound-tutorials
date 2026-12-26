@@ -84,7 +84,7 @@ kport     init      0.1                                 ; port, 0 to 30
 kfshift   portk     kfreq*kmult, kporttime*kport
 kfback    init      0.6                                 ; fback, 0 to 0.75
 klevel    init      1                                   ; level, 0 to 1
-kpolarity init      1                                   ; polarity
+kpolarity init      1                                   ; polarity, 1 to 3: Positive | Negative | Dual
 kStereoMode CabbageRadio2 "r1", "r2"                    ; call UDO
 kZeroFreq init      0                                   ; Zerofreq
 ktrig     changed   kZeroFreq
@@ -92,14 +92,14 @@ ktrig     changed   kZeroFreq
           chnset    koff, "freq"
           endif
 kModOnOff init      0                                   ; ModOnOff
-kLFOShape init      7                                   ; LFOShape
+kLFOShape init      7                                   ; LFOShape, 1 to 7: Sine | Triangle | Square | Saw Up | Saw Down | Rand.S&H | Rand.Spline
 kLFORate  init      1.5                                 ; LFORate, 0 to 30
 kLFOMin   init      -600                                ; LFOMin, -2000 to 2000
 kLFOMax   init      600                                 ; LFOMax, -2000 to 2000
 kPanSpread init      1                                  ; PanSpread, 0 to 1
 kSyncLFO  init      0                                   ; SyncLFO
 
-kinput    init      1                                   ; input
+kinput    init      1                                   ; input, 1 to 3: Live | Tone | Noise
           if kinput=1 then
 a1        diskin2   "fox.wav", 1, 0, 1                  ; the live input
 a2        =         a1

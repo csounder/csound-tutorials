@@ -53,7 +53,7 @@ instr 1
   speed:i = 0.98   // speed, 0 to 1
   speed = 1 - speed
   level:k = ampdb(-3)
-  ift:i = 1        // ft
+  ift:i = 1        // ft, 1 to 2: 808 Kick | Pure Sine
 
   // scale down base freq, want bass drums near middle c
   frq2:i = cpsmidinn(p4) * 0.125

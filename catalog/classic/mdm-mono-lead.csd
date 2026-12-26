@@ -40,7 +40,7 @@ gkvib     =         kvib+1
 
           instr     2
 
-kporttime_gui init      0.061             ; Portamento
+kporttime_gui init      0.061             ; Portamento, 0 to 1
 
 kreleaseflag release
 gkNumInstr1 active    1                   ; SENSE THE NUMBER OF NOTES ARE BEING PLAYED BY INSTR 1

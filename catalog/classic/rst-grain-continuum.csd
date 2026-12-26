@@ -22,7 +22,7 @@ gisquare  ftgen     0, 0, 16384, 10, 1, 0, 0.3, 0, 0.2, 0, 0.14, 0, .111 ; Squar
 gipulse   ftgen     0, 0, 16384, 10, 1, 1, 1, 1, 0.7, 0.5, 0.3, 0.1 ; pulse
 
           instr     102
-gkwave    init      1                                           ; wave
+gkwave    init      1                                           ; wave, 1 to 4: sine | saw | square | pulse
 
 WAVE:
           if gkwave == 1 then

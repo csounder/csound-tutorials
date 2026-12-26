@@ -36,7 +36,7 @@ kFeedback init      0.9         ; Feedback, 0 to 0.98
 kDamping  init      20000       ; Damping, 1000 to 20000
 kInputGain init      0.5        ; InputGain, 0 to 1
 kDryWetMix init      0.5        ; DryWetMix, 0 to 1
-kPitchShape init      1         ; PitchShape
+kPitchShape init      1         ; PitchShape, 1 to 4: Sine | Tri. | Exp | Log
 kPhaseOS  init      0.5         ; PhaseOS, 0 to 0.5
 
 kPortTime linseg    0, 0.01, 0.1

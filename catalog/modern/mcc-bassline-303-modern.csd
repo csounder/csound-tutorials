@@ -110,7 +110,7 @@ instr 1                             // bassline instrument
   gCfEnv@global:k = 0.38            // CfEnv, -1 to 1
   gCfEnv = portk(gCfEnv, porttime * 5)
   gCfFol@global:k init 0            // CfFol, 0 to 1
-  gFiltType@global:k init 2         // FiltType
+  gFiltType@global:k init 2         // FiltType, 1 to 2: Moog | LPF18
   gRes@global:k init 0.45           // Res, 0 to 0.98
   gDist@global:k init 0             // Dist, 0 to 1
   gDecay@global:k init 0.5          // Decay, 0.01 to 5
@@ -123,7 +123,7 @@ instr 1                             // bassline instrument
   gBPF_StaticMix@global:k init 0.3  // BPF_StaticMix, 0 to 1
   gAttack@global:k init 0.01        // Attack, 0 to 1
   gPhrLen@global:k init 16          // PhrLen, 1 to 16
-  gWaveform@global:k init 1         // Waveform
+  gWaveform@global:k init 1         // Waveform, 1 to 5: Saw | Square | Triangle | PWM | Noise
   kpw:k = 0.25                      // pw, 0.01 to 0.99
   ksub:k init 0                     // sub
   gReset@global:k init 0            // Reset

@@ -176,7 +176,7 @@ aL, aR    freeverb  gaSendL, gaSendR, gkRvbSize, 1
           endin
 
           instr     1000
-gkpreset  init      1                                   ; preset
+gkpreset  init      1                                   ; preset, 1 to 13: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
 ktrig     changed   gkpreset
 
           if ktrig==1 then

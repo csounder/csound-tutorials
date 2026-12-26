@@ -69,7 +69,7 @@ instr 1
 
   MaxDelay:i = 5
 
-  kFFTsize:k init 2                      // FFTsize
+  kFFTsize:k init 2                      // FFTsize, 1 to 4: 512 | 1024 | 2048 | 4096
 
   if changed:k(kFFTsize) == 1 then
   reinit RESTART

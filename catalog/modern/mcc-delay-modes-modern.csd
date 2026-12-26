@@ -24,7 +24,7 @@ instr 1
   porttime:k = linseg:k(0, 0.01, 0.03) // create a variable that will be used for portamento time
   ktime = portk(ktime, porttime)      // portamento smoothing of delat time
   atime:a = interp(ktime)             // interpolated a-rate version of delay time
-  type:k init 1                       // type
+  type:k init 1                       // type, 1 to 2: Ping Pong | Stereo
   if type == 1 then
   L_OS:a = vdelay(sigL, (atime * 1000) / 2, (10 * 1000) / 2) // delayed offset of left channel (first 'ping')
   // left channel

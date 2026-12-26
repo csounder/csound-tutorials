@@ -17,17 +17,17 @@ giExp10   ftgen     0, 0, 129, -25, 0, 0.001, 128, 10.0 ; TABLE FOR EXP SLIDER
 ktrig     metro     10
           if (ktrig == 1) then
 
-gkdlt     init      0.394                               ; Grain_Size
-gkfeedback init      0.386                              ; Feedback
-kdry      init      0                                   ; Dry
-gkwet     init      1                                   ; Wet
+gkdlt     init      0.394                               ; Grain_Size, 0.001 to 1
+gkfeedback init      0.386                              ; Feedback, 0 to 1
+kdry      init      0                                   ; Dry, 0 to 1
+gkwet     init      1                                   ; Wet, 0 to 1
 katt      init      0.5                                 ; Attack, 0 to 1
 gkatt     tablei    katt, giExp10, 1
 
 krel      init      0.5                                 ; Release, 0 to 1
 gkrel     tablei    krel, giExp10, 1
 
-gkamp     init      1                                   ; Amplitude
+gkamp     init      1                                   ; Amplitude, 0 to 2
           endif
 
 ; AUDIO INPUT

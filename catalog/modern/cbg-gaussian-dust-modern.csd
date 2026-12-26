@@ -21,7 +21,7 @@ instr 1
   dev:k = 1          // dev, 0 to 10
   porttime:k = linseg:k(0, 0.01, 0.1)
   dev = portk(dev, porttime)
-  kmode:k = 2        // mode
+  kmode:k = 2        // mode, 1 to 2: Held | Reinit
   kmode = kmode - 1
   spread:k init 1    // spread, 0 to 1
   trig:k = changed(kmode) // IF gkmode COUNTER IS CHANGED GENERATE A MOMENTARY '1' IMPULSE

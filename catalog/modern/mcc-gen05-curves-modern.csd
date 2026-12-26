@@ -15,7 +15,7 @@ nchnls = 2
 Tab1@global:i = ftgen(1, 0, 4096, -16, 1, 0, 0)
 
 instr 1
-  kmode:k init 1                        // mode
+  kmode:k init 1                        // mode, 1 to 2: sliders | drawing
   if kmode == 1 then
 
   // read in widgets

@@ -21,10 +21,10 @@ instr 10                                     // gui
   gbasefreq@global:k = tablei:k(basefreq, gExp20000, 1)
 
   gFTune1@global:k init 0                    // Fine_Tune_1, -100 to 100
-  gFTune2@global:k init 0                    // Fine_Tune_2
-  gindex1@global:k init 3                    // Modulation_Index_1
+  gFTune2@global:k init 0                    // Fine_Tune_2, -100 to 100
+  gindex1@global:k init 3                    // Modulation_Index_1, 0 to 50
   gindex2@global:k init 3                    // Modulation_Index_2, 0 to 50
-  gCar1Amp@global:k init 0.5                 // Carrier_Amplitude_1
+  gCar1Amp@global:k init 0.5                 // Carrier_Amplitude_1, 0 to 1
   gCar2Amp@global:k init 0.5                 // Carrier_Amplitude_2, 0 to 1
   gGain@global:k init 0.8                    // Master_Gain, 0 to 1
   gCar1Ratio@global:k init 0.125             // Carrier1_Frequency, 0.125 to 20

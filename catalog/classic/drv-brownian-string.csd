@@ -73,8 +73,8 @@ izetar    =         10   ; fricr, 0 to 1000
 ktemp0    =         .02  ; temp, 0 to 300
 itempr    =         0.5  ; tempr, 0 to 10
 knlin     init      .4   ; nlin, 0 to 100
-istereo   =         0    ; stereo
-invert    =         0    ; invert
+istereo   =         0    ; stereo, 0 to 1: off | on
+invert    =         0    ; invert, 0 to 1: off | on
 
 ktempe    expsegr   1, 10, 1, itempr, 1e-10
 iom       =         6.28318531*cpsmidinn(p4)
@@ -142,7 +142,7 @@ gaRight   =         gaRight + dcblock(aposr)
           instr     110
 
 kVolume   init      1    ; volume, 0.01 to 10
-invert    =         0    ; invert
+invert    =         0    ; invert, 0 to 1: off | on
 
 aLeft     =         kVolume*gaLeft
 aRight    =         kVolume*gaRight

@@ -26,7 +26,7 @@ instr 1                                            // Inputs and control
   ginput@global:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   // gainput diskin2 "file.wav", 1
   gon_lauridsen@global:k init 1                    // on_lauridsen, 0 to 1
-  gdelay_lauridsen@global:k init 2.16              // delay_lauridsen
+  gdelay_lauridsen@global:k init 2.16              // delay_lauridsen, 0.1 to 18
   glevel_lauridsen@global:k init 0.97              // level_lauridsen, 0 to 1
 endin
 

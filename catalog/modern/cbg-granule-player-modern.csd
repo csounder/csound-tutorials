@@ -27,7 +27,7 @@ instr 1
   gNPitches@global:k init 1       // NPitches, 0 to 4
   gNVoice = limit:k(gNVoice, gNPitches, 128) // can't be lower than number of pitch shift voices
   gSpeedRatio@global:k init 1     // SpeedRatio, 0.01 to 20
-  gmode@global:k init 3           // mode
+  gmode@global:k init 3           // mode, 1 to 3: Reverse | Random | Forward
   gGSize@global:k = 0.05          // GSize, 0.01 to 1
   gGSize = portk(gGSize, porttime)
   gGSizeOS@global:k init 30       // GSizeOS, 0 to 100

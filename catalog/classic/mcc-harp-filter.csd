@@ -53,8 +53,8 @@ skip:                                                     ; LABEL - SKIP TO HERE
           endop                                           ; END OF UDO
 
           instr     1
-gkInSigMode init      1                                   ; InSigMode
-gkinput   init      1                                     ; input
+gkInSigMode init      1                                   ; InSigMode, 1 to 4: Live | Dust | P.Noise | W.Noise
+gkinput   init      1                                     ; input, 1 to 3: Freq. | Note Number | Keyboard
 
           if gkInSigMode==1 then
 gasigL    diskin2   "fox.wav", 1, 0, 1                    ; the live input
@@ -77,7 +77,7 @@ kporttime linseg    0, 0.001, 0.03
 gkfreq    init      150                                   ; freq, 1 to 5000
 gkNoteNumber init      50                                 ; NoteNumber, 10 to 110
 ; gkfreq  portk  gkfreq,kporttime
-gkCutoffMode init      1                                  ; CutoffMode
+gkCutoffMode init      1                                  ; CutoffMode, 1 to 2: Fixed | Ratio
 gkcutoff  =         8000                                  ; cutoff, 20 to 22000
 gkcutoff  portk     gkcutoff, kporttime
 gkCutoffRatio init      21                                ; CutoffRatio, 1 to 60
@@ -87,7 +87,7 @@ gkinterval init      0.25                                 ; interval, -12 to 12
 ; gkinterval portk  gkinterval,kporttime
 gkmax     init      11                                    ; max, 1 to 100
 gkmin     init      1                                     ; min, 1 to 100
-ktype     init      2                                     ; type
+ktype     init      2                                     ; type, 1 to 2: Geometric | Arithmetic
 
 gktype    =         ktype - 1                             ; COMBOBOX TO 0-1
 gkAtt     init      0.05                                  ; Att, 0.05 to 10
@@ -104,8 +104,8 @@ gkTune    =         0                                     ; Tune, -100 to 100
 gkTune    *=        0.01                                  ; CONVERT FROM CENTS TO SEMITONES
 gkLDiff   =         semitone(-gkStWidth+gkTune)
 gkRDiff   =         semitone(gkStWidth+gkTune)
-gkIterations init      1                                  ; Iterations
-gkFilterType init      1                                  ; FilterType
+gkIterations init      1                                  ; Iterations, 1 to 4: Single | Double | Triple | Quadruple
+gkFilterType init      1                                  ; FilterType, 1 to 2: wguide1 | streson
           if changed(gkCutoffMode)==1 then
           if gkCutoffMode==1 then
           chnset    "visible(1)", "cutoff_ident"

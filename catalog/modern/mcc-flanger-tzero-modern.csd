@@ -43,7 +43,7 @@ instr 1
   kdelay:k = 0.0001                                    // delay, 0.0001 to 0.1
   fback:k init 0                                       // fback, -1 to 1
   level:k init 1                                       // level, 0 to 1
-  lfoshape:k init 1                                    // lfoshape
+  lfoshape:k init 1                                    // lfoshape, 1 to 5: parabola | sine | triangle | randomi | randomh
   ThruZero:k init 1                                    // ThruZero
   mix:k init 0.5                                       // mix, 0 to 1
 

@@ -261,7 +261,7 @@ kCPS      =         iCPS * semitone(kPitch)          ; tape glisses down when re
 kTone     *=        expsegr:k(1, 0.03, 0.01)         ; tone cuts off when key is released
 
 ; if 'Tape Strip' as opposed to 'Tape Loop' is chosen...
-iStrip    =         1                                ; Strip
+iStrip    =         1                                ; Strip, 0 to 1: off | on
           if iStrip==1 then
           if timeinsts:k()>=7.5 then                 ; if duration of this note exceeds 7.5 seconds (tape strips of the original were between 7 and 8 seconds.
           turnoff                                    ; turn this instrument off

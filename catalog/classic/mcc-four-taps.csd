@@ -41,7 +41,7 @@ kLevel4   init      0.7    ; Level4, 0 to 1
 kFeedback init      0.75   ; Feedback, 0 to 1
 kLevel    init      1      ; Level, 0 to 1
 kMix      init      0.5    ; Mix, 0 to 1
-kMode     init      1      ; Mode
+kMode     init      1      ; Mode, 1 to 3: Mode 1 | Mode 2 | Mode 3
 
 aInL      diskin2   "fox.wav", 1, 0, 1 ; the live input
 aInR      =         aInL

@@ -52,7 +52,7 @@ instr 22                  // Ensemble section. Takes static sawtooth waves,
 
   Vcf1:k init 0.31999999  // Vcf1, 0 to 2
   Vcf2:k init 7883.44824219 // Vcf2, 100 to 10000
-  kLfoWave:k init 3       // LfoWave
+  kLfoWave:k init 3       // LfoWave, 0 to 3: Sine | Saw Down | Saw Up | Triangle
   LfoDepth:k init 0.93    // LfoDepth, 0 to 1
   LfoFreq:k init 18.2001  // LfoFreq, 0.001 to 20
   PhFreq:k init 7376      // PhFreq, 200 to 8000

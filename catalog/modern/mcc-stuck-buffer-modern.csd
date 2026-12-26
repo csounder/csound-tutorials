@@ -33,7 +33,7 @@ instr 1
   integer:k init 0                        // integer
   TransMin:k = 0                          // TransMin, -7 to 7
   TransMax:k = 0                          // TransMax, -7 to 7
-  kinterp:k init 2                        // interp
+  kinterp:k init 2                        // interp, 1 to 3: No Interp. | Linear | Cubic
   PanWidth:k init 0                       // PanWidth, 0 to 1
   mix:k init 0.5                          // mix, 0 to 1
   level:k init 1                          // level, 0 to 1

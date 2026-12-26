@@ -29,10 +29,10 @@ instr 1
   RelTime:k init 0.03                      // RelTime, 0 to 0.3
   Atten:k init 90                          // Atten, 0 to 90
   kGain:k = 1                              // Gain, 0 to 2
-  FilterGate:k init 1                      // FilterGate
+  FilterGate:k init 1                      // FilterGate, 1 to 3: Bypass | 12 dB/Oct | 24 dB/Oct
   FiltGateMin:k init 2                     // FiltGateMin, 2 to 14
   FiltGateMax:k init 14                    // FiltGateMax, 2 to 14
-  InputMode:k init 1                       // InputMode
+  InputMode:k init 1                       // InputMode, 1 to 3: Stereo Mixed | Stereo Separate | Right Channel Side Chain
   HPF:k init 0                             // HPF, 20 to 20000
   LPF:k init 0                             // LPF, 20 to 20000
   PreFiltOnOff:k init 0                    // PreFiltOnOff

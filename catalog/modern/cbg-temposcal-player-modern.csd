@@ -42,7 +42,7 @@ instr 1
   glock@global:k init 1           // lock
   gfreeze@global:k = 0            // freeze
   gfreeze = 1 - gfreeze
-  gFFTSize@global:k init 4        // FFTSize
+  gFFTSize@global:k init 4        // FFTSize, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath) // if a new file is loaded generate a trigger
   if NewFileTrg == 1 then         // if a new file has been loaded...

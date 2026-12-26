@@ -52,7 +52,7 @@ instr 1                               // always on
   porttime:k = rampup * gporttimeW
 
   // show hide interval mode (semitones or ratio) widgets
-  IntervalMode:k init 1               // IntervalMode
+  IntervalMode:k init 1               // IntervalMode, 1 to 2: Semitone | Ratio
   if changed(IntervalMode) == 1 then  // semitones mode
   if IntervalMode == 1 then
 
@@ -82,7 +82,7 @@ instr 1                               // always on
   gfreeze@global:k = chnget:k("freeze")
   gfreeze = 1 - gfreeze
   glevel@global:k = 1                 // level, 0 to 1
-  gFFTSize@global:k init 5            // FFTSize
+  gFFTSize@global:k init 5            // FFTSize, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath)  // if a new file is loaded generate a trigger
   gLoopStart@global:k init 0          // beg
@@ -90,7 +90,7 @@ instr 1                               // always on
   // printks  "%f\t   %f\n",1,gkLoopStart,gkLoopLen
 
   // gkLoopLen   limit     gkLoopLen,1,gkFileLen
-  gLoopMode@global:k init 1           // LoopMode
+  gLoopMode@global:k init 1           // LoopMode, 1 to 4: Forward | Backward | Triangle | Sine
   gSpeed@global:k = 1                 // Speed, -2 to 2
   if 0 == 1 then
   gSpeed *= 10

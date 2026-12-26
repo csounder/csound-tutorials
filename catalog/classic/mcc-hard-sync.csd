@@ -98,7 +98,7 @@ gkVel     init      0.5                                         ; Vel, 0 to 1
 gkLev     init      0.05                                        ; Lev, 0 to 1
 
 ; update view of main waveform
-gkWaveform init      3                                          ; Waveform
+gkWaveform init      3                                          ; Waveform, 1 to 13: Sine | Triangle | Square | Sawtooth | Pulse | Half-Sine | Add 1 | Add 2 | Add 3 | Add 4 | Add 5 | Add 6 | Add 7
           if changed(gkWaveform)==1 then
           reinit    SEND_WAVEFORM_VIEW
 SEND_WAVEFORM_VIEW:
@@ -108,7 +108,7 @@ SEND_WAVEFORM_VIEW:
           endif
 
 ; update view of LFO waveform
-gkLFO_Shape init      2                                         ; LFO_Shape
+gkLFO_Shape init      2                                         ; LFO_Shape, 1 to 6: Sine | Triangle | Square | Saw-up | Saw-Down | Random
           if changed(gkLFO_Shape)==1 then
           reinit    SEND_LFO_SHAPE_VIEW
 SEND_LFO_SHAPE_VIEW:
@@ -117,7 +117,7 @@ SEND_LFO_SHAPE_VIEW:
           rireturn
           endif
 
-kpreset   init      1                                           ; preset
+kpreset   init      1                                           ; preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 ktrig     changed   kpreset
           if ktrig==1 then
           reinit    PRESET

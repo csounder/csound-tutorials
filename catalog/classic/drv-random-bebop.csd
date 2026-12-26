@@ -34,7 +34,7 @@ anote     fmrhode   kamp, kcps, kc1, kc2, kvdepth, kvrate, ifn1, ifn2, ifn3, ifn
 ; just loop a randomly played bebop scale at a given tempo
           instr     randbop
 
-kkey      init      1    ; key
+kkey      init      1    ; key, 0 to 11: C | Db | D | Eb | E | F | Gb | G | Ab | A | Bb | B
 ktempo    init      220  ; bpm
 
 kcount    init      0

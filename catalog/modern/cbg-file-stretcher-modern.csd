@@ -63,7 +63,7 @@ instr 1
   porttime:k = linseg:k(0, 0.01, 0.05)
   gTranspose = portk(semitone(gTranspose), porttime)
   glock@global:k init 0                                   // lock
-  gStrFr@global:k init 1                                  // StrFr
+  gStrFr@global:k init 1                                  // StrFr, 1 to 2: Stretch | Freeze
   gAttack@global:k init 0                                 // beg
   gLen@global:k init 0                                    // len
   gRise@global:k init 0.02                                // Rise, 0 to 8
@@ -111,7 +111,7 @@ instr 2                                                   // play stretched
 
   if p3 == -1 then                                        // MIDI
   Num:i = p4
-  Tuning:i = 1                                            // Tuning
+  Tuning:i = 1                                            // Tuning, 1 to 18: 12-TET | 24-TET | 12-TET rev. | 24-TET rev. | 10-TET | 36-TET | Just C | Just C# | Just D | Just D# | Just E | Just F | Just F# | Just G | Just G# | Just A | Just A# | Just B
   CPS:i = cpstuni(p4, gTTable1 + Tuning - 1)
   Mlt:i = CPS / cpsmidinn(60)
   else
@@ -134,7 +134,7 @@ instr 2                                                   // play stretched
 
   Duration:i = 3                                          // Duration, 0.1 to 3600
 
-  FFTSize:i = 5                                           // FFTSize
+  FFTSize:i = 5                                           // FFTSize, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
   FFTSize = giFFTSizes[FFTSize - 1]
 
   // File reading pointer main shape
@@ -250,7 +250,7 @@ instr 4                                                   // record/render
   SOutputName = strcat(SOutputName, SDate)                // Add date
   SOutputName = strcat(SOutputName, ".wav")               // Add extension
 
-  FFTSize:i = 5                                           // FFTSize
+  FFTSize:i = 5                                           // FFTSize, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
   FFTSize = giFFTSizes[FFTSize - 1]
 
   NKCycles:i = (Duration * sr) / ksmps

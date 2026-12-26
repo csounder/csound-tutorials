@@ -55,7 +55,7 @@ endop
 
 instr 1
   // gui widgets showing and hiding for interval definition controls
-  IntervalMode:k init 1                              // IntervalMode
+  IntervalMode:k init 1                              // IntervalMode, 1 to 2: Semitone | Ratio
   if changed(IntervalMode) == 1 then
   if IntervalMode == 1 then
 
@@ -82,10 +82,10 @@ instr 1
   mix:k init 0.5                                     // mix, 0 to 1
   kFB:k init 0                                       // FB, 0 to 0.99
   Iter:k init 1                                      // Iter, 1 to 10
-  formants:k init 1                                  // formants
+  formants:k init 1                                  // formants, 1 to 3: Ignore | Keep 1 | Keep 2
 
   // set FFT attributes
-  kFFTsize:k init 6                                  // FFTsize
+  kFFTsize:k init 6                                  // FFTsize, 1 to 8: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
 
   trig:k = changed(kFFTsize, formants, Iter)
   if trig == 1 then

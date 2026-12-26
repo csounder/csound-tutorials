@@ -1,0 +1,2 @@
+Pyodide 314.0.8 (Python in the browser), Mozilla Public License 2.0: https://github.com/pyodide/pyodide
+Viz.js 3 (Graphviz in the browser), MIT License: https://github.com/mdaines/viz-js

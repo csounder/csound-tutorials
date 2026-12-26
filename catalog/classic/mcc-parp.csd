@@ -122,7 +122,7 @@ aR        ntrpol    gasendR/2, aR, gkRvbMix
           endin
 
           instr     100
-kPreset   init      1                                ; Preset
+kPreset   init      1                                ; Preset, 1 to 5: Preset 1 | Preset 2 | Preset 3 | Preset 4 | Preset 5
 
           if changed(kPreset)==1 then
           reinit    SendPreset

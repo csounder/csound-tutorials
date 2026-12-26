@@ -99,36 +99,36 @@ gExp100_8000@global:i = ftgen(203, 0, 129, -25, 0, 100.0, 128, 8000.0) // table 
 instr 10                          // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gvoice@global:k init 0          // Voice
-  gLFOmode@global:k init 0        // LFOmode
+  gvoice@global:k init 0          // Voice, 0 to 4: Bass | Tenor | Counter-Tenor | Alto | Soprano
+  gLFOmode@global:k init 0        // LFOmode, 0 to 5: Sine | Triangle | Bipolar Square | Unipolar Square | Sawtooth Up | Sawtooth Down
 
   gndx@global:k init 0            // A_E_I_O_U, 0 to 1
 
-  goct@global:k init 0            // Octaviation
-  goutamp@global:k init 0.3       // Amplitude
-  gporttime1@global:k init 0.036  // Porta_Fund
+  goct@global:k init 0            // Octaviation, 0 to 8
+  goutamp@global:k init 0.3       // Amplitude, 0 to 1
+  gporttime1@global:k init 0.036  // Porta_Fund, 0 to 1
   gporttime2@global:k init 0.052  // Porta_Formant, 0 to 1
   gVlRndType@global:k init 0      // Voxel_RndType, 0 to 1
   gFundRndType@global:k init 0.00454545 // Fund_RndType, 0 to 1
 
-  gmoddep@global:k init 0.22      // ModDep
+  gmoddep@global:k init 0.22      // ModDep, 0 to 1
   gmodfrq@global:k init 5.3       // ModFrq, 0 to 10
   gvibdep@global:k init 0.03      // VibDep, 0 to 0.1
   gtrmdep@global:k init 0.15      // TrmDep, 0 to 1
   gmoddly@global:k init 0.51      // ModDly, 0 to 3
   gmodris@global:k init 0.51      // ModRis, 0 to 3
-  gamprand@global:k init 0        // AmpOS
-  gamprandF@global:k init 1       // AmpOSF
+  gamprand@global:k init 0        // AmpOS, 0 to 1
+  gamprandF@global:k init 1       // AmpOSF, 0 to 10
   gfrqrand@global:k init 0.5      // FrqOS, 0 to 5
   gfrqrandF@global:k init 10      // FrqOSF, 0 to 10
   gFundRndA@global:k init 0.02    // RandAmp, 0 to 2
-  gFundRndF@global:k init 0       // RandFrq
-  gris@global:k init 0.004        // Rise
+  gFundRndF@global:k init 0       // RandFrq, 1e-05 to 30
+  gris@global:k init 0.004        // Rise, 0.001 to 0.05
   gdur@global:k init 0.017        // Dur, 0.017 to 1
   gdec@global:k init 0.00541      // Dec, 0.001 to 0.05
-  grndfund@global:k init 0        // Random_Fund
-  gVlLFOAmp@global:k init 0       // Depth
-  gVlLFOFrq@global:k init 1       // Rate
+  grndfund@global:k init 0        // Random_Fund, 0 to 0.1
+  gVlLFOAmp@global:k init 0       // Depth, 0 to 1
+  gVlLFOFrq@global:k init 1       // Rate, 0 to 20
   gVlRndAmp@global:k init 0       // RndAmt, 0 to 1
   gVlRndFrq@global:k init 1       // RndFrq, 0 to 50
   HPF:k init 0                    // EQ_HPF, 0 to 1
@@ -137,18 +137,18 @@ instr 10                          // gui
   kcf:k init 0.23                 // EQ_Cutoff, 0 to 1
   gkcf@global:k = tablei:k(kcf, gExp100_8000, 1)
 
-  ggain@global:k init 1.5         // EQ_Gain
-  gkq@global:k init 2.101         // EQ_Res
+  ggain@global:k init 1.5         // EQ_Gain, 0 to 15
+  gkq@global:k init 2.101         // EQ_Res, 0.707 to 10
   LPF:k init 0.98                 // EQ_LPF, 0 to 1
   gLPF@global:k = tablei:k(LPF, gExp20_20000, 1)
 
-  gEQlev@global:k init 0.96       // EQ_Level
-  gChoRate@global:k init 0.181    // Cho_Rate
+  gEQlev@global:k init 0.96       // EQ_Level, 0 to 3
+  gChoRate@global:k init 0.181    // Cho_Rate, 0.001 to 2
   gChoDep@global:k init 0.48      // Cho_Depth, 0 to 1
-  grvbmix@global:k init 0.49      // REV_Mix
+  grvbmix@global:k init 0.49      // REV_Mix, 0 to 1
   grvbtim@global:k init 0.49      // REV_Size, 0 to 1
   ghfdiff@global:k init 0.11      // REV_HFDiff, 0 to 1
-  gDlyMix@global:k init 0.48      // DEL_Mix
+  gDlyMix@global:k init 0.48      // DEL_Mix, 0 to 1
   gDlyTim@global:k init 0.94053   // DEL_Time, 0.001 to 2
   gDlyFB@global:k init 0.2565     // DEL_FB, 0 to 0.95
   gDlyModDep@global:k init 0.02   // DEL_ModDep, 0 to 1

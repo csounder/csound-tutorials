@@ -33,7 +33,7 @@ kDistance =         1 - kDistance
 kRadius   init      1                ; Radius, 0 to 1
 kCSpeed   =         0.25             ; CSpeed, -1 to 1
 kCSpeed   =         (kCSpeed^3) * 20
-kCShape   init      1                ; CShape
+kCShape   init      1                ; CShape, 1 to 4: CURVE | STRAIGHT | LOOP | RANDOM
 kCSquash  init      0.5              ; CSquash, 0 to 1
 kCSkew    init      0.25             ; CSkew, 0 to 0.5
 kDoppler  init      0.1              ; Doppler, 0 to 0.5

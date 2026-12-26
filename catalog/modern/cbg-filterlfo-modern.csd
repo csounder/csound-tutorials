@@ -45,8 +45,8 @@ instr 1
   kcf:k = 300                // cf, 1 to 20000
   kcf = portk(kcf, porttime * 0.05)
   res:k = 0.75               // res, 0 to 1
-  model:k init 6             // model
-  type:k init 1              // type
+  model:k init 6             // model, 1 to 8: Tone | Butterworth | Moogladder | cl-Butterworth | cl-Chebychev I | resonz | phaser2 | resony
+  type:k init 1              // type, 1 to 2: Low-pass | High-pass
   resync:k init 0            // resync
 
   mix:k init 1               // mix, 0 to 1
@@ -57,7 +57,7 @@ instr 1
   npol:k init 2              // npol, 2 to 80
 
   kq:k init 3                // q, 0.0001 to 4
-  kmode:k init 1             // mode
+  kmode:k init 1             // mode, 1 to 2: Equal | Power
 
   kmode init i(kmode) - 1
   sep:k = 0.9                // sep, -3 to 3
@@ -69,15 +69,15 @@ instr 1
   num:k init 10              // num, 1 to 80
   sepR:k init 2              // sepR, -11 to 11
   sepR2:k init 24            // sepR2, -48 to 48
-  sepmode:k = 1              // sepmode
+  sepmode:k = 1              // sepmode, 1 to 3: octs.total | hertz | octs.adjacent
   sepmode = sepmode - 1
 
-  scl:k = 2                  // scl
+  scl:k = 2                  // scl, 1 to 3: none | peak response | RMS
   scl = scl - 1
 
   // kbalance    chnget    "balance"
 
-  LFOtype:k init 3           // LFOtype
+  LFOtype:k init 3           // LFOtype, 1 to 8: Sine | Triangle | Square[bi] | Square[uni] | Saw Up | Saw Down | Rand.S&H | Rand.Spline
   LFOamp:k = 0.67            // LFOamp, 0 to 9
   LFOamp = portk(LFOamp, porttime * 0.05)
   LFOBPM:k init 60           // LFOBPM, 0 to 480
@@ -85,7 +85,7 @@ instr 1
   LFOcps:k = (LFOBPM * 4) / (60 * LFOBPMDiv)
   LFOport:k init 0.005       // LFOport, 0 to 0.1
 
-  LFOtype2:k init 8          // LFOtype2
+  LFOtype2:k init 8          // LFOtype2, 1 to 8: Sine | Triangle | Square[bi] | Square[uni] | Saw Up | Saw Down | Rand.S&H | Rand.Spline
   LFOamp2:k = 2.5            // LFOamp2, 0 to 9
   LFOamp2 = portk(LFOamp2, porttime * 0.05)
   LFOBPM2:k init 1           // LFOBPM2, 0 to 480
@@ -104,7 +104,7 @@ instr 1
   endif
   endif
 
-  input:k init 2             // input
+  input:k init 2             // input, 1 to 3: Live | Tone | Noise
   if input=1 then
   aL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   aR:a = aL

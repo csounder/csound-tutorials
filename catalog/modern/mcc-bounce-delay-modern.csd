@@ -92,9 +92,9 @@ instr 1
   kAmpCurve:k init 0                     // AmpCurve, -1 to 1
 
   LPFCurve:k init -0.8                   // LPFCurve, -1 to 1
-  LPFType:k init 2                       // LPFType
+  LPFType:k init 2                       // LPFType, 1 to 3: Bypass | 6dB/oct | 12dB/oct
   HPFCurve:k init 0                      // HPFCurve, -1 to 1
-  HPFType:k init 1                       // HPFType
+  HPFType:k init 1                       // HPFType, 1 to 3: Bypass | 6dB/oct | 12dB/oct
   Mix:k init 0.5                         // Mix, 0 to 1
   Level:k init 1                         // Level, 0 to 1
 

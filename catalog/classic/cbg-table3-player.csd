@@ -58,7 +58,7 @@ gktranspose =         0                             ; transpose, -24 to 24
 gkspeed   init      1                               ; speed, 0 to 4
 gkPchBndRng init      2                             ; PchBnd, 0 to 24
 gklevel   init      1                               ; level, 0 to 3
-gkmode    init      1                               ; mode
+gkmode    init      1                               ; mode, 1 to 3: Forward | Backward | Fwd./Bwd.
 
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath                    ; if a new file is loaded generate a trigger

@@ -66,7 +66,7 @@ kRampUp   linseg    0, 0.001, 1
 gkport    init      0.01                      ; port, 0 to 30
 gkloop    chnget    "loop"
 gkPlayStop init      0                        ; PlayStop
-gkPhsMode init      2                         ; PhsMode
+gkPhsMode init      2                         ; PhsMode, 1 to 2: Manual | Speed
 
 gklevel   =         0.7                       ; level, 0 to 3
 gklevel   port      gklevel, 0.05
@@ -75,8 +75,8 @@ gkpch     portk     gkpch, kRampUp * 1        ; 0.1
 gkspd     init      1                         ; spd, -2 to 2
 gkfreeze  init      0                         ; freeze
 gkrange   init      1                         ; range, 0.01 to 1
-gkshape   init      1                         ; shape
-gkTransMode init      1                       ; TransMode
+gkshape   init      1                         ; shape, 1 to 3: phasor | tri. | sine
+gkTransMode init      1                       ; TransMode, 1 to 2: Grain by Grain | Continuous
 
 gkOctDiv  init      0                         ; OctDiv, 0 to 8
 gkband    init      3                         ; band, 0 to 100

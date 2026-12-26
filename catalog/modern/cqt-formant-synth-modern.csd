@@ -23,8 +23,8 @@ endin
 
 instr 1
   // Get value for global source
-  OpenQ:k init 0.835   // OQ
-  SpeedQ:k init 2.933  // SQ
+  OpenQ:k init 0.835   // Open quotient, 0.01 to 0.99
+  SpeedQ:k init 2.933  // Speed quotient, 0.8 to 4
   // On value
   kon:k init 0         // on
   // Trigger play instrument
@@ -60,8 +60,8 @@ instr 2                // MIDI trigger
 
   cps:i = cpsmidinn(p4)
 
-  OpenQ:k init 0.835   // OQ
-  SpeedQ:k init 2.933  // SQ
+  OpenQ:k init 0.835   // Open quotient, 0.01 to 0.99
+  SpeedQ:k init 2.933  // Speed quotient, 0.8 to 4
   schedkwhen 1, 0, 2, 10, 0, 100, OpenQ, SpeedQ
   turnoff
 endin
@@ -70,14 +70,14 @@ endin
 instr 10
 
   // Get formant parameters
-  cutoff1:k = 1143     // Cutoff1
-  reson1:k init 20.855 // Reson1
-  cutoff2:k = 2816     // Cutoff2
-  reson2:k init 30     // Reson2
-  cutoff3:k = 3500     // Cutoff3
-  reson3:k init 30     // Reson3
-  cutoff4:k = 4955     // Cutoff4
-  reson4:k init 50     // Reson4
+  cutoff1:k = 1143     // Formant 1 frequency, 250 to 1200
+  reson1:k init 20.855 // Formant 1 resonance, 0.5 to 30
+  cutoff2:k = 2816     // Formant 2 frequency, 800 to 3200
+  reson2:k init 30     // Formant 2 resonance, 0.5 to 30
+  cutoff3:k = 3500     // Formant 3 frequency, 2400 to 3500
+  reson3:k init 30     // Formant 3 resonance, 0.5 to 30
+  cutoff4:k = 4955     // Formant 4 frequency, 3500 to 5000
+  reson4:k init 50     // Formant 4 resonance, 0.5 to 50
 
   flen:i = 4096
 
@@ -130,7 +130,7 @@ instr 10
   // Make ftable for glottal waveform
   source:i = ftgen(102, 0, flen, 7, i0, iO, i1, iO, i2, iO, i3, iO, i4, iO, i5, iO, i6, iO, i7, iO, i8, iO, i9, iO, i10, iO, i11, iO, i12, iO, i13, iO, i14, iC, i15, iC, i16, iC, i17, iC, i18, iC, i19, iC, i20, iC, i21, iC, i22, iC, i23, iC, i24, iC, i25, iC, i26, Close, 0)
 
-  kf0:k init 220       // f0
+  kf0:k init 220       // Pitch in Hz, 90 to 800
   amp:k = linen:k(0.598, 0.2, p3, 0.35)
 
   // JITTER, three different opcodes
@@ -188,7 +188,7 @@ instr 10
   // make source sound
 
   // Noise
-  kNoise:k init 0.108  // Noise
+  kNoise:k init 0.108  // Noise, 0 to 0.2
   anoise:a = rand:a(amp * kNoise)
   anoise = butbp(anoise, 4500, 4000)
 
@@ -225,10 +225,10 @@ instr 10
   bal4:a = balance(form4, lyd)
 
   // get formant amps
-  Famp1:k init 0.68    // FormAmp1
-  Famp2:k init 0.1     // FormAmp2
-  Famp3:k init 0.04    // FormAmp3
-  Famp4:k init 0.02    // FormAmp4
+  Famp1:k init 0.68    // Formant 1 level, 0 to 1
+  Famp2:k init 0.1     // Formant 2 level, 0 to 1
+  Famp3:k init 0.04    // Formant 3 level, 0 to 1
+  Famp4:k init 0.02    // Formant 4 level, 0 to 1
 
   // Mix
   filt:a = bal1 * Famp1 + bal2 * Famp2 + bal3 * Famp3 + bal4 * Famp4

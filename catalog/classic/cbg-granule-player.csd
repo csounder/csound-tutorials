@@ -27,7 +27,7 @@ gkAmp     /=        gkNVoice^0.8
 gkNPitches init      1             ; NPitches, 0 to 4
 gkNVoice  limit     gkNVoice, gkNPitches, 128 ; can't be lower than number of pitch shift voices
 gkSpeedRatio init      1           ; SpeedRatio, 0.01 to 20
-gkmode    init      3              ; mode
+gkmode    init      3              ; mode, 1 to 3: Reverse | Random | Forward
 gkGSize   =         0.05           ; GSize, 0.01 to 1
 gkGSize   portk     gkGSize, kporttime
 gkGSizeOS init      30             ; GSizeOS, 0 to 100

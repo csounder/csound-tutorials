@@ -179,8 +179,8 @@ kptr      limit     kptr+((ftlen(isspline)/(i(kdur)*kr))*kspd), 0, ftlen(issplin
           endop
 
           instr     1                               ; read in widgets (always on)
-gkInput   init      1                               ; Input
-gkMovement init      1                              ; Movement
+gkInput   init      1                               ; Input, 1 to 3: Rubbing | Strike | Live
+gkMovement init      1                              ; Movement, 1 to 2: Random | Circular
 gkQ       init      2000                            ; Q, 1 to 10000
 kImpDB    init      0                               ; ImpDB, -70 to 0
 gkHPF     init      20                              ; HPF, 20 to 20000
@@ -196,7 +196,7 @@ gkcompress =         0                              ; compress, 0 to 1
 gkcompress portk     gkcompress, 0.1
 gkmonopoly init      0                              ; monopoly
 gkGlissTime init      0.1                           ; GlissTime, 0.005 to 5
-gksound   init      4                               ; sound
+gksound   init      4                               ; sound, 1 to 27: Single | Dahina | Banyan | Xylophone | Tibetan Bowl 180mm | Spinel Sphere | Pot Lid | Red Cedar Wood Plate | Tubular Bell | Redwood Wood Plate | Douglas Fir Wood Plate | Uniform Wooden Bar | Uniform Aluminium Bar | Vibraphone 1 | Vibraphone 2 | Chladni Plates | Tibetan Bowl 152mm | Tibetan Bowl 140mm | Wine Glass | Small Handbell | Albert Clock Bell | Wood Block | Harmonic 10 | Harmonic 20 | Harmonic 30 | Harmonic Odd 10 | Harmonic Odd 20
 gkChoMix  init      0.5                             ; ChoMix, 0 to 1
 gkChoRte  init      0.96                            ; ChoRte, 0 to 20
 gkChoDep  init      0.01                            ; ChoDep, 0 to 0.1

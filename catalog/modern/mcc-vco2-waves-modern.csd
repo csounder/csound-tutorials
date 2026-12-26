@@ -23,7 +23,7 @@ instr 10                                   // gui
   if (trig == 1) then
   // switches
   gKPhs@global:k init 0                    // Phase
-  kmode:k init 1                           // Waveform
+  kmode:k init 1                           // Waveform, 0 to 7: Sawtooth | Square / PWM | Sawtooth / Triangle / Ramp | Pulse | 4 * x * (1 - x) (i.e. integrated sawtooth) | Square Wave (no PWM - faster) | Triangle (no ramp - faster) | User Defined Waveform
   // sliders
   gamp@global:k init 0.1                   // Amplitude, 0 to 1
   cps:k init 0.45927                       // Frequency, 0 to 1

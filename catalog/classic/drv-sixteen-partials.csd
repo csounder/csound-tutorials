@@ -96,7 +96,7 @@ kSwEG3    init      0                   ; SwEG3
 kLsw3     chnget    "Lsw3"
 kLrate3   init      0.2                 ; Lrate3, 0 to 20
 kLamount3 init      0.5                 ; Lamount3, 0 to 1
-iLWF3     =         1                   ; LWF3
+iLWF3     =         1                   ; LWF3, 0 to 1: off | on
 
           if kFsw == 0 then
 kCUTOFF   =         20000
@@ -118,7 +118,7 @@ kLFOFilter =         1
 
 ; ;;;;;; LFO ==> Ampli. TREMOLOS
 kLsw1     init      0                   ; Lsw1
-iLWF1     =         1                   ; LWF1
+iLWF1     =         1                   ; LWF1, 1 to 6: Sine | Tri | Sqr 1 | Sqr 2 | Saw Up | Saw Dwn
 kLrate1   init      0.2                 ; Lrate1, 0 to 20
 kLamount1 init      0.5                 ; Lamount1, 0 to 1
           if iLWF1 == 3 then
@@ -147,7 +147,7 @@ kPEG      =         1
           endif
 ; ;;;LFO ==> Pitch  "SIRENAS"
 kLsw2     init      0                   ; Lsw2
-iLWF2     =         1                   ; LWF2
+iLWF2     =         1                   ; LWF2, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Dwn
 kLrate2   init      2.04                ; Lrate2, 0 to 20
 kLamount2 init      1                   ; Lamount2, 0 to 1
 

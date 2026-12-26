@@ -163,8 +163,8 @@ arvbL, arvbR reverbsc  ainsigL, ainsigR, kfblvl, kfco ; USE reverbsc OPCODE
           instr     10                  ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkinput   init      0                   ; Input
-gksound   init      4                   ; Sound
+gkinput   init      0                   ; Input, 0 to 1: Impulse | Pink Noise
+gksound   init      4                   ; Sound, 0 to 20: Single | Dahina | Banyan | Xylophone | Tibetan Bowl (180mm) | Spinel Sphere | Pot Lid | Red Cedar Wood Plate | Tubular Bell | Redwood Wood Plate | Douglas Fir Wood Plate | Uniform Wooden Bar | Uniform Aluminium Bar | Vibraphone 1 | Vibraphone 2 | Chalandi Plates | Tibetan Bowl (152mm) | Tibetan Bowl (140mm) | Wine Glass | Small Hand Bell | User
 gkmodes   init      7                   ; Modes, 0 to 50
 gkDopOn   init      0                   ; Doppler
 

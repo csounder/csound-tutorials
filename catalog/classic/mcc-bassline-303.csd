@@ -111,7 +111,7 @@ gkCfBase  portk     gkCfBase, kporttime*5
 gkCfEnv   =         0.38                      ; CfEnv, -1 to 1
 gkCfEnv   portk     gkCfEnv, kporttime*5
 gkCfFol   init      0                         ; CfFol, 0 to 1
-gkFiltType init      2                        ; FiltType
+gkFiltType init      2                        ; FiltType, 1 to 2: Moog | LPF18
 gkRes     init      0.45                      ; Res, 0 to 0.98
 gkDist    init      0                         ; Dist, 0 to 1
 gkDecay   init      0.5                       ; Decay, 0.01 to 5
@@ -124,7 +124,7 @@ gkBPF_StaticBal init      1                   ; BPF_StaticBal, 0 to 2
 gkBPF_StaticMix init      0.3                 ; BPF_StaticMix, 0 to 1
 gkAttack  init      0.01                      ; Attack, 0 to 1
 gkPhrLen  init      16                        ; PhrLen, 1 to 16
-gkWaveform init      1                        ; Waveform
+gkWaveform init      1                        ; Waveform, 1 to 5: Saw | Square | Triangle | PWM | Noise
 kpw       =         0.25                      ; pw, 0.01 to 0.99
 ksub      init      0                         ; sub
 gkReset   init      0                         ; Reset

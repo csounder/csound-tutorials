@@ -21,7 +21,7 @@ kfreq     init      40            ; freq, 0.1 to 500
 kdev      =         1             ; dev, 0 to 10
 kporttime linseg    0, 0.01, 0.1
 kdev      portk     kdev, kporttime
-kmode     =         2             ; mode
+kmode     =         2             ; mode, 1 to 2: Held | Reinit
 kmode     =         kmode - 1
 kspread   init      1             ; spread, 0 to 1
 ktrig     changed   kmode         ; IF gkmode COUNTER IS CHANGED GENERATE A MOMENTARY '1' IMPULSE

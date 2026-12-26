@@ -56,7 +56,7 @@ amix      pvscale_module_iter ain, kscale, kformants, iIter, kFB_mode, kporttime
 
           instr     1
 ; GUI WIDGETS SHOWING AND HIDING FOR INTERVAL DEFINITION CONTROLS
-kIntervalMode init      1                                   ; IntervalMode
+kIntervalMode init      1                                   ; IntervalMode, 1 to 2: Semitone | Ratio
           if changed(kIntervalMode)==1 then
           if kIntervalMode==1 then
 
@@ -83,10 +83,10 @@ ainR      =         ainL
 kmix      init      0.5                                     ; mix, 0 to 1
 kFB       init      0                                       ; FB, 0 to 0.99
 kIter     init      1                                       ; Iter, 1 to 10
-kformants init      1                                       ; formants
+kformants init      1                                       ; formants, 1 to 3: Ignore | Keep 1 | Keep 2
 
 ; SET FFT ATTRIBUTES
-kFFTsize  init      6                                       ; FFTsize
+kFFTsize  init      6                                       ; FFTsize, 1 to 8: 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
 
 ktrig     changed   kFFTsize, kformants, kIter
           if ktrig==1 then

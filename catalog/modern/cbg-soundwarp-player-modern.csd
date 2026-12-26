@@ -36,8 +36,8 @@ instr 1
   goverlap@global:k init 100                   // overlap, 1 to 500
   ggrsize@global:k init 1600                   // grsize, 1 to 40000
   ggrsizeOS@global:k init 0.5                  // grsizeOS, 0 to 5
-  gshape@global:k init 1                       // shape
-  gmode@global:k init 1                        // mode
+  gshape@global:k init 1                       // shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
+  gmode@global:k init 1                        // mode, 1 to 3: Speed | Pointer | Region
 
   gspeed@global:k init 1                       // speed, 0 to 5
   gptrOS@global:k init 0                       // ptrOS, 0 to 1

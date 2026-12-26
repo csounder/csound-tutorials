@@ -29,7 +29,7 @@ aSound    diskin    "Viola.aiff", 1, 0, 1
 fSound    my_pvsanal aSound
 
 ; now we transpose the sound in the frequency domain
-kTranspose init      500  ; transposition, -1e+12 to 1e+12
+kTranspose init      500  ; transposition, -1000 to 2000
 fTranspose pvscale   fSound, cent(kTranspose)
 
 ; i go back to time domain

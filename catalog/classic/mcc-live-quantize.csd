@@ -28,7 +28,7 @@ kB_ON     trigger   gkLiveQuantize, 0.5, 0
 
 gkTempo   init      70                     ; Tempo, 1 to 999
 gkNoteVal init      1                      ; Beat, 1 to 4
-gkMetroGain init      1                    ; Metronone
+gkMetroGain init      1                    ; Metronone, 0 to 1
           endin
 
           instr     1                      ; MIDI TRIGGERED INSTRUMENT

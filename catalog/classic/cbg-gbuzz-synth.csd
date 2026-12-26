@@ -70,7 +70,7 @@ gkmul     init      0.1                     ; mul, 0 to 0.97
 gklh      init      3                       ; lh, 1 to 40
 gknh      init      10                      ; nh, 1 to 200
 gkjitter  init      0.4                     ; jitter, 0 to 1
-gkwaveform init      3                      ; waveform
+gkwaveform init      3                      ; waveform, 1 to 3: cosine | sine | user
 gkoctave  init      0                       ; octave, -8 to 8
 gkpart1   init      1                       ; part1
 gkpart2   init      0                       ; part2
@@ -95,7 +95,7 @@ giwave    ftgen     999, 0, 131073, 10, i(gkpart1), i(gkpart2), i(gkpart3), i(gk
 
 gkmonopoly init      1                      ; monopoly
 gkLegTim  init      0.05                    ; LegTim, 0.01 to 15
-gkPortMode init      1                      ; PortMode
+gkPortMode init      1                      ; PortMode, 1 to 2: Fixed | Proportional
 
 gkpan     init      0.5                     ; pan, 0 to 1
 gklevel   init      10                      ; level, 0 to 20

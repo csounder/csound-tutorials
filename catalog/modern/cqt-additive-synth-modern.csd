@@ -74,33 +74,33 @@ skipinit:
   endif
   endif
 
-  amp1:k init 1         // amp1, -1e+12 to 1e+12
-  amp2:k init 0.5       // amp2, -1e+12 to 1e+12
-  amp3:k init 0.333333  // amp3, -1e+12 to 1e+12
-  amp4:k init 0.25      // amp4, -1e+12 to 1e+12
-  amp5:k init 0.2       // amp5, -1e+12 to 1e+12
-  amp6:k init 0.166667  // amp6, -1e+12 to 1e+12
-  amp7:k init 0.142857  // amp7, -1e+12 to 1e+12
-  amp8:k init 0.125     // amp8, -1e+12 to 1e+12
-  amp9:k init 0.111111  // amp9, -1e+12 to 1e+12
-  amp10:k init 0.1      // amp10, -1e+12 to 1e+12
-  amp11:k init 0.090909 // amp11, -1e+12 to 1e+12
-  amp12:k init 0.083333 // amp12, -1e+12 to 1e+12
+  amp1:k init 1         // amp1, 0 to 1
+  amp2:k init 0.5       // amp2, 0 to 1
+  amp3:k init 0.333333  // amp3, 0 to 1
+  amp4:k init 0.25      // amp4, 0 to 1
+  amp5:k init 0.2       // amp5, 0 to 1
+  amp6:k init 0.166667  // amp6, 0 to 1
+  amp7:k init 0.142857  // amp7, 0 to 1
+  amp8:k init 0.125     // amp8, 0 to 1
+  amp9:k init 0.111111  // amp9, 0 to 1
+  amp10:k init 0.1      // amp10, 0 to 1
+  amp11:k init 0.090909 // amp11, 0 to 1
+  amp12:k init 0.083333 // amp12, 0 to 1
 
-  factor1:k init 1      // fac1, -1e+12 to 1e+12
-  factor2:k init 2      // fac2, -1e+12 to 1e+12
-  factor3:k init 3      // fac3, -1e+12 to 1e+12
-  factor4:k init 4      // fac4, -1e+12 to 1e+12
-  factor5:k init 5      // fac5, -1e+12 to 1e+12
-  factor6:k init 6      // fac6, -1e+12 to 1e+12
-  factor7:k init 7      // fac7, -1e+12 to 1e+12
-  factor8:k init 8      // fac8, -1e+12 to 1e+12
-  factor9:k init 9      // fac9, -1e+12 to 1e+12
-  factor10:k init 10    // fac10, -1e+12 to 1e+12
-  factor11:k init 11    // fac11, -1e+12 to 1e+12
-  factor12:k init 12    // fac12, -1e+12 to 1e+12
+  factor1:k init 1      // fac1, 0 to 24
+  factor2:k init 2      // fac2, 0 to 24
+  factor3:k init 3      // fac3, 0 to 24
+  factor4:k init 4      // fac4, 0 to 24
+  factor5:k init 5      // fac5, 0 to 24
+  factor6:k init 6      // fac6, 0 to 24
+  factor7:k init 7      // fac7, 0 to 24
+  factor8:k init 8      // fac8, 0 to 24
+  factor9:k init 9      // fac9, 0 to 24
+  factor10:k init 10    // fac10, 0 to 24
+  factor11:k init 11    // fac11, 0 to 24
+  factor12:k init 12    // fac12, 0 to 24
 
-  freq:k = 440          // freq
+  freq:k = 440          // freq, 100 to 1500
   freq = portk(freq, 0.02, i(freq)) // Smooth frequency values
 
   freq1:k = freq * factor1
@@ -150,8 +150,8 @@ endin
 
 instr 99                // Always on
   rel:k init -1
-  rel init 0            // rel
-  freq:k init 440       // freq
+  rel init 0            // rel, 0 to 4: all harmonics | even harmonics | inharmonic1 | inharmonic2 | inharmonic3
+  freq:k init 440       // freq, 100 to 1500
 
   trig:k = changed(rel)
 

@@ -33,9 +33,9 @@ instr 10                                         // gui
   trig:k = metro(10)
   if (trig == 1) then
   gOutGain@global:k init 0.344                   // Output_Gain, 0 to 1
-  ginput@global:k init 2                         // Input
-  gFFTattributes@global:k init 2                 // FFTattributes
-  freeze:k init 0                                // Freeze
+  ginput@global:k init 2                         // Input, 0 to 2: Live Input | Voice | Drum Loop
+  gFFTattributes@global:k init 2                 // FFTattributes, 0 to 3: 512 256 1024 1 | 1024 256 1024 1 | 2048 128 2048 1 | 4096 128 4096 1
+  freeze:k init 0                                // Freeze, 0 to 3: No Freeze | Freeze Amplitudes | Freeze Frequencies | Freeze Amplitudes and Frequencies
   if (freeze == 0) then
   gfreeza@global:k = 0
   gfreezf@global:k = 0

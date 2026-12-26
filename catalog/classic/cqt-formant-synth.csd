@@ -23,8 +23,8 @@ giSine    ftgen     0, 0, 1024, 10, 1
 
           instr     1
 ; Get value for global source
-kOpenQ    init      0.835     ; OQ
-kSpeedQ   init      2.933     ; SQ
+kOpenQ    init      0.835     ; Open quotient, 0.01 to 0.99
+kSpeedQ   init      2.933     ; Speed quotient, 0.8 to 4
 ; On value
 kon       init      0         ; on
 ; Trigger play instrument
@@ -60,8 +60,8 @@ kchanged  changed   kspectrum
 
 icps      =         cpsmidinn(p4)
 
-kOpenQ    init      0.835     ; OQ
-kSpeedQ   init      2.933     ; SQ
+kOpenQ    init      0.835     ; Open quotient, 0.01 to 0.99
+kSpeedQ   init      2.933     ; Speed quotient, 0.8 to 4
           schedkwhen 1, 0, 2, 10, 0, 100, kOpenQ, kSpeedQ
           turnoff
           endin
@@ -70,14 +70,14 @@ kSpeedQ   init      2.933     ; SQ
           instr     10
 
 ; Get formant parameters
-kcutoff1  =         1143      ; Cutoff1
-kreson1   init      20.855    ; Reson1
-kcutoff2  =         2816      ; Cutoff2
-kreson2   init      30        ; Reson2
-kcutoff3  =         3500      ; Cutoff3
-kreson3   init      30        ; Reson3
-kcutoff4  =         4955      ; Cutoff4
-kreson4   init      50        ; Reson4
+kcutoff1  =         1143      ; Formant 1 frequency, 250 to 1200
+kreson1   init      20.855    ; Formant 1 resonance, 0.5 to 30
+kcutoff2  =         2816      ; Formant 2 frequency, 800 to 3200
+kreson2   init      30        ; Formant 2 resonance, 0.5 to 30
+kcutoff3  =         3500      ; Formant 3 frequency, 2400 to 3500
+kreson3   init      30        ; Formant 3 resonance, 0.5 to 30
+kcutoff4  =         4955      ; Formant 4 frequency, 3500 to 5000
+kreson4   init      50        ; Formant 4 resonance, 0.5 to 50
 
 iflen     =         4096
 
@@ -132,7 +132,7 @@ isource   ftgen     102, 0, iflen, 7, i0, iO, i1, iO, i2, iO, i3, iO, i4, iO, i5
                       i10, iO, i11, iO, i12, iO, i13, iO, i14, iC, i15, iC, i16, iC, i17, iC, i18, iC, i19, iC, i20, \
                       iC, i21, iC, i22, iC, i23, iC, i24, iC, i25, iC, i26, iClose, 0
 
-kf0       init      220       ; f0
+kf0       init      220       ; Pitch in Hz, 90 to 800
 kamp      linen     .598, .2, p3, .35
 
 ; JITTER, three different opcodes
@@ -190,7 +190,7 @@ kOShoot   linseg    iamount, .06, 0, p3-.05, 0
 ; MAKE SOURCE SOUND
 
 ; Noise
-kNoise    init      0.108     ; Noise
+kNoise    init      0.108     ; Noise, 0 to 0.2
 anoise    rand      kamp * kNoise
 anoise    butbp     anoise, 4500, 4000
 
@@ -227,10 +227,10 @@ abal3     balance   aform3, alyd
 abal4     balance   aform4, alyd
 
 ; get formant amps
-kFamp1    init      0.68      ; FormAmp1
-kFamp2    init      0.1       ; FormAmp2
-kFamp3    init      0.04      ; FormAmp3
-kFamp4    init      0.02      ; FormAmp4
+kFamp1    init      0.68      ; Formant 1 level, 0 to 1
+kFamp2    init      0.1       ; Formant 2 level, 0 to 1
+kFamp3    init      0.04      ; Formant 3 level, 0 to 1
+kFamp4    init      0.02      ; Formant 4 level, 0 to 1
 
 ; Mix
 afilt     =         abal1 * kFamp1 +abal2 * kFamp2 +abal3 * kFamp3 + abal4*kFamp4

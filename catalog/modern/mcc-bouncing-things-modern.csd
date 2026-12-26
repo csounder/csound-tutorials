@@ -28,8 +28,8 @@ gSfilepath@global:S init ""
 instr 1
   gGestureTrigger@global:k init 0  // GestureTrigger
   gdur@global:k init 4             // dur, 0.1 to 20
-  ginput@global:k init 2           // input
-  gFiltType@global:k init 1        // FiltType
+  ginput@global:k init 2           // input, 1 to 6: Sample | Sine | Saw | Square | Tri | Noise
+  gFiltType@global:k init 1        // FiltType, 1 to 5: Lowpass | Bandpass | Reson | Highpass | Moogladder
 
   gbandwidth@global:k init 0.1     // bandwidth, 0.05 to 2
 

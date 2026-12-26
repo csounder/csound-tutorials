@@ -33,7 +33,7 @@ Sname     strsub    Ssrc, icnt+1, -1    ; Create a new string of just the file n
           endop
 
           instr     1
-gkmode    init      1                   ; mode
+gkmode    init      1                   ; mode, 1 to 3: Forward | Backward | Fwd./Bwd.
 kLoopStart init      0                  ; LoopStart, 0 to 1
 kLoopEnd  init      1                   ; LoopEnd, 0 to 1
 kbeg      init      0                   ; beg

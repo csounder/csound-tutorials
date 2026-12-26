@@ -21,9 +21,9 @@ giscale   ftgen     0, 0, 32, -2, 6.00, 6.03, 6.05, 6.07, 6.10, 7.00, 7.03, 7.05
           instr     10                              ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkBoundary init      0                              ; Boundary
-gkTrigFreq init      2.01                           ; SpeedWalk
-gkoutgain init      0.5                             ; OutGain
+gkBoundary init      0                              ; Boundary, 0 to 2: None | Bounce | No Repeats
+gkTrigFreq init      2.01                           ; SpeedWalk, 0.1 to 20
+gkoutgain init      0.5                             ; OutGain, 0 to 1
           endif
           endin
 

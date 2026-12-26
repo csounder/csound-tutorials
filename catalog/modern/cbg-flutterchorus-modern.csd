@@ -35,7 +35,7 @@ instr 1
   Damping:k init 20000        // Damping, 1000 to 20000
   InputGain:k init 0.5        // InputGain, 0 to 1
   DryWetMix:k init 0.5        // DryWetMix, 0 to 1
-  PitchShape:k init 1         // PitchShape
+  PitchShape:k init 1         // PitchShape, 1 to 4: Sine | Tri. | Exp | Log
   PhaseOS:k init 0.5          // PhaseOS, 0 to 0.5
 
   PortTime:k = linseg:k(0, 0.01, 0.1)

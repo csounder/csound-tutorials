@@ -17,14 +17,14 @@ gExp4@global:i = ftgen(0, 0, 129, -25, 0, 0.125, 128, 4.0) // table for exp slid
 instr 10                                     // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gtimescal@global:k init 1                  // Time_Scaling
+  gtimescal@global:k init 1                  // Time_Scaling, -2 to 2
   kpitch:k init 0.6                          // Pitch, 0 to 1
   gpitch@global:k = tablei:k(kpitch, gExp4, 1)
 
-  gamp@global:k init 0.5                     // Amp
+  gamp@global:k init 0.5                     // Amp, 0 to 5
 
   glock@global:k init 0                      // Lock
-  gFFTsize@global:k init 3                   // FFTsize
+  gFFTsize@global:k init 3                   // FFTsize, 0 to 5: 128 | 512 | 1024 | 2048 | 4096 | 8192
   endif
 endin
 

@@ -71,7 +71,7 @@ instr 1
   endif
 
   // set FFT attributes
-  kFFT:k init 4                       // FFT
+  kFFT:k init 4                       // FFT, 1 to 7: 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192
 
   if changed:k(kFFT) == 1 then
   reinit update

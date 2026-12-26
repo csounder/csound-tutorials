@@ -43,7 +43,7 @@ endin
 
 instr 2
 
-  porttime_gui:k init 0.061       // Portamento
+  porttime_gui:k init 0.061       // Portamento, 0 to 1
 
   releaseflag:k = release()
   gNumInstr1 = active:k(1)        // sense the number of notes are being played by instr 1

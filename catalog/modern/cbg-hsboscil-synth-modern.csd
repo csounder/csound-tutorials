@@ -34,8 +34,8 @@ opcode FreqShifter(ain:a, fshift:k, ifn:i):a
 endop
 
 instr 1                                     // read in widgets
-  gamplfo@global:k init 2                   // amplfo
-  gbritelfo@global:k init 2                 // britelfo
+  gamplfo@global:k init 2                   // amplfo, 1 to 4: sine | splines | S+H | square
+  gbritelfo@global:k init 2                 // britelfo, 1 to 4: sine | splines | S+H | square
   gChoMix@global:k init 1                   // ChoMix, 0 to 1
   gChoDep@global:k init 0.01                // ChoDep, 0 to 0.1
   gChoRte@global:k init 4                   // ChoRte, 0 to 20
@@ -44,7 +44,7 @@ instr 1                                     // read in widgets
   gFShift@global:k init -1000               // FShift, -1000 to 1000
   gNRte@global:k init 1000                  // NRte, 16 to 10000
   gNDep@global:k init 0.05                  // NDep, 0 to 1
-  gpitchlfo@global:k init 1                 // pitchlfo
+  gpitchlfo@global:k init 1                 // pitchlfo, 1 to 4: sine | splines | S+H | square
   gPDel@global:k init 0                     // PDel, 0 to 2
   gPRis@global:k init 0.1                   // PRis, 0 to 2
   gPRte@global:k init 0                     // PRte, 0 to 16

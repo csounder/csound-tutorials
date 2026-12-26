@@ -19,7 +19,7 @@ gSfilepath@global:S = "808loop.wav"
 gTabLen@global:k init 2
 
 instr 1
-  gloop@global:k init 1                  // loop
+  gloop@global:k init 1                  // loop, 1 to 3: None | Forward | Fwd./Bwd.
   LoopStart:k init 0                     // LoopStart, 0 to 1
   LoopEnd:k = 1                          // LoopEnd, 0 to 1
   LoopEnd = limit:k(LoopEnd, LoopStart + 0.01, 1) // limit loop end to prevent crashes

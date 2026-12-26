@@ -46,8 +46,8 @@ kporttime linseg    0, 0.001, 1
 kcf       =         300              ; cf, 1 to 20000
 kcf       portk     kcf, kporttime*0.05
 kres      =         0.75             ; res, 0 to 1
-kmodel    init      6                ; model
-ktype     init      1                ; type
+kmodel    init      6                ; model, 1 to 8: Tone | Butterworth | Moogladder | cl-Butterworth | cl-Chebychev I | resonz | phaser2 | resony
+ktype     init      1                ; type, 1 to 2: Low-pass | High-pass
 kresync   init      0                ; resync
 
 kmix      init      1                ; mix, 0 to 1
@@ -58,7 +58,7 @@ kpbr      init      1                ; pbr, 0.1 to 50
 knpol     init      2                ; npol, 2 to 80
 
 kq        init      3                ; q, 0.0001 to 4
-kmode     init      1                ; mode
+kmode     init      1                ; mode, 1 to 2: Equal | Power
 
 kmode     init      i(kmode)-1
 ksep      =         0.9              ; sep, -3 to 3
@@ -70,15 +70,15 @@ kbw       init      13               ; bw, 0.01 to 1000
 knum      init      10               ; num, 1 to 80
 ksepR     init      2                ; sepR, -11 to 11
 ksepR2    init      24               ; sepR2, -48 to 48
-ksepmode  =         1                ; sepmode
+ksepmode  =         1                ; sepmode, 1 to 3: octs.total | hertz | octs.adjacent
 ksepmode  =         ksepmode - 1
 
-kscl      =         2                ; scl
+kscl      =         2                ; scl, 1 to 3: none | peak response | RMS
 kscl      =         kscl - 1
 
 ; kbalance    chnget    "balance"
 
-kLFOtype  init      3                ; LFOtype
+kLFOtype  init      3                ; LFOtype, 1 to 8: Sine | Triangle | Square[bi] | Square[uni] | Saw Up | Saw Down | Rand.S&H | Rand.Spline
 kLFOamp   =         0.67             ; LFOamp, 0 to 9
 kLFOamp   portk     kLFOamp, kporttime*0.05
 kLFOBPM   init      60               ; LFOBPM, 0 to 480
@@ -86,7 +86,7 @@ kLFOBPMDiv init      1               ; LFOBPMDiv, 1 to 64
 kLFOcps   =         (kLFOBPM*4)/(60*kLFOBPMDiv)
 kLFOport  init      0.005            ; LFOport, 0 to 0.1
 
-kLFOtype2 init      8                ; LFOtype2
+kLFOtype2 init      8                ; LFOtype2, 1 to 8: Sine | Triangle | Square[bi] | Square[uni] | Saw Up | Saw Down | Rand.S&H | Rand.Spline
 kLFOamp2  =         2.5              ; LFOamp2, 0 to 9
 kLFOamp2  portk     kLFOamp2, kporttime*0.05
 kLFOBPM2  init      1                ; LFOBPM2, 0 to 480
@@ -105,7 +105,7 @@ ktrig2    changed   kLFOBPM2
           endif
           endif
 
-kinput    init      2                ; input
+kinput    init      2                ; input, 1 to 3: Live | Tone | Noise
           if kinput=1 then
 aL        diskin2   "fox.wav", 1, 0, 1 ; the live input
 aR        =         aL

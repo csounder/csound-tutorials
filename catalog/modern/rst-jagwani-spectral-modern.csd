@@ -21,7 +21,7 @@ giFFTVals@global:i[] = fillarray:i(128, 256, 512, 1024, 2048)
 
 instr 1
 
-  FFTChoice:k init 5  // FFTChoice
+  FFTChoice:k init 5  // FFTChoice, 1 to 5: 128 | 256 | 512 | 1024 | 2048
   kFFTSize:k = giFFTVals[FFTChoice - 1]
   kFFTSize init 1024
 
@@ -56,7 +56,7 @@ instr 1
   BPM:k = chnget:k("HOST_BPM")
   BPM init 120
   btime:k = 60 / BPM
-  timvalL:k init 1    // LFOtimeval
+  timvalL:k init 1    // LFOtimeval, 1 to 6: 1/32 | 1/16 | 1/8 | 1/4 | 1/2 | 1
   sync:k init 0       // LFOsync
 
   if (timvalL == 1) then

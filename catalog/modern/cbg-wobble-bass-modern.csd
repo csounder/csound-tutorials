@@ -91,7 +91,7 @@ endop
 instr 1
   Coeff:i = 0.5                                           // coeffSlider, 0.01 to 2
   Cps:i = cpsmidinn(p4)
-  FilterType:i = 1                                        // filerTypeCombo
+  FilterType:i = 1                                        // filerTypeCombo, 1 to 14: MOOG_LADDER | MOOG_VCF | LPF18 | BQREZ | CLFILT | BUTTERLP | LOWRES | REZZY | SVFILTER | VLOWRES | STATEVAR | MVCLPF1 | MVCLPF2 | MVCLPF3
 
   aWave:a = Wave(Cps)
   aOut:a = Filter(aWave, FilterType, Coeff, Cps)

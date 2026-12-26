@@ -16,9 +16,9 @@ nchnls    =         2
           instr     1
 kAz       init      0                                      ; Az
 kElev     init      0                                      ; Elev
-ktype     init      2                                      ; type
+ktype     init      2                                      ; type, 1 to 2: hrtfmove | hrtfmove2
 kL_R_In   init      0                                      ; L_R_In, 0 to 1
-koverlap  init      3                                      ; overlap
+koverlap  init      3                                      ; overlap, 1 to 7: 1 | 2 | 4 | 8 | 16 | 32 | 64
 kradius   init      9                                      ; radius, 1 to 30
 
 kTestSound init      1                                     ; TestSound

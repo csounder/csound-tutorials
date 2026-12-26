@@ -39,12 +39,12 @@ gwave@global:i = ftgen(20, 0, 512, 8, 0, 512 / 16, rnd(2) - 1, 512 / 16, rnd(2) 
 
 instr 1
 
-  Astr:k init 1                             // presets
+  Astr:k init 1                             // presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
   if (changed(Astr) == 1) then
 
   endif
 
-  Tun:k init 1                              // Tuning
+  Tun:k init 1                              // Tuning, 1 to 12: 5-tone ET | 6-tone ET | 7-tone ET | 8-tone ET | 9-tone ET | 10-tone ET | 11-tone ET | Third-tone | Quarter-tone | Just Intonation | Pythagorean | Custom
   if (changed(Tun) == 1) then
 
   endif
@@ -69,12 +69,12 @@ instr 1
   res:k init 0.072                          // res, 0 to 0.5
   lfo2:k init 0                             // lfo, 0.001 to 1
 
-  gTuning@global:k init 1                   // Tuning
+  gTuning@global:k init 1                   // Tuning, 1 to 12: 5-tone ET | 6-tone ET | 7-tone ET | 8-tone ET | 9-tone ET | 10-tone ET | 11-tone ET | Third-tone | Quarter-tone | Just Intonation | Pythagorean | Custom
   gwave = 0                                 // oscWave
   viba:k init 0.481                         // viba, 0 to 5
   vibf:k init 1.297                         // vibf, 0 to 10
 
-  gpreset@global:k init 1                   // presets
+  gpreset@global:k init 1                   // presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
 
   gStWidth@global:k init 0.107              // StWidth, 0 to 0.2
   gStWidth init 0.01

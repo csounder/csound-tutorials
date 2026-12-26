@@ -113,7 +113,7 @@ instr 1
   gloop@global:k = chnget:k("loop")
   gPlayStop@global:k init 0                     // PlayStop
 
-  gPhsMode@global:k init 2                      // PhsMode
+  gPhsMode@global:k init 2                      // PhsMode, 1 to 2: Manual | Speed
 
   glevel@global:k = 0.7                         // level, 0 to 3
   glevel = port(glevel, 0.05)
@@ -122,12 +122,12 @@ instr 1
   gpch = portk(gpch, PortTime)
   gLPF@global:k init 0                          // LPF
 
-  gwfn@global:k init 1                          // wfn
+  gwfn@global:k init 1                          // wfn, 1 to 8: Hanning | Perc. 1 | Perc. 2 | Perc. 3 | Gate | Rev Perc. 1 | Rev.Perc 2 | Rev.Perc 3
 
   gspd@global:k init 1                          // spd, -2 to 2
   gfreeze@global:k init 0                       // freeze
   grange@global:k init 1                        // range, 0.01 to 1
-  gshape@global:k init 1                        // shape
+  gshape@global:k init 1                        // shape, 1 to 2: phasor | tri.
   gfmd@global:k init 0                          // fmd, 0 to 0.3
   gpmd@global:k init 0                          // pmd, 0 to 1
   gDensRnd@global:k init 0                      // DensRnd, 0 to 2

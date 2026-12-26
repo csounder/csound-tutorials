@@ -24,7 +24,7 @@ giFadeMap ftgen     54, 0, 6, -16, 0, 3, -iCurve, 1, 3, iCurve, 0
 
           instr     1
 gkLegatoOnOff init      0                                  ; LegatoOnOff
-gkLegType init      1                                      ; LegType
+gkLegType init      1                                      ; LegType, 1 to 2: Line | Curve
 gkLegTime init      0.2                                    ; LegTime, 0 to 3
 gkPBRange init      2                                      ; PBRange, 0 to 48
 
@@ -32,8 +32,8 @@ kMOUSE_DOWN_LEFT chnget    "MOUSE_DOWN_LEFT"               ; left click status (
           if timeinstk()==1 then
 kMOUSE_DOWN_LEFT =         1
           endif
-gkVoice   init      26                                     ; Voice
-iVoice2   =         30                                     ; Voice2
+gkVoice   init      26                                     ; Voice, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
+iVoice2   =         30                                     ; Voice2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
 gkVoice2  init      iVoice2
 gkVoiceMix init      0                                     ; VoiceMix, 0 to 1
           if trigger(kMOUSE_DOWN_LEFT,0.5,1)==1 then       ; when left click is released update these values
@@ -144,7 +144,7 @@ gkExciterFreq init      3000                               ; ExciterFreq, 1000 t
 gkV2OnOff init      1                                      ; V2OnOff
           if gkV2OnOff==1 then
 
-gkVoice2  init      30                                     ; Voice2
+gkVoice2  init      30                                     ; Voice2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
           endif
           endin
 

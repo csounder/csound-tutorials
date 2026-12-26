@@ -2182,7 +2182,7 @@ gkSERel   init      0.5                                        ; SERel, 0 to 15
 gkSEInv   init      0                                          ; SEInv
 
 gkmvt     init      1                                          ; mvt, 0 to 1000
-gkwaveform init      1                                         ; waveform
+gkwaveform init      1                                         ; waveform, 1 to 24: saw | square | sine | organ | Clarinet | Bass Clarinet | C.Bass Clarinet | Oboe | Bassoon | C.Bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Ooh | Eee | Horn P | Horn F | B.Tbn.Harmon | B.Tbn.Straight | B.Tbn.Open
 
 gkwidth   init      1                                          ; width, 0 to 1
 gkWTableShift =         0                                      ; WTableShift, -36 to 36
@@ -2199,7 +2199,7 @@ gkWTableShift portk     gkWTableShift, kporttime
 gkFiltLayers init      8                                       ; FiltLayers, 1 to 10
 gkFiltRes init      0                                          ; FiltRes, 0 to 1
 
-gkFlfoType init      2                                         ; FlfoType
+gkFlfoType init      2                                         ; FlfoType, 1 to 4: sine | splines | S+H | square
 gkFRte    init      4                                          ; FRte, 0 to 16
 gkFDep    init      0                                          ; FDep, 0 to 4
 gkFDel    init      0                                          ; FDel, 0 to 2
@@ -2500,7 +2500,7 @@ kmvt      jspline   gkmvt, gkmvt, gkmvt
 kcps      =         cpsmidinn(knum)
 
 ; RANDOM SEED
-iSeedMode =         2                                          ; seed
+iSeedMode =         2                                          ; seed, 1 to 6: Clock M. | Clock St. | Note M. | Note St. | Fixed M | Fixed St
           if iSeedMode==1 then                                 ; clock mono
 iseedL    =         times:i()
 iseedR    =         iseedL

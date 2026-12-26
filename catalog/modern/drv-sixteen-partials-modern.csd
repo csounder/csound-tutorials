@@ -95,7 +95,7 @@ instr 04
   Lsw3:k = chnget:k("Lsw3")
   Lrate3:k init 0.2    // Lrate3, 0 to 20
   Lamount3:k init 0.5  // Lamount3, 0 to 1
-  LWF3:i = 1           // LWF3
+  LWF3:i = 1           // LWF3, 0 to 1: off | on
 
   if Fsw == 0 then
   CUTOFF = 20000
@@ -117,7 +117,7 @@ instr 04
 
   // ;;;;;; LFO ==> Ampli. TREMOLOS
   Lsw1:k init 0        // Lsw1
-  LWF1:i = 1           // LWF1
+  LWF1:i = 1           // LWF1, 1 to 6: Sine | Tri | Sqr 1 | Sqr 2 | Saw Up | Saw Dwn
   Lrate1:k init 0.2    // Lrate1, 0 to 20
   Lamount1:k init 0.5  // Lamount1, 0 to 1
   if LWF1 == 3 then
@@ -146,7 +146,7 @@ instr 04
   endif
   // ;;;LFO ==> Pitch  "SIRENAS"
   Lsw2:k init 0        // Lsw2
-  LWF2:i = 1           // LWF2
+  LWF2:i = 1           // LWF2, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Dwn
   Lrate2:k init 2.04   // Lrate2, 0 to 20
   Lamount2:k init 1    // Lamount2, 0 to 1
 

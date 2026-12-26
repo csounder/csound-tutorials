@@ -42,13 +42,13 @@ prealloc 20, 20
 instr 1                                                // audio input / gui
 
   ga1@global:a = diskin2:a("fox.wav", 1, 0, 1)         // the live input
-  gmode@global:k init 1                                // mode
+  gmode@global:k init 1                                // mode, 0 to 1: syncgrain | soundwarp
   gkon init 0                                          // b_on
-  gthreshold@global:k init 0.0171698                   // threshold, -1e+12 to 1e+12
+  gthreshold@global:k init 0.0171698                   // threshold, 0 to 0.5
   // printk 0.1, gkon
   gLoopEnd@global:k init 0.00000000                    // LoopEnd, 0 to 1
-  gphsr init 0                                         // phsr
-  gnotelen@global:k init 3.65854                       // notelen, -1e+12 to 1e+12
+  gphsr init 0                                         // phsr, 0 to 2: forward | for-back | backward
+  gnotelen@global:k init 3.65854                       // notelen, 0.1 to 10
   gmodulo@global:i = 10
   tablen:i = tableng:i(gaudio)                         // samples
   gtablen = tablen * (gLoopEnd)

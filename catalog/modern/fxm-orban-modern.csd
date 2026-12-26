@@ -57,9 +57,9 @@ endop
 instr 1                             // Inputs and control
   ginput@global:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   gon_orban@global:k init 0         // on_orban, 0 to 1
-  gwidth_orban@global:k init 0.432  // width_orban
+  gwidth_orban@global:k init 0.432  // width_orban, 0 to 1
   glevel_orban@global:k init 1      // level_orban, 0 to 1
-  gmode_orban@global:k init 0       // mode_orban
+  gmode_orban@global:k init 0       // mode_orban, 0 to 1: 2-pole | 4-pole
 endin
 
 instr 2                             // flag filter coefficients reinit

@@ -19,9 +19,9 @@ Tab3@global:i = ftgen(3, 0, 64, -2, 7, 7.02, 7.04, 7.06, 7.08, 7.10, 8.00, 8.02,
 instr 10                                  // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gTrigFreqMin@global:k init 5.008        // TrigFreqMin
-  gTrigFreqMax@global:k init 5.008        // TrigFreqMax
-  gscale@global:k init 0                  // Scale
+  gTrigFreqMin@global:k init 5.008        // TrigFreqMin, 0.01 to 20
+  gTrigFreqMax@global:k init 5.008        // TrigFreqMax, 0.01 to 20
+  gscale@global:k init 0                  // Scale, 0 to 1: Pentatonic | Whole Tone
   endif
 endin
 

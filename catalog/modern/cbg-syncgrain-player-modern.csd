@@ -34,7 +34,7 @@ instr 1
   gDensOS@global:k init 0                // DensOS, 0 to 5
   ggrsize@global:k init 0.1              // grsize, 0.001 to 1
   gSizeOS@global:k init 0                // SizeOS, 0 to 5
-  gshape@global:k init 1                 // shape
+  gshape@global:k init 1                 // shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
   gspeed@global:k init 1                 // speed, -2 to 2
   glevel@global:k init 1                 // level, 0 to 3
   gfreeze@global:k = 0                   // freeze

@@ -134,7 +134,7 @@ endin
 
 instr 99
 
-  preset:k init 1                                         // preset
+  preset:k init 1                                         // preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
   if changed(preset) == 1 then
   reinit UPDATE
   endif

@@ -28,8 +28,8 @@ gSfilepath init      ""
           instr     1
 gkGestureTrigger init      0      ; GestureTrigger
 gkdur     init      4             ; dur, 0.1 to 20
-gkinput   init      2             ; input
-gkFiltType init      1            ; FiltType
+gkinput   init      2             ; input, 1 to 6: Sample | Sine | Saw | Square | Tri | Noise
+gkFiltType init      1            ; FiltType, 1 to 5: Lowpass | Bandpass | Reson | Highpass | Moogladder
 
 gkbandwidth init      0.1         ; bandwidth, 0.05 to 2
 

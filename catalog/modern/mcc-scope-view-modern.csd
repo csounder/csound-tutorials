@@ -30,9 +30,9 @@ gHanning@global:i = ftgen(0, 0, 4096, 20, 2, 1)
 instr 1
   porttime:k = linseg:k(0, 0.001, 0.05)
 
-  gsrc@global:k init 1            // source
+  gsrc@global:k init 1            // source, 1 to 16: Sine | VCO | Buzz | FM/RM/AM | Hsboscil | PD Half X | PD Half Y | FOF | Bit Depth | S.R. Rate | pdclip | powershape | clip | hilbert | distort1 | grain
 
-  gwave@global:k init 1           // wave
+  gwave@global:k init 1           // wave, 1 to 3: Sawtooth | Square/PWM | Saw./Tri./Ramp
   gkpw@global:k = 0.5             // pw, 0.01 to 0.99
 
   gklp@global:k init 1            // lp, 1 to 20
@@ -50,9 +50,9 @@ instr 1
   gbrite@global:k init 0          // brite, -4 to 4
   goctcnt@global:k init 3         // octcnt, 2 to 10
 
-  gPDHalfIP@global:k init 1       // PDHalfIP
+  gPDHalfIP@global:k init 1       // PDHalfIP, 1 to 5: Cosine | Saw | Triangle | Square | User
 
-  gPDHalfyIP@global:k init 1      // PDHalfyIP
+  gPDHalfyIP@global:k init 1      // PDHalfyIP, 1 to 5: Sine | Saw | Triangle | Square | User
 
   gformant@global:k = 800         // formant, 50 to 10000
   gformant = portk(gformant, porttime)
@@ -72,18 +72,18 @@ instr 1
   gsr_hold@global:k = 1           // sr_hold, 1 to 10000
   gsr_hold = portk(gsr_hold, porttime)
 
-  gPdclipIP@global:k init 1       // PdclipIP
+  gPdclipIP@global:k init 1       // PdclipIP, 1 to 2: Sine | Phasor
   gPdclipWidth@global:k = 0       // PdclipWidth, 0 to 1
   gPdclipWidth = portk(gPdclipWidth, porttime)
   gPdclipCenter@global:k = 0      // PdclipCenter, -1 to 1
   gPdclipCenter = portk(gPdclipCenter, porttime)
-  gPdclipBipolar@global:k init 2  // PdclipBipolar
+  gPdclipBipolar@global:k init 2  // PdclipBipolar, 1 to 2: Unipolar | Bipolar
 
   gPShapeAmt@global:k = 1.00      // PShapeAmt, 0.1 to 999
   gPShapeAmt = portk(gPShapeAmt, porttime)
 
   gClipLimit@global:k init 1      // ClipLimit, 0.001 to 2
-  gClipMethod@global:k init 1     // ClipMethod
+  gClipMethod@global:k init 1     // ClipMethod, 1 to 3: B.D.J. | Sine | Tanh
   gClipArg@global:k init 0.5      // ClipArg, 0 to 1
   gClipGain@global:k = 1          // ClipGain, 0.5 to 100
   gClipGain = portk(gClipGain, porttime)
@@ -180,7 +180,7 @@ UPDATE:
   elseif i(gsrc) == 6 then
   PD_amount:k = 0                 // PD_amount, -1 to 1
   PD_amount = portk(PD_amount, porttime)
-  polarX:i = 1                    // polarX
+  polarX:i = 1                    // polarX, 1 to 2: Unipolar | Bipolar
   phsr:a = phasor:a(cps)
   phsr = pdhalf(phsr, PD_amount, polarX - 1)
   maxh:i = sr / (2 * 440.0 * exp(log(2.0) * (num - 69) / 12)) // author: Istvan Varga
@@ -214,7 +214,7 @@ PDHALF_INIT:
   elseif i(gsrc) == 7 then
   PD_amount = 0                   // PD_amountY, -1 to 2
   PD_amount = portk(PD_amount, porttime)
-  polarY:i = 1                    // polarY
+  polarY:i = 1                    // polarY, 1 to 2: Unipolar | Bipolar
   phsr = phasor:a(cps)
   phsr = pdhalfy(phsr, PD_amount, polarY - 1)
   maxh = sr / (2 * 440.0 * exp(log(2.0) * (num - 69) / 12)) // author: Istvan Varga
@@ -377,9 +377,9 @@ instr 1000                        // launches plant popups
   chnclear "send"
   period:k init 0.01              // period, 0.01 to 0.5
 
-  kwsize:k init 2                 // wsize
+  kwsize:k init 2                 // wsize, 1 to 8: 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | 32768
 
-  maxbin:k init 2                 // maxbin
+  maxbin:k init 2                 // maxbin, 1 to 6: Win/2 | Win/4 | Win/8 | Win/16 | Win/32 | Win/64
 
   minbin:k init 0                 // minbin, 0 to 511
   // kFFTGain chnget "FFTGain"
@@ -391,7 +391,7 @@ RESTART_DISPLAY:
 
   rireturn
   // allows users to toggle the type of display
-  ChangeDisplay:k init 1          // displaytype
+  ChangeDisplay:k init 1          // displaytype, 1 to 2: Spectrogram | Lissajous
   if changed:k(ChangeDisplay) == 1 then
   if ChangeDisplay == 0 then
   chnset "displaytype(\"spectroscope\")", "fft"

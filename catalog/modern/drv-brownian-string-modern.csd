@@ -72,8 +72,8 @@ instr 1
   temp0:k = 0.02   // temp, 0 to 300
   tempr:i = 0.5    // tempr, 0 to 10
   nlin:k init 0.4  // nlin, 0 to 100
-  stereo:i = 0     // stereo
-  nvert:i = 0      // invert
+  stereo:i = 0     // stereo, 0 to 1: off | on
+  nvert:i = 0      // invert, 0 to 1: off | on
 
   tempe:k = expsegr:k(1, 10, 1, tempr, 1e-10)
   iom:i = 6.28318531 * cpsmidinn(p4)
@@ -141,7 +141,7 @@ endin
 instr 110
 
   Volume:k init 1  // volume, 0.01 to 10
-  nvert:i = 0      // invert
+  nvert:i = 0      // invert, 0 to 1: off | on
 
   Left:a = Volume * gLeft
   Right:a = Volume * gRight

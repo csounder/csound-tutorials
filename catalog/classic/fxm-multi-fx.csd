@@ -488,8 +488,8 @@ kUpdate   metro     10
 k1PANTREM =         0.1                                ; PANTREM_Rate, 0 to 1
 k1PANTREM tablei    k1PANTREM, iExp1, 1
 k2PANTREM init      0.82                               ; PANTREM_Depth, 0 to 1
-k3PANTREM init      0                                  ; PAN_TREM
-k4PANTREM init      0                                  ; PANTREM_Wave
+k3PANTREM init      0                                  ; PAN_TREM, 0 to 1: Pan | Trem
+k4PANTREM init      0                                  ; PANTREM_Wave, 0 to 2: Sine | Tri | Sq
 
           endif
 

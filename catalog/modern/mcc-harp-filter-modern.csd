@@ -53,8 +53,8 @@ skip:                                          // label - skip to here if the fr
 endop                                          // end of udo
 
 instr 1
-  gInSigMode@global:k init 1                   // InSigMode
-  ginput@global:k init 1                       // input
+  gInSigMode@global:k init 1                   // InSigMode, 1 to 4: Live | Dust | P.Noise | W.Noise
+  ginput@global:k init 1                       // input, 1 to 3: Freq. | Note Number | Keyboard
 
   if gInSigMode == 1 then
   gsigL@global:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
@@ -77,7 +77,7 @@ instr 1
   gfreq@global:k init 150                      // freq, 1 to 5000
   gNoteNumber@global:k init 50                 // NoteNumber, 10 to 110
   // gkfreq  portk  gkfreq,kporttime
-  gCutoffMode@global:k init 1                  // CutoffMode
+  gCutoffMode@global:k init 1                  // CutoffMode, 1 to 2: Fixed | Ratio
   gcutoff@global:k = 8000                      // cutoff, 20 to 22000
   gcutoff = portk(gcutoff, porttime)
   gCutoffRatio@global:k init 21                // CutoffRatio, 1 to 60
@@ -87,7 +87,7 @@ instr 1
   // gkinterval portk  gkinterval,kporttime
   gmax@global:k init 11                        // max, 1 to 100
   gmin@global:k init 1                         // min, 1 to 100
-  type:k init 2                                // type
+  type:k init 2                                // type, 1 to 2: Geometric | Arithmetic
 
   gtype@global:k = type - 1                    // combobox to 0-1
   gAtt@global:k init 0.05                      // Att, 0.05 to 10
@@ -104,8 +104,8 @@ instr 1
   gTune *= 0.01                                // convert from cents to semitones
   gLDiff@global:k = semitone(-gStWidth + gTune)
   gRDiff@global:k = semitone(gStWidth + gTune)
-  gIterations@global:k init 1                  // Iterations
-  gFilterType init 1                           // FilterType
+  gIterations@global:k init 1                  // Iterations, 1 to 4: Single | Double | Triple | Quadruple
+  gFilterType init 1                           // FilterType, 1 to 2: wguide1 | streson
   if changed(gCutoffMode) == 1 then
   if gCutoffMode == 1 then
   chnset "visible(1)", "cutoff_ident"

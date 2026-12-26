@@ -34,7 +34,7 @@ instr 1
   Sfile:S = "BratscheMono.wav"                            // _Browse1
   sig:a = TakeAll(Sfile, 1)                               // 1=loop, 0=no loop
   fsig:f = pvsanal(sig, gfftsize, gfftsize / 4, gfftsize, 0)
-  level:k init -26.8                                      // leveldb, -1e+12 to 0
+  level:k init -26.8                                      // leveldb, -80 to 0
   fstencil:f = pvstencil(fsig, 0, ampdb(level), gtab)
   aout:a = pvsynth(fstencil)
   outs aout, aout

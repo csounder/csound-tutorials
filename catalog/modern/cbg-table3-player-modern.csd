@@ -58,7 +58,7 @@ instr 1                                      // Read in widgets
   gspeed@global:k init 1                     // speed, 0 to 4
   gPchBndRng@global:k init 2                 // PchBnd, 0 to 24
   glevel@global:k init 1                     // level, 0 to 3
-  gmode@global:k init 1                      // mode
+  gmode@global:k init 1                      // mode, 1 to 3: Forward | Backward | Fwd./Bwd.
 
   gSfilepath = "808loop.wav"
   NewFileTrg:k = changed(gSfilepath)         // if a new file is loaded generate a trigger

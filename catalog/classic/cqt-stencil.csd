@@ -35,7 +35,7 @@ aout, ano diskin2   Sfil, 1, 0, iloop
 Sfile     =         "BratscheMono.wav"                   ; _Browse1
 asig      TakeAll   Sfile, 1                             ; 1=loop, 0=no loop
 fsig      pvsanal   asig, gifftsize, gifftsize/4, gifftsize, 0
-klevel    init      -26.8                                ; leveldb, -1e+12 to 0
+klevel    init      -26.8                                ; leveldb, -80 to 0
 fstencil  pvstencil fsig, 0, ampdb(klevel), gitab
 aout      pvsynth   fstencil
           outs      aout, aout

@@ -361,7 +361,7 @@ instr UpdateTableNumbers                      // set values for instrument prese
   gRvbMix@global:k init 1                     // RvbMix, 0 to 1
   gRvbSize@global:k init 0.4                  // RvbSize, 0.3 to 1
 
-  kInstr:k init 1                             // Instr
+  kInstr:k init 1                             // Instr, 1 to 18: Clarinet | Bass Clarinet | C.bass Clarinet | Oboe | Bassoon | C.bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Horn P | Horn F | B.Trb.Harmon Mute | B.Trb.Cup Mute | B.Trb.Open
   trig:k = changed(kInstr)
   if trig == 1 then
   reinit UPDATE

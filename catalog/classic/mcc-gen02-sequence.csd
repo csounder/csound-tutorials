@@ -69,12 +69,12 @@ gkcf      expseg    inote+(60*iamp), idur, inote, 1, inote ; create filter cutof
 kfilt     init      0                                 ; filt, -4 to 4
 gkcf      limit     cpsmidinn(gkcf+(12*kfilt)), 20, 20000 ; convert envelope from note number to CPS, shift up or down and limit to prevent out of range values
 
-ibwd      =         0                                 ; bwd
-ifwdbwd   =         1                                 ; fwdbwd
-ifwd      =         0                                 ; fwd
-irnd      =         0                                 ; rnd
-ifreeze   =         0                                 ; freeze
-istop     =         0                                 ; stop
+ibwd      =         0                                 ; bwd, 0 to 1: off | on
+ifwdbwd   =         1                                 ; fwdbwd, 0 to 1: off | on
+ifwd      =         0                                 ; fwd, 0 to 1: off | on
+irnd      =         0                                 ; rnd, 0 to 1: off | on
+ifreeze   =         0                                 ; freeze, 0 to 1: off | on
+istop     =         0                                 ; stop, 0 to 1: off | on
           if ibwd==1 then
 idir      =         3
           elseif ifwdbwd==1 then

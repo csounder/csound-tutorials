@@ -23,39 +23,39 @@ ktrig     metro     10
           if (ktrig == 1) then
 gkOctave  init      7                         ; Octave, 4 to 12
 gkSemiStep init      0                        ; SemiStep, 0 to 12
-gkIPmode  init      0                         ; IPmode
-gkvoice   init      0                         ; Voice
-gkLFOmode init      0                         ; LFOmode
+gkIPmode  init      0                         ; IPmode, 0 to 2: Sliders or MIDI | XY Panel | Counters
+gkvoice   init      0                         ; Voice, 0 to 4: Bass | Tenor | Counter-Tenor | Alto | Soprano
+gkLFOmode init      0                         ; LFOmode, 0 to 5: Sine | Triangle | Bipolar Square | Unipolar Square | Sawtooth Up | Sawtooth Down
 
 gkndx     init      0                         ; A_E_I_O_U, 0 to 1
 kfund     init      0.576                     ; Fundamental, 0 to 1
 gkfund    tablei    kfund, giExp1_3000, 1
 
-gkoct     init      0                         ; Octaviation
-gkoutamp  init      0.3                       ; Amplitude
-gkporttime1 init      0.036                   ; Porta_Fund
+gkoct     init      0                         ; Octaviation, 0 to 8
+gkoutamp  init      0.3                       ; Amplitude, 0 to 1
+gkporttime1 init      0.036                   ; Porta_Fund, 0 to 1
 gkporttime2 init      0.052                   ; Porta_Formant, 0 to 1
 gkVlRndType init      0                       ; Voxel_RndType, 0 to 1
 gkFundRndType init      0.00454545            ; Fund_RndType, 0 to 1
 
-gkmoddep  init      0.22                      ; ModDep
+gkmoddep  init      0.22                      ; ModDep, 0 to 1
 gkmodfrq  init      5.3                       ; ModFrq, 0 to 10
 gkvibdep  init      0.03                      ; VibDep, 0 to 0.1
 gktrmdep  init      0.15                      ; TrmDep, 0 to 1
 gkmoddly  init      0.51                      ; ModDly, 0 to 3
 gkmodris  init      0.51                      ; ModRis, 0 to 3
-gkamprand init      0                         ; AmpOS
-gkamprandF init      1                        ; AmpOSF
+gkamprand init      0                         ; AmpOS, 0 to 1
+gkamprandF init      1                        ; AmpOSF, 0 to 10
 gkfrqrand init      0.5                       ; FrqOS, 0 to 5
 gkfrqrandF init      10                       ; FrqOSF, 0 to 10
 gkFundRndA init      0.02                     ; RandAmp, 0 to 2
-gkFundRndF init      0                        ; RandFrq
-gkris     init      0.004                     ; Rise
+gkFundRndF init      0                        ; RandFrq, 1e-05 to 30
+gkris     init      0.004                     ; Rise, 0.001 to 0.05
 gkdur     init      0.017                     ; Dur, 0.017 to 1
 gkdec     init      0.00541                   ; Dec, 0.001 to 0.05
-gkrndfund init      0                         ; Random_Fund
-gkVlLFOAmp init      0                        ; Depth
-gkVlLFOFrq init      1                        ; Rate
+gkrndfund init      0                         ; Random_Fund, 0 to 0.1
+gkVlLFOAmp init      0                        ; Depth, 0 to 1
+gkVlLFOFrq init      1                        ; Rate, 0 to 20
 gkVlRndAmp init      0                        ; RndAmt, 0 to 1
 gkVlRndFrq init      1                        ; RndFrq, 0 to 50
 kHPF      init      0                         ; EQ_HPF, 0 to 1
@@ -64,18 +64,18 @@ gkHPF     tablei    kHPF, giExp20_20000, 1
 kcf       init      0.23                      ; EQ_Cutoff, 0 to 1
 gkcf      tablei    kcf, giExp100_8000, 1
 
-gkgain    init      1.5                       ; EQ_Gain
-gkq       init      2.101                     ; EQ_Res
+gkgain    init      1.5                       ; EQ_Gain, 0 to 15
+gkq       init      2.101                     ; EQ_Res, 0.707 to 10
 kLPF      init      0.98                      ; EQ_LPF, 0 to 1
 gkLPF     tablei    kLPF, giExp20_20000, 1
 
-gkEQlev   init      0.96                      ; EQ_Level
-gkChoRate init      0.181                     ; Cho_Rate
+gkEQlev   init      0.96                      ; EQ_Level, 0 to 3
+gkChoRate init      0.181                     ; Cho_Rate, 0.001 to 2
 gkChoDep  init      0.48                      ; Cho_Depth, 0 to 1
-gkrvbmix  init      0.49                      ; REV_Mix
+gkrvbmix  init      0.49                      ; REV_Mix, 0 to 1
 gkrvbtim  init      0.49                      ; REV_Size, 0 to 1
 gkhfdiff  init      0.11                      ; REV_HFDiff, 0 to 1
-gkDlyMix  init      0.48                      ; DEL_Mix
+gkDlyMix  init      0.48                      ; DEL_Mix, 0 to 1
 gkDlyTim  init      0.94053                   ; DEL_Time, 0.001 to 2
 gkDlyFB   init      0.2565                    ; DEL_FB, 0 to 0.95
 gkDlyModDep init      0.02                    ; DEL_ModDep, 0 to 1
@@ -84,7 +84,7 @@ gkDlyModFrq init      0.1                     ; DEL_ModFrq, 0 to 10
 kfund2    init      0.88214286                ; X_Fund, 0 to 1
 gkfund2   tablei    kfund2, giExp10_2000, 1
 
-gkndx2    init      0.882                     ; Y_Vowel
+gkndx2    init      0.882                     ; Y_Vowel, 0 to 1
           endif
           endin
 

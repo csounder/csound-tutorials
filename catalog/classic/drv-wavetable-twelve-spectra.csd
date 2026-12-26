@@ -111,7 +111,7 @@ kAEG      =         1
 ; ;;;;;;;;;;;;;;;;;LFOampli
 
 kLsw1     init      0                                           ; Lsw1
-iLWF1     =         1                                           ; LWF1
+iLWF1     =         1                                           ; LWF1, 1 to 6: Sine | Tri | Sqr bi | Sqr uni | saw up | saw down
 kLrate1   init      2                                           ; Lrate1, 0 to 20
 kLamount1 init      0.25                                        ; Lamount1, 0 to 1
 iLWF1     =         iLWF1 - 1                                   ; cabbage envia 1 cs necesita 0
@@ -123,7 +123,7 @@ kLFO1     =         4 - (4 - 1)* (1 - kLFO1) * .5
 kLFO1     =         1
           endif
 
-iWF       =         1                                           ; OWF
+iWF       =         1                                           ; OWF, 1 to 17: Sino | Sawx5 | Sqrx4 | EP1_deFuria | Ep1_gen9 | Ep2_deFuria | Vib_defuria | Timpani | Tingsha_bell | chaco_rock | Bell_tone | SAW_asc | SAW_dsc | tri_1 | tri_2 | square_line | pulse1/4
 a1        oscili    (p5/127*0dbfs)*kAEG* kLFO1, cpsmidinn(p4) *kfine * krange * kcoarse*kPiEG, iWF
 a2        moogladder a1, kcutoff * kFilEG, kreson
           outs      (a1 * kvol * (1-kpan))*.47, (a1 * kvol *kpan)*.47

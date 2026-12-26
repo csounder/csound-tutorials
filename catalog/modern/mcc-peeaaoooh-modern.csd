@@ -58,11 +58,11 @@ instr 1
   Shape:k init 0                   // Shape, 0 to 3
   HPF:k init 20                    // HPF, 20 to 20000
   LPF:k init 20000                 // LPF, 20 to 20000
-  SepMode:k init 1                 // SepMode
+  SepMode:k init 1                 // SepMode, 1 to 2: Linear | Exponential
   PostHPF:k init 20                // PostHPF, 20 to 20000
   PostLPF:k init 20000             // PostLPF, 20 to 20000
   Mix:k init 1                     // Mix, 0 to 1
-  PrePostFilter:k init 2           // PrePostFilter
+  PrePostFilter:k init 2           // PrePostFilter, 1 to 2: Pre-mix | Post-mix
   TestNoise:k init 0               // TestNoise
 
   if TestNoise == 1 then

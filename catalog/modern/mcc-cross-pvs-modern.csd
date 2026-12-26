@@ -28,11 +28,11 @@ instr 10                                            // gui
   trig:k = metro(10)
   if (trig == 1) then
   gamp1@global:k init 0.256                         // Source_Amplitude, 0 to 1
-  gamp2@global:k init 0.25                          // Destination_Amplitude
+  gamp2@global:k init 0.25                          // Destination_Amplitude, 0 to 1
 
   goct@global:k init 0                              // Octaves, -2 to 2
   gsemi@global:k init 0                             // Semitones, -12 to 12
-  ginput@global:k init 1                            // Input
+  ginput@global:k init 1                            // Input, 0 to 1: Live Input | Drum Loop
   endif
 endin
 

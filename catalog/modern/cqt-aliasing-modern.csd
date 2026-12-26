@@ -31,12 +31,12 @@ chn_k "type", 1
 chn_k "vco2type", 1
 
 instr 1
-  freq:k init 457.2  // freq
-  lvl:k init 0.09    // lvl
-  family:k init 0    // family
-  type:k init 2      // type
-  vco2type:k init 1  // vco2type
-  ktable:k init 8    // table
+  freq:k init 457.2  // freq, 40 to 6000
+  lvl:k init 0.09    // lvl, 0 to 1
+  family:k init 0    // family, 0 to 1: oscil | vco2
+  type:k init 2      // type, 0 to 2: no interp | linear | cubic
+  vco2type:k init 1  // vco2type, 0 to 1: saw | square
+  ktable:k init 8    // table, 0 to 8: sine 128 pts | sine 256 pts | sine 512 pts | sine 1024 pts | sine 2048 pts | square 128 | square 2048 | saw 128 | saw 2048
   trig:k = changed(ktable, vco2type)
   if trig == 1 then
   reinit contin

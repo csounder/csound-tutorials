@@ -30,10 +30,10 @@ kAttTime  init      0.04                        ; AttTime, 0 to 0.3
 kRelTime  init      0.03                        ; RelTime, 0 to 0.3
 kAtten    init      90                          ; Atten, 0 to 90
 kGain     =         1                           ; Gain, 0 to 2
-kFilterGate init      1                         ; FilterGate
+kFilterGate init      1                         ; FilterGate, 1 to 3: Bypass | 12 dB/Oct | 24 dB/Oct
 kFiltGateMin init      2                        ; FiltGateMin, 2 to 14
 kFiltGateMax init      14                       ; FiltGateMax, 2 to 14
-kInputMode init      1                          ; InputMode
+kInputMode init      1                          ; InputMode, 1 to 3: Stereo Mixed | Stereo Separate | Right Channel Side Chain
 kHPF      init      0                           ; HPF, 20 to 20000
 kLPF      init      0                           ; LPF, 20 to 20000
 kPreFiltOnOff init      0                       ; PreFiltOnOff

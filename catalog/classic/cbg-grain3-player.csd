@@ -117,7 +117,7 @@ kPortTime linseg    0, 0.01, 0.001
 gkloop    chnget    "loop"
 gkPlayStop init      0                                          ; PlayStop
 
-gkPhsMode init      2                                           ; PhsMode
+gkPhsMode init      2                                           ; PhsMode, 1 to 2: Manual | Speed
 
 gklevel   =         0.7                                         ; level, 0 to 3
 gklevel   port      gklevel, 0.05
@@ -126,12 +126,12 @@ gkpch     =         1                                           ; pch, -2 to 2
 gkpch     portk     gkpch, kPortTime
 gkLPF     init      0                                           ; LPF
 
-gkwfn     init      1                                           ; wfn
+gkwfn     init      1                                           ; wfn, 1 to 8: Hanning | Perc. 1 | Perc. 2 | Perc. 3 | Gate | Rev Perc. 1 | Rev.Perc 2 | Rev.Perc 3
 
 gkspd     init      1                                           ; spd, -2 to 2
 gkfreeze  init      0                                           ; freeze
 gkrange   init      1                                           ; range, 0.01 to 1
-gkshape   init      1                                           ; shape
+gkshape   init      1                                           ; shape, 1 to 2: phasor | tri.
 gkfmd     init      0                                           ; fmd, 0 to 0.3
 gkpmd     init      0                                           ; pmd, 0 to 1
 gkDensRnd init      0                                           ; DensRnd, 0 to 2

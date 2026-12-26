@@ -413,7 +413,7 @@ instr ReadWidgets
   gSEInv@global:k init 0              // SEInv
 
   gmvt@global:k init 1                // mvt, 0 to 1000
-  gwaveform@global:k init 1           // waveform
+  gwaveform@global:k init 1           // waveform, 1 to 24: saw | square | sine | organ | Clarinet | Bass Clarinet | C.Bass Clarinet | Oboe | Bassoon | C.Bassoon | Violin | Cello | Piccolo | Flute | Alto Flute | Bass Flute | Ahh | Ooh | Eee | Horn P | Horn F | B.Tbn.Harmon | B.Tbn.Straight | B.Tbn.Open
 
   gwidth@global:k init 1              // width, 0 to 1
   gWTableShift@global:k = 0           // WTableShift, -36 to 36
@@ -430,7 +430,7 @@ instr ReadWidgets
   gFiltLayers@global:k init 8         // FiltLayers, 1 to 10
   gFiltRes@global:k init 0            // FiltRes, 0 to 1
 
-  gFlfoType@global:k init 2           // FlfoType
+  gFlfoType@global:k init 2           // FlfoType, 1 to 4: sine | splines | S+H | square
   gFRte@global:k init 4               // FRte, 0 to 16
   gFDep@global:k init 0               // FDep, 0 to 4
   gFDel@global:k init 0               // FDel, 0 to 2
@@ -731,7 +731,7 @@ UPDATE:                               // begin reinit pass from here
   cps:k = cpsmidinn(num)
 
   // random seed
-  SeedMode:i = 2                      // seed
+  SeedMode:i = 2                      // seed, 1 to 6: Clock M. | Clock St. | Note M. | Note St. | Fixed M | Fixed St
   if SeedMode == 1 then               // clock mono
   seedL:i = times:i()
   seedR:i = seedL

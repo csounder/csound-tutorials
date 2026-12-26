@@ -79,13 +79,13 @@ ky        =         kmm*kx + knn
 ; ;get live input
 kinchnl   init      1                    ; inchnl, 1 to 1e+12
 aLiveInPre diskin2   "fox.wav", 1, 0, 1  ; the live input
-kingaindb init      0.276923             ; ingaindb, -1e+12 to 1e+12
+kingaindb init      0.276923             ; ingaindb, -40 to 12
 kLiveInGain =         ampdb(kingaindb)
 aLiveInPost =         aLiveInPre * kLiveInGain
 
 ; ;show live input
 gkTrigDisp metro     10
-gkshowdb  init      1                    ; showdb
+gkshowdb  init      1                    ; showdb, 0 to 1: raw amps | dB
 gkdbrange init      50                   ; dbrange, 1 to 1e+12
           ShowLED_a "LiveInPre", aLiveInPre, gkTrigDisp, gkshowdb, gkdbrange
           ShowOver_a "LiveInPreOver", aLiveInPre, gkTrigDisp, 2
@@ -133,7 +133,7 @@ atrans6   pvsynth   ftrans6
 amix      =         atrans1 + atrans2 + atrans3 + atrans4 + atrans5 + atrans6
 
 ; ;output
-koutgaindb init      -0.696774           ; outgaindb, -1e+12 to 1e+12
+koutgaindb init      -0.696774           ; outgaindb, -40 to 12
 aout      =         amix* ampdb(koutgaindb)
           outs      aout*.38, aout*.38
 

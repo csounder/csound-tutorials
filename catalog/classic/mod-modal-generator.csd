@@ -14,9 +14,9 @@ nchnls    =         2
           instr     10                            ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkTrigFreqMin init      5.008                     ; TrigFreqMin
-gkTrigFreqMax init      5.008                     ; TrigFreqMax
-gkscale   init      0                             ; Scale
+gkTrigFreqMin init      5.008                     ; TrigFreqMin, 0.01 to 20
+gkTrigFreqMax init      5.008                     ; TrigFreqMax, 0.01 to 20
+gkscale   init      0                             ; Scale, 0 to 1: Pentatonic | Whole Tone
           endif
           endin
 

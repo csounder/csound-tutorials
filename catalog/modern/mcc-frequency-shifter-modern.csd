@@ -84,7 +84,7 @@ instr 1
   fshift:k = portk(freq * mult, porttime * kport)
   fback:k init 0.6                                // fback, 0 to 0.75
   level:k init 1                                  // level, 0 to 1
-  polarity:k init 1                               // polarity
+  polarity:k init 1                               // polarity, 1 to 3: Positive | Negative | Dual
   StereoMode:k = CabbageRadio2("r1", "r2")        // call UDO
   ZeroFreq:k init 0                               // Zerofreq
   trig:k = changed(ZeroFreq)
@@ -92,14 +92,14 @@ instr 1
   chnset off, "freq"
   endif
   ModOnOff:k init 0                               // ModOnOff
-  LFOShape:k init 7                               // LFOShape
+  LFOShape:k init 7                               // LFOShape, 1 to 7: Sine | Triangle | Square | Saw Up | Saw Down | Rand.S&H | Rand.Spline
   LFORate:k init 1.5                              // LFORate, 0 to 30
   LFOMin:k init -600                              // LFOMin, -2000 to 2000
   LFOMax:k init 600                               // LFOMax, -2000 to 2000
   PanSpread:k init 1                              // PanSpread, 0 to 1
   SyncLFO:k init 0                                // SyncLFO
 
-  input:k init 1                                  // input
+  input:k init 1                                  // input, 1 to 3: Live | Tone | Noise
   if input=1 then
   a1:a = diskin2:a("fox.wav", 1, 0, 1)            // the live input
   a2:a = a1

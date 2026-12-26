@@ -18,7 +18,7 @@ instr 1                       // read widgets
   // When values from sliders are to be used on the init pass,
   // they must be read outside the instrument, because
   // they are not read during the init pass
-  gwave@global:k init 1       // wave
+  gwave@global:k init 1       // wave, 0 to 2: saw | square | triangle
   gfreq@global:k init 703.03  // freq, 200 to 800
 endin
 

@@ -43,10 +43,10 @@ instr 1
   Width:k init 1                                     // Width, 0 to 1
   DryWetMix:k init 1                                 // DryWetMix, 0 to 1
   Level:k init 1                                     // Level, 0 to 1
-  FFTindex:k init 4                                  // FFTindex
+  FFTindex:k init 4                                  // FFTindex, 1 to 6: 128 | 256 | 512 | 1024 | 2048 | 4096
 
   Granulation:k init 0.2                             // Granulation, 0 to 1
-  PrePost:k init 2                                   // PrePost
+  PrePost:k init 2                                   // PrePost, 1 to 2: Pre | Post
 
   iFFTsizes:i[] = fillarray:i(128, 256, 512, 1024, 2048, 4096) // array of FFT size values
 

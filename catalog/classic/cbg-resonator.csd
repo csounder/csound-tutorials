@@ -108,12 +108,12 @@ aOut      ButbpIt   aOut, kCF, kBW, iNum, iCnt+1
 
           instr     1
 kporttime linseg    0, 0.001, 0.005, 1, 0.05                    ; CREATE A VARIABLE FUNCTION THAT RAPIDLY RAMPS UP TO A SET VALUE
-kbasemode init      1                                           ; basemode
+kbasemode init      1                                           ; basemode, 1 to 2: Dial | MIDI
 gkDetune  init      0                                           ; Detune
 gkDetuneAmt init      -10                                       ; DetuneAmt, -50 to 50
 gkHPFres  init      0                                           ; HPFres, 0 to 1
 gkLPFres  init      0                                           ; LPFres, 0 to 1
-gkBPFmode init      1                                           ; BPFmode
+gkBPFmode init      1                                           ; BPFmode, 1 to 6: Off | 12 dB/oct | 24 dB/oct | 36 dB/oct | 48 dB/oct | 60 dB/oct
 gkBPF_Ratio =         1.5                                       ; BPF_Ratio, 0.1 to 32
 gkBPF_Ratio portk     gkBPF_Ratio, kporttime
 gkBPFBW   init      0.1                                         ; BPFBW, 0.01 to 2
@@ -141,16 +141,16 @@ gkgain    portk     gkgain, kporttime
 gknum     init      10                                          ; num, 1 to 80
 gksep     init      2                                           ; sep, -11 to 11
 
-gksepmode =         1                                           ; sepmode
+gksepmode =         1                                           ; sepmode, 1 to 3: octs.total | hertz | octs.adjacent
 gksepmode =         gksepmode - 1
 
-gkscl     =         2                                           ; scl
+gkscl     =         2                                           ; scl, 1 to 3: none | peak response | RMS
 gkscl     =         gkscl - 1
 
-gkinput   init      1                                           ; input
-gkHPFmode init      1                                           ; HPFmode
+gkinput   init      1                                           ; input, 1 to 2: Live | Noise
+gkHPFmode init      1                                           ; HPFmode, 1 to 7: Off | 12dB/oct | 24dB/oct | 36dB/oct | 48dB/oct | 60dB/oct | Resonant
 kHPF_Ratio =         0.1                                        ; HPF_Ratio, 0.1 to 16
-gkLPFmode init      1                                           ; LPFmode
+gkLPFmode init      1                                           ; LPFmode, 1 to 7: Off | 12dB/oct | 24dB/oct | 36dB/oct | 48dB/oct | 60dB/oct | Resonant
 kLPF_Ratio =         32                                         ; LPF_Ratio, 0.1 to 32
 kbf       portk     kbf, kporttime                              ; SMOOTH MOVEMENT OF SLIDER VARIABLES
 ksep      portk     gksep, kporttime
@@ -194,7 +194,7 @@ iMIDIflag =         0                                           ; IF MIDI ACTIVA
           mididefault 1, iMIDIflag                              ; IF NOTE IS MIDI ACTIVATED REPLACE iMIDIflag WITH '1'
 
           if iMIDIflag==1 then                                  ; IF THIS IS A MIDI ACTIVATED NOTE...
-iTuning   =         1                                           ; Tuning
+iTuning   =         1                                           ; Tuning, 1 to 18: 12-TET | 24-TET | 12-TET rev. | 24-TET rev. | 10-TET | 36-TET | Just C | Just C# | Just D | Just D# | Just E | Just F | Just F# | Just G | Just G# | Just A | Just A# | Just B
 icps      cpstuni   p4, giTTable1 + iTuning - 1
 kBend     init      0
 kBend     portk     kBend, kporttime*5

@@ -14,9 +14,9 @@ nchnls = 2
 gExp1@global:i = ftgen(0, 0, 129, -25, 0, 0.0001, 128, 1.0) // table for exp slider
 
 instr 1
-  kgain:k init 0.65                    // Gain
-  att:k init 0.004                     // Attack
-  rel:k init 0.036                     // Release
+  kgain:k init 0.65                    // Gain, 0 to 5
+  att:k init 0.004                     // Attack, 0.0001 to 2
+  rel:k init 0.036                     // Release, 0.0001 to 2
   thresh:k = 0.75                      // Threshold, 0 to 1
   thresh = tablei:k(thresh, gExp1, 1)
 

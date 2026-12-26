@@ -35,20 +35,20 @@ gkMIDIToDens init      0                               ; MIDItoDens
 gkoptions =         koptions1 + koptions2 + koptions3 + koptions4
 
 ; SLIDERS
-gkamp     init      0.25                               ; Amplitude
-gkdur     init      0.25                               ; GrainDuration
-gkratio   init      1                                  ; PitchRatio
-gkcps     init      300                                ; PitchCPS
-gkfmd     init      0                                  ; PitchOffset
-gkovrlp   init      10                                 ; NbOverlaps
-gkfrpow   init      2                                  ; RndPitchVar
+gkamp     init      0.25                               ; Amplitude, 0 to 1
+gkdur     init      0.25                               ; GrainDuration, 0.001 to 1
+gkratio   init      1                                  ; PitchRatio, 0.125 to 4
+gkcps     init      300                                ; PitchCPS, 1 to 5000
+gkfmd     init      0                                  ; PitchOffset, 0 to 0.3
+gkovrlp   init      10                                 ; NbOverlaps, 1 to 200
+gkfrpow   init      2                                  ; RndPitchVar, -2 to 2
 gkseedL   init      0                                  ; SeedL, 0 to 2.14748e+09
 gkseedR   init      0                                  ; SeedR, 0 to 2.14748e+09
-gkAtt     init      0.05                               ; Attack
+gkAtt     init      0.05                               ; Attack, 0.05 to 10
 gkRel     init      0.05                               ; Release, 0.05 to 10
 ; MENUS
-gkwfn     init      0                                  ; GrainEnvelope
-gksfn     init      0                                  ; Input
+gkwfn     init      0                                  ; GrainEnvelope, 0 to 5: Hanning | Percussive (straight segments) | Percussive (exponential segments) | Gate (with anti click ramp up and ramp down) | Reverse Percussive (straight segments) | Reverse Percussive (exponential segments)
+gksfn     init      0                                  ; Input, 0 to 2: Sound File | Sine | Buzz
 
 ; AUDIO FILE CHANGE / LOAD IN POWER OF 2 TABLES
 Sfile_new strcpy    ""                                 ; INIT TO EMPTY STRING

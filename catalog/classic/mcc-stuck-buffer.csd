@@ -33,7 +33,7 @@ kSizeMax  =         14                         ; SizeMax, 2 to 16
 kinteger  init      0                          ; integer
 kTransMin =         0                          ; TransMin, -7 to 7
 kTransMax =         0                          ; TransMax, -7 to 7
-kinterp   init      2                          ; interp
+kinterp   init      2                          ; interp, 1 to 3: No Interp. | Linear | Cubic
 kPanWidth init      0                          ; PanWidth, 0 to 1
 kmix      init      0.5                        ; mix, 0 to 1
 klevel    init      1                          ; level, 0 to 1

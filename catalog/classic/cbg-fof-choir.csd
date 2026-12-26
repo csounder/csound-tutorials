@@ -252,7 +252,7 @@ gkvibdep  init      0.35                                        ; vibdep, 0 to 2
 gkmodrte  init      5                                           ; modrte, 0.1 to 20
 gktrmdep  init      0.2                                         ; trmdep, 0 to 1
 gklevel   init      0.6                                         ; lev, 0 to 5
-gkvowel   =         0                                           ; vowel
+gkvowel   =         0                                           ; vowel, 0 to 1
 gkoct     =         0                                           ; oct
 gkLegTim  init      0.025                                       ; LegTim, 0.005 to 0.3
 gkRvbMix  init      0.15                                        ; RvbMix, 0 to 1
@@ -296,7 +296,7 @@ iactive   =         i(gkactive)                                 ; number of acti
           endin
 
           instr     3
-ivoice    =         5                                           ; voice
+ivoice    =         5                                           ; voice, 1 to 5: Bass | Tenor | Countertenor | Alto | Soprano
 imoddel   =         0.3                                         ; moddel, 0 to 2
 imodris   =         2                                           ; modris, 0 to 4
 invoices  =         6                                           ; nvoices, 1 to 50

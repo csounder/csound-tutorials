@@ -32,9 +32,9 @@ instr 1
   Ftrem:k init 5  // ftrem, 0.1 to 20
   Dim:i = 8       // dim, 2 to 8
   Seq1:i = 4      // seq1
-  Seq2:i = 3      // seq2
+  Seq2:i = 3      // seq2, 1 to 3: all | 0 | odd
   Fexp:i = 1      // fexp, 0 to 3
-  Xmode:i = 0     // xmode
+  Xmode:i = 0     // xmode, 0 to 1: off | on
   Xarat:i = 0     // xarat, -0.99 to 0.99
   Arat:i = 1      // arat, 0.001 to 999
   fdamp:i = 0     // pdecay, 0 to 1

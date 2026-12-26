@@ -22,7 +22,7 @@ gsquare@global:i = ftgen(0, 0, 16384, 10, 1, 0, 0.3, 0, 0.2, 0, 0.14, 0, 0.111) 
 gpulse@global:i = ftgen(0, 0, 16384, 10, 1, 1, 1, 1, 0.7, 0.5, 0.3, 0.1) // pulse
 
 instr 102
-  gwave@global:k init 1                                   // wave
+  gwave@global:k init 1                                   // wave, 1 to 4: sine | saw | square | pulse
 
 WAVE:
   if gwave == 1 then

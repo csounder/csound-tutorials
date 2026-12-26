@@ -115,15 +115,15 @@ instr 1
   gkf3@global:k init 1                                    // f3, 0 to 1
   gkf4@global:k init 1                                    // f4, 0 to 1
   gkf5@global:k init 1                                    // f5, 0 to 1
-  gvoice@global:k init 1                                  // voice
+  gvoice@global:k init 1                                  // voice, 1 to 5: bass | tenor | countertenor | alto | soprano
 
   gBWMlt@global:k init 1                                  // BWMlt, 0.01 to 4
   gFrqMlt@global:k init 1                                 // FrqMlt, 0.25 to 4
   gmix@global:k init 1                                    // mix, 0 to 1
   ggain@global:k init 1                                   // gain, 0 to 5
-  gfilter@global:k init 1                                 // filter
+  gfilter@global:k init 1                                 // filter, 1 to 3: reson 1 | reson 2 | butterworth
   gbalance@global:k init 0                                // balance
-  ginput@global:k init 1                                  // input
+  ginput@global:k init 1                                  // input, 1 to 2: Live | Noise
 
 endin
 

@@ -41,13 +41,13 @@ instr 1
   gLowCut@global:k init 0                                 // LowCut
   gkfreq@global:k = 160                                   // freq, 8.2 to 12542
   gnotnum@global:k init 51                                // notnum, 0 to 127
-  gBandpassMode@global:k init 1                           // BandpassMode
+  gBandpassMode@global:k init 1                           // BandpassMode, 1 to 3: Bandpass Off | Single Bandpass | Multiple Bandpass
   gBalanceOnOff@global:k init 0                           // BalanceOnOff
   gBandwidth@global:k = 0.2                               // Bandwidth, 0.001 to 100
   gBandwidth = portk(gBandwidth, porttime)
   gHarmRatio@global:k = 1                                 // HarmRatio, 1 to 48
   gHarmRatio = port(gHarmRatio, 0.5)
-  gCutoffMode@global:k init 1                             // CutoffMode
+  gCutoffMode@global:k init 1                             // CutoffMode, 1 to 2: Fixed | Ratio
 
   gcutoff@global:k init 8000                              // cutoff, 20 to 20000
   gCutoffRatio@global:k init 8                            // CutoffRatio, 1 to 40
@@ -92,7 +92,7 @@ instr 1
   endif
 
   // source sound
-  gsource@global:k init 1                                 // source
+  gsource@global:k init 1                                 // source, 1 to 6: Live | Gravel | Dust | Air | Click | Pluck
   if gsource == 1 then
   gsigL@global:a = diskin2:a("fox.wav", 1, 0, 1)          // the live input
   gsigR@global:a = gsigL
@@ -116,7 +116,7 @@ instr 2
   mididefault 1, MIDIflag                                 // IF NOTE IS MIDI ACTIVATED REPLACE iMIDIflag WITH '1'
 
   if MIDIflag == 1 then                                   // if this is a MIDI activated note...
-  Tuning:i = 1                                            // Tuning
+  Tuning:i = 1                                            // Tuning, 1 to 18: 12-TET | 24-TET | 12-TET rev. | 24-TET rev. | 10-TET | 36-TET | Just C | Just C# | Just D | Just D# | Just E | Just F | Just F# | Just G | Just G# | Just A | Just A# | Just B
   cps:i = cpstuni(p4, gTTable1 + Tuning - 1)
   inum:i = p4
   vel:i = 0 + p5 * (1 - (0)) / 127

@@ -35,15 +35,15 @@ Sfile_new strcpy    ""                        ; INIT TO EMPTY STRING
 ktrig     metro     10
           if (ktrig == 1) then
 gkfshift  init      400                       ; Frequency_Shift, -2000 to 2000
-gkfshiftmlt init      0.368                   ; Frequency_Shift_Multiplier
-gkingain  init      0                         ; Input_Gain
+gkfshiftmlt init      0.368                   ; Frequency_Shift_Multiplier, -1 to 1
+gkingain  init      0                         ; Input_Gain, 0 to 1
 kVCOfrq   init      0.604                     ; Saw_Freq, 0 to 1
 gkVCOfrq  tablei    kVCOfrq, giExp10000, 1
 
 gkUpShiftGain init      0.664                 ; Up Shift_Gain, 0 to 1
 gkDownShiftGain init      0.586               ; Down Shift_Gain
 gkFB_Gain init      0.63                      ; Feedback_Gain, 0 to 1
-gkdwmix   init      1                         ; Dry_Wet_Mix
+gkdwmix   init      1                         ; Dry_Wet_Mix, 0 to 1
 gkoutgain init      0.582                     ; Output_Gain, 0 to 1
 
 kfshift   =         gkfshift * gkfshiftmlt    ; FREQUENCY VALUE IS DERIVED FROM PRODUCT OF 'Frequency Shift' AND 'Frequency Shift Multiplier' SLIDER
@@ -52,7 +52,7 @@ ktrig1    changed   kfshift
 
           endif
 
-gksoundfile init      1                       ; Input
+gksoundfile init      1                       ; Input, 0 to 2: Live Input | File Input | Saw Gen
 
 gSfile    =         "808loopMono.wav"         ; _Browse
 Sfile_old strcpyk   Sfile_new

@@ -14,12 +14,12 @@ nchnls = 2
 instr 1
   RateMin:k init 0.5 // RateMin, 0.01 to 20
   RateMax:k init 3   // RateMax, 0.01 to 20
-  LPFtype:k init 3   // LPFtype
+  LPFtype:k init 3   // LPFtype, 1 to 5: Bypass | 6 db/oct | 12 db/oct | 24 db/oct | Resonant
   LPFres:k init 0.3  // LPFres, 0 to 1
   LPFmin:k init 6    // LPFmin, 4 to 14
   LPFmax:k init 14   // LPFmax, 4 to 14
 
-  HPFtype:k init 3   // HPFtype
+  HPFtype:k init 3   // HPFtype, 1 to 5: Bypass | 6 db/oct | 12 db/oct | 24 db/oct | Resonant
   HPFres:k init 0.3  // HPFres, 0 to 1
   HPFmin:k init 4    // HPFmin, 4 to 14
   HPFmax:k init 6    // HPFmax, 4 to 14

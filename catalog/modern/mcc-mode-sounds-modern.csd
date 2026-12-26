@@ -155,8 +155,8 @@ chn_k "HPF_Value", 2
 instr 10                       // gui
   trig:k = metro(10)
   if (trig == 1) then
-  ginput@global:k init 0       // Input
-  gsound@global:k init 4       // Sound
+  ginput@global:k init 0       // Input, 0 to 1: Impulse | Pink Noise
+  gsound@global:k init 4       // Sound, 0 to 20: Single | Dahina | Banyan | Xylophone | Tibetan Bowl (180mm) | Spinel Sphere | Pot Lid | Red Cedar Wood Plate | Tubular Bell | Redwood Wood Plate | Douglas Fir Wood Plate | Uniform Wooden Bar | Uniform Aluminium Bar | Vibraphone 1 | Vibraphone 2 | Chalandi Plates | Tibetan Bowl (152mm) | Tibetan Bowl (140mm) | Wine Glass | Small Hand Bell | User
   gkmodes@global:k init 7      // Modes, 0 to 50
   gDopOn@global:k init 0       // Doppler
 

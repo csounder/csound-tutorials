@@ -39,14 +39,14 @@ endop
 instr 1                                             // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gdist@global:k init 0.778                         // Distortion_Amount
+  gdist@global:k init 0.778                         // Distortion_Amount, 0 to 1
   khp:k init 0.586                                  // Half_Point, 0 to 1
   gkhp@global:k = tablei:k(khp, gExp20000, 1)
 
   outgain:k init 0.754                              // Output_Gain, 0 to 1
   goutgain@global:k = tablei:k(outgain, gExp50, 1)
 
-  gkfn@global:k init 1                              // Function
+  gkfn@global:k init 1                              // Function, 0 to 5: Sawtooth Up | Sine Tone | Odd Partials | Noise | Half Sine | Square Wave
   endif
 endin
 

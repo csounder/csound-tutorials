@@ -125,7 +125,7 @@ instr 1                                               // read in widgets, scan M
   gpan14@global:k init 0.5                            // pan14, 0 to 1
   gpan15@global:k init 0.5                            // pan15, 0 to 1
   gpan16@global:k init 0.5                            // pan16, 0 to 1
-  gsound@global:k init 1                              // sound
+  gsound@global:k init 1                              // sound, 1 to 16: Bass Drum | Snare | Open HH | Cl. HH | Hi Tom | Mid Tom | Lo Tom | Cymbal | Rimshot | Claves | Cowbell | Clap | Maraca | Hi Conga | Mid Conga | Lo Conga
   gkOn1@global:k init 1                               // On1
   gkOn2@global:k init 0                               // On2
   gkOn3@global:k init 0                               // On3
@@ -161,7 +161,7 @@ instr 1                                               // read in widgets, scan M
   gclear@global:k init 0                              // clear
   gsave@global:k init 0                               // save
   gload@global:k init 0                               // load
-  gpattern@global:k init 1                            // pattern
+  gpattern@global:k init 1                            // pattern, 1 to 16: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16
   gAccLev@global:k init 0.4                           // AccLev, 0 to 1
   gtempo@global:k init 70                             // tempo, 10 to 500
   gswing@global:k init 0                              // swing, 0 to 0.5

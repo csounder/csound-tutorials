@@ -72,7 +72,7 @@ giFiltScale ftgen     202, 0, 4096, -16, 0, limit:i(4096*i(gkUniLine), 1, 4096),
           event     "i", 99, 0, 0
           endif
 
-gkMode    init      1                     ; Mode
+gkMode    init      1                     ; Mode, 1 to 5: Varispeed | Timestretch | Pitch Shift | Filter | Vari/Filter
 ktrig     trigger   gkPlayStop, 0.5, 0    ; if play/stop button toggles from low (0) to high (1) generate a '1' trigger
           schedkwhen ktrig, 0, 0, 1 + gkMode, 0, -1 ; start instrument 2
 
@@ -167,7 +167,7 @@ kNdx      +=        (ftlen(giSpeedGraph)  /   (iLen * kr)) * kSpd
           turnoff2  p1, 0, 0
           endif
 
-ifftsize  =         4                     ; FFTSize
+ifftsize  =         4                     ; FFTSize, 1 to 9: 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64
 ifftsize  =         giFFTSizes[ifftsize-1]
 
 iLen      =         ftlen(gitableL)/sr
@@ -217,7 +217,7 @@ kNdx      +=        (ftlen(101)  /   (iLen * kr)) * kSpd
           turnoff2  p1, 0, 0
           endif
 
-ifftsize  =         4                     ; FFTSize
+ifftsize  =         4                     ; FFTSize, 1 to 9: 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64
 ifftsize  =         giFFTSizes[ifftsize-1]
 
 iLen      =         ftlen(gitableL)/sr

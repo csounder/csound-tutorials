@@ -21,9 +21,9 @@ gscale@global:i = ftgen(0, 0, 32, -2, 6.00, 6.03, 6.05, 6.07, 6.10, 7.00, 7.03, 
 instr 10                                // gui
   trig:k = metro(10)
   if (trig == 1) then
-  gBoundary@global:k init 0             // Boundary
-  gTrigFreq@global:k init 2.01          // SpeedWalk
-  goutgain@global:k init 0.5            // OutGain
+  gBoundary@global:k init 0             // Boundary, 0 to 2: None | Bounce | No Repeats
+  gTrigFreq@global:k init 2.01          // SpeedWalk, 0.1 to 20
+  goutgain@global:k init 0.5            // OutGain, 0 to 1
   endif
 endin
 

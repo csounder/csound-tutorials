@@ -731,10 +731,10 @@ Sfilename sprintf   "Drone-IV-%d.wav", idate
 
           instr     Controls
 
-gkslider1 init      0.582         ; slider1
-gkslider2 init      0.444         ; slider2
-gkslider3 init      0.219         ; slider3
-gkslider4 init      0.171         ; slider4
+gkslider1 init      0.582         ; slider1, 0 to 1
+gkslider2 init      0.444         ; slider2, 0 to 1
+gkslider3 init      0.219         ; slider3, 0 to 1
+gkslider4 init      0.171         ; slider4, 0 to 1
 gkslider5 init      0.0657371     ; slider5, 0 to 1
 gkbutt1   init      0             ; butt1
 gkbutt2   init      0             ; butt2
@@ -747,10 +747,10 @@ gkaccelerometerx init      0      ; accelerometerX
 gkaccelerometery init      0      ; accelerometerY
 gkaccelerometerz init      0      ; accelerometerZ
 
-gkslider1 init      0.582         ; slider1
-gkslider2 init      0.444         ; slider2
-gkslider3 init      0.219         ; slider3
-gkslider4 init      0.171         ; slider4
+gkslider1 init      0.582         ; slider1, 0 to 1
+gkslider2 init      0.444         ; slider2, 0 to 1
+gkslider3 init      0.219         ; slider3, 0 to 1
+gkslider4 init      0.171         ; slider4, 0 to 1
 gkslider5 init      0.0657371     ; slider5, 0 to 1
 gkbutt1   init      0             ; butt1
 gkbutt2   init      0             ; butt2

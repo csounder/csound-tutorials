@@ -35,20 +35,20 @@ instr 10                                             // gui
   goptions@global:k = options1 + options2 + options3 + options4
 
   // sliders
-  gamp@global:k init 0.25                            // Amplitude
-  gdur@global:k init 0.25                            // GrainDuration
-  gratio@global:k init 1                             // PitchRatio
-  gcps@global:k init 300                             // PitchCPS
-  gfmd@global:k init 0                               // PitchOffset
-  govrlp@global:k init 10                            // NbOverlaps
-  gfrpow@global:k init 2                             // RndPitchVar
+  gamp@global:k init 0.25                            // Amplitude, 0 to 1
+  gdur@global:k init 0.25                            // GrainDuration, 0.001 to 1
+  gratio@global:k init 1                             // PitchRatio, 0.125 to 4
+  gcps@global:k init 300                             // PitchCPS, 1 to 5000
+  gfmd@global:k init 0                               // PitchOffset, 0 to 0.3
+  govrlp@global:k init 10                            // NbOverlaps, 1 to 200
+  gfrpow@global:k init 2                             // RndPitchVar, -2 to 2
   gseedL@global:k init 0                             // SeedL, 0 to 2.14748e+09
   gseedR@global:k init 0                             // SeedR, 0 to 2.14748e+09
-  gAtt@global:k init 0.05                            // Attack
+  gAtt@global:k init 0.05                            // Attack, 0.05 to 10
   gRel@global:k init 0.05                            // Release, 0.05 to 10
   // menus
-  gwfn@global:k init 0                               // GrainEnvelope
-  gsfn@global:k init 0                               // Input
+  gwfn@global:k init 0                               // GrainEnvelope, 0 to 5: Hanning | Percussive (straight segments) | Percussive (exponential segments) | Gate (with anti click ramp up and ramp down) | Reverse Percussive (straight segments) | Reverse Percussive (exponential segments)
+  gsfn@global:k init 0                               // Input, 0 to 2: Sound File | Sine | Buzz
 
   // audio file change / load in power of 2 tables
   Sfile_new:S = strcpy("")                           // init to empty string

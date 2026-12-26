@@ -93,7 +93,7 @@ instr 1
   kTone *= expsegr:k(1, 0.03, 0.01)          // tone cuts off when key is released
 
   // if 'Tape Strip' as opposed to 'Tape Loop' is chosen...
-  Strip:i = 1                                // Strip
+  Strip:i = 1                                // Strip, 0 to 1: off | on
   if Strip == 1 then
   if timeinsts:k() >= 7.5 then               // if duration of this note exceeds 7.5 seconds (tape strips of the original were between 7 and 8 seconds.
   turnoff                                    // turn this instrument off

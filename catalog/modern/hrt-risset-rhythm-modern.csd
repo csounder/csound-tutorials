@@ -23,7 +23,7 @@ instr 1                                                // gui
   trig:k = metro(10)
   if (trig == 1) then
   // sliders
-  grate@global:k init 0.009                            // Rate
+  grate@global:k init 0.009                            // Rate, -0.1 to 0.1
   GSpeed:k init 0.5                                    // GSpeed, 0 to 1
   gGSpeed@global:k = tablei:k(GSpeed, gExp1, 1)
 
@@ -36,7 +36,7 @@ instr 1                                                // gui
   gk7@global:k init 0.48888889                         // K7, 0 to 1
   gk8@global:k init 0.48888889                         // K8, 0 to 1
 
-  gOutGain@global:k init 0.2                           // OutGain
+  gOutGain@global:k init 0.2                           // OutGain, 0 to 1
 
   // counters
   glayers@global:k init 8                              // Layers, 2 to 8
@@ -46,7 +46,7 @@ instr 1                                                // gui
   gSineOnOff@global:k init 0                           // SineOnOff
 
   // menus
-  gAmpWindow@global:k init 0                           // AmpWindow
+  gAmpWindow@global:k init 0                           // AmpWindow, 0 to 2: Half-sine | Bartlett (triangle) | Blackman-Harris
 
   // audio file change / load in tables
   Sfile_new:S = strcpy("")                             // init to empty string

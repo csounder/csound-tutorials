@@ -134,7 +134,7 @@ aR        butlp     aR, kLPF
 
           instr     99
 
-kpreset   init      1                                           ; preset
+kpreset   init      1                                           ; preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
           if changed(kpreset)==1 then
           reinit    UPDATE
           endif

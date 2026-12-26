@@ -82,7 +82,7 @@ instr 1                                 // Inputs and control
   gon_gerzon@global:k init 1            // on_gerzon, 0 to 1
   gwidth_gerzon@global:k init 0.384892  // width_gerzon, 0 to 1
   glevel_gerzon@global:k init 0.53      // level_gerzon, 0 to 1
-  gmode_gerzon@global:k init 6          // mode_gerzon
+  gmode_gerzon@global:k init 6          // mode_gerzon, 0 to 6: 2-pole | 4-pole | 6-pole | 8-pole | 10-pole | 12-pole | 14-pole
 endin
 
 instr 2                                 // flag filter coefficients reinit

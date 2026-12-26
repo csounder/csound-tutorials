@@ -45,9 +45,9 @@ kscal     init      0.538                                       ; Frequency_Resc
 gkscal    tablei    kscal, giExp8, 1
 
 gkOutGain init      0.452                                       ; Output_Gain, 0 to 1
-gkkeepform init      0                                          ; Keepform
-gkinput   init      2                                           ; Input
-gkFFTattributes init      0                                     ; FFTattributes
+gkkeepform init      0                                          ; Keepform, 0 to 2: Do not preserve formants | Impose original amplitudes | Keep original spectral envelope
+gkinput   init      2                                           ; Input, 0 to 2: Live Input | Voice | Drum Loop
+gkFFTattributes init      0                                     ; FFTattributes, 0 to 3: 512 256 1024 1 | 1024 256 1024 1 | 2048 128 2048 1 | 4096 128 4096 1
           endif
           endin
 

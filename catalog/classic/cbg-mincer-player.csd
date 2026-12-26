@@ -52,7 +52,7 @@ krampup   linseg    0, 0.001, 1
 kporttime =         krampup * gkporttimeW
 
 ; SHOW HIDE INTERVAL MODE (SEMITONES OR RATIO) WIDGETS
-kIntervalMode init      1                    ; IntervalMode
+kIntervalMode init      1                    ; IntervalMode, 1 to 2: Semitone | Ratio
           if changed(kIntervalMode)==1 then  ; semitones mode
           if kIntervalMode==1 then
 
@@ -82,7 +82,7 @@ gklock    init      0                        ; lock
 gkfreeze  chnget    "freeze"
 gkfreeze  =         1 - gkfreeze
 gklevel   =         1                        ; level, 0 to 1
-gkFFTSize init      5                        ; FFTSize
+gkFFTSize init      5                        ; FFTSize, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath             ; if a new file is loaded generate a trigger
 gkLoopStart init      0                      ; beg
@@ -90,7 +90,7 @@ gkLoopLen init      0                        ; len
 ; printks  "%f\t   %f\n",1,gkLoopStart,gkLoopLen
 
 ; gkLoopLen   limit     gkLoopLen,1,gkFileLen
-gkLoopMode init      1                       ; LoopMode
+gkLoopMode init      1                       ; LoopMode, 1 to 4: Forward | Backward | Triangle | Sine
 gkSpeed   =         1                        ; Speed, -2 to 2
           if 0==1 then
 gkSpeed   *=        10

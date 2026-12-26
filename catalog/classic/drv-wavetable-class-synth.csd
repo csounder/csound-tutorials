@@ -16,7 +16,7 @@ nchnls    =         2
 ; instrument will be triggered by keyboard widget
           instr     15
 
-iwf       =         1                   ; OWF
+iwf       =         1                   ; OWF, 1 to 17: Sine | Saw 5x | Square 5x | EP1 DeFuria | EP1 GEN9 | EP2 DeFuria | Vib DeFuria | Timpani DeFuria | TingShaw Sethares | ChacoRock Sethares | BellTone Risset | Saw Asc | Saw Dsc | Tri1 | Tri2 | Square Line | Pulse 25
 
 ; ;;;;;;;;;;;; MAIN
 
@@ -50,7 +50,7 @@ kAEG      =         1
 kRES      init      0.5                 ; RES, 0 to 1
 kCUTOFF   init      20000               ; CUTOFF, 0 to 20000
 kFsw      init      0                   ; Fsw
-iA3       =         0                   ; A3
+iA3       =         0                   ; A3, 0.001 to 10
 iD3       =         0.001               ; D3, 0.001 to 10
 iS3       =         0.8                 ; S3, 0 to 1
 iR3       =         0.001               ; R3, 0.001 to 10
@@ -58,7 +58,7 @@ kSwEG3    init      0                   ; SwEG3
 kLsw3     init      0                   ; Lsw3
 kLrate3   init      0.2                 ; Lrate3, 0 to 20
 kLamount3 init      0.5                 ; Lamount3, 0 to 1
-iLWF3     =         1                   ; LWF3
+iLWF3     =         1                   ; LWF3, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
 
           if kFsw == 0 then
 kCUTOFF   =         20000
@@ -81,7 +81,7 @@ kLFOFilter =         1
 ; ;;;;;;;;; LFO => Amplificador - TREMOLOS
 
 kLsw1     init      0                   ; Lsw1
-iLWF1     =         1                   ; LWF1
+iLWF1     =         1                   ; LWF1, 1 to 6: Sine | Tri | Sqr 1 | Sqr 2 | Saw Up | Saw Down
 kLrate1   init      0.2                 ; Lrate1, 0 to 20
 kLamount1 init      0.5                 ; Lamount1, 0 to 1
 
@@ -119,7 +119,7 @@ kPEG      =         1
 ; ;;;;;;;LFO ==> Pitch "SIRENAS"
 
 kLsw2     init      0                   ; Lsw2
-iLWF2     =         1                   ; LWF2
+iLWF2     =         1                   ; LWF2, 1 to 6: Sine | Tri | Sqr Bi | Sqr Uni | Saw Up | Saw Down
 kLrate2   init      0.2                 ; Lrate2, 0 to 20
 kLamount2 init      0.5                 ; Lamount2, 0 to 1
 

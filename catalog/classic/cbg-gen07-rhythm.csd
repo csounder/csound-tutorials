@@ -16,7 +16,7 @@ nchnls    =         2
 giTabLen  =         1024
 
           instr     1
-kmode     init      1                                   ; mode
+kmode     init      1                                   ; mode, 1 to 2: sliders | drawing
           if kmode==1 then
 
 ; read in widgets

@@ -425,10 +425,10 @@ instr ReverbRight
 endin
 
 instr Controls
-  gslider1 init 0.771    // slider1
-  gslider2 init 0.663    // slider2
-  gslider3 init 0.494    // slider3
-  gslider4 init 0.972    // slider4
+  gslider1 init 0.771    // slider1, 0 to 1
+  gslider2 init 0.663    // slider2, 0 to 1
+  gslider3 init 0.494    // slider3, 0 to 1
+  gslider4 init 0.972    // slider4, 0 to 1
   gslider5 init 0.90239  // slider5, 0 to 1
   gbutt1 init 0          // butt1
   gbutt2 init 0          // butt2

@@ -34,7 +34,7 @@ gkdensity init      40                         ; density, 0.5 to 400
 gkDensOS  init      0                          ; DensOS, 0 to 5
 gkgrsize  init      0.1                        ; grsize, 0.001 to 1
 gkSizeOS  init      0                          ; SizeOS, 0 to 5
-gkshape   init      1                          ; shape
+gkshape   init      1                          ; shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
 gkspeed   init      1                          ; speed, -2 to 2
 gklevel   init      1                          ; level, 0 to 3
 gkfreeze  =         0                          ; freeze

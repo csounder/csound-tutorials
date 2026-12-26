@@ -27,7 +27,7 @@ instr 1                                            // Inputs and control
   ginput@global:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   // gainput diskin2 "file.wav", 1
   gon_schroeder@global:k init 1                    // on_schroeder, 0 to 1
-  gdelay_schroeder@global:k init 2.165             // delay_schroeder
+  gdelay_schroeder@global:k init 2.165             // delay_schroeder, 0.1 to 10
   glevel_schroeder@global:k init 0.9               // level_schroeder, 0 to 1
 endin
 

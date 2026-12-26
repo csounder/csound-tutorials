@@ -39,14 +39,14 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
           instr     1                                      ; GUI
 ktrig     metro     10
           if (ktrig == 1) then
-gkdist    init      0.778                                  ; Distortion_Amount
+gkdist    init      0.778                                  ; Distortion_Amount, 0 to 1
 khp       init      0.586                                  ; Half_Point, 0 to 1
 gkhp      tablei    khp, giExp20000, 1
 
 koutgain  init      0.754                                  ; Output_Gain, 0 to 1
 gkoutgain tablei    koutgain, giExp50, 1
 
-gkfn      init      1                                      ; Function
+gkfn      init      1                                      ; Function, 0 to 5: Sawtooth Up | Sine Tone | Odd Partials | Noise | Half Sine | Square Wave
           endif
           endin
 

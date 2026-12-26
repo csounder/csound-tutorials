@@ -43,7 +43,7 @@ instr 1                                             // manual instrument
   gamp@global:k = 0.1                               // amp, 0 to 1
   gfrq@global:k = 10                                // frq, 0.5 to 100
   gManualOnOff@global:k init 0                      // ManualOnOff
-  gksource@global:k init 1                          // source
+  gksource@global:k init 1                          // source, 1 to 8: Tubular Bell | Chladni Plates | Tibetan Bowl 180mm | Tibetan Bowl 152mm | Tibetan Bowl 140mm | Small Handbell | Spinel Sphere | Clarinet
 
   porttime:k = linseg:k(0, 0.001, 0.05)
   gfrq = portk(gfrq, porttime)

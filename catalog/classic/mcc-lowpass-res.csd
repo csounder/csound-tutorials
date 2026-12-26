@@ -26,7 +26,7 @@ alevel    interp    klevel
 kcf       portk     kcf, kporttime
 acf       interp    kcf
 ; INPUT
-kinput    init      1                   ; input
+kinput    init      1                   ; input, 1 to 3: Live | Tone | Noise
           if kinput=1 then
 aL        diskin2   "fox.wav", 1, 0, 1  ; the live input
 aR        =         aL

@@ -24,7 +24,7 @@ asigR     =         asigL
 kporttime linseg    0, 0.01, 0.03            ; CREATE A VARIABLE THAT WILL BE USED FOR PORTAMENTO TIME
 ktime     portk     ktime, kporttime         ; PORTAMENTO SMOOTHING OF DELAT TIME
 atime     interp    ktime                    ; INTERPOLATED A-RATE VERSION OF DELAY TIME
-ktype     init      1                        ; type
+ktype     init      1                        ; type, 1 to 2: Ping Pong | Stereo
           if ktype==1 then
 aL_OS     vdelay    asigL, (atime*1000)/2, (10*1000)/2 ; DELAYED OFFSET OF LEFT CHANNEL (FIRST 'PING')
 ; LEFT CHANNEL

@@ -33,7 +33,7 @@ instr 1
   Radius:k init 1          // Radius, 0 to 1
   CSpeed:k = 0.25          // CSpeed, -1 to 1
   CSpeed = (CSpeed^3) * 20
-  CShape:k init 1          // CShape
+  CShape:k init 1          // CShape, 1 to 4: CURVE | STRAIGHT | LOOP | RANDOM
   CSquash:k init 0.5       // CSquash, 0 to 1
   CSkew:k init 0.25        // CSkew, 0 to 0.5
   kDoppler:k init 0.1      // Doppler, 0 to 0.5

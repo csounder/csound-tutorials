@@ -49,7 +49,7 @@ ipchamt   =         1    ; pchamt, -3 to 3
 ispeed    =         .98  ; speed, 0 to 1
 ispeed    =         1-ispeed
 klevel    =         ampdb(-3)
-ift       =         1    ; ft
+ift       =         1    ; ft, 1 to 2: 808 Kick | Pure Sine
 
 ; scale down base freq, want bass drums near middle c
 ifrq2     =         cpsmidinn(p4) * .125

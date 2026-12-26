@@ -28,10 +28,10 @@ aout      vdelay3   ain, kdelay *(1.00001 + amod), imaxtime
           instr     1                   ; Inputs and control
 gainput   diskin2   "fox.wav", 1, 0, 1  ; the live input
 ; gainput diskin2 "file.wav", 1
-gkflutter_type init      0              ; flutter_type
+gkflutter_type init      0              ; flutter_type, 0 to 2: Jitter | Sine | Triangle
 gkflutter_freq init      0.694          ; flutter_freq, 0.1 to 10
 gkflutter_amt init      0.007           ; flutter_amt, 0 to 0.05
-gkdelay_adt init      3.852             ; delay_adt
+gkdelay_adt init      3.852             ; delay_adt, 0.1 to 15
 gkwidth_adt init      0.77              ; width_adt, 0 to 1
 gkon_adt  init      1                   ; on_adt, 0 to 1
 gklevel_adt init      1                 ; level_adt, 0 to 1

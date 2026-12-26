@@ -21,7 +21,7 @@ instr 1
   InGain:k init 1                        // InGain, 1 to 10
   GainComp:k init 0                      // GainComp
   klimit:k init 1                        // limit, 0.001 to 1
-  method:k init 1                        // method
+  method:k init 1                        // method, 1 to 3: B.D.J. | Sine | Tanh
 
   karg:k init 0.5                        // arg, 0 to 1
   level:k init 0.7                       // level, 0 to 10

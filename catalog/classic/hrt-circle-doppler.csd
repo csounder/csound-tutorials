@@ -14,12 +14,12 @@ nchnls    =         2
 gisine    ftgen     0, 0, 4096, 10, 1                ; A SINE WAVE FUNCTION TABLE IS DEFINED
 
           instr     10                               ; GUI
-gkfreq    init      0.2                              ; Frequency_Rotation
+gkfreq    init      0.2                              ; Frequency_Rotation, -5 to 5
 gkAmpDepth init      0.702                           ; Central_Edge, 0 to 1
 gkAmpPhase init      0.5                             ; Orientation, 0 to 1
-gkPanDepth init      0.518                           ; Panning_Width
+gkPanDepth init      0.518                           ; Panning_Width, 0 to 1
 gkDopDep  init      0.0418                           ; Doppler_Depth, 0 to 0.1
-gkOutGain init      0.7                              ; Output_Gain
+gkOutGain init      0.7                              ; Output_Gain, 0 to 1
           endin
 
           instr     1

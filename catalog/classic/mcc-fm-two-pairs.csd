@@ -21,10 +21,10 @@ kbasefreq =         0.232959                                ; Base_Frequency, 0 
 gkbasefreq tablei    kbasefreq, giExp20000, 1
 
 gkFTune1  init      0                                       ; Fine_Tune_1, -100 to 100
-gkFTune2  init      0                                       ; Fine_Tune_2
-gkindex1  init      3                                       ; Modulation_Index_1
+gkFTune2  init      0                                       ; Fine_Tune_2, -100 to 100
+gkindex1  init      3                                       ; Modulation_Index_1, 0 to 50
 gkindex2  init      3                                       ; Modulation_Index_2, 0 to 50
-gkCar1Amp init      0.5                                     ; Carrier_Amplitude_1
+gkCar1Amp init      0.5                                     ; Carrier_Amplitude_1, 0 to 1
 gkCar2Amp init      0.5                                     ; Carrier_Amplitude_2, 0 to 1
 gkGain    init      0.8                                     ; Master_Gain, 0 to 1
 gkCar1Ratio init      0.125                                 ; Carrier1_Frequency, 0.125 to 20

@@ -36,8 +36,8 @@ gktranspose =         0                             ; transpose, -48 to 48
 gkoverlap init      100                             ; overlap, 1 to 500
 gkgrsize  init      1600                            ; grsize, 1 to 40000
 gkgrsizeOS init      0.5                            ; grsizeOS, 0 to 5
-gkshape   init      1                               ; shape
-gkmode    init      1                               ; mode
+gkshape   init      1                               ; shape, 1 to 6: Hanning | Perc.1 | Perc.2 | Gate | Rev.Perc.1 | Rev.Perc.2
+gkmode    init      1                               ; mode, 1 to 3: Speed | Pointer | Region
 
 gkspeed   init      1                               ; speed, 0 to 5
 gkptrOS   init      0                               ; ptrOS, 0 to 1

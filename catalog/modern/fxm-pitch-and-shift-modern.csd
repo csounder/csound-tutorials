@@ -45,9 +45,9 @@ instr 10                                                 // gui
   gscal@global:k = tablei:k(scal, gExp8, 1)
 
   gOutGain@global:k init 0.452                           // Output_Gain, 0 to 1
-  gkeepform@global:k init 0                              // Keepform
-  ginput@global:k init 2                                 // Input
-  gFFTattributes@global:k init 0                         // FFTattributes
+  gkeepform@global:k init 0                              // Keepform, 0 to 2: Do not preserve formants | Impose original amplitudes | Keep original spectral envelope
+  ginput@global:k init 2                                 // Input, 0 to 2: Live Input | Voice | Drum Loop
+  gFFTattributes@global:k init 0                         // FFTattributes, 0 to 3: 512 256 1024 1 | 1024 256 1024 1 | 2048 128 2048 1 | 4096 128 4096 1
   endif
 endin
 

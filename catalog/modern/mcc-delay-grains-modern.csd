@@ -43,8 +43,8 @@ instr 1                                             // grain triggering instrume
   FiltSpread:k init 0.5                             // FiltSpread, 0 to 1
   reverse:k init 0                                  // reverse, 0 to 1
   ampdecay:k init 0.5                               // ampdecay, 0 to 1
-  kwindow:k init 1                                  // window
-  DlyDst:k init 1                                   // DlyDst
+  kwindow:k init 1                                  // window, 1 to 5: Hanning | Half Sine | Decay 1 | Decay 2 | Gate
+  DlyDst:k init 1                                   // DlyDst, 1 to 3: Exp. | Lin. | Log
   mix:k init 1                                      // mix, 0 to 1
   level:k init 1                                    // level, 0 to 2
 

@@ -70,7 +70,7 @@ kPanR     init      1                              ; PanR, 0 to 1
 
 iMaxDelay =         5
 
-kFFTsize  init      2                              ; FFTsize
+kFFTsize  init      2                              ; FFTsize, 1 to 4: 512 | 1024 | 2048 | 4096
 
           if changed:k(kFFTsize)==1 then
           reinit    RESTART

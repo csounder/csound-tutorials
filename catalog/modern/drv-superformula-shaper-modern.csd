@@ -48,7 +48,7 @@ instr 1
   refcps:i = 100
   ref:a = oscil:a(inlevel * 0.63, refcps)
 
-  formula:k init 5   // formula
+  formula:k init 5   // formula, 1 to 6: super | ginger | poly | cheb | ikeda | ikeda2
   formulaupdate:k = changed(formula)
   if formula == 1 then
   // superformula

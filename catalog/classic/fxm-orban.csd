@@ -59,9 +59,9 @@ aout2     =         - a1*kwidth + a2
           instr     1                   ; Inputs and control
 gainput   diskin2   "fox.wav", 1, 0, 1  ; the live input
 gkon_orban init      0                  ; on_orban, 0 to 1
-gkwidth_orban init      0.432           ; width_orban
+gkwidth_orban init      0.432           ; width_orban, 0 to 1
 gklevel_orban init      1               ; level_orban, 0 to 1
-gkmode_orban init      0                ; mode_orban
+gkmode_orban init      0                ; mode_orban, 0 to 1: 2-pole | 4-pole
           endin
 
           instr     2                   ; flag filter coefficients reinit

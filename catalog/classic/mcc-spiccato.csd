@@ -100,7 +100,7 @@ gklegato  init      0                                   ; legato
           endif
 
 ; PRESETS
-kpreset   init      1                                   ; preset
+kpreset   init      1                                   ; preset, 1 to 10: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 
           if changed(kpreset)==1 then
 ; N 'PAtt'PAttLev'PDec'PSus'PRel'BowPos  'PosIRnd'PosA'PosF'KybdScale'KybdShift'vibamp'vibf'VibRise'Dereg'legato'LegMode'LegTime'RvbDryWet'RvbSize'PanWidth'level'Layers'IntSemis'Detune
@@ -413,7 +413,7 @@ kOldNum   init      p4                                  ; OLD NOTE NUMBER = FIRS
           reinit    S_CURVE_2                           ; BEGIN A REINITIALISATION PASS FROM LABEL
           endif                                         ; END OF CONDITIONAL BRANCH
 S_CURVE_2:                                              ; A LABEL. REINITIALISATION BEGINS FROM HERE.
-iLegMode  =         1                                   ; LegMode
+iLegMode  =         1                                   ; LegMode, 1 to 2: Fixed Rate | Fixed Time
 idiff     =         iLegMode == 0 ? 1+abs(i(gknum)-i(kOldNum)) : 1 ; ABSOLUTE DIFFERENCE BETWEEN OLD NOTE AND NEW NOTE IN STEPS (+ 1)
 knum      sspline   (gkLegTime*idiff)+ksmps/sr, i(kOldNum), i(gknum), 1 ; CALL sspline UDO (PORTAMENTO TIME MULTIPLIED BY NOTE GAP (idiff))
           rireturn                                      ; RETURN FROM INITIALISATION PASS

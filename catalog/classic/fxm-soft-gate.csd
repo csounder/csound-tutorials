@@ -14,9 +14,9 @@ nchnls    =         2
 giExp1    ftgen     0, 0, 129, -25, 0, 0.0001, 128, 1.0 ; TABLE FOR EXP SLIDER
 
           instr     1
-kgain     init      0.65                     ; Gain
-katt      init      0.004                    ; Attack
-krel      init      0.036                    ; Release
+kgain     init      0.65                     ; Gain, 0 to 5
+katt      init      0.004                    ; Attack, 0.0001 to 2
+krel      init      0.036                    ; Release, 0.0001 to 2
 kthresh   =         0.75                     ; Threshold, 0 to 1
 kthresh   tablei    kthresh, giExp1, 1
 

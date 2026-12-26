@@ -221,7 +221,7 @@ SLIDE:
   Jit:k = rspline:k(-0.05, 0.05, 12, 1)
   Note += bend + Jit
 
-  MuteOption:i = 0                                  // MuteOption
+  MuteOption:i = 0                                  // MuteOption, 0 to 2: Open | Straight Mute | Harmon
   if MuteOption == 0 then
   WaveMap:i = gwavemapUnmuted
   Tabs4Morf:i = gtabs4morfUnmuted

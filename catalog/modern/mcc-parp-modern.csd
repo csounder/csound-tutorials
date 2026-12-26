@@ -121,7 +121,7 @@ instr 99                                       // reverb and output
 endin
 
 instr 100
-  Preset:k init 1                              // Preset
+  Preset:k init 1                              // Preset, 1 to 5: Preset 1 | Preset 2 | Preset 3 | Preset 4 | Preset 5
 
   if changed(Preset) == 1 then
   reinit SendPreset

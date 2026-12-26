@@ -42,7 +42,7 @@ gkspeed   init      1                 ; speed, -2 to 2
 gklock    init      1                 ; lock
 gkfreeze  =         0                 ; freeze
 gkfreeze  =         1-gkfreeze
-gkFFTSize init      4                 ; FFTSize
+gkFFTSize init      4                 ; FFTSize, 1 to 14: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32 | 16 | 8 | 4
 gSfilepath =         "808loop.wav"
 kNewFileTrg changed   gSfilepath      ; if a new file is loaded generate a trigger
           if kNewFileTrg==1 then      ; if a new file has been loaded...

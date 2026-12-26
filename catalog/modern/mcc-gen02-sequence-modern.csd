@@ -73,12 +73,12 @@ instr 2
   filt:k init 0                               // filt, -4 to 4
   gkcf = limit:k(cpsmidinn(gkcf + (12 * filt)), 20, 20000) // convert envelope from note number to CPS, shift up or down and limit to prevent out of range values
 
-  bwd:i = 0                                   // bwd
-  fwdbwd:i = 1                                // fwdbwd
-  fwd:i = 0                                   // fwd
-  irnd:i = 0                                  // rnd
-  freeze:i = 0                                // freeze
-  stop:i = 0                                  // stop
+  bwd:i = 0                                   // bwd, 0 to 1: off | on
+  fwdbwd:i = 1                                // fwdbwd, 0 to 1: off | on
+  fwd:i = 0                                   // fwd, 0 to 1: off | on
+  irnd:i = 0                                  // rnd, 0 to 1: off | on
+  freeze:i = 0                                // freeze, 0 to 1: off | on
+  stop:i = 0                                  // stop, 0 to 1: off | on
   if bwd == 1 then
   dir:i = 3
   elseif fwdbwd == 1 then

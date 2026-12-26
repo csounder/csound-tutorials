@@ -24,7 +24,7 @@ gFadeMap@global:i = ftgen(54, 0, 6, -16, 0, 3, -Curve, 1, 3, Curve, 0)
 
 instr 1
   gLegatoOnOff@global:k init 0                     // LegatoOnOff
-  gLegType@global:k init 1                         // LegType
+  gLegType@global:k init 1                         // LegType, 1 to 2: Line | Curve
   gLegTime@global:k init 0.2                       // LegTime, 0 to 3
   gPBRange@global:k init 2                         // PBRange, 0 to 48
 
@@ -32,8 +32,8 @@ instr 1
   if timeinstk() == 1 then
   MOUSE_DOWN_LEFT = 1
   endif
-  gVoice@global:k init 26                          // Voice
-  Voice2:i = 30                                    // Voice2
+  gVoice@global:k init 26                          // Voice, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
+  Voice2:i = 30                                    // Voice2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
   gVoice2@global:k init Voice2
   gVoiceMix@global:k init 0                        // VoiceMix, 0 to 1
   if trigger(MOUSE_DOWN_LEFT, 0.5, 1) == 1 then    // when left click is released update these values
@@ -144,7 +144,7 @@ UPDATE_EXCITER:
   gV2OnOff@global:k init 1                         // V2OnOff
   if gV2OnOff == 1 then
 
-  gVoice2 init 30                                  // Voice2
+  gVoice2 init 30                                  // Voice2, 1 to 30: Bass Ah | Bass Eh | Bass Eee | Bass Oh | Bass Ooh | Tenor Ah | Tenor Eh | Tenor Eee | Tenor Oh | Tenor Ooh | C.tenor Ah | C.tenor Eh | C.tenor Eee | C.tenor Oh | C.tenor Ooh | Alto Ah | Alto Eh | Alto Eee | Alto Oh | Alto Ooh | Soprano Ah | Soprano Eh | Soprano Eee | Soprano Oh | Soprano Ooh | Mixed Ah | Mixed Eh | Mixed Eee | Mixed Oh | Mixed Ooh
   endif
 endin
 

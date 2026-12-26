@@ -27,7 +27,7 @@ instr 1
   kcf = portk(kcf, porttime)
   acf:a = interp(kcf)
   // input
-  input:k init 1      // input
+  input:k init 1      // input, 1 to 3: Live | Tone | Noise
   if input=1 then
   aL:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   aR:a = aL

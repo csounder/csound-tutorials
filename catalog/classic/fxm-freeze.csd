@@ -33,9 +33,9 @@ aL, aR    diskin2   Sfil, kspeed, iskip, iloop
 ktrig     metro     10
           if (ktrig == 1) then
 gkOutGain init      0.344                                    ; Output_Gain, 0 to 1
-gkinput   init      2                                        ; Input
-gkFFTattributes init      2                                  ; FFTattributes
-kfreeze   init      0                                        ; Freeze
+gkinput   init      2                                        ; Input, 0 to 2: Live Input | Voice | Drum Loop
+gkFFTattributes init      2                                  ; FFTattributes, 0 to 3: 512 256 1024 1 | 1024 256 1024 1 | 2048 128 2048 1 | 4096 128 4096 1
+kfreeze   init      0                                        ; Freeze, 0 to 3: No Freeze | Freeze Amplitudes | Freeze Frequencies | Freeze Amplitudes and Frequencies
           if (kfreeze == 0) then
 gkfreeza  =         0
 gkfreezf  =         0

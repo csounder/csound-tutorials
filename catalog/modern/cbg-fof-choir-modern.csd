@@ -251,7 +251,7 @@ instr 1                                                   // instrument that con
   gmodrte@global:k init 5                                 // modrte, 0.1 to 20
   gtrmdep@global:k init 0.2                               // trmdep, 0 to 1
   glevel@global:k init 0.6                                // lev, 0 to 5
-  gvowel@global:k = 0                                     // vowel
+  gvowel@global:k = 0                                     // vowel, 0 to 1
   goct@global:k = 0                                       // oct
   gLegTim@global:k init 0.025                             // LegTim, 0.005 to 0.3
   gRvbMix@global:k init 0.15                              // RvbMix, 0 to 1
@@ -295,7 +295,7 @@ instr 2                                                   // triggered via MIDI
 endin
 
 instr 3
-  ivoice:i = 5                                            // voice
+  ivoice:i = 5                                            // voice, 1 to 5: Bass | Tenor | Countertenor | Alto | Soprano
   moddel:i = 0.3                                          // moddel, 0 to 2
   modris:i = 2                                            // modris, 0 to 4
   nvoices:i = 6                                           // nvoices, 1 to 50

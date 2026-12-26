@@ -45,12 +45,12 @@ giwave    ftgen     20, 0, 512, 8, 0, 512/16, rnd(2)-1, 512/16, rnd(2)-1, 512/16
 
           instr     1
 
-kAstr     init      1                                       ; presets
+kAstr     init      1                                       ; presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
           if(changed(kAstr)==1) then
 
           endif
 
-kTun      init      1                                       ; Tuning
+kTun      init      1                                       ; Tuning, 1 to 12: 5-tone ET | 6-tone ET | 7-tone ET | 8-tone ET | 9-tone ET | 10-tone ET | 11-tone ET | Third-tone | Quarter-tone | Just Intonation | Pythagorean | Custom
           if(changed(kTun)==1) then
 
           endif
@@ -75,12 +75,12 @@ klfo      init      0                                       ; PWspeed, 0 to 7
 kres      init      0.072                                   ; res, 0 to 0.5
 klfo2     init      0                                       ; lfo, 0.001 to 1
 
-gkTuning  init      1                                       ; Tuning
+gkTuning  init      1                                       ; Tuning, 1 to 12: 5-tone ET | 6-tone ET | 7-tone ET | 8-tone ET | 9-tone ET | 10-tone ET | 11-tone ET | Third-tone | Quarter-tone | Just Intonation | Pythagorean | Custom
 giwave    =         0                                       ; oscWave
 kviba     init      0.481                                   ; viba, 0 to 5
 kvibf     init      1.297                                   ; vibf, 0 to 10
 
-gkpreset  init      1                                       ; presets
+gkpreset  init      1                                       ; presets, 1 to 10: Boulanger | Davidson | Darling | Hruska | Cass | Baust | Daedalus | Houge | Leonard | Bierylo
 
 gkStWidth init      0.107                                   ; StWidth, 0 to 0.2
 gkStWidth init      0.01

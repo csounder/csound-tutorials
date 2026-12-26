@@ -21,7 +21,7 @@ giFFTVals[] fillarray 128, 256, 512, 1024, 2048
 
           instr     1
 
-kFFTChoice init      5     ; FFTChoice
+kFFTChoice init      5     ; FFTChoice, 1 to 5: 128 | 256 | 512 | 1024 | 2048
 kFFTSize  =         giFFTVals[kFFTChoice-1]
 kFFTSize  init      1024
 
@@ -56,7 +56,7 @@ kmaxR     init      20000  ; Rightmax, 40 to 20000
 kBPM      chnget    "HOST_BPM"
 kBPM      init      120
 kbtime    =         60/kBPM
-ktimvalL  init      1      ; LFOtimeval
+ktimvalL  init      1      ; LFOtimeval, 1 to 6: 1/32 | 1/16 | 1/8 | 1/4 | 1/2 | 1
 ksync     init      0      ; LFOsync
 
           if (ktimvalL==1) then

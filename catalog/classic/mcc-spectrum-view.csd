@@ -15,7 +15,7 @@ gicos     ftgen     0, 0, 131072, 11, 1
 giFFTSizes[] fillarray 512, 1024, 2048, 4096, 8192
 
           instr     1
-kFFTIndex init      2     ; FFTSize
+kFFTIndex init      2     ; FFTSize, 1 to 5: 512 | 1024 | 2048 | 4096 | 8192
 kFFTSize  =         giFFTSizes[kFFTIndex-1]
 kFFTSize  init      1024
 kporttime linseg    0, 0.01, 0.05

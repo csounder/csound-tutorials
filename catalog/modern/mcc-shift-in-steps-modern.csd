@@ -231,8 +231,8 @@ instr 1
 
   kDelay:k = 0.1                        // Delay, 0.01 to 4
   Smooth:k init 0                       // Smooth, 0 to 99
-  kMode:k init 1                        // Mode
-  IntervalMode:k init 1                 // IntervalMode
+  kMode:k init 1                        // Mode, 1 to 3: Feedback | Iteration | Harmonic
+  IntervalMode:k init 1                 // IntervalMode, 1 to 2: Semitone | Ratio
 
   if changed(IntervalMode) == 1 then    // semitones mode
   if IntervalMode == 1 then
@@ -281,7 +281,7 @@ instr 1
   endif
 
   MaxDelay:i = 4
-  kWindow:k init 1                      // Window
+  kWindow:k init 1                      // Window, 1 to 7: Hanning | Triangle | Half Sine | Square | Pulse | Perc. | Rev.Perc.
 
   if changed(kWindow) == 1 then
   reinit UPDATE
@@ -290,7 +290,7 @@ UPDATE:
   Wfn:i = gHanning + i(kWindow) - 1
 
   if kMode == 1 then
-  FBMethod:k init 1                     // FBMethod
+  FBMethod:k init 1                     // FBMethod, 1 to 2: Indiv. | Global
 
   if FBMethod == 1 then
   PS_L:a, PS_R:a pitchshifter InL, InR, Ratio, Feedback, kDelay, Smooth, MaxDelay, Wfn

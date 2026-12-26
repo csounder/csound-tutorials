@@ -43,10 +43,10 @@ kFeedback init      0.5                                ; Feedback, 0 to 1
 kWidth    init      1                                  ; Width, 0 to 1
 kDryWetMix init      1                                 ; DryWetMix, 0 to 1
 kLevel    init      1                                  ; Level, 0 to 1
-kFFTindex init      4                                  ; FFTindex
+kFFTindex init      4                                  ; FFTindex, 1 to 6: 128 | 256 | 512 | 1024 | 2048 | 4096
 
 kGranulation init      0.2                             ; Granulation, 0 to 1
-kPrePost  init      2                                  ; PrePost
+kPrePost  init      2                                  ; PrePost, 1 to 2: Pre | Post
 
 iFFTsizes[] fillarray 128, 256, 512, 1024, 2048, 4096  ; array of FFT size values
 

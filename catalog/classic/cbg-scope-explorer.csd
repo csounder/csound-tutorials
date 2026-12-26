@@ -33,9 +33,9 @@ giHanning ftgen     0, 0, 4096, 20, 2, 1
           instr     1
 kporttime linseg    0, 0.001, 0.05
 
-gksrc     init      1                    ; source
+gksrc     init      1                    ; source, 1 to 22: Sine | VCO | Buzz | FM/PM/RM/AM | Hsboscil | PD Half X | PD Half Y | FOF | Bit Depth | S.R. Rate | pdclip | powershape | clip | hilbert | distort1 | grain | polynomial | chebyshevpoly | alpass/comb | squinewave | dust | gausstrig
 
-gkwave    init      1                    ; wave
+gkwave    init      1                    ; wave, 1 to 7: Sawtooth | Square/PWM | Saw./Tri./Ramp | Pulse [un-norm] | Integ.Saw | Square | Triangle
 gkpw      =         0.5                  ; pw, 0.01 to 0.99
 
 gklp      init      1                    ; lp, 1 to 20
@@ -54,9 +54,9 @@ gkAMselect init      0                   ; AMselect
 gkbrite   init      0                    ; brite, -4 to 4
 gkoctcnt  init      3                    ; octcnt, 2 to 10
 
-gkPDHalfIP init      1                   ; PDHalfIP
+gkPDHalfIP init      1                   ; PDHalfIP, 1 to 5: Cosine | Saw | Triangle | Square | User
 
-gkPDHalfyIP init      1                  ; PDHalfyIP
+gkPDHalfyIP init      1                  ; PDHalfyIP, 1 to 5: Sine | Saw | Triangle | Square | User
 
 gkformant =         800                  ; formant, 50 to 10000
 gkformant portk     gkformant, kporttime
@@ -76,19 +76,19 @@ gkbits    portk     gkbits, kporttime
 gksr_hold =         1                    ; sr_hold, 1 to 10000
 gksr_hold portk     gksr_hold, kporttime
 
-gkPdclipIP init      1                   ; PdclipIP
+gkPdclipIP init      1                   ; PdclipIP, 1 to 2: Sine | Phasor
 gkPdclipWidth =         0                ; PdclipWidth, 0 to 1
 gkPdclipWidth portk     gkPdclipWidth, kporttime
 gkPdclipCenter =         0               ; PdclipCenter, -1 to 1
 gkPdclipCenter portk     gkPdclipCenter, kporttime
-gkPdclipBipolar init      2              ; PdclipBipolar
+gkPdclipBipolar init      2              ; PdclipBipolar, 1 to 2: Unipolar | Bipolar
 gkPdscale init      1                    ; Pdscale, 0 to 1
 
 gkPShapeAmt =         1.00               ; PShapeAmt, 0.1 to 999
 gkPShapeAmt portk     gkPShapeAmt, kporttime
 
 gkClipLimit init      1                  ; ClipLimit, 0.001 to 2
-gkClipMethod init      1                 ; ClipMethod
+gkClipMethod init      1                 ; ClipMethod, 1 to 3: B.D.J. | Sine | Tanh
 gkClipArg init      0.5                  ; ClipArg, 0 to 1
 gkClipGain =         1                   ; ClipGain, 0.5 to 100
 gkClipGain portk     gkClipGain, kporttime
@@ -166,7 +166,7 @@ asig      hsboscil  1, 0, kbrite, icps, giwfn, gioctfn, i(gkoctcnt)
           elseif i(gksrc)==6 then
 kPD_amount =         0                   ; PD_amount, -1 to 1
 kPD_amount portk     kPD_amount, kporttime
-ipolarX   =         1                    ; polarX
+ipolarX   =         1                    ; polarX, 1 to 2: Unipolar | Bipolar
 aphsr     phasor    icps
 aphsr     pdhalf    aphsr, kPD_amount, ipolarX-1
 imaxh     =         sr / (2 * 440.0 * exp(log(2.0) * (inum - 69) / 12)) ; author: Istvan Varga
@@ -200,7 +200,7 @@ asig      tablei    aphsr, giuser, 1
           elseif i(gksrc)==7 then
 kPD_amount =         0                   ; PD_amountY, -1 to 1
 kPD_amount portk     kPD_amount, kporttime
-ipolarY   =         1                    ; polarY
+ipolarY   =         1                    ; polarY, 1 to 2: Unipolar | Bipolar
 aphsr     phasor    icps
 aphsr     pdhalfy   aphsr, kPD_amount, ipolarY-1
 imaxh     =         sr / (2 * 440.0 * exp(log(2.0) * (inum - 69) / 12)) ; author: Istvan Varga
@@ -349,7 +349,7 @@ asig      *=        kScale
           elseif i(gksrc)==19 then
 kAlCmRTime init      0.3                 ; AlCmRTime, 0.001 to 1
 kAlCmLTime init      0.0236              ; AlCmLTime, 0.001 to 0.1
-kAlpassComb init      1                  ; AlpassComb
+kAlpassComb init      1                  ; AlpassComb, 1 to 2: Alpass | Comb
 asig      poscil    1, icps
           if kAlpassComb==1 then
 asig2     valpass   asig, 0.3, 0.0236, 0.1
@@ -370,7 +370,7 @@ asig, asyncout squinewave a(icps), a(gkSWClip), a(gkSWSkew), aTrg, i(gkSWSweep),
 
 ; DUST
           elseif i(gksrc)==21 then
-kDType    init      1                    ; DType
+kDType    init      1                    ; DType, 1 to 2: dust | dust2
 kDDensity init      10                   ; DDensity, 1 to 20000
           if kDType==1 then
 asig      dust      1, kDDensity
@@ -431,9 +431,9 @@ asig      chnget    "send"
           chnclear  "send"
 kperiod   init      0.01                 ; period, 0.01 to 0.5
 
-kwsize    init      5                    ; wsize
+kwsize    init      5                    ; wsize, 1 to 8: 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | 32768
 
-kmaxbin   init      2                    ; maxbin
+kmaxbin   init      2                    ; maxbin, 1 to 6: Win/2 | Win/4 | Win/8 | Win/16 | Win/32 | Win/64
 
 kminbin   init      0                    ; minbin, 0 to 511
 kFFTThreshold init      0                ; FFTThreshold
@@ -450,7 +450,7 @@ asig      *=        kFFTGain
           rireturn
 
 ; allows users to toggle the type of display
-kdisplayType init      1                 ; displayType
+kdisplayType init      1                 ; displayType, 1 to 2: Spectrogram | Spectroscope
           if changed:k(kdisplayType)==1 then
           if kdisplayType==1 then
           chnset    "displayType(\"spectrogram\")", "fft"

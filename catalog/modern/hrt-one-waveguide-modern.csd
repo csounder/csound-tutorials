@@ -32,16 +32,16 @@ instr 1                             // gui & input
   // gui
   trig:k = metro(10)
   if (trig == 1) then
-  ingain:k init 0.504               // InputGain
+  ingain:k init 0.504               // InputGain, 0 to 1
   freq:k init 0.482                 // Frequency, 0 to 1
   gfreq@global:k = tablei:k(freq, gExp1, 1)
 
   cutoff:k init 0.62                // Cutoff, 0 to 1
   gcutoff@global:k = tablei:k(cutoff, gExp2, 1)
 
-  gfeedback@global:k init 0.691     // Feedback
-  gamp@global:k init 0.636          // Amplitude
-  input:k init 0                    // Input
+  gfeedback@global:k init 0.691     // Feedback, 0 to 0.999
+  gamp@global:k init 0.636          // Amplitude, 0 to 1
+  input:k init 0                    // Input, 0 to 2: Audio File | Live Input | Impulses
 
   Sfile_new:S = strcpy("")          // init to empty string
   Sfile:S = "Seashore.wav"          // _Browse

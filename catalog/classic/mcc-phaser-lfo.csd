@@ -68,10 +68,10 @@ kfback    init      0.4                                         ; fback, 0 to 1
 kstages   init      8                                           ; stages, 1 to 64
 klevel    init      1                                           ; level, 0 to 1
 kmix      init      0.5                                         ; mix, 0 to 1
-kshape    init      1                                           ; shape
+kshape    init      1                                           ; shape, 1 to 7: Triangle | Sine | Square | Saw | Saw | Rand.Int | Rand.S&H
 
 ; INPUT
-kinput    init      1                                           ; input
+kinput    init      1                                           ; input, 1 to 3: Live | Tone | Noise
           if kinput=1 then
 a1        diskin2   "fox.wav", 1, 0, 1                          ; the live input
 a2        =         a1

@@ -43,7 +43,7 @@ kdepth    init      0.005                                       ; depth, 0 to 0.
 kdelay    =         0.0001                                      ; delay, 0.0001 to 0.1
 kfback    init      0                                           ; fback, -1 to 1
 klevel    init      1                                           ; level, 0 to 1
-klfoshape init      1                                           ; lfoshape
+klfoshape init      1                                           ; lfoshape, 1 to 5: parabola | sine | triangle | randomi | randomh
 kThruZero init      1                                           ; ThruZero
 kmix      init      0.5                                         ; mix, 0 to 1
 

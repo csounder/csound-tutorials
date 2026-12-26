@@ -1349,7 +1349,7 @@ ky        portk     gky, kPortTime
 kJit      rspline   -0.05, 0.05, 12, 1
 kNote     +=        kbend +kJit
 
-iMuteOption =         0                            ; MuteOption
+iMuteOption =         0                            ; MuteOption, 0 to 2: Open | Straight Mute | Harmon
           if iMuteOption==0 then
 iWaveMap  =         giwavemapUnmuted
 iTabs4Morf =         gitabs4morfUnmuted

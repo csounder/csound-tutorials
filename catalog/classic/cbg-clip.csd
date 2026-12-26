@@ -21,7 +21,7 @@ i_        ftgen     1000, 0, 256, 10, 1
 kInGain   init      1                   ; InGain, 1 to 10
 kGainComp init      0                   ; GainComp
 klimit    init      1                   ; limit, 0.001 to 1
-kmethod   init      1                   ; method
+kmethod   init      1                   ; method, 1 to 3: B.D.J. | Sine | Tanh
 
 karg      init      0.5                 ; arg, 0 to 1
 klevel    init      0.7                 ; level, 0 to 10

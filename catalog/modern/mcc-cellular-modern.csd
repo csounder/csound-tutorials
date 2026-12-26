@@ -84,7 +84,7 @@ NEW_RANDOM_ROW:
   grnd@global:i = ftgen(999, 0, 128, 21, 1) // set random distribution (32 uniform random values in the range 0-1)
 
   rireturn
-  sync:k init 2                             // sync
+  sync:k init 2                             // sync, 1 to 2: Free | Sync.
 
   if changed(sync) == 1 then
   if sync == 1 then

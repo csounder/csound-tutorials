@@ -97,10 +97,10 @@ iftlen    =         4097                              ; length of a function tab
 ; GENERATE SINE WAVEFORM
 giftsin   ftgen     1, 0, iftlen, 10, 1
 ; RECEIVE NUMBER OF PARTIALS FOR SAW, SQUARE, TRIANGLE AN IMPULSE
-knp_saw   init      4                                 ; np_saw, -1e+12 to 1e+12
-knp_squ   init      4                                 ; np_squ, -1e+12 to 1e+12
-knp_tri   init      4                                 ; np_tri, -1e+12 to 1e+12
-knp_imp   init      4                                 ; np_imp, -1e+12 to 1e+12
+knp_saw   init      4                                 ; np_saw, 1 to 60
+knp_squ   init      4                                 ; np_squ, 1 to 60
+knp_tri   init      4                                 ; np_tri, 1 to 60
+knp_imp   init      4                                 ; np_imp, 1 to 60
 
 ; LOOK IF AN OF THIS VALUES HAS CHANGED
 knewsaw   changed   knp_saw

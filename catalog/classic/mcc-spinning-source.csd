@@ -14,7 +14,7 @@ nchnls    =         2
 gisine    ftgen     0, 0, 131072, 10, 1
 
           instr     1
-gkinput   init      1                             ; input
+gkinput   init      1                             ; input, 1 to 4: left | right | mixed | test
 kfreq     =         0.2                           ; freq, -10 to 10
 kAmpDepth init      0.7                           ; AmpDepth, 0 to 1
 kAmpPhase =         0.5                           ; AmpPhase, 0 to 1

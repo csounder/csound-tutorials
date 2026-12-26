@@ -77,7 +77,7 @@ gkTranspose =         gkSemitones + gkCents*0.01
 kporttime linseg    0, 0.01, 0.05
 gkTranspose portk     semitone(gkTranspose), kporttime
 gklock    init      0                                           ; lock
-gkStrFr   init      1                                           ; StrFr
+gkStrFr   init      1                                           ; StrFr, 1 to 2: Stretch | Freeze
 gkAttack  init      0                                           ; beg
 gkLen     init      0                                           ; len
 gkRise    init      0.02                                        ; Rise, 0 to 8
@@ -125,7 +125,7 @@ Sname     FileNameFromPath gSfilepath                           ; Call UDO to ex
 
           if p3==-1 then                                        ; MIDI
 iNum      =         p4
-iTuning   =         1                                           ; Tuning
+iTuning   =         1                                           ; Tuning, 1 to 18: 12-TET | 24-TET | 12-TET rev. | 24-TET rev. | 10-TET | 36-TET | Just C | Just C# | Just D | Just D# | Just E | Just F | Just F# | Just G | Just G# | Just A | Just A# | Just B
 iCPS      cpstuni   p4, giTTable1 + iTuning - 1
 iMlt      =         iCPS/cpsmidinn(60)
           else
@@ -148,7 +148,7 @@ iRelPnt   =         (i(gkAttack) == 0 ? 0.01 : ((i(gkAttack) + i(gkLen))/sr))
 
 iDuration =         3                                           ; Duration, 0.1 to 3600
 
-iFFTSize  =         5                                           ; FFTSize
+iFFTSize  =         5                                           ; FFTSize, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
 iFFTSize  =         giFFTSizes[iFFTSize-1]
 
 ; File reading pointer main shape
@@ -264,7 +264,7 @@ SDate     sprintf   "%i", iDate
 SOutputName strcat    SOutputName, SDate                        ; Add date
 SOutputName strcat    SOutputName, ".wav"                       ; Add extension
 
-iFFTSize  =         5                                           ; FFTSize
+iFFTSize  =         5                                           ; FFTSize, 1 to 11: 32768 | 16384 | 8192 | 4096 | 2048 | 1024 | 512 | 256 | 128 | 64 | 32
 iFFTSize  =         giFFTSizes[iFFTSize-1]
 
 iNKCycles =         (iDuration * sr) / ksmps

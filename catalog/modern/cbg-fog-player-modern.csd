@@ -64,7 +64,7 @@ instr 1
   gport@global:k init 0.01                 // port, 0 to 30
   gloop@global:k = chnget:k("loop")
   gPlayStop@global:k init 0                // PlayStop
-  gPhsMode@global:k init 2                 // PhsMode
+  gPhsMode@global:k init 2                 // PhsMode, 1 to 2: Manual | Speed
 
   glevel@global:k = 0.7                    // level, 0 to 3
   glevel = port(glevel, 0.05)
@@ -73,8 +73,8 @@ instr 1
   gspd@global:k init 1                     // spd, -2 to 2
   gfreeze@global:k init 0                  // freeze
   grange@global:k init 1                   // range, 0.01 to 1
-  gshape@global:k init 1                   // shape
-  gTransMode@global:k init 1               // TransMode
+  gshape@global:k init 1                   // shape, 1 to 3: phasor | tri. | sine
+  gTransMode@global:k init 1               // TransMode, 1 to 2: Grain by Grain | Continuous
 
   gOctDiv@global:k init 0                  // OctDiv, 0 to 8
   gband@global:k init 3                    // band, 0 to 100

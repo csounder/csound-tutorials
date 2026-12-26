@@ -31,10 +31,10 @@ endop
 instr 1                              // Inputs and control
   ginput@global:a = diskin2:a("fox.wav", 1, 0, 1) // the live input
   // gainput diskin2 "file.wav", 1
-  gflutter_type@global:k init 0      // flutter_type
+  gflutter_type@global:k init 0      // flutter_type, 0 to 2: Jitter | Sine | Triangle
   gflutter_freq@global:k init 0.694  // flutter_freq, 0.1 to 10
   gflutter_amt@global:k init 0.007   // flutter_amt, 0 to 0.05
-  gdelay_adt@global:k init 3.852     // delay_adt
+  gdelay_adt@global:k init 3.852     // delay_adt, 0.1 to 15
   gwidth_adt@global:k init 0.77      // width_adt, 0 to 1
   gon_adt@global:k init 1            // on_adt, 0 to 1
   glevel_adt@global:k init 1         // level_adt, 0 to 1

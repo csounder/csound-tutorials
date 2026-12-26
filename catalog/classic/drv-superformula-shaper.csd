@@ -48,7 +48,7 @@ knlink    init      0                        ; nlink
 irefcps   =         100
 aref      oscil     kinlevel*0.63, irefcps
 
-kformula  init      5                        ; formula
+kformula  init      5                        ; formula, 1 to 6: super | ginger | poly | cheb | ikeda | ikeda2
 kformulaupdate changed   kformula
           if kformula == 1 then
 ; superformula

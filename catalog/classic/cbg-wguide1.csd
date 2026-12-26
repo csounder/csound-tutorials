@@ -55,13 +55,13 @@ gkinput   init      0                                           ; input
 gkLowCut  init      0                                           ; LowCut
 gkfreq    =         160                                         ; freq, 8.2 to 12542
 gknotnum  init      51                                          ; notnum, 0 to 127
-gkBandpassMode init      1                                      ; BandpassMode
+gkBandpassMode init      1                                      ; BandpassMode, 1 to 3: Bandpass Off | Single Bandpass | Multiple Bandpass
 gkBalanceOnOff init      0                                      ; BalanceOnOff
 gkBandwidth =         0.2                                       ; Bandwidth, 0.001 to 100
 gkBandwidth portk     gkBandwidth, kporttime
 gkHarmRatio =         1                                         ; HarmRatio, 1 to 48
 gkHarmRatio port      gkHarmRatio, 0.5
-gkCutoffMode init      1                                        ; CutoffMode
+gkCutoffMode init      1                                        ; CutoffMode, 1 to 2: Fixed | Ratio
 
 gkcutoff  init      8000                                        ; cutoff, 20 to 20000
 gkCutoffRatio init      8                                       ; CutoffRatio, 1 to 40
@@ -106,7 +106,7 @@ ktrig     trigger   gkinput, 0.5, 2
           endif
 
 ; SOURCE SOUND
-gksource  init      1                                           ; source
+gksource  init      1                                           ; source, 1 to 6: Live | Gravel | Dust | Air | Click | Pluck
           if gksource==1 then
 gasigL    diskin2   "fox.wav", 1, 0, 1                          ; the live input
 gasigR    =         gasigL
@@ -130,7 +130,7 @@ iMIDIflag =         0                                           ; IF MIDI ACTIVA
           mididefault 1, iMIDIflag                              ; IF NOTE IS MIDI ACTIVATED REPLACE iMIDIflag WITH '1'
 
           if iMIDIflag==1 then                                  ; IF THIS IS A MIDI ACTIVATED NOTE...
-iTuning   =         1                                           ; Tuning
+iTuning   =         1                                           ; Tuning, 1 to 18: 12-TET | 24-TET | 12-TET rev. | 24-TET rev. | 10-TET | 36-TET | Just C | Just C# | Just D | Just D# | Just E | Just F | Just F# | Just G | Just G# | Just A | Just A# | Just B
 icps      cpstuni   p4, giTTable1 + iTuning - 1
 inum      =         p4
 ivel      =         0+p5*(1-(0))/127
