@@ -99,7 +99,7 @@ The review notes list every change to the instruments and the text, and the ques
 
 Every instrument on the pages has a **Save WAV** button. It performs the code in the editor, with your changes, into a 24-bit WAV file, usually much faster than real time.
 
-Every chapter, and the Toots, ends with a **MIDI appendix**: its designs as instruments for a MIDI keyboard or the computer keys, in stereo, with a Moog filter, chorus, delay and reverb on CC 21 to 28. All controllers have MIDI learn, and setups can be saved as presets. The files are in the `midi/` folder of each chapter in three versions: classic, modern and `-cabbage`, which opens in [Cabbage](https://cabbageaudio.com) and exports as VST3, AU or a standalone app.
+Every chapter, and the Toots, ends with a **MIDI appendix**: its designs as instruments for a MIDI keyboard or the computer keys, in stereo, with a Moog filter, chorus, delay and reverb. The CC numbers are the same as in the Studio: 21 attack, 22 release, 23 cutoff, 24 resonance, 25 delay send, 26 delay time, 27 chorus send, 28 reverb send. All controllers have MIDI learn, and setups can be saved as presets. The files are in the `midi/` folder of each chapter in three versions: classic, modern and `-cabbage`, which opens in [Cabbage](https://cabbageaudio.com) and exports as VST3, AU or a standalone app.
 
 ## Run it
 

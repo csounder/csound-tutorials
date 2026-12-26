@@ -16,21 +16,25 @@ chnset 1, "cc_volume"
 chnset 0.5, "pan"
 chnset 10, "cc_pan"
 chnset 0.85, "cutoff"
-chnset 21, "cc_cutoff"
+chnset 23, "cc_cutoff"
 chnset 0.1, "feedback"
-chnset 22, "cc_feedback"
+chnset 24, "cc_feedback"
 chnset 0.15, "delaysend"
-chnset 23, "cc_delaysend"
+chnset 25, "cc_delaysend"
 chnset 0.4, "delaytime"
-chnset 24, "cc_delaytime"
+chnset 26, "cc_delaytime"
 chnset 0.35, "delayfb"
-chnset 25, "cc_delayfb"
+chnset 12, "cc_delayfb"
 chnset 0.3, "chorussend"
-chnset 26, "cc_chorussend"
+chnset 27, "cc_chorussend"
 chnset 0.25, "reverbsend"
-chnset 27, "cc_reverbsend"
+chnset 28, "cc_reverbsend"
 chnset 0.6, "reverbtime"
-chnset 28, "cc_reverbtime"
+chnset 16, "cc_reverbtime"
+chnset 0.5, "attack"
+chnset 21, "cc_attack"
+chnset 0.5, "release"
+chnset 22, "cc_release"
 chnset 1, "learn"                    // 1 = not learning
 
 gaL@global:a init 0                  // every note adds its sound to these two
@@ -88,7 +92,9 @@ instr 1                              // one note of the keyboard
   amp:i = ampmidi(0.16)
   bend:k = pchbend:k()               // -1 TO 1
   kcps:k = icps * semitone(bend * 2) // two semitones up or down
-  env:k = madsr:k(0.08, 0.2, 0.8, 0.3) // attack, decay, sustain, release
+  att:i = chnget:i("attack")      // a fader in the middle: as designed
+  rls:i = chnget:i("release")
+  env:k = madsr:k(limit(0.08*300^(2*att-1), 0, 6), 0.2, 0.8, limit(0.3*30^(2*rls-1), 0, 12)) // attack, decay, sustain, release
   // the design, twice: a little flat on the left, a little sharp on the right
   aL:a = Voice(amp, kcps * 0.9984, icps * 0.9984, 0)
   aR:a = Voice(amp, kcps * 1.0016, icps * 1.0016, 1)
@@ -111,6 +117,8 @@ instr 90                             // reads the MIDI controllers
   gcsend@global:k = Control("chorussend", 9)
   grsend@global:k = Control("reverbsend", 10)
   grtime@global:k = Control("reverbtime", 11)
+  gkatt@global:k = Control("attack", 12)
+  gkrel@global:k = Control("release", 13)
 endin
 
 instr 91                             // warmth, moog filter, volume, pan and sends

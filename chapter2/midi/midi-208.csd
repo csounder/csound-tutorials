@@ -17,21 +17,25 @@ nchnls    =         2
           chnset    0.5, "pan"
           chnset    10, "cc_pan"
           chnset    0.85, "cutoff"
-          chnset    21, "cc_cutoff"
+          chnset    23, "cc_cutoff"
           chnset    0.1, "feedback"
-          chnset    22, "cc_feedback"
+          chnset    24, "cc_feedback"
           chnset    0.15, "delaysend"
-          chnset    23, "cc_delaysend"
+          chnset    25, "cc_delaysend"
           chnset    0.4, "delaytime"
-          chnset    24, "cc_delaytime"
+          chnset    26, "cc_delaytime"
           chnset    0.35, "delayfb"
-          chnset    25, "cc_delayfb"
+          chnset    12, "cc_delayfb"
           chnset    0.3, "chorussend"
-          chnset    26, "cc_chorussend"
+          chnset    27, "cc_chorussend"
           chnset    0.25, "reverbsend"
-          chnset    27, "cc_reverbsend"
+          chnset    28, "cc_reverbsend"
           chnset    0.6, "reverbtime"
-          chnset    28, "cc_reverbtime"
+          chnset    16, "cc_reverbtime"
+          chnset    0.5, "attack"
+          chnset    21, "cc_attack"
+          chnset    0.5, "release"
+          chnset    22, "cc_release"
           chnset    1, "learn"        ; 1 = NOT LEARNING
 
 gaL       init      0                 ; EVERY NOTE ADDS ITS SOUND TO THESE TWO
@@ -97,7 +101,9 @@ icps      cpsmidi
 iamp      ampmidi   0.19
 kbend     pchbend                     ; -1 TO 1
 kcps      =         icps*semitone(kbend*2) ; TWO SEMITONES UP OR DOWN
-kenv      madsr     .03, .1, .85, .3 ; ATTACK, DECAY, SUSTAIN, RELEASE
+iatt      chnget    "attack"          ; A FADER IN THE MIDDLE: AS DESIGNED
+irls      chnget    "release"
+kenv      madsr     limit(.03*300^(2*iatt-1), 0, 6), .1, .85, limit(.3*30^(2*irls-1), 0, 12) ; ATTACK, DECAY, SUSTAIN, RELEASE
 ; THE DESIGN, TWICE: A LITTLE FLAT ON THE LEFT, A LITTLE SHARP ON THE RIGHT
 aL        Voice     iamp, kcps*0.9984, icps*0.9984, 0
 aR        Voice     iamp, kcps*1.0016, icps*1.0016, 1
@@ -120,6 +126,8 @@ gkdfb     Control   "delayfb", 8
 gkcsend   Control   "chorussend", 9
 gkrsend   Control   "reverbsend", 10
 gkrtime   Control   "reverbtime", 11
+gkatt     Control   "attack", 12
+gkrel     Control   "release", 13
           endin
 
           instr     91                ; WARMTH, MOOG FILTER, VOLUME, PAN AND SENDS
