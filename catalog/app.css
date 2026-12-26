@@ -45,3 +45,4 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:24px 0 60px;font
 @media(max-width:760px){.li.my>li{grid-template-columns:52px minmax(0,1fr)}.li.my .mv{grid-column:2}}
 .facts .hb span{border:0;padding:0;background:none;min-height:0;font:inherit}.facts .hb{border-radius:99px}
 @media(max-width:760px){.li>li>.ht{grid-column:1;grid-row:2;justify-self:center;align-self:start}}
+.bd em{font-style:normal;color:var(--ink);flex-basis:100%}

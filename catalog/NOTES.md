@@ -111,3 +111,11 @@ Learned: (1) `kx portk kx` with kx set by init sinks to 0; use `kx = value`. b3/
 site/mylist.js: visitors keep instruments with a heart (localStorage key lib-mine, nothing is sent to a server), add notes, save and open a list as JSON, share it as #/mine?l=id,id, and download all CSDs with their sound files as one ZIP. Test: /tmp/ml.py is in b3/ml_test.py.
 Favorites of Dr. B: e.f = 1 for the ones chosen by hand, 2 for everything by Iain McCurdy (his word, December 25, 2026; site.py). The order "Dr. B's favorites first" shows 1 before 2. A site manager changes them with the star in the list; the edit field is f, "1" or "0". Carry it into meta (fav) at a new build.
 Bundles: in /home/claude/mgr, esbuild --bundle --format=esm --minify for manager.js; --platform=node with the createRequire banner for library-edits.mjs.
+
+## Without the internet (December 25, 2026)
+"Open the Library.command" in Dr.C-Modernizations-Library starts Offline/server.py (or server.mjs) on localhost:8765 and opens library/. The server gives the pages csound.js from Offline/ in place of the CDN address, and leaves out the web fonts. When the pages move to another version of @csound/browser, replace Offline/csound.js too. Sources: b3/offline.
+Backup without .git on the external drive: /Volumes/4Txtreme/Csound/Dr.B Csound Library (December 25, 2026). Offer to renew it after big updates.
+
+## Popularity (December 25, 2026)
+netlify/functions/library-counts.mjs (source b3/manager/library-counts.src.mjs, bundled like library-edits.mjs): GET /api/library-counts gives {id: [plays, hearts]}; POST {id, k: p|h|u}. Netlify Blobs, store library-counts, 16 parts, written with onlyIfMatch and repeated when two people press at once. site/counts.js sends a play after five seconds of sound, once a day for each instrument and browser, and a heart once for each browser. No visitor data is kept. Nothing is counted for managers, for browsers that ask not to be tracked, or in the copy on the Mac.
+Order: Dr. B's favorites first is now the usual order of the list; Most loved and Most played show only what has a number. Tests: b3/counts_test.py, b3/manager/counts_test.mjs (the test storage is not safe for writes at the same moment, Netlify's is).
