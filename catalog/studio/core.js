@@ -87,7 +87,7 @@ function rackCsd(nch,trim=1){const c=(k)=>`k_${k}`,S='kSt';let o=[];const L=(s,x
 const AMPL=/^(i?k?(out ?)?(amp(litude)?|level|lev|vel(ocity)?|vol(ume)?|gain|pk ?amp|loudness|maxamp)( \(db\))?)$/i;
 /* what can the keyboard do with this instrument? */
 function plan(j){const g=typeof knobs==='function'?knobs(j.classic):{K:[]},v=j.live;if(g.ph)return{kind:'kb',g};if(!v||!v.rows.length)return null;
- const P=v.p.filter(p=>p.p-3<v.rows[0].length).map((p,i)=>({...p,i,vary:new Set(v.rows.map(r=>r[p.p-3])).size>1})),m0=P.find(p=>['pch','cps','key'].includes(p.k));if(m0?.k==='cps')for(const p of P)if(!p.k&&/fre?q|cps|hz/i.test(p.label)&&/mod|car/i.test(p.label)&&Math.max(...v.rows.map(r=>r[p.p-3]))>20)p.k='cps'; /* the modulators of FM go with the key */
+ const P=v.p.filter(p=>p.p-3<v.rows[0].length&&!p.nu).map((p,i)=>({...p,i,vary:new Set(v.rows.map(r=>r[p.p-3])).size>1})),m0=P.find(p=>['pch','cps','key'].includes(p.k));if(m0?.k==='cps')for(const p of P)if(!p.k&&/fre?q|cps|hz/i.test(p.label)&&/mod|car/i.test(p.label)&&Math.max(...v.rows.map(r=>r[p.p-3]))>20)p.k='cps'; /* the modulators of FM go with the key */
  const pit=P.filter(p=>['pch','cps','key'].includes(p.k)),main=pit[0],amp=P.find(p=>p!==main&&(p.k==='db'||AMPL.test(p.label)&&!(/^level$/i.test(p.label)&&Math.max(...v.rows.map(r=>Math.abs(r[p.p-3])))>4)));return{kind:main?'pitch':'notes',g,v,P,pit,main,amp}}
 function build(j,title,trim=1,km=0){const pl=plan(j);if(!pl)return null;const ctl=[],groups=[[],[],[]],short={},presets={},used=new Set(RACK.flatMap(r=>r[1].map(c=>c[3])));let fi=0;
  const cc=()=>{while(used.has(FREE[fi]))fi++;const c=FREE[fi]??-1;used.add(c);return c};
@@ -96,7 +96,7 @@ function build(j,title,trim=1,km=0){const pl=plan(j);if(!pl)return null;const ct
  const real={},round=new Set(),K=pl.g.K||[],inst=[];let v=pl.v,F={},env=0;
  if(pl.kind!=='kb'){const rows=v.rows,r0=rows[0],play=[];const hiD=Math.max(8,2*Math.max(...rows.map(r=>r[0]))),loD=Math.min(.05,...rows.map(r=>Math.max(r[0],.01)));
   for(const p of pl.P){if(!p.show&&!p.vary)continue;const xs=rows.map(r=>r[p.p-3]);let lo=Math.min(p.lo,...xs),hi=Math.max(p.hi,...xs);if(!(hi>lo))hi=lo+1;const all=p.int&&xs.every(Number.isInteger);if(all&&!/rate|fre?q|speed|depth|time|level|hz|dur|amp|pan|cutoff|index|cf\b|bw/i.test(p.label))round.add('p'+p.p);const int=p.int&&xs.every(Number.isInteger)&&Number.isInteger(lo)&&Number.isInteger(hi)&&/\bfn\b|fn$|table|type|wave|\bnum|\bop\b|algo|ftable|mode|switch/i.test(p.label);F[p.p]=p===pl.main&&p.k==='pch'?['lin',lo,hi,'']:fmt(lo,hi,int,p.k==='cps'?'Hz':p.k==='db'?'dB':'')}
-  const names=pl.P.map(p=>p.label.toLowerCase()),odd=p=>/^level$/i.test(p.label)&&Math.max(...rows.map(r=>Math.abs(r[p.p-3])))>4,lb=l=>/^i[a-z]{2,8}\d*$/i.test(l)&&!/^(in|iter|imp|int|ind)/i.test(l)?l.slice(1):l,nm=p=>/^p\d+$|=/i.test(p.label.replace(/^p\d+ = /i,''))||odd(p)?'p'+p.p:(l=>q(l[0].toUpperCase()+l.slice(1)))(lb(p.label.replace(/^p\d+ = /i,''))).slice(0,34)+(names.filter(n=>n===p.label.toLowerCase()).length>1&&!odd(p)?' p'+p.p:'');
+  const names=pl.P.map(p=>p.label.toLowerCase()),odd=p=>/^level$/i.test(p.label)&&Math.max(...rows.map(r=>Math.abs(r[p.p-3])))>4,lb=l=>/^i[a-z]{2,8}\d*$/i.test(l)&&!/^(in|iter|imp|int|ind)/i.test(l)?l.slice(1):l,nm=p=>/^p\d+$|=/i.test(p.label.replace(/^p\d+ = /i,''))?'p'+p.p:(l=>q(l[0].toUpperCase()+l.slice(1)))(lb(p.label.replace(/^p\d+ = /i,''))).slice(0,34)+(names.filter(n=>n===p.label.toLowerCase()).length>1?' p'+p.p:'');
   if(rows.length>1)add(play,'s_km','What the keys play','Keys',null,pl.main&&!km||rows.length<3?0:1,['opt',[pl.main?'the pitch of the key':'the faders','the notes of the score']]);
   add(play,'s_ln','Length of a note','Length',null,0,['opt',['while you hold the key','the Duration fader']]);
   const Fd=['exp',+loD.toPrecision(3),+hiD.toPrecision(4),'s'];F[3]=Fd;add(play,'p3','Duration','Duration',null,un(Fd,Math.max(r0[0],loD)),Fd);
@@ -120,7 +120,7 @@ function build(j,title,trim=1,km=0){const pl=plan(j);if(!pl)return null;const ct
    if(rows.length>1)p9.push(`giStRows  ftgen     0, 0, -${rows.length*np}, -2, ${rows.flat().map(N).join(', ')}`.replace(/((?:[^,]+,){24})/g,'$1 \\\n          '));
    line('          instr     9980',pl.main?'STUDIO: ONE KEY PLAYS ONE NOTE':'STUDIO: ONE KEY STARTS ONE NOTE');line('inum      notnum');line('ivel      veloc');
    for(const c of CH)if(/^(p\d+|s_)/.test(c.ch))get(c.ch);
-   const has=c=>CH.some(x=>x.ch===c),val={};val[3]='i_p3';for(const p of pl.P)val[p.p]=has('p'+p.p)?'i_p'+p.p:N(rows[0][p.p-3]);
+   const has=c=>CH.some(x=>x.ch===c),val={};val[3]='i_p3';for(const p of v.p)val[p.p]=N(rows[0][p.p-3]??0);for(const p of pl.P)val[p.p]=has('p'+p.p)?'i_p'+p.p:N(rows[0][p.p-3]);
    const set=(p,x)=>line(`ip${String(p).padEnd(8)}=         ${x}`);
    for(let p=3;p<np+3;p++)set(p,val[p]);
    if(pl.main){const m=pl.main,note=m.k==='pch'?'pchmidinn(inum)':m.k==='cps'?'cpsmidinn(inum)':'inum';if(pl.pit.length>1){line('iroot     =         '+(m.k==='pch'?`cpspch(ip${m.p})`:m.k==='cps'?`ip${m.p}`:`cpsmidinn(ip${m.p})`),'THE OTHER PITCHES MOVE WITH THE KEY');line('imove     =         cpsmidinn(inum)/max(iroot, .01)');for(const p of pl.pit.slice(1))set(p.p,p.k==='pch'?`pchoct(octcps(cpspch(ip${p.p})*imove))`:p.k==='cps'?`ip${p.p}*imove`:`ip${p.p}+12*log(imove)/log(2)`)}set(m.p,note)}
