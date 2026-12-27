@@ -1,0 +1,32 @@
+# Opens Compare on the live site in three browsers and listens to both sides.
+name: Compare test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/tests/compare.mjs', '.github/workflows/compare-test.yml']
+permissions:
+  contents: write
+concurrency: {group: compare-test, cancel-in-progress: true}
+jobs:
+  listen:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, e: webkit}
+          - {os: ubuntu-latest, e: webkit}
+          - {os: ubuntu-latest, e: chrome}
+          - {os: ubuntu-latest, e: firefox}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: .github}
+      - run: |
+          set +e; mkdir -p out; cp .github/tests/compare.mjs . ; npm init -y >/dev/null; npm i playwright >/dev/null 2>&1
+          [ ${{ matrix.e }} = chrome ] || npx playwright install --with-deps ${{ matrix.e }} >/dev/null 2>&1
+          sleep ${WAIT:-0}; [ ${{ runner.os }} = Linux ] && X="xvfb-run -a"; $X node compare.mjs ${{ matrix.e }}
+      - if: always()
+        run: |
+          B=compare-${{ matrix.os }}-${{ matrix.e }}; cd out && git init -q -b $B && git config user.name "compare-test" && git config user.email "actions@github.com" && date > when.txt && git add . && git commit -qm "Compare test" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" $B
