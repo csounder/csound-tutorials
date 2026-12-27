@@ -33,9 +33,9 @@ main(){
     P=$(find "$W/shell" -maxdepth 1 -name "*.$k" | head -1); [ -n "$P" ] || { echo "The shell has no $k."; ok=0; continue; }
     t="$W/$name.$k"; mv "$P" "$t"; [ -d "$t/Contents/_CodeSignature" ] && mv "$t/Contents/_CodeSignature" "$W/old/sign-$k"
     mkdir -p "$t/Contents/Resources/Instrument"; cp "$S/Instrument/"* "$t/Contents/Resources/Instrument/"
-    put(){ /usr/libexec/PlistBuddy -c "Set :$1 \"$(printf %s "$2" | sed 's/["\\]/\\&/g')\"" "$t/Contents/Info.plist" || ok=0; }
+    put(){ plutil -replace "$1" -string "$2" "$t/Contents/Info.plist" || ok=0; }
     put CFBundleIdentifier "$id.$k"; put CFBundleName "$name"
-    if [ "$k" = component ]; then put AudioComponents:0:name "DrB Csound: $name"; put AudioComponents:0:description "$about"; put AudioComponents:0:subtype "$sub"; fi
+    if [ "$k" = component ]; then put AudioComponents.0.name "DrB Csound: $name"; put AudioComponents.0.description "$about"; put AudioComponents.0.subtype "$sub"; fi
     xattr -cr "$t"
     if codesign --force --deep --sign - "$t" 2>"$W/sign.txt"; then
       mkdir -p "$d"; [ -e "$d/$name.$k" ] && mv "$d/$name.$k" "$W/old/$k"

@@ -1,4 +1,4 @@
-# Exports three instruments from the live Studio on a Mac, installs them with the line for Terminal, and tests them.
+# Exports instruments from the live Studio on a Mac, installs them and the Library plugin with the line for Terminal, and tests them.
 name: Plugin export test
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ jobs:
       - name: Test
         run: |
           set +e; mkdir -p out dl
-          for i in $(seq 40); do curl -sfI https://csound-tutorials.netlify.app/catalog/plugin/install.sh > /dev/null && break; sleep 15; done; sleep 20
+          for i in $(seq 40); do curl -sf https://csound-tutorials.netlify.app/catalog/plugin/install.sh | grep -q 'plutil -replace' && break; sleep 15; done; sleep 20
           cp .github/tests/export.mjs . && npm init -y > /dev/null && npm i playwright > /dev/null 2>&1 && npx playwright install webkit > /dev/null 2>&1
           export DRB_NO_OPEN=1; mkdir -p ~/Downloads
           for i in 0 1 2 3; do node export.mjs $i >> out/export.txt 2>&1; cat line.txt >> out/install.txt; echo >> out/install.txt; bash -c "$(cat line.txt)" >> out/install.txt 2>&1; echo "exit $?" >> out/install.txt; sleep 2; done
