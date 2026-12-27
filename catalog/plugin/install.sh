@@ -29,23 +29,25 @@ main(){
   mkdir "$W/old" "$W/shell"; ditto -xk "$W/shell.zip" "$W/shell" || return 1
   local ok=1 app=""
   while read -r k; do
-    case "$k" in component) d="$HOME/Library/Audio/Plug-Ins/Components";; vst3) d="$HOME/Library/Audio/Plug-Ins/VST3";; app) d="$HOME/Applications";; *) continue;; esac
+    case "$k" in component) d="$HOME/Library/Audio/Plug-Ins/Components";; vst3) d="$HOME/Library/Audio/Plug-Ins/VST3/Csound";; app) d="/Applications"; [ -w "$d" ] || d="$HOME/Applications";; *) continue;; esac
     P=$(find "$W/shell" -maxdepth 1 -name "*.$k" | head -1); [ -n "$P" ] || { echo "The shell has no $k."; ok=0; continue; }
     t="$W/$name.$k"; mv "$P" "$t"; [ -d "$t/Contents/_CodeSignature" ] && mv "$t/Contents/_CodeSignature" "$W/old/sign-$k"
     mkdir -p "$t/Contents/Resources/Instrument"; cp "$S/Instrument/"* "$t/Contents/Resources/Instrument/"
     put(){ plutil -replace "$1" -string "$2" "$t/Contents/Info.plist" || ok=0; }
     put CFBundleIdentifier "$id.$k"; put CFBundleName "$name"
-    if [ "$k" = component ]; then put AudioComponents.0.name "DrB Csound: $name"; put AudioComponents.0.description "$about"; put AudioComponents.0.subtype "$sub"; fi
+    if [ "$k" = component ]; then put AudioComponents.0.name "Csound: $name"; put AudioComponents.0.description "$about"; put AudioComponents.0.subtype "$sub"; fi
     xattr -cr "$t"
     if codesign --force --deep --sign - "$t" 2>"$W/sign.txt"; then
-      mkdir -p "$d"; [ -e "$d/$name.$k" ] && mv "$d/$name.$k" "$W/old/$k"
+      mkdir -p "$d"; [ "$k" = vst3 ] && [ -d "$HOME/Library/Audio/Plug-Ins/VST3/$name.vst3/Contents/Resources/Instrument" ] && mv "$HOME/Library/Audio/Plug-Ins/VST3/$name.vst3" "$W/old/vst3-2" # an older one outside the folder Csound
+      [ -e "$d/$name.$k" ] && mv "$d/$name.$k" "$W/old/$k"
+      [ "$k" = app ] && [ "$d" = /Applications ] && [ -e "$HOME/Applications/$name.app" ] && mv "$HOME/Applications/$name.app" "$W/old/app2" # an earlier installer put it there
       if mv "$t" "$d/"; then echo "Signed and installed: $d/$name.$k"; [ "$k" = app ] && app="$d/$name.app"; else ok=0; fi
     else cat "$W/sign.txt"; ok=0; fi
   done < <(val make)
   killall -9 AudioComponentRegistrar 2>/dev/null
   echo
   if [ $ok = 1 ]; then
-    if [ -n "$app" ]; then echo "Done. The app is opening."; [ -n "$DRB_NO_OPEN" ] || open "$app"
+    if [ -n "$app" ]; then echo "Done. $name is in your Applications folder. A Finder window shows it, and the app is opening."; [ -n "$DRB_NO_OPEN" ] || { open -R "$app"; sleep 1; open "$app"; }
     else echo "Done. Start your music program again. If it does not show the plugin, let it scan its plugins again."; fi
   else echo "Something went wrong. The lines above say what."; return 1; fi
 }

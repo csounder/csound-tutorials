@@ -21,7 +21,7 @@ async function files(o){const D=JSON.parse(JSON.stringify(o.data)),V=Object.from
  const sec={};for(const col of D.groups)for(const[t,l]of col)for(const c of l)sec[c]=flat(t);
  /* the text of a value, from the panel itself */
  const T=c=>{if(c.opts)return c.opts.map(x=>flat(x).replace(/\|/g,'/'));const r=[];for(let i=0;i<=128;i++)r.push(flat(midiLab.text(c,i/128)).replace(/\|/g,'/'));return r};
- out['instrument.txt']=[`id\tcom.richardboulanger.library.${o.id}`,`name\t${flat(o.title)}`,`vendor\t${flat("Dr.B's Csound Instrument Library")}`,'version\t1.0.0',`about\t${flat(`${o.title}, by ${o.by||'an unknown author'}. ${o.note||''}`)}`,'url\thttps://csound-tutorials.netlify.app/library/',...has.map(c=>['p',c.ch,sec[c.ch]||'',flat(c.name),+c.v.toFixed(6),c.opts?.length||0,T(c).join('|'),c.cc].join('\t'))].join('\n')+'\n';
+ out['instrument.txt']=[`id\tcom.richardboulanger.library.${o.id}`,`name\t${flat(o.title)}`,'vendor\tCsound','version\t1.0.0',`about\t${flat(`${o.title}, by ${o.by||'an unknown author'}. ${o.note||''}`)}`,'url\thttps://csound-tutorials.netlify.app/library/',...has.map(c=>['p',c.ch,sec[c.ch]||'',flat(c.name),+c.v.toFixed(6),c.opts?.length||0,T(c).join('|'),c.cc].join('\t'))].join('\n')+'\n';
  D.csd={[D.list[0].file]:{classic:raw,modern:raw}};D.urls={};D.mem='-plug-'+o.id;delete D.score;
  let m=await get('midi.js');const css=await get('../app.css'),SJ=await get('synth.js'),SC=await get('synth.css'),st=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
  const a=m.indexOf('async function power('),b=m.indexOf('async function end(');if(a<0||b<a)throw Error('The panel has changed: power() was not found.');
@@ -55,7 +55,7 @@ ${line()}
 
 If your Mac asks whether Terminal may open your Downloads folder, choose Allow.
 
-${app?'The app goes to the folder Applications in your home folder and opens at once. It has its audio and MIDI settings in the first menu.':'The Audio Unit goes to your Library folder, Audio/Plug-Ins/Components (Logic, GarageBand, MainStage, Live, Reaper).\nThe VST3 goes to your Library folder, Audio/Plug-Ins/VST3 (Live, Reaper, Cubase, Bitwig, Studio One).\nThen start your music program again. In Live, turn on Audio Units and VST3 in Settings, Plug-Ins, and press Rescan.'}
+${app?'The app goes to your Applications folder and opens at once. It has its audio and MIDI settings in the first menu.':'The Audio Unit goes to your Library folder, Audio/Plug-Ins/Components (Logic, GarageBand, MainStage, Live, Reaper).\nThe VST3 goes to your Library folder, Audio/Plug-Ins/VST3 (Live, Reaper, Cubase, Bitwig, Studio One).\nThen start your music program again. In Live, turn on Audio Units and VST3 in Settings, Plug-Ins, and press Rescan.'}
 
 WHAT THE LINE DOES
 
@@ -65,8 +65,8 @@ THE SIGNATURE BY HAND
 
 If your Mac ever refuses the ${app?'app':'plugin'}, type these two lines, with the path of the file:
 
-xattr -cr ${app?`~/Applications/"${t}.app"`:`~/Library/Audio/Plug-Ins/Components/"${t}.component"`}
-codesign --force --deep --sign - ${app?`~/Applications/"${t}.app"`:`~/Library/Audio/Plug-Ins/Components/"${t}.component"`}
+xattr -cr ${app?`/Applications/"${t}.app"`:`~/Library/Audio/Plug-Ins/Components/"${t}.component"`}
+codesign --force --deep --sign - ${app?`/Applications/"${t}.app"`:`~/Library/Audio/Plug-Ins/Components/"${t}.component"`}
 
 GIVE IT TO A FRIEND
 

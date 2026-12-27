@@ -179,3 +179,13 @@ KEYS=1 python3 studio/nat.py plays short and long notes on six keys into every S
 ## Dr.B's Library, the plugin (December 27, 2026)
 
 The same shell with catalog/plugin/library.zip in it (one line in Terminal: curl .../install.sh | bash -s .../plugin library). instrument.txt has the line "library 1": 192 parameters that take the names of the instrument of now. The window shows catalog/plugin/library.js from the site, or the copy in the plugin without the internet. A hidden Studio frame makes the instrument, PLUG.files packs it, the plugin writes it to Library/Application Support/DrB Csound/Instruments and compiles it beside the old one; the audio thread changes over at the end of a block. The state holds all the files, so a project opens on another Mac. Sources: cat/plugin/library; tests: plugin-shell/test/library.cpp.
+
+## Every instrument follows the keyboard (December 27, 2026)
+
+Half of the playable instruments had a fixed pitch. studio/core.js now gives every key its pitch, with middle C as the original: iStKp (StudioKey) multiplies what already listened to the pitch bend; StudioShift (two moving delays) moves the sounds without an oscillator; for the ids under "~~" in trim.json, and for instruments that start others, the whole sound moves in the rack. "~" in trim.json: use the shifter. studio/keys.py plays middle C, an octave higher and an octave lower into every Studio CSD and measures whether the spectrum moves; run it after a change of core.js.
+
+The switch Keys (channel s_km, "A key plays" above the keyboard): one note; one note, fixed pitch; a score note for each key; the whole score (tune() reads it, instr 9983 plays it, moved to the key, until the key goes up). Files with several keyboard instruments have the switch Sound (s_in). The demonstration phrases ("a phrase for the keyboard") of all of them leave the score when somebody plays: phrase() in site/app.js.
+
+studio/play.json lists the patterns: instruments that start a sequence or a rhythm by themselves (four or more attacks while one key is held). The lists show Keyboard or Pattern.
+
+Exported plugins have the maker name Csound, and the VST3 goes into the folder VST3/Csound. Apps go into /Applications.
