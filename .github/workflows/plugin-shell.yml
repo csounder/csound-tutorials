@@ -1,0 +1,56 @@
+# Builds the Mac shell for the AU, VST3 and app export of the Library, tests it, and puts the result into the branch plugin-build.
+name: Plugin shell
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['plugin-shell/**', '.github/workflows/plugin-shell.yml']
+permissions:
+  contents: write
+concurrency: {group: plugin-shell, cancel-in-progress: true}
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: plugin-shell}
+      - name: Sources
+        run: |
+          mkdir -p out ext && cd ext
+          get(){ git init -q $1 && cd $1 && git remote add origin https://github.com/$2 && git fetch -q --depth 1 origin $3 && git checkout -q FETCH_HEAD && cd ..; }
+          get csound csound/csound b1896aea616d9e76a942234794ea05c0415d845d
+          get clap free-audio/clap e0657772aac32bb40ab383d9bc2e342ee77aab6a
+          get clap-wrapper free-audio/clap-wrapper c3a2531a5e66572b4246fc64271e2103d0de37bb
+          get sndfile libsndfile/libsndfile 72f6af15e8f85157bd622ed45b979025828b7001
+          brew install bison flex || true
+      - name: Build
+        run: |
+          export PATH="$(brew --prefix bison)/bin:$(brew --prefix flex)/bin:$PATH"
+          (cmake -S plugin-shell -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DCSOUND_DIR=$PWD/ext/csound -DCLAP_WRAPPER_DIR=$PWD/ext/clap-wrapper -DCLAP_SDK_ROOT=$PWD/ext/clap -DSNDFILE_DIR=$PWD/ext/sndfile && cmake --build build --target drb_all -j4) > out/build.log 2>&1 || { grep -n -i -A6 "error" out/build.log | head -80; exit 1; }
+          find build -maxdepth 4 \( -name "*.component" -o -name "*.vst3" -o -name "*.clap" -o -name "*.app" \) | tee out/found.txt
+      - name: Shell
+        run: |
+          mkdir shell; for x in component vst3 app; do p=$(find build -maxdepth 4 -name "Dr*.$x" -type d | head -1); [ -n "$p" ] && cp -R "$p" shell/; done
+          find shell -type f -perm +111 -exec strip -x {} \; || true
+          (find shell -type f -exec ls -la {} \; ; find shell -type f -perm +111 -exec sh -c 'lipo -info "$1"; otool -L "$1"' _ {} \; ; find shell -name Info.plist -exec cat {} \;) > out/shell.txt 2>&1
+          (cd shell && zip -qry ../out/shell.zip .) ; ls -la out
+      - name: Tests
+        run: |
+          set +e
+          cp -R shell test; for b in test/*; do mkdir -p "$b/Contents/Resources/Instrument"; cp plugin-shell/test/Instrument/* "$b/Contents/Resources/Instrument/"; codesign --force --deep -s - "$b"; done > out/sign.txt 2>&1
+          codesign -dv test/*.component >> out/sign.txt 2>&1
+          mkdir -p ~/Library/Audio/Plug-Ins/Components ~/Library/Audio/Plug-Ins/VST3
+          cp -R test/*.component ~/Library/Audio/Plug-Ins/Components/; cp -R test/*.vst3 ~/Library/Audio/Plug-Ins/VST3/
+          killall -9 AudioComponentRegistrar; sleep 2
+          auval -v aumu drb0 DrBL > out/auval.txt 2>&1; echo "auval $?" >> out/result.txt
+          curl -sL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip && unzip -q pv.zip
+          for p in ~/Library/Audio/Plug-Ins/VST3/Dr*.vst3 ~/Library/Audio/Plug-Ins/Components/Dr*.component; do perl -e 'alarm 400; exec @ARGV' pluginval.app/Contents/MacOS/pluginval --strictness-level 8 --timeout-ms 120000 --validate "$p" > "out/pluginval-${p##*.}.txt" 2>&1; echo "pluginval ${p##*.} $?" >> out/result.txt; done
+          c++ -O2 -std=c++17 -Iext/clap/include plugin-shell/test/host.cpp -o host; C=$(find build -maxdepth 4 -name "*.clap" | head -1); B=$(find "$C" -type f -path "*MacOS*" | head -1); DRB_LOG=1 DRB_INSTRUMENT=$PWD/plugin-shell/test/Instrument ./host "${B:-$C}" 48000 256 > out/host.txt 2>&1; echo "host $?" >> out/result.txt
+          A=$(ls -d test/*.app); X=$(ls "$A"/Contents/MacOS/* | head -1)
+          DRB_SHOT=$PWD/out/panel.png DRB_JS="document.querySelector('.kb i').dispatchEvent(new Event('x'));midiLab.set({c_kn1:.9});HOST.midi(144,60,110);JSON.stringify([document.title,!!document.querySelector('.syn'),innerWidth,innerHeight,midiLab.C.length])" "$X" > out/app.txt 2>&1 & sleep 14; screencapture -x out/screen.png; kill %1; sleep 1; echo "app ran" >> out/result.txt
+          cat out/result.txt; tail -5 out/auval.txt; ls ~/Library/Logs/DiagnosticReports > out/crashes.txt 2>&1; for f in $(ls ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -3); do head -c 9000 "$f" >> out/crashes.txt; done; true
+      - name: Result
+        if: always()
+        run: |
+          cd out && git init -q -b plugin-build && git config user.name "plugin-shell" && git config user.email "actions@github.com" && date > when.txt && git add . && git commit -qm "Shell and test results of ${GITHUB_SHA}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" plugin-build
