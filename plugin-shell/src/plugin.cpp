@@ -17,6 +17,7 @@
 #include <algorithm>
 #ifndef _WIN32
 #include <dlfcn.h>
+#include <pthread.h>
 #endif
 #include <filesystem>
 namespace fs=std::filesystem;
@@ -132,7 +133,7 @@ struct Engine{
 };
 
 // ---------------------------------------------------------------- the plugin
-struct P{clap_plugin pl;const clap_host*h;Shared S;Engine*E=nullptr;std::atomic<Engine*> next{nullptr},old{nullptr};std::atomic<bool> hold{false};double sr=44100;bool act=false;std::vector<double> sent;std::vector<int> moved;float vu[2]={0,0};
+struct P{clap_plugin pl;const clap_host*h;Shared S;Engine*E=nullptr;std::atomic<Engine*> next{nullptr},old{nullptr};std::atomic<bool> hold{false};std::atomic<uint32_t> later{0};double sr=44100;bool act=false;std::vector<double> sent;std::vector<int> moved;float vu[2]={0,0};
 #ifdef __APPLE__
   void*gui=nullptr;uint32_t gw=1180,gh=820;
 #endif
@@ -150,10 +151,17 @@ static bool init(const clap_plugin*){return true;}
 static void destroy(const clap_plugin*p){delete self(p);}
 static Engine*engine(P*s,std::shared_ptr<Instrument> i,const double*v,const int*cc){auto e=new Engine(i);if(i->lib)return e;bool ok=e->start(s->sr,v);if(ok)for(size_t k=0;k<i->p.size();k++)e->setcc(k,cc[k]);s->S.setLog(e->log,ok);if(getenv("DRB_LOG"))fprintf(stderr,"%s\n",e->log.c_str());return e;}
 static bool activate(const clap_plugin*p,double sr,uint32_t,uint32_t){auto s=self(p);s->sr=sr;std::vector<double> v;std::vector<int> c;for(auto&a:s->S.v)v.push_back(a.load());for(auto&a:s->S.ccof)c.push_back(a.load());delete s->next.exchange(nullptr);delete s->old.exchange(nullptr);auto e=engine(s,s->S.I,v.data(),c.data());delete s->E;s->E=e;s->sent=v;s->act=true;return true;}
+// the host reads the names and values again. A host that loads the state on another thread hears it later, on the main one: in an Audio Unit the two threads could wait for each other
+static void rescan(P*s,uint32_t f){if(f)if(auto x=(const clap_host_params*)s->h->get_extension(s->h,CLAP_EXT_PARAMS))if(x->rescan)x->rescan(s->h,f);}
+static void tell(P*s,uint32_t f){
+#ifdef __APPLE__
+  if(!pthread_main_np()){s->later|=f;s->h->request_callback(s->h);return;}
+#endif
+  rescan(s,f);}
 // main thread: another instrument takes the place of this one. Csound compiles here; the sound changes over at the end of a block
 static void change(P*s,std::shared_ptr<Instrument> i){Engine*e=nullptr;if(s->act){std::vector<double> v;std::vector<int> c;for(auto&p:i->p){v.push_back(p.def);c.push_back(p.cc);}e=engine(s,i,v.data(),c.data());}
   delete s->old.exchange(nullptr);s->hold=true;s->S.take(i);if(e){delete s->next.exchange(e);delete s->old.exchange(nullptr);}s->hold=false;s->S.gen++;
-  if(auto x=(const clap_host_params*)s->h->get_extension(s->h,CLAP_EXT_PARAMS))if(x->rescan)x->rescan(s->h,CLAP_PARAM_RESCAN_INFO|CLAP_PARAM_RESCAN_TEXT|CLAP_PARAM_RESCAN_VALUES);
+  tell(s,CLAP_PARAM_RESCAN_INFO|CLAP_PARAM_RESCAN_TEXT|CLAP_PARAM_RESCAN_VALUES);
   if(auto x=(const clap_host_state*)s->h->get_extension(s->h,CLAP_EXT_STATE))if(x->mark_dirty)x->mark_dirty(s->h);}
 static void deactivate(const clap_plugin*p){auto s=self(p);s->act=false;delete s->next.exchange(nullptr);delete s->old.exchange(nullptr);delete s->E;s->E=nullptr;}
 static bool startp(const clap_plugin*){return true;}
@@ -201,7 +209,7 @@ static bool ld(const clap_plugin*p,const clap_istream*in){std::string t;char b[4
     for(int i=0;i<m;i++){if(z[i]>t.size()-k)return false;F[i].second=t.substr(k,z[i]);k+=z[i];}t=t.substr(k);if(F!=self(p)->S.I->files){std::shared_ptr<Instrument> i;if(!make(F,i).empty())return false;change(self(p),i);}}
   if(t.compare(0,5,"drb1\n"))return false;const Instrument&I=*self(p)->S.I;
   for(auto&l:split(t,'\n')){auto q=split(l,'\t');if(q.size()<2)continue;for(size_t i=0;i<I.p.size();i++)if(I.p[i].ch==q[0]){double v=atof(q[1].c_str());self(p)->S.v[i]=std::isfinite(v)?snap(I.p[i],v):I.p[i].def;if(q.size()>2){int c=atoi(q[2].c_str());self(p)->S.ccof[i]=c<0||c>127?-1:c;Edit x;x.i=(int)i;x.kind=3;x.a=self(p)->S.ccof[i];self(p)->S.edits.push(x);}}}
-  auto h=self(p)->h;if(auto e=(const clap_host_params*)h->get_extension(h,CLAP_EXT_PARAMS))if(e->rescan)e->rescan(h,CLAP_PARAM_RESCAN_VALUES);return true;}
+  tell(self(p),CLAP_PARAM_RESCAN_VALUES);return true;}
 static const clap_plugin_state ST={sv,ld};
 
 #ifdef __APPLE__
@@ -227,7 +235,7 @@ static const void*ext(const clap_plugin*,const char*i){if(!strcmp(i,CLAP_EXT_AUD
   if(!strcmp(i,CLAP_EXT_GUI))return&GU;
 #endif
   return nullptr;}
-static void omt(const clap_plugin*){}
+static void omt(const clap_plugin*p){rescan(self(p),self(p)->later.exchange(0));}
 
 static uint32_t fc(const clap_plugin_factory*){load();return 1;}
 static const clap_plugin_descriptor*fd(const clap_plugin_factory*,uint32_t i){load();return i?nullptr:&D;}

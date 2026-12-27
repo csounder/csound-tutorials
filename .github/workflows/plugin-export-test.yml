@@ -22,6 +22,7 @@ jobs:
           cp .github/tests/export.mjs . && npm init -y > /dev/null && npm i playwright > /dev/null 2>&1 && npx playwright install webkit > /dev/null 2>&1
           export DRB_NO_OPEN=1; mkdir -p ~/Downloads
           for i in 0 1 2 3; do node export.mjs $i >> out/export.txt 2>&1; cat line.txt >> out/install.txt; echo >> out/install.txt; bash -c "$(cat line.txt)" >> out/install.txt 2>&1; echo "exit $?" >> out/install.txt; sleep 2; done
+          bash -c "$(cat line.txt) library" >> out/install.txt 2>&1; echo "library exit $?" >> out/install.txt
           cat out/export.txt out/install.txt; ls -R ~/Downloads > out/files.txt
           for p in ~/Library/Audio/Plug-Ins/*/*.{component,vst3} ~/Applications/*.app; do codesign --verify --deep --strict "$p" 2>&1 && echo "signature ok $(basename "$p")"; done > out/sign.txt
           sleep 3; auval -a > out/list.txt 2>/dev/null; grep DrBL out/list.txt
@@ -29,7 +30,7 @@ jobs:
           curl -sL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip && unzip -q pv.zip
           for p in ~/Library/Audio/Plug-Ins/VST3/*.vst3; do n=$(basename "$p" .vst3 | tr ' ' '-'); perl -e 'alarm 400; exec @ARGV' pluginval.app/Contents/MacOS/pluginval --strictness-level 6 --timeout-ms 120000 --validate "$p" > "out/pluginval-$n.txt" 2>&1; echo "pluginval $n $?" >> out/result.txt; done
           for a in ~/Applications/*.app; do n=$(basename "$a" .app | tr ' ' '-'); X=$(ls "$a"/Contents/MacOS/* | head -1); DRB_SHOT=$PWD/out/app-$n.png DRB_JS="JSON.stringify([document.title,SYNTH.look,midiLab.C.length])" "$X" > "out/app-$n.txt" 2>&1 & q=$!; sleep 12; kill -9 $q; done
-          cat out/result.txt
+          for f in out/auval-*.txt; do echo "$(basename $f): $(grep 'Global Scope Param' $f)" >> out/result.txt; done; cat out/result.txt
       - name: Result
         if: always()
         run: |
