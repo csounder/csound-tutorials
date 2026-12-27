@@ -1,0 +1,460 @@
+
+    AU Validation Tool
+    Version: 1.10.0 
+    Copyright 2003-2019, Apple Inc. All Rights Reserved.
+    Specify -h (-help) for command options
+
+--------------------------------------------------
+VALIDATING AUDIO UNIT: 'aumu' - 'YCxk' - 'DrBL'
+--------------------------------------------------
+Manufacturer String: Csound
+AudioUnit Name: Endless Glissando ACCCI Version
+Component Version: 1.0.0 (0x10000)
+
+* * PASS
+--------------------------------------------------
+TESTING OPEN TIMES:
+COLD:
+[clap-wrapper] auv2: Initialized 'com.richardboulanger.library.accci-02_44_1' / 'Endless Glissando, ACCCI Version' / '1.0.0'
+Time to open AudioUnit:         4.492 ms
+WARM:
+[clap-wrapper] auv2: Initialized 'com.richardboulanger.library.accci-02_44_1' / 'Endless Glissando, ACCCI Version' / '1.0.0'
+Time to open AudioUnit:         0.124  ms
+This AudioUnit is a version 2 implementation.
+FIRST TIME:
+Time for initialization:        12.887 ms
+
+* * PASS
+--------------------------------------------------
+VERIFYING DEFAULT SCOPE FORMATS:
+Input Scope Bus Configuration:
+ Default Bus Count:0
+
+Output Scope Bus Configuration:
+ Default Bus Count:1
+    Bus Name: Main
+    Default Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+
+* * PASS
+--------------------------------------------------
+VERIFYING REQUIRED PROPERTIES:
+
+* * PASS
+--------------------------------------------------
+VERIFYING RECOMMENDED PROPERTIES:
+  VERIFYING PROPERTY: Latency
+    PASS
+
+* * PASS
+--------------------------------------------------
+VERIFYING OPTIONAL PROPERTIES:
+
+* * PASS
+--------------------------------------------------
+VERIFYING SPECIAL PROPERTIES:
+
+VERIFYING CUSTOM UI
+Cocoa Views Available: 1
+  wrapAsAUV2_inst_cocoaUI__rb_hell_aumu_drb0__r___sound__r__
+    PASS
+
+VERIFYING CLASS INFO
+    PASS
+
+TESTING HOST CALLBACKS
+    PASS
+
+* * PASS
+--------------------------------------------------
+PUBLISHED PARAMETER INFO:
+
+# # # 42 Global Scope Parameters:
+
+# # Parameters for clump: 1
+# Full Clump Name: Keys and notes
+# Short (4 Chars limit) Clump Name: Keys
+Parameter ID:387836971
+Name: What a key plays
+Parameter Type: Generic
+Values: Minimum = one note, Default = one note, Maximum = one note, fixed pitch
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:422525042
+Name: Touch: how much the key velocity does
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 60.2 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:508482388
+Name: Duration
+Parameter Type: Generic
+Values: Minimum = 50 ms, Default = 124 s, Maximum = 240 s
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:974906541
+Name: Length of a note
+Parameter Type: Generic
+Values: Minimum = while you hold the key, Default = while you hold the key, Maximum = the Duration fader
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 2
+# Full Clump Name: The instrument
+# Short (4 Chars limit) Clump Name: The 
+Parameter ID:474927150
+Name: Level
+Parameter Type: Generic
+Values: Minimum = 0.0, Default = 0.24, Maximum = 0.49
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:491704769
+Name: Frequency
+Parameter Type: Generic
+Values: Minimum = 0.0, Default = 3900, Maximum = 7800
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 3
+# Full Clump Name: Output
+# Short (4 Chars limit) Clump Name: Outp
+Parameter ID:290908527
+Name: Output volume
+Parameter Type: Generic
+Values: Minimum = -40.0 dB, Default = -0.16 dB, Maximum = 10.0 dB
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:860336043
+Name: Output pan
+Parameter Type: Generic
+Values: Minimum = -100, Default = 0.0, Maximum = 100
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 4
+# Full Clump Name: Filter and EQ
+# Short (4 Chars limit) Clump Name: Filt
+Parameter ID:120572481
+Name: Filter resonance
+Parameter Type: Generic
+Values: Minimum = 0.5, Default = 0.77, Maximum = 12.0
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:170905338
+Name: Filter type
+Parameter Type: Generic
+Values: Minimum = low-pass, Default = low-pass, Maximum = band-pass
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:304787519
+Name: Velocity to filter
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 29.7 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:387484194
+Name: EQ middle
+Parameter Type: Generic
+Values: Minimum = -15.0 dB, Default = 0.0 dB, Maximum = 15.0 dB
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:505280304
+Name: Key tracking of the filter
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 59.8 %, Maximum = 150 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:722275307
+Name: EQ high
+Parameter Type: Generic
+Values: Minimum = -15.0 dB, Default = -0.7 dB, Maximum = 15.0 dB
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:823529401
+Name: EQ low
+Parameter Type: Generic
+Values: Minimum = -15.0 dB, Default = 1.88 dB, Maximum = 15.0 dB
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:892317163
+Name: Filter cutoff
+Parameter Type: Generic
+Values: Minimum = 40.0 Hz, Default = 15.6 kHz, Maximum = 18.0 kHz
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 5
+# Full Clump Name: Stereo reverb
+# Short (4 Chars limit) Clump Name: Ster
+Parameter ID:223209671
+Name: Reverb size
+Parameter Type: Generic
+Values: Minimum = 0.5, Default = 0.87, Maximum = 0.97
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:860733401
+Name: Reverb send
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 34.4 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1028509591
+Name: Reverb tone
+Parameter Type: Generic
+Values: Minimum = 800 Hz, Default = 5.1 kHz, Maximum = 16.0 kHz
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 6
+# Full Clump Name: Stereo delay
+# Short (4 Chars limit) Clump Name: Ster
+Parameter ID:673913926
+Name: Delay feedback
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 35.9 %, Maximum = 90.0 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:757802021
+Name: Delay tone
+Parameter Type: Generic
+Values: Minimum = 400 Hz, Default = 3.4 kHz, Maximum = 14.0 kHz
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:791357259
+Name: Delay send
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 20.3 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:908800592
+Name: Delay time
+Parameter Type: Generic
+Values: Minimum = 20.0 ms, Default = 398 ms, Maximum = 1200 ms
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 7
+# Full Clump Name: Chorus
+# Short (4 Chars limit) Clump Name: Chor
+Parameter ID:136805647
+Name: Chorus depth
+Parameter Type: Generic
+Values: Minimum = 0.2 ms, Default = 3.29 ms, Maximum = 9.0 ms
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:254248980
+Name: Chorus send
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 35.2 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:908550329
+Name: Chorus rate
+Parameter Type: Generic
+Values: Minimum = 0.05 Hz, Default = 0.34 Hz, Maximum = 6.0 Hz
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 8
+# Full Clump Name: Warmth and limiter
+# Short (4 Chars limit) Clump Name: Warm
+Parameter ID:202783290
+Name: Limiter release
+Parameter Type: Generic
+Values: Minimum = 20 ms, Default = 0.12 s, Maximum = 1.0 s
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:857084639
+Name: Limiter push
+Parameter Type: Generic
+Values: Minimum = 0.0 dB, Default = 3.09 dB, Maximum = 18.0 dB
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1009466306
+Name: Warmth (tanh distortion)
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 10.2 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 9
+# Full Clump Name: Envelope, for the whole note
+# Short (4 Chars limit) Clump Name: Enve
+Parameter ID:254454662
+Name: Velocity to attack: soft notes start slowly
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 11.7 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:571405042
+Name: Envelope attack
+Parameter Type: Generic
+Values: Minimum = 1.0 ms, Default = 1.0 ms, Maximum = 3.0 s
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:590698590
+Name: Envelope release
+Parameter Type: Generic
+Values: Minimum = 20 ms, Default = 0.2 s, Maximum = 8.0 s
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:791779755
+Name: Envelope sustain
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 100 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1057514708
+Name: Envelope decay
+Parameter Type: Generic
+Values: Minimum = 10 ms, Default = 0.28 s, Maximum = 8.0 s
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 10
+# Full Clump Name: One voice and glide
+# Short (4 Chars limit) Clump Name: One 
+Parameter ID:957981827
+Name: Voices
+Parameter Type: Generic
+Values: Minimum = many, Default = many, Maximum = one
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 11
+# Full Clump Name: Pitch
+# Short (4 Chars limit) Clump Name: Pitc
+Parameter ID:396955525
+Name: Range of the pitch bend
+Parameter Type: Generic
+Values: Minimum = 0.0 st, Default = 1.97 st, Maximum = 12.0 st
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:594741359
+Name: Tuning
+Parameter Type: Generic
+Values: Minimum = -12.0 st, Default = 0.0 st, Maximum = 12.0 st
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:595035549
+Name: Vibrato depth (also aftertouch)
+Parameter Type: Generic
+Values: Minimum = 0.0 st, Default = 0.0 st, Maximum = 1.0 st
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:678923644
+Name: Vibrato rate
+Parameter Type: Generic
+Values: Minimum = 1.0 Hz, Default = 5.08 Hz, Maximum = 10.0 Hz
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+
+# # Parameters for clump: 12
+# Full Clump Name: Space
+# Short (4 Chars limit) Clump Name: Spac
+Parameter ID:877658115
+Name: Space
+Parameter Type: Generic
+Values: Minimum = stereo, Default = wide stereo, Maximum = ambisonic, for headphones
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:928138067
+Name: Turn
+Parameter Type: Generic
+Values: Minimum = 0.0 rpm, Default = 0.0 rpm, Maximum = 30.0 rpm
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:945356971
+Name: Width
+Parameter Type: Generic
+Values: Minimum = 0.0 %, Default = 35.2 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Testing that parameters retain value across reset and initialization
+  PASS
+
+* * PASS
+--------------------------------------------------
+FORMAT TESTS:
+
+Reported Channel Capabilities (explicit):
+      [0, 2]  
+
+No Input, Output Chans:
+0-1   0-2   0-4   0-5   0-6   0-7   0-8
+      X                                   
+
+* * PASS
+--------------------------------------------------
+RENDER TESTS:
+
+Output Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Render Test at 512 frames
+Slicing Render Test at 64 frames
+  PASS
+
+
+Render Test at 64 frames, sample rate: 22050 Hz
+Render Test at 137 frames, sample rate: 96000 Hz
+Render Test at 4096 frames, sample rate: 48000 Hz
+Render Test at 4096 frames, sample rate: 192000 Hz
+Render Test at 4096 frames, sample rate: 11025 Hz
+Render Test at 512 frames, sample rate: 44100 Hz
+  PASS
+
+Bad Max Frames - Render should fail
+  PASS
+
+Checking parameter setting
+Using AudioUnitSetParameter
+Using AudioUnitScheduleParameter
+  PASS
+
+Test MIDI
+  PASS
+
+* * PASS
+--------------------------------------------------
+AU VALIDATION SUCCEEDED.
+--------------------------------------------------

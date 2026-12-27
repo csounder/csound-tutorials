@@ -1,0 +1,10 @@
+signature ok DrB Library.component
+signature ok Endless Glissando ACCCI Version.component
+signature ok Pipe Synth.component
+signature ok TR-808.component
+signature ok DrB Library.vst3
+signature ok Endless Glissando ACCCI Version.vst3
+signature ok Pipe Synth.vst3
+signature ok TR-808.vst3
+signature ok DrB Library.app
+signature ok Pipe Synth.app

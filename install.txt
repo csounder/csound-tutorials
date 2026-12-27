@@ -1,0 +1,44 @@
+curl -fsSL https://csound-tutorials.netlify.app/catalog/plugin/install.sh | bash -s https://csound-tutorials.netlify.app/catalog/plugin
+
+Pipe Synth DrB plugin.zip
+Getting the shell with Csound (13 MB).
+Signed and installed: /Users/runner/Library/Audio/Plug-Ins/Components/Pipe Synth.component
+Signed and installed: /Users/runner/Library/Audio/Plug-Ins/VST3/Csound/Pipe Synth.vst3
+
+Done. Start your music program again. If it does not show the plugin, let it scan its plugins again.
+exit 0
+curl -fsSL https://csound-tutorials.netlify.app/catalog/plugin/install.sh | bash -s https://csound-tutorials.netlify.app/catalog/plugin
+
+Endless Glissando ACCCI Version DrB plugin.zip
+Getting the shell with Csound (13 MB).
+Signed and installed: /Users/runner/Library/Audio/Plug-Ins/Components/Endless Glissando ACCCI Version.component
+Signed and installed: /Users/runner/Library/Audio/Plug-Ins/VST3/Csound/Endless Glissando ACCCI Version.vst3
+
+Done. Start your music program again. If it does not show the plugin, let it scan its plugins again.
+exit 0
+curl -fsSL https://csound-tutorials.netlify.app/catalog/plugin/install.sh | bash -s https://csound-tutorials.netlify.app/catalog/plugin
+
+TR-808 DrB plugin.zip
+Getting the shell with Csound (13 MB).
+Signed and installed: /Users/runner/Library/Audio/Plug-Ins/Components/TR-808.component
+Signed and installed: /Users/runner/Library/Audio/Plug-Ins/VST3/Csound/TR-808.vst3
+
+Done. Start your music program again. If it does not show the plugin, let it scan its plugins again.
+exit 0
+curl -fsSL https://csound-tutorials.netlify.app/catalog/plugin/install.sh | bash -s https://csound-tutorials.netlify.app/catalog/plugin
+
+Pipe Synth DrB app.zip
+Getting the shell with Csound (13 MB).
+Signed and installed: /Applications/Pipe Synth.app
+
+Done. Pipe Synth is in your Applications folder. A Finder window shows it, and the app is opening.
+exit 0
+
+DrB Library.zip
+Getting the shell with Csound (13 MB).
+Signed and installed: /Users/runner/Library/Audio/Plug-Ins/Components/DrB Library.component
+Signed and installed: /Users/runner/Library/Audio/Plug-Ins/VST3/Csound/DrB Library.vst3
+Signed and installed: /Applications/DrB Library.app
+
+Done. DrB Library is in your Applications folder. A Finder window shows it, and the app is opening.
+library exit 0

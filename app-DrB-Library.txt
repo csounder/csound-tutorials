@@ -1,0 +1,2 @@
+2026-12-27 08:24:24.877 DrB Csound[4947:18641] DRB_JS (null) Error Domain=WKErrorDomain Code=4 "A JavaScript exception occurred" UserInfo={WKJavaScriptExceptionLineNumber=1, WKJavaScriptExceptionMessage=ReferenceError: Can't find variable: SYNTH, WKJavaScriptExceptionColumnNumber=37, WKJavaScriptExceptionSourceURL=https://csound-tutorials.netlify.app/catalog/studio/, NSLocalizedDescription=A JavaScript exception occurred}
+2026-12-27 08:24:24.912 DrB Csound[4947:18641] DRB_SHOT

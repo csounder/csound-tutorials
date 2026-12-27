@@ -1,0 +1,12 @@
+auval 9kTB -  Csound: Pipe Synth[clap-wrapper] auv2: Initialized 'com.richardboulanger.library.cqt-pipe-synth' / 'Pipe Synth' / '1.0.0': 0
+auval DrBL -  Csound: DrB Library[clap-wrapper] auv2: Initialized 'com.richardboulanger.library.drb-library' / 'DrB Library' / '1.0.0': 0
+auval XzQN -  Csound: TR-808[clap-wrapper] auv2: Initialized 'com.richardboulanger.library.mcc-tr-808-pattern' / 'TR-808' / '1.0.0': 0
+auval YCxk -  Csound: Endless Glissando ACCCI Version[clap-wrapper] auv2: Initialized 'com.richardboulanger.library.accci-02_44_1' / 'Endless Glissando, ACCCI Version' / '1.0.0': 0
+pluginval DrB-Library 0
+pluginval Endless-Glissando-ACCCI-Version 0
+pluginval Pipe-Synth 0
+pluginval TR-808 0
+auval-9kTB.txt: # # # 64 Global Scope Parameters:
+auval-DrBL.txt: # # # 64 Global Scope Parameters:
+auval-XzQN.txt: # # # 64 Global Scope Parameters:
+auval-YCxk.txt: # # # 42 Global Scope Parameters:

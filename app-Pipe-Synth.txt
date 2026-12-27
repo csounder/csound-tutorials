@@ -1,0 +1,2 @@
+2026-12-27 08:24:36.771 DrB Csound[5132:19300] DRB_JS ["Pipe Synth","walnut",88] (null)
+2026-12-27 08:24:36.865 DrB Csound[5132:19300] DRB_SHOT
