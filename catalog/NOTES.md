@@ -207,3 +207,8 @@ Live and the VST3 (December 27, 2026): Live lists the parameters of a plugin by 
 
 ## Dr.B's Bela Collection (December 27, 2026)
 b3/bela.py makes the 19 instruments bel-... from the folder BELA on 4Txtreme (1,818 CSDs, 989 different, 213 not in the Library; the rest of these are tests of the hardware or variants). expand() writes the macros of an orchestra out. IDs with 0dbfs = 1 in the original belong into b3/unit.json. studio/natb.py is nat.py with its own temporary files, so two tests can run at the same time.
+
+## Single pedals of the multi-effects (December 27, 2026)
+studio/single.py makes every pedal of the big systems an effect of its own: STU.effect with opt.one = number of the instrument, id SYSTEM--NAME, for example fxm-multi-fx--reverse. It tests and levels them and writes studio/single.json; fxok.py puts them into fxok.json with of (the system), one, tt (title) and by. The Studio, the Effects page and the plugin add them to the list of the Library by themselves; the catalog does not count them. From Multi-FX 3000 only the three that the first Mikelson system does not have in the same form.
+The Library plugin starts with the full list: only favorites and the panel design are remembered.
+FIXST and noEnd (core.js), FIXFX (effect.js): repairs for keys and effects that stay on for hours.
