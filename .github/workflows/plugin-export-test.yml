@@ -1,0 +1,34 @@
+# Exports three instruments from the live Studio on a Mac, installs them with their own installer, and tests them.
+name: Plugin export test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/tests/export.mjs', '.github/workflows/plugin-export-test.yml']
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: .github}
+      - name: Test
+        run: |
+          set +e; mkdir -p out dl
+          for i in $(seq 40); do curl -sfI https://csound-tutorials.netlify.app/catalog/plugin/shell.zip > /dev/null && break; sleep 15; done; sleep 20
+          cp .github/tests/export.mjs . && npm init -y > /dev/null && npm i playwright > /dev/null 2>&1 && npx playwright install webkit > /dev/null 2>&1
+          node export.mjs > out/export.txt 2>&1; cat out/export.txt
+          mkdir un; cd un; for z in ../dl/*.zip; do unzip -q "$z"; done; ls -R > ../out/files.txt; cd ..
+          for d in un/*/; do bash "$d/Install.command" >> out/install.txt 2>&1; done
+          sleep 3; auval -a > out/list.txt 2>/dev/null; grep DrBL out/list.txt
+          grep DrBL out/list.txt | while read t s m r; do auval -v $t $s $m > "out/auval-$s.txt" 2>&1; echo "auval $s $r: $?" >> out/result.txt; done
+          curl -sL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip && unzip -q pv.zip
+          for p in ~/Library/Audio/Plug-Ins/VST3/*.vst3; do n=$(basename "$p" .vst3 | tr ' ' '-'); perl -e 'alarm 400; exec @ARGV' pluginval.app/Contents/MacOS/pluginval --strictness-level 6 --timeout-ms 120000 --validate "$p" > "out/pluginval-$n.txt" 2>&1; echo "pluginval $n $?" >> out/result.txt; done
+          for a in ~/Applications/*.app; do n=$(basename "$a" .app | tr ' ' '-'); X=$(ls "$a"/Contents/MacOS/* | head -1); DRB_SHOT=$PWD/out/app-$n.png DRB_JS="JSON.stringify([document.title,SYNTH.look,midiLab.C.length])" "$X" > "out/app-$n.txt" 2>&1 & sleep 12; kill %1; wait; done
+          cat out/result.txt
+      - name: Result
+        if: always()
+        run: |
+          cd out && git init -q -b plugin-test && git config user.name "plugin-test" && git config user.email "actions@github.com" && date > when.txt && git add . && git commit -qm "Export test" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" plugin-test

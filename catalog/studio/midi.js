@@ -296,5 +296,5 @@ document.addEventListener('click',e=>{if(AB0.signal.aborted)return;const p=e.tar
  if(run&&e.target.closest('.run .pl,#hero-play'))stop()});
 const RE=/(;.*|\/\/.*)|("[^"\n]*")|\b(instr|endin|opcode|endop|if|then|else|endif|goto|xin|xout)\b|((?<![\w.])-?(?:\d+\.?\d*|\.\d+))/g,es=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 document.querySelectorAll('pre.mc').forEach(p=>{const s=p.textContent;let o='',i=0;for(const m of s.matchAll(RE)){o+=es(s.slice(i,m.index));i=m.index+m[0].length;o+=`<span class="${m[1]?'c':m[2]?'s':m[3]?'k':'n'}">${es(m[0])}</span>`}p.innerHTML=o+es(s.slice(i))});
-self.midiLab={get run(){return run},S,T,readMid,writeMid,go,halt,scoreCsd,sco,on,off,choose,power,ccIn,C,heard,async kill(){const w=!!run;if(run)await power();AB0.abort();dev.forEach(d=>d.removeEventListener("midimessage",heard));if(acc)acc.onstatechange=null;return w},set(o){for(const c of C)if(o[c.ch]>=0&&o[c.ch]<=1){c.v=o[c.ch];put(c.ch,c.v);draw1(c)}}};
+self.midiLab={get run(){return run},S,T,readMid,writeMid,go,halt,text:(c,v)=>(show[c.ch]||pct)(v),scoreCsd,sco,on,off,choose,power,ccIn,C,heard,async kill(){const w=!!run;if(run)await power();AB0.abort();dev.forEach(d=>d.removeEventListener("midimessage",heard));if(acc)acc.onstatechange=null;return w},set(o){for(const c of C)if(o[c.ch]>=0&&o[c.ch]<=1){c.v=o[c.ch];put(c.ch,c.v);draw1(c)}}};
 })();
