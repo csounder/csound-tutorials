@@ -9,7 +9,7 @@
 #include <vector>
 struct Param{std::string ch,module,name;double def=0;int steps=0,cc=-1;std::vector<std::string> text;uint32_t id=0;};
 typedef std::vector<std::pair<std::string,std::string>> Files; // name, contents
-struct Instrument{std::string dir,id,name,vendor,version,about,url;std::vector<Param> p;bool lib=false;Files files;};
+struct Instrument{std::string dir,id,name,vendor,version,about,url;std::vector<Param> p;bool lib=false,fx=false;Files files;};
 enum{SLOTS=64,MOST=512}; // the Library plugin: parameters that the host sees (Live lists up to 64 by itself), and faders that a panel can have
 // i>=0: a control (kind 0 the hand takes it, 1 a value, 2 the hand lets go, 3 its CC number); i<0: a MIDI message
 struct Edit{int i=0,kind=0;double v=0;int a=0,b=0,c=0;};

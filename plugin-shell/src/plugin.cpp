@@ -23,7 +23,8 @@
 namespace fs=std::filesystem;
 
 static std::shared_ptr<Instrument> BASE; static bool loaded=false;
-static clap_plugin_descriptor D; static const char* FEAT[]={CLAP_PLUGIN_FEATURE_INSTRUMENT,CLAP_PLUGIN_FEATURE_SYNTHESIZER,CLAP_PLUGIN_FEATURE_STEREO,nullptr};
+static clap_plugin_descriptor D; static const char* FEAT[]={CLAP_PLUGIN_FEATURE_INSTRUMENT,CLAP_PLUGIN_FEATURE_SYNTHESIZER,CLAP_PLUGIN_FEATURE_STEREO,nullptr},*FEATFX[]={CLAP_PLUGIN_FEATURE_AUDIO_EFFECT,CLAP_PLUGIN_FEATURE_STEREO,nullptr};
+enum{LAT=32}; // an effect hears its input one block of Csound later; every effect gets the same delay, and the host makes up for it
 
 static std::string slurp(const std::string&p){std::ifstream f(p,std::ios::binary);std::stringstream s;s<<f.rdbuf();return s.str();}
 static std::vector<std::string> split(const std::string&s,char c){std::vector<std::string> r;std::string x;for(char q:s){if(q==c){r.push_back(x);x.clear();}else x+=q;}r.push_back(x);return r;}
@@ -32,7 +33,7 @@ static bool exists(const std::string&p){std::ifstream f(p);return f.good();}
 
 static void parse(Instrument&I,const std::string&t){std::istringstream f(t);std::string l;
   while(std::getline(f,l)){if(!l.empty()&&l.back()=='\r')l.pop_back();auto q=split(l,'\t');if(q.size()<2)continue;
-    if(q[0]=="id")I.id=q[1];else if(q[0]=="name")I.name=q[1];else if(q[0]=="vendor")I.vendor=q[1];else if(q[0]=="version")I.version=q[1];else if(q[0]=="about")I.about=q[1];else if(q[0]=="url")I.url=q[1];else if(q[0]=="library")I.lib=true;
+    if(q[0]=="id")I.id=q[1];else if(q[0]=="name")I.name=q[1];else if(q[0]=="vendor")I.vendor=q[1];else if(q[0]=="version")I.version=q[1];else if(q[0]=="about")I.about=q[1];else if(q[0]=="url")I.url=q[1];else if(q[0]=="library")I.lib=true;else if(q[0]=="kind")I.fx=q[1]=="fx";
     else if(q[0]=="p"&&q.size()>=7&&I.p.size()<MOST){Param p;p.ch=q[1];p.module=q[2];p.name=q[3];p.def=std::min(1.,std::max(0.,atof(q[4].c_str())));p.steps=atoi(q[5].c_str());p.text=split(q[6],'|');if(q.size()>7)p.cc=atoi(q[7].c_str());p.id=idOf(p.ch);I.p.push_back(p);}}}
 static void load(){
   if(loaded)return; loaded=true; BASE=std::make_shared<Instrument>(); auto&I=*BASE;
@@ -49,10 +50,11 @@ static void load(){
   if(I.name.empty()){I.name="Empty shell";I.id="com.richardboulanger.library.empty";}
   if(I.vendor.empty())I.vendor="Dr.B's Csound Instrument Library";
   if(I.version.empty())I.version="1.0.0";
-  D={CLAP_VERSION_INIT,I.id.c_str(),I.name.c_str(),I.vendor.c_str(),I.url.c_str(),I.url.c_str(),"",I.version.c_str(),I.about.c_str(),FEAT};
+  D={CLAP_VERSION_INIT,I.id.c_str(),I.name.c_str(),I.vendor.c_str(),I.url.c_str(),I.url.c_str(),"",I.version.c_str(),I.about.c_str(),I.fx?FEATFX:FEAT};
 }
 
 // ---------------------------------------------------------------- the Library plugin keeps every instrument that it has loaded
+static const char*keepSub(){return BASE&&BASE->fx?"/Effects":"/Instruments";}
 static std::string keepDir(){static std::string d;if(!d.empty())return d;std::vector<std::string> t;if(const char*e=getenv("DRB_KEEP"))t.push_back(e);
 #ifdef __APPLE__
   if(const char*h=getenv("HOME"))t.push_back(std::string(h)+"/Library/Application Support/DrB Csound");
@@ -60,24 +62,24 @@ static std::string keepDir(){static std::string d;if(!d.empty())return d;std::ve
   if(const char*h=getenv("HOME"))t.push_back(std::string(h)+"/.drb-csound");
 #endif
   std::error_code e;t.push_back((fs::temp_directory_path(e)/"DrB Csound").string());
-  for(auto&x:t){fs::create_directories(x+"/Instruments",e);std::string p=x+"/Instruments/.try";{std::ofstream f(p);f<<"1";if(!f.flush())continue;}fs::remove(p,e);return d=x;}return d=t.back();}
+  for(auto&x:t){fs::create_directories(x+keepSub(),e);std::string p=x+keepSub()+"/.try";{std::ofstream f(p);f<<"1";if(!f.flush())continue;}fs::remove(p,e);return d=x;}return d=t.back();}
 static bool goodName(const std::string&n){if(n.empty()||n.size()>200||n[0]=='.')return false;for(unsigned char c:n)if(c<32||strchr("/\\:\"<>|*?",c))return false;auto i=n.find_last_of('.');if(i==std::string::npos)return false;std::string x=n.substr(i+1);for(auto&c:x)c=(char)tolower(c);for(auto g:{"csd","txt","html","wav","aif","aiff"})if(x==g)return true;return false;}
 // writes the files into their own folder, named after the instrument and its contents, and reads the instrument
 static std::string make(Files&F,std::shared_ptr<Instrument>&out){auto I=std::make_shared<Instrument>();uint64_t h=1469598103934665603ull,all=0;int have=0;
   for(auto&f:F){if(!goodName(f.first))return "A file of this instrument has a name that is not allowed: "+f.first;all+=f.second.size();if(f.first=="instrument.txt"){parse(*I,f.second);have|=1;}if(f.first=="instrument.csd")have|=2;if(f.first=="panel.html")have|=4;for(auto*s:{&f.first,&f.second})for(unsigned char c:*s)h=(h^c)*1099511628211ull;}
-  if(have!=7||I->lib||I->name.empty())return "This is not a complete instrument.";if(all>300u<<20)return "This instrument is too big.";
+  if(have!=7||I->lib||I->name.empty())return "This is not a complete instrument.";if(I->fx!=BASE->fx)return I->fx?"This is an effect. It goes into the plugin for effects.":"This is an instrument. It goes into the plugin for instruments.";if(all>300u<<20)return "This instrument is too big.";
   std::string n;for(char c:I->id.substr(I->id.find_last_of('.')+1))n+=isalnum((unsigned char)c)||c=='-'||c=='_'?c:'-';char x[24];snprintf(x,sizeof x,"~%08x",(unsigned)(h^(h>>32)));
-  I->dir=keepDir()+"/Instruments/"+n+x;std::error_code e;fs::create_directories(I->dir,e);
+  I->dir=keepDir()+keepSub()+"/"+n+x;std::error_code e;fs::create_directories(I->dir,e);
   for(auto&f:F){std::string p=I->dir+"/"+f.first;if(fs::file_size(p,e)==f.second.size()&&!e)continue;std::ofstream o(p,std::ios::binary);o.write(f.second.data(),(std::streamsize)f.second.size());if(!o.flush())return "The instrument could not be written to the disk.";}
   fs::last_write_time(I->dir,fs::file_time_type::clock::now(),e);I->files=std::move(F);out=I;return "";}
 static Files readDir(const std::string&d){Files F;std::error_code e;for(auto&x:fs::directory_iterator(d,e)){std::string n=x.path().filename().string();if(x.is_regular_file(e)&&goodName(n))F.push_back({n,slurp(x.path().string())});}std::sort(F.begin(),F.end());return F;}
-static std::vector<std::array<std::string,3>> keptList(){std::vector<std::pair<fs::file_time_type,std::string>> L;std::error_code e;for(auto&x:fs::directory_iterator(keepDir()+"/Instruments",e))if(x.is_directory(e)&&exists(x.path().string()+"/panel.html"))L.push_back({fs::last_write_time(x.path(),e),x.path().filename().string()});
-  std::sort(L.rbegin(),L.rend());std::vector<std::array<std::string,3>> r;std::vector<std::string> seen;for(auto&l:L){auto id=l.second.substr(0,l.second.find('~'));if(std::find(seen.begin(),seen.end(),id)!=seen.end())continue;seen.push_back(id);std::ifstream f(keepDir()+"/Instruments/"+l.second+"/instrument.txt");std::string s,n,a;for(int i=0;i<8&&std::getline(f,s);i++){if(!s.compare(0,5,"name\t"))n=s.substr(5);if(!s.compare(0,6,"about\t"))a=s.substr(6);}r.push_back({l.second,n,a});}return r;}
+static std::vector<std::array<std::string,3>> keptList(){std::vector<std::pair<fs::file_time_type,std::string>> L;std::error_code e;for(auto&x:fs::directory_iterator(keepDir()+keepSub(),e))if(x.is_directory(e)&&exists(x.path().string()+"/panel.html"))L.push_back({fs::last_write_time(x.path(),e),x.path().filename().string()});
+  std::sort(L.rbegin(),L.rend());std::vector<std::array<std::string,3>> r;std::vector<std::string> seen;for(auto&l:L){auto id=l.second.substr(0,l.second.find('~'));if(std::find(seen.begin(),seen.end(),id)!=seen.end())continue;seen.push_back(id);std::ifstream f(keepDir()+keepSub()+"/"+l.second+"/instrument.txt");std::string s,n,a;for(int i=0;i<8&&std::getline(f,s);i++){if(!s.compare(0,5,"name\t"))n=s.substr(5);if(!s.compare(0,6,"about\t"))a=s.substr(6);}r.push_back({l.second,n,a});}return r;}
 
 // ---------------------------------------------------------------- Csound
 struct Engine{
   std::shared_ptr<Instrument> I;explicit Engine(std::shared_ptr<Instrument> i):I(std::move(i)){}
-  CSOUND*cs=nullptr;int ks=32,pos=0,nout=2;double sr=44100;bool dead=false;std::vector<unsigned char> midi;size_t mp=0;std::string log;
+  CSOUND*cs=nullptr;int ks=32,pos=0,nout=2,nin=2,wr=0,pad=0;float dl[LAT][2]={};double sr=44100;bool dead=false;std::vector<unsigned char> midi;size_t mp=0;std::string log;
   static int mopen(CSOUND*c,void**u,const char*){*u=csoundGetHostData(c);return 0;}
   static int mclose(CSOUND*,void*){return 0;}
   static int mread(CSOUND*c,void*,unsigned char*b,int n){auto e=(Engine*)csoundGetHostData(c);int i=0;while(i<n&&e->mp<e->midi.size())b[i++]=e->midi[e->mp++];if(e->mp>=e->midi.size()){e->midi.clear();e->mp=0;}return i;}
@@ -117,7 +119,18 @@ struct Engine{
 #else
     nout=csoundGetNchnls(cs);
 #endif
-    pos=ks;dead=false;return true;}
+#ifdef CS7
+    nin=csoundGetChannels(cs,1);
+#else
+    nin=csoundGetNchnlsInput(cs);
+#endif
+    if(I->fx){auto in=(double*)csoundGetSpin(cs);if(in)std::fill(in,in+(size_t)ks*nin,0.);if(csoundPerformKsmps(cs))return false;pos=0;pad=std::max(0,(int)LAT-ks);wr=0;memset(dl,0,sizeof dl);}else pos=ks;
+    dead=false;return true;}
+  // an effect: one sample in, one sample out
+  void through(float a,float b,float&l,float&r){if(dead||!cs){l=a;r=b;return;} // no effect: the sound goes on as it is
+    if(pos>=ks){if(csoundPerformKsmps(cs)){dead=true;l=r=0;return;}pos=0;}
+    int p=pos;next(l,r);if(auto in=(double*)csoundGetSpin(cs)){in[p*nin]=std::isfinite(a)?a:0;if(nin>1)in[p*nin+1]=std::isfinite(b)?b:0;}
+    if(pad){std::swap(l,dl[wr][0]);std::swap(r,dl[wr][1]);if(++wr>=pad)wr=0;}}
   void setcc(size_t i,int c){if(cs&&i<I->p.size())csoundSetControlChannel(cs,("cc_"+I->p[i].ch).c_str(),c);}
   void set(size_t i,double v){if(cs&&i<I->p.size())csoundSetControlChannel(cs,I->p[i].ch.c_str(),v);}
   void send(int a,int b,int c){if(midi.size()>4096)return;midi.push_back(a);midi.push_back(b);if((a&0xf0)!=0xd0&&(a&0xf0)!=0xc0)midi.push_back(c);}
@@ -127,7 +140,7 @@ struct Engine{
 #else
     const double*o=(const double*)csoundGetSpout(cs)+pos*nout;
 #endif
-    double x=o[0],y=o[nout>1?1:0];l=std::isfinite(x)?(float)std::min(1.,std::max(-1.,x)):0;r=std::isfinite(y)?(float)std::min(1.,std::max(-1.,y)):0;pos++;}
+    double x=o[0],y=o[nout>1?1:0],m=I->fx?8:1;l=std::isfinite(x)?(float)std::min(m,std::max(-m,x)):0;r=std::isfinite(y)?(float)std::min(m,std::max(-m,y)):0;pos++;}
   void stop(){if(cs){csoundDestroy(cs);cs=nullptr;}midi.clear();mp=0;dead=true;}
   ~Engine(){stop();}
 };
@@ -179,19 +192,23 @@ static void outgoing(P*s,const clap_output_events*o){const Instrument&I=now(s);E
    if(x.kind!=1){clap_event_param_gesture g{};g.header={sizeof g,0,CLAP_CORE_EVENT_SPACE_ID,(uint16_t)(x.kind==0?CLAP_EVENT_PARAM_GESTURE_BEGIN:CLAP_EVENT_PARAM_GESTURE_END),0};g.param_id=idAt(s,I,x.i);o->try_push(o,&g.header);}
    else{clap_event_param_value v{};v.header={sizeof v,0,CLAP_CORE_EVENT_SPACE_ID,CLAP_EVENT_PARAM_VALUE,0};v.param_id=idAt(s,I,x.i);v.note_id=-1;v.port_index=-1;v.channel=-1;v.key=-1;v.value=x.v;o->try_push(o,&v.header);}}}
 static clap_process_status process(const clap_plugin*p,const clap_process*q){auto s=self(p);outgoing(s,q->out_events);uint32_t n=q->in_events?q->in_events->size(q->in_events):0,k=0;
-  if(!q->audio_outputs_count||!q->audio_outputs[0].data32)return CLAP_PROCESS_CONTINUE;float*L=q->audio_outputs[0].data32[0],*R=q->audio_outputs[0].channel_count>1?q->audio_outputs[0].data32[1]:L;double a=0,b=0;Engine*nx=s->next.load();float fade=nx?1.f/q->frames_count:0;if(!s->E)return CLAP_PROCESS_CONTINUE;
+  if(!q->audio_outputs_count||!q->audio_outputs[0].data32)return CLAP_PROCESS_CONTINUE;float*L=q->audio_outputs[0].data32[0],*R=q->audio_outputs[0].channel_count>1?q->audio_outputs[0].data32[1]:L;const float*IL=nullptr,*IR=nullptr;if(BASE->fx&&q->audio_inputs_count&&q->audio_inputs[0].data32&&q->audio_inputs[0].channel_count){IL=q->audio_inputs[0].data32[0];IR=q->audio_inputs[0].channel_count>1?q->audio_inputs[0].data32[1]:IL;}double a=0,b=0;Engine*nx=s->next.load();float fade=nx?1.f/q->frames_count:0;if(!s->E)return CLAP_PROCESS_CONTINUE;
   for(uint32_t i=0;i<q->frames_count;i++){while(k<n){auto e=q->in_events->get(q->in_events,k);if(e->time>i)break;event(s,e);k++;}
     if(s->E->pos>=s->E->ks&&!s->hold&&!nx)for(size_t j=0;j<s->sent.size();j++){double v=s->S.v[j].load(std::memory_order_relaxed);if(v!=s->sent[j]){s->sent[j]=v;s->E->set(j,v);}}
-    float l,r;s->E->next(l,r);if(nx){float g=1-fade*(i+1);l*=g;r*=g;}L[i]=l;R[i]=r;a+=l*l;b+=r*r;}
+    float l,r;if(IL)s->E->through(IL[i],IR[i],l,r);else s->E->next(l,r);if(nx){float g=1-fade*(i+1);l*=g;r*=g;}L[i]=l;R[i]=r;a+=l*l;b+=r*r;}
   while(k<n)event(s,q->in_events->get(q->in_events,k++));
   for(int i:s->moved){clap_event_param_value v{};v.header={sizeof v,0,CLAP_CORE_EVENT_SPACE_ID,CLAP_EVENT_PARAM_VALUE,0};v.param_id=idAt(s,now(s),i);v.note_id=-1;v.port_index=-1;v.channel=-1;v.key=-1;v.value=s->S.v[i];if(q->out_events)q->out_events->try_push(q->out_events,&v.header);}s->moved.clear();
   if(nx&&!s->hold&&!s->old.load()&&(nx=s->next.exchange(nullptr))){s->old=s->E;s->E=nx;for(auto&x:s->sent)x=-1;}
   if(q->frames_count){float c=std::exp(-(float)q->frames_count/(float)(s->sr*.12));s->vu[0]=s->vu[0]*c+(1-c)*(float)(a/q->frames_count);s->vu[1]=s->vu[1]*c+(1-c)*(float)(b/q->frames_count);s->S.vu[0]=std::sqrt(s->vu[0]);s->S.vu[1]=std::sqrt(s->vu[1]);}
   return CLAP_PROCESS_CONTINUE;}
 
-static uint32_t apc(const clap_plugin*,bool in){return in?0:1;}
-static bool apg(const clap_plugin*,uint32_t i,bool in,clap_audio_port_info*o){if(in||i)return false;memset(o,0,sizeof*o);snprintf(o->name,sizeof o->name,"Main");o->flags=CLAP_AUDIO_PORT_IS_MAIN;o->channel_count=2;o->port_type=CLAP_PORT_STEREO;o->in_place_pair=CLAP_INVALID_ID;return true;}
+static uint32_t apc(const clap_plugin*,bool in){return in?(BASE->fx?1:0):1;}
+static bool apg(const clap_plugin*,uint32_t i,bool in,clap_audio_port_info*o){if((in&&!BASE->fx)||i)return false;memset(o,0,sizeof*o);o->id=in?1:0;snprintf(o->name,sizeof o->name,"Main");o->flags=CLAP_AUDIO_PORT_IS_MAIN;o->channel_count=2;o->port_type=CLAP_PORT_STEREO;o->in_place_pair=CLAP_INVALID_ID;return true;}
 static const clap_plugin_audio_ports AP={apc,apg};
+static uint32_t lat(const clap_plugin*){return LAT;}
+static const clap_plugin_latency LA={lat};
+static uint32_t tail(const clap_plugin*){return INT32_MAX;} // a feedback delay can sound for as long as it likes
+static const clap_plugin_tail TA={tail};
 static uint32_t npc(const clap_plugin*,bool in){return in?1:0;}
 static bool npg(const clap_plugin*,uint32_t i,bool in,clap_note_port_info*o){if(!in||i)return false;memset(o,0,sizeof*o);o->supported_dialects=CLAP_NOTE_DIALECT_CLAP|CLAP_NOTE_DIALECT_MIDI;o->preferred_dialect=CLAP_NOTE_DIALECT_MIDI;snprintf(o->name,sizeof o->name,"MIDI in");return true;}
 static const clap_plugin_note_ports NP={npc,npg};
@@ -230,7 +247,7 @@ static bool gsh(const clap_plugin*p){if(self(p)->gui)guiShow(self(p)->gui,true);
 static bool ghi(const clap_plugin*p){if(self(p)->gui)guiShow(self(p)->gui,false);return true;}
 static const clap_plugin_gui GU={ga,gp,gc,gd,gs,gz,gr,gh,gj,gt,gpa,gtr,gti,gsh,ghi};
 #endif
-static const void*ext(const clap_plugin*,const char*i){if(!strcmp(i,CLAP_EXT_AUDIO_PORTS))return&AP;if(!strcmp(i,CLAP_EXT_NOTE_PORTS))return&NP;if(!strcmp(i,CLAP_EXT_PARAMS))return&PA;if(!strcmp(i,CLAP_EXT_STATE))return&ST;
+static const void*ext(const clap_plugin*,const char*i){if(!strcmp(i,CLAP_EXT_AUDIO_PORTS))return&AP;if(!strcmp(i,CLAP_EXT_NOTE_PORTS))return&NP;if(!strcmp(i,CLAP_EXT_PARAMS))return&PA;if(!strcmp(i,CLAP_EXT_STATE))return&ST;if(BASE->fx&&!strcmp(i,CLAP_EXT_LATENCY))return&LA;if(BASE->fx&&!strcmp(i,CLAP_EXT_TAIL))return&TA;
 #ifdef __APPLE__
   if(!strcmp(i,CLAP_EXT_GUI))return&GU;
 #endif
@@ -240,7 +257,7 @@ static void omt(const clap_plugin*p){rescan(self(p),self(p)->later.exchange(0));
 static uint32_t fc(const clap_plugin_factory*){load();return 1;}
 static const clap_plugin_descriptor*fd(const clap_plugin_factory*,uint32_t i){load();return i?nullptr:&D;}
 static const clap_plugin*fm(const clap_plugin_factory*,const clap_host*h,const char*id){load();if(strcmp(id,D.id))return nullptr;auto s=new P;s->h=h;s->moved.reserve(256);s->S.init(BASE,[h]{if(auto e=(const clap_host_params*)h->get_extension(h,CLAP_EXT_PARAMS))if(e->request_flush)e->request_flush(h);});
-  if(s->S.lib){s->S.keep=keepDir();s->S.put=[s](Files&F){std::shared_ptr<Instrument> i;auto e=make(F,i);if(e.empty())change(s,i);return e;};s->S.again=[s](const std::string&d){if(d.empty()||d[0]=='.'||d.find('/')!=std::string::npos)return std::string("This instrument is not on this computer.");auto F=readDir(keepDir()+"/Instruments/"+d);return s->S.put(F);};s->S.kept=keptList;
+  if(s->S.lib){s->S.keep=keepDir();s->S.put=[s](Files&F){std::shared_ptr<Instrument> i;auto e=make(F,i);if(e.empty())change(s,i);return e;};s->S.again=[s](const std::string&d){if(d.empty()||d[0]=='.'||d.find('/')!=std::string::npos)return std::string("This instrument is not on this computer.");auto F=readDir(keepDir()+keepSub()+"/"+d);return s->S.put(F);};s->S.kept=keptList;
 #ifdef __APPLE__
     s->gw=1360;s->gh=860;
 #endif
