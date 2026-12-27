@@ -17,8 +17,8 @@ template<class T,int N>struct Fifo{std::array<T,N> d;std::atomic<unsigned> w{0},
 // what the sound and the window share
 struct Shared{std::vector<std::atomic<int>> ccof;std::vector<std::atomic<double>> v;Fifo<Edit,1024> edits;Fifo<std::array<int,2>,256> cc;std::atomic<float> vu[2];std::atomic<uint8_t> keys[128];std::function<void()> wake;std::mutex m;std::string log;bool ok=true;
  // only for the main thread: the instrument of now, and for the Library plugin a way to put in another one
- std::shared_ptr<Instrument> I;bool lib=false;int gen=0;std::string base;std::function<std::string(Files&)> put;std::function<std::string(const std::string&)> again;std::function<std::vector<std::array<std::string,3>>()> kept;std::string keep;
- void init(std::shared_ptr<Instrument> i,std::function<void()> f){lib=i->lib;base=i->dir;size_t n=lib?(size_t)MOST:i->p.size();std::vector<std::atomic<double>> a(n);v.swap(a);std::vector<std::atomic<int>> k(n);ccof.swap(k);take(i);vu[0]=vu[1]=0;for(auto&k:keys)k=0;wake=std::move(f);}
+ std::shared_ptr<Instrument> I;bool lib=false,fx=false;int gen=0;std::string base;std::function<std::string(Files&)> put;std::function<std::string(const std::string&)> again;std::function<std::vector<std::array<std::string,3>>()> kept;std::string keep;
+ void init(std::shared_ptr<Instrument> i,std::function<void()> f){lib=i->lib;fx=i->fx;base=i->dir;size_t n=lib?(size_t)MOST:i->p.size();std::vector<std::atomic<double>> a(n);v.swap(a);std::vector<std::atomic<int>> k(n);ccof.swap(k);take(i);vu[0]=vu[1]=0;for(auto&k:keys)k=0;wake=std::move(f);}
  void take(std::shared_ptr<Instrument> i){I=i;for(size_t j=0;j<v.size();j++){v[j]=j<i->p.size()?i->p[j].def:0;ccof[j]=j<i->p.size()?i->p[j].cc:-1;}}
  void key(int k,bool on){keys[k&127]=on;}
  void setLog(const std::string&s,bool o){std::lock_guard<std::mutex> g(m);log=s;ok=o;}};
