@@ -26,7 +26,7 @@ jobs:
       - run: |
           set +e; mkdir -p out; cp .github/tests/compare.mjs . ; npm init -y >/dev/null; npm i playwright >/dev/null 2>&1
           [ ${{ matrix.e }} = chrome ] || npx playwright install --with-deps ${{ matrix.e }} >/dev/null 2>&1
-          sleep ${WAIT:-0}; [ ${{ runner.os }} = Linux ] && X="xvfb-run -a"; $X node compare.mjs ${{ matrix.e }}
+          for i in $(seq 40); do curl -sf https://csound-tutorials.netlify.app/catalog/compare/compare.js | grep -q takeAC && break; sleep 15; done; [ ${{ runner.os }} = Linux ] && X="xvfb-run -a"; $X node compare.mjs ${{ matrix.e }}
       - if: always()
         run: |
           B=compare-${{ matrix.os }}-${{ matrix.e }}; cd out && git init -q -b $B && git config user.name "compare-test" && git config user.email "actions@github.com" && date > when.txt && git add . && git commit -qm "Compare test" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" $B
