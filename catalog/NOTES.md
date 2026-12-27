@@ -202,3 +202,5 @@ The plugin shell: "kind fx" in instrument.txt gives a stereo input, the CLAP fea
 
 ## A whole piece on a key (December 27, 2026)
 b3/piece.py sorts the score of a CSD with scsort into b3/data/piece/ID.json (seconds, all p-fields, tables, notes that the header starts). studio/piece.js (part of core.js) makes an instrument of it: instrument 9700 plays the list while a key is down, 9701 stops everything. Faders: tempo, start, loop, release, the level of every instrument, and numbers from the code. The key moves the pitch of all oscillators (gkStPch). HOLD=1 python3 studio/nat.py is the test with a long key.
+
+Live and the VST3 (December 27, 2026): Live lists the parameters of a plugin by itself when there are 64 or fewer. clap-wrapper gave the VST3 more than 2,000 extra ones for MIDI controllers, so Live showed none. plugin-shell/vst3-few-parameters.py changes the wrapper when it is built: only sustain, aftertouch and pitch bend stay, and a controller that belongs to a fader goes straight to the parameter of the fader (drb_cc in plugin.cpp). Effects have no MIDI input.
