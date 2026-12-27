@@ -56,3 +56,5 @@
 
 .ml .syn .panic{background:linear-gradient(180deg,#d8453a,#8e1a12)!important;color:#fff!important}
 .ml .syn .how{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 10px}.ml .syn .how:empty{display:none}.ml .syn .how label{display:flex;flex-direction:row;align-items:center;gap:8px;font:600 13px/1.2 Archivo,Arial,sans-serif;color:var(--dim);white-space:nowrap;margin:0}
+
+.syn.fxs .bot,.syn.fxs .util [hidden]{display:none}.syn.fxs{padding-bottom:22px}.syn .xo{min-height:38px}

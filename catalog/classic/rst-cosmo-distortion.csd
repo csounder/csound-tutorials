@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; rst-cosmo-distortion.csd: COSMO: Distortion
-; Bernt Isak Wærstad. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
+; Alex Hofmann and Bernt Isak Wærstad. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
 
 sr        =         44100
 ksmps     =         32

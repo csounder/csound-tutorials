@@ -115,7 +115,7 @@ All the files use the header of the Csound Reference Manual: `sr = 44100`, `ksmp
 
 The Toots and Chapter 1 are by Dr. Richard Boulanger, Berklee College of Music. The other chapters are by the authors listed above. *The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming* is edited by Richard Boulanger, MIT Press, and is shared online with the permission of MIT Press.
 
-**Count: 4,641 instruments by 402 authors, 589 of them in the Book and the Toots.**
+**Count: 4,641 instruments by 404 authors, 589 of them in the Book and the Toots.**
 
 ## The Csound Catalog (pilot)
 

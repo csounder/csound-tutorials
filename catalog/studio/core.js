@@ -317,4 +317,220 @@ function cabbage(j,title,G,ctl,short){const by=Object.fromEntries(ctl.map(c=>[c[
  return`<Cabbage>\nform caption("${q(title)}") size(${W}, ${y+112}), colour(20, 22, 42), pluginId("${pid}")\nlabel bounds(14, 12, 640, 20) text("${q(title)}") align("left") fontColour(255, 210, 31)\ncombobox bounds(${W-214}, 10, 200, 24) channel("learn") value(1) text("MIDI learn off", ${ctl.map(c=>`"${q(c[1])}"`).join(', ')})\n${L.join('\n')}\nkeyboard bounds(14, ${y+4}, ${W-28}, 96)\n</Cabbage>\n`}
 /* the notes of the sequencer in the score: no MIDI needed */
 function score(s,sco,end){return s.replace('-odac -Ma','-odac').replace(/^inum +notnum.*$/m,'inum      =         p4                  ; THE SCORE PLAYS: P4 IS THE KEY, P5 THE VELOCITY\n          xtratim   .01').replace(/^ivel +veloc.*$/m,'ivel      =         p5').replace(/^ +massign +0, 9980.*$/m,'          massign   0, 0').replace(/^( +instr +9980\b)/m,'          instr     89                ; ONE MOVE OF A FADER\nSname     strget    p4\n          chnset    p5, Sname\n          endin\n\n$1').replace(/(<CsScore>)([\s\S]*?)(<\/CsScore>)/,(_,a,b,c)=>a+b.replace(/^f 0 36000$/gm,'').replace(/^(i\s*\S+ +0 +)36000/gm,`$1${end}`)+'\n'+sco+c)}
-return{plan,build,score,RACK,SPACES,PLACES,length}})();
+/* An effect of the Library as a real effect: what read a sound file reads the live input. The faders are the author's; around them are input, mix, tone and output.
+   In the browser the input is a loop from a table; in a plugin it is the track (giDrbLive = 1). */
+const SRCS=[['drb-drums.wav','drums'],['drb-voice.wav','a voice'],['drb-guitar.wav','a guitar'],['drb-chords.wav','synth chords'],['drb-own.wav','your own sound']];
+const FXRACK=[['Input and mix',[['x_sr','What the effect hears','Sound',null,0,OPT(...SRCS.map(s=>s[1]))],['x_in','Input level','Input',null,.5,['lin',-24,24,'dB']],['x_mx','Mix','Mix',null,1,['lin',0,100,'%']]]],
+ ['Tone of the effect',[['x_lc','Low cut','Low cut',null,0,['exp',20,2000,'Hz']],['x_hc','High cut','High cut',23,1,['exp',500,20000,'Hz']]]],
+ ['Output',[['x_wi','Stereo width','Width',null,.5,['lin',0,200,'%']],['x_pa','Output pan','Pan',10,.5,['lin',-100,100,'']],['x_vo','Output volume','Volume',1,.8,['lin',-40,10,'dB']]]]];
+const FXIN=`; THE SOUND THAT GOES INTO THE EFFECT: THE LIVE INPUT, OR A LOOP FROM A TABLE. ALL THAT LISTEN HEAR THE SAME MOMENT
+          opcode    DrbIn2, aa, 0
+aL        init      0
+aR        init      0
+          if        giDrbLive == 1 then
+aL        inch      1
+aR        inch      2
+          else
+istart    times
+istart    =         istart*sr
+aone      init      1
+acnt      integ     aone
+andx      =         acnt-1+istart
+andx      wrap      andx, 0, gkDrbLen
+aL        tableikt  andx, giDrbTab+gkx_sr
+aR        =         aL
+          endif
+kgn       =         ampdb(gkx_in)*giDrbG
+          xout      aL*kgn, aR*kgn
+          endop
+          opcode    DrbIn, a, 0
+aL, aR    DrbIn2
+          xout      (aL+aR)*.5
+          endop
+          opcode    StudioOut, a, ak
+ain, kx   xin
+aout      =         ain*1
+          xout      aout
+          endop
+`;
+const bal=(s,i)=>{let d=0;for(let k=i;k<s.length;k++){if(s[k]==='(')d++;else if(s[k]===')'&&!--d)return k}return-1};
+const FXOP='delayr|delay|vdelay3?|vdelayx|comb|vcomb|alpass|valpass|reverb2?|nreverb|reverbsc|freeverb|babo|platerev|nestedap|flanger|phaser1|phaser2|tone|atone|tonex|atonex|reson|areson|resonx|resonr|resonz|butter\\w+|butlp|buthp|butbp|butbr|moogladder2?|moogvcf2?|lowpass2|lowres|lowresx|vlowres|lpf18|rezzy|tbvcf|bqrez|svfilter|statevar|rbjeq|eqfil|pareq|clfilt|zdf_\\w+|K35_\\w+|diode_ladder|biquada?|filter2|zfilter2|compress2?|dam|clip|distort1?|powershape|pdclip|hilbert2?|pvsanal|follow2?|balance2?|gain|streson|wguide[12]|mode|spat3d?|space|locsig|pan2?|hrtf\\w+|vbap\\w*|bformenc1|convolve|pconvolve|ftconv|delayw|doppler|harmon\\w*|pitchshift|exciter|fold|decimat\\w*|wrap|mirror|dcblock2?|fofilter|denorm|limit|tanh|vocoder|spectrum|pitch|pitchamdf|ptrack|rms|gate|skf|spf|svn|mvchpf|mvclpf\\d|bob|nlfilt2?|barmodel',SRCOP='rand|noise|pinkish|pinker|dust2?|mpulse|pluck|repluck|vco2?|buzz|gbuzz|oscil3?|oscili|poscil3?|foscili?|loscil3?|lposcil3?|fmb3|fmbell|marimba|vibes|gogobel|mandol|fof|oscils|hsboscil|soundin|diskin2?|mincer|flooper2?|sndloop';
+/* where the sound comes in. Returns the new code, the instruments that listen, and what went away */
+function feed(code){let hit=0;const inst=()=>{const R=[];for(const m of code.matchAll(/^[ \t]*instr[ \t]+([^\n;/]+)[^\n]*\n([\s\S]*?)^[ \t]*endin/gm))R.push({n:m[1].split(',')[0].trim().replace(/^\+/,''),b:m[2]});return R};
+ let how='file';const calls=/\b(soundin|diskin2?|mp3in|in|ins|inch)(:a)?[ \t]*\(/g;
+ code=code.split('\n').map(l=>{const c=l.search(/;|\/\//),t=c<0?l:l.slice(0,c),x=c<0?'':l.slice(c);let r=t;
+  r=r.replace(/\b(filelen|filepeak|filesr|filenchnls|filebit)(:i)?[ \t]*\(([^()]*)\)/g,(_,o)=>({filelen:'4',filepeak:'1',filesr:'sr',filenchnls:'1',filebit:'16'})[o]).replace(/^([ \t]*[ik]\w+)[ \t]+(filelen|filepeak|filesr|filenchnls|filebit)[ \t]+.*$/,(_,v,o)=>`${v} = ${({filelen:'4',filepeak:'1',filesr:'sr',filenchnls:'1',filebit:'16'})[o]}`);
+  let m=r.match(/^([ \t]*)(g?a\w+)[ \t]*(?:,[ \t]*(g?a\w+)[ \t]*)?(?:,[ \t]*g?a\w+[ \t]*)*[ \t](soundin|diskin2?|mp3in|ins?|inch)\b(?![ \t]*[=(:])(.*)$/);
+  if(m){hit++;return`${m[1]}${m[2]}${m[3]?', '+m[3]+' DrbIn2':' DrbIn'}`.padEnd(46)+'; THE LIVE INPUT'}
+  m=r.match(/^([ \t]*)(a\w+)(\[\])?[ \t]+(?:=[ \t]*)?(soundin|diskin2?|mp3in)\b(.*)$/);if(m&&m[3]){hit++;return`${m[1]}${m[2]}[] init 2\n${m[1]}aDrb1, aDrb2 DrbIn2\n${m[1]}${m[2]}[0] = aDrb1\n${m[1]}${m[2]}[1] = aDrb2`}
+  for(let k;(calls.lastIndex=0,k=calls.exec(r));){const e=bal(r,k.index+k[0].length-1);if(e<0)break;const two=/^[ \t]*a\w+[ \t]*,[ \t]*a\w+[ \t]*=/.test(r);r=r.slice(0,k.index)+(two?'DrbIn2()':'DrbIn()')+r.slice(e+1);hit++}
+  return r+x}).join('\n');
+ /* a menu for the input: every choice is the live input */
+ if(hit)code=code.replace(/^[ \t]*instr[\s\S]*?^[ \t]*endin/gm,b=>/\bDrbIn/.test(b)&&/\bif\b[^\n]*input/i.test(b)?b.replace(new RegExp('^([ \\t]*)(g?a\\w+)[ \\t]+(?:'+SRCOP+')\\b[^\\n]*$','gm'),(_,i,v)=>`${i}${v} DrbIn`):b);
+ let L=inst().filter(i=>/\bDrbIn2?\b/.test(i.b)).map(i=>i.n);if(hit&&!L.length){/* the file is read in an opcode */const U=[...code.matchAll(/^[ \t]*opcode[ \t]+(\w+)([\s\S]*?)^[ \t]*endop/gm)].filter(m=>/\bDrbIn2?\b/.test(m[2])).map(m=>m[1]);L=inst().filter(i=>U.some(u=>new RegExp('\\b'+u+'\\b').test(i.b))).map(i=>i.n)}
+ if(hit&&L.length)return{code,L,how};if(hit)return null;
+ const S=inst(),st=b=>b.split('\n').map(strip).join('\n');
+ /* one instrument makes a sound and sends it, another one is the effect */
+ const FR=new RegExp('^[ \\t]*[\\w,\\[\\] \\t]*?\\b(?:'+FXOP+')(?::a)?[ \\t(]+[^\\n]*?\\b(ga\\w+)','gm');
+ for(const e of S){const g=[...new Set([...st(e.b).matchAll(FR)].map(m=>m[1]).concat([...st(e.b).matchAll(/^[ \t]*a\w+[ \t]*=[ \t]*(ga\w+)/gm)].map(m=>m[1])))].filter(v=>S.some(s=>s.n!==e.n&&new RegExp('^[ \\t]*'+v+'[ \\t]*(?:=|\\+=)','m').test(st(s.b))&&new RegExp('\\b(?:'+SRCOP+')\\b').test(st(s.b))));if(!g.length||!new RegExp('\\b(?:'+FXOP+')\\b').test(st(e.b)))continue;
+  const gone=S.filter(s=>s.n!==e.n&&g.some(v=>new RegExp('^[ \\t]*'+v+'[ \\t]*(?:=|\\+=)','m').test(st(s.b)))&&new RegExp('\\b(?:'+SRCOP+')\\b').test(st(s.b))).map(s=>s.n);let c=code;for(const n of gone){const[re]=body(c,n);c=c.replace(re,'')}
+  const[re,m]=body(c,e.n);if(!m)continue;c=c.replace(re,(_,h,x,z)=>h+(g.length>1?`${g[0]}, ${g[1]} DrbIn2`:`${g[0]} DrbIn`).padEnd(46)+'; THE LIVE INPUT\n'+g.slice(2).map(v=>v+' = '+g[0]+'\n').join('')+x+z);return{code:c,L:[e.n],how:'bus',gone}}
+ /* one instrument makes the sound and treats it */
+ for(const e of S){const T=e.b.split('\n'),t=T.map(strip);for(let i=0;i<t.length;i++){const m=t[i].match(new RegExp('^([ \\t]*)(a\\w+)(?:[ \\t]*,[ \\t]*(a\\w+))?[ \\t]+(?:=[ \\t]*)?(?:'+SRCOP+')(?::a)?\\b'));if(!m)continue;const v=m[2],after=t.slice(i+1).join('\n'),names=[v];for(const q of after.matchAll(/^[ \t]*(a\w+)[ \t]*=[ \t]*([^\n]*)$/gm))if(names.some(n=>new RegExp('\\b'+n+'\\b').test(q[2])))names.push(q[1]);
+   const fx=[...after.matchAll(new RegExp('^[ \\t]*[\\w,\\[\\] \\t]*?(?:\\b|=[ \\t]*)('+FXOP+')(?::a)?[ \\t(]+([^,\\n]*)','gm'))].some(q=>names.some(n=>new RegExp('\\b'+n+'\\b').test(q[2])));if(!fx)continue;
+   T[i]=`${m[1]}${v}${m[3]?', '+m[3]+' DrbIn2':' DrbIn'}`.padEnd(46)+'; THE LIVE INPUT';const[re]=body(code,e.n);return{code:code.replace(re,(_,h,x,z)=>h+T.join('\n')+z),L:[e.n],how:'own'}}}
+ return null}
+/* every instrument in the score with its different settings */
+function rowsOf(sc,st){const R={},last={};for(let l of sc.replace(/\/\*[\s\S]*?\*\//g,'').split('\n')){l=l.replace(/(;|\/\/).*$/,'').trim();const m=l.match(/^i[ \t]*("[^"]*"|-?[\w.]+)[ \t]*(.*)$/);if(!m||m[1][0]==='-')continue;const k=m[1].replace(/"/g,'').replace(/\.\d+$/,''),p=m[2].match(/"[^"]*"|\[[^\]]*\]|\S+/g)||[],L=last[k]||[];for(let c=0;c<Math.max(p.length,L.length);c++)if(p[c]===undefined||p[c]==='.'||/^[<>]$/.test(p[c]))p[c]=L[c]??'0';else if(c===0&&/^[+^]/.test(p[c]))p[c]=st&&L.length?String(p[c]==='+'?+L[0]+Math.abs(+L[1]):+L[0]+(+p[c].slice(2)||0)):'0';else if(/^\[.*\]$/.test(p[c])){let v=NaN;try{if(/^[\d\s.+*/()-]+$/.test(p[c].slice(1,-1)))v=Function('return '+p[c].slice(1,-1))()}catch{}p[c]=isFinite(v)?String(v):p[c]}last[k]=p;(R[k]||=[]).push(st?p.slice():p.slice(1))}return R}
+/* the numbers that are written into the code become faders. k: Csound can move it while it sounds; i: the effect starts again */
+const F_=['f',20,18000],Q_=['v',0,1],LIT={reverbsc:{2:['Feedback',0,.99],3:['Cutoff',...F_.slice(1),'x']},freeverb:{2:['Room size',0,1],3:['High damping',0,1]},nreverb:{1:['Reverb time',.1,12],2:['High diffusion',0,1]},reverb:{1:['Reverb time',.1,12]},reverb2:{1:['Reverb time',.1,12],2:['High diffusion',0,1]},comb:{1:['Ring time',.05,12],2:['Loop time',.001,.5,'i']},alpass:{1:['Ring time',.05,12],2:['Loop time',.001,.5,'i']},vcomb:{1:['Ring time',.05,12]},valpass:{1:['Ring time',.05,12]},
+ butterlp:{1:['Cutoff',20,18000,'x']},butterhp:{1:['Low cut',20,18000,'x']},butlp:{1:['Cutoff',20,18000,'x']},buthp:{1:['Low cut',20,18000,'x']},butterbp:{1:['Center',20,16000,'x'],2:['Bandwidth',5,8000,'x']},butterbr:{1:['Center',20,16000,'x'],2:['Bandwidth',5,8000,'x']},butbp:{1:['Center',20,16000,'x'],2:['Bandwidth',5,8000,'x']},butbr:{1:['Center',20,16000,'x'],2:['Bandwidth',5,8000,'x']},tone:{1:['Cutoff',20,18000,'x']},atone:{1:['Low cut',20,18000,'x']},tonex:{1:['Cutoff',20,18000,'x']},atonex:{1:['Low cut',20,18000,'x']},reson:{1:['Center',20,16000,'x'],2:['Bandwidth',2,5000,'x']},areson:{1:['Center',20,16000,'x'],2:['Bandwidth',2,5000,'x']},resonx:{1:['Center',20,16000,'x'],2:['Bandwidth',2,5000,'x']},resonr:{1:['Center',20,16000,'x'],2:['Bandwidth',2,5000,'x']},resonz:{1:['Center',20,16000,'x'],2:['Bandwidth',2,5000,'x']},
+ moogladder:{1:['Cutoff',20,18000,'x'],2:['Resonance',0,.95]},moogladder2:{1:['Cutoff',20,18000,'x'],2:['Resonance',0,.95]},moogvcf:{1:['Cutoff',20,18000,'x'],2:['Resonance',0,.95]},moogvcf2:{1:['Cutoff',20,18000,'x'],2:['Resonance',0,.95]},lpf18:{1:['Cutoff',20,18000,'x'],2:['Resonance',0,.95],3:['Distortion',0,3]},lowpass2:{1:['Cutoff',20,16000,'x'],2:['Resonance',1,60]},lowres:{1:['Cutoff',20,12000,'x'],2:['Resonance',1,30]},tbvcf:{1:['Cutoff',20,14000,'x'],2:['Distortion',0,3],3:['Resonance',0,1]},bqrez:{1:['Cutoff',20,16000,'x'],2:['Resonance',1,80]},rezzy:{1:['Cutoff',20,16000,'x'],2:['Resonance',1,80]},svfilter:{1:['Cutoff',20,12000,'x'],2:['Resonance',1,100]},statevar:{1:['Cutoff',20,12000,'x'],2:['Resonance',.5,50]},zdf_ladder:{1:['Cutoff',20,18000,'x'],2:['Resonance',.5,24]},diode_ladder:{1:['Cutoff',20,16000,'x'],2:['Resonance',0,16]},k35_lpf:{1:['Cutoff',20,18000,'x'],2:['Resonance',1,9.9]},k35_hpf:{1:['Low cut',20,18000,'x'],2:['Resonance',1,9.9]},pareq:{1:['EQ frequency',20,16000,'x'],2:['EQ gain',0,8],3:['EQ width',.1,10]},rbjeq:{1:['EQ frequency',20,16000,'x']},clfilt:{1:['Cutoff',20,18000,'x']},
+ delay:{1:['Delay time',.001,2,'i']},flanger:{2:['Feedback',-.98,.98]},phaser1:{1:['Frequency',20,12000,'x'],3:['Feedback',-.98,.98]},phaser2:{1:['Frequency',20,12000,'x'],2:['Resonance',.1,10],6:['Feedback',-.98,.98]},distort1:{1:['Drive',.1,20],2:['Level after',.05,4]},distort:{1:['Distortion',0,1]},streson:{1:['Pitch',20,5000,'x'],2:['Feedback',0,.99,'i']},wguide1:{1:['Pitch',20,5000,'x'],2:['Cutoff',100,16000,'x'],3:['Feedback',-.99,.99]},wguide2:{1:['Pitch 1',20,5000,'x'],2:['Pitch 2',20,5000,'x'],3:['Cutoff 1',100,16000,'x'],4:['Cutoff 2',100,16000,'x']},pan2:{1:['Pan',0,1]},pvscale:{1:['Transpose',.25,4]},pvshift:{1:['Shift',-2000,2000]},pvsblur:{1:['Blur time',.01,1]},pvsmooth:{1:['Smooth level',0,1],2:['Smooth pitch',0,1]},deltapi:{0:['Delay time',.001,1]},deltap3:{0:['Delay time',.001,1]},deltap:{0:['Delay time',.001,1]},fold:{1:['Fold',1,60]},hilbert:{},line:{0:['Sweep from',0,0,'s'],2:['Sweep to',0,0,'s']},expon:{0:['Sweep from',0,0,'s'],2:['Sweep to',0,0,'s']},expseg:{0:['Sweep from',0,0,'s'],2:['Sweep to',0,0,'s']},exciter:{1:['From',500,8000,'x'],3:['Harmonics',.1,10]}};
+const args=x=>{const A=[];let d=0,w='',q=0;for(const h of x){if(h==='"')q=!q;if(h===','&&!d&&!q){A.push(w);w='';continue}if('(['.includes(h))d++;if(')]'.includes(h))d--;w+=h}A.push(w);return A},NUMB=/^-?(?:\d+\.?\d*|\.\d+)$/,SKIPV=/fn$|^fn|tab|wave|wav$|skip|mode|chan|seed|norm|size|hop|win|overlap|count|cnt|index|ndx|flag|trig|init|prev|old|max(del)?|len|num|^n$|^i$|^j$|scale$|bufs?|file|on$|off$/i;
+const WORDS={fdbk:'feedback',feedbk:'feedback',xfdbk:'cross feedback',fbk:'feedback',fback:'feedback',tim:'delay time',deltm:'delay time',deloff:'delay',fqc:'frequency',freq:'frequency',frq:'frequency',amp:'amplitude',rvtime:'reverb time',rvfqc:'high damping',pshift:'pitch shift',levl:'level',lvl:'level',dpth:'depth',dly:'delay',del:'delay',delt:'delay time',rvt:'reverb time',cf:'cutoff',cutoff:'cutoff',bw:'bandwidth',res:'resonance',rez:'resonance',fco:'cutoff',dist:'distortion',pregain:'pre gain',postgain:'post gain',wet:'wet',spd:'speed',trans:'transpose',dur:'duration',att:'attack',rel:'release',dec:'decay',lfofrq:'LFO rate',lfofreq:'LFO rate',lforate:'LFO rate',lfodepth:'LFO depth'};
+const nice=s=>{s=String(s).trim().replace(/^[-;:/\s]+/,'').replace(/\s+/g,' ').replace(/[.,;:]+$/,'');if(/^[^a-z]{5,}$/.test(s)&&/[A-Z]{3}/.test(s))s=s.toLowerCase();{const m=s.match(/^([A-Za-z]+?)[ _]?(\d*)$/),w=m&&WORDS[m[1].toLowerCase()];if(w)s=w+(m[2]?' '+m[2]:'')}return s?s[0].toUpperCase()+s.slice(1):s},say2=c=>{c=nice(c.replace(/^(the|a|set|sets)\s+/i,'').split(/[;(]|, |\. |: /)[0]);return c.length>1&&c.length<=30&&!/[=*<>"]|^\d|\bp\d/.test(c)&&c.split(' ').length<6?c:''};
+const rng=(n,x)=>/fe?e?d?ba?ck|^fb|feed/i.test(n)&&Math.abs(x)<=1?[x<0?-.99:0,.99]:/(cut|cf$|freq|fco|fqc|^cps|hz|center)/i.test(n)&&x>=20?[20,Math.max(16000,x),'x']:x===0?[0,1]:x>0&&x<=1?[0,1]:x<0&&x>=-1?[-1,1]:x<0?[2*x,-2*x]:x>=200?[x/50,x*8,'x']:[0,x*3];
+function lits(code,ins,room){const O={},L=[];for(const m of code.matchAll(/^[ \t]*opcode[ \t]+(\w+)[^\n]*\n([\s\S]*?)^[ \t]*endop/gm)){const b=m[2].replace(/\\[ \t]*(;[^\n]*)?\n/g,' '),x=b.match(/^[ \t]*([\w, \t\[\]]+?)[ \t]+xin\b/m);if(x)O[m[1]]=x[1].split(',').map(v=>v.trim())}
+ const add=(v,o)=>{const k=L.length+1;L.push({...o,x:+v,ch:'l_'+k,v:'gkL'+k});return o.i?`i(gkL${k})`:`gkL${k}`};
+ for(const n of ins){const[re,m]=body(code,n);if(!m)continue;const t=m[2].replace(/\\[ \t]*(;[^\n]*)?\n[ \t]*/g,' ').split('\n'),all=t.map(strip).join('\n');
+  const r=t.map(l=>{if(L.length>=room)return l;const c=l.search(/;|\/\//),a=c<0?l:l.slice(0,c),z=c<0?'':l.slice(c),cm=say2(z.replace(/^[;/]+/,''));
+   let q=a.match(/^([ \t]*)([ik])(\w+)([ \t]*=[ \t]*|[ \t]+init[ \t]+)(-?(?:\d+\.?\d*|\.\d+))[ \t]*$/);
+   if(q){const many=(all.match(new RegExp('^[ \\t]*[^\\n(]*?\\b'+q[2]+q[3]+'\\b[^\\n(]*?(?:=|[ \\t][a-z]\\w+[ \\t])','gm'))||[]).filter(x=>new RegExp('^[ \\t]*(?:[\\w]+[ \\t]*,[ \\t]*)*'+q[2]+q[3]+'\\b').test(x)).length;if(many>1||SKIPV.test(q[3])||/\bgoto\b/.test(all)&&q[2]==='k')return l;const g=rng(q[3],+q[5]);if(new RegExp('\\b(?:table|ftgen|oscil|poscil|tablei)\\w*[^\\n]*,[ \\t]*'+q[2]+q[3]+'\\b').test(all)&&+q[5]===Math.round(+q[5])&&+q[5]>0)return l;const u=add(q[5],{n:cm||nice(q[3].replace(/_/g,' ')),lo:g[0],hi:g[1],e:g[2],i:q[2]==='i',ins:n});return`${q[1]}${q[2]}${q[3]} = ${u}`.padEnd(46)+(z||'')}
+   q=a.match(/^([ \t]*(?:[\w\[\]]+[ \t]*,[ \t]*)*[\w\[\]]+(?:[ \t]*=[ \t]*|[ \t]+))([A-Za-z_]\w*)((?::[ak])?(?:[ \t]+|[ \t]*\())(.*?)([ \t]*)$/);if(!q||!(O[q[2]]||LIT[q[2].toLowerCase()]))return l;let end='';if(q[3].endsWith('(')){if(bal('('+q[4],0)!==q[4].length)return l;end=')';q[4]=q[4].slice(0,-1)}
+   const A=args(q[4]),un=O[q[2]],lt=LIT[q[2].toLowerCase()];A.forEach((v,i)=>{if(L.length>=room||!NUMB.test(v.trim()))return;const x=+v;let o=null;if(un){const w=un[i]||'';if(!/^[ik]/.test(w))return;const nm=w.slice(1);if(/\d\d?$/.test(nm)&&un.filter(y=>y.replace(/\d+$/,'')===w.replace(/\d+$/,'')).length>4)return;if(SKIPV.test(nm))return;const g=rng(nm,x);o={n:nice(nm.replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2')),lo:g[0],hi:g[1],e:g[2],i:w[0]==='i'}}else if(lt[i]){let g=lt[i];if(g[3]==='s'){if(!/\bp3\b/.test(A[1]||''))return;const w=x>=20?[20,Math.max(16000,x),'x']:x>0?[x/20,Math.max(1,x*3),'x']:[Math.min(-1,2*x),Math.max(1,-2*x)];if(x===0){if(q[2]!=='line')return;w[0]=0;w[1]=Math.max(1,2*Math.abs(+A[0]||+A[2]||1));w[2]=''}g=[g[0],w[0],w[1],w[2]==='x'?'xi':'i']}if(x<Math.min(0,g[1]))return;o={n:g[0],lo:Math.min(g[1],x),hi:Math.max(g[2],x),e:/^x/.test(g[3]||'')?'x':'',i:/i$/.test(g[3]||'')}}
+    if(o)A[i]=v.match(/^\s*/)[0]+add(x,{...o,ins:n})});return q[1]+q[2]+q[3]+A.join(',')+end+(z?' '+z:'')});
+  code=code.replace(re,(_,h,x,z)=>h+r.join('\n')+z)}
+ /* the same name twice gets a number */const N={};L.forEach(l=>N[l.n]=(N[l.n]||0)+1);const S={};L.forEach(l=>{if(N[l.n]>1){S[l.n]=(S[l.n]||0)+1;l.n+=' '+S[l.n]}});
+ return{code,L}}
+/* what the authors say about some of the settings */
+const HAND={'rst-mesh-reverb':{'FB':{n:'Feedback: the length of the reverb',s:'Feedback',lo:0,hi:.999},'Disp':{n:'Dispersion',lo:0,hi:.95},'DFact':{n:'Delay factor: the size of the room',s:'Size',lo:.05,hi:2},'Port':{n:'Glide of the size',s:'Glide',lo:.01,hi:10},'Lp':{n:'Cutoff',lo:200,hi:20000,e:'x'},'ERselect':{n:'Early reflections',s:'Reflections',o:['none','small','medium','large','huge','long random','short backwards','long backwards','strange 1','strange 2'],lo:1},'ERamp':{n:'Level of the early reflections',s:'Early level',lo:0,hi:2}}};
+/* pedal boards: the effects of one CSD in a row on zak channels 1 and 2, each with a switch */
+const BOARD={'mikelson-mltfxtxt':{g:32768,sw:{3410:0,3411:1,3412:0,3413:1,3414:0,3416:0,3417:0,3418:1,3419:0,3420:0,3421:0,3422:0,3430:0,3435:1,3437:0,3440:1,3445:1},cy:{3417:4},names:{3410:'Noise gate',3411:'Compressor',3412:'De-esser',3413:'Tube distortion',3414:'Feedback',3416:'Wah-wah',3417:'Talk box',3418:'Equalizer',3419:'Guitar body',3420:'Vibrato',3421:'Tremolo',3422:'Pitch shifter',3430:'Flanger',3435:'Chorus',3437:'Phaser',3440:'Stereo delay',3445:'Reverb'},
+ ins:`          instr     9                          ; INPUT
+ain       diskin2   "drb-voice.wav", 1, 0, 1
+          zaw       ain, 1
+          endin
+          instr     3425                       ; FROM HERE ON THE CHAIN IS IN STEREO
+asig      zar       1
+          zaw       asig, 2
+          endin
+          instr     3498                       ; THE REVERB COMES IN BESIDE THE DRY SOUND
+aL        zar       1
+aR        zar       2
+aDL       zar       3
+aDR       zar       4
+aRL       zar       5
+aRR       zar       6
+          outs      (aL+aDL+aRL)/32768, (aR+aDR+aRR)/32768
+          zacl      0, 30
+          endin
+`,sco:`f 1 0 8192 10 1
+f 2 0 8192 7 -1 4096 1 4096 -1
+f 5 0 8192 7 -.8 934 -.79 934 -.77 934 -.64 1034 -.48 520 .47 2300 .48 1536 .48
+f 8 0 4 -2 59 64 62 59
+f 7 0 4 -2 100 200 400 1400
+f 9 0 1024 7 1 1024 0
+f 10 0 8 -2 1 0 0 2 1 1 2 2
+f 11 0 16 -2 270 2290 3010 730 1090 2440 300 870 2240 570 840 2410 660 1720 2410 0
+f 12 0 16 -2 -4 -24 -28 -1 -5 -28 -3 -19 -43 0 -7 -34 -1 -12 -22 0
+f 60 0 1025 7 0 64 0 64 1 897 1
+f 61 0 1025 7 1 128 1 128 .4 256 .2 256 .1 257 .01
+f 62 0 1025 7 1 128 .5 128 .3 256 .2 256 .1 257 .01
+f 63 0 1025 7 1 128 1 128 .8 256 .6 256 .1 257 .01
+i 9 0 1
+i 3410 0 1 .02 .01 60 1 1 1
+i 3411 0 1 .02 .01 61 1.5 1 1
+i 3412 0 1 .02 .01 62 5000 1 1 1
+i 3413 0 1 1 1 1 1 1 1
+i 3414 0 1 1 1 1 5 440 .02 1.4 63 1 1
+i 3416 0 1 2.5 10000 250 1 1 1 1
+i 3417 0 4 10 11 12 1 1
+i 3418 0 1 1 1 1 500 5000 1 1
+i 3419 0 1 7 8 1 1
+i 3420 0 1 1 5 1 0 .5 .5 1 1
+i 3421 0 1 .9 4 1 0 1 1
+i 3422 0 1 1.5 9 1 1
+i 3425 0 1
+i 3430 0 1 .5 1 1 .8 1 1 0 1 1
+i 3430 0 1 .5 1 1 .8 1 1 .25 2 2
+i 3435 0 1 .5 2 1 1 25 0 1 1
+i 3435 0 1 .5 2 1 1 20 .25 2 2
+i 3437 0 1 .5 1 1 .8 1 2 0 1 1
+i 3437 0 1 .5 1 1 .8 1 2 .25 2 2
+i 3440 0 1 .3 .1 .4 .4 .1 .4 1 2 3 4
+i 3445 0 1 3 .3 1 5
+i 3445 0 1 2.8 .6 2 6
+i 3498 0 1`}};
+const board=(id,c)=>{const b=BOARD[id];return b?c.replace('</CsInstruments>',()=>b.ins+'</CsInstruments>').replace(/<CsScore>[\s\S]*<\/CsScore>/,()=>'<CsScore>\n'+b.sco+'\n</CsScore>'):c};
+/* for a plugin: the live input, no loops */
+const fxLive=c=>c.replace(/^.*; LOOP$\n?/gm,'').replace(/giDrbLive init      0/,'giDrbLive init      1');
+/* a line of the score can go on in the next lines */
+const joinSco=c=>c.replace(/(<CsScore>)([\s\S]*?)(<\/CsScore>)/,(_,a,b,z)=>{const O=[];for(const l of b.split('\n')){const t=l.replace(/(;|\/\/).*$/,'').trim();if(/^[-+.\d"]/.test(t)&&O.length&&/^[ \t]*[if]/.test(O[O.length-1]))O[O.length-1]=O[O.length-1].replace(/[ \t]*(;|\/\/).*$/,'').replace(/[ \t]*\\[ \t]*$/,'')+' '+t;else O.push(l)}return a+O.join('\n')+z});
+function effect(j,title,opt={}){j={...j,classic:joinSco(j.classic),modern:j.modern&&joinSco(j.modern)};const BD=BOARD[j.id];if(BD){j={...j,classic:board(j.id,j.classic),modern:null,live:null,need:[]};opt={g:BD.g,ln:1,nl:1,cy:0,...opt}}const trim=opt.t||1,GN=opt.g||1,g=typeof knobs==='function'?knobs(j.classic):{K:[]},K=(g.K||[]).filter(k=>!k.next),nk=s=>String(s).replace(/"/g,'');
+ const one=which=>{let code=which==='modern'&&!K.length?j.modern:K.length?g.code:j.classic;if(!code)return null;return feed(code.replace(/^[ \t]*instr[ \t]+(?:999[01]|9989|9992)\b[\s\S]*?^[ \t]*endin[^\n]*\n/gm,''))};
+ const F0=one('classic');if(!F0)return null;
+ const SC=(j.classic.match(/<CsScore>([\s\S]*?)<\/CsScore>/)||[])[1]||'',R=rowsOf(SC,1),UD=[...F0.code.matchAll(/^[ \t]*opcode[ \t]+(\w+)/gm)].map(m=>m[1]).filter(n=>!/^DrbIn/.test(n)),works=n=>new RegExp('\\b(?:'+FXOP+(UD.length?'|'+UD.join('|'):'')+')\\b').test((body(F0.code,n)[1]?.[2]||'').split('\n').map(strip).join('\n')),M=F0.L.find(n=>R[n]?.length&&works(n))||F0.L.find(n=>R[n]?.length)||F0.L[0],num=n=>/^\d+$/.test(n),TT=n=>num(n)?n:`nstrnum("${n}")`,fine=r=>r.every(x=>isFinite(+x)),t0=n=>+(R[n]?.[0]?.[0]??0);
+ const txt=n=>(body(F0.code,n)[1]?.[2]||'').split('\n').map(strip).join('\n'),TE=Math.max(0,...Object.values(R).map(a=>a.reduce((x,r)=>x+Math.abs(+r[1]||0),0)));
+ /* a source that only makes its own sound stays out */
+ const listens=n=>F0.L.includes(n)&&!(works(M)&&!works(n)&&!/\bga\w+|\bzaw|chnmix|chnset|outleta?|\bzkw/.test(txt(n))),idle=n=>!listens(n)&&new RegExp('^[ \\t]*a\\w+[^\\n]*\\b(?:'+SRCOP+')\\b','m').test(txt(n))&&!/=[^\n]*\bga\w+|[ \t,(]ga\w+[^\n=]*$|\bzar\b|\binletk?\b|\bchnget\b[^\n]*\ba|\bMixer/m.test(txt(n))&&/\b(outs?|outch|outall|outc|zaw?m?|chnmix|chnset)\b|\bga\w+[ \t]*\+?=/.test(txt(n));
+ /* a score can show one setting after the other: the moment with the most units of the effect is the one to take */
+ const act=(r,t)=>Math.abs(+r[0]-t)<.05||+r[0]<=t&&+r[0]+Math.abs(+r[1]||0)>t+.05,cnt=t=>Object.keys(R).reduce((x,n)=>x+(body(F0.code,n)[1]&&!F0.gone?.includes(n)&&(n===M||!idle(n))?R[n].filter(r=>act(r,t)).length:0),0);let TS=null;{const c=[...new Set((R[M]||[]).map(r=>+r[0]))].slice(0,40).map(t=>[t,cnt(t)]),f=c[0];if(f){const b=c.reduce((x,y)=>y[1]>x[1]?y:x);if(b[1]>f[1])TS=b[0]}}
+ const chain=Object.keys(R).filter(n=>n!==M&&!F0.gone?.includes(n)&&!/^99\d\d$|^29999$|^97\d\d$/.test(n)&&body(F0.code,n)[1]&&!idle(n)&&(TS!=null?R[n].some(r=>act(r,TS)):!(t0(n)>t0(M)+.01&&R[n].reduce((x,r)=>x+Math.abs(+r[1]||0),0)<TE*.6)));
+ /* a line of the score that sounds is one unit of the effect, with its own faders */
+ const at=(n,max)=>(R[n]||[]).filter(r=>TS!=null?act(r,TS):+r[0]<=t0(n)+.001).slice(0,max),U=[];for(const n of[M,...chain].sort((a,b)=>num(a)&&num(b)?a-b:0)){const rs=at(n,n===M?(F0.how==='file'&&at(n,9).length<5?4:1):8);if(!rs.length&&n===M)rs.push(['0','-1']);rs.forEach((r,q)=>{const row=r.slice(1);U.push({n,q,row,ok:fine(row),of:rs.length})})}
+ const ctl=[],short={},groups=[[],[],[]],used=new Set([64,1,10,23]);let fi=0;
+ const cc=()=>{while(used.has(FREE[fi]))fi++;const c=FREE[fi]??-1;used.add(c);return c},add=(l,ch,n,s,c,v,f)=>{ctl.push([ch,n,c??cc(),Math.min(1,Math.max(0,+(+v).toFixed(6))),f]);short[ch]=s;l.push(ch)},un=(f,x)=>f[0]==='opt'?(f[1].length<2?0:(x-(f[2]||0))/(f[1].length-1)):f[0]==='exp'?Math.log(Math.max(x,f[1])/f[1])/Math.log(f[2]/f[1]):f[2]===f[1]?0:(x-f[1])/(f[2]-f[1]);
+ /* the faders of the author: the panel, or the p-fields of the score */
+ const KL=[];K.forEach(k=>{const f=k.sw?['opt',['off','on']]:k.o?['opt',k.o.map(q),k.lo]:k.log?['exp',k.lo,k.hi,'']:['lin',k.lo,k.hi,''];k.f=f;add(KL,'c_'+k.id,q(k.t).slice(0,64),q(k.sn),null,k.sw?k.v:k.o?(k.v-k.lo)/(k.o.length-1):un(f,k.v),f)});
+ const A=[];if(KL.length){const SE=[...new Set(K.map(k=>k.g))];A.push(...(SE.length>1?SE.map(s=>[q(s||'General'),KL.filter((_,i)=>K[i].g===s)]):[['The effect',KL]]))}
+ const headOf=n=>{const m=F0.code.match(new RegExp('(?:^[ \\t]*;([^\\n]*)\\n)?^[ \\t]*instr[ \\t]+(?:\\w+[ \\t]*,[ \\t]*)*\\+?'+n+'\\b[^\\n;]*(?:;([^\\n]*))?','m'));return say2(m?.[2]||'')||say2(m?.[1]||'')||(num(n)?'':nice(n.replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2')))};
+ const ROUTE=/^(in|out|ch|chan|input|output|zin|zout|inch|outch|ioutch|izin|izout|bus)( ?(l|r|channel|chan|ch|\d+))?$|channel|^z(in|out)|^(in|out)ch|^fn|\bfn\b|table|wave ?form|wave ?shape|^wave$|^i?tab\d*$|func/i;
+ let own=ctl.length;for(const u of U){u.PF={};u.L=[];const len=length(F0.code,u.n);const sweep=[...txt(u.n).matchAll(/(?:^|[^\w.])(\d[\w.]*)\s*,\s*p3\s*,\s*(\d[\w.]*)/g)].some(m=>+m[1]!==+m[2]);u.sw=BD?.sw?.[u.n];u.cy=BD?+!!BD.cy?.[u.n]:u.ok&&(opt.cy&&u.n===M||opt.cy==null&&(len.shape||sweep))&&+u.row[0]>0?1:0;if(!u.ok)continue;const lv=j.live&&nk(j.live.i)===u.n?j.live.p:null,bd=txt(u.n),raw=body(F0.code,u.n)[1]?.[2]||'',all=(R[u.n]||[]).map(r=>r.slice(1)).filter(fine),pre=u.n===M&&u.q===0?'p':`u${U.indexOf(u)}p`,nm=u.L,mate=u.q&&BD?U.find(x=>x.n===u.n):null;if(u.sw!=null){if(mate)u.on=mate.on;else{u.on=`u${U.indexOf(u)}p0`;add(nm,u.on,BD.names[u.n]+': on or off','On',null,u.sw,['opt',['off','on']]);own++}}
+  for(let p=4;p<u.row.length+3&&own<(BD?99:64);p++){if(mate&&mate.PF[p]&&mate.row[p-3]===u.row[p-3]){u.PF[p]=mate.PF[p];continue}if(mate)continue;if(!new RegExp('\\bp'+p+'\\b').test(bd))continue;const xs=all.map(r=>+(r[p-3]??0)),x0=+u.row[p-3],l=lv?.find(x=>x.p===p);const d=raw.match(new RegExp('^[ \\t]*[ikg]+(\\w+)[ \\t]*(?:=|init)[ \\t]*([^\\n;]*\\bp'+p+'\\b[^\\n;]*)(?:;([^\\n]*))?','m'));let n=l&&!/^p\d+$/.test(l.label)&&!/=/.test(l.label)?l.label:(d&&(d[2].match(/\bp\d+/g)||[]).length===1?say2(d[3]||''):'')||(d?d[1]:'p'+p);
+   let lo=Math.min(...xs),hi=Math.max(...xs);if(ROUTE.test(n)||d&&ROUTE.test(d[1])||/\bfn\b|table|wave ?form/i.test(n)&&Number.isInteger(x0)&&hi===lo||new RegExp('\\bz(?:ar|aw|awm|kr|kw)\\b[^\\n]*\\bp'+p+'\\b').test(bd))continue;
+   if(l&&l.hi>l.lo&&!l.nu){lo=Math.min(lo,l.lo);hi=Math.max(hi,l.hi)}else{if(/gain|drive/i.test(n)&&lo>=0)hi=Math.max(4,hi);else hi=hi>0?(hi<=1?1:hi*2):hi===0?1:hi/2;lo=lo<0?lo*2:0;if(/freq|cut ?-?off/i.test(n)&&x0>=40&&lo===0){lo=20;hi=Math.max(16000,hi)}}if(!(hi>lo))hi=lo+1;const f=lo>0&&hi/lo>=50?['exp',lo,hi,'']:lo===0&&hi>=200?['exp',hi/1000,hi,'']:['lin',lo,hi,''];f.forEach((x,i)=>{if(typeof x==='number')f[i]=N(x)});const ch=pre+p;u.PF[p]={ch,f};const t=q(nice(n)).slice(0,34);add(nm,ch,t,t,null,un(f,x0),f);own++}
+  if(u.cy){const d=Math.max(.05,+u.row[0]),f=['exp',.1,Math.max(20,d*2),'s'];u.cyf={ch:u.n===M&&u.q===0?'p3':`u${U.indexOf(u)}p3`,f};add(nm,u.cyf.ch,'Length of one cycle','Cycle',null,un(f,Math.max(d,.1)),f);own++}
+  if(nm.length){const h=BD?.names[u.n]||headOf(u.n);A.push([(h||(U.length>1&&u.n!==M?'Instrument '+u.n:'The effect'))+(u.of>1&&!BD?' '+(u.q+1):''),nm])}}
+ /* the numbers in the code */
+ const RUN=[...new Set(U.map(u=>u.n))],room=opt.nl?0:Math.max(0,own<12?14-own:0);const X0=lits(F0.code,RUN,room),LL=[];X0.L.forEach(l=>{const h=HAND[j.id]?.[l.n];if(h)Object.assign(l,h);l.f=l.o?['opt',l.o,l.lo]:l.e==='x'&&l.lo>0?['exp',N(l.lo),N(l.hi),'']:['lin',N(l.lo),N(l.hi),''];add(LL,l.ch,q(l.n).slice(0,64),q(l.s||l.n).slice(0,30),null,un(l.f,l.x),l.f)});if(LL.length)A.push([A.length?'Inside the effect':'The effect',LL]);
+ /* a name that is there twice says to which part it belongs */{const C={};ctl.forEach(c=>C[c[1]]=(C[c[1]]||0)+1);for(const[t,l]of A)for(const c of ctl)if(l.includes(c[0])&&C[c[1]]>1)c[1]=(t+': '+c[1]).slice(0,64)}
+ for(const u of U){u.lit=X0.L.filter(l=>l.i&&l.ins===u.n);u.run=u.ok&&(u.on||Object.keys(u.PF).length||u.cy||u.lit.length)?1:0}
+ const B=A.flatMap(([n,l])=>l.length>16?[[n,l.slice(0,Math.ceil(l.length/2))],[n+', more',l.slice(Math.ceil(l.length/2))]]:[[n,l]]),size=G=>G.reduce((n,x)=>n+x[1].length+1.6,0);{const W=B.reduce((n,a)=>n+a[1].length+1.6,0);let at=0;for(const a of B){const w=a[1].length+1.6;groups[B.length<3?B.indexOf(a):Math.min(2,Math.floor((at+w/2)/W*3))].push(a);at+=w}}
+ for(const[n,l]of FXRACK){const L=[];for(const[ch,nm,s,c,x,f]of l)add(L,ch,nm,s,c,x,f);[...groups].sort((a,b)=>size(a)-size(b))[0].push([n,L])}
+ const conv=(f,v)=>f[0]==='opt'?`int(${v}*${f[1].length-1}+.5)${f[2]?'+'+f[2]:''}`:f[0]==='exp'?`${f[1]}*exp(${v}*${N(Math.log(f[2]/f[1]))})`:`${f[1]}+${v}*${N(f[2]-f[1])}`,CH=ctl.map(c=>({ch:c[0],c:c[2],x:c[3],f:c[4]})),glob=c=>/^x_/.test(c.ch)?'gk'+c.ch:/^l_/.test(c.ch)?'gkL'+c.ch.slice(2):'';
+ const make=which=>{const f=which==='classic'?F0:one(which);if(!f||!f.L.includes(M))return null;const X=which==='classic'?X0:lits(f.code,RUN,room);if(X.L.map(l=>l.n+l.x).join()!==X0.L.map(l=>(X0===X?l.n:l.n)+l.x).join()&&X.L.map(l=>l.x+l.ins).join()!==X0.L.map(l=>l.x+l.ins).join())return null;let code=X.code,nch=+(code.match(/^[ \t]*nchnls[ \t]*=[ \t]*(\d+)/m)||[,2])[1];if(nch===1)nch=2;
+  if(RUN.some(n=>/^[ \t]*setksmps\b/m.test(body(code,n)[1]?.[2]||'')))code=code.replace(/^([ \t]*ksmps[ \t]*=[ \t]*)\d+/m,'$11').replace(/^([ \t]*instr[ \t][\s\S]*?)(^[ \t]*endin)/gm,m=>m.replace(/^[ \t]*setksmps\b.*$/gm,''));
+  for(const n of new Set(U.filter(u=>u.run).map(u=>u.n)))code=fade(code,n).replace(/^aStRel, kStCut StudioEnv.*$/m,'aStRel    linsegr   0, .02, 1, .05, 0'.padEnd(46)+'; NEW SETTINGS BEGIN WITH A SHORT CROSSFADE\nkStCut    =         20000');
+  if(nch===2)code=code.replace(/^([ \t]*)outall([ \t]+|(?=\())([^\n;]*?)([ \t]*;[^\n]*)?$/gm,(_,i,b,x,c)=>`${i}outs      ${x.trim()}, ${x.trim()}${c||''}`);
+  const o=[],L=(s,x)=>o.push(x?s.padEnd(46)+'; '+x:s);
+  U.forEach((u,ui)=>{if(!u.run)return;L(`          instr     ${9700+ui}`,'STUDIO: STARTS THE EFFECT AGAIN WHEN ONE OF THESE FADERS MOVES');const names=[],np=u.row.length;if(u.on){L(`kv        chnget    "${u.on}"`);L('kon       =         int(kv+.5)','THE SWITCH OF THIS PEDAL');names.push('kon')}const T=`${TT(u.n)}+${N(u.q*.02+.01)}+kal*.01`;
+   for(let p=4;p<np+3;p++){if(u.PF[p]){L(`kv        chnget    "${u.PF[p].ch}"`);L(`kp${p}       =         ${conv(u.PF[p].f,'kv')}`);names.push('kp'+p)}else L(`kp${p}       init      ${u.row[p-3]??0}`)}
+   if(u.cy){L(`kv        chnget    "${u.cyf.ch}"`);L(`kp3       =         ${conv(u.cyf.f,'kv')}`);names.push('kp3')}else L(`kp3       init      ${opt.ln?36000:-1}`);names.push(...u.lit.map(l=>l.v));
+   L('kwt       init      1','1 = START NOW');L('kst       init      0');L('kal       init      0');L('ktm       init      0');
+   if(names.length){L(`kch       changed   ${names.join(', ')}`);L('if kch == 1 && ktm > .05 then');L('kwt       =         .08','WAIT UNTIL THE FADER RESTS');L('endif')}
+   L('ktm       =         ktm+ksmps/sr');if(u.cy){L('if ktm >= kp3 then','THE NEXT CYCLE');L('kst       =         1');L('endif')}
+   L('if kwt > 0 then');L('kwt       =         (kwt == 1 ? 0 : kwt-ksmps/sr)');L('if kwt <= 0 then');L('kst       =         1');L('kwt       =         0');L('endif');L('endif');
+   L('if kst == 1 then');L(`          turnoff2  ${T}, 4, 1`);L('kal       =         1-kal');if(u.on)L('if kon == 1 then');L(`          event     "i", ${T}, 0, ${u.cy?'kp3+.05':'kp3'}${Array.from({length:np-1},(_,i)=>', kp'+(i+4)).join('')}`);if(u.on)L('endif');L('kst       =         0');L('ktm       =         0');L('endif');L('          endin');L('')});
+  L('          instr     9982','STUDIO: READS THE FADERS AND THE MIDI CONTROLLERS');L('kstatus, kchan, kdata1, kdata2 midiin');L('gknewcc   =         (kstatus == 176 ? 1 : 0)');L('gkcc      =         kdata1');L('gkccval   =         kdata2');L(`gkDrbLen  =         (${SRCS.map((_,i)=>`gkx_sr == ${i} ? giDrbL${i+1} : `).join('(')}1${')'.repeat(SRCS.length)}`,'THE LENGTH OF THE LOOP');
+  CH.forEach((c,i)=>{L(`kv        StControl "${c.ch}", ${i+2}`);const G=glob(c);if(G)L(`${G.padEnd(9)} =         ${conv(c.f,'kv')}`);if(c.ch.startsWith('c_')){L(`kreal     =         ${conv(c.f,'kv')}`);L(`          chnset    kreal, "${c.ch.slice(2)}"`)}});L('          endin');L('');
+  const ch=Array.from({length:nch},(_,i)=>i===0?'aInL':i===1?'aInR':'aIn'+(i+1)),su=k=>ch.filter((_,i)=>i%2===k).join('+');
+  L('          instr     29999','STUDIO: THE OUTPUT OF THE EFFECT PASSES THROUGH HERE');L(ch.join(', ')+' monitor');L(`aL        =         (${su(0)})*${trim}`,'THE LEVEL OF THE EFFECT');L(`aR        =         (${su(1)})*${trim}`);L('aDyL, aDyR DrbIn2','THE DRY SOUND');
+  L('if gkx_lc > 21 then','LOW CUT AND HIGH CUT');for(const s of'LR')L(`a${s}        butterhp  a${s}, gkx_lc`);L('endif');L('if gkx_hc < 19500 then');for(const s of'LR')L(`a${s}        butterlp  a${s}, gkx_hc`);L('endif');
+  L('kmx       =         gkx_mx*.01','MIX');for(const s of'LR')L(`a${s}        =         a${s}*kmx+aDy${s}*(1-kmx)${GN===1?'':'/giDrbG'}`);L('kwi       =         gkx_wi*.01','WIDTH');L('aMid      =         (aL+aR)*.5');L('aSid      =         (aL-aR)*.5*kwi');L('kvo       =         ampdb(gkx_vo)');L('kpa       =         gkx_pa*.01');L('aL        =         (aMid+aSid)*kvo*(kpa > 0 ? 1-kpa : 1)');L('aR        =         (aMid-aSid)*kvo*(kpa < 0 ? 1+kpa : 1)');
+  L('aL        clip      aL, 0, 2, .6','A SOFT CEILING FOR WILD FEEDBACK');L('aR        clip      aR, 0, 2, .6');L(`          outc      ${ch.map((x,i)=>(i===0?'aL':i===1?'aR':'0')+'-'+x).join(', ')}`,'THE NEW SOUND TAKES THE PLACE OF THE OLD ONE');L('          endin');
+  const tail=o.map(l=>/^(if|elseif|else|endif)/.test(l)?'          '+l:l).join('\n');
+  const h=['','; STUDIO: THE FIRST VALUES OF THE FADERS (0 TO 1), AND THEIR CC NUMBERS'];CH.forEach(c=>h.push(`          chnset    ${c.x}, "${c.ch}"`,`          chnset    ${Math.max(0,c.c)}, "cc_${c.ch}"`));h.push('          chnset    1, "learn"        ; 1 = NOT LEARNING','          massign   0, 0','          pgmassign 0, 0','gkcc      init      0','gkccval   init      0','gknewcc   init      0','giDrbLive init      0'.padEnd(46)+'; 1 = THE LIVE INPUT, 0 = THE LOOPS');
+  for(const c of CH)if(glob(c))h.push(`iStV      chnget    "${c.ch}"`,`${glob(c).padEnd(9)} init      ${conv(c.f,'iStV')}`);
+  h.push(`giDrbG    init      ${GN}`+(GN===1?'':'                   ; THIS EFFECT WORKS WITH THE NUMBERS OF 16 BITS'),'giDrbTab  init      29101','gkDrbLen  init      1',...SRCS.map((_,i)=>`giDrbL${i+1}   init      1`));SRCS.forEach((s,i)=>h.push(`iDrb      ftgen     ${29101+i}, 0, 0, -1, "${s[0]}", 0, 0, 1`.padEnd(46)+'; LOOP',`giDrbL${i+1}   =         ftlen(${29101+i})`.padEnd(46)+'; LOOP'));h.push(FXIN,
+  '; ONE FADER: THE SCREEN AND A MIDI CC SHARE ONE CHANNEL','          opcode    StControl, k, Si','Sname, inum xin','Scc       sprintf   "cc_%s", Sname','kcc       chnget    Scc','klearn    chnget    "learn"','          if        gknewcc == 1 then','          if        klearn == inum then','kcc       =         gkcc','          chnset    kcc, Scc','          chnset    k(1), "learn"','          endif','          if        gkcc == kcc then','          chnset    gkccval/127, Sname','          endif','          endif','kval      chnget    Sname','isv       chnget    Sname','kval      portk     kval, .02, isv','          xout      kval','          endop','');
+  code=code.replace(/^[ \t]*(massign|pgmassign|ctrlinit)\b.*$/gm,'').replace(/^([ \t]*nchnls[ \t]*=[ \t]*)1\b/m,'$12').replace(/^[ \t]*nchnls_i[ \t]*=.*$/gm,'').replace(/^([ \t]*nchnls[ \t]*=[ \t]*\d+.*)$/m,'$1\nnchnls_i  =         2');
+  const at=[...code.matchAll(/^[ \t]*(?:sr|kr|ksmps|nchnls|0dbfs|A4|nchnls_i)[ \t]*=.*$/gm)].filter(m=>m.index>code.indexOf('<CsInstruments>')).pop(),p=at?at.index+at[0].length:code.indexOf('<CsInstruments>')+15;code=code.slice(0,p)+'\n'+h.join('\n')+code.slice(p);
+  const keep=(code.match(/<CsScore>([\s\S]*?)<\/CsScore>/)||[])[1].split('\n').filter(l=>/^[ \t]*f/.test(l)&&!/^[ \t]*f[ \t]*0\b/.test(l)),S=[...keep.map(l=>l.replace(/^([ \t]*f[ \t]*\S+[ \t]+)\S+/,'$10')),'i 9982 0 36000'];
+  U.forEach((u,ui)=>{if(u.run)return S.push(`i ${9700+ui} 0 36000`);const r=[...u.row];if(!(+r[0]>=0&&+r[0]<.2))r[0]=36000;S.push(`i ${num(u.n)?u.n:`"${u.n}"`} 0 ${r.join(' ')}`)});
+  code=code.replace(/<CsOptions>[\s\S]*?<\/CsOptions>/,()=>'<CsOptions>\n-odac -Ma -m0\n</CsOptions>').replace('</CsInstruments>',()=>'\n'+tail+'\n</CsInstruments>').replace(/<CsScore>[\s\S]*<\/CsScore>/,()=>'<CsScore>\n'+S.join('\n')+'\ni 29999 0 36000\nf 0 36000\n</CsScore>');return code};
+ const cl=make('classic'),mo=make('modern')||cl;if(!cl)return null;const need=(j.need||[]).filter(n=>cl.includes(n)),all=[...need,...SRCS.map(s=>s[0])];
+ const pre={},u0=U.find(u=>u.n===M&&u.q===0),seen=new Set();if(u0?.L.length)(R[M]||[]).map(r=>r.slice(1)).filter(r=>fine(r)&&!seen.has(r.slice(1).join(' '))&&seen.add(r.slice(1).join(' '))).slice(0,24).forEach((r,i)=>{const w={};for(const p in u0.PF)w[u0.PF[p].ch]=Math.min(1,Math.max(0,un(u0.PF[p].f,+(r[p-3]??0))));if(u0.cy)w.p3=Math.min(1,Math.max(0,un(u0.cyf.f,+r[0])));pre['Setting '+(i+1)]=w});if(Object.keys(pre).length<2)for(const k in pre)delete pre[k];
+ const file=j.id+'-effect',urls=Object.fromEntries(all.map(n=>[n,'../samples/'+encodeURIComponent(n==='drb-own.wav'?'drb-voice.wav':n)]));return{kind:'fx',how:F0.how,ins:M,run:U.some(u=>u.run),lit:X0.L.length,data:{fx:1,mem:'-fx-'+j.id,score:null,groups:groups.filter(x=>x.length),short,ctl,list:[{file,id:'',title}],need:{[file]:all},csd:{[file]:{classic:cl,modern:mo,cabbage:fxLive(cl)}},urls,factory:{...(j.pre&&K.length?{'Presets of the author':Object.fromEntries(j.pre.map(([n,p])=>[q(n),Object.fromEntries(K.filter(k=>k.t in p&&k.f).map(k=>{const v=p[k.t];return['c_'+k.id,Math.min(1,Math.max(0,k.sw?v:k.o?(v-k.lo)/(k.o.length-1):un(k.f,v)))]}))]))}:{}),...(Object.keys(pre).length?{'Settings of the score':pre}:{})}}}}
+
+return{plan,build,effect,fxLive,SRCS,score,RACK,SPACES,PLACES,length}})();

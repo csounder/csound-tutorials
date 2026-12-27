@@ -189,3 +189,13 @@ The switch Keys (channel s_km, "A key plays" above the keyboard): one note; one 
 studio/play.json lists the patterns: instruments that start a sequence or a rhythm by themselves (four or more attacks while one key is held). The lists show Keyboard or Pattern.
 
 Exported plugins have the maker name Csound, and the VST3 goes into the folder VST3/Csound. Apps go into /Applications.
+
+## Effects with a live input (December 27, 2026)
+
+studio/effect.js (part of core.js) turns an effect of the Library into a real one: STU.effect(json, title, options). feed() puts DrbIn or DrbIn2 where the CSD read a sound file, took a bus from a test instrument, or made its own test sound. Every note of the score that starts at the beginning is one unit of the effect, with its p-fields as faders; the instruments 9700 and up start a unit again, with a short crossfade, when one of its faders rests. lits() makes faders from numbers in the code: arguments of filters, delays and reverbs, arguments of the author's own opcodes, and variables with one fixed value. FXRACK adds input, mix, low and high cut, width, pan and volume. BOARD holds hand-made pedal boards (Mikelson's Multi-Effects System), HAND better names and ranges.
+
+studio/fxok.json lists the effects that passed: t = level, g = 32768 for code with 16-bit numbers, cy = the effect runs in cycles of p3, ln = long p3, nl = no faders from the code; k = kind. The test sends voice, drums and chords through every effect in Csound 7 and checks for sound, silence after silence, runaway feedback and level. studio/fxok.py writes the list, studio/fxout.json holds the ones that stay out.
+
+In the browser the input is one of four loops or a file of the visitor (drb-*.wav); STU.fxLive() takes the loops away for a plugin and turns on the live input. A plain "xout ain" of an input argument gives silence in the browser build of Csound, so StudioOut copies its input first.
+
+The plugin shell: "kind fx" in instrument.txt gives a stereo input, the CLAP feature audio-effect, 32 samples of latency (reported) and an endless tail; install.sh writes the type aufx into the Audio Unit. Dr.B's Effects is the Library plugin with self.DRBFX and the folder Effects instead of Instruments. catalog/effects is the page with the list. Tests: plugin-shell/test/effect.cpp, auval aufx and pluginval in the workflow.

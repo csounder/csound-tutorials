@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // rst-cosmo-trigger-delay-modern.csd: COSMO: Trigger Delay
-// Bernt Isak Wærstad. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
+// Iain McCurdy and Bernt Isak Wærstad. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

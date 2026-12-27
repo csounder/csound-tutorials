@@ -1,7 +1,7 @@
 #!/bin/bash
 # Dr.B's Csound Instrument Library: makes a Mac plugin or app from an instrument that you exported in the Studio.
 # curl -fsSL SITE/catalog/plugin/install.sh | bash -s SITE/catalog/plugin [FILE.zip or folder]
-# With the word library in place of the file, it installs the one plugin with the whole Library in it.
+# With the word library in place of the file, it installs the one plugin with the whole Library in it, and with the word effects the one with all the effects.
 # It gets the shell (Csound in an Audio Unit, a VST3 and an app), puts the instrument into it, signs it on this Mac (ad hoc) and installs it.
 # An older version of the same plugin is moved into the temporary folder of this script, never deleted by its own name.
 main(){
@@ -9,7 +9,7 @@ main(){
   [ "$(uname)" = Darwin ] || { echo "This is for a Mac."; return 1; }
   W=$(mktemp -d /tmp/drb-csound.XXXXXXXX) || return 1
   trap 'rm -rf "${W:?}"' EXIT
-  if [ "$src" = library ]; then src="$W/DrB Library.zip"; curl -fsSL "$base/library.zip" -o "$src" || { echo "The Library plugin could not be loaded. Check your internet connection."; return 1; }; fi
+  case "$src" in library|effects) k="$src"; src="$W/DrB $k.zip"; curl -fsSL "$base/$k.zip" -o "$src" || { echo "The plugin could not be loaded. Check your internet connection."; return 1; };; esac
   if [ -z "$src" ]; then
     ls "$HOME/Downloads" >/dev/null 2>&1 || { echo "Terminal may not open your Downloads folder. Allow it in System Settings, Privacy & Security, Files and Folders, and paste the line again."; return 1; }
     src=$(ls -td "$HOME/Downloads/"*" DrB plugin"* "$HOME/Downloads/"*" DrB app"* 2>/dev/null | grep -v crdownload | head -1)
@@ -35,7 +35,7 @@ main(){
     mkdir -p "$t/Contents/Resources/Instrument"; cp "$S/Instrument/"* "$t/Contents/Resources/Instrument/"
     put(){ plutil -replace "$1" -string "$2" "$t/Contents/Info.plist" || ok=0; }
     put CFBundleIdentifier "$id.$k"; put CFBundleName "$name"
-    if [ "$k" = component ]; then put AudioComponents.0.name "Csound: $name"; put AudioComponents.0.description "$about"; put AudioComponents.0.subtype "$sub"; fi
+    if [ "$k" = component ]; then put AudioComponents.0.name "Csound: $name"; put AudioComponents.0.description "$about"; put AudioComponents.0.subtype "$sub"; [ "$(val kind | head -1)" = fx ] && put AudioComponents.0.type aufx; fi
     xattr -cr "$t"
     if codesign --force --deep --sign - "$t" 2>"$W/sign.txt"; then
       mkdir -p "$d"; [ "$k" = vst3 ] && [ -d "$HOME/Library/Audio/Plug-Ins/VST3/$name.vst3/Contents/Resources/Instrument" ] && mv "$HOME/Library/Audio/Plug-Ins/VST3/$name.vst3" "$W/old/vst3-2" # an older one outside the folder Csound
