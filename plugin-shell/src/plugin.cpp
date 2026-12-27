@@ -155,9 +155,11 @@ struct P{clap_plugin pl;const clap_host*h;Shared S;Engine*E=nullptr;std::atomic<
 static P*self(const clap_plugin*p){return(P*)p->plugin_data;}
 // the instrument that the calling thread may look at: the sounding one while the plugin is active
 static const Instrument&now(P*s){return s->E?*s->E->I:*s->S.I;}
-static int count(P*s){return s->S.lib?(int)SLOTS:std::min((int)SLOTS,(int)s->S.I->p.size());}
+// Live lists the parameters by itself when there are 64 or fewer. An instrument leaves room for sustain, aftertouch and pitch bend, which are parameters in a VST3
+static int slots(){return BASE->fx?(int)SLOTS:(int)SLOTS-3;}
+static int count(P*s){return s->S.lib?slots():std::min(slots(),(int)s->S.I->p.size());}
 static uint32_t idAt(P*s,const Instrument&I,size_t i){return s->S.lib?(uint32_t)i+1:I.p[i].id;}
-static int find(P*s,const Instrument&I,uint32_t id){if(s->S.lib)return id>=1&&id<=SLOTS?(int)id-1:-1;for(size_t i=0;i<I.p.size();i++)if(I.p[i].id==id)return(int)i;return-1;}
+static int find(P*s,const Instrument&I,uint32_t id){if(s->S.lib)return id>=1&&id<=(uint32_t)slots()?(int)id-1:-1;for(size_t i=0;i<I.p.size();i++)if(I.p[i].id==id)return(int)i;return-1;}
 static double snap(const Param&p,double v){v=std::min(1.,std::max(0.,v));return p.steps>1?std::round(v*(p.steps-1))/(p.steps-1):v;}
 
 static bool init(const clap_plugin*){return true;}
@@ -209,8 +211,8 @@ static uint32_t lat(const clap_plugin*){return LAT;}
 static const clap_plugin_latency LA={lat};
 static uint32_t tail(const clap_plugin*){return INT32_MAX;} // a feedback delay can sound for as long as it likes
 static const clap_plugin_tail TA={tail};
-static uint32_t npc(const clap_plugin*,bool in){return in?1:0;}
-static bool npg(const clap_plugin*,uint32_t i,bool in,clap_note_port_info*o){if(!in||i)return false;memset(o,0,sizeof*o);o->supported_dialects=CLAP_NOTE_DIALECT_CLAP|CLAP_NOTE_DIALECT_MIDI;o->preferred_dialect=CLAP_NOTE_DIALECT_MIDI;snprintf(o->name,sizeof o->name,"MIDI in");return true;}
+static uint32_t npc(const clap_plugin*,bool in){return in&&!BASE->fx?1:0;} // an effect needs no notes
+static bool npg(const clap_plugin*,uint32_t i,bool in,clap_note_port_info*o){if(!in||i||BASE->fx)return false;memset(o,0,sizeof*o);o->supported_dialects=CLAP_NOTE_DIALECT_CLAP|CLAP_NOTE_DIALECT_MIDI;o->preferred_dialect=CLAP_NOTE_DIALECT_MIDI;snprintf(o->name,sizeof o->name,"MIDI in");return true;}
 static const clap_plugin_note_ports NP={npc,npg};
 static uint32_t pc(const clap_plugin*p){return(uint32_t)count(self(p));}
 static bool pi(const clap_plugin*q,uint32_t i,clap_param_info*o){auto s=self(q);const Instrument&I=*s->S.I;if((int)i>=count(s))return false;memset(o,0,sizeof*o);o->id=idAt(s,I,i);o->flags=CLAP_PARAM_IS_AUTOMATABLE;o->min_value=0;o->max_value=1;if(i<I.p.size()){auto&p=I.p[i];o->default_value=snap(p,p.def);snprintf(o->name,sizeof o->name,"%s",p.name.c_str());if(!s->S.lib)snprintf(o->module,sizeof o->module,"%s",p.module.c_str());}else snprintf(o->name,sizeof o->name,"Free %u",i+1);return true;}
@@ -219,6 +221,8 @@ static bool vt(const clap_plugin*q,clap_id id,double v,char*o,uint32_t n){const 
 static bool tv(const clap_plugin*q,clap_id id,const char*t,double*v){const Instrument&I=*self(q)->S.I;int i=find(self(q),I,id);if(i<0)return false;if((size_t)i>=I.p.size()){char*e;*v=strtod(t,&e);return e!=t;}auto&p=I.p[i];size_t m=p.text.size();for(size_t k=0;k<m;k++)if(p.text[k]==t){size_t e=k;while(e+1<m&&p.text[e+1]==t)e++;*v=m>1?.5*(k+e)/(m-1):0;*v=snap(p,*v);return true;}
   char*e;double x=strtod(t,&e);if(e==t)return false;double best=1e300;for(size_t k=0;k<m;k++){double d=std::fabs(atof(p.text[k].c_str())-x);if(d<best){best=d;*v=m>1?(double)k/(m-1):0;}}return m>0;}
 static void pf(const clap_plugin*p,const clap_input_events*in,const clap_output_events*o){auto s=self(p);if(in)for(uint32_t i=0,n=in->size(in);i<n;i++)event(s,in->get(in,i));outgoing(s,o);}
+// the parameter of the fader that listens to a MIDI controller, for a VST3
+extern "C" uint32_t drb_cc(const void*q,int cc){auto s=self((const clap_plugin*)q);const Instrument&I=*s->S.I;for(int i=0,n=std::min(count(s),(int)I.p.size());i<n;i++)if(s->S.ccof[i]==cc)return idAt(s,I,i);return 0xffffffffu;}
 static const clap_plugin_params PA={pc,pi,pv,vt,tv,pf};
 static bool sv(const clap_plugin*p,const clap_ostream*o){const Instrument&I=*self(p)->S.I;std::string t;if(self(p)->S.lib&&!I.lib){t="drbL1\n"+std::to_string(I.files.size())+"\n";for(auto&f:I.files)t+=f.first+"\t"+std::to_string(f.second.size())+"\n";for(auto&f:I.files)t+=f.second;}t+="drb1\n";char b[64];for(size_t i=0;i<I.p.size();i++){snprintf(b,sizeof b,"\t%.9g\t%d\n",self(p)->S.v[i].load(),self(p)->S.ccof[i].load());t+=I.p[i].ch+b;}size_t k=0;while(k<t.size()){auto n=o->write(o,t.data()+k,t.size()-k);if(n<=0)return false;k+=(size_t)n;}return true;}
 static bool ld(const clap_plugin*p,const clap_istream*in){std::string t;char b[4096];int64_t n;while((n=in->read(in,b,sizeof b))>0)t.append(b,(size_t)n);if(n<0)return false;
