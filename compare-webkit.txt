@@ -1,0 +1,61 @@
+ready 0.8 You hear A: Gbuzz Synth. Play, and switch with the space bar.
+ hear a A [1,"running",0.168,1.2] B [1,"running",0,1.2] lag 25
+ hear b A [1,"running",0,2.7] B [1,"running",0.085,2.7] lag 27
+change b ["cbg-gbuzz-synth","man-svfilter"]
+ready 0.9 You hear B: Resonant Filter with Three Outputs. Play, and switch with the space bar.
+ hear a A [1,"running",0.212,5.4] B [1,"running",0,2] lag 25
+ hear b A [1,"running",0,6.9] B [1,"running",0.256,3.4] lag 26
+change b ["cbg-gbuzz-synth","flx-record-play-table"]
+ready 1.0 You hear B: Record into a Table and Play It Back. Play, and switch with the space bar.
+ hear a A [1,"running",0.179,9.7] B [1,"running",0,6.3] lag 24
+ hear b A [1,"running",0,11.1] B [1,"running",0.265,7.7] lag 25
+change a ["floss-03c02","flx-record-play-table"]
+ready 0.9 You hear A: A Gate That Opens by Chance. Play, and switch with the space bar.
+ hear a A [1,"running",0.311,6.2] B [1,"running",0,10.4] lag 25
+ hear b A [1,"running",0,7.7] B [1,"running",0.227,11.9] lag 25
+change b ["floss-03c02","mod-flute1"]
+ready 0.9 You hear B: A Flute from Groups of Harmonics. Play, and switch with the space bar.
+ hear a A [1,"running",0.002,10.4] B [1,"running",0,6.2] lag 25
+ hear b A [1,"running",0,11.9] B [1,"running",0.169,7.6] lag 25
+change b ["floss-03c02","flx-record-play-table"]
+ready 1.0 You hear B: Record into a Table and Play It Back. Play, and switch with the space bar.
+ hear a A [1,"running",0.001,14.7] B [1,"running",0,6.2] lag 26
+ hear b A [1,"running",0,16.1] B [1,"running",0.28,7.6] lag 25
+change a ["orc-data-fm","flx-record-play-table"]
+ready 0.9 You hear A: FM for Data. Play, and switch with the space bar.
+ hear a A [1,"running",0.071,6.2] B [1,"running",0,10.4] lag 26
+ hear b A [1,"running",0,7.7] B [1,"running",0.222,11.8] lag 26
+change b ["orc-data-fm","man-samphold"]
+ready 1.0 You hear B: Sample and Hold. Play, and switch with the space bar.
+ hear a A [1,"running",0.089,10.5] B [1,"running",0,6.3] lag 26
+ hear b A [1,"running",0,12] B [1,"running",0.291,7.7] lag 25
+change b ["orc-data-fm","varo-74flute"]
+ready 0.9 You hear B: DX7 Flute. Play, and switch with the space bar.
+ hear a A [1,"running",0.083,14.7] B [1,"running",0,6.3] lag 26
+ hear b A [1,"running",0,16.1] B [1,"running",0.214,7.7] lag 25
+change a ["varo-61frhorn","varo-74flute"]
+ready 1.2 You hear A: DX7 French Horn. Play, and switch with the space bar.
+ hear a A [1,"running",0.201,6.4] B [1,"running",0,10.7] lag 25
+ hear b A [1,"running",0,7.9] B [1,"running",0.243,12.2] lag 25
+search pipe synth
+ready 1.3 You hear B: Pipe Synth. Play, and switch with the space bar.
+ hear a A [1,"running",0.263,11] B [1,"running",0,6.8] lag 25
+ hear b A [1,"running",0,12.4] B [1,"running",0.125,8.3] lag 25
+search tr-808
+ready 1.1 You hear B: TR-808. Play, and switch with the space bar.
+ hear a A [1,"running",0.214,15.3] B [1,"running",0,6.4] lag 25
+ hear b A [1,"running",0,16.8] B [1,"running",0.024,7.8] lag 25
+search feedback fm
+ready 1.2 You hear B: Feedback FM. Play, and switch with the space bar.
+ hear a A [1,"running",0.202,19.8] B [1,"running",0,6.3] lag 26
+ hear b A [1,"running",0,21.2] B [1,"running",0.244,7.7] lag 25
+all notes off before [[1,"running",0.278,22.6],[1,"running",0.201,9.1]] after [1,"running",0.001,25.1] [1,"running",0.002,11.7]
+panic before [[1,"running",0.235,25.8],[1,"running",0.186,12.3]] after ["loading","running"] ["loading","running"]
+ready 0.0 You hear both. Play, and switch with the space bar.
+ hear a A [1,"running",0.208,12] B [1,"running",0,4] lag 25
+ hear b A [1,"running",0,13.4] B [1,"running",0.234,5.5] lag 26
+sequencer key before 0.0176 after 0.0002
+sequencer shorter before 0.0274 after 0.0004
+sequencer gone before 0.0336 after 0.0005
+sequencer off before 0.0326 after 0.0007
+sequencer panic before 0.0249 after 0
