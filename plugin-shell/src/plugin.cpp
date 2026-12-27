@@ -141,7 +141,7 @@ struct P{clap_plugin pl;const clap_host*h;Shared S;Engine*E=nullptr;std::atomic<
 static P*self(const clap_plugin*p){return(P*)p->plugin_data;}
 // the instrument that the calling thread may look at: the sounding one while the plugin is active
 static const Instrument&now(P*s){return s->E?*s->E->I:*s->S.I;}
-static int count(P*s){return s->S.lib?(int)SLOTS:(int)s->S.I->p.size();}
+static int count(P*s){return s->S.lib?(int)SLOTS:std::min((int)SLOTS,(int)s->S.I->p.size());}
 static uint32_t idAt(P*s,const Instrument&I,size_t i){return s->S.lib?(uint32_t)i+1:I.p[i].id;}
 static int find(P*s,const Instrument&I,uint32_t id){if(s->S.lib)return id>=1&&id<=SLOTS?(int)id-1:-1;for(size_t i=0;i<I.p.size();i++)if(I.p[i].id==id)return(int)i;return-1;}
 static double snap(const Param&p,double v){v=std::min(1.,std::max(0.,v));return p.steps>1?std::round(v*(p.steps-1))/(p.steps-1):v;}
