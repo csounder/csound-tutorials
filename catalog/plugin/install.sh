@@ -1,19 +1,21 @@
 #!/bin/bash
 # Dr.B's Csound Instrument Library: makes a Mac plugin or app from an instrument that you exported in the Studio.
 # curl -fsSL SITE/catalog/plugin/install.sh | bash -s SITE/catalog/plugin [FILE.zip or folder]
+# With the word library in place of the file, it installs the one plugin with the whole Library in it.
 # It gets the shell (Csound in an Audio Unit, a VST3 and an app), puts the instrument into it, signs it on this Mac (ad hoc) and installs it.
 # An older version of the same plugin is moved into the temporary folder of this script, never deleted by its own name.
 main(){
   local base="${1:-https://csound-tutorials.netlify.app/catalog/plugin}" src="$2" keep="$HOME/Library/Application Support/DrB Csound" S P k d t
   [ "$(uname)" = Darwin ] || { echo "This is for a Mac."; return 1; }
+  W=$(mktemp -d /tmp/drb-csound.XXXXXXXX) || return 1
+  trap 'rm -rf "${W:?}"' EXIT
+  if [ "$src" = library ]; then src="$W/DrB Library.zip"; curl -fsSL "$base/library.zip" -o "$src" || { echo "The Library plugin could not be loaded. Check your internet connection."; return 1; }; fi
   if [ -z "$src" ]; then
     ls "$HOME/Downloads" >/dev/null 2>&1 || { echo "Terminal may not open your Downloads folder. Allow it in System Settings, Privacy & Security, Files and Folders, and paste the line again."; return 1; }
     src=$(ls -td "$HOME/Downloads/"*" DrB plugin"* "$HOME/Downloads/"*" DrB app"* 2>/dev/null | grep -v crdownload | head -1)
   fi
   [ -n "$src" ] || { echo "There is no exported instrument in your Downloads folder. Press Export in the Studio first."; return 1; }
-  echo; echo "Instrument: $(basename "$src")"
-  W=$(mktemp -d /tmp/drb-csound.XXXXXXXX) || return 1
-  trap 'rm -rf "${W:?}"' EXIT
+  echo; echo "$(basename "$src")"
   if [ -d "$src" ]; then S="$src"; else ditto -xk "$src" "$W/in" || { echo "The file could not be opened. Export it again."; return 1; }; S=$(find "$W/in" -maxdepth 3 -name drb.txt | head -1); S=$(dirname "$S"); fi
   [ -f "$S/drb.txt" ] && [ -f "$S/Instrument/instrument.csd" ] || { echo "This is not an instrument from the Studio. Export it again."; return 1; }
   val(){ awk -F'\t' -v k="$1" '$1==k{print $2}' "$S/drb.txt"; }

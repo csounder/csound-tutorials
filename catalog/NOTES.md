@@ -171,3 +171,11 @@ plugin-shell/ in the repository is one CLAP plugin with Csound 7 and libsndfile 
 ## No hanging notes (December 27, 2026)
 
 b3/panic.py patches midi.js and seq.js and every copy of them: the sequencer looks at a sounding note as it is now (changed key, moved, shortened, deleted), every note-on has its note-off, All notes off (also Escape) and Panic are on the panel and in the sequencer. In Compare the page itself makes the AudioContext of both sides during the press of a button (takeAC), because Safari keeps the sound of a frame suspended when only the page around it was pressed. .github/tests/compare.mjs checks this on the live site in Chrome, Firefox and WebKit.
+
+## Which synths answer (December 27, 2026)
+
+KEYS=1 python3 studio/nat.py plays short and long notes on six keys into every Studio CSD. studio/drop.json holds the ones that are silent or break (level.py leaves them out of ok.json); studio/slow.json holds the ones that need a long note, and the Studio, Compare and the Library plugin say so.
+
+## Dr.B's Library, the plugin (December 27, 2026)
+
+The same shell with catalog/plugin/library.zip in it (one line in Terminal: curl .../install.sh | bash -s .../plugin library). instrument.txt has the line "library 1": 192 parameters that take the names of the instrument of now. The window shows catalog/plugin/library.js from the site, or the copy in the plugin without the internet. A hidden Studio frame makes the instrument, PLUG.files packs it, the plugin writes it to Library/Application Support/DrB Csound/Instruments and compiles it beside the old one; the audio thread changes over at the end of a block. The state holds all the files, so a project opens on another Mac. Sources: cat/plugin/library; tests: plugin-shell/test/library.cpp.
