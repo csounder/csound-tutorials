@@ -26,6 +26,7 @@ jobs:
       - run: |
           set +e; mkdir -p out; cp .github/tests/compare.mjs . ; npm init -y >/dev/null; npm i playwright >/dev/null 2>&1
           [ ${{ matrix.e }} = chrome ] || npx playwright install --with-deps ${{ matrix.e }} >/dev/null 2>&1
+          [ ${{ runner.os }} = Linux ] && { sudo apt-get install -y pulseaudio pulseaudio-utils > /dev/null 2>&1; pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink; }
           for i in $(seq 40); do curl -sf https://csound-tutorials.netlify.app/catalog/compare/compare.js | grep -q takeAC && break; sleep 15; done; [ ${{ runner.os }} = Linux ] && X="xvfb-run -a"; $X node compare.mjs ${{ matrix.e }}
       - if: always()
         run: |
