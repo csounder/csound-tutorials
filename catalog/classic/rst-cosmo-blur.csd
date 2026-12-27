@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; rst-cosmo-blur.csd: COSMO: Spectral Blur
-; Bernt Isak Wærstad. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
+; Bernt Isak Wærstad. From The Csound Catalog: COSMO: Csound On Stage Musical Operator. Classic style.
 
 sr        =         44100
 ksmps     =         32

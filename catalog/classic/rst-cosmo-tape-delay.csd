@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; rst-cosmo-tape-delay.csd: COSMO: Tape Delay
-; Bernt Isak Wærstad. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
+; Bernt Isak Wærstad. From The Csound Catalog: COSMO: Csound On Stage Musical Operator. Classic style.
 
 sr        =         44100
 ksmps     =         32

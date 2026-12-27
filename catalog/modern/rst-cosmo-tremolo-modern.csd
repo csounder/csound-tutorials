@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // rst-cosmo-tremolo-modern.csd: COSMO: Tremolo
-// Bernt Isak Wærstad. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
+// Bernt Isak Wærstad. From The Csound Catalog: COSMO: Csound On Stage Musical Operator. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

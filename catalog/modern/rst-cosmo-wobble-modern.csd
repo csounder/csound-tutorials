@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // rst-cosmo-wobble-modern.csd: COSMO: Wobble
-// Alex Hofmann and Bernt Isak Wærstad. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
+// Alex Hofmann and Bernt Isak Wærstad. From The Csound Catalog: COSMO: Csound On Stage Musical Operator. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

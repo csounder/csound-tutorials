@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; rst-cosmo-random-delay.csd: COSMO: Random Delay
-; Alex Hofmann and Bernt Isak Wærstad. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
+; Alex Hofmann and Bernt Isak Wærstad. From The Csound Catalog: COSMO: Csound On Stage Musical Operator. Classic style.
 
 sr        =         44100
 ksmps     =         32
