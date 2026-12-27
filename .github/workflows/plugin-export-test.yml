@@ -1,4 +1,4 @@
-# Exports three instruments from the live Studio on a Mac, installs them with their own installer, and tests them.
+# Exports three instruments from the live Studio on a Mac, installs them with the line for Terminal, and tests them.
 name: Plugin export test
 on:
   workflow_dispatch:
@@ -18,11 +18,12 @@ jobs:
       - name: Test
         run: |
           set +e; mkdir -p out dl
-          for i in $(seq 40); do curl -sfI https://csound-tutorials.netlify.app/catalog/plugin/shell.zip > /dev/null && break; sleep 15; done; sleep 20
+          for i in $(seq 40); do curl -sfI https://csound-tutorials.netlify.app/catalog/plugin/install.sh > /dev/null && break; sleep 15; done; sleep 20
           cp .github/tests/export.mjs . && npm init -y > /dev/null && npm i playwright > /dev/null 2>&1 && npx playwright install webkit > /dev/null 2>&1
-          node export.mjs > out/export.txt 2>&1; cat out/export.txt
-          mkdir un; cd un; for z in ../dl/*.zip; do unzip -q "$z"; done; ls -R > ../out/files.txt; cd ..
-          for d in un/*/; do bash "$d/Install.command" >> out/install.txt 2>&1; done
+          export DRB_NO_OPEN=1; mkdir -p ~/Downloads
+          for i in 0 1 2 3; do node export.mjs $i >> out/export.txt 2>&1; cat line.txt >> out/install.txt; echo >> out/install.txt; bash -c "$(cat line.txt)" >> out/install.txt 2>&1; echo "exit $?" >> out/install.txt; sleep 2; done
+          cat out/export.txt out/install.txt; ls -R ~/Downloads > out/files.txt
+          for p in ~/Library/Audio/Plug-Ins/*/*.{component,vst3} ~/Applications/*.app; do codesign --verify --deep --strict "$p" 2>&1 && echo "signature ok $(basename "$p")"; done > out/sign.txt
           sleep 3; auval -a > out/list.txt 2>/dev/null; grep DrBL out/list.txt
           grep DrBL out/list.txt | while read t s m r; do auval -v $t $s $m < /dev/null > "out/auval-$s.txt" 2>&1; echo "auval $s $r: $?" >> out/result.txt; done
           curl -sL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip && unzip -q pv.zip

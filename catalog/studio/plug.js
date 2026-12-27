@@ -26,71 +26,53 @@ async function files(o){const D=JSON.parse(JSON.stringify(o.data)),V=Object.from
  const sa=m.indexOf('async function stop(',a);m=m.slice(0,a)+POWER+'async function stop(){}\n'+m.slice(b);if(!m.includes('go,halt,'))throw Error('The panel has changed.');
  m=m.replace('go,halt,','go,halt,draw1,learning:()=>!!learn,');
  out['panel.html']=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${es(flat(o.title))}</title><style>${(css+'\n'+st+'\n'+SC).replace(/<\/style/g,'')}
-html,body{margin:0;padding:0;background:#101116;overscroll-behavior:none}main{padding:7px 0}.syn{margin:0 6px;box-shadow:none!important}.rock,.pwr>span,.rec,.mi,.midin,.sv,.cb,.sa,.xp,.pw,[data-p=scope],.q-xb,.q-sw,.pex,.pim{display:none!important}.ml.stu:not(.syn-on){margin:0 10px;padding:14px}</style></head>
+html,body{margin:0;padding:0;background:#101116;overscroll-behavior:none}main{padding:7px 0}.syn{margin:0 6px;box-shadow:none!important}.rock,.pwr>span,.rec,.mi,.midin,.sv,.cb,.sa,.xp,.xa,.pw,[data-p=scope],.q-xb,.q-sw,.pex,.pim{display:none!important}.ml.stu:not(.syn-on){margin:0 10px;padding:14px}</style></head>
 <body><main><div class="ml stu" id="midilab"></div></main><script>try{localStorage.setItem('csound-style','"classic"')}catch(e){}
 self.MIDI=${js(D)};self.HOSTP=${js(has.map(c=>c.ch))};${HOST}<\/script>
 <script>${m.replace(/<\/script/g,'<\\/script')}<\/script><script>${SJ.replace(/<\/script/g,'<\\/script')}
 (()=>{const K='drb-look-plug-'+${js(o.id)},o={title:${js(flat(o.title))},by:${js(flat(o.by))},key:K,changed:v=>q.value=v};const l=document.createElement('label');l.className='f lk0';l.innerHTML='Panel<select><option value="">Studio</option>'+Object.entries(SYNTH.LOOKS).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select>';document.querySelector('.ml .top').append(l);const q=l.querySelector('select');q.onchange=()=>{try{localStorage.setItem(K,q.value)}catch(e){}if(q.value)SYNTH.mount(q.value,o);else SYNTH.unmount()};let k=null;try{k=localStorage.getItem(K)}catch(e){}if(k==null)k=${js(o.look||'')};if(k)SYNTH.mount(k,o);q.value=k;midiLab.power();HOST.S('ready')})()<\/script></body></html>`;
  return out}
-/* ---- zip: the shell is read entry by entry, so its packed parts, rights and links stay as GitHub made them ---- */
-const CT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})(),crc=u=>{let c=~0;for(const b of u)c=CT[(c^b)&255]^(c>>>8);return~c>>>0},E=new TextEncoder,TD=new TextDecoder;
-const pass=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer());
-function read(u){const v=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('The shell of the plugin is damaged.');const n=v.getUint16(e+10,true),L=[];let p=v.getUint32(e+16,true);for(let i=0;i<n;i++){const nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),o=v.getUint32(p+42,true),cs=v.getUint32(p+20,true),d=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true);L.push({n:TD.decode(u.subarray(p+46,p+46+nl)),m:v.getUint16(p+10,true),crc:v.getUint32(p+16,true),us:v.getUint32(p+24,true),x:v.getUint32(p+38,true),d:u.subarray(d,d+cs)});p+=46+nl+xl+cl}return L}
-const text=async e=>TD.decode(e.m?await pass(e.d,new DecompressionStream('deflate-raw')):e.d),file=async(n,b,mode=0o644)=>{const u=typeof b==='string'?E.encode(b):new Uint8Array(await new Blob([b]).arrayBuffer()),z=await pass(u,new CompressionStream('deflate-raw')),k=z.length<u.length;return{n,m:k?8:0,crc:crc(u),us:u.length,x:((0o100000|mode)<<16)>>>0,d:k?z:u}};
-function write(L){const P=[],C=[];let o=0;const now=new Date,dt=((now.getFullYear()-1980)<<9|(now.getMonth()+1)<<5|now.getDate())&65535,tm=now.getHours()<<11|now.getMinutes()<<5;for(const e of L){const n=E.encode(e.n),h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,2048,true);v.setUint16(8,e.m,true);v.setUint16(10,tm,true);v.setUint16(12,dt,true);v.setUint32(14,e.crc,true);v.setUint32(18,e.d.length,true);v.setUint32(22,e.us,true);v.setUint16(26,n.length,true);h.set(n,30);const c=new Uint8Array(46+n.length),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,0x031e,true);c.set(h.subarray(4,30),6);w.setUint32(38,e.x,true);w.setUint32(42,o,true);c.set(n,46);P.push(h,e.d);C.push(c);o+=h.length+e.d.length}const s=C.reduce((a,c)=>a+c.length,0),z=new Uint8Array(22),y=new DataView(z.buffer);y.setUint32(0,0x06054b50,true);y.setUint16(8,L.length,true);y.setUint16(10,L.length,true);y.setUint32(12,s,true);y.setUint32(16,o,true);return new Blob([...P,...C,z],{type:'application/zip'})}
-/* ---- one instrument in the shell ---- */
+/* ---- the download: only the instrument, no program. Chrome holds back a ZIP file with unsigned programs in it. install.sh gets the shell, puts the instrument into it, signs it and installs it ---- */
+const CT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})(),crc=u=>{let c=~0;for(const b of u)c=CT[(c^b)&255]^(c>>>8);return~c>>>0},E=new TextEncoder;
+const file=async(n,b)=>{const u=typeof b==='string'?E.encode(b):new Uint8Array(await new Blob([b]).arrayBuffer()),z=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()),k=z.length<u.length;return{n,m:k?8:0,crc:crc(u),us:u.length,x:(0o100644<<16)>>>0,d:k?z:u}};
+function write(L){const P=[],C=[];let o=0;const now=new Date,dt=((now.getFullYear()-1980)<<9|(now.getMonth()+1)<<5|now.getDate())&65535,tm=now.getHours()<<11|now.getMinutes()<<5|now.getSeconds()>>1;for(const e of L){const n=E.encode(e.n),h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,2048,true);v.setUint16(8,e.m,true);v.setUint16(10,tm,true);v.setUint16(12,dt,true);v.setUint32(14,e.crc,true);v.setUint32(18,e.d.length,true);v.setUint32(22,e.us,true);v.setUint16(26,n.length,true);h.set(n,30);const c=new Uint8Array(46+n.length),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,0x031e,true);c.set(h.subarray(4,30),6);w.setUint32(38,e.x,true);w.setUint32(42,o,true);c.set(n,46);P.push(h,e.d);C.push(c);o+=h.length+e.d.length}const s=C.reduce((a,c)=>a+c.length,0),z=new Uint8Array(22),y=new DataView(z.buffer);y.setUint32(0,0x06054b50,true);y.setUint16(8,L.length,true);y.setUint16(10,L.length,true);y.setUint32(12,s,true);y.setUint32(16,o,true);return new Blob([...P,...C,z],{type:'application/zip'})}
 const code=s=>{let h=2166136261;for(const c of E.encode(s))h=Math.imul(h^c,16777619)>>>0;const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let r='';for(let i=0;i<4;i++){r+=A[h%62];h=Math.floor(h/62)}return r},clean=t=>flat(t).replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().replace(/^\.+/,'')||'Instrument';
-const setk=(x,k,v)=>x.replace(new RegExp(`(<key>${k}</key>\\s*<string>)[^<]*(</string>)`,'g'),(_,a,b)=>a+es(v)+b);
-const KIND={component:'Audio Unit',vst3:'VST3',app:'app'};
-async function pack(o,kinds,say=()=>{}){say('The instrument is being prepared.');const F=await files(o),T=clean(o.title);say('The plugin shell is loading.');const S=read(new Uint8Array(await get('../plugin/shell.zip','arrayBuffer'))),bid='com.richardboulanger.library.'+o.id.replace(/[^\w-]/g,'-').replace(/_/g,'-'),dir=T+' for Mac/',L=[];
- for(const k of kinds){const b=S.filter(e=>e.n.split('/')[0].endsWith('.'+k)&&!e.n.includes('_CodeSignature/'));if(!b.length)throw Error(`The shell has no ${KIND[k]}.`);const top=b[0].n.split('/')[0];
-  for(const e of b){const n=dir+T+'.'+k+e.n.slice(top.length);if(e.n===top+'/Contents/Info.plist'){let x=await text(e);x=setk(x,'CFBundleIdentifier',bid+'.'+k);x=setk(x,'CFBundleName',T);x=setk(x,'name',"DrB Csound: "+T);x=setk(x,'description',`${flat(o.title)}, by ${flat(o.by)||'an unknown author'}`);x=setk(x,'subtype',code(o.id));L.push(await file(n,x))}else L.push({...e,n})}
-  const r=dir+T+'.'+k+'/Contents/Resources/';for(const f in F)L.push(await file(r+'Instrument/'+f,F[f]))}
- L.push(await file(dir+'Install.command',INSTALL,0o755),await file(dir+'READ ME FIRST.txt',README(T,flat(o.by),kinds)));return write(L)}
-const INSTALL=`#!/bin/bash
-# Signs the plugins in this folder on your own Mac (an "ad hoc" signature) and puts them where music programs look for them.
-cd "$(dirname "$0")" || exit 1
-C="$HOME/Library/Audio/Plug-Ins/Components"; V="$HOME/Library/Audio/Plug-Ins/VST3"; A="$HOME/Applications"; ok=1
-put(){ # file, folder
-  [ -e "$1" ] || return
-  mkdir -p "$2"; rm -rf "$2/$(basename "$1")"; cp -R "$1" "$2/" || { ok=0; return; }
-  xattr -cr "$2/$(basename "$1")"
-  if codesign --force --deep --sign - "$2/$(basename "$1")" 2>/tmp/drb-sign.txt; then echo "Installed and signed: $2/$(basename "$1")"; else cat /tmp/drb-sign.txt; ok=0; fi
-}
-echo; for f in *.component; do put "$f" "$C"; done; for f in *.vst3; do put "$f" "$V"; done; for f in *.app; do put "$f" "$A"; done
-killall -9 AudioComponentRegistrar 2>/dev/null
-echo; if [ $ok = 1 ]; then echo "Done. Start your music program again. If it does not show the plugin, let it scan its plugins again."; else echo "Something went wrong. The lines above say what."; fi; echo
-`;
-const README=(t,by,k)=>`${t}${by?', by '+by:''}
+const base=()=>new URL('../plugin',location.href).href,line=()=>`curl -fsSL ${base()}/install.sh | bash -s ${base()}`,fname=(t,app)=>`${clean(t)} DrB ${app?'app':'plugin'}`;
+async function pack(o,kinds,say=()=>{}){say('The instrument is being prepared.');const F=await files(o),T=clean(o.title),app=kinds.includes('app'),dir=fname(o.title,app)+'/',L=[];
+ L.push(await file(dir+'drb.txt',[`name\t${T}`,`id\tcom.richardboulanger.library.${o.id.replace(/[^\w-]|_/g,'-')}`,`subtype\t${code(o.id)}`,`about\t${flat(o.title)}, by ${flat(o.by)||'an unknown author'}`,...kinds.map(k=>'make\t'+k)].join('\n')+'\n'),await file(dir+'READ ME FIRST.txt',README(T,flat(o.by),app)));for(const f in F)L.push(await file(dir+'Instrument/'+f,F[f]));return write(L)}
+const README=(t,by,app)=>`${t}${by?', by '+by:''}
 Made with Dr.B's Csound Instrument Library, csound-tutorials.netlify.app
 
-INSTALL IT (one minute)
+INSTALL IT ON YOUR MAC (one minute)
 
-1. Open the program Terminal (press Command and Space, type Terminal, press Return).
-2. Type the word bash and a space. Do not press Return yet.
-3. Drag the file Install.command from this folder into the Terminal window.
-4. Press Return.
+1. Leave this download in your Downloads folder.
+2. Open the program Terminal (press Command and Space, type Terminal, press Return).
+3. Copy the next line, paste it into Terminal, and press Return:
 
-${k.includes('component')?'The Audio Unit goes to your Library folder, Audio/Plug-Ins/Components (Logic, GarageBand, Live, MainStage).\n':''}${k.includes('vst3')?'The VST3 goes to your Library folder, Audio/Plug-Ins/VST3 (Live, Cubase, Reaper, Bitwig, Studio One).\n':''}${k.includes('app')?'The app goes to the folder Applications in your home folder. It has its audio and MIDI settings in the first menu.\n':''}Then start your music program again. In Live, turn on Audio Units and VST3 in Settings, Plug-Ins, and press Rescan.
+${line()}
 
-WHAT THE INSTALLER DOES
+If your Mac asks whether Terminal may open your Downloads folder, choose Allow.
 
-A Mac runs only programs that are signed. This plugin was put together in your browser, so nobody has signed it yet. The installer signs it on your own Mac with an ad hoc signature. That costs nothing and needs no Apple account.
+${app?'The app goes to the folder Applications in your home folder and opens at once. It has its audio and MIDI settings in the first menu.':'The Audio Unit goes to your Library folder, Audio/Plug-Ins/Components (Logic, GarageBand, MainStage, Live, Reaper).\nThe VST3 goes to your Library folder, Audio/Plug-Ins/VST3 (Live, Reaper, Cubase, Bitwig, Studio One).\nThen start your music program again. In Live, turn on Audio Units and VST3 in Settings, Plug-Ins, and press Rescan.'}
 
-THE SAME BY HAND
+WHAT THE LINE DOES
 
-Copy the files into the folders above. Then type these lines in Terminal, with your own path in place of the example:
+It takes the newest instrument from your Downloads folder, gets the plugin shell with Csound inside from the site of the Library, puts the instrument into it, and signs it on your own Mac with an ad hoc signature. That costs nothing and needs no Apple account.
 
-xattr -cr ~/Library/Audio/Plug-Ins/Components/"${t}.component"
-codesign --force --deep --sign - ~/Library/Audio/Plug-Ins/Components/"${t}.component"
+THE SIGNATURE BY HAND
+
+If your Mac ever refuses the ${app?'app':'plugin'}, type these two lines, with the path of the file:
+
+xattr -cr ${app?`~/Applications/"${t}.app"`:`~/Library/Audio/Plug-Ins/Components/"${t}.component"`}
+codesign --force --deep --sign - ${app?`~/Applications/"${t}.app"`:`~/Library/Audio/Plug-Ins/Components/"${t}.component"`}
 
 GIVE IT TO A FRIEND
 
-Send the whole folder as you downloaded it. Your friend runs Install.command too, because a Mac blocks a downloaded plugin that has no signature from Apple's program. To sell a plugin or to give it to many people without these steps, you need an Apple Developer ID and Apple's notarization.
+Send this download, not the finished ${app?'app':'plugin'}. Your friend puts it into the Downloads folder and does the same three steps.
 
 THE LICENSES
 
-The plugin has Csound and libsndfile inside. Both are free software under the LGPL 2.1. The source of the plugin and the steps to build it again are at github.com/csounder/csound-tutorials, in the folder plugin-shell. The instrument belongs to its author.
+The ${app?'app':'plugin'} has Csound and libsndfile inside. Both are free software under the LGPL 2.1. The source and the steps to build it again are at github.com/csounder/csound-tutorials, in the folder plugin-shell. The instrument belongs to its author.
 VST is a trademark of Steinberg Media Technologies GmbH.
 `;
-return{files,pack,clean}})();
+return{files,pack,clean,line,fname}})();

@@ -13,7 +13,7 @@ async function make(o){const SC=o.data.score,D=JSON.parse(JSON.stringify(o.data)
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${es(o.title)}</title><meta name="author" content="${es(o.by)}"><meta name="generator" content="Dr.B's Csound Instrument Library">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3bd6'/%3E%3Cpath d='M4 16c3-12 6-12 8 0s5 12 8 0 5-12 8 0' fill='none' stroke='%23ffd21f' stroke-width='3'/%3E%3C/svg%3E">
 <style>${(css+'\n'+st).replace(/<\/style/g,'')}
-body{margin:0}.apph{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;padding:18px 0 0}.apph h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem)}.apph p{margin:0;color:var(--soft)}.cb,.sa,.xp{display:none}footer p{font-size:14px;color:var(--soft)}.ml{margin-top:14px}
+body{margin:0}.apph{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;padding:18px 0 0}.apph h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem)}.apph p{margin:0;color:var(--soft)}.cb,.sa,.xp,.xa{display:none}footer p{font-size:14px;color:var(--soft)}.ml{margin-top:14px}
 ${SC2}
 .apph.no{display:none}.w{max-width:1240px}</style></head>
 <body><main><div class="w"><div class="apph"><h1>${es(o.title)}</h1><p>${es(o.by)}</p></div><div id="st"><div class="ml stu" id="midilab"></div></div></div></main>
