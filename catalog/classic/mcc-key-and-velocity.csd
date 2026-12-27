@@ -12,13 +12,13 @@ nchnls    =         2
 0dbfs     =         1
 
           instr     1              ; SIMPLE BEEP INSTRUMENT - CAN BE ACTIVATED VIA A CONNECTED MIDI KEYBOARD
-icps      =         cpsmidinn(p4)  ; THE OPCODE 'CPSMIDI' OUTPUTS A CYCLES-PER-SECOND REPRESENTATION OF A RECEIVED MIDI NOTE.
+icps      =         cpsmidinn(p4)  ; with a MIDI keyboard: icps cpsmidi
 ; IN THIS EXAMPLE I HAVE CALLED THE OUTPUT VARIABLE 'ICPS'.
 ; 'CPSMIDI' TAKES NO INPUT ARGUMENTS.
 ; E.G. IF A4 IS STRUCK ICPS WILL EQUAL 440
 
 iscale    =         0.2
-iamp      =         iscale*p5/127
+iamp      =         iscale*p5/127  ; with a MIDI keyboard: iamp ampmidi iscale
 ; THE OPCODE 'AMPMIDI' OUTPUTS A VALUE (IN THIS CASE CALLED IAMP) CORRESPONDING TO THE
 ; KEY VELOCITY OF A RECEIVED NOTE ON MESSAGE.
 ; THE FIRST ,AND ONLY OBLIGATORY ARGUMENT RESCALES THE RECEIVED VELOCITY VALUE (WHICH WOULD

@@ -3135,7 +3135,7 @@
    ],
    "sound": {
     "brightness": 0.87,
-    "attack": 0.19,
+    "attack": 0.2,
     "noisiness": 0.47,
     "pitch_clarity": 0.72,
     "movement": 0.56
@@ -6316,7 +6316,7 @@
     "berklee-fmresonspace"
    ],
    "sound": {
-    "brightness": 0.16,
+    "brightness": 0.15,
     "attack": 0.4,
     "noisiness": 0.29,
     "pitch_clarity": 0.57,
@@ -7089,7 +7089,7 @@
     "mdm-geo-scan"
    ],
    "sound": {
-    "brightness": 0.27,
+    "brightness": 0.26,
     "attack": 0.26,
     "noisiness": 0.5,
     "pitch_clarity": 0.29,
@@ -7908,7 +7908,7 @@
     "syl-shift-xor-mod"
    ],
    "sound": {
-    "brightness": 0.35,
+    "brightness": 0.34,
     "attack": 0.98,
     "noisiness": 0.34,
     "pitch_clarity": 0.64,
@@ -7999,7 +7999,7 @@
     "accci-40_60_1"
    ],
    "sound": {
-    "brightness": 0.33,
+    "brightness": 0.32,
     "attack": 0.19,
     "noisiness": 0.18,
     "pitch_clarity": 0.74,
@@ -9093,8 +9093,8 @@
    ],
    "sounds_like": [
     "jou-risset-arpeggio",
-    "book-tscst9",
     "accci-02_43_1",
+    "book-tscst9",
     "mikelson-firsttest",
     "floss-04c04",
     "floss-03h02-macro-6partials"
@@ -9876,7 +9876,7 @@
     "attack": 0.96,
     "noisiness": 0.08,
     "pitch_clarity": 0.98,
-    "movement": 0.25
+    "movement": 0.24
    },
    "duration_seconds": 15.0,
    "opcodes": [
@@ -12675,11 +12675,11 @@
    "same_family": [],
    "sounds_like": [
     "drv-classic-waveshapes",
-    "mcc-bend-basic",
     "mcc-remap-controller",
     "berklee-class7",
     "berklee-tt7",
-    "cfl-moronic"
+    "cfl-moronic",
+    "cfl-fmpercflute"
    ],
    "sound": {
     "brightness": 0.62,
@@ -13262,7 +13262,7 @@
     "brightness": 0.87,
     "attack": 0.45,
     "noisiness": 0.0,
-    "pitch_clarity": 0.99,
+    "pitch_clarity": 1.0,
     "movement": 0.04
    },
    "duration_seconds": 27.5,
@@ -13804,7 +13804,7 @@
     "attack": 0.88,
     "noisiness": 0.38,
     "pitch_clarity": 0.43,
-    "movement": 0.22
+    "movement": 0.21
    },
    "duration_seconds": 9.0,
    "opcodes": [
@@ -15490,7 +15490,7 @@
     "cps-elkins-boston-vice"
    ],
    "sound": {
-    "brightness": 0.34,
+    "brightness": 0.33,
     "attack": 0.7,
     "noisiness": 0.94,
     "pitch_clarity": 0.14,
@@ -16359,7 +16359,7 @@
    "sound": {
     "brightness": 0.74,
     "attack": 0.23,
-    "noisiness": 0.04,
+    "noisiness": 0.03,
     "pitch_clarity": 0.94,
     "movement": 0.14
    },
@@ -16625,7 +16625,7 @@
     "syn-cross-fm-vuvuzela",
     "net-sodderstpt",
     "mod-fm-grain-both",
-    "syn-chebyshev-poly"
+    "man-chebyshevpoly"
    ],
    "sound": {
     "brightness": 0.67,
@@ -17692,8 +17692,8 @@
     "rst-piano-envelope",
     "mcc-clavinet",
     "cbg-vibraphone",
-    "mdm-micro-tables",
-    "mcc-tune-the-keys"
+    "mcc-tune-the-keys",
+    "mdm-micro-tables"
    ],
    "sound": {
     "brightness": 0.64,
@@ -18497,8 +18497,8 @@
     "accci-45_01_8",
     "hrt-trigger-gate",
     "accci-45_01_10",
-    "hrt-trigger-gate-k",
     "mod-trigger-gate",
+    "hrt-trigger-gate-k",
     "mod-riff1"
    ],
    "sound": {
@@ -18560,8 +18560,8 @@
    "sounds_like": [
     "accci-45_01_8",
     "hrt-trigger-gate",
-    "mod-trigger-gate",
     "hrt-trigger-gate-k",
+    "mod-trigger-gate",
     "mod-riff1",
     "dodge-48rep"
    ],
@@ -21757,8 +21757,8 @@
    "same_family": [],
    "sounds_like": [
     "mit-table",
-    "hrt-tied-notes",
     "mod-note-tricks",
+    "hrt-tied-notes",
     "man-sc-lag",
     "mit-magtrumpet",
     "man-farey"
@@ -22660,7 +22660,7 @@
     "attack": 0.25,
     "noisiness": 0.01,
     "pitch_clarity": 0.97,
-    "movement": 0.04
+    "movement": 0.03
    },
    "duration_seconds": 4.0,
    "opcodes": [
@@ -23386,8 +23386,8 @@
    "sounds_like": [
     "accci-15_01_1",
     "sumy-octavematching",
-    "man-expon",
     "man-line",
+    "man-expon",
     "bks-zucco-endless-melody",
     "cfl-clavitar"
    ],
@@ -23469,8 +23469,8 @@
     "cps-borges-sonatina",
     "kung-xanadu",
     "harrington-dx712",
-    "mdm-bp-saw",
-    "rcb-no-future"
+    "rcb-no-future",
+    "mdm-bp-saw"
    ],
    "sound": {
     "brightness": 0.68,
@@ -23958,7 +23958,7 @@
    ],
    "sound": {
     "brightness": 0.69,
-    "attack": 0.09,
+    "attack": 0.1,
     "noisiness": 0.32,
     "pitch_clarity": 0.63,
     "movement": 0.28
@@ -24086,7 +24086,7 @@
    ],
    "sound": {
     "brightness": 0.15,
-    "attack": 0.21,
+    "attack": 0.22,
     "noisiness": 0.65,
     "pitch_clarity": 0.11,
     "movement": 0.27
@@ -24174,8 +24174,8 @@
    "sounds_like": [
     "cook-stereoizer",
     "varga-limit421",
-    "varga-comp_421",
     "varga-limit401",
+    "varga-comp_421",
     "cook-thruzero",
     "fxm-dodge-filters"
    ],
@@ -24350,7 +24350,7 @@
     "attack": 0.98,
     "noisiness": 0.07,
     "pitch_clarity": 0.86,
-    "movement": 0.07
+    "movement": 0.06
    },
    "duration_seconds": 3.0,
    "opcodes": [
@@ -25264,8 +25264,8 @@
    "same_family": [],
    "sounds_like": [
     "cook-waveshaper1",
-    "varga-comp_421",
     "varga-limit401",
+    "varga-comp_421",
     "varga-limit421",
     "cook-stereoizer",
     "cook-valve"
@@ -25680,7 +25680,7 @@
     "cook-0multifx1",
     "cook-slewlimiter",
     "varga-limit421",
-    "varga-limit401"
+    "varga-comp_421"
    ],
    "sound": {
     "brightness": 0.17,
@@ -26042,7 +26042,7 @@
     "jou-midi-studio"
    ],
    "sound": {
-    "brightness": 0.08,
+    "brightness": 0.07,
     "attack": 0.26,
     "noisiness": 0.25,
     "pitch_clarity": 0.69,
@@ -27118,7 +27118,7 @@
     "mv3-recursive-eq"
    ],
    "sound": {
-    "brightness": 0.37,
+    "brightness": 0.36,
     "attack": 0.68,
     "noisiness": 0.44,
     "pitch_clarity": 0.53,
@@ -28644,7 +28644,7 @@
     "man-multitap"
    ],
    "sound": {
-    "brightness": 0.04,
+    "brightness": 0.03,
     "attack": 0.91,
     "noisiness": 0.9,
     "pitch_clarity": 0.72,
@@ -28889,8 +28889,8 @@
    "sounds_like": [
     "cook-stereoizer",
     "varga-limit421",
-    "varga-comp_421",
     "varga-limit401",
+    "varga-comp_421",
     "cook-flangerx",
     "cook-0multifx1"
    ],
@@ -29823,8 +29823,8 @@
    ],
    "sounds_like": [
     "cps-walendowski-sea",
-    "fxm-strange-filter",
     "man-nlfilt",
+    "fxm-strange-filter",
     "mcc-flanger-tzero",
     "berklee-toot21",
     "laz-leaky-noise"
@@ -30734,8 +30734,8 @@
     "net-kr1",
     "berklee-oops3",
     "orc-risset-collection",
-    "syn-band-limited-ex-2",
-    "man-mpulserb"
+    "man-mpulserb",
+    "syn-band-limited-ex-2"
    ],
    "sound": {
     "brightness": 0.99,
@@ -31242,7 +31242,7 @@
    "sound": {
     "brightness": 0.7,
     "attack": 0.09,
-    "noisiness": 0.35,
+    "noisiness": 0.36,
     "pitch_clarity": 0.74,
     "movement": 0.17
    },
@@ -41125,7 +41125,7 @@
     "varga-limit411",
     "cook-valve",
     "cook-0multifx1",
-    "varga-limit401"
+    "varga-comp_421"
    ],
    "sound": {
     "brightness": 0.19,
@@ -43844,7 +43844,7 @@
    ],
    "sound": {
     "brightness": 0.66,
-    "attack": 0.14,
+    "attack": 0.15,
     "noisiness": 0.72,
     "pitch_clarity": 0.19,
     "movement": 0.38
@@ -44718,8 +44718,8 @@
     "accci-15_01_1",
     "man-poisson-cucchi",
     "fxm-sampler-keyboard",
-    "cfl-clavitar",
     "cfl-pluckedstring",
+    "cfl-clavitar",
     "ct3-akbari-pvs-ratios"
    ],
    "sound": {
@@ -44884,7 +44884,7 @@
    ],
    "sound": {
     "brightness": 0.47,
-    "attack": 0.34,
+    "attack": 0.35,
     "noisiness": 0.64,
     "pitch_clarity": 0.24,
     "movement": 0.52
@@ -45527,7 +45527,7 @@
     "attack": 0.93,
     "noisiness": 0.94,
     "pitch_clarity": 0.32,
-    "movement": 0.69
+    "movement": 0.68
    },
    "duration_seconds": 8.7,
    "opcodes": [
@@ -46004,7 +46004,7 @@
    ],
    "sound": {
     "brightness": 0.67,
-    "attack": 0.07,
+    "attack": 0.08,
     "noisiness": 0.31,
     "pitch_clarity": 0.56,
     "movement": 0.27
@@ -49352,7 +49352,7 @@
     "brightness": 0.0,
     "attack": 0.65,
     "noisiness": 0.11,
-    "pitch_clarity": 0.98,
+    "pitch_clarity": 0.99,
     "movement": 0.2
    },
    "duration_seconds": 9.0,
@@ -49812,8 +49812,8 @@
    "same_family": [],
    "sounds_like": [
     "man-nlfilt2",
-    "fxm-strange-filter",
     "man-nlfilt",
+    "fxm-strange-filter",
     "rst-antosca-stretch-drum",
     "mikelson-fracflt",
     "syn-chime"
@@ -49871,8 +49871,8 @@
     "mit-upper",
     "syn-band-limited-ex-1",
     "man-vco2init",
-    "hrt-mandelbrot-notes",
     "mod-mandel-man",
+    "hrt-mandelbrot-notes",
     "syn-band-limited-ex-8"
    ],
    "sound": {
@@ -49935,7 +49935,7 @@
     "attack": 0.06,
     "noisiness": 0.17,
     "pitch_clarity": 0.95,
-    "movement": 0.19
+    "movement": 0.18
    },
    "duration_seconds": 2.0,
    "opcodes": [
@@ -51077,7 +51077,7 @@
     "berklee-explosion",
     "mv3-six-slider-bank",
     "mta-trapped-shaking-chord",
-    "cps-sofia-mir"
+    "bkx-trapped-midi-5"
    ],
    "sound": {
     "brightness": 0.13,
@@ -52208,9 +52208,9 @@
    "sounds_like": [
     "ct3-mono-synth",
     "comajuncosas-karplusmath",
-    "drv-yellow",
     "dodge-karpls",
     "book-pinkston",
+    "drv-yellow",
     "cqt-phase-mod-synth"
    ],
    "sound": {
@@ -52372,13 +52372,13 @@
     "man-trigexpseg",
     "berklee-ampmod",
     "cps-hunkins-et-vitam",
-    "mv3-gen-34"
+    "accci-01_01_5"
    ],
    "sound": {
     "brightness": 0.51,
     "attack": 0.27,
     "noisiness": 0.03,
-    "pitch_clarity": 0.96,
+    "pitch_clarity": 0.97,
     "movement": 0.04
    },
    "duration_seconds": 2.0,
@@ -53433,11 +53433,11 @@
    "same_family": [],
    "sounds_like": [
     "book-spjutpw",
+    "mcc-table-controller",
     "jean-quantise",
     "cqt-expon-sweep",
     "ckc-sines-in-hertz",
-    "man-pdclip",
-    "berklee-subtract"
+    "man-pdclip"
    ],
    "sound": {
     "brightness": 0.24,
@@ -54007,15 +54007,15 @@
    "corrections": "It has no sound file of its own. The recording here comes from the DVD.",
    "same_family": [],
    "sounds_like": [
-    "varga-comp_421",
     "varga-limit401",
+    "varga-comp_421",
     "cook-stereoizer",
     "cook-thruzero",
     "cook-waveshaper1",
     "varga-limit411"
    ],
    "sound": {
-    "brightness": 0.19,
+    "brightness": 0.18,
     "attack": 0.87,
     "noisiness": 0.88,
     "pitch_clarity": 0.49,
@@ -55589,7 +55589,7 @@
    ],
    "sound": {
     "brightness": 0.23,
-    "attack": 0.35,
+    "attack": 0.36,
     "noisiness": 0.93,
     "pitch_clarity": 0.28,
     "movement": 0.88
@@ -57129,8 +57129,8 @@
     "berklee-ctrnoise",
     "mcc-haiku-3",
     "mod-can-it-be",
-    "fxm-track-pitch",
     "orc-nazor-scales",
+    "fxm-track-pitch",
     "ct3-berry-tempest"
    ],
    "sound": {
@@ -57330,8 +57330,8 @@
     "bkx-vs-four-poles",
     "cln-whistling",
     "sumy-freqresponseofear",
-    "mod-schedule-patterns",
-    "hrt-patterns"
+    "hrt-patterns",
+    "mod-schedule-patterns"
    ],
    "sound": {
     "brightness": 0.89,
@@ -57759,11 +57759,11 @@
    "same_family": [],
    "sounds_like": [
     "mod-sonata-minuet",
+    "mcc-bend-sine",
     "jou-futile-4",
     "cps-ffitch-distance",
     "smd-six-operator-piano",
-    "mcc-haiku-4",
-    "mdm-bp-swarm"
+    "mcc-haiku-4"
    ],
    "sound": {
     "brightness": 0.39,
@@ -60814,7 +60814,7 @@
     "attack": 0.86,
     "noisiness": 0.97,
     "pitch_clarity": 0.08,
-    "movement": 0.67
+    "movement": 0.66
    },
    "duration_seconds": 27.5,
    "opcodes": [
@@ -61997,7 +61997,7 @@
    ],
    "sound": {
     "brightness": 0.83,
-    "attack": 0.1,
+    "attack": 0.11,
     "noisiness": 0.62,
     "pitch_clarity": 0.15,
     "movement": 0.95
@@ -65055,8 +65055,8 @@
     "rst-drc-analog-bass",
     "rst-metal-table",
     "drv-modulated-delays",
-    "mcc-table-controller",
-    "mcc-lava-lamp"
+    "mcc-lava-lamp",
+    "drv-morphing-loopseg"
    ],
    "sound": {
     "brightness": 0.02,
@@ -66903,7 +66903,7 @@
     "attack": 0.08,
     "noisiness": 0.04,
     "pitch_clarity": 0.97,
-    "movement": 0.06
+    "movement": 0.05
    },
    "duration_seconds": 5.0,
    "opcodes": [
@@ -66951,11 +66951,11 @@
    "same_family": [],
    "sounds_like": [
     "man-trandom",
+    "mcc-table-controller",
     "book-fm_example",
     "drv-synthtember",
     "mod-vibrato-sidebands",
-    "jean-quantise",
-    "bkx-vs-scales"
+    "jean-quantise"
    ],
    "sound": {
     "brightness": 0.3,
@@ -67242,7 +67242,7 @@
    ],
    "sound": {
     "brightness": 0.13,
-    "attack": 0.33,
+    "attack": 0.34,
     "noisiness": 0.18,
     "pitch_clarity": 0.78,
     "movement": 0.17
@@ -67721,7 +67721,7 @@
     "berklee-subtract2"
    ],
    "sound": {
-    "brightness": 0.17,
+    "brightness": 0.16,
     "attack": 0.05,
     "noisiness": 0.17,
     "pitch_clarity": 0.78,
@@ -69064,10 +69064,10 @@
    "sounds_like": [
     "ct3-rippin-bell",
     "drv-brownian-string",
+    "mcc-bend-sine",
     "ct3-buzz-keys",
     "mdm-bp-swarm",
-    "mdm-henon-marimba",
-    "mcc-release-envelope"
+    "mdm-henon-marimba"
    ],
    "sound": {
     "brightness": 0.32,
@@ -69180,7 +69180,7 @@
     "attack": 0.09,
     "noisiness": 0.3,
     "pitch_clarity": 0.64,
-    "movement": 0.66
+    "movement": 0.67
    },
    "duration_seconds": 6.3,
    "opcodes": [
@@ -69334,12 +69334,12 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
+    "mcc-bend-sine",
     "ct3-rippin-bell",
     "drv-brownian-string",
     "man-vcomb",
     "mdm-low-rings-longer",
-    "mod-sonata-minuet",
-    "mdm-bp-swarm"
+    "mod-sonata-minuet"
    ],
    "sound": {
     "brightness": 0.46,
@@ -69403,7 +69403,7 @@
     "attack": 0.76,
     "noisiness": 0.47,
     "pitch_clarity": 0.34,
-    "movement": 0.16
+    "movement": 0.15
    },
    "duration_seconds": 12.0,
    "opcodes": [
@@ -69770,8 +69770,8 @@
    "same_family": [],
    "sounds_like": [
     "smaragdis-chirp",
-    "hrt-mandelbrot-notes",
     "mod-mandel-man",
+    "hrt-mandelbrot-notes",
     "bkx-vs-resonant-filter",
     "mit-accumulation",
     "net-arnotfm"
@@ -70309,7 +70309,7 @@
     "mikelson-delay",
     "mv3-sampler-strings",
     "cfl-pluckedstring",
-    "orc-pluck-snare"
+    "mod-scan-toot13b"
    ],
    "sound": {
     "brightness": 0.84,
@@ -70374,7 +70374,7 @@
    ],
    "sound": {
     "brightness": 0.87,
-    "attack": 0.12,
+    "attack": 0.13,
     "noisiness": 0.81,
     "pitch_clarity": 0.42,
     "movement": 0.09
@@ -73305,8 +73305,8 @@
     "net-fm4",
     "mod-scan-toot15",
     "rst-cz-pulse",
-    "flx-scan-matrices",
-    "accci-15_01_3b"
+    "accci-15_01_3b",
+    "flx-scan-matrices"
    ],
    "sound": {
     "brightness": 0.66,
@@ -73755,8 +73755,8 @@
    "same_family": [],
    "sounds_like": [
     "mcc-phaser-one",
-    "mcc-pareq-bands",
     "mta-trapped-two-bands",
+    "mcc-pareq-bands",
     "man-gendyx-2",
     "man-gendyx",
     "cbg-storm"
@@ -82395,7 +82395,7 @@
     "attack": 0.72,
     "noisiness": 0.27,
     "pitch_clarity": 0.77,
-    "movement": 0.13
+    "movement": 0.12
    },
    "duration_seconds": 189.0,
    "opcodes": [
@@ -83426,7 +83426,7 @@
     "attack": 0.68,
     "noisiness": 0.57,
     "pitch_clarity": 0.19,
-    "movement": 0.24
+    "movement": 0.23
    },
    "duration_seconds": 11.9,
    "opcodes": [
@@ -84274,8 +84274,8 @@
     "bkx-trapped-midi-13",
     "harrington-dx714",
     "bel-gritty-fm",
-    "mikelson-addit4",
-    "varo-58trombone"
+    "varo-58trombone",
+    "mikelson-addit4"
    ],
    "sound": {
     "brightness": 0.59,
@@ -85636,7 +85636,7 @@
     "man-vosim",
     "varo-60trumpet2",
     "mikelson-modular",
-    "book-tamburapattern"
+    "ct3-pluck-through-table"
    ],
    "sound": {
     "brightness": 0.61,
@@ -87965,8 +87965,8 @@
     "syn-deep-note",
     "varo-41violin",
     "varo-51synstrings1",
-    "mdm-gm-bank",
-    "cbg-oscbnk-synth"
+    "cbg-oscbnk-synth",
+    "mdm-gm-bank"
    ],
    "sound": {
     "brightness": 0.58,
@@ -88157,7 +88157,7 @@
     "dodge-waves"
    ],
    "sound": {
-    "brightness": 0.15,
+    "brightness": 0.14,
     "attack": 0.73,
     "noisiness": 0.2,
     "pitch_clarity": 0.67,
@@ -88562,7 +88562,7 @@
     "floss-01d12-humanising"
    ],
    "sound": {
-    "brightness": 0.44,
+    "brightness": 0.45,
     "attack": 0.25,
     "noisiness": 0.05,
     "pitch_clarity": 0.92,
@@ -90883,7 +90883,7 @@
     "varo-59tuba"
    ],
    "sound": {
-    "brightness": 0.39,
+    "brightness": 0.38,
     "attack": 0.22,
     "noisiness": 0.26,
     "pitch_clarity": 0.6,
@@ -94636,7 +94636,7 @@
    "sound": {
     "brightness": 0.13,
     "attack": 0.7,
-    "noisiness": 0.13,
+    "noisiness": 0.12,
     "pitch_clarity": 0.77,
     "movement": 0.76
    },
@@ -94942,7 +94942,7 @@
     "attack": 0.89,
     "noisiness": 0.28,
     "pitch_clarity": 0.56,
-    "movement": 0.15
+    "movement": 0.14
    },
    "duration_seconds": 21.0,
    "opcodes": [
@@ -95236,7 +95236,7 @@
    ],
    "sound": {
     "brightness": 0.27,
-    "attack": 0.27,
+    "attack": 0.28,
     "noisiness": 0.62,
     "pitch_clarity": 0.13,
     "movement": 0.12
@@ -95996,7 +95996,7 @@
     "attack": 0.44,
     "noisiness": 0.73,
     "pitch_clarity": 0.52,
-    "movement": 0.05
+    "movement": 0.04
    },
    "duration_seconds": 23.0,
    "opcodes": [
@@ -96564,8 +96564,8 @@
    "same_family": [],
    "sounds_like": [
     "varo-61frhorn",
-    "mdm-mit-fm",
     "mcc-bend-basic",
+    "mdm-mit-fm",
     "mdm-morph-vowels",
     "bel-fof-vowels",
     "man-fof2-vowels"
@@ -97408,8 +97408,8 @@
    "same_family": [],
    "sounds_like": [
     "mod-scan-toot02",
-    "mcc-bend-basic",
     "mikelson-harmdist",
+    "mcc-bend-basic",
     "man-hvs2-2",
     "net-williams",
     "cfl-fmpercflute"
@@ -98307,8 +98307,8 @@
     "harrington-dx710",
     "net-fm2",
     "mcc-gendy-three",
-    "laz-spectral-fm",
-    "syl-modular-2022"
+    "syl-modular-2022",
+    "laz-spectral-fm"
    ],
    "sound": {
     "brightness": 0.7,
@@ -100104,7 +100104,7 @@
     "brightness": 0.52,
     "attack": 0.01,
     "noisiness": 0.51,
-    "pitch_clarity": 0.94,
+    "pitch_clarity": 0.95,
     "movement": 0.02
    },
    "duration_seconds": 10.0,
@@ -101375,7 +101375,7 @@
     "hist-mit-gbuzz"
    ],
    "sound": {
-    "brightness": 0.25,
+    "brightness": 0.24,
     "attack": 0.74,
     "noisiness": 0.06,
     "pitch_clarity": 0.88,
@@ -102685,7 +102685,7 @@
     "cfl-sine",
     "jou-scoreless-1",
     "man-diskgrain",
-    "mcc-bend-basic"
+    "mcc-mono-poly"
    ],
    "sound": {
     "brightness": 0.54,
@@ -105276,7 +105276,7 @@
     "cook-4waysplicer"
    ],
    "sound": {
-    "brightness": 0.23,
+    "brightness": 0.22,
     "attack": 0.86,
     "noisiness": 0.94,
     "pitch_clarity": 0.17,
@@ -106736,7 +106736,7 @@
     "mcc-granulation-schedk"
    ],
    "sound": {
-    "brightness": 0.2,
+    "brightness": 0.19,
     "attack": 0.25,
     "noisiness": 0.26,
     "pitch_clarity": 0.59,
@@ -106961,8 +106961,8 @@
     "jou-scoreless-1",
     "floss-04c01",
     "lst-ocean-and-sines",
-    "accci-10_02_2",
-    "net-altoflute"
+    "net-altoflute",
+    "accci-10_02_2"
    ],
    "sound": {
     "brightness": 0.54,
@@ -107162,7 +107162,7 @@
     "attack": 0.3,
     "noisiness": 0.27,
     "pitch_clarity": 0.62,
-    "movement": 0.21
+    "movement": 0.2
    },
    "duration_seconds": 40.0,
    "opcodes": [
@@ -107307,7 +107307,7 @@
    ],
    "sound": {
     "brightness": 0.68,
-    "attack": 0.04,
+    "attack": 0.05,
     "noisiness": 0.56,
     "pitch_clarity": 0.96,
     "movement": 0.15
@@ -108674,8 +108674,8 @@
    "same_family": [],
    "sounds_like": [
     "mv3-buzz-synth",
-    "syn-drummodel-drumfilter",
     "net-drumfilt",
+    "syn-drummodel-drumfilter",
     "net-covell",
     "comajuncosas-pm2",
     "cps-how-buzz"
@@ -108873,7 +108873,7 @@
     "brightness": 0.79,
     "attack": 0.96,
     "noisiness": 0.15,
-    "pitch_clarity": 0.97,
+    "pitch_clarity": 0.98,
     "movement": 0.69
    },
    "duration_seconds": 60.0,
@@ -109669,8 +109669,8 @@
     "mdm-fm-bass-miller",
     "vsd-adsyn-violin",
     "mcc-mono-poly",
-    "mod-scan-bass",
-    "harrington-dx723"
+    "harrington-dx723",
+    "mod-scan-bass"
    ],
    "sound": {
     "brightness": 0.39,
@@ -110257,8 +110257,8 @@
     "mdm-bp-scan-bell",
     "mdm-bp-soprano",
     "mdm-bp-strings-three",
-    "cps-redfern-dark-valley",
     "varo-53synvocals1",
+    "cps-redfern-dark-valley",
     "mdm-bp-ring-bell"
    ],
    "sound": {
@@ -110873,7 +110873,7 @@
    ],
    "sound": {
     "brightness": 0.77,
-    "attack": 0.06,
+    "attack": 0.07,
     "noisiness": 0.07,
     "pitch_clarity": 0.87,
     "movement": 0.01
@@ -111396,10 +111396,10 @@
    "sounds_like": [
     "book-basic4",
     "bkx-vs-scales",
+    "mcc-table-controller",
     "mv3-gen-34",
     "syn-asymetrical-fm",
-    "floss-03c18",
-    "mit-magtrumpet"
+    "floss-03c18"
    ],
    "sound": {
     "brightness": 0.44,
@@ -112002,8 +112002,8 @@
    "same_family": [],
    "sounds_like": [
     "hrt-loopseg-traject",
-    "hrt-loopseg-notes",
     "mod-loopseg-macros",
+    "hrt-loopseg-notes",
     "man-poisson-cucchi",
     "glasgow-rands",
     "cfl-buzzlead"
@@ -113961,7 +113961,7 @@
     "bkx-trapped-midi-5"
    ],
    "sound": {
-    "brightness": 0.14,
+    "brightness": 0.13,
     "attack": 0.29,
     "noisiness": 0.52,
     "pitch_clarity": 0.25,
@@ -114652,11 +114652,11 @@
    "same_family": [],
    "sounds_like": [
     "berklee-nasc",
+    "mcc-bend-sine",
     "smd-six-operator-piano",
     "mdm-bp-swarm",
     "jou-futile-4",
-    "mcc-haiku-4",
-    "mcc-rubbed-resonators"
+    "mcc-haiku-4"
    ],
    "sound": {
     "brightness": 0.33,
@@ -115281,7 +115281,7 @@
    ],
    "sound": {
     "brightness": 0.3,
-    "attack": 0.25,
+    "attack": 0.26,
     "noisiness": 0.25,
     "pitch_clarity": 0.6,
     "movement": 0.53
@@ -116533,7 +116533,7 @@
     "mod-scan-toot13",
     "mod-scan-toot04",
     "mod-scan-toot00",
-    "cfl-buzz"
+    "mv3-ladder-random"
    ],
    "sound": {
     "brightness": 0.86,
@@ -117321,7 +117321,7 @@
     "man-rspline"
    ],
    "sound": {
-    "brightness": 0.35,
+    "brightness": 0.34,
     "attack": 0.04,
     "noisiness": 0.48,
     "pitch_clarity": 0.89,
@@ -118297,12 +118297,12 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "mcc-bend-basic",
     "cqt-b6-hammond",
     "net-williams",
     "accci-01_01_1",
     "berklee-ericwelsh",
-    "accci-20_20_6"
+    "accci-20_20_6",
+    "flx-record-play-table"
    ],
    "sound": {
     "brightness": 0.6,
@@ -119729,7 +119729,7 @@
     "floss-04a03"
    ],
    "sound": {
-    "brightness": 0.21,
+    "brightness": 0.2,
     "attack": 0.46,
     "noisiness": 0.18,
     "pitch_clarity": 0.7,
@@ -120499,12 +120499,12 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
+    "mcc-table-controller",
     "berklee-j103",
     "drv-synthtember",
     "jou-futile-1",
     "net-week4_3",
-    "cqt-expon-sweep",
-    "bks-spectral-shepard"
+    "cqt-expon-sweep"
    ],
    "sound": {
     "brightness": 0.22,
@@ -120937,7 +120937,7 @@
     "mcc-mono-poly"
    ],
    "sound": {
-    "brightness": 0.38,
+    "brightness": 0.37,
     "attack": 0.27,
     "noisiness": 0.12,
     "pitch_clarity": 0.87,
@@ -122089,7 +122089,7 @@
     "brightness": 0.43,
     "attack": 0.84,
     "noisiness": 0.32,
-    "pitch_clarity": 0.77,
+    "pitch_clarity": 0.78,
     "movement": 0.58
    },
    "duration_seconds": 35.4,
@@ -124389,7 +124389,7 @@
    ],
    "sound": {
     "brightness": 0.84,
-    "attack": 0.36,
+    "attack": 0.37,
     "noisiness": 0.36,
     "pitch_clarity": 0.84,
     "movement": 0.74
@@ -124953,7 +124953,7 @@
     "laz-backwards-live"
    ],
    "sound": {
-    "brightness": 0.32,
+    "brightness": 0.31,
     "attack": 0.74,
     "noisiness": 0.78,
     "pitch_clarity": 0.12,
@@ -127866,7 +127866,7 @@
     "mcc-ball-in-a-box"
    ],
    "sound": {
-    "brightness": 0.45,
+    "brightness": 0.46,
     "attack": 0.7,
     "noisiness": 0.76,
     "pitch_clarity": 0.21,
@@ -128523,8 +128523,8 @@
    "same_family": [],
    "sounds_like": [
     "fxm-buffer-play",
-    "hrt-reinit-comb",
     "mod-comb-reinit",
+    "hrt-reinit-comb",
     "flx-play-file-udo",
     "rst-cosmo-reverse",
     "mcc-sndloop-basic"
@@ -128770,10 +128770,10 @@
    "sounds_like": [
     "mdm-switch-four",
     "mdm-henon-marimba",
-    "mcc-bend-sine",
     "mdm-bend-range",
     "mcc-release-envelope",
-    "mdm-two-byte-tune"
+    "mdm-two-byte-tune",
+    "mdm-three-byte-tune"
    ],
    "sound": {
     "brightness": 0.31,
@@ -131993,8 +131993,8 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "mcc-tune-the-keys",
     "mdm-micro-tables",
+    "mcc-tune-the-keys",
     "mcc-envelope-releases",
     "mv3-additive-synth",
     "mv3-fm-clarinet-keys",
@@ -135963,10 +135963,10 @@
    "sounds_like": [
     "mdm-low-rings-longer",
     "ct3-buzz-sweep-keys",
+    "mcc-bend-sine",
     "drv-brownian-string",
     "mv3-udo-chowning-piano",
-    "man-vcomb",
-    "fxm-verb-keyboard"
+    "man-vcomb"
    ],
    "sound": {
     "brightness": 0.35,
@@ -136178,10 +136178,10 @@
    "sounds_like": [
     "accci-01_01_4",
     "man-pdclip",
+    "mcc-table-controller",
     "net-myfile",
     "mcc-grid-quantise",
-    "jou-lfo-timbre",
-    "rst-table-shuffle"
+    "jou-lfo-timbre"
    ],
    "sound": {
     "brightness": 0.45,
@@ -136237,17 +136237,17 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "mcc-bend-sine",
     "mcc-release-envelope",
     "cbg-first-synth",
     "mdm-gbuzz-keys",
     "mdm-waveshape-synth",
-    "cbg-synth-with-gain"
+    "cbg-synth-with-gain",
+    "jou-just-tuning-key"
    ],
    "sound": {
     "brightness": 0.31,
     "attack": 0.34,
-    "noisiness": 0.36,
+    "noisiness": 0.37,
     "pitch_clarity": 0.44,
     "movement": 0.2
    },
@@ -136509,8 +136509,8 @@
    "sounds_like": [
     "mdm-transpose-three",
     "mcc-key-and-velocity",
-    "mdm-two-byte-tune",
     "mdm-three-byte-tune",
+    "mdm-two-byte-tune",
     "drv-sixteen-partials",
     "flx-key-bend-touch"
    ],
@@ -136578,8 +136578,8 @@
    "same_family": [],
    "sounds_like": [
     "mcc-key-and-velocity",
-    "mdm-three-byte-tune",
     "mdm-two-byte-tune",
+    "mdm-three-byte-tune",
     "drv-sixteen-partials",
     "mdm-switch-four",
     "drv-wavetable-class-synth"
@@ -136782,11 +136782,11 @@
    "same_family": [],
    "sounds_like": [
     "mcc-release-envelope",
-    "mcc-bend-sine",
     "mdm-bend-range",
     "cbg-first-synth",
     "mdm-gbuzz-keys",
-    "cbg-synth-with-gain"
+    "cbg-synth-with-gain",
+    "jou-just-tuning-key"
    ],
    "sound": {
     "brightness": 0.31,
@@ -138275,7 +138275,7 @@
     "mcc-syncloop-stream"
    ],
    "sound": {
-    "brightness": 0.34,
+    "brightness": 0.33,
     "attack": 0.19,
     "noisiness": 0.33,
     "pitch_clarity": 0.55,
@@ -138465,10 +138465,10 @@
    ],
    "level": 3,
    "dr_b_favorite": false,
-   "description": "Slow random detuning and a glide into each note make a small string orchestra.",
+   "description": "Three waves a quarter of a hertz apart, a pitch that wanders by up to two hertz and a slow swell make a small string orchestra.",
    "after": "",
    "notes_from_source": "",
-   "experiment": "Take out the glide.",
+   "experiment": "Hold a whole chord and listen to the notes drift apart.",
    "corrections": "",
    "same_family": [],
    "sounds_like": [
@@ -138484,7 +138484,7 @@
     "attack": 0.33,
     "noisiness": 0.3,
     "pitch_clarity": 0.54,
-    "movement": 0.2
+    "movement": 0.19
    },
    "duration_seconds": 11.0,
    "opcodes": [
@@ -138766,11 +138766,11 @@
    "same_family": [],
    "sounds_like": [
     "mcc-release-envelope",
-    "mcc-bend-sine",
     "mdm-bend-range",
     "mdm-switch-four",
+    "mdm-two-byte-tune",
     "mdm-three-byte-tune",
-    "mdm-two-byte-tune"
+    "mcc-key-and-velocity"
    ],
    "sound": {
     "brightness": 0.31,
@@ -139389,12 +139389,12 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "mcc-bend-sine",
     "mdm-bend-range",
     "mcc-release-envelope",
     "cbg-first-synth",
     "mdm-henon-marimba",
-    "flx-key-bend-touch"
+    "flx-key-bend-touch",
+    "cfl-partialmorphsynth001"
    ],
    "sound": {
     "brightness": 0.29,
@@ -141717,8 +141717,8 @@
    "same_family": [],
    "sounds_like": [
     "mod-loopseg-hz",
-    "hrt-loopseg-notes",
     "mod-loopseg-macros",
+    "hrt-loopseg-notes",
     "man-poisson-cucchi",
     "glasgow-rands",
     "cfl-buzzlead"
@@ -141871,8 +141871,8 @@
    "same_family": [],
    "sounds_like": [
     "cbg-pink-noise",
-    "man-trighold",
     "man-sc-trig",
+    "man-trighold",
     "man-pinkish",
     "hrt-two-noises",
     "jou-pink-white"
@@ -142343,8 +142343,8 @@
     "mcc-legato-sine",
     "dodge-waves",
     "cqt-routing",
-    "mod-modal-generator",
-    "hrt-pentatonic-rain"
+    "hrt-pentatonic-rain",
+    "mod-modal-generator"
    ],
    "sound": {
     "brightness": 0.22,
@@ -142416,8 +142416,8 @@
    "same_family": [],
    "sounds_like": [
     "bkx-scan-mask",
-    "man-sc-trig",
     "man-trighold",
+    "man-sc-trig",
     "man-pinkish",
     "cbg-pink-noise",
     "hrt-pan-laws"
@@ -142736,6 +142736,7 @@
     "portk",
     "reson",
     "resonr",
+    "resonz",
     "rireturn",
     "strcmpk",
     "strcpy",
@@ -142752,8 +142753,8 @@
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/hrt-reson-three.csd",
    "csd_modern_url": "https://richardboulanger.com/csound-book/catalog/modern/hrt-reson-three-modern.csd",
    "midi_csd_url": null,
-   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; hrt-reson-three.csd: Three Resonators Compared\n; Iain McCurdy. From The Csound Catalog: Dr.B's Models: Triggers, Toggles and Tools. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n; TABLES FOR EXP SLIDER\ngiExp10000 ftgen     0, 0, 129, -25, 0, 0.1, 128, 10000.0\ngiExp20000 ftgen     0, 0, 129, -25, 0, 20.0, 128, 20000.0\n\n          opcode    FilePlay2, aa, Skoo  ; Credit to Joachim Heintz\n; gives stereo output regardless your soundfile is mono or stereo\nSfil, kspeed, iskip, iloop xin\nichn      filenchnls Sfil\n          if ichn == 1 then\naL        diskin2   Sfil, kspeed, iskip, iloop\naR        =         aL\n          else\naL, aR    diskin2   Sfil, kspeed, iskip, iloop\n          endif\n          xout      aL, aR\n          endop\n\n          instr     1                    ; GUI\nktrig     metro     10\n          if (ktrig == 1) then\n\nSfile_new strcpy    \"\"                   ; INIT TO EMPTY STRING\n\nkcf       init      0.302                ; Filter cutoff, 0 to 1\ngkcf      tablei    kcf, giExp20000, 1\n\nkbw       init      0.864                ; Bandwidth, 0 to 1\ngkbw      tablei    kbw, giExp10000, 1\n\ngkamp     init      0.03                 ; Amplitude\n\ngkopcode  init      0                    ; Resonance\ngkskip    init      0                    ; Initialisation\ngkscl     init      0                    ; Scaling mode\n\ngSfile    =         \"Seashore.wav\"       ; _Browse\nSfile_old strcpyk   Sfile_new\nSfile_new strcpyk   gSfile\ngkfile    strcmpk   Sfile_new, Sfile_old\n          endif\n          endin\n\n          instr     2\nkporttime linseg    0, 0.001, 0.005, 1, 0.005 ; CREATE A VARIABLE FUNCTION THAT RAPIDLY RAMPS UP TO A SET VALUE\nkcf       portk     gkcf, kporttime      ; SMOOTH MOVEMENT OF SLIDER VARIABLE\n\nkNew_file changed   gkfile               ; GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)\n          if kNew_file=1 then            ; IF I-RATE VARIABLE CHANGE TRIGGER IS '1'...\n          reinit    NEW_FILE             ; BEGIN A REINITIALISATION PASS FROM LABEL 'START'\n          endif\nNEW_FILE:\n; OUTPUTS  OPCODE FILE  | SPEED | INSKIP | LOOPING (0=OFF 1=ON)\nasigL, asigR FilePlay2 gSfile, 1, 0, 1   ; GENERATE 2 AUDIO SIGNALS FROM A STEREO SOUND FILE\n          rireturn                       ; RETURN FROM REINITIALISATION PASS TO PERFORMANCE TIME PASSES\n\nkSwitch   changed   gkscl, gkskip        ; GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)\n          if kSwitch=1 then              ; IF I-RATE VARIABLE CHANGE TRIGGER IS '1'...\n          reinit    START                ; BEGIN A REINITIALISATION PASS FROM LABEL 'START'\n          endif\nSTART:\n          if gkopcode=0 then\naresL     reson     asigL, kcf, gkbw, i(gkscl), i(gkskip)\naresR     reson     asigR, kcf, gkbw, i(gkscl), i(gkskip)\n          elseif gkopcode=1 then\naresL     resonr    asigL, kcf, gkbw, i(gkscl), i(gkskip)\naresR     resonr    asigR, kcf, gkbw, i(gkscl), i(gkskip)\n          elseif gkopcode=2 then\naresL     resonr    asigL, kcf, gkbw, i(gkscl), i(gkskip)\naresR     resonr    asigR, kcf, gkbw, i(gkscl), i(gkskip)\n          endif\n          rireturn                       ; RETURN FROM REINITIALISATION PASS TO PERFORMANCE TIME PASSES\n          outs      aresL * gkamp, aresR * gkamp ; SEND FILTER OUTPUT TO THE AUDIO OUTPUTS AND SCALE USING THE FLTK SLIDER VARIABLE gkamp\n          endin\n</CsInstruments>\n<CsScore>\n; INSTR | START | DURATION\ni 1 0 36  ; GUI\ni 2 0 12\n</CsScore>\n</CsoundSynthesizer>\n",
-   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// hrt-reson-three-modern.csd: Three Resonators Compared\n// Iain McCurdy. From The Csound Catalog: Dr.B's Models: Triggers, Toggles and Tools. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// tables for exp slider\ngExp10000@global:i = ftgen(0, 0, 129, -25, 0, 0.1, 128, 10000.0)\ngExp20000@global:i = ftgen(0, 0, 129, -25, 0, 20.0, 128, 20000.0)\n\nopcode FilePlay2, aa, Skoo          // Credit to Joachim Heintz\n  // gives stereo output regardless your soundfile is mono or stereo\n  Sfil:S, kspeed:k, iskip:i, iloop:i xin\n  chn:i = filenchnls(Sfil)\n  if chn == 1 then\n  aL:a = diskin2:a(Sfil, kspeed, iskip, iloop)\n  aR:a = aL\n  else\n  aL, aR diskin2 Sfil, kspeed, iskip, iloop\n  endif\n  xout aL, aR\nendop\n\ninstr 1                             // gui\n  trig:k = metro(10)\n  if (trig == 1) then\n\n  Sfile_new:S = strcpy(\"\")          // init to empty string\n\n  kcf:k init 0.302                  // Filter cutoff, 0 to 1\n  gkcf@global:k = tablei:k(kcf, gExp20000, 1)\n\n  kbw:k init 0.864                  // Bandwidth, 0 to 1\n  gkbw@global:k = tablei:k(kbw, gExp10000, 1)\n\n  gamp@global:k init 0.03           // Amplitude\n\n  gopcode@global:k init 0           // Resonance\n  gskip@global:k init 0             // Initialisation\n  gscl@global:k init 0              // Scaling mode\n\n  gSfile@global:S = \"Seashore.wav\"  // _Browse\n  Sfile_old:S = strcpyk(Sfile_new)\n  Sfile_new = strcpyk(gSfile)\n  gfile@global:k = strcmpk(Sfile_new, Sfile_old)\n  endif\nendin\n\ninstr 2\n  porttime:k = linseg:k(0, 0.001, 0.005, 1, 0.005) // create a variable function that rapidly ramps up to a set value\n  kcf:k = portk(gkcf, porttime)     // smooth movement of slider variable\n\n  New_file:k = changed(gfile)       // GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)\n  if New_file=1 then                // if i-rate variable change trigger is '1'...\n  reinit NEW_FILE                   // begin a reinitialisation pass from label 'start'\n  endif\nNEW_FILE:\n  // outputs  opcode file  | speed | inskip | looping (0=off 1=on)\n  sigL:a, sigR:a FilePlay2 gSfile, 1, 0, 1 // generate 2 audio signals from a stereo sound file\n  rireturn                          // return from reinitialisation pass to performance time passes\n\n  kSwitch:k = changed(gscl, gskip)  // GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)\n  if kSwitch=1 then                 // if i-rate variable change trigger is '1'...\n  reinit START                      // begin a reinitialisation pass from label 'start'\n  endif\nSTART:\n  if gopcode=0 then\n  resL:a = reson(sigL, kcf, gkbw, i(gscl), i(gskip))\n  resR:a = reson(sigR, kcf, gkbw, i(gscl), i(gskip))\n  elseif gopcode=1 then\n  resL = resonr(sigL, kcf, gkbw, i(gscl), i(gskip))\n  resR = resonr(sigR, kcf, gkbw, i(gscl), i(gskip))\n  elseif gopcode=2 then\n  resL = resonr(sigL, kcf, gkbw, i(gscl), i(gskip))\n  resR = resonr(sigR, kcf, gkbw, i(gscl), i(gskip))\n  endif\n  rireturn                          // return from reinitialisation pass to performance time passes\n  outs resL * gamp, resR * gamp     // SEND FILTER OUTPUT TO THE AUDIO OUTPUTS AND SCALE USING THE FLTK SLIDER VARIABLE gkamp\nendin\n</CsInstruments>\n<CsScore>\n// INSTR | START | DURATION\ni 1 0 36  // GUI\ni 2 0 12\n</CsScore>\n</CsoundSynthesizer>\n"
+   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; hrt-reson-three.csd: Three Resonators Compared\n; Iain McCurdy. From The Csound Catalog: Dr.B's Models: Triggers, Toggles and Tools. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n; TABLES FOR EXP SLIDER\ngiExp10000 ftgen     0, 0, 129, -25, 0, 0.1, 128, 10000.0\ngiExp20000 ftgen     0, 0, 129, -25, 0, 20.0, 128, 20000.0\n\n          opcode    FilePlay2, aa, Skoo  ; Credit to Joachim Heintz\n; gives stereo output regardless your soundfile is mono or stereo\nSfil, kspeed, iskip, iloop xin\nichn      filenchnls Sfil\n          if ichn == 1 then\naL        diskin2   Sfil, kspeed, iskip, iloop\naR        =         aL\n          else\naL, aR    diskin2   Sfil, kspeed, iskip, iloop\n          endif\n          xout      aL, aR\n          endop\n\n          instr     1                    ; GUI\nktrig     metro     10\n          if (ktrig == 1) then\n\nSfile_new strcpy    \"\"                   ; INIT TO EMPTY STRING\n\nkcf       init      0.302                ; Filter_Cutoff, 0 to 1\ngkcf      tablei    kcf, giExp20000, 1\n\nkbw       init      0.864                ; Bandwidth, 0 to 1\ngkbw      tablei    kbw, giExp10000, 1\n\ngkamp     init      0.03                 ; Amplitude\n\ngkopcode  init      0                    ; Opcode\ngkskip    init      0                    ; Initialisation\ngkscl     init      0                    ; Mode\n\ngSfile    =         \"Seashore.wav\"       ; _Browse\nSfile_old strcpyk   Sfile_new\nSfile_new strcpyk   gSfile\ngkfile    strcmpk   Sfile_new, Sfile_old\n          endif\n          endin\n\n          instr     2\nkporttime linseg    0, 0.001, 0.005, 1, 0.005 ; CREATE A VARIABLE FUNCTION THAT RAPIDLY RAMPS UP TO A SET VALUE\nkcf       portk     gkcf, kporttime      ; SMOOTH MOVEMENT OF SLIDER VARIABLE\n\nkNew_file changed   gkfile               ; GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)\n          if kNew_file=1 then            ; IF I-RATE VARIABLE CHANGE TRIGGER IS '1'...\n          reinit    NEW_FILE             ; BEGIN A REINITIALISATION PASS FROM LABEL 'START'\n          endif\nNEW_FILE:\n; OUTPUTS  OPCODE FILE  | SPEED | INSKIP | LOOPING (0=OFF 1=ON)\nasigL, asigR FilePlay2 gSfile, 1, 0, 1   ; GENERATE 2 AUDIO SIGNALS FROM A STEREO SOUND FILE\n          rireturn                       ; RETURN FROM REINITIALISATION PASS TO PERFORMANCE TIME PASSES\n\nkSwitch   changed   gkscl, gkskip        ; GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)\n          if kSwitch=1 then              ; IF I-RATE VARIABLE CHANGE TRIGGER IS '1'...\n          reinit    START                ; BEGIN A REINITIALISATION PASS FROM LABEL 'START'\n          endif\nSTART:\n          if gkopcode=0 then\naresL     reson     asigL, kcf, gkbw, i(gkscl), i(gkskip)\naresR     reson     asigR, kcf, gkbw, i(gkscl), i(gkskip)\n          elseif gkopcode=1 then\naresL     resonr    asigL, kcf, gkbw, i(gkscl), i(gkskip)\naresR     resonr    asigR, kcf, gkbw, i(gkscl), i(gkskip)\n          elseif gkopcode=2 then\naresL     resonz    asigL, kcf, gkbw, i(gkscl), i(gkskip)\naresR     resonz    asigR, kcf, gkbw, i(gkscl), i(gkskip)\n          endif\n          rireturn                       ; RETURN FROM REINITIALISATION PASS TO PERFORMANCE TIME PASSES\n          outs      aresL * gkamp, aresR * gkamp ; SEND FILTER OUTPUT TO THE AUDIO OUTPUTS AND SCALE USING THE FLTK SLIDER VARIABLE gkamp\n          endin\n</CsInstruments>\n<CsScore>\n; INSTR | START | DURATION\ni 1 0 36  ; GUI\ni 2 0 12\n</CsScore>\n</CsoundSynthesizer>\n",
+   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// hrt-reson-three-modern.csd: Three Resonators Compared\n// Iain McCurdy. From The Csound Catalog: Dr.B's Models: Triggers, Toggles and Tools. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// tables for exp slider\ngExp10000@global:i = ftgen(0, 0, 129, -25, 0, 0.1, 128, 10000.0)\ngExp20000@global:i = ftgen(0, 0, 129, -25, 0, 20.0, 128, 20000.0)\n\nopcode FilePlay2, aa, Skoo          // Credit to Joachim Heintz\n  // gives stereo output regardless your soundfile is mono or stereo\n  Sfil:S, kspeed:k, iskip:i, iloop:i xin\n  chn:i = filenchnls(Sfil)\n  if chn == 1 then\n  aL:a = diskin2:a(Sfil, kspeed, iskip, iloop)\n  aR:a = aL\n  else\n  aL, aR diskin2 Sfil, kspeed, iskip, iloop\n  endif\n  xout aL, aR\nendop\n\ninstr 1                             // gui\n  trig:k = metro(10)\n  if (trig == 1) then\n\n  Sfile_new:S = strcpy(\"\")          // init to empty string\n\n  kcf:k init 0.302                  // Filter_Cutoff, 0 to 1\n  gkcf@global:k = tablei:k(kcf, gExp20000, 1)\n\n  kbw:k init 0.864                  // Bandwidth, 0 to 1\n  gkbw@global:k = tablei:k(kbw, gExp10000, 1)\n\n  gamp@global:k init 0.03           // Amplitude\n\n  gopcode@global:k init 0           // Opcode\n  gskip@global:k init 0             // Initialisation\n  gscl@global:k init 0              // Mode\n\n  gSfile@global:S = \"Seashore.wav\"  // _Browse\n  Sfile_old:S = strcpyk(Sfile_new)\n  Sfile_new = strcpyk(gSfile)\n  gfile@global:k = strcmpk(Sfile_new, Sfile_old)\n  endif\nendin\n\ninstr 2\n  porttime:k = linseg:k(0, 0.001, 0.005, 1, 0.005) // create a variable function that rapidly ramps up to a set value\n  kcf:k = portk(gkcf, porttime)     // smooth movement of slider variable\n\n  New_file:k = changed(gfile)       // GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)\n  if New_file=1 then                // if i-rate variable change trigger is '1'...\n  reinit NEW_FILE                   // begin a reinitialisation pass from label 'start'\n  endif\nNEW_FILE:\n  // outputs  opcode file  | speed | inskip | looping (0=off 1=on)\n  sigL:a, sigR:a FilePlay2 gSfile, 1, 0, 1 // generate 2 audio signals from a stereo sound file\n  rireturn                          // return from reinitialisation pass to performance time passes\n\n  kSwitch:k = changed(gscl, gskip)  // GENERATE A MOMENTARY '1' PULSE IN OUTPUT 'kSwitch' IF ANY OF THE SCANNED INPUT VARIABLES CHANGE. (OUTPUT 'kSwitch' IS NORMALLY ZERO)\n  if kSwitch=1 then                 // if i-rate variable change trigger is '1'...\n  reinit START                      // begin a reinitialisation pass from label 'start'\n  endif\nSTART:\n  if gopcode=0 then\n  resL:a = reson(sigL, kcf, gkbw, i(gscl), i(gskip))\n  resR:a = reson(sigR, kcf, gkbw, i(gscl), i(gskip))\n  elseif gopcode=1 then\n  resL = resonr(sigL, kcf, gkbw, i(gscl), i(gskip))\n  resR = resonr(sigR, kcf, gkbw, i(gscl), i(gskip))\n  elseif gopcode=2 then\n  resL = resonz(sigL, kcf, gkbw, i(gscl), i(gskip))\n  resR = resonz(sigR, kcf, gkbw, i(gscl), i(gskip))\n  endif\n  rireturn                          // return from reinitialisation pass to performance time passes\n  outs resL * gamp, resR * gamp     // SEND FILTER OUTPUT TO THE AUDIO OUTPUTS AND SCALE USING THE FLTK SLIDER VARIABLE gkamp\nendin\n</CsInstruments>\n<CsScore>\n// INSTR | START | DURATION\ni 1 0 36  // GUI\ni 2 0 12\n</CsScore>\n</CsoundSynthesizer>\n"
   },
   {
    "id": "hrt-through-zero",
@@ -143207,7 +143208,7 @@
     "attack": 0.04,
     "noisiness": 0.08,
     "pitch_clarity": 0.96,
-    "movement": 0.08
+    "movement": 0.07
    },
    "duration_seconds": 14.0,
    "opcodes": [
@@ -143517,8 +143518,8 @@
    "same_family": [],
    "sounds_like": [
     "accci-45_01_8",
-    "hrt-trigger-gate-k",
     "mod-trigger-gate",
+    "hrt-trigger-gate-k",
     "accci-45_01_10",
     "accci-45_01_9",
     "mod-riff1"
@@ -146107,8 +146108,8 @@
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mcc-controller-start.csd",
    "csd_modern_url": "https://richardboulanger.com/csound-book/catalog/modern/mcc-controller-start-modern.csd",
    "midi_csd_url": null,
-   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-controller-start.csd: Give a Controller a First Value\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n; The opcode 'initc7' initialises a continuous controller to a specified location between its minimum and maximum value.\n\n; This initialisation value is expressed as a propotion of how far along its path from minimum to maximum it should begin and is therefore always a number in the range 0-1.\n; A value of 0 would imply that the slider begins at its lowest setting.\n; A value of 1 would imply that the slider begins at its highest setting.\n; A value of .5 would imply that the slider begins halfway along its track.\n\n; If you require a midi controlled variable to begin at a specific value the required initialisation value can be calculated using the formula shown below.\n; Initialisation defaults to 0 so if you require a controller to begin at minimum it is not necessary to initialise it.\n\n; NOTE THAT ONCE A SLIDER IS PHYSICALLY MOVED ITS CORRESPONDING CSOUND VARIABLE IMMEDIATELY JUMPS TO THAT NEW VALUE\n\n; NOTE ALSO THAT THIS INITIALISATION STATEMENT IS PLACED BETWEEN THE HEADER STATEMENTS AND THE FIRST INSTRUMENT DEFINITION (known as the instr 0 definition)\n; THIS MEANS THAT THE CONTROLLER WILL BE INITIALISED UPON BEGINNING THE CSOUND SESSION *ONLY\n; IF THE INITIALISATION STATEMENT IS PLACED WITHIN THE INSTRUMENT CODE ITSELF IT WILL REINITIALISE EACH TIME A NEW NOTE IS PLAYED\n\n; MIDICHANNEL | CTRLNUMBER | VALUE(0-1)\n\n; Desired_Controller_Value    -    Controller_Minimum\n; Initial__Value    =    _____________________________________________________\n; Controller_Maximum          -    Controller_Minimum\n\n          instr     1                     ; SIMPLE BEEP INSTRUMENT - CAN BE ACTIVATED VIA A CONNECTED MIDI KEYBOARD\nicps      =         cpsmidinn(p4)\niamp      =         0.2*p5/127\n\n; OUTPUT OPCODE CHANNEL | CTRLNUMBER | MINIMUM | MAXIMUM\nkvolume   =         1                     ; controller 1, 0 to 1\n\nkporttime linseg    0, .001, .01, 1, .01  ; CREATE A RAMPING UP FUNCTION THAT WILL BE USED FOR PORTAMENTO TIME - THIS WILL PREVENT PORTAMENTO-ED VARIABLES FROM GLIDING UP TO THEIR DESIRED VALUES AT NOTE ONSETS\nkvolume   portk     kvolume, kporttime    ; APPLY PORTAMENTO TO kvolume TO SMOOTH ITS MOVEMENT\n\n; INITIAL_LEVEL | ATTACK_TIME | ATTACK_LEVEL | DECAY_TIME | SUSTAIN_LEVEL |  RELEASE_TIME | RELEASE_LEVEL\naenv      linsegr   0, (.01), 1, (.1), .7, (.05), 0\n\nasig      oscili    iamp, icps, 1\n          outs      (asig * aenv * kvolume)*4.7, (asig * aenv * kvolume)*4.7\n          endin\n</CsInstruments>\n<CsScore>\nf 1 0 1024 10 1  ; SINE WAVE\n\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.57 48 100\ni 1 0.6 0.57 55 80\ni 1 1.2 0.57 60 90\ni 1 1.8 0.57 63 85\ni 1 2.4 0.57 67 95\ni 1 3   0.57 72 110\ni 1 3.6 0.57 70 90\ni 1 4.2 1.14 67 80\n</CsScore>\n</CsoundSynthesizer>\n",
-   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-controller-start-modern.csd: Give a Controller a First Value\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 1024, 10, 1)  // SINE WAVE\n\n// The opcode 'initc7' initialises a continuous controller to a specified location between its minimum and maximum value.\n\n// This initialisation value is expressed as a propotion of how far along its path from minimum to maximum it should begin and is therefore always a number in the range 0-1.\n// A value of 0 would imply that the slider begins at its lowest setting.\n// A value of 1 would imply that the slider begins at its highest setting.\n// A value of .5 would imply that the slider begins halfway along its track.\n\n// If you require a midi controlled variable to begin at a specific value the required initialisation value can be calculated using the formula shown below.\n// Initialisation defaults to 0 so if you require a controller to begin at minimum it is not necessary to initialise it.\n\n// note that once a slider is physically moved its corresponding csound variable immediately jumps to that new value\n\n// NOTE ALSO THAT THIS INITIALISATION STATEMENT IS PLACED BETWEEN THE HEADER STATEMENTS AND THE FIRST INSTRUMENT DEFINITION (known as the instr 0 definition)\n// this means that the controller will be initialised upon beginning the csound session *only\n// if the initialisation statement is placed within the instrument code itself it will reinitialise each time a new note is played\n\n// midichannel | ctrlnumber | value(0-1)\n\n// Desired_Controller_Value    -    Controller_Minimum\n// Initial__Value    =    _____________________________________________________\n// Controller_Maximum          -    Controller_Minimum\n\ninstr 1                                           // simple beep instrument - can be activated via a connected MIDI keyboard\n  cps:i = cpsmidinn(p4)\n  amp:i = 0.2 * p5 / 127\n\n  // output opcode channel | ctrlnumber | minimum | maximum\n  volume:k = 1                                    // controller 1, 0 to 1\n\n  porttime:k = linseg:k(0, 0.001, 0.01, 1, 0.01)  // create a ramping up function that will be used for portamento time - this will prevent portamento-ed variables from gliding up to their desired values at note onsets\n  volume = portk(volume, porttime)                // APPLY PORTAMENTO TO kvolume TO SMOOTH ITS MOVEMENT\n\n  // initial_level | attack_time | attack_level | decay_time | sustain_level |  release_time | release_level\n  env:a = linsegr:a(0, (0.01), 1, (0.1), 0.7, (0.05), 0)\n\n  sig:a = oscili:a(amp, cps, 1)\n  outs (sig * env * volume) * 4.7, (sig * env * volume) * 4.7\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.57 48 100\ni 1 0.6 0.57 55 80\ni 1 1.2 0.57 60 90\ni 1 1.8 0.57 63 85\ni 1 2.4 0.57 67 95\ni 1 3   0.57 72 110\ni 1 3.6 0.57 70 90\ni 1 4.2 1.14 67 80\n</CsScore>\n</CsoundSynthesizer>\n"
+   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-controller-start.csd: Give a Controller a First Value\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n; The opcode 'initc7' initialises a continuous controller to a specified location between its minimum and maximum value.\n\n; This initialisation value is expressed as a propotion of how far along its path from minimum to maximum it should begin and is therefore always a number in the range 0-1.\n; A value of 0 would imply that the slider begins at its lowest setting.\n; A value of 1 would imply that the slider begins at its highest setting.\n; A value of .5 would imply that the slider begins halfway along its track.\n\n; If you require a midi controlled variable to begin at a specific value the required initialisation value can be calculated using the formula shown below.\n; Initialisation defaults to 0 so if you require a controller to begin at minimum it is not necessary to initialise it.\n\n; NOTE THAT ONCE A SLIDER IS PHYSICALLY MOVED ITS CORRESPONDING CSOUND VARIABLE IMMEDIATELY JUMPS TO THAT NEW VALUE\n\n; NOTE ALSO THAT THIS INITIALISATION STATEMENT IS PLACED BETWEEN THE HEADER STATEMENTS AND THE FIRST INSTRUMENT DEFINITION (known as the instr 0 definition)\n; THIS MEANS THAT THE CONTROLLER WILL BE INITIALISED UPON BEGINNING THE CSOUND SESSION *ONLY\n; IF THE INITIALISATION STATEMENT IS PLACED WITHIN THE INSTRUMENT CODE ITSELF IT WILL REINITIALISE EACH TIME A NEW NOTE IS PLAYED\n\n; MIDICHANNEL | CTRLNUMBER | VALUE(0-1)\n\n; Desired_Controller_Value    -    Controller_Minimum\n; Initial__Value    =    _____________________________________________________\n; Controller_Maximum          -    Controller_Minimum\n\n          instr     1                     ; SIMPLE BEEP INSTRUMENT - CAN BE ACTIVATED VIA A CONNECTED MIDI KEYBOARD\nicps      =         cpsmidinn(p4)\niamp      =         0.2*p5/127\n\n; OUTPUT OPCODE CHANNEL | CTRLNUMBER | MINIMUM | MAXIMUM\nkvolume   init      1                     ; Volume, 0 to 1\n; with a real fader: initc7 1, 1, 1 above the instruments, and here kvolume ctrl7 1, 1, 0, 1\n\nkporttime linseg    0, .001, .01, 1, .01  ; CREATE A RAMPING UP FUNCTION THAT WILL BE USED FOR PORTAMENTO TIME - THIS WILL PREVENT PORTAMENTO-ED VARIABLES FROM GLIDING UP TO THEIR DESIRED VALUES AT NOTE ONSETS\nkvolume   portk     kvolume, kporttime    ; APPLY PORTAMENTO TO kvolume TO SMOOTH ITS MOVEMENT\n\n; INITIAL_LEVEL | ATTACK_TIME | ATTACK_LEVEL | DECAY_TIME | SUSTAIN_LEVEL |  RELEASE_TIME | RELEASE_LEVEL\naenv      linsegr   0, (.01), 1, (.1), .7, (.05), 0\n\nasig      oscili    iamp, icps, 1\n          outs      (asig * aenv * kvolume)*4.7, (asig * aenv * kvolume)*4.7\n          endin\n</CsInstruments>\n<CsScore>\nf 1 0 1024 10 1  ; SINE WAVE\n\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.57 48 100\ni 1 0.6 0.57 55 80\ni 1 1.2 0.57 60 90\ni 1 1.8 0.57 63 85\ni 1 2.4 0.57 67 95\ni 1 3   0.57 72 110\ni 1 3.6 0.57 70 90\ni 1 4.2 1.14 67 80\n</CsScore>\n</CsoundSynthesizer>\n",
+   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-controller-start-modern.csd: Give a Controller a First Value\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 1024, 10, 1)  // SINE WAVE\n\n// The opcode 'initc7' initialises a continuous controller to a specified location between its minimum and maximum value.\n\n// This initialisation value is expressed as a propotion of how far along its path from minimum to maximum it should begin and is therefore always a number in the range 0-1.\n// A value of 0 would imply that the slider begins at its lowest setting.\n// A value of 1 would imply that the slider begins at its highest setting.\n// A value of .5 would imply that the slider begins halfway along its track.\n\n// If you require a midi controlled variable to begin at a specific value the required initialisation value can be calculated using the formula shown below.\n// Initialisation defaults to 0 so if you require a controller to begin at minimum it is not necessary to initialise it.\n\n// note that once a slider is physically moved its corresponding csound variable immediately jumps to that new value\n\n// NOTE ALSO THAT THIS INITIALISATION STATEMENT IS PLACED BETWEEN THE HEADER STATEMENTS AND THE FIRST INSTRUMENT DEFINITION (known as the instr 0 definition)\n// this means that the controller will be initialised upon beginning the csound session *only\n// if the initialisation statement is placed within the instrument code itself it will reinitialise each time a new note is played\n\n// midichannel | ctrlnumber | value(0-1)\n\n// Desired_Controller_Value    -    Controller_Minimum\n// Initial__Value    =    _____________________________________________________\n// Controller_Maximum          -    Controller_Minimum\n\ninstr 1                                           // simple beep instrument - can be activated via a connected MIDI keyboard\n  cps:i = cpsmidinn(p4)\n  amp:i = 0.2 * p5 / 127\n\n  // output opcode channel | ctrlnumber | minimum | maximum\n  volume:k init 1                                 // Volume, 0 to 1\n  // with a real fader: initc7 1, 1, 1 above the instruments, and here kvolume ctrl7 1, 1, 0, 1\n\n  porttime:k = linseg:k(0, 0.001, 0.01, 1, 0.01)  // create a ramping up function that will be used for portamento time - this will prevent portamento-ed variables from gliding up to their desired values at note onsets\n  volume = portk(volume, porttime)                // APPLY PORTAMENTO TO kvolume TO SMOOTH ITS MOVEMENT\n\n  // initial_level | attack_time | attack_level | decay_time | sustain_level |  release_time | release_level\n  env:a = linsegr:a(0, (0.01), 1, (0.1), 0.7, (0.05), 0)\n\n  sig:a = oscili:a(amp, cps, 1)\n  outs (sig * env * volume) * 4.7, (sig * env * volume) * 4.7\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.57 48 100\ni 1 0.6 0.57 55 80\ni 1 1.2 0.57 60 90\ni 1 1.8 0.57 63 85\ni 1 2.4 0.57 67 95\ni 1 3   0.57 72 110\ni 1 3.6 0.57 70 90\ni 1 4.2 1.14 67 80\n</CsScore>\n</CsoundSynthesizer>\n"
   },
   {
    "id": "mcc-release-envelope",
@@ -146136,16 +146137,16 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "mcc-bend-sine",
     "mdm-bend-range",
     "cbg-first-synth",
     "mdm-gbuzz-keys",
     "mdm-waveshape-synth",
-    "cbg-synth-with-gain"
+    "cbg-synth-with-gain",
+    "jou-just-tuning"
    ],
    "sound": {
     "brightness": 0.3,
-    "attack": 0.33,
+    "attack": 0.34,
     "noisiness": 0.37,
     "pitch_clarity": 0.43,
     "movement": 0.2
@@ -146258,23 +146259,24 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "mdm-bend-range",
-    "mcc-release-envelope",
-    "cbg-first-synth",
-    "mdm-gbuzz-keys",
-    "mdm-waveshape-synth",
-    "cbg-synth-with-gain"
+    "mdm-bp-swarm",
+    "mod-sonata-minuet",
+    "berklee-nasc",
+    "mdm-low-rings-longer",
+    "man-vcomb",
+    "cfl-sine"
    ],
    "sound": {
-    "brightness": 0.31,
-    "attack": 0.34,
-    "noisiness": 0.37,
-    "pitch_clarity": 0.44,
-    "movement": 0.2
+    "brightness": 0.39,
+    "attack": 0.33,
+    "noisiness": 0.35,
+    "pitch_clarity": 0.46,
+    "movement": 0.25
    },
    "duration_seconds": 8.6,
    "opcodes": [
     "cpsoct",
+    "linseg",
     "linsegr",
     "octmidinn",
     "oscili"
@@ -146297,8 +146299,8 @@
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mcc-bend-sine.csd",
    "csd_modern_url": "https://richardboulanger.com/csound-book/catalog/modern/mcc-bend-sine-modern.csd",
    "midi_csd_url": null,
-   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-bend-sine.csd: The Pitch Wheel\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n          instr     1                                 ; SIMPLE SINE TONE SYNTHESIZER WITH PITCH BEND\nioct      =         octmidinn(p4)\niamp      =         0.2*p5/127\n\n; PITCH BEND INFORMATION IS READ\nkSemitoneBendRange init      12                       ; Bend range, 1 to 24\nimin      =         0                                 ; EQUILIBRIUM POSITION\nimax      =         i(kSemitoneBendRange) * .0833333  ; MAX PITCH DISPLACEMENT (IN oct FORMAT)\nkbend     init      0                                 ; PITCH BEND VARIABLE (IN oct FORMAT)\n\n; INITIAL_LEVEL | ATTACK_TIME | ATTACK_LEVEL | DECAY_TIME | SUSTAIN_LEVEL |  RELEASE_TIME | RELEASE_LEVEL\naenv      linsegr   0, (.01), 1, (.1), .5, (.2), 0\n\n; OUTPUT OPCODE AMPLITUDE |     FREQUENCY      | FUNCTION_TABLE\nasig      oscili    iamp*aenv, cpsoct(ioct+kbend), 1\n          outs      asig*2.2, asig*2.2                ; SEND AUDIO OUTPUT OF OSCILLATOR TO THE SPEAKERS\n          endin\n</CsInstruments>\n<CsScore>\nf 1 0 129 10 1  ; SINE WAVE\n\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n",
-   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-bend-sine-modern.csd: The Pitch Wheel\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 129, 10, 1)  // SINE WAVE\n\ninstr 1                                      // simple sine tone synthesizer with pitch bend\n  oct:i = octmidinn(p4)\n  amp:i = 0.2 * p5 / 127\n\n  // pitch bend information is read\n  SemitoneBendRange:k init 12                // Bend range, 1 to 24\n  imin:i = 0                                 // equilibrium position\n  imax:i = i(SemitoneBendRange) * 0.0833333  // MAX PITCH DISPLACEMENT (IN oct FORMAT)\n  bend:k init 0                              // PITCH BEND VARIABLE (IN oct FORMAT)\n\n  // initial_level | attack_time | attack_level | decay_time | sustain_level |  release_time | release_level\n  env:a = linsegr:a(0, (0.01), 1, (0.1), 0.5, (0.2), 0)\n\n  // output opcode amplitude |     frequency      | function_table\n  sig:a = oscili:a(amp * env, cpsoct(oct + bend), 1)\n  outs sig * 2.2, sig * 2.2                  // send audio output of oscillator to the speakers\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n"
+   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-bend-sine.csd: The Pitch Wheel\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n          instr     1                                       ; SIMPLE SINE TONE SYNTHESIZER WITH PITCH BEND\nioct      =         octmidinn(p4)\niamp      =         0.2*p5/127\n\n; PITCH BEND INFORMATION IS READ\nkSemitoneBendRange init      12                             ; BendRange, 1 to 24\nimin      =         0                                       ; EQUILIBRIUM POSITION\nimax      =         i(kSemitoneBendRange) * .0833333        ; MAX PITCH DISPLACEMENT (IN oct FORMAT)\nkbend     linseg    0, 1, 0, 1, imax, 1, 0, 1, -imax, 1, 0  ; the wheel goes up, then down. With a MIDI keyboard: kbend pchbend imin, imax\n\n; INITIAL_LEVEL | ATTACK_TIME | ATTACK_LEVEL | DECAY_TIME | SUSTAIN_LEVEL |  RELEASE_TIME | RELEASE_LEVEL\naenv      linsegr   0, (.01), 1, (.1), .5, (.2), 0\n\n; OUTPUT OPCODE AMPLITUDE |     FREQUENCY      | FUNCTION_TABLE\nasig      oscili    iamp*aenv, cpsoct(ioct+kbend), 1\n          outs      asig*2.2, asig*2.2                      ; SEND AUDIO OUTPUT OF OSCILLATOR TO THE SPEAKERS\n          endin\n</CsInstruments>\n<CsScore>\nf 1 0 129 10 1  ; SINE WAVE\n\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n",
+   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-bend-sine-modern.csd: The Pitch Wheel\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 129, 10, 1)  // SINE WAVE\n\ninstr 1                                                   // simple sine tone synthesizer with pitch bend\n  oct:i = octmidinn(p4)\n  amp:i = 0.2 * p5 / 127\n\n  // pitch bend information is read\n  SemitoneBendRange:k init 12                             // BendRange, 1 to 24\n  imin:i = 0                                              // equilibrium position\n  imax:i = i(SemitoneBendRange) * 0.0833333               // MAX PITCH DISPLACEMENT (IN oct FORMAT)\n  bend:k = linseg:k(0, 1, 0, 1, imax, 1, 0, 1, -imax, 1, 0) // the wheel goes up, then down. With a MIDI keyboard: kbend pchbend imin, imax\n\n  // initial_level | attack_time | attack_level | decay_time | sustain_level |  release_time | release_level\n  env:a = linsegr:a(0, (0.01), 1, (0.1), 0.5, (0.2), 0)\n\n  // output opcode amplitude |     frequency      | function_table\n  sig:a = oscili:a(amp * env, cpsoct(oct + bend), 1)\n  outs sig * 2.2, sig * 2.2                               // send audio output of oscillator to the speakers\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n"
   },
   {
    "id": "mcc-key-and-velocity",
@@ -146327,8 +146329,8 @@
    "same_family": [],
    "sounds_like": [
     "mdm-transpose-three",
-    "mdm-three-byte-tune",
     "mdm-two-byte-tune",
+    "mdm-three-byte-tune",
     "drv-sixteen-partials",
     "mdm-switch-four",
     "drv-wavetable-class-synth"
@@ -146363,8 +146365,8 @@
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mcc-key-and-velocity.csd",
    "csd_modern_url": "https://richardboulanger.com/csound-book/catalog/modern/mcc-key-and-velocity-modern.csd",
    "midi_csd_url": null,
-   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-key-and-velocity.csd: Read the Key, Read the Touch\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n          instr     1              ; SIMPLE BEEP INSTRUMENT - CAN BE ACTIVATED VIA A CONNECTED MIDI KEYBOARD\nicps      =         cpsmidinn(p4)  ; THE OPCODE 'CPSMIDI' OUTPUTS A CYCLES-PER-SECOND REPRESENTATION OF A RECEIVED MIDI NOTE.\n; IN THIS EXAMPLE I HAVE CALLED THE OUTPUT VARIABLE 'ICPS'.\n; 'CPSMIDI' TAKES NO INPUT ARGUMENTS.\n; E.G. IF A4 IS STRUCK ICPS WILL EQUAL 440\n\niscale    =         0.2\niamp      =         iscale*p5/127\n; THE OPCODE 'AMPMIDI' OUTPUTS A VALUE (IN THIS CASE CALLED IAMP) CORRESPONDING TO THE\n; KEY VELOCITY OF A RECEIVED NOTE ON MESSAGE.\n; THE FIRST ,AND ONLY OBLIGATORY ARGUMENT RESCALES THE RECEIVED VELOCITY VALUE (WHICH WOULD\n; NORMALLY BE IN THE RANGE 0-127 TO THE RANGE 0-ISCALE, WHICH IN THIS CASE MEANS THAT THE\n; VARIABLE IAMP WILL BE WITHIN THE RANGE 0-10000 DEPENDING ON HOW HARD\n; I HIT THE NOTE ON THE KEYBOARD\n\n; OUTPUT OPCODE AMPLITUDE | FREQUENCY | FUNCTION_TABLE\nasig      oscili    iamp, icps, 1\n          outs      asig, asig     ; SEND AUDIO OUTPUT OF OSCILLATOR TO THE SPEAKERS\n          endin\n</CsInstruments>\n<CsScore>\nf 1 0 1024 10 1  ; SINE WAVE\n\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n",
-   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-key-and-velocity-modern.csd: Read the Key, Read the Touch\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 1024, 10, 1)  // SINE WAVE\n\ninstr 1                  // simple beep instrument - can be activated via a connected MIDI keyboard\n  cps:i = cpsmidinn(p4)  // the opcode 'cpsmidi' outputs a cycles-per-second representation of a received MIDI note.\n  // in this example i have called the output variable 'icps'.\n  // 'cpsmidi' takes no input arguments.\n  // e.g. if A4 is struck icps will equal 440\n\n  iscale:i = 0.2\n  amp:i = iscale * p5 / 127\n  // the opcode 'ampmidi' outputs a value (in this case called iamp) corresponding to the\n  // key velocity of a received note on message.\n  // the first ,and only obligatory argument rescales the received velocity value (which would\n  // normally be in the range 0-127 to the range 0-iscale, which in this case means that the\n  // variable iamp will be within the range 0-10000 depending on how hard\n  // i hit the note on the keyboard\n\n  // output opcode amplitude | frequency | function_table\n  sig:a = oscili:a(amp, cps, 1)\n  outs sig, sig          // send audio output of oscillator to the speakers\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n"
+   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-key-and-velocity.csd: Read the Key, Read the Touch\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n          instr     1              ; SIMPLE BEEP INSTRUMENT - CAN BE ACTIVATED VIA A CONNECTED MIDI KEYBOARD\nicps      =         cpsmidinn(p4)  ; with a MIDI keyboard: icps cpsmidi\n; IN THIS EXAMPLE I HAVE CALLED THE OUTPUT VARIABLE 'ICPS'.\n; 'CPSMIDI' TAKES NO INPUT ARGUMENTS.\n; E.G. IF A4 IS STRUCK ICPS WILL EQUAL 440\n\niscale    =         0.2\niamp      =         iscale*p5/127  ; with a MIDI keyboard: iamp ampmidi iscale\n; THE OPCODE 'AMPMIDI' OUTPUTS A VALUE (IN THIS CASE CALLED IAMP) CORRESPONDING TO THE\n; KEY VELOCITY OF A RECEIVED NOTE ON MESSAGE.\n; THE FIRST ,AND ONLY OBLIGATORY ARGUMENT RESCALES THE RECEIVED VELOCITY VALUE (WHICH WOULD\n; NORMALLY BE IN THE RANGE 0-127 TO THE RANGE 0-ISCALE, WHICH IN THIS CASE MEANS THAT THE\n; VARIABLE IAMP WILL BE WITHIN THE RANGE 0-10000 DEPENDING ON HOW HARD\n; I HIT THE NOTE ON THE KEYBOARD\n\n; OUTPUT OPCODE AMPLITUDE | FREQUENCY | FUNCTION_TABLE\nasig      oscili    iamp, icps, 1\n          outs      asig, asig     ; SEND AUDIO OUTPUT OF OSCILLATOR TO THE SPEAKERS\n          endin\n</CsInstruments>\n<CsScore>\nf 1 0 1024 10 1  ; SINE WAVE\n\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n",
+   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-key-and-velocity-modern.csd: Read the Key, Read the Touch\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 1024, 10, 1)  // SINE WAVE\n\ninstr 1                      // simple beep instrument - can be activated via a connected MIDI keyboard\n  cps:i = cpsmidinn(p4)      // with a MIDI keyboard: icps cpsmidi\n  // in this example i have called the output variable 'icps'.\n  // 'cpsmidi' takes no input arguments.\n  // e.g. if A4 is struck icps will equal 440\n\n  iscale:i = 0.2\n  amp:i = iscale * p5 / 127  // with a MIDI keyboard: iamp ampmidi iscale\n  // the opcode 'ampmidi' outputs a value (in this case called iamp) corresponding to the\n  // key velocity of a received note on message.\n  // the first ,and only obligatory argument rescales the received velocity value (which would\n  // normally be in the range 0-127 to the range 0-iscale, which in this case means that the\n  // variable iamp will be within the range 0-10000 depending on how hard\n  // i hit the note on the keyboard\n\n  // output opcode amplitude | frequency | function_table\n  sig:a = oscili:a(amp, cps, 1)\n  outs sig, sig              // send audio output of oscillator to the speakers\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n"
   },
   {
    "id": "mcc-table-controller",
@@ -146392,24 +146394,25 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "mcc-lava-lamp",
-    "drv-morphing-loopseg",
-    "drv-modulated-delays",
-    "comajuncosas-pm7",
-    "varga-efx_1",
-    "net-panster"
+    "berklee-j103",
+    "jean-quantise",
+    "mdm-interval-trainer",
+    "man-pdclip",
+    "mod-random-walk",
+    "cqt-expon-sweep"
    ],
    "sound": {
-    "brightness": 0.0,
-    "attack": 0.42,
-    "noisiness": 0.03,
-    "pitch_clarity": 1.0,
-    "movement": 0.02
+    "brightness": 0.37,
+    "attack": 0.02,
+    "noisiness": 0.04,
+    "pitch_clarity": 0.93,
+    "movement": 0.21
    },
    "duration_seconds": 36.0,
    "opcodes": [
     "cpsoct",
-    "oscili"
+    "oscili",
+    "tablei"
    ],
    "parameters": [],
    "soundfiles": [],
@@ -146418,8 +146421,8 @@
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mcc-table-controller.csd",
    "csd_modern_url": "https://richardboulanger.com/csound-book/catalog/modern/mcc-table-controller-modern.csd",
    "midi_csd_url": null,
-   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-table-controller.csd: Bend a Controller with a Table\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n          instr     1                     ; BEEP INSTRUMENT - ACTIVATED BY A SCORE NOTE - FREQUENCY VARIABLE USING CONTROLLER 1\n\n; OUTPUT OPCODE CHANNEL | CTRLNUMBER | MINIMUM | MAXIMUM | F.N._USED_TO_RESCALE_SLIDER_VALUES\nkoct      init      0                     ; controller 1, 0 to 1\n\n; OUTPUT OPCODE AMPLITUDE |    FREQ.    | F.N.\nasig      oscili    0.2, cpsoct(koct), 1  ; FREQUENCY IS CONVERTED FROM 'OCT' FORMAT INTO 'CPS' (CYCLES PER SECOND) FORMAT AS OSCILI EXPECTS\n          outs      asig*4.3, asig*4.3    ; SEND AUDIO SIGNAL TO THE OUTPUTS\n          endin\n</CsInstruments>\n<CsScore>\nf 1 0 129 10 1  ; SINE WAVE\nf 2 0 129 -7 8 64 9 64 7  ; RESCALING FUNCTION (NOTE: UN-NORMALIZED FUNCTION - THE USE OF A MINUS SIGN IN THE GEN ROUTINE NUMBER). REFER TO CSOUND MANUAL REGARDING GEN 07 FOR MORE INFORMATION\ni 1 0 36  ; INSTRUMENT 1 PLAYS A NOTE FOR 1 HOUR\n</CsScore>\n</CsoundSynthesizer>\n",
-   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-table-controller-modern.csd: Bend a Controller with a Table\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 129, 10, 1)  // SINE WAVE\nTab2@global:i = ftgen(2, 0, 129, -7, 8, 64, 9, 64, 7)  // RESCALING FUNCTION (NOTE: UN-NORMALIZED FUNCTION - THE USE OF A MINUS SIGN IN THE GEN ROUTINE NUMBER). REFER TO CSOUND MANUAL REGARDING GEN 07 FOR MORE INFORMATION\n\ninstr 1                                  // beep instrument - activated by a score note - frequency variable using controller 1\n\n  // output opcode channel | ctrlnumber | minimum | maximum | f.n._used_to_rescale_slider_values\n  oct:k init 0                           // controller 1, 0 to 1\n\n  // output opcode amplitude |    freq.    | f.n.\n  sig:a = oscili:a(0.2, cpsoct(oct), 1)  // frequency is converted from 'oct' format into 'cps' (cycles per second) format as oscili expects\n  outs sig * 4.3, sig * 4.3              // send audio signal to the outputs\nendin\n</CsInstruments>\n<CsScore>\ni 1 0 36  // INSTRUMENT 1 PLAYS A NOTE FOR 1 HOUR\n</CsScore>\n</CsoundSynthesizer>\n"
+   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-table-controller.csd: Bend a Controller with a Table\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n          instr     1                          ; BEEP INSTRUMENT - ACTIVATED BY A SCORE NOTE - FREQUENCY VARIABLE USING CONTROLLER 1\n\n; OUTPUT OPCODE CHANNEL | CTRLNUMBER | MINIMUM | MAXIMUM | F.N._USED_TO_RESCALE_SLIDER_VALUES\nkctl      linseg    0, 8, 1, 8, 0, 8, 1, 8, 0  ; the fader goes up and down\nkoct      tablei    kctl, 2, 1                 ; with a real fader: koct ctrl7 1, 1, 0, 1, 2\n\n; OUTPUT OPCODE AMPLITUDE |    FREQ.    | F.N.\nasig      oscili    0.2, cpsoct(koct), 1       ; FREQUENCY IS CONVERTED FROM 'OCT' FORMAT INTO 'CPS' (CYCLES PER SECOND) FORMAT AS OSCILI EXPECTS\n          outs      asig*4.3, asig*4.3         ; SEND AUDIO SIGNAL TO THE OUTPUTS\n          endin\n</CsInstruments>\n<CsScore>\nf 1 0 129 10 1  ; SINE WAVE\nf 2 0 129 -7 8 64 9 64 7  ; RESCALING FUNCTION (NOTE: UN-NORMALIZED FUNCTION - THE USE OF A MINUS SIGN IN THE GEN ROUTINE NUMBER). REFER TO CSOUND MANUAL REGARDING GEN 07 FOR MORE INFORMATION\ni 1 0 36  ; INSTRUMENT 1 PLAYS A NOTE FOR 1 HOUR\n</CsScore>\n</CsoundSynthesizer>\n",
+   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-table-controller-modern.csd: Bend a Controller with a Table\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 129, 10, 1)  // SINE WAVE\nTab2@global:i = ftgen(2, 0, 129, -7, 8, 64, 9, 64, 7)  // RESCALING FUNCTION (NOTE: UN-NORMALIZED FUNCTION - THE USE OF A MINUS SIGN IN THE GEN ROUTINE NUMBER). REFER TO CSOUND MANUAL REGARDING GEN 07 FOR MORE INFORMATION\n\ninstr 1                                        // beep instrument - activated by a score note - frequency variable using controller 1\n\n  // output opcode channel | ctrlnumber | minimum | maximum | f.n._used_to_rescale_slider_values\n  ctl:k = linseg:k(0, 8, 1, 8, 0, 8, 1, 8, 0)  // the fader goes up and down\n  oct:k = tablei:k(ctl, 2, 1)                  // with a real fader: koct ctrl7 1, 1, 0, 1, 2\n\n  // output opcode amplitude |    freq.    | f.n.\n  sig:a = oscili:a(0.2, cpsoct(oct), 1)        // frequency is converted from 'oct' format into 'cps' (cycles per second) format as oscili expects\n  outs sig * 4.3, sig * 4.3                    // send audio signal to the outputs\nendin\n</CsInstruments>\n<CsScore>\ni 1 0 36  // INSTRUMENT 1 PLAYS A NOTE FOR 1 HOUR\n</CsScore>\n</CsoundSynthesizer>\n"
   },
   {
    "id": "mcc-mono-schedk",
@@ -146563,8 +146566,8 @@
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mcc-tune-the-keys.csd",
    "csd_modern_url": "https://richardboulanger.com/csound-book/catalog/modern/mcc-tune-the-keys-modern.csd",
    "midi_csd_url": null,
-   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-tune-the-keys.csd: Retune the Keyboard\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n          instr     1\n\nktable    init      0                    ; Tuning table\n\nicps      cpstuni   p4, 1+i(ktable)      ; PITCH VALUES ARE READ IN FROM THE MIDI KEYBOARD BUT THEY ARE TRANSFORMED ACCORDING TO THE RULES LAID DOWN IN THE TUNING TABLES\niamp      =         0.2*p5/127           ; KEY VELOCITIES READ IN FROM MIDI KEYBOARD\n\n; PERCUSSIVE-TYPE AMPLITUDE ENVELOPE\n; | ATTACK_TIME |   | DECAY_TIME |      | RELEASE_TIME |\naenv      expsegr   .001, .01, 1, 5, .001, 2, .001\nasig      oscil     aenv*iamp, icps, 99  ; CREATE AN AUDIO SIGNAL USING AS OSCILLATOR BASED ON FUNCTION TABLE 99\nicfoct    =         6+p5*(12-(6))/127\nasig      butlp     asig, cpsoct(icfoct)\n          outs      asig, asig           ; SEND THE AUDIO SIGNAL CREATED BY THE OSCILLATOR TO THE SPEAKERS\n          endin\n</CsInstruments>\n<CsScore>\n; TUNING TABLES:\n; STANDARD\n; Fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\nf 1 0 64 -2 12 2 261.626 60 1 1.059463 1.1224619 1.1892069 1.2599207 1.33483924 1.414213 1.4983063\n    1.5874001 1.6817917 1.7817962 1.8877471 2\n; QUARTER TONES\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15--|16|17|18|19--|20|21|22|23|-24-|\nf 2 0 64 -2 24 2 261.626 60 1 1.0293022 1.059463 1.0905076 1.1224619 1.1553525 1.1892069 1.2240532\n    1.2599207 1.2968391 1.33483924 1.3739531 1.414213 1.4556525 1.4983063 1.54221 1.5874001\n    1.6339145 1.6817917 1.73107 1.7817962 1.8340067 1.8877471 1.9430623 2\n; STANDARD REVERSED\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\nf 3 0 64 -2 12 .5 261.626 60 2 1.8877471 1.7817962 1.6817917 1.5874001 1.4983063 1.414213 1.33483924\n    1.2599207 1.1892069 1.1224619 1.059463 1\n; QUARTER TONES REVERSED\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15--|16|17|18|19--|20|21|22|23|-24-|\nf 4 0 64 -2 24 .5 261.626 60 2 1.9430623 1.8877471 1.8340067 1.7817962 1.73107 1.6817917 1.6339145\n    1.5874001 1.54221 1.4983063 1.4556525 1.414213 1.3739531 1.33483924 1.2968391 1.2599207\n    1.2240532 1.1892069 1.1553525 1.1224619 1.0905076 1.059463 1.0293022 1\n; DECATONIC\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|\nf 5 0 64 -2 10 2 261.626 60 1 1.0717734 1.148698 1.2311444 1.3195079 1.4142135 1.5157165 1.6245047\n    1.7411011 1.8660659 2\n; THIRD TONES\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|\nf 6 0 64 -2 36 2 261.626 60 1 1.0194406 1.0392591 1.059463 1.0800596 1.1010566 1.1224618 1.1442831\n    1.1665286 1.1892067 1.2123255 1.2358939 1.2599204 1.284414 1.3093838 1.334839 1.3607891\n    1.3872436 1.4142125 1.4417056 1.4697332 1.4983057 1.5274337 1.5571279 1.5873994 1.6182594\n    1.6497193 1.6817909 1.7144859 1.7478165 1.7817951 1.8164343 1.8517469 1.8877459 1.9244448\n    1.9618572 2\n; JUST INTONATION\n; Fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\nf 7 0 64 -2 12 2 261.626 60 1 1.066667 1.125 1.2 1.25 1.333333 1.40625 1.5 1.6 1.666667 1.8 1.875 2\n\nf 99 0 2048 10 1 0.5 0.2 .1 .05 .025 .0125 .00625\n\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n",
-   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-tune-the-keys-modern.csd: Retune the Keyboard\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 64, -2, 12, 2, 261.626, 60, 1, 1.059463, 1.1224619, 1.1892069, 1.2599207, 1.33483924, 1.414213, 1.4983063, 1.5874001, 1.6817917, 1.7817962, 1.8877471, 2)\nTab2@global:i = ftgen(2, 0, 64, -2, 24, 2, 261.626, 60, 1, 1.0293022, 1.059463, 1.0905076, 1.1224619, 1.1553525, 1.1892069, 1.2240532, 1.2599207, 1.2968391, 1.33483924, 1.3739531, 1.414213, 1.4556525, 1.4983063, 1.54221, 1.5874001, 1.6339145, 1.6817917, 1.73107, 1.7817962, 1.8340067, 1.8877471, 1.9430623, 2)\nTab3@global:i = ftgen(3, 0, 64, -2, 12, .5, 261.626, 60, 2, 1.8877471, 1.7817962, 1.6817917, 1.5874001, 1.4983063, 1.414213, 1.33483924, 1.2599207, 1.1892069, 1.1224619, 1.059463, 1)\nTab4@global:i = ftgen(4, 0, 64, -2, 24, .5, 261.626, 60, 2, 1.9430623, 1.8877471, 1.8340067, 1.7817962, 1.73107, 1.6817917, 1.6339145, 1.5874001, 1.54221, 1.4983063, 1.4556525, 1.414213, 1.3739531, 1.33483924, 1.2968391, 1.2599207, 1.2240532, 1.1892069, 1.1553525, 1.1224619, 1.0905076, 1.059463, 1.0293022, 1)\nTab5@global:i = ftgen(5, 0, 64, -2, 10, 2, 261.626, 60, 1, 1.0717734, 1.148698, 1.2311444, 1.3195079, 1.4142135, 1.5157165, 1.6245047, 1.7411011, 1.8660659, 2)\nTab7@global:i = ftgen(7, 0, 64, -2, 12, 2, 261.626, 60, 1, 1.066667, 1.125, 1.2, 1.25, 1.333333, 1.40625, 1.5, 1.6, 1.666667, 1.8, 1.875, 2)\nTab99@global:i = ftgen(99, 0, 2048, 10, 1, 0.5, 0.2, .1, .05, .025, .0125, .00625)\n\ninstr 1\n\n  ktable:k init 0                      // Tuning table\n\n  cps:i = cpstuni(p4, 1 + i(ktable))   // pitch values are read in from the MIDI keyboard but they are transformed according to the rules laid down in the tuning tables\n  amp:i = 0.2 * p5 / 127               // key velocities read in from MIDI keyboard\n\n  // percussive-type amplitude envelope\n  // | attack_time |   | decay_time |      | release_time |\n  env:a = expsegr:a(0.001, 0.01, 1, 5, 0.001, 2, 0.001)\n  sig:a = oscil:a(env * amp, cps, 99)  // create an audio signal using as oscillator based on function table 99\n  cfoct:i = 6 + p5 * (12 - (6)) / 127\n  sig = butlp(sig, cpsoct(cfoct))\n  outs sig, sig                        // send the audio signal created by the oscillator to the speakers\nendin\n</CsInstruments>\n<CsScore>\n// TUNING TABLES:\n// STANDARD\n// Fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\n// QUARTER TONES\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15--|16|17|18|19--|20|21|22|23|-24-|\n// STANDARD REVERSED\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\n// QUARTER TONES REVERSED\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15--|16|17|18|19--|20|21|22|23|-24-|\n// DECATONIC\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|\n// THIRD TONES\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|\nf 6 0 64 -2 36 2 261.626 60 1 1.0194406 1.0392591 1.059463 1.0800596 1.1010566 1.1224618 1.1442831\n    1.1665286 1.1892067 1.2123255 1.2358939 1.2599204 1.284414 1.3093838 1.334839 1.3607891\n    1.3872436 1.4142125 1.4417056 1.4697332 1.4983057 1.5274337 1.5571279 1.5873994 1.6182594\n    1.6497193 1.6817909 1.7144859 1.7478165 1.7817951 1.8164343 1.8517469 1.8877459 1.9244448\n    1.9618572 2\n// JUST INTONATION\n// Fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\n\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n"
+   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-tune-the-keys.csd: Retune the Keyboard\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n          instr     1\n\nktable    init      0                    ; Tuning_Table\n\nicps      cpstuni   p4, 1+i(ktable)      ; with a MIDI keyboard: icps cpstmid 1+i(ktable)\niamp      =         0.2*p5/127           ; KEY VELOCITIES READ IN FROM MIDI KEYBOARD\n\n; PERCUSSIVE-TYPE AMPLITUDE ENVELOPE\n; | ATTACK_TIME |   | DECAY_TIME |      | RELEASE_TIME |\naenv      expsegr   .001, .01, 1, 5, .001, 2, .001\nasig      oscil     aenv*iamp, icps, 99  ; CREATE AN AUDIO SIGNAL USING AS OSCILLATOR BASED ON FUNCTION TABLE 99\nicfoct    =         6+p5*(12-(6))/127\nasig      butlp     asig, cpsoct(icfoct)\n          outs      asig, asig           ; SEND THE AUDIO SIGNAL CREATED BY THE OSCILLATOR TO THE SPEAKERS\n          endin\n</CsInstruments>\n<CsScore>\n; TUNING TABLES:\n; STANDARD\n; Fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\nf 1 0 64 -2 12 2 261.626 60 1 1.059463 1.1224619 1.1892069 1.2599207 1.33483924 1.414213 1.4983063\n    1.5874001 1.6817917 1.7817962 1.8877471 2\n; QUARTER TONES\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15--|16|17|18|19--|20|21|22|23|-24-|\nf 2 0 64 -2 24 2 261.626 60 1 1.0293022 1.059463 1.0905076 1.1224619 1.1553525 1.1892069 1.2240532\n    1.2599207 1.2968391 1.33483924 1.3739531 1.414213 1.4556525 1.4983063 1.54221 1.5874001\n    1.6339145 1.6817917 1.73107 1.7817962 1.8340067 1.8877471 1.9430623 2\n; STANDARD REVERSED\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\nf 3 0 64 -2 12 .5 261.626 60 2 1.8877471 1.7817962 1.6817917 1.5874001 1.4983063 1.414213 1.33483924\n    1.2599207 1.1892069 1.1224619 1.059463 1\n; QUARTER TONES REVERSED\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15--|16|17|18|19--|20|21|22|23|-24-|\nf 4 0 64 -2 24 .5 261.626 60 2 1.9430623 1.8877471 1.8340067 1.7817962 1.73107 1.6817917 1.6339145\n    1.5874001 1.54221 1.4983063 1.4556525 1.414213 1.3739531 1.33483924 1.2968391 1.2599207\n    1.2240532 1.1892069 1.1553525 1.1224619 1.0905076 1.059463 1.0293022 1\n; DECATONIC\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|\nf 5 0 64 -2 10 2 261.626 60 1 1.0717734 1.148698 1.2311444 1.3195079 1.4142135 1.5157165 1.6245047\n    1.7411011 1.8660659 2\n; THIRD TONES\n; fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|\nf 6 0 64 -2 36 2 261.626 60 1 1.0194406 1.0392591 1.059463 1.0800596 1.1010566 1.1224618 1.1442831\n    1.1665286 1.1892067 1.2123255 1.2358939 1.2599204 1.284414 1.3093838 1.334839 1.3607891\n    1.3872436 1.4142125 1.4417056 1.4697332 1.4983057 1.5274337 1.5571279 1.5873994 1.6182594\n    1.6497193 1.6817909 1.7144859 1.7478165 1.7817951 1.8164343 1.8517469 1.8877459 1.9244448\n    1.9618572 2\n; JUST INTONATION\n; Fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\nf 7 0 64 -2 12 2 261.626 60 1 1.066667 1.125 1.2 1.25 1.333333 1.40625 1.5 1.6 1.666667 1.8 1.875 2\n\nf 99 0 2048 10 1 0.5 0.2 .1 .05 .025 .0125 .00625\n\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n",
+   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-tune-the-keys-modern.csd: Retune the Keyboard\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// function tables\nTab1@global:i = ftgen(1, 0, 64, -2, 12, 2, 261.626, 60, 1, 1.059463, 1.1224619, 1.1892069, 1.2599207, 1.33483924, 1.414213, 1.4983063, 1.5874001, 1.6817917, 1.7817962, 1.8877471, 2)\nTab2@global:i = ftgen(2, 0, 64, -2, 24, 2, 261.626, 60, 1, 1.0293022, 1.059463, 1.0905076, 1.1224619, 1.1553525, 1.1892069, 1.2240532, 1.2599207, 1.2968391, 1.33483924, 1.3739531, 1.414213, 1.4556525, 1.4983063, 1.54221, 1.5874001, 1.6339145, 1.6817917, 1.73107, 1.7817962, 1.8340067, 1.8877471, 1.9430623, 2)\nTab3@global:i = ftgen(3, 0, 64, -2, 12, .5, 261.626, 60, 2, 1.8877471, 1.7817962, 1.6817917, 1.5874001, 1.4983063, 1.414213, 1.33483924, 1.2599207, 1.1892069, 1.1224619, 1.059463, 1)\nTab4@global:i = ftgen(4, 0, 64, -2, 24, .5, 261.626, 60, 2, 1.9430623, 1.8877471, 1.8340067, 1.7817962, 1.73107, 1.6817917, 1.6339145, 1.5874001, 1.54221, 1.4983063, 1.4556525, 1.414213, 1.3739531, 1.33483924, 1.2968391, 1.2599207, 1.2240532, 1.1892069, 1.1553525, 1.1224619, 1.0905076, 1.059463, 1.0293022, 1)\nTab5@global:i = ftgen(5, 0, 64, -2, 10, 2, 261.626, 60, 1, 1.0717734, 1.148698, 1.2311444, 1.3195079, 1.4142135, 1.5157165, 1.6245047, 1.7411011, 1.8660659, 2)\nTab7@global:i = ftgen(7, 0, 64, -2, 12, 2, 261.626, 60, 1, 1.066667, 1.125, 1.2, 1.25, 1.333333, 1.40625, 1.5, 1.6, 1.666667, 1.8, 1.875, 2)\nTab99@global:i = ftgen(99, 0, 2048, 10, 1, 0.5, 0.2, .1, .05, .025, .0125, .00625)\n\ninstr 1\n\n  ktable:k init 0                      // Tuning_Table\n\n  cps:i = cpstuni(p4, 1 + i(ktable))   // with a MIDI keyboard: icps cpstmid 1+i(ktable)\n  amp:i = 0.2 * p5 / 127               // key velocities read in from MIDI keyboard\n\n  // percussive-type amplitude envelope\n  // | attack_time |   | decay_time |      | release_time |\n  env:a = expsegr:a(0.001, 0.01, 1, 5, 0.001, 2, 0.001)\n  sig:a = oscil:a(env * amp, cps, 99)  // create an audio signal using as oscillator based on function table 99\n  cfoct:i = 6 + p5 * (12 - (6)) / 127\n  sig = butlp(sig, cpsoct(cfoct))\n  outs sig, sig                        // send the audio signal created by the oscillator to the speakers\nendin\n</CsInstruments>\n<CsScore>\n// TUNING TABLES:\n// STANDARD\n// Fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\n// QUARTER TONES\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15--|16|17|18|19--|20|21|22|23|-24-|\n// STANDARD REVERSED\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\n// QUARTER TONES REVERSED\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15--|16|17|18|19--|20|21|22|23|-24-|\n// DECATONIC\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|\n// THIRD TONES\n// fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|\nf 6 0 64 -2 36 2 261.626 60 1 1.0194406 1.0392591 1.059463 1.0800596 1.1010566 1.1224618 1.1442831\n    1.1665286 1.1892067 1.2123255 1.2358939 1.2599204 1.284414 1.3093838 1.334839 1.3607891\n    1.3872436 1.4142125 1.4417056 1.4697332 1.4983057 1.5274337 1.5571279 1.5873994 1.6182594\n    1.6497193 1.6817909 1.7144859 1.7478165 1.7817951 1.8164343 1.8517469 1.8877459 1.9244448\n    1.9618572 2\n// JUST INTONATION\n// Fn_num | init_time | size | gen_routine | num_grades | repeat | base_freq | base_key_midi | tuning_ratios:-0-|1|2|3|4|5|6|7|8|9|10|11|-12-|\n\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n"
   },
   {
    "id": "mcc-compress-knee",
@@ -146934,8 +146937,8 @@
     "book-cheby2ndpass",
     "cps-seidel-unstill-light",
     "cps-gonzalez-background-noise",
-    "mcc-tune-the-keys",
-    "mdm-micro-tables"
+    "mdm-micro-tables",
+    "mcc-tune-the-keys"
    ],
    "sound": {
     "brightness": 0.49,
@@ -147115,7 +147118,7 @@
   },
   {
    "id": "mcc-fof-singers",
-   "title": "Six Formants, Five Voices",
+   "title": "Five Formants, Five Voices",
    "type": "Instrument",
    "author": "Iain McCurdy",
    "source": "Iain McCurdy Collection",
@@ -147133,7 +147136,7 @@
    ],
    "level": 3,
    "dr_b_favorite": true,
-   "description": "Six fof generators sing the vowels from bass to soprano, with legato, portamento, vibrato and octaviation.",
+   "description": "Five fof generators, one for each formant, sing the vowels from bass to soprano, with legato, portamento, vibrato and octaviation.",
    "after": "",
    "notes_from_source": "",
    "experiment": "Raise the octaviation slowly to 2.",
@@ -149568,7 +149571,7 @@
     "fxm-wide-delay"
    ],
    "sound": {
-    "brightness": 0.36,
+    "brightness": 0.35,
     "attack": 0.82,
     "noisiness": 0.77,
     "pitch_clarity": 0.18,
@@ -149917,7 +149920,7 @@
     "fxm-adt",
     "fxm-buffer-play",
     "mcc-gate-with-filter",
-    "mod-comb-reinit"
+    "hrt-reinit-comb"
    ],
    "sound": {
     "brightness": 0.22,
@@ -149989,7 +149992,7 @@
     "flx-play-file-udo"
    ],
    "sound": {
-    "brightness": 0.37,
+    "brightness": 0.36,
     "attack": 0.72,
     "noisiness": 0.79,
     "pitch_clarity": 0.17,
@@ -150170,7 +150173,7 @@
     "fxm-lauridsen",
     "fxm-stereoizer",
     "fxm-wide-delay",
-    "fxm-orban"
+    "fxm-multi-fx"
    ],
    "sound": {
     "brightness": 0.42,
@@ -150550,7 +150553,7 @@
     "man-sinsyn"
    ],
    "sound": {
-    "brightness": 0.18,
+    "brightness": 0.17,
     "attack": 0.72,
     "noisiness": 0.68,
     "pitch_clarity": 0.33,
@@ -151113,8 +151116,8 @@
     "mcc-ball-in-a-box",
     "fxm-inverted-chorus",
     "fxm-wide-delay",
-    "fxm-multi-fx",
-    "fxm-orban"
+    "fxm-orban",
+    "fxm-multi-fx"
    ],
    "sound": {
     "brightness": 0.35,
@@ -151405,7 +151408,7 @@
     "attack": 0.03,
     "noisiness": 0.91,
     "pitch_clarity": 0.06,
-    "movement": 0.1
+    "movement": 0.09
    },
    "duration_seconds": 30.0,
    "opcodes": [
@@ -151472,12 +151475,12 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "mcc-table-controller",
     "drv-morphing-loopseg",
     "drv-modulated-delays",
     "net-sone",
     "varga-efx_1",
-    "net-panster"
+    "net-panster",
+    "syn-drummodel-drumfilter"
    ],
    "sound": {
     "brightness": 0.0,
@@ -151758,10 +151761,10 @@
    "sounds_like": [
     "cfl-fmpercflute",
     "cfl-waveclar",
-    "mcc-bend-basic",
     "mcc-clarinet-morph",
     "mcc-remap-controller",
-    "accci-01_01_1"
+    "accci-01_01_1",
+    "mikelson-addit4"
    ],
    "sound": {
     "brightness": 0.52,
@@ -152039,8 +152042,8 @@
    "same_family": [],
    "sounds_like": [
     "mcc-portamento-three",
-    "cbg-scope-explorer",
     "mcc-scope-view",
+    "cbg-scope-explorer",
     "flx-smooth-controllers",
     "cfl-phasedistortionsynth",
     "cfl-tablemorphingsynth"
@@ -155957,7 +155960,7 @@
    ],
    "sound": {
     "brightness": 0.0,
-    "attack": 0.11,
+    "attack": 0.12,
     "noisiness": 0.17,
     "pitch_clarity": 0.71,
     "movement": 0.11
@@ -156232,8 +156235,8 @@
     "vsd-vector-piano-fm",
     "mit-magfm",
     "syn-cross-fm-vuvuzela",
-    "man-chebyshevpoly",
-    "syn-chebyshev-poly"
+    "syn-chebyshev-poly",
+    "man-chebyshevpoly"
    ],
    "sound": {
     "brightness": 0.75,
@@ -157209,8 +157212,8 @@
     "cfl-additivelead",
     "mod-glide",
     "mcc-legato-vco",
-    "mdm-mono-lead",
     "mcc-mono-schedk",
+    "mdm-mono-lead",
     "cfl-clavitar"
    ],
    "sound": {
@@ -157956,7 +157959,7 @@
     "fxm-pitch-keys"
    ],
    "sound": {
-    "brightness": 0.33,
+    "brightness": 0.32,
     "attack": 0.98,
     "noisiness": 0.8,
     "pitch_clarity": 0.05,
@@ -159043,8 +159046,8 @@
     "mcc-gen10-wave",
     "mcc-controller-start",
     "book-tscst7",
-    "lst-random-walk",
-    "mcc-bend-basic"
+    "mcc-bend-basic",
+    "lst-random-walk"
    ],
    "sound": {
     "brightness": 0.41,
@@ -159342,16 +159345,16 @@
    "sounds_like": [
     "cbg-wavetable-synth",
     "lst-random-walk",
-    "man-fof2-vowels",
     "mcc-remap-controller",
-    "accci-01_01_1",
-    "mod-rice-bowl"
+    "man-fof2-vowels",
+    "book-tscst7",
+    "varo-74flute"
    ],
    "sound": {
-    "brightness": 0.48,
-    "attack": 0.37,
-    "noisiness": 0.12,
-    "pitch_clarity": 0.78,
+    "brightness": 0.43,
+    "attack": 0.43,
+    "noisiness": 0.13,
+    "pitch_clarity": 0.77,
     "movement": 0.35
    },
    "duration_seconds": 5.5,
@@ -159382,8 +159385,8 @@
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mcc-bend-basic.csd",
    "csd_modern_url": "https://richardboulanger.com/csound-book/catalog/modern/mcc-bend-basic-modern.csd",
    "midi_csd_url": null,
-   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-bend-basic.csd: Pitch Bend in Semitones\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n; FLTK INTERFACE CODE\n\n; FLTK-COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE\ngkBendRange init      2                            ; Bend Range (semitones), -48 to 48\n; INITIALISE VALUATORS  VALUE | HANDLE\n\n; INSTRUCTIONS AND INFO PANEL                      WIDTH | HEIGHT | X | Y\n; TEXT BOXES            TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y\n\n; END OF FLTK INTERFACE CODE\ngiwave    ftgen     0, 0, 4096, 10, 1, 1/4, 1/9, 1/16, 1/25, 1/36, 1/49, 1/64, 1/81 ; A RICH WAVEFORM\n          instr     1                              ; SIMPLE SYNTHESIZER WITH PITCH BEND\nicps      =         cpsmidinn(p4)                  ; READ IN PITCH (IN CYCLES PER SECOND) FROM MIDI KEYBOARD\niamp      =         0.2*p5/127                     ; READ IN MIDI VELOCITY. WILL OUTPUT IN THE RANGE 0 - 0.2\n; PITCH BEND INFORMATION IS READ\nimin      =         0                              ; VALUE THAT PITCH-BEND WILL OUTPUT AT ITS EQUILIBRIUM POSITION\nimax      =         2                              ; RANGE OF PITCH-BEND FROM PULLED MINIMUM TO PUSHED MAXIMUM\nkbend     init      0                              ; THIS WILL OUTPUT A RANGE FROM -1 TO +1 WITH ZERO AT THE EQUILIBRIUM POSITION.\nkbend     =         kbend*gkBendRange              ; kbend RESCALED TO COVER SEMITONE RANGE DEMANDED BY FLTK COUNTER\nkbend     =         semitone(kbend)                ; CONVERTED TO A RATIO OF TRANSPOSITION\nkporttime linseg    0, 0.01, 0.01                  ; A FUNCTION THAT QUICKLY RAMPS UP FROM ZERO TO A HELD VALUE THAT WILL BE USED AS PORTAMENTO TIME\nkbend     portk     kbend, kporttime               ; APPLY PORTAMENTO SMOOTHING TO PITCH BEND VARIABLE\n; SIMPLE ANTI-CLICK AMPLITUDE ENVELOPE WITH RELEASE SENSING\n; INITIAL_LEVEL | ATTACK_TIME | ATTACK_LEVEL | DECAY_TIME | SUSTAIN_LEVEL |  RELEASE_TIME | RELEASE_LEVEL\naenv      linsegr   0, (.01), 1, (.1), .5, (.2), 0\n; OUTPUT OPCODE AMPLITUDE |  FREQUENCY   | FUNCTION_TABLE\nasig      poscil    iamp*aenv, icps*kbend, giwave  ; CREATE AUDIO OSCILLATOR\n          outall    asig*3.7                       ; SEND AUDIO OUTPUT OF OSCILLATOR TO THE OUTPUT\n          endin\n</CsInstruments>\n<CsScore>\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.57 48 100\ni 1 0.6 0.57 55 80\ni 1 1.2 0.57 60 90\ni 1 1.8 0.57 63 85\ni 1 2.4 0.57 67 95\ni 1 3   0.57 72 110\ni 1 3.6 0.57 70 90\ni 1 4.2 1.14 67 80\n</CsScore>\n</CsoundSynthesizer>\n",
-   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-bend-basic-modern.csd: Pitch Bend in Semitones\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// fltk interface code\n\n// fltk-counters        min | max | STEP1 | STEP2 | type | width | height | x | y | opcode\ngBendRange@global:k init 2              // Bend Range (semitones), -48 to 48\n// initialise valuators  value | handle\n\n// instructions and info panel                      width | height | x | y\n// text boxes            type | font | size | width | height | x | y\n\n// end of fltk interface code\ngwave@global:i = ftgen(0, 0, 4096, 10, 1, 1 / 4, 1 / 9, 1 / 16, 1 / 25, 1 / 36, 1 / 49, 1 / 64, 1 / 81) // a rich waveform\ninstr 1                                 // simple synthesizer with pitch bend\n  cps:i = cpsmidinn(p4)                 // read in pitch (in cycles per second) from MIDI keyboard\n  amp:i = 0.2 * p5 / 127                // read in MIDI velocity. will output in the range 0 - 0.2\n  // pitch bend information is read\n  imin:i = 0                            // value that pitch-bend will output at its equilibrium position\n  imax:i = 2                            // range of pitch-bend from pulled minimum to pushed maximum\n  bend:k init 0                         // this will output a range from -1 to +1 with zero at the equilibrium position.\n  bend = bend * gBendRange              // kbend RESCALED TO COVER SEMITONE RANGE DEMANDED BY FLTK COUNTER\n  bend = semitone(bend)                 // converted to a ratio of transposition\n  porttime:k = linseg:k(0, 0.01, 0.01)  // a function that quickly ramps up from zero to a held value that will be used as portamento time\n  bend = portk(bend, porttime)          // apply portamento smoothing to pitch bend variable\n  // simple anti-click amplitude envelope with release sensing\n  // initial_level | attack_time | attack_level | decay_time | sustain_level |  release_time | release_level\n  env:a = linsegr:a(0, (0.01), 1, (0.1), 0.5, (0.2), 0)\n  // output opcode amplitude |  frequency   | function_table\n  sig:a = poscil:a(amp * env, cps * bend, gwave) // create audio oscillator\n  outall sig * 3.7                      // send audio output of oscillator to the output\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.57 48 100\ni 1 0.6 0.57 55 80\ni 1 1.2 0.57 60 90\ni 1 1.8 0.57 63 85\ni 1 2.4 0.57 67 95\ni 1 3   0.57 72 110\ni 1 3.6 0.57 70 90\ni 1 4.2 1.14 67 80\n</CsScore>\n</CsoundSynthesizer>\n"
+   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mcc-bend-basic.csd: Pitch Bend in Semitones\n; Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n; FLTK INTERFACE CODE\n\n; FLTK-COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE\ngkBendRange init      2                               ; Bend Range (semitones), -48 to 48\n; INITIALISE VALUATORS  VALUE | HANDLE\n\n; INSTRUCTIONS AND INFO PANEL                      WIDTH | HEIGHT | X | Y\n; TEXT BOXES            TYPE | FONT | SIZE | WIDTH | HEIGHT | X | Y\n\n; END OF FLTK INTERFACE CODE\ngiwave    ftgen     0, 0, 4096, 10, 1, 1/4, 1/9, 1/16, 1/25, 1/36, 1/49, 1/64, 1/81 ; A RICH WAVEFORM\n          instr     1                                 ; SIMPLE SYNTHESIZER WITH PITCH BEND\nicps      =         cpsmidinn(p4)                     ; READ IN PITCH (IN CYCLES PER SECOND) FROM MIDI KEYBOARD\niamp      =         0.2*p5/127                        ; READ IN MIDI VELOCITY. WILL OUTPUT IN THE RANGE 0 - 0.2\n; PITCH BEND INFORMATION IS READ\nimin      =         0                                 ; VALUE THAT PITCH-BEND WILL OUTPUT AT ITS EQUILIBRIUM POSITION\nimax      =         2                                 ; RANGE OF PITCH-BEND FROM PULLED MINIMUM TO PUSHED MAXIMUM\nkbend     linseg    0, 1, 0, 1, 1, 1, 0, 1, -1, 1, 0  ; the wheel goes up, then down. With a MIDI keyboard: kbend pchbend imin, imax\nkbend     =         kbend*gkBendRange                 ; kbend RESCALED TO COVER SEMITONE RANGE DEMANDED BY FLTK COUNTER\nkbend     =         semitone(kbend)                   ; CONVERTED TO A RATIO OF TRANSPOSITION\nkporttime linseg    0, 0.01, 0.01                     ; A FUNCTION THAT QUICKLY RAMPS UP FROM ZERO TO A HELD VALUE THAT WILL BE USED AS PORTAMENTO TIME\nkbend     portk     kbend, kporttime                  ; APPLY PORTAMENTO SMOOTHING TO PITCH BEND VARIABLE\n; SIMPLE ANTI-CLICK AMPLITUDE ENVELOPE WITH RELEASE SENSING\n; INITIAL_LEVEL | ATTACK_TIME | ATTACK_LEVEL | DECAY_TIME | SUSTAIN_LEVEL |  RELEASE_TIME | RELEASE_LEVEL\naenv      linsegr   0, (.01), 1, (.1), .5, (.2), 0\n; OUTPUT OPCODE AMPLITUDE |  FREQUENCY   | FUNCTION_TABLE\nasig      poscil    iamp*aenv, icps*kbend, giwave     ; CREATE AUDIO OSCILLATOR\n          outall    asig*3.7                          ; SEND AUDIO OUTPUT OF OSCILLATOR TO THE OUTPUT\n          endin\n</CsInstruments>\n<CsScore>\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.57 48 100\ni 1 0.6 0.57 55 80\ni 1 1.2 0.57 60 90\ni 1 1.8 0.57 63 85\ni 1 2.4 0.57 67 95\ni 1 3   0.57 72 110\ni 1 3.6 0.57 70 90\ni 1 4.2 1.14 67 80\n</CsScore>\n</CsoundSynthesizer>\n",
+   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mcc-bend-basic-modern.csd: Pitch Bend in Semitones\n// Iain McCurdy. From The Csound Catalog: Iain McCurdy Collection. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// fltk interface code\n\n// fltk-counters        min | max | STEP1 | STEP2 | type | width | height | x | y | opcode\ngBendRange@global:k init 2                        // Bend Range (semitones), -48 to 48\n// initialise valuators  value | handle\n\n// instructions and info panel                      width | height | x | y\n// text boxes            type | font | size | width | height | x | y\n\n// end of fltk interface code\ngwave@global:i = ftgen(0, 0, 4096, 10, 1, 1 / 4, 1 / 9, 1 / 16, 1 / 25, 1 / 36, 1 / 49, 1 / 64, 1 / 81) // a rich waveform\ninstr 1                                           // simple synthesizer with pitch bend\n  cps:i = cpsmidinn(p4)                           // read in pitch (in cycles per second) from MIDI keyboard\n  amp:i = 0.2 * p5 / 127                          // read in MIDI velocity. will output in the range 0 - 0.2\n  // pitch bend information is read\n  imin:i = 0                                      // value that pitch-bend will output at its equilibrium position\n  imax:i = 2                                      // range of pitch-bend from pulled minimum to pushed maximum\n  bend:k = linseg:k(0, 1, 0, 1, 1, 1, 0, 1, -1, 1, 0) // the wheel goes up, then down. With a MIDI keyboard: kbend pchbend imin, imax\n  bend = bend * gBendRange                        // kbend RESCALED TO COVER SEMITONE RANGE DEMANDED BY FLTK COUNTER\n  bend = semitone(bend)                           // converted to a ratio of transposition\n  porttime:k = linseg:k(0, 0.01, 0.01)            // a function that quickly ramps up from zero to a held value that will be used as portamento time\n  bend = portk(bend, porttime)                    // apply portamento smoothing to pitch bend variable\n  // simple anti-click amplitude envelope with release sensing\n  // initial_level | attack_time | attack_level | decay_time | sustain_level |  release_time | release_level\n  env:a = linsegr:a(0, (0.01), 1, (0.1), 0.5, (0.2), 0)\n  // output opcode amplitude |  frequency   | function_table\n  sig:a = poscil:a(amp * env, cps * bend, gwave)  // create audio oscillator\n  outall sig * 3.7                                // send audio output of oscillator to the output\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.57 48 100\ni 1 0.6 0.57 55 80\ni 1 1.2 0.57 60 90\ni 1 1.8 0.57 63 85\ni 1 2.4 0.57 67 95\ni 1 3   0.57 72 110\ni 1 3.6 0.57 70 90\ni 1 4.2 1.14 67 80\n</CsScore>\n</CsoundSynthesizer>\n"
   },
   {
    "id": "mcc-bend-five",
@@ -159547,8 +159550,8 @@
    "same_family": [],
    "sounds_like": [
     "mcc-draw-adsr",
-    "cbg-scope-explorer",
     "mcc-scope-view",
+    "cbg-scope-explorer",
     "flx-smooth-controllers",
     "cfl-phasedistortionsynth",
     "cfl-tablemorphingsynth"
@@ -159706,8 +159709,8 @@
     "mcc-velocity-curve",
     "ct3-wave-table-attack",
     "syl-sub1",
-    "mcc-tune-the-keys",
-    "mdm-micro-tables"
+    "mdm-micro-tables",
+    "mcc-tune-the-keys"
    ],
    "sound": {
     "brightness": 0.54,
@@ -160995,7 +160998,7 @@
     "flx-midi-to-hertz",
     "mdm-random-vowels-keys",
     "syl-fm-analog",
-    "mikelson-tubeamp2"
+    "cfl-wavebow"
    ],
    "sound": {
     "brightness": 0.74,
@@ -162710,7 +162713,7 @@
     "mcc-delay-feedback"
    ],
    "sound": {
-    "brightness": 0.07,
+    "brightness": 0.06,
     "attack": 0.93,
     "noisiness": 0.88,
     "pitch_clarity": 0.38,
@@ -162760,8 +162763,8 @@
    "same_family": [],
    "sounds_like": [
     "mcc-freeverb-room",
-    "mcc-delay-portamento",
     "mcc-delay-basic",
+    "mcc-delay-portamento",
     "mcc-reverb-first",
     "mcc-file-players",
     "mcc-table-player"
@@ -164081,8 +164084,8 @@
     "orc-partikkel-fm",
     "cfl-clavitar",
     "cfl-additivelead",
-    "mcc-mono-schedk",
     "mdm-mono-lead",
+    "mcc-mono-schedk",
     "ppl-long-morph"
    ],
    "sound": {
@@ -165955,8 +165958,8 @@
    "same_family": [],
    "sounds_like": [
     "ct3-reverse-live",
-    "mcc-delay-basic",
     "mcc-delay-portamento",
+    "mcc-delay-basic",
     "mcc-table-player",
     "ct3-stereo-rotate",
     "hrt-waveset-scale"
@@ -166108,7 +166111,7 @@
     "cqt-routing",
     "mcc-legato-sine",
     "berklee-tt7c",
-    "mod-modal-generator"
+    "hrt-pentatonic-rain"
    ],
    "sound": {
     "brightness": 0.18,
@@ -169399,7 +169402,7 @@
     "mod-sungmin-kick"
    ],
    "sound": {
-    "brightness": 0.01,
+    "brightness": 0.0,
     "attack": 0.71,
     "noisiness": 0.64,
     "pitch_clarity": 0.88,
@@ -169771,7 +169774,7 @@
    ],
    "sound": {
     "brightness": 0.58,
-    "attack": 0.28,
+    "attack": 0.29,
     "noisiness": 0.97,
     "pitch_clarity": 0.2,
     "movement": 0.65
@@ -170923,17 +170926,17 @@
    "same_family": [],
    "sounds_like": [
     "mdm-bend-range",
-    "mcc-bend-sine",
     "mcc-release-envelope",
     "mdm-gbuzz-keys",
     "cbg-synth-with-gain",
-    "jou-just-tuning"
+    "jou-just-tuning",
+    "jou-just-tuning-key"
    ],
    "sound": {
     "brightness": 0.31,
     "attack": 0.28,
     "noisiness": 0.35,
-    "pitch_clarity": 0.46,
+    "pitch_clarity": 0.45,
     "movement": 0.18
    },
    "duration_seconds": 8.5,
@@ -172526,8 +172529,8 @@
    "sounds_like": [
     "syn-bqrez",
     "accci-20_20_5",
-    "syn-chebyshev-poly",
     "man-chebyshevpoly",
+    "syn-chebyshev-poly",
     "net-fltbuzz",
     "net-fm101"
    ],
@@ -173143,7 +173146,7 @@
    ],
    "sound": {
     "brightness": 0.74,
-    "attack": 0.15,
+    "attack": 0.16,
     "noisiness": 0.05,
     "pitch_clarity": 0.97,
     "movement": 0.02
@@ -173585,7 +173588,7 @@
     "mv3-flanger-udo",
     "jean-harm-env",
     "ct3-mono-synth",
-    "bkx-vs-flanger"
+    "cfl-monoclassic"
    ],
    "sound": {
     "brightness": 0.79,
@@ -173640,10 +173643,10 @@
    "sounds_like": [
     "man-pvsmorph2",
     "mcc-partial-tracks",
+    "mcc-bend-basic",
     "man-polynomial",
     "mikelson-addit1",
-    "mit-tie",
-    "cps-gogins-cloud-strata"
+    "mit-tie"
    ],
    "sound": {
     "brightness": 0.49,
@@ -174568,8 +174571,8 @@
    "sounds_like": [
     "floss-03f13",
     "cfl-modal",
-    "berklee-louisnelson",
     "lsu-children",
+    "berklee-louisnelson",
     "cps-alves-hiway-3",
     "mdm-grand-bp-chrom"
    ],
@@ -174693,8 +174696,8 @@
     "rst-cosmo-reverse",
     "cfl-scanlfo",
     "mcc-sndloop-basic",
-    "hrt-reinit-comb",
     "mod-comb-reinit",
+    "hrt-reinit-comb",
     "cbg-pvsfreeze"
    ],
    "sound": {
@@ -175259,7 +175262,7 @@
     "brightness": 0.68,
     "attack": 0.04,
     "noisiness": 0.66,
-    "pitch_clarity": 0.95,
+    "pitch_clarity": 0.96,
     "movement": 0.14
    },
    "duration_seconds": 10.0,
@@ -176062,7 +176065,7 @@
    ],
    "sound": {
     "brightness": 0.39,
-    "attack": 0.22,
+    "attack": 0.23,
     "noisiness": 0.94,
     "pitch_clarity": 0.06,
     "movement": 0.57
@@ -176890,9 +176893,9 @@
    "same_family": [],
    "sounds_like": [
     "laz-four-grain-waves",
+    "drv-classic-waveshapes",
     "mod-schedule-patterns",
     "hrt-patterns",
-    "drv-classic-waveshapes",
     "rcb-sine-follows-drums",
     "cfl-fmpercflute"
    ],
@@ -177360,7 +177363,7 @@
     "mdm-switch-four"
    ],
    "sound": {
-    "brightness": 0.3,
+    "brightness": 0.29,
     "attack": 0.25,
     "noisiness": 0.4,
     "pitch_clarity": 0.41,
@@ -177425,7 +177428,7 @@
     "cps-pavan-impossible-planet",
     "ct3-breath-fm",
     "syl-melodic-lines",
-    "syn-drummodel-drumfilter"
+    "net-drumfilt"
    ],
    "sound": {
     "brightness": 0.0,
@@ -179154,7 +179157,7 @@
    ],
    "sound": {
     "brightness": 0.29,
-    "attack": 0.16,
+    "attack": 0.17,
     "noisiness": 0.18,
     "pitch_clarity": 0.87,
     "movement": 0.15
@@ -181978,7 +181981,7 @@
    ],
    "sound": {
     "brightness": 0.69,
-    "attack": 0.18,
+    "attack": 0.19,
     "noisiness": 0.11,
     "pitch_clarity": 0.82,
     "movement": 0.67
@@ -182637,8 +182640,8 @@
     "man-tonex",
     "man-bbcutm",
     "cfl-audioplayer",
-    "man-compress2",
     "man-compress",
+    "man-compress2",
     "mv3-flooper-modes"
    ],
    "sound": {
@@ -183406,8 +183409,8 @@
     "hrt-play-strings-voice",
     "jou-frequency-warping",
     "bkx-spectrum-in-tables",
-    "cbg-clip",
     "cfl-modulatedgranular",
+    "cbg-clip",
     "fxm-buffer-play"
    ],
    "sound": {
@@ -183652,8 +183655,8 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "man-nlfilt",
     "fxm-strange-filter",
+    "man-nlfilt",
     "smaragdis-cannon",
     "mikelson-fracflt",
     "mikelson-eqfilter",
@@ -183978,7 +183981,7 @@
    ],
    "sound": {
     "brightness": 0.97,
-    "attack": 0.32,
+    "attack": 0.33,
     "noisiness": 0.96,
     "pitch_clarity": 0.05,
     "movement": 0.52
@@ -184246,15 +184249,15 @@
     "cfl-moronic",
     "mdm-interval-trainer",
     "floss-01d12-humanising",
-    "jou-lfo-timbre",
-    "mcc-grid-quantise"
+    "mcc-table-controller",
+    "jou-lfo-timbre"
    ],
    "sound": {
     "brightness": 0.47,
     "attack": 0.23,
     "noisiness": 0.08,
     "pitch_clarity": 0.93,
-    "movement": 0.21
+    "movement": 0.2
    },
    "duration_seconds": 18.0,
    "opcodes": [
@@ -185534,10 +185537,10 @@
    "sounds_like": [
     "cfl-sine",
     "mdm-bp-swarm",
+    "mcc-bend-sine",
     "mdm-low-rings-longer",
     "mcc-mono-poly",
-    "man-diskgrain",
-    "mdm-fm-bass-miller"
+    "man-diskgrain"
    ],
    "sound": {
     "brightness": 0.4,
@@ -185972,7 +185975,7 @@
     "man-compress2"
    ],
    "sound": {
-    "brightness": 0.05,
+    "brightness": 0.04,
     "attack": 0.9,
     "noisiness": 0.71,
     "pitch_clarity": 0.6,
@@ -186190,7 +186193,7 @@
    ],
    "sound": {
     "brightness": 0.83,
-    "attack": 0.03,
+    "attack": 0.04,
     "noisiness": 0.25,
     "pitch_clarity": 0.66,
     "movement": 0.05
@@ -189035,7 +189038,7 @@
     "brightness": 0.55,
     "attack": 0.76,
     "noisiness": 0.03,
-    "pitch_clarity": 0.93,
+    "pitch_clarity": 0.94,
     "movement": 0.04
    },
    "duration_seconds": 6.0,
@@ -189190,14 +189193,14 @@
     "mdm-waveshape-synth",
     "fxm-verb-keyboard",
     "mcc-release-envelope",
-    "mcc-bend-sine"
+    "mdm-bend-range"
    ],
    "sound": {
     "brightness": 0.3,
     "attack": 0.35,
     "noisiness": 0.41,
     "pitch_clarity": 0.4,
-    "movement": 0.23
+    "movement": 0.22
    },
    "duration_seconds": 9.4,
    "opcodes": [
@@ -191205,7 +191208,7 @@
    ],
    "sound": {
     "brightness": 0.58,
-    "attack": 0.02,
+    "attack": 0.03,
     "noisiness": 0.01,
     "pitch_clarity": 0.98,
     "movement": 0.04
@@ -191256,7 +191259,7 @@
     "attack": 0.58,
     "noisiness": 0.07,
     "pitch_clarity": 0.86,
-    "movement": 0.14
+    "movement": 0.13
    },
    "duration_seconds": 7.0,
    "opcodes": [
@@ -191405,8 +191408,8 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "man-loopseg",
     "varo-36fretless",
+    "man-loopseg",
     "cps-forrest-klezmer",
     "syl-groove-september",
     "mikelson-newanalog",
@@ -191725,8 +191728,8 @@
    "same_family": [],
    "sounds_like": [
     "dodge-glsnse",
-    "mod-note-tricks",
     "hrt-tied-notes",
+    "mod-note-tricks",
     "mit-table",
     "mit-magtrumpet",
     "man-farey"
@@ -192293,7 +192296,7 @@
    ],
    "sound": {
     "brightness": 0.89,
-    "attack": 0.17,
+    "attack": 0.18,
     "noisiness": 0.64,
     "pitch_clarity": 0.12,
     "movement": 0.21
@@ -192826,7 +192829,7 @@
     "attack": 0.36,
     "noisiness": 0.33,
     "pitch_clarity": 0.6,
-    "movement": 0.82
+    "movement": 0.83
    },
    "duration_seconds": 28.0,
    "opcodes": [
@@ -193377,8 +193380,8 @@
     "mv3-beats-backward",
     "man-mp3in",
     "hrt-distort-table",
-    "man-compress2",
     "man-compress",
+    "man-compress2",
     "man-pitchamdf"
    ],
    "sound": {
@@ -194462,8 +194465,8 @@
     "cfl-audioplayer",
     "man-tonex",
     "man-tone",
-    "man-compress2",
     "man-compress",
+    "man-compress2",
     "man-pitchamdf"
    ],
    "sound": {
@@ -195728,8 +195731,8 @@
    "sounds_like": [
     "syl-minimal-1",
     "berklee-hingoraneypiece",
-    "cps-redfern-wabidah",
     "berklee-millerfinal",
+    "cps-redfern-wabidah",
     "syl-synth-lines",
     "syl-cycle-progression"
    ],
@@ -197014,7 +197017,7 @@
     "attack": 0.43,
     "noisiness": 0.02,
     "pitch_clarity": 0.96,
-    "movement": 0.11
+    "movement": 0.1
    },
    "duration_seconds": 13.0,
    "opcodes": [
@@ -197455,7 +197458,7 @@
     "attack": 0.89,
     "noisiness": 0.0,
     "pitch_clarity": 0.99,
-    "movement": 0.09
+    "movement": 0.08
    },
    "duration_seconds": 5.0,
    "opcodes": [
@@ -197922,8 +197925,8 @@
    "sounds_like": [
     "berklee-tt7",
     "berklee-class7",
-    "mcc-bend-basic",
     "lst-random-walk",
+    "mcc-bend-basic",
     "floss-03a06",
     "net-myfile"
    ],
@@ -200212,8 +200215,8 @@
     "flx-smooth-controllers",
     "cfl-tablemorphingsynth",
     "mcc-portamento-three",
-    "mcc-scope-view",
-    "cbg-scope-explorer"
+    "cbg-scope-explorer",
+    "mcc-scope-view"
    ],
    "sound": {
     "brightness": 0.72,
@@ -200824,7 +200827,7 @@
     "ct3-moog-two-osc",
     "ct3-crossfade-keys",
     "mv3-fm-clarinet-keys",
-    "ct3-trumpet-keys"
+    "mcc-bend-basic"
    ],
    "sound": {
     "brightness": 0.4,
@@ -202297,7 +202300,7 @@
    ],
    "sound": {
     "brightness": 0.59,
-    "attack": 0.26,
+    "attack": 0.27,
     "noisiness": 0.44,
     "pitch_clarity": 0.41,
     "movement": 0.3
@@ -202378,7 +202381,7 @@
     "attack": 0.59,
     "noisiness": 0.19,
     "pitch_clarity": 0.78,
-    "movement": 0.18
+    "movement": 0.17
    },
    "duration_seconds": 30.0,
    "opcodes": [
@@ -202838,8 +202841,8 @@
     "berklee-nasc",
     "mcc-lorenz-voices",
     "smd-six-operator-piano",
-    "cps-johnson-memorial-day",
-    "jou-futile-6"
+    "mcc-bend-sine",
+    "cps-johnson-memorial-day"
    ],
    "sound": {
     "brightness": 0.29,
@@ -204807,8 +204810,8 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "man-sc-trig",
     "man-trighold",
+    "man-sc-trig",
     "man-pinkish",
     "hrt-pan-laws",
     "bkx-scan-mask",
@@ -205464,7 +205467,7 @@
     "attack": 0.27,
     "noisiness": 0.34,
     "pitch_clarity": 0.47,
-    "movement": 0.17
+    "movement": 0.16
    },
    "duration_seconds": 8.5,
    "opcodes": [
@@ -205650,7 +205653,7 @@
    ],
    "sound": {
     "brightness": 0.6,
-    "attack": 0.24,
+    "attack": 0.25,
     "noisiness": 0.41,
     "pitch_clarity": 0.42,
     "movement": 0.21
@@ -206182,8 +206185,8 @@
    "sounds_like": [
     "bks-octave-by-masking",
     "mod-scale-seq",
-    "mcc-tune-the-keys",
     "mdm-micro-tables",
+    "mcc-tune-the-keys",
     "mit-f",
     "berklee-j206"
    ],
@@ -206391,7 +206394,7 @@
    ],
    "sound": {
     "brightness": 0.67,
-    "attack": 0.13,
+    "attack": 0.14,
     "noisiness": 0.06,
     "pitch_clarity": 0.88,
     "movement": 0.12
@@ -206866,7 +206869,7 @@
     "mit-shepard",
     "man-trandom",
     "jean-quantise",
-    "net-fmfeed1a"
+    "mcc-table-controller"
    ],
    "sound": {
     "brightness": 0.39,
@@ -207220,7 +207223,7 @@
    ],
    "sound": {
     "brightness": 0.89,
-    "attack": 0.08,
+    "attack": 0.09,
     "noisiness": 0.91,
     "pitch_clarity": 0.16,
     "movement": 0.62
@@ -209053,8 +209056,8 @@
     "net-fm2",
     "dodge-48br1",
     "berklee-organ",
-    "hrt-mandelbrot-notes",
-    "mod-mandel-man"
+    "mod-mandel-man",
+    "hrt-mandelbrot-notes"
    ],
    "sound": {
     "brightness": 0.83,
@@ -209140,7 +209143,7 @@
     "ct3-moog-math-2"
    ],
    "sound": {
-    "brightness": 0.47,
+    "brightness": 0.48,
     "attack": 0.1,
     "noisiness": 0.3,
     "pitch_clarity": 0.73,
@@ -210171,8 +210174,8 @@
     "mcc-moog-ladder-keys",
     "mod-glide",
     "mcc-legato-vco",
-    "mcc-mono-schedk",
     "mdm-mono-lead",
+    "mcc-mono-schedk",
     "cfl-clavitar"
    ],
    "sound": {
@@ -210729,8 +210732,8 @@
    "sounds_like": [
     "flx-controllers-many",
     "mikelson-surface3",
-    "net-drumfilt",
     "syn-drummodel-drumfilter",
+    "net-drumfilt",
     "mit-drum",
     "fxm-first-reverb"
    ],
@@ -210804,7 +210807,7 @@
     "fxm-cross-chance",
     "cbg-flutterchorus",
     "fxm-spring",
-    "fxm-autotune"
+    "mcc-two-reverbs"
    ],
    "sound": {
     "brightness": 0.43,
@@ -210967,7 +210970,7 @@
     "cfl-bverb",
     "fxm-window-size",
     "udo-voice-on-pitch",
-    "bkx-spectrum-in-tables"
+    "cbg-shredulator"
    ],
    "sound": {
     "brightness": 0.6,
@@ -212375,7 +212378,7 @@
    ],
    "level": 2,
    "dr_b_favorite": false,
-   "description": "The FM bell with control over its age, brilliance and vibrato.",
+   "description": "The fmbell opcode, played twice with a little detuning. The index sets how bright it is, the crossfade sets the balance of the two modulator pairs, and a filter follows.",
    "after": "",
    "notes_from_source": "",
    "experiment": "Raise the index and let the note ring.",
@@ -212666,7 +212669,7 @@
     "net-williams",
     "mikelson-addit4",
     "cfl-waveclar",
-    "mcc-bend-basic"
+    "accci-01_01_1"
    ],
    "sound": {
     "brightness": 0.65,
@@ -213512,8 +213515,8 @@
    "sounds_like": [
     "varo-74flute",
     "varo-61frhorn",
-    "mcc-bend-basic",
     "laz-two-modulators",
+    "mcc-bend-basic",
     "mcc-tx81z-models",
     "mdm-peduto-scan"
    ],
@@ -214399,9 +214402,9 @@
     "man-vcomb",
     "mdm-bp-swarm",
     "mcc-mono-poly",
+    "mcc-bend-sine",
     "man-diskgrain",
-    "mdm-low-rings-longer",
-    "mdm-fm-bass-miller"
+    "mdm-low-rings-longer"
    ],
    "sound": {
     "brightness": 0.39,
@@ -214849,8 +214852,8 @@
     "mcc-portamento-three",
     "flx-smooth-controllers",
     "mcc-draw-adsr",
-    "mcc-scope-view",
-    "cbg-scope-explorer"
+    "cbg-scope-explorer",
+    "mcc-scope-view"
    ],
    "sound": {
     "brightness": 0.41,
@@ -218897,7 +218900,7 @@
     "cps-redfern-sorcerer"
    ],
    "sound": {
-    "brightness": 0.32,
+    "brightness": 0.31,
     "attack": 0.49,
     "noisiness": 0.58,
     "pitch_clarity": 0.26,
@@ -221153,7 +221156,7 @@
     "bel-two-read-heads"
    ],
    "sound": {
-    "brightness": 0.26,
+    "brightness": 0.25,
     "attack": 0.53,
     "noisiness": 0.79,
     "pitch_clarity": 0.2,
@@ -223561,7 +223564,7 @@
     "bkx-spectra-cross"
    ],
    "sound": {
-    "brightness": 0.46,
+    "brightness": 0.47,
     "attack": 0.53,
     "noisiness": 0.68,
     "pitch_clarity": 0.12,
@@ -224726,7 +224729,7 @@
     "ezn-drum-kit-2001"
    ],
    "sound": {
-    "brightness": 0.13,
+    "brightness": 0.12,
     "attack": 0.93,
     "noisiness": 0.4,
     "pitch_clarity": 0.85,
@@ -227061,8 +227064,8 @@
     "mcc-pvs-arp",
     "lst-random-walk",
     "cps-gogins-cloud-strata",
-    "varo-74flute",
-    "vsd-vmci-resony"
+    "mcc-bend-basic",
+    "varo-74flute"
    ],
    "sound": {
     "brightness": 0.69,
@@ -228700,7 +228703,7 @@
     "cqt-routing"
    ],
    "sound": {
-    "brightness": 0.22,
+    "brightness": 0.21,
     "attack": 0.22,
     "noisiness": 0.11,
     "pitch_clarity": 0.8,
@@ -228897,8 +228900,8 @@
     "smaragdis-grainsamp",
     "mikelson-indust2",
     "ct3-moog-math",
-    "glasgow-adoor",
-    "ct3-hand-made-iir"
+    "ct3-hand-made-iir",
+    "glasgow-adoor"
    ],
    "sound": {
     "brightness": 0.91,
@@ -230994,7 +230997,7 @@
    ],
    "sound": {
     "brightness": 0.96,
-    "attack": 0.31,
+    "attack": 0.32,
     "noisiness": 0.94,
     "pitch_clarity": 0.25,
     "movement": 0.48
@@ -232863,8 +232866,8 @@
    "csd_classic_url": "https://richardboulanger.com/csound-book/catalog/classic/mv3-tuning-tables.csd",
    "csd_modern_url": "https://richardboulanger.com/csound-book/catalog/modern/mv3-tuning-tables-modern.csd",
    "midi_csd_url": null,
-   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mv3-tuning-tables.csd: Four Tunings on One Keyboard\n; Giorgio Zucco. From The Csound Catalog: Catalog 3.0: Models. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n; tuning\ngitemp    ftgen     101, 0, 64, -2, 12, 2, 261.626, 60, 1, 1.059463, 1.1224619, 1.1892069, 1.2599207, 1.33483924, \\\n                      1.414213, 1.4983063, 1.5874001, 1.6817917, 1.7817962, 1.8877471, 2\n\ngitemp    ftgen     102, 0, 64, -2, 24, 2, 261.626, 60, 1, 1.0293022, 1.059463, 1.0905076, 1.1224619, 1.1553525, \\\n                      1.1892069, 1.2240532, 1.2599207, 1.2968391, 1.33483924, 1.3739531, 1.414213, 1.4556525, \\\n                      1.4983063, 1.54221, 1.5874001, 1.6339145, 1.6817917, 1.73107, 1.7817962, 1.8340067, 1.8877471, \\\n                      1.9430623, 2\n\ngitemp    ftgen     103, 0, 64, -2, 10, 2, 261.626, 60, 1, 1.0717734, 1.148698, 1.2311444, 1.3195079, 1.4142135, \\\n                      1.5157165, 1.6245047, 1.7411011, 1.8660659, 2\n\ngitemp    ftgen     104, 0, 64, -2, 8, 2, 261.626, 60, 1, 1.125, 1.265625, 1.3333333333333333333333333333333, 1.5, 1.6875, 1.8984375, 2\n\ngitemp    ftgen     105, 0, 64, -2, 36, 2, 261.626, 60, 1, 1.0194406, 1.0392591, 1.059463, 1.0800596, 1.1010566, \\\n                      1.1224618, 1.1442831, 1.1665286, 1.1892067, 1.2123255, 1.2358939, 1.2599204, 1.284414, \\\n                      1.3093838, 1.334839, 1.3607891, 1.3872436, 1.4142125, 1.4417056, 1.4697332, 1.4983057, \\\n                      1.5274337, 1.5571279, 1.5873994, 1.6182594, 1.6497193, 1.6817909, 1.7144859, 1.7478165, \\\n                      1.7817951, 1.8164343, 1.8517469, 1.8877459, 1.9244448, 1.9618572, 2\n\ngitemp    ftgen     106, 0, 16, -2, 12, 2, 261.626, 60, 1, 1.111111111, 1.142857143, 1.25, 1.285714286, 1.388888889, \\\n                      1.428571429, 1.5, 1.607142857, 1.666666667, 1.714285714, 1.928571429\n\ngitemp    ftgen     107, 0, 64, -2, 36, 2, 30.5, 24, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, \\\n                      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36\n\ngitemp    ftgen     108, 0, 64, -2, 7, 2, 261.626, 60, 1, 1.125, 1.265625, 1.423828125, 1.5, 1.6875, 1.8984375, 2\n\ngitemp    ftgen     109, 0, 64, -2, 7, 2, 261.626, 60, 1, 1.125, 1.25, 1.3333333333333333333333333333333, 1.5, \\\n                      1.6666666666666666666666666666667, 1.875, 2\n\ngitemp    ftgen     110, 0, 64, -2, 10, 1, 261.626, 60, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55\n\ngitemp    ftgen     111, 0, 64, -2, 5, 2, 261.626, 60, 1, 1.125, 1.25, 1.5, 1.6666666666666666666666666666667\n\ngitemp    ftgen     112, 0, 64, -2, 13, 3, 261.626, 60, 1.08, 1.1904761904761904761904761904762, \\\n                      1.2857142857142857142857142857143, 1.4, 1.5306122448979591836734693877551, \\\n                      1.6666666666666666666666666666667, 1.8, 1.96, 2.1428571428571428571428571428571, \\\n                      2.3333333333333333333333333333333, 2.52, 2.7777777777777777777777777777778, 3\ngitemp    ftgen     113, 0, 64, -2, 23, 2, 261.626, 60, 1.0000, 1.0404, 1.0813, 1.1226, 1.1644, 1.2066, 1.2493, \\\n                      1.2925, 1.3361, 1.3802, 1.4248, 1.4699, 1.5155, 1.5616, 1.6082, 1.6553, 1.7030, 1.7511, 1.7998, \\\n                      1.8490, 1.8988, 1.9491, 2.0000\n\ngitemp    ftgen     114, 0, 64, -2, 22, 2, 261.626, 60, 1, 1.0534979423868312757201646090535, \\\n                      1.0666666666666666666666666666667, 1.1111111111111111111111111111111, 1.125, \\\n                      1.1851851851851851851851851851852, 1.2, 1.25, 1.265625, 1.3333333333333333333333333333333, 1.35, \\\n                      1.40625, 1.423828125, 1.5, 1.5802469135802469135802469135802, 1.6, \\\n                      1.6666666666666666666666666666667, 1.6875, 1.7777777777777777777777777777778, 1.8, 1.875, \\\n                      1.8984375 ; indian\n\ngitemp    ftgen     115, 0, 64, -2, 19, 2.25, 261.626, 60, 1, 1.05, 1.09375, 1.1428571428571428571428571428571, 1.2, \\\n                      1.25, 1.3125, 1.3714285714285714285714285714286, 1.4285714285714285714285714285714, 1.5, 1.575, \\\n                      1.6666666666666666666666666666667, 1.7142857142857142857142857142857, 1.8, 1.875, 1.96875, \\\n                      2.0571428571428571428571428571429, 2.1428571428571428571428571428571, 2.25\n\n; 101 Standard tuning\n; 102 Quarter tones\n; 103 Decatonic\n; 104 Pythagorean\n; 105 Third tones\n; 106 Detuned\n; 107 Harmonic\n; 108 Chinese\n; 109 Major Triad\n; 110 Fibonacci\n; 111 Pentatonic\n; 112 Bohlen-Pierce\n; 113 Bharata tuning\n; 114 Indian shruti\n; 115 Wendy Carlos Alpha\n\n          instr     1\n\niamp      =         .6*p5/127\nifreq     cpstuni   p4, 101\na1        pluck     iamp, ifreq, 220, 0, 1\nkenv      linsegr   0, .1, 1, 1, .1, .1, 0\n          outs      a1*kenv, a1*kenv\n\n          endin\n</CsInstruments>\n<CsScore>\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n",
-   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mv3-tuning-tables-modern.csd: Four Tunings on One Keyboard\n// Giorgio Zucco. From The Csound Catalog: Catalog 3.0: Models. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// tuning\ngtemp@global:i = ftgen(101, 0, 64, -2, 12, 2, 261.626, 60, 1, 1.059463, 1.1224619, 1.1892069, 1.2599207, 1.33483924, 1.414213, 1.4983063, 1.5874001, 1.6817917, 1.7817962, 1.8877471, 2)\n\ngtemp = ftgen(102, 0, 64, -2, 24, 2, 261.626, 60, 1, 1.0293022, 1.059463, 1.0905076, 1.1224619, 1.1553525, 1.1892069, 1.2240532, 1.2599207, 1.2968391, 1.33483924, 1.3739531, 1.414213, 1.4556525, 1.4983063, 1.54221, 1.5874001, 1.6339145, 1.6817917, 1.73107, 1.7817962, 1.8340067, 1.8877471, 1.9430623, 2)\n\ngtemp = ftgen(103, 0, 64, -2, 10, 2, 261.626, 60, 1, 1.0717734, 1.148698, 1.2311444, 1.3195079, 1.4142135, 1.5157165, 1.6245047, 1.7411011, 1.8660659, 2)\n\ngtemp = ftgen(104, 0, 64, -2, 8, 2, 261.626, 60, 1, 1.125, 1.265625, 1.3333333333333333333333333333333, 1.5, 1.6875, 1.8984375, 2)\n\ngtemp = ftgen(105, 0, 64, -2, 36, 2, 261.626, 60, 1, 1.0194406, 1.0392591, 1.059463, 1.0800596, 1.1010566, 1.1224618, 1.1442831, 1.1665286, 1.1892067, 1.2123255, 1.2358939, 1.2599204, 1.284414, 1.3093838, 1.334839, 1.3607891, 1.3872436, 1.4142125, 1.4417056, 1.4697332, 1.4983057, 1.5274337, 1.5571279, 1.5873994, 1.6182594, 1.6497193, 1.6817909, 1.7144859, 1.7478165, 1.7817951, 1.8164343, 1.8517469, 1.8877459, 1.9244448, 1.9618572, 2)\n\ngtemp = ftgen(106, 0, 16, -2, 12, 2, 261.626, 60, 1, 1.111111111, 1.142857143, 1.25, 1.285714286, 1.388888889, 1.428571429, 1.5, 1.607142857, 1.666666667, 1.714285714, 1.928571429)\n\ngtemp = ftgen(107, 0, 64, -2, 36, 2, 30.5, 24, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36)\n\ngtemp = ftgen(108, 0, 64, -2, 7, 2, 261.626, 60, 1, 1.125, 1.265625, 1.423828125, 1.5, 1.6875, 1.8984375, 2)\n\ngtemp = ftgen(109, 0, 64, -2, 7, 2, 261.626, 60, 1, 1.125, 1.25, 1.3333333333333333333333333333333, 1.5, 1.6666666666666666666666666666667, 1.875, 2)\n\ngtemp = ftgen(110, 0, 64, -2, 10, 1, 261.626, 60, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55)\n\ngtemp = ftgen(111, 0, 64, -2, 5, 2, 261.626, 60, 1, 1.125, 1.25, 1.5, 1.6666666666666666666666666666667)\n\ngtemp = ftgen(112, 0, 64, -2, 13, 3, 261.626, 60, 1.08, 1.1904761904761904761904761904762, 1.2857142857142857142857142857143, 1.4, 1.5306122448979591836734693877551, 1.6666666666666666666666666666667, 1.8, 1.96, 2.1428571428571428571428571428571, 2.3333333333333333333333333333333, 2.52, 2.7777777777777777777777777777778, 3)\ngtemp = ftgen(113, 0, 64, -2, 23, 2, 261.626, 60, 1.0000, 1.0404, 1.0813, 1.1226, 1.1644, 1.2066, 1.2493, 1.2925, 1.3361, 1.3802, 1.4248, 1.4699, 1.5155, 1.5616, 1.6082, 1.6553, 1.7030, 1.7511, 1.7998, 1.8490, 1.8988, 1.9491, 2.0000)\n\ngtemp = ftgen(114, 0, 64, -2, 22, 2, 261.626, 60, 1, 1.0534979423868312757201646090535, 1.0666666666666666666666666666667, 1.1111111111111111111111111111111, 1.125, 1.1851851851851851851851851851852, 1.2, 1.25, 1.265625, 1.3333333333333333333333333333333, 1.35, 1.40625, 1.423828125, 1.5, 1.5802469135802469135802469135802, 1.6, 1.6666666666666666666666666666667, 1.6875, 1.7777777777777777777777777777778, 1.8, 1.875, 1.8984375) // indian\n\ngtemp = ftgen(115, 0, 64, -2, 19, 2.25, 261.626, 60, 1, 1.05, 1.09375, 1.1428571428571428571428571428571, 1.2, 1.25, 1.3125, 1.3714285714285714285714285714286, 1.4285714285714285714285714285714, 1.5, 1.575, 1.6666666666666666666666666666667, 1.7142857142857142857142857142857, 1.8, 1.875, 1.96875, 2.0571428571428571428571428571429, 2.1428571428571428571428571428571, 2.25)\n\n// 101 Standard tuning\n// 102 Quarter tones\n// 103 Decatonic\n// 104 Pythagorean\n// 105 Third tones\n// 106 Detuned\n// 107 Harmonic\n// 108 Chinese\n// 109 Major Triad\n// 110 Fibonacci\n// 111 Pentatonic\n// 112 Bohlen-Pierce\n// 113 Bharata tuning\n// 114 Indian shruti\n// 115 Wendy Carlos Alpha\n\ninstr 1\n\n  amp:i = 0.6 * p5 / 127\n  freq:i = cpstuni(p4, 101)\n  a1:a = pluck(amp, freq, 220, 0, 1)\n  env:k = linsegr:k(0, 0.1, 1, 1, 0.1, 0.1, 0)\n  outs a1 * env, a1 * env\n\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n"
+   "csd_classic": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n; mv3-tuning-tables.csd: Four Tunings on One Keyboard\n; Giorgio Zucco. From The Csound Catalog: Catalog 3.0: Models. Classic style.\n\nsr        =         44100\nksmps     =         32\nnchnls    =         2\n0dbfs     =         1\n\n; tuning\ngitemp    ftgen     101, 0, 64, -2, 12, 2, 261.626, 60, 1, 1.059463, 1.1224619, 1.1892069, 1.2599207, 1.33483924, \\\n                      1.414213, 1.4983063, 1.5874001, 1.6817917, 1.7817962, 1.8877471, 2\n\ngitemp    ftgen     102, 0, 64, -2, 24, 2, 261.626, 60, 1, 1.0293022, 1.059463, 1.0905076, 1.1224619, 1.1553525, \\\n                      1.1892069, 1.2240532, 1.2599207, 1.2968391, 1.33483924, 1.3739531, 1.414213, 1.4556525, \\\n                      1.4983063, 1.54221, 1.5874001, 1.6339145, 1.6817917, 1.73107, 1.7817962, 1.8340067, 1.8877471, \\\n                      1.9430623, 2\n\ngitemp    ftgen     103, 0, 64, -2, 10, 2, 261.626, 60, 1, 1.0717734, 1.148698, 1.2311444, 1.3195079, 1.4142135, \\\n                      1.5157165, 1.6245047, 1.7411011, 1.8660659, 2\n\ngitemp    ftgen     104, 0, 64, -2, 8, 2, 261.626, 60, 1, 1.125, 1.265625, 1.3333333333333333333333333333333, 1.5, 1.6875, 1.8984375, 2\n\ngitemp    ftgen     105, 0, 64, -2, 36, 2, 261.626, 60, 1, 1.0194406, 1.0392591, 1.059463, 1.0800596, 1.1010566, \\\n                      1.1224618, 1.1442831, 1.1665286, 1.1892067, 1.2123255, 1.2358939, 1.2599204, 1.284414, \\\n                      1.3093838, 1.334839, 1.3607891, 1.3872436, 1.4142125, 1.4417056, 1.4697332, 1.4983057, \\\n                      1.5274337, 1.5571279, 1.5873994, 1.6182594, 1.6497193, 1.6817909, 1.7144859, 1.7478165, \\\n                      1.7817951, 1.8164343, 1.8517469, 1.8877459, 1.9244448, 1.9618572, 2\n\ngitemp    ftgen     106, 0, 16, -2, 12, 2, 261.626, 60, 1, 1.111111111, 1.142857143, 1.25, 1.285714286, 1.388888889, \\\n                      1.428571429, 1.5, 1.607142857, 1.666666667, 1.714285714, 1.928571429\n\ngitemp    ftgen     107, 0, 64, -2, 36, 2, 30.5, 24, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, \\\n                      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36\n\ngitemp    ftgen     108, 0, 64, -2, 7, 2, 261.626, 60, 1, 1.125, 1.265625, 1.423828125, 1.5, 1.6875, 1.8984375, 2\n\ngitemp    ftgen     109, 0, 64, -2, 7, 2, 261.626, 60, 1, 1.125, 1.25, 1.3333333333333333333333333333333, 1.5, \\\n                      1.6666666666666666666666666666667, 1.875, 2\n\ngitemp    ftgen     110, 0, 64, -2, 10, 1, 261.626, 60, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55\n\ngitemp    ftgen     111, 0, 64, -2, 5, 2, 261.626, 60, 1, 1.125, 1.25, 1.5, 1.6666666666666666666666666666667\n\ngitemp    ftgen     112, 0, 64, -2, 13, 3, 261.626, 60, 1.08, 1.1904761904761904761904761904762, \\\n                      1.2857142857142857142857142857143, 1.4, 1.5306122448979591836734693877551, \\\n                      1.6666666666666666666666666666667, 1.8, 1.96, 2.1428571428571428571428571428571, \\\n                      2.3333333333333333333333333333333, 2.52, 2.7777777777777777777777777777778, 3\ngitemp    ftgen     113, 0, 64, -2, 23, 2, 261.626, 60, 1.0000, 1.0404, 1.0813, 1.1226, 1.1644, 1.2066, 1.2493, \\\n                      1.2925, 1.3361, 1.3802, 1.4248, 1.4699, 1.5155, 1.5616, 1.6082, 1.6553, 1.7030, 1.7511, 1.7998, \\\n                      1.8490, 1.8988, 1.9491, 2.0000\n\ngitemp    ftgen     114, 0, 64, -2, 22, 2, 261.626, 60, 1, 1.0534979423868312757201646090535, \\\n                      1.0666666666666666666666666666667, 1.1111111111111111111111111111111, 1.125, \\\n                      1.1851851851851851851851851851852, 1.2, 1.25, 1.265625, 1.3333333333333333333333333333333, 1.35, \\\n                      1.40625, 1.423828125, 1.5, 1.5802469135802469135802469135802, 1.6, \\\n                      1.6666666666666666666666666666667, 1.6875, 1.7777777777777777777777777777778, 1.8, 1.875, \\\n                      1.8984375 ; indian\n\ngitemp    ftgen     115, 0, 64, -2, 19, 2.25, 261.626, 60, 1, 1.05, 1.09375, 1.1428571428571428571428571428571, 1.2, \\\n                      1.25, 1.3125, 1.3714285714285714285714285714286, 1.4285714285714285714285714285714, 1.5, 1.575, \\\n                      1.6666666666666666666666666666667, 1.7142857142857142857142857142857, 1.8, 1.875, 1.96875, \\\n                      2.0571428571428571428571428571429, 2.1428571428571428571428571428571, 2.25\n\n; 101 Standard tuning\n; 102 Quarter tones\n; 103 Decatonic\n; 104 Pythagorean\n; 105 Third tones\n; 106 Detuned\n; 107 Harmonic\n; 108 Chinese\n; 109 Major Triad\n; 110 Fibonacci\n; 111 Pentatonic\n; 112 Bohlen-Pierce\n; 113 Bharata tuning\n; 114 Indian shruti\n; 115 Wendy Carlos Alpha\n\n          instr     1\n\niamp      =         .6*p5/127\nifreq     cpstuni   p4, 101                                     ; with a MIDI keyboard: ifreq cpstmid 101\na1        pluck     iamp, ifreq, 220, 0, 1\nkenv      linsegr   0, .1, 1, 1, .1, .1, 0\n          outs      a1*kenv, a1*kenv\n\n          endin\n</CsInstruments>\n<CsScore>\n; a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n",
+   "csd_modern": "<CsoundSynthesizer>\n<CsOptions>\n-odac\n</CsOptions>\n<CsInstruments>\n// mv3-tuning-tables-modern.csd: Four Tunings on One Keyboard\n// Giorgio Zucco. From The Csound Catalog: Catalog 3.0: Models. Modern (Csound 7) style.\n\nsr = 44100\nksmps = 32\nnchnls = 2\n0dbfs = 1\n\n// tuning\ngtemp@global:i = ftgen(101, 0, 64, -2, 12, 2, 261.626, 60, 1, 1.059463, 1.1224619, 1.1892069, 1.2599207, 1.33483924, 1.414213, 1.4983063, 1.5874001, 1.6817917, 1.7817962, 1.8877471, 2)\n\ngtemp = ftgen(102, 0, 64, -2, 24, 2, 261.626, 60, 1, 1.0293022, 1.059463, 1.0905076, 1.1224619, 1.1553525, 1.1892069, 1.2240532, 1.2599207, 1.2968391, 1.33483924, 1.3739531, 1.414213, 1.4556525, 1.4983063, 1.54221, 1.5874001, 1.6339145, 1.6817917, 1.73107, 1.7817962, 1.8340067, 1.8877471, 1.9430623, 2)\n\ngtemp = ftgen(103, 0, 64, -2, 10, 2, 261.626, 60, 1, 1.0717734, 1.148698, 1.2311444, 1.3195079, 1.4142135, 1.5157165, 1.6245047, 1.7411011, 1.8660659, 2)\n\ngtemp = ftgen(104, 0, 64, -2, 8, 2, 261.626, 60, 1, 1.125, 1.265625, 1.3333333333333333333333333333333, 1.5, 1.6875, 1.8984375, 2)\n\ngtemp = ftgen(105, 0, 64, -2, 36, 2, 261.626, 60, 1, 1.0194406, 1.0392591, 1.059463, 1.0800596, 1.1010566, 1.1224618, 1.1442831, 1.1665286, 1.1892067, 1.2123255, 1.2358939, 1.2599204, 1.284414, 1.3093838, 1.334839, 1.3607891, 1.3872436, 1.4142125, 1.4417056, 1.4697332, 1.4983057, 1.5274337, 1.5571279, 1.5873994, 1.6182594, 1.6497193, 1.6817909, 1.7144859, 1.7478165, 1.7817951, 1.8164343, 1.8517469, 1.8877459, 1.9244448, 1.9618572, 2)\n\ngtemp = ftgen(106, 0, 16, -2, 12, 2, 261.626, 60, 1, 1.111111111, 1.142857143, 1.25, 1.285714286, 1.388888889, 1.428571429, 1.5, 1.607142857, 1.666666667, 1.714285714, 1.928571429)\n\ngtemp = ftgen(107, 0, 64, -2, 36, 2, 30.5, 24, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36)\n\ngtemp = ftgen(108, 0, 64, -2, 7, 2, 261.626, 60, 1, 1.125, 1.265625, 1.423828125, 1.5, 1.6875, 1.8984375, 2)\n\ngtemp = ftgen(109, 0, 64, -2, 7, 2, 261.626, 60, 1, 1.125, 1.25, 1.3333333333333333333333333333333, 1.5, 1.6666666666666666666666666666667, 1.875, 2)\n\ngtemp = ftgen(110, 0, 64, -2, 10, 1, 261.626, 60, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55)\n\ngtemp = ftgen(111, 0, 64, -2, 5, 2, 261.626, 60, 1, 1.125, 1.25, 1.5, 1.6666666666666666666666666666667)\n\ngtemp = ftgen(112, 0, 64, -2, 13, 3, 261.626, 60, 1.08, 1.1904761904761904761904761904762, 1.2857142857142857142857142857143, 1.4, 1.5306122448979591836734693877551, 1.6666666666666666666666666666667, 1.8, 1.96, 2.1428571428571428571428571428571, 2.3333333333333333333333333333333, 2.52, 2.7777777777777777777777777777778, 3)\ngtemp = ftgen(113, 0, 64, -2, 23, 2, 261.626, 60, 1.0000, 1.0404, 1.0813, 1.1226, 1.1644, 1.2066, 1.2493, 1.2925, 1.3361, 1.3802, 1.4248, 1.4699, 1.5155, 1.5616, 1.6082, 1.6553, 1.7030, 1.7511, 1.7998, 1.8490, 1.8988, 1.9491, 2.0000)\n\ngtemp = ftgen(114, 0, 64, -2, 22, 2, 261.626, 60, 1, 1.0534979423868312757201646090535, 1.0666666666666666666666666666667, 1.1111111111111111111111111111111, 1.125, 1.1851851851851851851851851851852, 1.2, 1.25, 1.265625, 1.3333333333333333333333333333333, 1.35, 1.40625, 1.423828125, 1.5, 1.5802469135802469135802469135802, 1.6, 1.6666666666666666666666666666667, 1.6875, 1.7777777777777777777777777777778, 1.8, 1.875, 1.8984375) // indian\n\ngtemp = ftgen(115, 0, 64, -2, 19, 2.25, 261.626, 60, 1, 1.05, 1.09375, 1.1428571428571428571428571428571, 1.2, 1.25, 1.3125, 1.3714285714285714285714285714286, 1.4285714285714285714285714285714, 1.5, 1.575, 1.6666666666666666666666666666667, 1.7142857142857142857142857142857, 1.8, 1.875, 1.96875, 2.0571428571428571428571428571429, 2.1428571428571428571428571428571, 2.25)\n\n// 101 Standard tuning\n// 102 Quarter tones\n// 103 Decatonic\n// 104 Pythagorean\n// 105 Third tones\n// 106 Detuned\n// 107 Harmonic\n// 108 Chinese\n// 109 Major Triad\n// 110 Fibonacci\n// 111 Pentatonic\n// 112 Bohlen-Pierce\n// 113 Bharata tuning\n// 114 Indian shruti\n// 115 Wendy Carlos Alpha\n\ninstr 1\n\n  amp:i = 0.6 * p5 / 127\n  freq:i = cpstuni(p4, 101)                               // with a MIDI keyboard: ifreq cpstmid 101\n  a1:a = pluck(amp, freq, 220, 0, 1)\n  env:k = linsegr:k(0, 0.1, 1, 1, 0.1, 0.1, 0)\n  outs a1 * env, a1 * env\n\nendin\n</CsInstruments>\n<CsScore>\n// a phrase for the keyboard: p4 = MIDI key, p5 = velocity\ni 1 0   0.66 48 100\ni 1 0.6 0.66 55 80\ni 1 1.2 0.66 60 90\ni 1 1.8 0.66 63 85\ni 1 2.4 0.66 67 95\ni 1 3   0.66 72 110\ni 1 3.6 0.66 70 90\ni 1 4.2 1.32 67 80\ni 1 5.4 3    48 85\ni 1 5.4 3    60 85\ni 1 5.4 3    63 85\ni 1 5.4 3    67 85\ne\n</CsScore>\n</CsoundSynthesizer>\n"
   },
   {
    "id": "mv3-butter-keys",
@@ -233219,7 +233222,7 @@
     "attack": 0.46,
     "noisiness": 0.06,
     "pitch_clarity": 0.88,
-    "movement": 0.03
+    "movement": 0.02
    },
    "duration_seconds": 9.0,
    "opcodes": [
@@ -233820,7 +233823,7 @@
    ],
    "sound": {
     "brightness": 0.41,
-    "attack": 0.3,
+    "attack": 0.31,
     "noisiness": 0.91,
     "pitch_clarity": 0.07,
     "movement": 0.42
@@ -236350,7 +236353,7 @@
     "attack": 0.84,
     "noisiness": 0.82,
     "pitch_clarity": 0.62,
-    "movement": 0.74
+    "movement": 0.73
    },
    "duration_seconds": 20.0,
    "opcodes": [
@@ -238439,8 +238442,8 @@
     "ct3-buzz-sweep-keys",
     "mcc-release-envelope",
     "mdm-bend-range",
-    "mcc-bend-sine",
-    "cbg-first-synth"
+    "cbg-first-synth",
+    "mdm-gbuzz-keys"
    ],
    "sound": {
     "brightness": 0.34,
@@ -239810,7 +239813,7 @@
     "syl-organic"
    ],
    "sound": {
-    "brightness": 0.09,
+    "brightness": 0.08,
     "attack": 0.55,
     "noisiness": 0.28,
     "pitch_clarity": 0.56,
@@ -240176,7 +240179,7 @@
     "mcc-release-envelope",
     "cbg-synth-with-gain",
     "mdm-bend-range",
-    "mcc-bend-sine"
+    "mdm-transpose-three"
    ],
    "sound": {
     "brightness": 0.3,
@@ -240670,8 +240673,8 @@
    "sounds_like": [
     "mdm-bouncing-noise",
     "drv-vendaval-wind",
-    "syn-bll",
     "mit-bll",
+    "syn-bll",
     "fxm-noise-band",
     "net-polytie"
    ],
@@ -242381,7 +242384,7 @@
     "mcc-wandering-filters",
     "bkx-trapped-midi-6",
     "smd-gaussian-grains",
-    "rcb-no-future"
+    "floss-03f04"
    ],
    "sound": {
     "brightness": 0.67,
@@ -243759,8 +243762,8 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "fxm-random-chord",
     "book-randcrd",
+    "fxm-random-chord",
     "mv3-grain2-row",
     "lfx-wah",
     "mcc-one-slider-three",
@@ -246321,8 +246324,8 @@
    "same_family": [],
    "sounds_like": [
     "mcc-diskin-player",
-    "mcc-delay-basic",
     "mcc-delay-portamento",
+    "mcc-delay-basic",
     "mcc-reverb-first",
     "mcc-table-player",
     "mcc-delay-feedback"
@@ -246773,7 +246776,7 @@
     "syn-drummodel-tekno-kick"
    ],
    "sound": {
-    "brightness": 0.02,
+    "brightness": 0.01,
     "attack": 0.94,
     "noisiness": 0.18,
     "pitch_clarity": 0.78,
@@ -247573,8 +247576,8 @@
    "same_family": [],
    "sounds_like": [
     "mod-scan-midi-adsr",
-    "mcc-tune-the-keys",
     "mdm-micro-tables",
+    "mcc-tune-the-keys",
     "mv3-additive-synth",
     "ct3-wave-table-attack",
     "cps-zakian-meditation"
@@ -248107,7 +248110,7 @@
    ],
    "sound": {
     "brightness": 0.44,
-    "attack": 0.29,
+    "attack": 0.3,
     "noisiness": 0.73,
     "pitch_clarity": 0.13,
     "movement": 0.75
@@ -251382,8 +251385,8 @@
    "sounds_like": [
     "man-pinkish",
     "hrt-two-noises",
-    "man-sc-trig",
     "man-trighold",
+    "man-sc-trig",
     "jou-pink-white",
     "hrt-pan-laws"
    ],
@@ -255300,7 +255303,7 @@
    ],
    "sound": {
     "brightness": 0.55,
-    "attack": 0.2,
+    "attack": 0.21,
     "noisiness": 0.01,
     "pitch_clarity": 0.97,
     "movement": 0.04
@@ -255904,10 +255907,10 @@
     "man-linseg",
     "mikelson-deltapn",
     "mcc-haiku-7",
-    "hrt-score-random"
+    "mod-random-pfield"
    ],
    "sound": {
-    "brightness": 0.1,
+    "brightness": 0.09,
     "attack": 0.29,
     "noisiness": 0.14,
     "pitch_clarity": 0.76,
@@ -257731,8 +257734,8 @@
    "sounds_like": [
     "smaragdis-cannon",
     "man-nlfilt2",
-    "fxm-strange-filter",
     "man-nlfilt",
+    "fxm-strange-filter",
     "mv3-fly-revenge",
     "mod-cyclic-bells"
    ],
@@ -259451,8 +259454,8 @@
     "mit-blues2",
     "drv-hexany-chords",
     "cps-seidel-life-of-sine",
-    "jou-pendulum-waves",
     "jou-pendulum-waves-2",
+    "jou-pendulum-waves",
     "berklee-nasc"
    ],
    "sound": {
@@ -260133,7 +260136,7 @@
    ],
    "sound": {
     "brightness": 0.12,
-    "attack": 0.43,
+    "attack": 0.42,
     "noisiness": 0.88,
     "pitch_clarity": 0.39,
     "movement": 0.69
@@ -260922,7 +260925,7 @@
    ],
    "sound": {
     "brightness": 0.68,
-    "attack": 0.05,
+    "attack": 0.06,
     "noisiness": 0.19,
     "pitch_clarity": 0.73,
     "movement": 0.28
@@ -262115,7 +262118,7 @@
     "fxm-wide-delay"
    ],
    "sound": {
-    "brightness": 0.36,
+    "brightness": 0.35,
     "attack": 0.82,
     "noisiness": 0.77,
     "pitch_clarity": 0.18,
@@ -262963,9 +262966,9 @@
     "mikelson-addit1",
     "man-pvsmorph2",
     "varo-61frhorn",
+    "mcc-bend-basic",
     "flx-tunings",
-    "varo-74flute",
-    "mcc-bend-basic"
+    "varo-74flute"
    ],
    "sound": {
     "brightness": 0.43,
@@ -263095,7 +263098,7 @@
     "syl-metal-and-bass"
    ],
    "sound": {
-    "brightness": 0.03,
+    "brightness": 0.02,
     "attack": 0.93,
     "noisiness": 0.53,
     "pitch_clarity": 0.58,
@@ -263286,8 +263289,8 @@
     "knk-drum-kit",
     "man-multitap",
     "man-locsig",
-    "man-compress",
     "man-compress2",
+    "man-compress",
     "mod-beat-stutter"
    ],
    "sound": {
@@ -263584,7 +263587,7 @@
     "attack": 0.21,
     "noisiness": 0.65,
     "pitch_clarity": 0.12,
-    "movement": 0.12
+    "movement": 0.11
    },
    "duration_seconds": 20.0,
    "opcodes": [
@@ -263640,8 +263643,8 @@
    "sounds_like": [
     "rst-metal-table",
     "mta-cheby-distorter",
-    "syn-drummodel-drumfilter",
     "net-drumfilt",
+    "syn-drummodel-drumfilter",
     "lst-live-coding-patterns",
     "mv3-buzz-synth"
    ],
@@ -264856,17 +264859,17 @@
    ],
    "level": 3,
    "dr_b_favorite": false,
-   "description": "A recorded pluck excites a string model with damping, tuning and stiffness, and the body is a convolution.",
+   "description": "A recorded pluck and the recorded knock of the body go into a string model with filters for damping, stiffness and tuning. Four biquads color what comes out.",
    "after": "",
    "notes_from_source": "",
-   "experiment": "Take the body away.",
+   "experiment": "Play the same key softly, then hard: the pluck gets brighter.",
    "corrections": "",
    "same_family": [],
    "sounds_like": [
     "mod-virtual-bow",
     "syl-plk",
-    "mdm-mono-lead",
     "mcc-mono-schedk",
+    "mdm-mono-lead",
     "fxm-pll",
     "cfl-clavitar"
    ],
@@ -265664,8 +265667,8 @@
    "same_family": [],
    "sounds_like": [
     "mv3-additive-synth",
-    "mdm-micro-tables",
     "mcc-tune-the-keys",
+    "mdm-micro-tables",
     "syl-meditation-3",
     "mdm-jimi",
     "syl-organ2"
@@ -267903,7 +267906,7 @@
     "attack": 0.8,
     "noisiness": 0.49,
     "pitch_clarity": 0.56,
-    "movement": 0.83
+    "movement": 0.82
    },
    "duration_seconds": 36.1,
    "opcodes": [
@@ -268049,7 +268052,7 @@
     "mdm-aqua-string"
    ],
    "sound": {
-    "brightness": 0.43,
+    "brightness": 0.44,
     "attack": 0.64,
     "noisiness": 0.53,
     "pitch_clarity": 0.38,
@@ -268498,7 +268501,7 @@
     "ezn-space-2000"
    ],
    "sound": {
-    "brightness": 0.31,
+    "brightness": 0.3,
     "attack": 0.68,
     "noisiness": 0.59,
     "pitch_clarity": 0.3,
@@ -273604,9 +273607,9 @@
    "sounds_like": [
     "mcc-haiku-3",
     "syl-practice-notes",
-    "mod-can-it-be",
     "cps-bach-tuning",
     "smaragdis-bachx",
+    "mod-can-it-be",
     "mcc-repluck-sympathy"
    ],
    "sound": {
@@ -274416,7 +274419,7 @@
     "syl-minimal-2",
     "syl-bitshift-groove",
     "cps-alves-hiway-6",
-    "mod-farey"
+    "syl-bitshift-modulus"
    ],
    "sound": {
     "brightness": 0.4,
@@ -276462,8 +276465,8 @@
     "mv3-udo-risset-flute",
     "rst-fm-continuum",
     "syl-organ1",
-    "mcc-tune-the-keys",
-    "mdm-micro-tables"
+    "mdm-micro-tables",
+    "mcc-tune-the-keys"
    ],
    "sound": {
     "brightness": 0.39,
@@ -277474,7 +277477,7 @@
     "cps-yi-funky-beat"
    ],
    "sound": {
-    "brightness": 0.06,
+    "brightness": 0.05,
     "attack": 0.76,
     "noisiness": 0.61,
     "pitch_clarity": 0.45,
@@ -278307,7 +278310,7 @@
     "rst-shimmer-live"
    ],
    "sound": {
-    "brightness": 0.28,
+    "brightness": 0.27,
     "attack": 0.25,
     "noisiness": 0.89,
     "pitch_clarity": 0.05,
@@ -280303,8 +280306,8 @@
    "sounds_like": [
     "mcc-lineto-two",
     "cfl-clavitar",
-    "mdm-mono-lead",
     "mcc-mono-schedk",
+    "mdm-mono-lead",
     "syn-akbari-moog-am",
     "neuwirth-tuning1"
    ],
@@ -283126,10 +283129,10 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
+    "mcc-bend-basic",
     "net-myfile",
     "book-tscst7",
     "mcc-remap-controller",
-    "mcc-bend-basic",
     "mcc-gen10-wave",
     "mcc-controller-start"
    ],
@@ -283875,7 +283878,7 @@
     "book-butter3rdlow"
    ],
    "sound": {
-    "brightness": 0.24,
+    "brightness": 0.23,
     "attack": 0.66,
     "noisiness": 0.52,
     "pitch_clarity": 0.31,
@@ -284277,7 +284280,7 @@
     "attack": 0.41,
     "noisiness": 0.18,
     "pitch_clarity": 0.84,
-    "movement": 0.73
+    "movement": 0.74
    },
    "duration_seconds": 36.0,
    "opcodes": [
@@ -284483,8 +284486,8 @@
    "corrections": "",
    "same_family": [],
    "sounds_like": [
-    "mod-modal-generator",
     "hrt-pentatonic-rain",
+    "mod-modal-generator",
     "mod-ambillage-bells1",
     "syn-again-again",
     "mdm-fm-bass-miller",
@@ -287978,7 +287981,7 @@
     "accci-45_01_10",
     "man-timedseq",
     "dodge-48rep",
-    "hrt-trigger-gate-k"
+    "mod-trigger-gate"
    ],
    "sound": {
     "brightness": 0.43,
@@ -289442,7 +289445,7 @@
     "mta-mandelbrot-pluck"
    ],
    "sound": {
-    "brightness": 0.29,
+    "brightness": 0.28,
     "attack": 0.29,
     "noisiness": 0.46,
     "pitch_clarity": 0.5,
@@ -290274,8 +290277,8 @@
     "syl-patterns-june",
     "jou-futile-4",
     "mcc-haiku-4",
-    "berklee-nasc",
-    "cps-ffitch-distance"
+    "mcc-bend-sine",
+    "berklee-nasc"
    ],
    "sound": {
     "brightness": 0.32,
@@ -291911,11 +291914,11 @@
    "same_family": [],
    "sounds_like": [
     "mcc-lava-lamp",
-    "mcc-table-controller",
     "flx-controllers-many",
     "harrington-dx729",
     "drv-modulated-delays",
-    "mikelson-rzbounce"
+    "mikelson-rzbounce",
+    "varga-efx_1"
    ],
    "sound": {
     "brightness": 0.0,
@@ -293626,8 +293629,8 @@
     "ct3-buzz-sweep-keys",
     "mcc-release-envelope",
     "mdm-bend-range",
-    "mcc-bend-sine",
-    "mdm-low-rings-longer"
+    "mdm-low-rings-longer",
+    "cbg-first-synth"
    ],
    "sound": {
     "brightness": 0.32,
@@ -294053,7 +294056,7 @@
     "brightness": 0.49,
     "attack": 0.3,
     "noisiness": 0.67,
-    "pitch_clarity": 0.45,
+    "pitch_clarity": 0.44,
     "movement": 0.24
    },
    "duration_seconds": 8.8,
@@ -294174,8 +294177,8 @@
     "drv-sixteen-partials",
     "mcc-key-and-velocity",
     "mdm-transpose-three",
-    "mdm-two-byte-tune",
     "mdm-three-byte-tune",
+    "mdm-two-byte-tune",
     "mdm-switch-four"
    ],
    "sound": {
@@ -294499,7 +294502,7 @@
    ],
    "sound": {
     "brightness": 0.21,
-    "attack": 0.23,
+    "attack": 0.24,
     "noisiness": 0.7,
     "pitch_clarity": 0.21,
     "movement": 0.6
@@ -294791,11 +294794,11 @@
    "same_family": [],
    "sounds_like": [
     "mcc-lava-lamp",
-    "mcc-table-controller",
     "drv-morphing-loopseg",
     "berklee-pantest2",
     "flx-controllers-many",
-    "rst-drc-analog-bass"
+    "rst-drc-analog-bass",
+    "cfl-beatsketch"
    ],
    "sound": {
     "brightness": 0.0,
@@ -294883,7 +294886,7 @@
     "attack": 0.28,
     "noisiness": 0.52,
     "pitch_clarity": 0.52,
-    "movement": 0.68
+    "movement": 0.69
    },
    "duration_seconds": 17.2,
    "opcodes": [
@@ -297937,7 +297940,7 @@
     "floss-04a10-gbuzz"
    ],
    "sound": {
-    "brightness": 0.11,
+    "brightness": 0.1,
     "attack": 0.06,
     "noisiness": 0.36,
     "pitch_clarity": 0.72,
@@ -299316,7 +299319,7 @@
     "lyon-rev4"
    ],
    "sound": {
-    "brightness": 0.12,
+    "brightness": 0.11,
     "attack": 0.54,
     "noisiness": 0.92,
     "pitch_clarity": 0.42,

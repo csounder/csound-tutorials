@@ -34,7 +34,7 @@ instr 1                             // gui
 
   Sfile_new:S = strcpy("")          // init to empty string
 
-  kcf:k init 0.302                  // Filter cutoff, 0 to 1
+  kcf:k init 0.302                  // Filter_Cutoff, 0 to 1
   gkcf@global:k = tablei:k(kcf, gExp20000, 1)
 
   kbw:k init 0.864                  // Bandwidth, 0 to 1
@@ -42,9 +42,9 @@ instr 1                             // gui
 
   gamp@global:k init 0.03           // Amplitude
 
-  gopcode@global:k init 0           // Resonance
+  gopcode@global:k init 0           // Opcode
   gskip@global:k init 0             // Initialisation
-  gscl@global:k init 0              // Scaling mode
+  gscl@global:k init 0              // Mode
 
   gSfile@global:S = "Seashore.wav"  // _Browse
   Sfile_old:S = strcpyk(Sfile_new)
@@ -78,8 +78,8 @@ START:
   resL = resonr(sigL, kcf, gkbw, i(gscl), i(gskip))
   resR = resonr(sigR, kcf, gkbw, i(gscl), i(gskip))
   elseif gopcode=2 then
-  resL = resonr(sigL, kcf, gkbw, i(gscl), i(gskip))
-  resR = resonr(sigR, kcf, gkbw, i(gscl), i(gskip))
+  resL = resonz(sigL, kcf, gkbw, i(gscl), i(gskip))
+  resR = resonz(sigR, kcf, gkbw, i(gscl), i(gskip))
   endif
   rireturn                          // return from reinitialisation pass to performance time passes
   outs resL * gamp, resR * gamp     // SEND FILTER OUTPUT TO THE AUDIO OUTPUTS AND SCALE USING THE FLTK SLIDER VARIABLE gkamp

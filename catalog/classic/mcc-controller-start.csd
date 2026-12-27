@@ -38,7 +38,8 @@ icps      =         cpsmidinn(p4)
 iamp      =         0.2*p5/127
 
 ; OUTPUT OPCODE CHANNEL | CTRLNUMBER | MINIMUM | MAXIMUM
-kvolume   =         1                     ; controller 1, 0 to 1
+kvolume   init      1                     ; Volume, 0 to 1
+; with a real fader: initc7 1, 1, 1 above the instruments, and here kvolume ctrl7 1, 1, 0, 1
 
 kporttime linseg    0, .001, .01, 1, .01  ; CREATE A RAMPING UP FUNCTION THAT WILL BE USED FOR PORTAMENTO TIME - THIS WILL PREVENT PORTAMENTO-ED VARIABLES FROM GLIDING UP TO THEIR DESIRED VALUES AT NOTE ONSETS
 kvolume   portk     kvolume, kporttime    ; APPLY PORTAMENTO TO kvolume TO SMOOTH ITS MOVEMENT

@@ -85,7 +85,7 @@ gitemp    ftgen     115, 0, 64, -2, 19, 2.25, 261.626, 60, 1, 1.05, 1.09375, 1.1
           instr     1
 
 iamp      =         .6*p5/127
-ifreq     cpstuni   p4, 101
+ifreq     cpstuni   p4, 101                                     ; with a MIDI keyboard: ifreq cpstmid 101
 a1        pluck     iamp, ifreq, 220, 0, 1
 kenv      linsegr   0, .1, 1, 1, .1, .1, 0
           outs      a1*kenv, a1*kenv

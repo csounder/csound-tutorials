@@ -34,7 +34,7 @@ ktrig     metro     10
 
 Sfile_new strcpy    ""                   ; INIT TO EMPTY STRING
 
-kcf       init      0.302                ; Filter cutoff, 0 to 1
+kcf       init      0.302                ; Filter_Cutoff, 0 to 1
 gkcf      tablei    kcf, giExp20000, 1
 
 kbw       init      0.864                ; Bandwidth, 0 to 1
@@ -42,9 +42,9 @@ gkbw      tablei    kbw, giExp10000, 1
 
 gkamp     init      0.03                 ; Amplitude
 
-gkopcode  init      0                    ; Resonance
+gkopcode  init      0                    ; Opcode
 gkskip    init      0                    ; Initialisation
-gkscl     init      0                    ; Scaling mode
+gkscl     init      0                    ; Mode
 
 gSfile    =         "Seashore.wav"       ; _Browse
 Sfile_old strcpyk   Sfile_new
@@ -78,8 +78,8 @@ aresR     reson     asigR, kcf, gkbw, i(gkscl), i(gkskip)
 aresL     resonr    asigL, kcf, gkbw, i(gkscl), i(gkskip)
 aresR     resonr    asigR, kcf, gkbw, i(gkscl), i(gkskip)
           elseif gkopcode=2 then
-aresL     resonr    asigL, kcf, gkbw, i(gkscl), i(gkskip)
-aresR     resonr    asigR, kcf, gkbw, i(gkscl), i(gkskip)
+aresL     resonz    asigL, kcf, gkbw, i(gkscl), i(gkskip)
+aresR     resonz    asigR, kcf, gkbw, i(gkscl), i(gkskip)
           endif
           rireturn                       ; RETURN FROM REINITIALISATION PASS TO PERFORMANCE TIME PASSES
           outs      aresL * gkamp, aresR * gkamp ; SEND FILTER OUTPUT TO THE AUDIO OUTPUTS AND SCALE USING THE FLTK SLIDER VARIABLE gkamp

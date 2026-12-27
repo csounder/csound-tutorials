@@ -14,7 +14,7 @@ nchnls = 2
 // fltk interface code
 
 // fltk-counters        min | max | STEP1 | STEP2 | type | width | height | x | y | opcode
-gBendRange@global:k init 2              // Bend Range (semitones), -48 to 48
+gBendRange@global:k init 2                        // Bend Range (semitones), -48 to 48
 // initialise valuators  value | handle
 
 // instructions and info panel                      width | height | x | y
@@ -22,23 +22,23 @@ gBendRange@global:k init 2              // Bend Range (semitones), -48 to 48
 
 // end of fltk interface code
 gwave@global:i = ftgen(0, 0, 4096, 10, 1, 1 / 4, 1 / 9, 1 / 16, 1 / 25, 1 / 36, 1 / 49, 1 / 64, 1 / 81) // a rich waveform
-instr 1                                 // simple synthesizer with pitch bend
-  cps:i = cpsmidinn(p4)                 // read in pitch (in cycles per second) from MIDI keyboard
-  amp:i = 0.2 * p5 / 127                // read in MIDI velocity. will output in the range 0 - 0.2
+instr 1                                           // simple synthesizer with pitch bend
+  cps:i = cpsmidinn(p4)                           // read in pitch (in cycles per second) from MIDI keyboard
+  amp:i = 0.2 * p5 / 127                          // read in MIDI velocity. will output in the range 0 - 0.2
   // pitch bend information is read
-  imin:i = 0                            // value that pitch-bend will output at its equilibrium position
-  imax:i = 2                            // range of pitch-bend from pulled minimum to pushed maximum
-  bend:k init 0                         // this will output a range from -1 to +1 with zero at the equilibrium position.
-  bend = bend * gBendRange              // kbend RESCALED TO COVER SEMITONE RANGE DEMANDED BY FLTK COUNTER
-  bend = semitone(bend)                 // converted to a ratio of transposition
-  porttime:k = linseg:k(0, 0.01, 0.01)  // a function that quickly ramps up from zero to a held value that will be used as portamento time
-  bend = portk(bend, porttime)          // apply portamento smoothing to pitch bend variable
+  imin:i = 0                                      // value that pitch-bend will output at its equilibrium position
+  imax:i = 2                                      // range of pitch-bend from pulled minimum to pushed maximum
+  bend:k = linseg:k(0, 1, 0, 1, 1, 1, 0, 1, -1, 1, 0) // the wheel goes up, then down. With a MIDI keyboard: kbend pchbend imin, imax
+  bend = bend * gBendRange                        // kbend RESCALED TO COVER SEMITONE RANGE DEMANDED BY FLTK COUNTER
+  bend = semitone(bend)                           // converted to a ratio of transposition
+  porttime:k = linseg:k(0, 0.01, 0.01)            // a function that quickly ramps up from zero to a held value that will be used as portamento time
+  bend = portk(bend, porttime)                    // apply portamento smoothing to pitch bend variable
   // simple anti-click amplitude envelope with release sensing
   // initial_level | attack_time | attack_level | decay_time | sustain_level |  release_time | release_level
   env:a = linsegr:a(0, (0.01), 1, (0.1), 0.5, (0.2), 0)
   // output opcode amplitude |  frequency   | function_table
-  sig:a = poscil:a(amp * env, cps * bend, gwave) // create audio oscillator
-  outall sig * 3.7                      // send audio output of oscillator to the output
+  sig:a = poscil:a(amp * env, cps * bend, gwave)  // create audio oscillator
+  outall sig * 3.7                                // send audio output of oscillator to the output
 endin
 </CsInstruments>
 <CsScore>

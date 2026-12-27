@@ -216,3 +216,9 @@ FIXST and noEnd (core.js), FIXFX (effect.js): repairs for keys and effects that 
 ## CsoundMeta: Worlds and Instruments (December 27, 2026)
 b3/meta.py makes the 35 instruments mta-... from the folder CsoundMeta (1,114 different CSDs, 243 not in the Library; list in b3/meta_new.txt). cab() turns a Cabbage file for Unity into a keyboard instrument, lib() uses the tools of Open your own CSD (own/py). The gestures of Trapped keep their own length (gkDur), so a held key plays one gesture.
 better() and names() in studio/core.js write the abbreviations of old panels as words on the faders of the Studio, the plugins and the exports.
+
+## Diagrams, names and texts checked (December 27, 2026)
+dia2.py runs after dia.py: it redraws a diagram that does not show the source of the sound (functional syntax, f-signals, send busses, instruments that start others) and adds "Inside NAME" for a user-defined opcode. gui/hand2.py: drawn by hand for the starters. gui/hand.py must run after site.py (it is in b3/pub1.sh now).
+studio/knobnames.txt: better names for knobs, by instrument; then python3 studio/knobnames.py and studio/mk.py.
+MIDI lessons (pchbend, ctrl7, cpstmid, ampmidi): the score version replaces the MIDI opcode, and a comment gives the original line.
+b3/diacheck.py compares diagrams with the code.

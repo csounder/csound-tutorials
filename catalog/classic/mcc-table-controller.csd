@@ -11,14 +11,15 @@ ksmps     =         32
 nchnls    =         2
 0dbfs     =         1
 
-          instr     1                     ; BEEP INSTRUMENT - ACTIVATED BY A SCORE NOTE - FREQUENCY VARIABLE USING CONTROLLER 1
+          instr     1                          ; BEEP INSTRUMENT - ACTIVATED BY A SCORE NOTE - FREQUENCY VARIABLE USING CONTROLLER 1
 
 ; OUTPUT OPCODE CHANNEL | CTRLNUMBER | MINIMUM | MAXIMUM | F.N._USED_TO_RESCALE_SLIDER_VALUES
-koct      init      0                     ; controller 1, 0 to 1
+kctl      linseg    0, 8, 1, 8, 0, 8, 1, 8, 0  ; the fader goes up and down
+koct      tablei    kctl, 2, 1                 ; with a real fader: koct ctrl7 1, 1, 0, 1, 2
 
 ; OUTPUT OPCODE AMPLITUDE |    FREQ.    | F.N.
-asig      oscili    0.2, cpsoct(koct), 1  ; FREQUENCY IS CONVERTED FROM 'OCT' FORMAT INTO 'CPS' (CYCLES PER SECOND) FORMAT AS OSCILI EXPECTS
-          outs      asig*4.3, asig*4.3    ; SEND AUDIO SIGNAL TO THE OUTPUTS
+asig      oscili    0.2, cpsoct(koct), 1       ; FREQUENCY IS CONVERTED FROM 'OCT' FORMAT INTO 'CPS' (CYCLES PER SECOND) FORMAT AS OSCILI EXPECTS
+          outs      asig*4.3, asig*4.3         ; SEND AUDIO SIGNAL TO THE OUTPUTS
           endin
 </CsInstruments>
 <CsScore>

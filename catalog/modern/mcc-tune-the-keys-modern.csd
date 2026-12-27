@@ -22,9 +22,9 @@ Tab99@global:i = ftgen(99, 0, 2048, 10, 1, 0.5, 0.2, .1, .05, .025, .0125, .0062
 
 instr 1
 
-  ktable:k init 0                      // Tuning table
+  ktable:k init 0                      // Tuning_Table
 
-  cps:i = cpstuni(p4, 1 + i(ktable))   // pitch values are read in from the MIDI keyboard but they are transformed according to the rules laid down in the tuning tables
+  cps:i = cpstuni(p4, 1 + i(ktable))   // with a MIDI keyboard: icps cpstmid 1+i(ktable)
   amp:i = 0.2 * p5 / 127               // key velocities read in from MIDI keyboard
 
   // percussive-type amplitude envelope

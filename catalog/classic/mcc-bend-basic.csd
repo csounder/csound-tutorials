@@ -14,7 +14,7 @@ nchnls    =         2
 ; FLTK INTERFACE CODE
 
 ; FLTK-COUNTERS        MIN | MAX | STEP1 | STEP2 | TYPE | WIDTH | HEIGHT | X | Y | OPCODE
-gkBendRange init      2                            ; Bend Range (semitones), -48 to 48
+gkBendRange init      2                               ; Bend Range (semitones), -48 to 48
 ; INITIALISE VALUATORS  VALUE | HANDLE
 
 ; INSTRUCTIONS AND INFO PANEL                      WIDTH | HEIGHT | X | Y
@@ -22,23 +22,23 @@ gkBendRange init      2                            ; Bend Range (semitones), -48
 
 ; END OF FLTK INTERFACE CODE
 giwave    ftgen     0, 0, 4096, 10, 1, 1/4, 1/9, 1/16, 1/25, 1/36, 1/49, 1/64, 1/81 ; A RICH WAVEFORM
-          instr     1                              ; SIMPLE SYNTHESIZER WITH PITCH BEND
-icps      =         cpsmidinn(p4)                  ; READ IN PITCH (IN CYCLES PER SECOND) FROM MIDI KEYBOARD
-iamp      =         0.2*p5/127                     ; READ IN MIDI VELOCITY. WILL OUTPUT IN THE RANGE 0 - 0.2
+          instr     1                                 ; SIMPLE SYNTHESIZER WITH PITCH BEND
+icps      =         cpsmidinn(p4)                     ; READ IN PITCH (IN CYCLES PER SECOND) FROM MIDI KEYBOARD
+iamp      =         0.2*p5/127                        ; READ IN MIDI VELOCITY. WILL OUTPUT IN THE RANGE 0 - 0.2
 ; PITCH BEND INFORMATION IS READ
-imin      =         0                              ; VALUE THAT PITCH-BEND WILL OUTPUT AT ITS EQUILIBRIUM POSITION
-imax      =         2                              ; RANGE OF PITCH-BEND FROM PULLED MINIMUM TO PUSHED MAXIMUM
-kbend     init      0                              ; THIS WILL OUTPUT A RANGE FROM -1 TO +1 WITH ZERO AT THE EQUILIBRIUM POSITION.
-kbend     =         kbend*gkBendRange              ; kbend RESCALED TO COVER SEMITONE RANGE DEMANDED BY FLTK COUNTER
-kbend     =         semitone(kbend)                ; CONVERTED TO A RATIO OF TRANSPOSITION
-kporttime linseg    0, 0.01, 0.01                  ; A FUNCTION THAT QUICKLY RAMPS UP FROM ZERO TO A HELD VALUE THAT WILL BE USED AS PORTAMENTO TIME
-kbend     portk     kbend, kporttime               ; APPLY PORTAMENTO SMOOTHING TO PITCH BEND VARIABLE
+imin      =         0                                 ; VALUE THAT PITCH-BEND WILL OUTPUT AT ITS EQUILIBRIUM POSITION
+imax      =         2                                 ; RANGE OF PITCH-BEND FROM PULLED MINIMUM TO PUSHED MAXIMUM
+kbend     linseg    0, 1, 0, 1, 1, 1, 0, 1, -1, 1, 0  ; the wheel goes up, then down. With a MIDI keyboard: kbend pchbend imin, imax
+kbend     =         kbend*gkBendRange                 ; kbend RESCALED TO COVER SEMITONE RANGE DEMANDED BY FLTK COUNTER
+kbend     =         semitone(kbend)                   ; CONVERTED TO A RATIO OF TRANSPOSITION
+kporttime linseg    0, 0.01, 0.01                     ; A FUNCTION THAT QUICKLY RAMPS UP FROM ZERO TO A HELD VALUE THAT WILL BE USED AS PORTAMENTO TIME
+kbend     portk     kbend, kporttime                  ; APPLY PORTAMENTO SMOOTHING TO PITCH BEND VARIABLE
 ; SIMPLE ANTI-CLICK AMPLITUDE ENVELOPE WITH RELEASE SENSING
 ; INITIAL_LEVEL | ATTACK_TIME | ATTACK_LEVEL | DECAY_TIME | SUSTAIN_LEVEL |  RELEASE_TIME | RELEASE_LEVEL
 aenv      linsegr   0, (.01), 1, (.1), .5, (.2), 0
 ; OUTPUT OPCODE AMPLITUDE |  FREQUENCY   | FUNCTION_TABLE
-asig      poscil    iamp*aenv, icps*kbend, giwave  ; CREATE AUDIO OSCILLATOR
-          outall    asig*3.7                       ; SEND AUDIO OUTPUT OF OSCILLATOR TO THE OUTPUT
+asig      poscil    iamp*aenv, icps*kbend, giwave     ; CREATE AUDIO OSCILLATOR
+          outall    asig*3.7                          ; SEND AUDIO OUTPUT OF OSCILLATOR TO THE OUTPUT
           endin
 </CsInstruments>
 <CsScore>

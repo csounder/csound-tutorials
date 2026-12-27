@@ -14,14 +14,14 @@ nchnls = 2
 // function tables
 Tab1@global:i = ftgen(1, 0, 1024, 10, 1)  // SINE WAVE
 
-instr 1                  // simple beep instrument - can be activated via a connected MIDI keyboard
-  cps:i = cpsmidinn(p4)  // the opcode 'cpsmidi' outputs a cycles-per-second representation of a received MIDI note.
+instr 1                      // simple beep instrument - can be activated via a connected MIDI keyboard
+  cps:i = cpsmidinn(p4)      // with a MIDI keyboard: icps cpsmidi
   // in this example i have called the output variable 'icps'.
   // 'cpsmidi' takes no input arguments.
   // e.g. if A4 is struck icps will equal 440
 
   iscale:i = 0.2
-  amp:i = iscale * p5 / 127
+  amp:i = iscale * p5 / 127  // with a MIDI keyboard: iamp ampmidi iscale
   // the opcode 'ampmidi' outputs a value (in this case called iamp) corresponding to the
   // key velocity of a received note on message.
   // the first ,and only obligatory argument rescales the received velocity value (which would
@@ -31,7 +31,7 @@ instr 1                  // simple beep instrument - can be activated via a conn
 
   // output opcode amplitude | frequency | function_table
   sig:a = oscili:a(amp, cps, 1)
-  outs sig, sig          // send audio output of oscillator to the speakers
+  outs sig, sig              // send audio output of oscillator to the speakers
 endin
 </CsInstruments>
 <CsScore>

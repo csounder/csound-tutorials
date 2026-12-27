@@ -41,7 +41,8 @@ instr 1                                           // simple beep instrument - ca
   amp:i = 0.2 * p5 / 127
 
   // output opcode channel | ctrlnumber | minimum | maximum
-  volume:k = 1                                    // controller 1, 0 to 1
+  volume:k init 1                                 // Volume, 0 to 1
+  // with a real fader: initc7 1, 1, 1 above the instruments, and here kvolume ctrl7 1, 1, 0, 1
 
   porttime:k = linseg:k(0, 0.001, 0.01, 1, 0.01)  // create a ramping up function that will be used for portamento time - this will prevent portamento-ed variables from gliding up to their desired values at note onsets
   volume = portk(volume, porttime)                // APPLY PORTAMENTO TO kvolume TO SMOOTH ITS MOVEMENT

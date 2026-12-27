@@ -60,7 +60,7 @@ gtemp = ftgen(115, 0, 64, -2, 19, 2.25, 261.626, 60, 1, 1.05, 1.09375, 1.1428571
 instr 1
 
   amp:i = 0.6 * p5 / 127
-  freq:i = cpstuni(p4, 101)
+  freq:i = cpstuni(p4, 101)                               // with a MIDI keyboard: ifreq cpstmid 101
   a1:a = pluck(amp, freq, 220, 0, 1)
   env:k = linsegr:k(0, 0.1, 1, 1, 0.1, 0.1, 0)
   outs a1 * env, a1 * env
