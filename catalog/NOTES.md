@@ -212,3 +212,7 @@ b3/bela.py makes the 19 instruments bel-... from the folder BELA on 4Txtreme (1,
 studio/single.py makes every pedal of the big systems an effect of its own: STU.effect with opt.one = number of the instrument, id SYSTEM--NAME, for example fxm-multi-fx--reverse. It tests and levels them and writes studio/single.json; fxok.py puts them into fxok.json with of (the system), one, tt (title) and by. The Studio, the Effects page and the plugin add them to the list of the Library by themselves; the catalog does not count them. From Multi-FX 3000 only the three that the first Mikelson system does not have in the same form.
 The Library plugin starts with the full list: only favorites and the panel design are remembered.
 FIXST and noEnd (core.js), FIXFX (effect.js): repairs for keys and effects that stay on for hours.
+
+## CsoundMeta: Worlds and Instruments (December 27, 2026)
+b3/meta.py makes the 35 instruments mta-... from the folder CsoundMeta (1,114 different CSDs, 243 not in the Library; list in b3/meta_new.txt). cab() turns a Cabbage file for Unity into a keyboard instrument, lib() uses the tools of Open your own CSD (own/py). The gestures of Trapped keep their own length (gkDur), so a held key plays one gesture.
+better() and names() in studio/core.js write the abbreviations of old panels as words on the faders of the Studio, the plugins and the exports.
