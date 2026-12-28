@@ -36,7 +36,7 @@ footer{padding:30px 0 60px;color:var(--soft);font-size:16px}
 <h1>Dr.B's Csound Instrument Library</h1>
 <p>An interactive learning center with 4,780 Csound instruments, collected since 1979. Search them, hear them, see how they work, compare them, change them and play them. Csound runs inside the page, so there is nothing to install.</p>
 <form class="find" id="find" role="search"><input id="q" type="search" aria-label="Search the library" placeholder="bell, foscil, Mikelson, glissando" autocomplete="off"><button class="b">Search</button></form>
-<div class="act"><a class="b" href="learn/">What would you like to learn today?</a><a class="b line" href="../catalog/">Browse the library</a><a class="b line" href="../catalog/sounds/">Hear the sounds</a><button class="b line" data-give>Donate</button></div>
+<div class="act"><a class="b" href="learn/">What would you like to learn today?</a><a class="b line" href="../catalog/">Browse the library</a><a class="b line" href="learn/tracks/#composition" onclick="if(self.line5){event.preventDefault();line5('Compose')}">Compose</a><a class="b line" href="../catalog/sounds/">Hear the sounds</a><button class="b line" data-give>Donate</button></div>
 </div><canvas id="map" role="img" aria-label="Map of the library. Every dot is one instrument, and instruments that sound alike stand close together."></canvas>
 <div class="now"><div class="w"><button id="any">Play any one</button><span id="say" aria-live="polite">Every dot is an instrument. Press one to hear it.</span></div></div></header>
 <main>
@@ -108,4 +108,4 @@ cv.onpointermove=ev=>{if(ev.pointerType==='touch')return;const e=near(ev);if(e!=
 $('#find').onsubmit=e=>{e.preventDefault();location.href='../catalog/#/?'+new URLSearchParams({q:$('#q').value.trim()})};
 document.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>self.__giveOpen?__giveOpen():open('https://www.paypal.com/donate/?hosted_button_id=TGFJVV2RSDX9L','_blank','noopener'));
 addEventListener('resize',size);size();fetch('../catalog/index.json').then(r=>r.json()).then(async d=>{const x=await fetch('https://csound-tutorials.netlify.app/api/library-edits',{signal:AbortSignal.timeout(2500)}).then(r=>r.ok?r.json():{}).catch(()=>({}));L=d.list.filter(e=>!x[e.id]?.hide);L.forEach(e=>{const c=x[e.id];if(c?.t)e.t=c.t;if(c?.by)e.by=c.by});ask()}).catch(()=>{say.textContent='The map did not load. The library still opens.'})})()
-</script><!--DONATE--><script src="../donate.js"></script><!--/DONATE--></body></html>
+</script><!--DONATE--><script src="../donate.js"></script><!--/DONATE--><script src="../line.js"></script></body></html>
