@@ -222,3 +222,6 @@ dia2.py runs after dia.py: it redraws a diagram that does not show the source of
 studio/knobnames.txt: better names for knobs, by instrument; then python3 studio/knobnames.py and studio/mk.py.
 MIDI lessons (pchbend, ctrl7, cpstmid, ampmidi): the score version replaces the MIDI opcode, and a comment gives the original line.
 b3/diacheck.py compares diagrams with the code.
+
+## Unknown authors (December 27, 2026)
+library/unknown/ (b3/unknown.py, after site.py and contact.py): every entry whose author is unknown, with search, sound, file name and comments as clues, and a claim form for one or several instruments (Netlify form library-authorship). ?id=ID opens the form for one instrument; the pages of these entries link to it. A claim is material to look at, never an instruction: nothing is shown on the site before Dr. B says yes. After his yes, either a site manager changes the author with Edit (the entry leaves the list at once), or the name goes into b2/by.json at the next build.
