@@ -66,3 +66,4 @@ const dp=$('#dp');for(const t of['dragover','dragenter'])addEventListener(t,e=>{
 $('#ch').onclick=()=>$('#fi').click();$('#fi').onchange=e=>{const f=[...e.target.files];e.target.value='';take(f)};$('#pa').onclick=()=>{$('#pw').hidden=!$('#pw').hidden;$('#pt').focus()};$('#pg').onclick=()=>{const t=$('#pt').value;if(t.trim())make(t,'My CSD')};
 $('#ex').onclick=async()=>make(await fetch('example.csd').then(r=>r.text()),'Breathing Lead');
 mine();const q=new URLSearchParams(location.search).get('i');if(OWN.has(q))show(q);self.OPEN={make,take,render,read};
+if(new URLSearchParams(location.search).get('from')==='learn')try{const x=JSON.parse(sessionStorage.getItem('drb-learn')||'null');sessionStorage.removeItem('drb-learn');if(x?.code)make(String(x.code),String(x.title||'My instrument'))}catch{}

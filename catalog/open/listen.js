@@ -18,4 +18,4 @@ function feats({L,R}){let x=new Float64Array(L.length),m=0;for(let i=0;i<x.lengt
 /* the nearest instruments: [[id, distance]], and the five words for a sound as ranks from 0 to 1 */
 function near(N,f,n=10){const A=[f.cen,f.spr,f.flat,f.pit,f.att,Math.log(f.rate+.3),f.flux,f.var,f.crest],wa=[1.6,1,1.3,1.2,1.2,1,1,.8,.7],V=[...A.map((v,i)=>(v-N.am[i])/N.as_[i]*wa[i]),...f.mf.map((v,i)=>(v-N.qm[i])/N.qs[i]*(i<4?.9:.45))].map(v=>Math.max(-127,Math.min(127,v*N.s))),b=atob(N.v),D=N.k.map((id,j)=>{let s=0;for(let i=0;i<21;i++){let v=b.charCodeAt(j*21+i);if(v>127)v-=256;s+=(v-V[i])**2}return[id,Math.sqrt(s)/N.s]}).sort((p,q)=>p[1]-q[1]).slice(0,n);
  const z=i=>(A[i]-N.am[i])/N.as_[i],S={bright:A[0],attack:A[4],noise:A[2]-.4*A[3],pitch:A[3],move:z(6)+z(7)},m={};for(const k in S){const q=N.pr[k];let i=q.findIndex(v=>v>=S[k]);if(i<0)i=50;m[k]=+(i/50).toFixed(2)}return{near:D.map(([a,d])=>[a,+d.toFixed(2)]),m}}
-return{wav,level,feats,near}})();
+return{wav,level,feats,near,fft}})();
