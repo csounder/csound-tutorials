@@ -37,7 +37,7 @@ const cell=(o)=>`<div class="cell" data-c="${o.id}"><textarea spellcheck="false"
 const say=(c,t,e)=>{const p=$('.say',c);p.textContent=t;p.classList.toggle('er',!!e);p.style.whiteSpace='pre-line'};
 const E={};
 async function act(b){const c=b.closest('.cell'),o=E[c.dataset.c],ta=$('textarea',c),a=b.dataset.a,S=(t,e)=>say(c,t,e);
- if(a==='play'||a==='ref'){if(run&&run.b===b){await stop();return S('')}const t=b.textContent;const p=play({b,code:a==='ref'?o.ref:ta.value,say:S,canvas:$('canvas',c),done:()=>b.textContent=t});b.textContent='Stop';return p}
+ if(a==='play'||a==='ref'){if(run&&run.b===b){await stop();return S('')}const t=b.textContent;const p=play({b,code:a==='ref'?o.ref:ta.value,chan:o.chan,say:S,canvas:$('canvas',c),done:()=>b.textContent=t});b.textContent='Stop';return p}
  if(a==='dia'){const y=b.getBoundingClientRect().top;DIA.set(b.getAttribute('aria-expanded')!=='true');scrollBy(0,b.getBoundingClientRect().top-y);return}
  if(a==='back'){ta.value=o.code.trim();o.n=0;S('This is the code as it was.')}
  if(a==='keep')S(NB.add({kind:'code',title:o.label,code:ta.value})?'It is in your notebook.':'This browser does not let the page save.');
