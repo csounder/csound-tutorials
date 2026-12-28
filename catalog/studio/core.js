@@ -252,16 +252,105 @@ function tune(csd,n0,np){const n=String(n0).replace(/"/g,''),sc=((csd.match(/<Cs
   for(let c=0;c<Math.max(p.length,L.length);c++){if(p[c]==='.'||p[c]===undefined)p[c]=L[c];else if(c===0&&/^\+/.test(p[c]))p[c]=L.length?String(+L[0]+Math.abs(+L[1])):'0';else if(c===0&&/^\^\+/.test(p[c]))p[c]=String(+(last.__?.[0]||0)+ +p[c].slice(2))}
   last[k]=p;last.__=p;if(!isNaN(+p[0])&&!isNaN(+p[1])&&+p[1]<600)all=Math.max(all,+p[0]+Math.abs(+p[1]));if(k!==n)continue;const r=p.slice(0,np+1);while(r.length<np+1)r.push('0');if(r.some(x=>!/^[<>]$/.test(x)&&isNaN(+x)))return null;sec.push(r)}
  flush();if(bad||out.length<2)return null;out.sort((a,b)=>a[0]-b[0]);const t0=out[0][0];out.forEach(r=>r[0]-=t0);const max=Math.floor(3000/(np+1)),R=out.slice(0,max),len=R.reduce((e,r)=>Math.max(e,r[0]+Math.abs(r[1])),0);return R.length<2||R.some(r=>r.some(x=>!isFinite(x)))||len>3600?null:{R,len}}
+/* the big knob: CC 1 moves many faders at once. For each instrument: where these faders stand when the knob is at the right end */
+const MACRO={
+ "ppl-wobble": {
+  "c_kn7": 0.95,
+  "x_dr": 0.8,
+  "x_cm": 0.8,
+  "x_hi": 0.65,
+  "x_dm": 0.4
+ },
+ "mod-super-saw": {
+  "c_kn5": 0.75,
+  "x_fq": 0.3,
+  "x_rm": 0.65,
+  "x_dm": 0.45,
+  "x_rs": 0.92
+ },
+ "ppl-modfm-keys": {
+  "c_kn2": 0.8,
+  "c_kn3": 0.5,
+  "c_kn4": 0.6,
+  "x_cm": 0.7,
+  "x_dr": 0.4,
+  "x_vo": 0.88
+ },
+ "mv3-scantable-synth": {
+  "c_kn3": 0.98,
+  "c_kn2": 0.8,
+  "c_kn11": 0.8,
+  "c_kn12": 0.4,
+  "x_dr": 0.6,
+  "x_cm": 0.7
+ },
+ "mv3-grain3-keys": {
+  "c_kn1": 0.9,
+  "c_kn2": 0.15,
+  "c_kn5": 0.45,
+  "x_rm": 0.75,
+  "x_rs": 0.95
+ },
+ "cbg-fof-choir": {
+  "c_kn16": 0.8,
+  "c_kn4": 0.5,
+  "c_kn11": 0.5
+ },
+ "mcc-hard-sync": {
+  "c_kn3": 0.9,
+  "c_kn12": 0.2,
+  "x_dr": 0.4,
+  "x_dm": 0.4,
+  "x_vo": 0.66
+ },
+ "mcc-moog-ladder-keys": {
+  "c_kn1": 0.12,
+  "c_kn2": 0.9,
+  "x_dr": 0.7,
+  "x_cm": 0.6,
+  "x_vo": 0.72
+ },
+ "laz-midi-moog": {
+  "c_kn1": 0.95,
+  "x_fq": 0.4,
+  "x_dr": 0.7,
+  "x_cm": 0.6
+ },
+ "mdm-river-keys": {
+  "c_kn1": 0.15,
+  "c_kn2": 0.1,
+  "x_dm": 0.6,
+  "x_cm": 0.7,
+  "x_rs": 0.92,
+  "x_vo": 0.74
+ },
+ "mv3-additive-synth": {
+  "c_kn3": 0.95,
+  "c_kn1": 0.8,
+  "c_kn10": 0.9,
+  "x_cm": 0.7,
+  "x_dm": 0.4
+ },
+ "mcc-ring-mod-synth": {
+  "c_kn6": 0.9,
+  "c_kn12": 0.95,
+  "c_kn11": 0.9,
+  "x_dm": 0.5,
+  "x_rm": 0.7
+ }
+},MIDI2={x_vo:7,t_tu:79,t_be:80,s_va:81,s_vf:82,s_kt:83},FREE2=[31,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,70,84,90,3,8];
+/* the numbers of the MIDI standard are a second address of these faders */
+const ALIAS={4:'s_mc',71:'x_fq',72:'s_re',73:'s_at',74:'x_fc',75:'s_de',91:'x_rm',93:'x_cm'};
 /* what can the keyboard do with this instrument? */
 function plan(j){const g=typeof knobs==='function'?knobs(j.classic):{K:[]},v=j.live;if(g.ph)return{kind:'kb',g};if(!v||!v.rows.length)return null;
  const P=v.p.filter(p=>p.p-3<v.rows[0].length&&!p.nu).map((p,i)=>({...p,i,vary:new Set(v.rows.map(r=>r[p.p-3])).size>1})),m0=P.find(p=>['pch','cps','key'].includes(p.k));if(m0?.k==='cps')for(const p of P)if(!p.k&&/fre?q|cps|hz/i.test(p.label)&&/mod|car/i.test(p.label)&&Math.max(...v.rows.map(r=>r[p.p-3]))>20)p.k='cps'; /* the modulators of FM go with the key */
  const pit=P.filter(p=>['pch','cps','key'].includes(p.k)),main=pit[0],amp=P.find(p=>p!==main&&(p.k==='db'||AMPL.test(p.label)&&!(/^level$/i.test(p.label)&&Math.max(...v.rows.map(r=>Math.abs(r[p.p-3])))>4)));return{kind:main?'pitch':'notes',g,v,P,pit,main,amp}}
 function benda(j,pl){if(pl.kind==='kb'){const g=pl.g;if(g.bend)return 1;const t=sounding(g.code,g.ph.n);return t&&bend(g.code,t[0])!==g.code}const n=String(pl.v.i).replace(/"/g,'');return bend(j.classic,n)!==j.classic}
-function build(j,title,trim=1,km=0,kd='',fx=[]){j=noEnd(j);if(j.pc){j=pieceOf(j);if(!j)return null}const pl=plan(j);if(!pl)return null;const TU=pl.kind==='kb'?(pl.g.ph?.N?.length>1?{R:pl.g.ph.N.map(x=>[...x]),len:pl.g.ph.len+.4}:null):tune(j.classic,pl.v.i,pl.v.rows[0].length),MO=[['key',j.isPiece?'the piece, at the pitch of the key':'one note'],...(pl.kind==='notes'?[['same',j.isPiece?'the piece, always at its own pitch':'one note, fixed pitch']]:[]),...(pl.v?.rows.length>1&&pl.kind!=='kb'?[['row','a score note for each key']]:[]),...(TU?[['all',pl.kind==='kb'?'a little tune':'the whole score']]:[])],mi=k=>MO.findIndex(m=>m[0]===k);const OUT=gone(fx),RK=RACK.map(([n,l])=>[n,l.filter(c=>!OUT.has(c[0]))]).filter(x=>x[1].length),CF=new Set(fx.flatMap(f=>f.cc||[]).filter(c=>c>=0));const ctl=[],groups=[[],[],[]],short={},presets={},used=new Set([64,CC_AT,CC_RE,5,29,30,65,75,76,77,78,92,93,94,...CF,...RK.flatMap(r=>r[1].map(c=>c[3]))]);let fi=0;
- const cc=()=>{while(used.has(FREE[fi]))fi++;const c=FREE[fi]??-1;used.add(c);return c};
- const add=(list,ch,name,sh,c,v,f)=>{if(CF.has(c)&&!/^e\d/.test(ch))c=null;ctl.push([ch,name,c??cc(),Math.min(1,Math.max(0,+(+v).toFixed(6))),f]);short[ch]=sh;list.push(ch)};
+function build(j,title,trim=1,km=0,kd='',fx=[]){j=noEnd(j);if(j.pc){j=pieceOf(j);if(!j)return null}const pl=plan(j);if(!pl)return null;const TU=pl.kind==='kb'?(pl.g.ph?.N?.length>1?{R:pl.g.ph.N.map(x=>[...x]),len:pl.g.ph.len+.4}:null):tune(j.classic,pl.v.i,pl.v.rows[0].length),MO=[['key',j.isPiece?'the piece, at the pitch of the key':'one note'],...(pl.kind==='notes'?[['same',j.isPiece?'the piece, always at its own pitch':'one note, fixed pitch']]:[]),...(pl.v?.rows.length>1&&pl.kind!=='kb'?[['row','a score note for each key']]:[]),...(TU?[['all',pl.kind==='kb'?'a little tune':'the whole score']]:[])],mi=k=>MO.findIndex(m=>m[0]===k);const OUT=gone(fx),RK=RACK.map(([n,l])=>[n,l.filter(c=>!OUT.has(c[0]))]).filter(x=>x[1].length),CF=new Set(fx.flatMap(f=>f.cc||[]).filter(c=>c>=0));const BIG=MACRO[j.id],FR=BIG?FREE2:FREE;const ctl=[],groups=[[],[],[]],short={},presets={},used=new Set([64,CC_AT,CC_RE,5,29,30,65,75,76,77,78,92,93,94,...CF,...RK.flatMap(r=>r[1].map(c=>c[3])),...(BIG?[1,...Object.values(MIDI2),...Object.keys(ALIAS).map(Number)]:[])]);let fi=0;
+ const cc=()=>{while(used.has(FR[fi]))fi++;const c=FR[fi]??-1;used.add(c);return c};
+ const add=(list,ch,name,sh,c,v,f)=>{if(BIG&&ch in MIDI2)c=MIDI2[ch];if(CF.has(c)&&!/^e\d/.test(ch))c=null;ctl.push([ch,name,c??cc(),Math.min(1,Math.max(0,+(+v).toFixed(6))),f]);short[ch]=sh;list.push(ch)};
  const fmt=(lo,hi,int,k)=>int&&hi-lo<=12&&hi>lo?['opt',Array.from({length:hi-lo+1},(_,i)=>String(lo+i))]:lo>0&&hi/lo>=50?['exp',lo,hi,k||'']:['lin',lo,hi,k||''],un=(f,x)=>f[0]==='opt'?(f[1].length<2?0:f[1].indexOf(String(Math.round(x)))/(f[1].length-1)):f[0]==='exp'?Math.log(Math.max(x,f[1])/f[1])/Math.log(f[2]/f[1]):f[2]===f[1]?0:(x-f[1])/(f[2]-f[1]);
- const real={},round=new Set(),K=pl.g.K||[],inst=[];let long1=x=>x,d00=1,v=pl.v,F={},env=0;const addEnv=()=>{if(!env)return;const l=[];add(l,'s_at','Envelope attack','Attack',CC_AT,0,['exp',.001,3,'s']);add(l,'s_de','Envelope decay','Decay',29,.5,['exp',.01,8,'s']);add(l,'s_su','Envelope sustain','Sustain',30,1,['lin',0,100,'%']);add(l,'s_re','Envelope release','Release',CC_RE,env.own?1:.38,['exp',.02,8,'s',env.own?'its own':'']);add(l,'s_va','Velocity to attack: soft notes start slowly','Vel. to attack',94,/^(drum|pluck|bell|keys|effect)$/.test(kd)?0:.12,['lin',0,100,'%']);groups[0].push(['Envelope, for the whole note',l])},addPit=()=>{const l=[];add(l,'t_tu','Tuning','Tuning',75,.5,['lin',-12,12,'st']);add(l,'t_be','Range of the pitch bend','Bend range',78,2/12,['lin',0,12,'st']);add(l,'t_vi','Vibrato depth (also aftertouch)','Vibrato',77,0,['lin',0,1,'st']);add(l,'t_vr','Vibrato rate','Rate',76,.45,['lin',1,10,'Hz']);PG=['Pitch',l]};let PG=null;
+ const real={},round=new Set(),K=pl.g.K||[],inst=[];let long1=x=>x,d00=1,v=pl.v,F={},env=0;const addEnv=()=>{if(!env)return;const l=[];add(l,'s_at','Envelope attack','Attack',CC_AT,0,['exp',.001,3,'s']);add(l,'s_de','Envelope decay','Decay',29,.5,['exp',.01,8,'s']);add(l,'s_su','Envelope sustain','Sustain',30,1,['lin',0,100,'%']);add(l,'s_re','Envelope release','Release',CC_RE,env.own?1:.38,['exp',.02,8,'s',env.own?'its own':'']);add(l,'s_va','Velocity to attack: soft notes start slowly','Vel. to attack',94,/^(drum|pluck|bell|keys|effect)$/.test(kd)?0:.12,['lin',0,100,'%']);groups[0].push(['Envelope, for the whole note',l])},addPit=()=>{const l=[];add(l,'t_tu','Tuning','Tuning',75,.5,['lin',-12,12,'st']);add(l,'t_be','Range of the pitch bend','Bend range',78,2/12,['lin',0,12,'st']);add(l,'t_vi','Vibrato depth (also aftertouch)','Vibrato',77,0,['lin',0,1,'st']);add(l,'t_vr','Vibrato rate','Rate',76,.45,['lin',1,10,'Hz']);PG=['Pitch',l]};let PG=null;if(BIG){const l=[];add(l,'s_mc','The big knob: moves many faders at once','Big knob',1,0,['lin',0,100,'%']);groups[0].push(['The big knob',l])}
  if(pl.kind!=='kb'){const rows=v.rows,r0=rows[0],play=[];const hiD=Math.max(12,2*Math.max(...rows.map(r=>r[0]))),loD=Math.min(.05,...rows.map(r=>Math.max(r[0],.01)));
   for(const p of pl.P){if(!p.show&&!p.vary)continue;const xs=rows.map(r=>r[p.p-3]);let lo=Math.min(p.lo,...xs),hi=Math.max(p.hi,...xs);if(!(hi>lo))hi=lo+1;const all=p.int&&xs.every(Number.isInteger);if(all&&!/rate|fre?q|speed|depth|time|level|hz|dur|amp|pan|cutoff|index|cf\b|bw/i.test(p.label))round.add('p'+p.p);const int=p.int&&xs.every(Number.isInteger)&&Number.isInteger(lo)&&Number.isInteger(hi)&&/\bfn\b|fn$|table|type|wave|\bnum|\bop\b|algo|ftable|mode|switch/i.test(p.label);F[p.p]=p===pl.main&&p.k==='pch'?['lin',lo,hi,'']:fmt(lo,hi,int,p.k==='cps'?'Hz':p.k==='db'?'dB':'')}
   const names=pl.P.map(p=>p.label.toLowerCase()),odd=p=>/^level$/i.test(p.label)&&Math.max(...rows.map(r=>Math.abs(r[p.p-3])))>4,lb=l=>/^i[a-z]{2,8}\d*$/i.test(l)&&!/^(in|iter|imp|int|ind)/i.test(l)?l.slice(1):l,nm=p=>/^p\d+$|=/i.test(p.label.replace(/^p\d+ = /i,''))?'p'+p.p:(l=>q(l[0].toUpperCase()+l.slice(1)))(lb(p.label.replace(/^p\d+ = /i,''))).slice(0,34)+(names.filter(n=>n===p.label.toLowerCase()).length>1?' p'+p.p:'');
@@ -287,6 +376,7 @@ function build(j,title,trim=1,km=0,kd='',fx=[]){j=noEnd(j);if(j.pc){j=pieceOf(j)
  for(const[n,l]of RK){const L=[];l.forEach(([ch,name,s,c,x,f])=>add(L,ch,name,s,c,ch==='x_fc'?FC:x,f));if(n==='Filter and EQ'&&env)L.splice(3,0,...(()=>{const q=[];add(q,'s_kt','Key tracking of the filter','Key tracking',92,km||kd==='drum'?0:.4,['lin',0,150,'%']);add(q,'s_vf','Velocity to filter','Vel. to filter',93,.3,['lin',0,100,'%']);return q})());const G=[...groups].slice(size(groups[0])>14&&!(K.some(k=>k.g))?1:0).sort((a,b)=>size(a)-size(b))[0];G.push([n,L])}
  fx.forEach((f,i)=>{const k=i+1,L=[],c=f.cc||[],nm=q(f.n).slice(0,24);add(L,`e${k}_a`,`${nm}: how much of it`,'Amount',c[0],f.at[0]==='='?.6:.5,['lin',0,100,'%']);FX.names(f.c).forEach((x,m)=>{if(x&&!/^(mix|-)$/i.test(x))add(L,`e${k}_${m+1}`,`${nm}: ${q(x)}`,q(x),c[m+1]>=0?c[m+1]:null,/^dry$/i.test(x)?0:.5,['lin',0,1,''])});const G=[...groups].sort((a,b)=>size(a)-size(b))[0];G.push([nm,L])});
  const CH=ctl.map(([ch,,c,x,f])=>({ch,c,x,f})),conv=(f,x)=>f[0]==='opt'?(f[2]?`${N(f[2])}+`:'')+`int(${x}*${f[1].length-1}+.5)`:f[0]==='exp'?`${N(f[1])}*${N(f[2]/f[1])}^${x}`:f[1]===0?`${x}*${N(f[2])}`:`${N(f[1])}+${x}*${N(f[2]-f[1])}`;
+ const MA=BIG?Object.entries(BIG).filter(([c])=>CH.some(x=>x.ch===c)).map(([c,v])=>[c,+(v-CH.find(x=>x.ch===c).x).toFixed(4)]):[],AK=BIG?Object.entries(ALIAS).filter(([,c])=>CH.some(x=>x.ch===c)):[],far=t=>BIG?t.replace(/^([ \t]*)([ik]\w*)([ \t]+)chnget([ \t]+)"((?:s_|p\d|t_|x_|e\d_)\w*)"/gm,(m,a,v,b,c,n)=>n==='s_mc'?m:`${a}${v}${b}${v[0]==='i'?'StGeti':'StGetk'}${c}"${n}"`):t;
  const make=(style)=>{const src=j[style],g=knobs(src);let code=g.code;if(style!=='classic'&&K.length){/* the knobs of the modern code answer to the faders by their names, also where it has one more or one less */const T={},M={};K.forEach(k=>(T[k.t.toLowerCase()]||=[]).push(k.id));g.K.forEach(k=>M[k.id]=(T[k.t.toLowerCase()]||[]).shift()||'kx'+k.id.slice(2));code=code.replace(/"(kn\d+)"/g,(q,a)=>M[a]?`"${M[a]}"`:q)}const n=pl.kind==='kb'?g.ph?.n:v.i;if(pl.kind==='kb'&&!g.ph)return null;if(pl.kind==='kb')for(const n1 of g.ph.all||[n]){const t=sounding(code,n1);if(t&&!g.bend&&!GL)code=bend(code,t[0]);if(t&&env)code=fade(code,t[0],{...env,div:t[1]})}const nch=+(code.match(/^[ \t]*nchnls[ \t]*=[ \t]*(\d+)/m)||[,1])[1],o=[],line=(a,b)=>o.push(b?a.padEnd(46)+(a.length>45?' ; ':'; ')+b:a);
   let sco,p9=[];const RELEASE=(st,key,inst)=>{if(env){line('kre       chnget    "s_re"');line(`if ${env.own?'kre < .995':'1 == 1'} then`,'THE GLOBAL ENVELOPE TAKES OVER THE RELEASE');line(`          tablew    ${st}, ${key}, giStKey`);line(`          event     "i", 9981, 0.02*400^kre+.03, .01, ${inst}, 0`);line('else');line(`          turnoff2  ${inst}, 4, 1`);line('endif')}else line(`          turnoff2  ${inst}, 4, 1`)};
   const KMV=MO.length>1?'i_s_km':'0',UP=(held)=>{line('kzero     init      0');line('krel      release');line('if krel == 1 then');if(TU)line('          event     "i", 9981, 0, .01, 9983+inum/1000, 1');line('          tablew    kzero, inum, giStDn');line('if imo >= 1 then','ONE VOICE: IS ANOTHER KEY STILL DOWN?');line('klast     =         -1');line('kbest     =         0');line('kk        =         0');line('while kk < 128 do');line('kdn       table     kk, giStDn');line('klast     =         (kdn > kbest ? kk : klast)');line('kbest     =         max(kdn, kbest)');line('kk        =         kk+1');line('od');line('if klast >= 0 then');if(mel){line('if ipk == inum then');line('gkStTgt   =         klast','THEN THE PITCH GOES BACK TO IT');line('endif')}else line('kbest     =         0');line('else');if(held)line('if iheld == 1 then');RELEASE('gkStSt+1','gkStMK','gkStInst');if(held)line('endif');line('endif');line('else');if(held)line('if iheld == 1 then');RELEASE('kstroke','inum','inst');if(held)line('endif');line('endif');line('          turnoff');line('endif');line('          endin');line('');line('          instr     9981','STUDIO: ENDS A NOTE AFTER ITS RELEASE');line('irls      =         (p5 == 1 ? 0 : 1)');line('          turnoff2  p4, 4, irls');line('          endin')},
@@ -318,18 +408,21 @@ function build(j,title,trim=1,km=0,kd='',fx=[]){j=noEnd(j);if(j.pc){j=pieceOf(j)
    for(let p=3;p<np+3;p++){const c=CH.find(c=>c.ch==='p'+p),t=`table:k(kn*${W}+${p-2}, giStSco)`,z=pl.kind==='kb'?null:pl.pit.find(z=>z.p===p);line(`kq${String(p).padEnd(8)}=         ${pl.kind==='kb'?(p===4?t+'+ikey-60':p===5?t+'*ivel/100':t):G.includes(p)?`limit(${t}+ib${p}, ${N(Math.min(c.f[1],...TU.R.map(r=>r[p-2])))}, ${N(Math.max(c.f[2],...TU.R.map(r=>r[p-2])))})`:t}`);if(z)line(`kq${String(p).padEnd(8)}=         ${z.k==='pch'?`pchoct(octpch(kq${p})+(ikey-60)/12)`:z.k==='cps'?`kq${p}*semitone(ikey-60)`:`kq${p}+ikey-60`}`);if(pl.kind!=='kb'&&pl.amp?.p===p)line(`kq${String(p).padEnd(8)}=         ${pl.amp.k==='db'?`kq${p}+dbamp(max(itouch, .01))`:`kq${p}*itouch`}`)}
    line(`          event     "i", p4, 0, ${Array.from({length:np},(_,i)=>'kq'+(i+3)).join(', ')}`);line('kn        =         kn+1');line('od');line('kt        =         kt+ksmps/sr');line(`if kt >= ${N(TU.len)} then`,'AND FROM THE BEGINNING AGAIN');line('kt        =         0');line('kn        =         0');line('endif');line('          endin')}
   line('');line('          instr     9982','STUDIO: READS THE MIDI CONTROLLERS');line('kstatus, kchan, kdata1, kdata2 midiin');line('gknewcc   =         (kstatus == 176 ? 1 : 0)');line('gkcc      =         kdata1');line('gkccval   =         kdata2');
-  CH.forEach((c,i)=>{line(`kv        StControl "${c.ch}", ${i+2}`);if(/^(?:[xt]_|e\d_)/.test(c.ch))line(`gk${c.ch}    =         ${conv(c.f,'kv')}`);if(c.ch.startsWith('c_')){line(`kreal     =         ${conv(c.f,'kv')}`);line(`          chnset    kreal, "${c.ch.slice(2)}"`)}});
+  if(BIG){for(const[n,c]of AK){line(`kst       chnget    "st_${n}"`,n!==AK[0][0]?'':'THE NUMBERS OF THE MIDI STANDARD ARE A SECOND ADDRESS');line(`kto       chnget    "cc_${c}"`);line(`gkcc      =         (gknewcc == 1 && kdata1 == ${n} && kst == 1 ? kto : gkcc)`)}line('if gknewcc == 1 && kdata1 == 11 then','EXPRESSION: SWELLS BELOW THE VOLUME');line('gkStXp    =         40*log10(max(kdata2/127, .001))');line('endif');line('if gknewcc == 1 && kdata1 == 121 then','RESET ALL CONTROLLERS');line('gkStXp    =         0');line('gkStBnd   =         0');line('gkStAft   =         0');line('          chnset    k(0), "s_mc"');line('endif')}
+  CH.forEach((c,i)=>{line(`kv        StControl "${c.ch}", ${i+2}`);if(/^(?:[xt]_|e\d_)/.test(c.ch))line(`gk${c.ch}    =         ${conv(c.f,'kv')}${BIG&&c.ch==='x_vo'?'+gkStXp':''}`);if(c.ch==='s_mc')line('gkStMc    =         kv');if(c.ch.startsWith('c_')){line(`kreal     =         ${conv(c.f,'kv')}`);line(`          chnset    kreal, "${c.ch.slice(2)}"`)}});
   if(PG){line('if kstatus == 224 then','PITCH BEND, FROM -1 TO 1');line('gkStBnd   =         (kdata2*128+kdata1-8192)/8192');line('elseif kstatus == 208 then','AFTERTOUCH IS VIBRATO');line('gkStAft   =         kdata1/127');line('endif');line('kbend     portk     gkStBnd, .01');line('kaft      portk     gkStAft, .05');line('kvib      lfo       1, gkt_vr');if(mel){const f=CH.find(c=>c.ch==='s_gl').f;line('kv        chnget    "s_gl"','GLIDE: THE PITCH GOES TO THE NEW KEY IN THIS TIME');line(`kgl       =         ${conv(f,'kv')}`);line('gkStCur   =         (gkStSnp == 1 ? gkStTgt : gkStCur+(gkStTgt-gkStCur)*(1-exp(-3*ksmps/(sr*kgl))))');line('gkStSnp   =         0')}line(`gkStSem   =         gkt_tu+kbend*gkt_be+kvib*(gkt_vi+kaft*.5)${GL?(mel?'+gkStCur-60':'+gkStTgt-60'):mel?'+gkStCur-gkStBase':''}`);line('gkStPch   =         semitone(gkStSem)');if(pl.kind==='kb'&&g.bend)line(`          chnset    gkStSem*${g.bend===1?1:'1/12'}, "knbend"`)}
   line('          endin');line('');const tail=o.map(l=>/^(if|elseif|else|endif|while|od$)/.test(l)?'          '+l:l).join('\n')+'\n'+(j.isPiece?rackCsd(nch,trim,!env,!PG.nat,fx).replace(/^(aL        =         )([^\n;]*?)([ \t]*;[^\n]*)?\n(aR        =         )([^\n;]*)$/m,(_,a,x,c,b,y)=>'aPcG      interp    gkPcG'.padEnd(46)+'; THE RELEASE OF THE PIECE\n'+a+'('+x.trim()+')*aPcG'+(c||'')+'\n'+b+'('+y.trim()+')*aPcG'):rackCsd(nch,trim,!env,!PG.nat,fx));
-  const h=['','; STUDIO: THE FIRST VALUES OF THE FADERS (0 TO 1), AND THEIR CC NUMBERS'];CH.forEach(c=>{h.push(`          chnset    ${c.x}, "${c.ch}"`,`          chnset    ${Math.max(0,c.c)}, "cc_${c.ch}"`)});h.push('          chnset    1, "learn"        ; 1 = NOT LEARNING','          massign   0, 9980           ; ALL MIDI CHANNELS PLAY THE KEYS','          pgmassign 0, 0','gkcc      init      0','gkccval   init      0','gknewcc   init      0');
-  h.push('gkStPch   init      1','gkStSem   init      0','gkStBnd   init      0','gkStAft   init      0');for(const c of CH)if(/^(?:[xt]_|e\d_)/.test(c.ch)){h.push(`iStV      chnget    "${c.ch}"`,`gk${c.ch}    init      ${conv(c.f,'iStV')}`)}if(TU){const V=TU.R.flat().map(x=>+(+x).toPrecision(5));h.push(`giStSco   ftgen     29007, 0, -${V.length}, -2, 0`.padEnd(46)+'; THE SCORE');for(let a=0;a<V.length;a+=800){const c=V.slice(a,a+800);h.push(`iStT      ftgen     29008, 0, -${c.length}, -2, ${c.join(', ')}`.replace(/((?:[^,]+,){24})/g,'$1 \\\n          '),'iStN      =         0',`          while     iStN < ${c.length} do`,'iStV      table     iStN, 29008',`          tableiw   iStV, iStN+${a}, 29007`,'iStN      =         iStN+1','          od')}}h.push(...p9,ENVCODE,...fx.flatMap((f,i)=>[`; EFFECT ${i+1}: ${q(f.n)}`,mine(f.c.trim(),i+1)]));
-  h.push('; ONE FADER: THE SCREEN AND A MIDI CC SHARE ONE CHANNEL','          opcode    StControl, k, Si','Sname, inum xin','Scc       sprintf   "cc_%s", Sname','kcc       chnget    Scc','klearn    chnget    "learn"','          if        gknewcc == 1 then','          if        klearn == inum then ; MIDI LEARN: THIS FADER IS WAITING','kcc       =         gkcc','          chnset    kcc, Scc','          chnset    k(1), "learn"','          endif','          if        gkcc == kcc then','          chnset    gkccval/127, Sname','          endif','          endif','kval      chnget    Sname','isv       chnget    Sname','kval      portk     kval, .02, isv','          xout      kval','          endop','');
+  const h0=BIG?bigHead(MA,AK):[],h=['','; STUDIO: THE FIRST VALUES OF THE FADERS (0 TO 1), AND THEIR CC NUMBERS'];CH.forEach(c=>{h.push(`          chnset    ${c.x}, "${c.ch}"`,`          chnset    ${Math.max(0,c.c)}, "cc_${c.ch}"`)});h.push('          chnset    1, "learn"        ; 1 = NOT LEARNING','          massign   0, 9980           ; ALL MIDI CHANNELS PLAY THE KEYS','          pgmassign 0, 0','gkcc      init      0','gkccval   init      0','gknewcc   init      0');
+  h.push('gkStPch   init      1','gkStSem   init      0','gkStBnd   init      0','gkStAft   init      0');for(const c of CH)if(/^(?:[xt]_|e\d_)/.test(c.ch)){h.push(`iStV      chnget    "${c.ch}"`,`gk${c.ch}    init      ${conv(c.f,'iStV')}`)}if(TU){const V=TU.R.flat().map(x=>+(+x).toPrecision(5));h.push(`giStSco   ftgen     29007, 0, -${V.length}, -2, 0`.padEnd(46)+'; THE SCORE');for(let a=0;a<V.length;a+=800){const c=V.slice(a,a+800);h.push(`iStT      ftgen     29008, 0, -${c.length}, -2, ${c.join(', ')}`.replace(/((?:[^,]+,){24})/g,'$1 \\\n          '),'iStN      =         0',`          while     iStN < ${c.length} do`,'iStV      table     iStN, 29008',`          tableiw   iStV, iStN+${a}, 29007`,'iStN      =         iStN+1','          od')}}h.push(...h0,...p9,far(ENVCODE),...fx.flatMap((f,i)=>[`; EFFECT ${i+1}: ${q(f.n)}`,mine(f.c.trim(),i+1)]));
+  h.push('; ONE FADER: THE SCREEN AND A MIDI CC SHARE ONE CHANNEL','          opcode    StControl, k, Si','Sname, inum xin','Scc       sprintf   "cc_%s", Sname','kcc       chnget    Scc','klearn    chnget    "learn"','          if        gknewcc == 1 then','          if        klearn == inum then ; MIDI LEARN: THIS FADER IS WAITING','kcc       =         gkcc','          chnset    kcc, Scc','          chnset    k(1), "learn"',...(BIG?['Sst       sprintfk  "st_%d", kcc','          chnset    k(0), Sst   ; THIS NUMBER IS TAKEN NOW']:[]),'          endif','          if        gkcc == kcc then','          chnset    gkccval/127, Sname','          endif','          endif',...(BIG?['Sam       sprintf   "m_%s", Sname','kval      chnget    Sname','kam       chnget    Sam','kval      limit     kval+kam*gkStMc, 0, 1 ; THE BIG KNOB PULLS EACH FADER TOWARDS ITS OTHER END','isv       chnget    Sname','iam       chnget    Sam','imc       chnget    "s_mc"','isv       limit     isv+iam*imc, 0, 1']:['kval      chnget    Sname','isv       chnget    Sname']),'kval      portk     kval, .02, isv','          xout      kval','          endop','');
   code=code.replace(/^[ \t]*(massign|pgmassign)\b.*$/gm,'').replace(/^([ \t]*nchnls[ \t]*=[ \t]*)1\b/m,'$12');
   const at=[...code.matchAll(/^[ \t]*(?:sr|kr|ksmps|nchnls|0dbfs|A4|nchnls_i)[ \t]*=.*$/gm)].filter(m=>m.index>code.indexOf('<CsInstruments>')).pop();const p=at?at.index+at[0].length:code.indexOf('<CsInstruments>')+15;code=code.slice(0,p)+'\n'+h.join('\n')+code.slice(p);
-  code=code.replace(/<CsOptions>[\s\S]*?<\/CsOptions>/,()=>'<CsOptions>\n-odac -Ma -m0\n</CsOptions>').replace('</CsInstruments>',()=>'\n'+tail+'\n</CsInstruments>').replace(/<CsScore>[\s\S]*<\/CsScore>/,()=>'<CsScore>'+sco.replace(/^[ \t]*e\b.*$/gm,'').trimEnd()+'\ni 9982 0 36000\ni 29999 0 36000\nf 0 36000\n</CsScore>');
+  code=code.replace(/<CsOptions>[\s\S]*?<\/CsOptions>/,()=>'<CsOptions>\n-odac -Ma -m0\n</CsOptions>').replace('</CsInstruments>',()=>'\n'+far(tail)+'\n</CsInstruments>').replace(/<CsScore>[\s\S]*<\/CsScore>/,()=>'<CsScore>'+sco.replace(/^[ \t]*e\b.*$/gm,'').trimEnd()+'\ni 9982 0 36000\ni 29999 0 36000\nf 0 36000\n</CsScore>');
   return code};
  const cl=make('classic'),mo=make('modern')||cl;if(!cl)return null;const file=j.id+'-midi',cab=cabbage(j,title,groups,ctl,short)+cl.replace(/<CsOptions>[\s\S]*?<\/CsOptions>/,()=>'<CsOptions>\n-n -d -+rtmidi=NULL -M0\n</CsOptions>').replace(/^[ \t]*chnset[ \t]+[\d.]+, "(?:cc_)?[xspcte]\w*".*\n/gm,'').replace(/^[ \t]*chnset[ \t]+1, "learn".*\n/m,'');
- names(ctl,j.id);for(const c of ctl)if(short[c[0]])short[c[0]]=fixn(better(short[c[0]]),j.id);return{kind:pl.kind,ins:v?.i,fx,data:{mem:'-st-'+j.id,score,groups:groups.filter(g=>g.length),short,ctl,list:[{file,id:'',title}],need:{[file]:j.need||[]},csd:{[file]:{classic:cl,modern:mo,cabbage:cab}},urls:Object.fromEntries((j.need||[]).map(n=>[n,'../samples/'+encodeURIComponent(n)])),factory:{...(j.pre&&K.length?{'Presets of the author':Object.fromEntries(j.pre.map(([n,p])=>[q(n),Object.fromEntries(K.filter(k=>k.t in p&&k.f).map(k=>{const v=p[k.t];return['c_'+k.id,Math.min(1,Math.max(0,k.sw?v:k.o?(v-k.lo)/(k.o.length-1):un(k.f,v)))]}))]))}:{}),...(Object.keys(presets).length>1?{'Notes of the score':presets}:{}),'Effects rack':Object.fromEntries(Object.entries(SPACES).map(([k,o])=>{const d=Object.fromEntries(ctl.map(c=>[c[0],c[3]])),R={};for(const c of RACK.flatMap(r=>r[1]).map(c=>c[0]))if(c!=='x_vo'&&c in d)R[c]=o[c]??ZERO[c];if(k.startsWith('Original'))fx.forEach((f,i)=>R[`e${i+1}_a`]=0);if(k.startsWith('Warm'))R.x_fc=FC;for(const c of['s_kt','s_vf','s_va'])if(c in d)R[c]=k.startsWith('Original')?0:d[c];return[k,R]}))}}}}
+ names(ctl,j.id);for(const c of ctl)if(short[c[0]])short[c[0]]=fixn(better(short[c[0]]),j.id);return{kind:pl.kind,ins:v?.i,fx,data:{...(BIG?{big:Object.fromEntries(MA),alias:Object.fromEntries(AK)}:{}),mem:'-st-'+j.id,score,groups:groups.filter(g=>g.length),short,ctl,list:[{file,id:'',title}],need:{[file]:j.need||[]},csd:{[file]:{classic:cl,modern:mo,cabbage:cab}},urls:Object.fromEntries((j.need||[]).map(n=>[n,'../samples/'+encodeURIComponent(n)])),factory:{...(j.pre&&K.length?{'Presets of the author':Object.fromEntries(j.pre.map(([n,p])=>[q(n),Object.fromEntries(K.filter(k=>k.t in p&&k.f).map(k=>{const v=p[k.t];return['c_'+k.id,Math.min(1,Math.max(0,k.sw?v:k.o?(v-k.lo)/(k.o.length-1):un(k.f,v)))]}))]))}:{}),...(Object.keys(presets).length>1?{'Notes of the score':presets}:{}),'Effects rack':Object.fromEntries(Object.entries(SPACES).map(([k,o])=>{const d=Object.fromEntries(ctl.map(c=>[c[0],c[3]])),R={};for(const c of RACK.flatMap(r=>r[1]).map(c=>c[0]))if(c!=='x_vo'&&c in d)R[c]=o[c]??ZERO[c];if(k.startsWith('Original'))fx.forEach((f,i)=>R[`e${i+1}_a`]=0);if(k.startsWith('Warm'))R.x_fc=FC;for(const c of['s_kt','s_vf','s_va'])if(c in d)R[c]=k.startsWith('Original')?0:d[c];return[k,R]}))}}}}
+const bigHead=(MA,AK)=>['gkStMc    init      0','gkStXp    init      0','; BIG KNOB: HOW FAR EACH FADER GOES WHEN THE KNOB IS AT THE RIGHT END',...MA.map(([c,v])=>`          chnset    ${v}, "m_${c}"`),'; END OF BIG KNOB',...AK.map(([n])=>`          chnset    1, "st_${n}"`),
+ '; ONE FADER, WITH THE BIG KNOB IN IT','          opcode    StGeti, i, S','Sname xin','Sam       sprintf   "m_%s", Sname','iv        chnget    Sname','iam       chnget    Sam','imc       chnget    "s_mc"','iv        limit     iv+iam*imc, 0, 1','          xout      iv','          endop','          opcode    StGetk, k, S','Sname xin','Sam       sprintf   "m_%s", Sname','kv        chnget    Sname','kam       chnget    Sam','kmc       chnget    "s_mc"','kv        limit     kv+kam*kmc, 0, 1','          xout      kv','          endop'];
 const loDof=rows=>Math.min(.05,...rows.map(r=>Math.max(r[0],.01)));
 function cabbage(j,title,G,ctl,short){const by=Object.fromEntries(ctl.map(c=>[c[0],c])),L=[],W=940,col='colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)';let y=46;
  for(const[g,l]of G.flat()){L.push(`label bounds(14, ${y}, 500, 18) text("${g}") align("left") fontColour(255, 210, 31)`);y+=22;l.forEach((c,i)=>{const x=14+(i%10)*92,yy=y+Math.floor(i/10)*104,b=by[c];L.push(`rslider bounds(${x}, ${yy}, 76, 76) channel("${c}") range(0, 1, ${b[3]}, 1, 0.001) text("${q(short[c]).slice(0,12)}") ${col}`,`nslider bounds(${x+16}, ${yy+76}, 44, 20) channel("cc_${c}") range(0, 127, ${Math.max(0,b[2])}, 1, 1) fontColour(255, 210, 31)`)});y+=Math.ceil(l.length/10)*104+6}

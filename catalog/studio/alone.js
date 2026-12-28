@@ -4,7 +4,7 @@ const b64=async b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+
 const get=async(u,k='text')=>{const r=await fetch(u);if(!r.ok)throw Error(u.split('/').pop()+' could not be loaded.');return r[k]()};
 const engine=async()=>{const m=(await get('midi.js')).match(/const ENG=\[(.*?)\]/)[1].split(',').map(s=>s.trim().replace(/^['"]|['"]$/g,''));for(const u of m)try{return await get(u)}catch{}throw Error('The Csound engine could not be loaded.')};
 async function make(o){const SC=o.data.score,D=JSON.parse(JSON.stringify(o.data)),C=Object.fromEntries(o.C.map(c=>[c.ch,c]));
- for(const c of D.ctl){const x=C[c[0]];if(x){c[2]=x.cc;c[3]=+x.v.toFixed(5)}}
+ if(D.big)D.big=Object.fromEntries(Object.values(C).filter(c=>c.m).map(c=>[c.ch,c.m]));for(const c of D.ctl){const x=C[c[0]];if(x){c[2]=x.cc;c[3]=+x.v.toFixed(5)}}
  if(o.presets&&Object.keys(o.presets).length)D.factory={'My presets':Object.fromEntries(Object.entries(o.presets).map(([n,p])=>[n.replace(/\*/g,' '),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v[1]]))])),...D.factory};
  const code=Object.values(D.csd).map(c=>c.classic+c.modern).join('\n');for(const n in D.urls){if(!code.includes(n)){delete D.urls[n];continue}try{D.urls[n]='data:application/octet-stream;base64,'+await b64(await get(D.urls[n],'arrayBuffer'))}catch(e){if((D.need[D.list[0].file]||[]).includes(n))throw e;delete D.urls[n]}}
  D.mem='-app-'+o.id;const[ENG,mj,css]=await Promise.all([engine(),get('midi.js'),get('../app.css')]),[SJ,SC2]=await Promise.all([get('synth.js'),get('synth.css')]),gz=await b64(await zip(ENG)),st=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');

@@ -58,3 +58,5 @@
 .ml .syn .how{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 10px}.ml .syn .how:empty{display:none}.ml .syn .how label{display:flex;flex-direction:row;align-items:center;gap:8px;font:600 13px/1.2 Archivo,Arial,sans-serif;color:var(--dim);white-space:nowrap;margin:0}
 
 .syn.fxs .bot,.syn.fxs .util [hidden]{display:none}.syn.fxs{padding-bottom:22px}.syn .xo{min-height:38px}
+
+.syn [data-c=s_mc]{width:118px!important}.syn [data-c=s_mc] .knob{width:104px;height:104px}.syn [data-c=s_mc] b{font-size:13px}.syn .bigb.on{background:#ffd21f!important;color:#14162a!important}.syn.ending .pan{outline:2px solid #ffd21f;outline-offset:-2px}
