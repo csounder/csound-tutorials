@@ -1,7 +1,7 @@
 /* The front panel: the instrument as a synthesizer with 3D knobs, sliders, switches, lamps, VU meters, keyboard and a sequencer in a window.
    It sits on top of the panel of midi.js: it moves the controls of that panel, and shows what they do. SYNTH.mount(look), SYNTH.unmount() */
 const SYNTH=(()=>{
-const LOOKS={walnut:'Walnut',graphite:'Graphite',porcelain:'Porcelain',midnight:'Midnight'},es=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const LOOKS={walnut:'Walnut',graphite:'Graphite',porcelain:'Porcelain',midnight:'Midnight',sampler:'Sampler'},es=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
 let M=null;
 const RACKN=/^(x_|s_(?!mc)|t_|e\d_)/,ENV=/^(vel\. to )?(attack|decay|sustain|release)( time| level| \d)?$/i,NUM=/^(partial |step |note )?\d+$/i;

@@ -22,6 +22,8 @@ async function files(o){const D=JSON.parse(JSON.stringify(o.data)),V=Object.from
  /* the text of a value, from the panel itself */
  const T=c=>{if(c.opts)return c.opts.map(x=>flat(x).replace(/\|/g,'/'));const r=[];for(let i=0;i<=128;i++)r.push(flat(midiLab.text(c,i/128)).replace(/\|/g,'/'));return r};
  out['instrument.txt']=[`id\tcom.richardboulanger.library.${o.id}${fx&&!o.lib?'-fx':''}`,`name\t${flat(o.title)}${fx&&!o.lib?' FX':''}`,...(fx?['kind\tfx']:[]),'vendor\tCsound','version\t1.0.0',`about\t${flat(`${o.title}, by ${o.by||'an unknown author'}. ${o.note||''}`)}`,'url\thttps://csound-tutorials.netlify.app/library/',...has.map(c=>['p',c.ch,sec[c.ch]||'',flat(c.name),+c.v.toFixed(6),c.opts?.length||0,T(c).join('|'),c.cc].join('\t'))].join('\n')+'\n';
+ /* the shell takes sound files only by their endings: a font travels under a second ending. sfload does not look at it */
+ for(const n of Object.keys(out))if(/\.sf2$/i.test(n)){out[n+'.wav']=out[n];delete out[n];out['instrument.csd']=out['instrument.csd'].split('"'+n+'"').join('"'+n+'.wav"')}
  D.csd={[D.list[0].file]:{classic:raw,modern:raw}};D.urls={};D.mem='-plug-'+o.id;delete D.score;
  let m=await get('midi.js');const css=await get('../app.css'),SJ=await get('synth.js'),SC=await get('synth.css'),st=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
  const a=m.indexOf('async function power('),b=m.indexOf('async function end(');if(a<0||b<a)throw Error('The panel has changed: power() was not found.');

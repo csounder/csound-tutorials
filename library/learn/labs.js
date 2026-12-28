@@ -246,6 +246,59 @@ if(K==='sfont'){const box=$('#lb-keys'),cv=$('#lb-map'),sel=$('#lb-pre'),LO=matc
  for(const k in P){const e=$('#lb-'+k);if(e)e.oninput=()=>{P[k]=+e.value;ch(k,P[k])}}sel.onchange=()=>{Object.keys(held).forEach(m=>off(+m));pick(+sel.value)};go.onclick=()=>run?.b===go?stop():start();addEventListener('resize',map);
  const dl=(n,x,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};$('#lb-sf').onclick=()=>{if(F){dl('font.sf2',F.b,'application/octet-stream');S('The font is saved as font.sf2.')}};
  $('#lb-csd').onclick=()=>{if(!F)return;const p=F.pre[cur];let c=CODE.replace(/<CsOptions>[\s\S]*?<\/CsOptions>/,'<CsOptions>\n-odac -Ma --midi-key=4 --midi-velocity=5\n</CsOptions>').replace('gasend init 0\n',`giPre  = ${cur}                           ; <- which sound: ${p.n}\nmassign 0, 1\n`).replace('iamp   =','ipre   = giPre\niamp   =').replace('semitone(kbend), p6','semitone(kbend), ipre');for(const k in P)c=c.replace(new RegExp(`(\\w+ +)chnget "${k}"`),(_,a)=>a.replace(/ +$/,'').padEnd(7)+'= '+num(P[k],3));dl('soundfont-player.csd','; A SoundFont player, from the lesson "SoundFonts" of Dr.B\'s Csound Instrument Library. Dr.B & Dr.C\n; Put it into one folder with font.sf2, or write the name of another font behind sfload.\n; It listens to your MIDI keyboard. sfplist prints all sounds of the font: change giPre to choose another one.\n'+c.replace('       sfpassign 0, gisf','       sfplist gisf\n       sfpassign 0, gisf'),'text/plain');S('Saved: soundfont-player.csd. Put it into one folder with the font, and call the font font.sf2.')};
+ /* the player as an instrument of the Studio: from there it becomes a plug-in, with the font inside */
+ const plugCsd=()=>{const L=F.pre.slice(0,128),n=L.length,nm=s=>s.replace(/[|,;:\\"\/]+/g,' ').replace(/\s+/g,' ').trim()||'?',names=n>1?`, 0 to ${n-1}: ${L.map(p=>nm(p.n)).join(' | ')}`:', 0 to 1: The sound | The sound';return`<CsoundSynthesizer>
+<CsOptions>
+-odac
+</CsOptions>
+<CsInstruments>
+; A SoundFont player. Dr.B & Dr.C
+sr     = 44100
+ksmps  = 32
+nchnls = 2
+0dbfs  = 1
+
+gisf   sfload "${FN()}"
+       sfpassign 0, gisf             ; each sound has its number: 0, 1, 2 ...
+
+instr 1                              ; p4 is the key, p5 the velocity
+ksnd   init ${Math.min(cur,n-1)} ; Sound${names}
+koct   init 0 ; Octave, -2 to 2: Two lower | One lower | As it is | One higher | Two higher
+kloud  init .7 ; Touch to loudness, 0 to 1
+kbrig  init .4 ; Touch to brightness, 0 to 1
+kdet   init 0 ; Second player, 0 to 1
+kwid   init .6 ; Width of the two, 0 to 1
+kbend  init 0
+isnd   = int(i(ksnd)+.5)
+ikey   limit p4+12*int(i(koct)+(i(koct) < 0 ? -.5 : .5)), 0, 127
+ivel   limit p5, 1, 127
+iamp   = (1-i(kloud)+i(kloud)*(ivel/127)^2)/7000 ; the numbers in a font go up to 32767
+kup    = semitone(kbend)
+aL, aR sfplay3 ivel, ikey, iamp, kup, isnd
+if i(kdet) > 0 then                  ; a second player, a little out of tune
+  aM, aN sfplay3 ivel, ikey, iamp*i(kdet), kup*semitone(.14*i(kdet)), isnd
+  aL     = aL*(1-.3*i(kdet))+aM*(1-kwid)
+  aR     = aR*(1-.3*i(kdet))*(1-kwid*.6)+aN
+endif
+kcut   = 14000*(ivel/127)^(2.5*kbrig)
+aL     butterlp aL, kcut
+aR     butterlp aR, kcut
+aenv   linsegr 0, .002, 1, .15, 0
+       outs aL*aenv, aR*aenv
+endin
+</CsInstruments>
+<CsScore>
+; a phrase for the keyboard
+i 1 0   .6  48 90
+i 1 .6  .6  55 80
+i 1 1.2 .6  60 95
+i 1 1.8 .6  64 85
+i 1 2.4 2   67 100
+i 1 2.4 2   72 80
+</CsScore>
+</CsoundSynthesizer>
+`},FN=()=>'font-'+(F.name||'mine').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)+'-'+(F.b.length%99991)+'.sf2';
+ $('#lb-plug').onclick=async()=>{if(!F)return;if(F.b.length>8e7)return S('This font is larger than 80 MB. For a plug-in in the browser that is too much. A smaller one works.',1);S('The font is being put into the Studio.');try{if(!self.OWN)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='../../../catalog/own.js';s.onload=ok;s.onerror=no;document.head.append(s)});await OWN.ready;await OWN.addFile(FN(),new Blob([F.b]));const t=/mine|my font|my sounds/i.test(F.name)||!F.name?'My SoundFont player':F.name.replace(/\b(sound)?font\b/i,'').trim().slice(0,30)+' player';sessionStorage.setItem('drb-learn',JSON.stringify({code:plugCsd(),title:t,by:'Dr.B & Dr.C',look:'sampler',big:F.pre.length>1?{Sound:1}:{'Second player':1,'Touch to brightness':0}}));location.href='../../../catalog/open/?from=learn'}catch(e){S('It could not be taken to the Studio. A private window does not let the page keep a file.',1)}};
  seg(0);if(TRAY.length&&/[?&]sounds/.test(location.search))setTimeout(()=>$('#lb-src').children[3].click());else fetch(SRC[0][1]).then(r=>r.arrayBuffer()).then(b=>open(new Uint8Array(b),'Press Start, or play a key.')).catch(()=>S('The font could not be loaded.',1));self.LAB={read,write,Z,on,off,get F(){return F},get own(){return own}}}
 if(K==='gm'){const NA=T.lab.names,box=$('#lb-mix');let D=null,song=null,name='',M={},tm=0,t0=0,ma=null;const held={};
  /* the file, only to know who plays, and when */
