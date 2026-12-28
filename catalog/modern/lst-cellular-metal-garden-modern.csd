@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // lst-cellular-metal-garden-modern.csd: Cellular Metal Garden
-// Richard Boulanger. From The Csound Catalog: Last Finds. Modern (Csound 7) style.
+// Dr.B & Dr.C (co-designed by Richard Boulanger and Dr.C). From The Csound Catalog: Last Finds. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

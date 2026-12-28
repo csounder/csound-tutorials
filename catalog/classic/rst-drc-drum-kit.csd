@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; rst-drc-drum-kit.csd: Dr.C: Drum Kit without Samples
-; Unknown author. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
+; Dr.B & Dr.C (co-designed by Richard Boulanger and Dr.C). From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
 
 sr        =         44100
 ksmps     =         32

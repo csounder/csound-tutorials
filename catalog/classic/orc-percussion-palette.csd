@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; orc-percussion-palette.csd: Percussion Palette
-; Richard Boulanger, with Dr.C. From The Csound Catalog: Orchestras That Waited for a Score. Classic style.
+; Dr.B & Dr.C (co-designed by Richard Boulanger and Dr.C). From The Csound Catalog: Orchestras That Waited for a Score. Classic style.
 
 sr        =         44100
 ksmps     =         32

@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // rst-drc-metal-plate-modern.csd: Dr.C: A Bowed Metal Plate Goes out of Tune
-// Unknown author. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
+// Dr.B & Dr.C (co-designed by Richard Boulanger and Dr.C). From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

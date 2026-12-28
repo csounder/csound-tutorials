@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // rst-drc-jam-modern.csd: Dr.C: A Scanned Lead over a Jam
-// Unknown author. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
+// Dr.B & Dr.C (co-designed by Richard Boulanger and Dr.C). From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

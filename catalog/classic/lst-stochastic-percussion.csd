@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; lst-stochastic-percussion.csd: Stochastic Percussion Society
-; Richard Boulanger. From The Csound Catalog: Last Finds. Classic style.
+; Dr.B & Dr.C (co-designed by Richard Boulanger and Dr.C). From The Csound Catalog: Last Finds. Classic style.
 
 sr        =         44100
 ksmps     =         32

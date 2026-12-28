@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; rst-drc-flute.csd: Dr.C: Flute from Low to High
-; Unknown author. From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
+; Dr.B & Dr.C (co-designed by Richard Boulanger and Dr.C). From The Csound Catalog: Csoundy Days: Pieces, Effects and Experiments. Classic style.
 
 sr        =         44100
 ksmps     =         32
