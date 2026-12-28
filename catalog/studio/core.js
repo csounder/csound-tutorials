@@ -180,6 +180,19 @@ aenv      =         aenv*aend
           endif
           xout      aenv, kcut
           endop
+; HOW MANY KEYS ARE DOWN? "active" COUNTS A NOTE UNTIL IT HAS DIED AWAY, AND A QUICK SECOND STROKE WOULD NOT START THE ENVELOPE AGAIN
+          opcode    StudioHeld, k, k
+kact      xin
+kkm       chnget    "s_km"
+kn        =         0
+kk        =         0
+          while kk < 128 do
+kdn       table     kk, giStDn
+kn        =         (kdn > 0 ? kn+1 : kn)
+kk        =         kk+1
+          od
+          xout      (kkm > .5 ? kact : min(kact, kn))
+          endop
 ; EVERY KEY PLAYS ITS PITCH: 1 AT MIDDLE C, 2 AN OCTAVE HIGHER. p1 HOLDS THE NUMBER OF THE KEY
           opcode    StudioKey, i, ii
 inote, idiv xin
@@ -377,7 +390,7 @@ function build(j,title,trim=1,km=0,kd='',fx=[]){j=noEnd(j);if(j.pc){j=pieceOf(j)
  fx.forEach((f,i)=>{const k=i+1,L=[],c=f.cc||[],nm=q(f.n).slice(0,24);add(L,`e${k}_a`,`${nm}: how much of it`,'Amount',c[0],f.at[0]==='='?.6:.5,['lin',0,100,'%']);FX.names(f.c).forEach((x,m)=>{if(x&&!/^(mix|-)$/i.test(x))add(L,`e${k}_${m+1}`,`${nm}: ${q(x)}`,q(x),c[m+1]>=0?c[m+1]:null,/^dry$/i.test(x)?0:.5,['lin',0,1,''])});const G=[...groups].sort((a,b)=>size(a)-size(b))[0];G.push([nm,L])});
  const CH=ctl.map(([ch,,c,x,f])=>({ch,c,x,f})),conv=(f,x)=>f[0]==='opt'?(f[2]?`${N(f[2])}+`:'')+`int(${x}*${f[1].length-1}+.5)`:f[0]==='exp'?`${N(f[1])}*${N(f[2]/f[1])}^${x}`:f[1]===0?`${x}*${N(f[2])}`:`${N(f[1])}+${x}*${N(f[2]-f[1])}`;
  const MA=BIG?Object.entries(BIG).filter(([c])=>CH.some(x=>x.ch===c)).map(([c,v])=>[c,+(v-CH.find(x=>x.ch===c).x).toFixed(4)]):[],AK=BIG?Object.entries(ALIAS).filter(([,c])=>CH.some(x=>x.ch===c)):[],far=t=>BIG?t.replace(/^([ \t]*)([ik]\w*)([ \t]+)chnget([ \t]+)"((?:s_|p\d|t_|x_|e\d_)\w*)"/gm,(m,a,v,b,c,n)=>n==='s_mc'?m:`${a}${v}${b}${v[0]==='i'?'StGeti':'StGetk'}${c}"${n}"`):t;
- const make=(style)=>{const src=j[style],g=knobs(src);let code=g.code;if(style!=='classic'&&K.length){/* the knobs of the modern code answer to the faders by their names, also where it has one more or one less */const T={},M={};K.forEach(k=>(T[k.t.toLowerCase()]||=[]).push(k.id));g.K.forEach(k=>M[k.id]=(T[k.t.toLowerCase()]||[]).shift()||'kx'+k.id.slice(2));code=code.replace(/"(kn\d+)"/g,(q,a)=>M[a]?`"${M[a]}"`:q)}const n=pl.kind==='kb'?g.ph?.n:v.i;if(pl.kind==='kb'&&!g.ph)return null;if(pl.kind==='kb')for(const n1 of g.ph.all||[n]){const t=sounding(code,n1);if(t&&!g.bend&&!GL)code=bend(code,t[0]);if(t&&env)code=fade(code,t[0],{...env,div:t[1]})}const nch=+(code.match(/^[ \t]*nchnls[ \t]*=[ \t]*(\d+)/m)||[,1])[1],o=[],line=(a,b)=>o.push(b?a.padEnd(46)+(a.length>45?' ; ':'; ')+b:a);
+ const make=(style)=>{const src=j[style],g=knobs(src);let code=g.code;if(style!=='classic'&&K.length){/* the knobs of the modern code answer to the faders by their names, also where it has one more or one less */const T={},M={};K.forEach(k=>(T[k.t.toLowerCase()]||=[]).push(k.id));g.K.forEach(k=>M[k.id]=(T[k.t.toLowerCase()]||[]).shift()||'kx'+k.id.slice(2));code=code.replace(/"(kn\d+)"/g,(q,a)=>M[a]?`"${M[a]}"`:q)}const n=pl.kind==='kb'?g.ph?.n:v.i;if(pl.kind==='kb'&&!g.ph)return null;if(pl.kind==='kb')for(const n1 of g.ph.all||[n]){const t=sounding(code,n1);if(t&&!g.bend&&!GL)code=bend(code,t[0]);if(t&&env)code=fade(code,t[0],{...env,div:t[1]})}if(pl.kind==='kb'){let at='';const no=String(n);code=code.split('\n').map(l=>{const q=l.match(/^[ \t]*instr[ \t]+([\w]+)/);if(q)at=q[1];const own=a=>a===no||a==='"'+no+'"'||a==='p1-1'&&+at-1===+no;return l.replace(/^([ \t]*g?k\w*[ \t]+)active([ \t]+)(p1-1|"?\w+"?)(?=[ \t]*(;|$))/,(x,h,b,a)=>own(a)?`${h}StudioHeld active:k(${a})`:x).replace(/^([ \t]*(?:if|elseif)\b[^;]*?)\bactive:k\((p1-1|\w+)\)/,(x,h,a)=>own(a)?`${h}StudioHeld(active:k(${a}))`:x)}).join('\n')}const nch=+(code.match(/^[ \t]*nchnls[ \t]*=[ \t]*(\d+)/m)||[,1])[1],o=[],line=(a,b)=>o.push(b?a.padEnd(46)+(a.length>45?' ; ':'; ')+b:a);
   let sco,p9=[];const RELEASE=(st,key,inst)=>{if(env){line('kre       chnget    "s_re"');line(`if ${env.own?'kre < .995':'1 == 1'} then`,'THE GLOBAL ENVELOPE TAKES OVER THE RELEASE');line(`          tablew    ${st}, ${key}, giStKey`);line(`          event     "i", 9981, 0.02*400^kre+.03, .01, ${inst}, 0`);line('else');line(`          turnoff2  ${inst}, 4, 1`);line('endif')}else line(`          turnoff2  ${inst}, 4, 1`)};
   const KMV=MO.length>1?'i_s_km':'0',UP=(held)=>{line('kzero     init      0');line('krel      release');line('if krel == 1 then');if(TU)line('          event     "i", 9981, 0, .01, 9983+inum/1000, 1');line('          tablew    kzero, inum, giStDn');line('if imo >= 1 then','ONE VOICE: IS ANOTHER KEY STILL DOWN?');line('klast     =         -1');line('kbest     =         0');line('kk        =         0');line('while kk < 128 do');line('kdn       table     kk, giStDn');line('klast     =         (kdn > kbest ? kk : klast)');line('kbest     =         max(kdn, kbest)');line('kk        =         kk+1');line('od');line('if klast >= 0 then');if(mel){line('if ipk == inum then');line('gkStTgt   =         klast','THEN THE PITCH GOES BACK TO IT');line('endif')}else line('kbest     =         0');line('else');if(held)line('if iheld == 1 then');RELEASE('gkStSt+1','gkStMK','gkStInst');if(held)line('endif');line('endif');line('else');if(held)line('if iheld == 1 then');RELEASE('kstroke','inum','inst');if(held)line('endif');line('endif');line('          turnoff');line('endif');line('          endin');line('');line('          instr     9981','STUDIO: ENDS A NOTE AFTER ITS RELEASE');line('irls      =         (p5 == 1 ? 0 : 1)');line('          turnoff2  p4, 4, irls');line('          endin')},
   /* p: the p-fields after p2, dur: how long the note can sound */
