@@ -8,7 +8,7 @@ async function stop(){const me=run;if(!me)return;run=null;me.out?.gain.setTarget
 const errs=l=>l.join('\n').split('\n').map(x=>x.replace(/\x1b?\[m/g,'').trim()).filter(x=>/error|unexpected|undefined|not found|invalid/i.test(x)&&!/^\d+ errors|errors in perf/i.test(x)).slice(0,5).join('\n');
 /* o: code, chan {name:value}, say(text,error), canvas, done, ready(me) */
 async function play(o){self.hush?.();await stop();au.pause();const me=run={done:o.done,b:o.b,live:o.live},log=[];o.say('Csound is loading.');
- try{me.ac=new AudioContext({sampleRate:44100,latencyHint:'interactive'});const up=me.ac.resume();const{Csound}=await engine();if(run!==me)return end(me);
+ try{me.ac=o.ac||new AudioContext({sampleRate:44100,latencyHint:'interactive'});const up=me.ac.resume();const{Csound}=await engine();if(run!==me)return end(me);
   const cs=me.cs=await Csound({audioContext:me.ac,useWorker:false,autoConnect:false,inputChannelCount:0,outputChannelCount:2});await up;if(run!==me)return end(me);cs.on('message',m=>log.push(m));
   if(await cs.compileCSD(o.code,1)!==0)throw Error('Csound could not read this code.\n'+errs(log));for(const k in o.chan||{})await cs.setControlChannel(k,o.chan[k]);if(await cs.start()!==0)throw Error('Csound could not start.\n'+errs(log));
   const n=await cs.getNode();me.out=me.ac.createGain();me.an=me.ac.createAnalyser();me.an.fftSize=8192;me.an.smoothingTimeConstant=.6;const li=me.ac.createDynamicsCompressor();li.threshold.value=-1;li.ratio.value=20;li.attack.value=.001;li.release.value=.1;li.knee.value=0;n.connect(me.out);me.out.connect(me.an);me.out.connect(li);li.connect(me.ac.destination);
