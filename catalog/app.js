@@ -210,7 +210,7 @@ function tryMidi(){const T=$('#tl');if(!T?.hit)return;const bar=$('.bar',T);if(!
 const ENG=['https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js','https://unpkg.com/@csound/browser@7.0.0/dist/csound.js'];
 const engine=()=>import(ENG[0]).catch(()=>import(ENG[1])),smp={};
 const sample=n=>smp[n]||=fetch(OWN.url(n)||'samples/'+n).then(r=>{if(!r.ok)throw Error(`The soundfile ${n} could not be loaded.`);return r.arrayBuffer()}).then(b=>new Uint8Array(b)).catch(e=>{delete smp[n];throw e});
-const files=async(cs,need,code)=>{for(const n of new Set([...need,...[...code.matchAll(/"([\w.]+\.aiff?)"/g)].map(m=>m[1])]))try{await cs.fs.writeFile(n,(await sample(n)).slice())}catch(e){if(need.includes(n))throw e}};
+const files=async(cs,need,code)=>{for(const n of new Set([...need,...[...code.matchAll(/"([\w.-]+\.(?:aiff?|sf2))"/g)].map(m=>m[1])]))try{await cs.fs.writeFile(n,(await sample(n)).slice())}catch(e){if(need.includes(n))throw e}};
 let run=null,wav=null;
 const logger=el=>{let q=[],t=0;if(el)el.textContent='';return m=>{q.push(m);t||=setTimeout(()=>{t=0;if(el)el.textContent=(el.textContent+q.join('\n')+'\n').slice(-20000);q=[];if(el)el.scrollTop=1e9},120)}};
 async function start(o){hush();if(run)await stop();const me=run=o;o.btn.textContent='Loading';o.say('Csound is loading.');
