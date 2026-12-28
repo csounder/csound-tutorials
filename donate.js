@@ -18,3 +18,25 @@ const put=()=>{if(document.querySelector('[data-give]'))return;if(place==='app')
  const f=document.querySelector('footer .w')||document.querySelector('footer'),m=document.querySelector('main');const b=document.createElement('div');b.style.cssText='margin:28px 0;'+(f?'':'max-width:980px;margin-inline:auto;padding:0 20px 40px');mk('go',b);if(f)f.prepend(b);else(m||document.body).append(b);brand(b);
  const seg=document.querySelector('nav .seg,header.top .seg'),h=document.querySelector('header.hero');if(seg){const l=mk('link');l.style.cssText='flex:none';seg.before(l)}else if(h&&!document.querySelector('nav')){const l=mk('go');h.style.position='relative';l.style.cssText='display:block;text-align:right;max-width:1000px;margin:-24px auto 14px;padding:0 20px;box-sizing:border-box';h.prepend(l)}};
 document.readyState==='loading'?addEventListener('DOMContentLoaded',put):put()})();
+/* PANIC (Dr. B, December 27, 2026): one red button on every page, visible as soon as anything sounds. It presses every Stop and All notes off, here and in the panels inside the page, and stops every recording. Escape does the same. */
+(()=>{if(window.PANIC)return;
+const ctx=new Set,med=new Set,W=window;
+for(const n of['AudioContext','webkitAudioContext']){const A=W[n];if(!A||A.__p)continue;const P=new Proxy(A,{construct(t,a,nt){const c=Reflect.construct(t,a,nt===P?t:nt);ctx.add(c);return c}});A.__p=P.__p=1;W[n]=P}
+const pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...a){med.add(this);return pl.apply(this,a)};
+const shown=e=>e.getClientRects().length&&!e.disabled,frames=()=>[...document.querySelectorAll('iframe')].map(f=>{try{return f.contentWindow.document&&f.contentWindow}catch{return null}}).filter(Boolean);
+const live=()=>[...ctx].some(c=>c.state==='running')||[...med].some(m=>!m.paused)||[...document.querySelectorAll('audio,video')].some(m=>!m.paused);
+const busy=()=>live()||frames().some(w=>w.PANIC?.busy());
+function PANIC(){for(const c of ctx)if(c.state==='closed')ctx.delete(c);
+ for(const b of document.querySelectorAll('button,[role=button]')){const t=b.textContent.trim();if(b!==btn&&shown(b)&&(b.matches('.pn')||/^(Stop|Stop it|Stop playing|Stop the original)$/i.test(t)))try{b.click()}catch{}}
+ for(const m of new Set([...med,...document.querySelectorAll('audio,video')]))try{m.pause()}catch{}
+ for(const w of frames())try{w.PANIC?.()}catch{}setTimeout(look,150)}
+PANIC.busy=live;PANIC.state=()=>[...ctx].map(c=>c.state);W.PANIC=PANIC;
+let btn=null,last=0;const hands=e=>{if(e.target!==btn&&e.key!=='Escape')last=performance.now()};for(const n of['pointerdown','keydown'])addEventListener(n,hands,true);
+/* a sound that was still loading comes later: look again, unless somebody has touched something since */
+const again=()=>{const t=performance.now();for(const d of[500,1200,2200,3500,5500])setTimeout(()=>{if(last<t&&busy())PANIC()},d)};if(W.self!==W.top){addEventListener('keydown',e=>{if(e.key==='Escape')try{W.parent.PANIC?.()}catch{}});return}
+btn=document.createElement('button');btn.type='button';btn.id='panic';btn.textContent='Panic';btn.title='Silence everything. Keyboard: Escape';btn.setAttribute('aria-label','Panic: silence everything');
+btn.style.cssText='position:fixed;left:16px;bottom:16px;z-index:2147483000;min-height:52px;min-width:96px;padding:0 20px;border:2px solid #fff;border-radius:8px;background:#c4201a;color:#fff;font:700 17px/1 Archivo,Arial,sans-serif;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.35);display:none';
+const css=document.createElement('style');css.textContent='#panic:hover{background:#a51813!important}#panic:focus-visible{outline:3px solid #1f3bd6;outline-offset:2px}@media print{#panic{display:none!important}}';
+function look(){if(!btn)return;const on=busy();btn.style.display=on?'':'none';const d=document.querySelector('.dock');let up=16;if(d&&getComputedStyle(d).visibility==='visible')up+=d.offsetHeight;btn.style.bottom=up+'px'}
+btn.onclick=()=>{PANIC();again()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&busy()){PANIC();again()}});
+const put=()=>{document.head.append(css);document.body.append(btn);setInterval(look,400)};document.body?put():addEventListener('DOMContentLoaded',put)})();
