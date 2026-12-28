@@ -7,7 +7,7 @@ async function end(me){try{await Promise.race([me.cs?.terminateInstance(),new Pr
 async function stop(){const me=run;if(!me)return;run=null;me.out?.gain.setTargetAtTime(0,me.ac.currentTime,.02);me.done?.();await new Promise(r=>setTimeout(r,70));await end(me)}
 const errs=l=>l.join('\n').split('\n').map(x=>x.replace(/\x1b?\[m/g,'').trim()).filter(x=>/error|unexpected|undefined|not found|invalid/i.test(x)&&!/^\d+ errors|errors in perf/i.test(x)).slice(0,5).join('\n');
 /* o: code, chan {name:value}, say(text,error), canvas, done, ready(me) */
-async function play(o){await stop();au.pause();const me=run={done:o.done,b:o.b,live:o.live},log=[];o.say('Csound is loading.');
+async function play(o){self.hush?.();await stop();au.pause();const me=run={done:o.done,b:o.b,live:o.live},log=[];o.say('Csound is loading.');
  try{me.ac=new AudioContext({sampleRate:44100,latencyHint:'interactive'});const up=me.ac.resume();const{Csound}=await engine();if(run!==me)return end(me);
   const cs=me.cs=await Csound({audioContext:me.ac,useWorker:false,autoConnect:false,inputChannelCount:0,outputChannelCount:2});await up;if(run!==me)return end(me);cs.on('message',m=>log.push(m));
   if(await cs.compileCSD(o.code,1)!==0)throw Error('Csound could not read this code.\n'+errs(log));for(const k in o.chan||{})await cs.setControlChannel(k,o.chan[k]);if(await cs.start()!==0)throw Error('Csound could not start.\n'+errs(log));
@@ -21,8 +21,8 @@ function scope(me,c){const a=new Float32Array(2048),f=new Float32Array(4096),ste
  me.an.getFloatFrequencyData(f);const x0=h+14*q,w=W-x0,top=3000;g.strokeStyle='rgba(255,255,255,.35)';g.beginPath();g.moveTo(x0,H-16*q);g.lineTo(W,H-16*q);g.stroke();g.fillStyle='#ffd21f';const N=Math.floor(top/(44100/8192));for(let i=1;i<N;i++){const y=Math.max(0,(f[i]+90)/75)*(H-20*q);if(f[i]>f[i-1]&&f[i]>=f[i+1]&&f[i]>-82)g.fillRect(x0+i/N*w-1.5*q,H-16*q-y,3*q,y)}
  g.fillStyle='#fff';g.font=11*q+'px Archivo,Arial';for(const k of[0,1000,2000])g.fillText(k?k/1000+' kHz':'0 Hz',x0+k/top*w+(k?-14*q:0),H-3*q);requestAnimationFrame(step)};step()}
 /* ---- Csound writes a file, for the check ---- */
-async function render(code){const log=[],ac=new AudioContext({sampleRate:44100});let cs;try{const{Csound}=await engine();cs=await Csound({audioContext:ac,useWorker:false,autoConnect:false});cs.on('message',m=>log.push(m));await cs.setOption('--sample-rate=0');
-  if(await cs.compileCSD(code.replace(/(<CsOptions>)[\s\S]*?(<\/CsOptions>)/,'$1\n-o out.wav -W -f -m0 -d\n$2'),1)!==0)throw Error('Csound could not read this code.\n'+errs(log));
+async function render(code,chan){const log=[],ac=new AudioContext({sampleRate:44100});let cs;try{const{Csound}=await engine();cs=await Csound({audioContext:ac,useWorker:false,autoConnect:false});cs.on('message',m=>log.push(m));await cs.setOption('--sample-rate=0');
+  if(await cs.compileCSD(code.replace(/(<CsOptions>)[\s\S]*?(<\/CsOptions>)/,'$1\n-o out.wav -W -f -m0 -d\n$2'),1)!==0)throw Error('Csound could not read this code.\n'+errs(log));for(const k in chan||{})await cs.setControlChannel(k,chan[k]);
   const done=new Promise(ok=>{cs.on('renderEnded',ok);cs.on('realtimePerformanceEnded',ok)});if(await cs.start()!==0)throw Error('Csound could not start.\n'+errs(log));await Promise.race([done,new Promise((_,n)=>setTimeout(()=>n(Error('Csound needed too long for this.')),25000))]);await cs.reset();const w=await cs.fs.readFile('out.wav');if(!w||w.length<500)throw Error('Csound made no sound.');return LISTEN.wav(w).L
  }finally{try{await cs?.terminateInstance()}catch{}try{await ac.close()}catch{}}}
 const spec=(x,at)=>{const n=16384,s=Math.floor(at*44100),re=new Float64Array(n),im=new Float64Array(n);for(let i=0;i<n;i++)re[i]=(x[s+i]||0)*(.5-.5*Math.cos(2*Math.PI*i/n));LISTEN.fft(re,im);return i=>{let m=0;for(let k=Math.max(0,i-3);k<=i+3;k++)m=Math.max(m,Math.hypot(re[k],im[k])/(n/4));return Math.max(-70,20*Math.log10(m+1e-9))}};
