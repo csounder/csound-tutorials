@@ -1,0 +1,193 @@
+<CsoundSynthesizer>
+<CsOptions>
+-odac -Ma -m0
+</CsOptions>
+<CsInstruments>
+// autochord-4-modern.csd: Drop 2, drop 3, drop 2 and 4
+// Step 4 of 9: Build an AutoChord. Modern (Csound 7) style.
+
+sr = 44100
+ksmps = 32
+nchnls = 2
+0dbfs = 1
+// the first values of the controls, and their cc numbers
+chnset 0.7, "volume"
+chnset 1, "cc_volume"
+chnset 0, "home"
+chnset 21, "cc_home"
+chnset 0, "mode"
+chnset 22, "cc_mode"
+chnset 0.333, "drop"
+chnset 24, "cc_drop"
+chnset 1, "learn"                                         // 1 = not learning
+
+gaL@global:a init 0                                       // every note adds its sound to these two
+gaR@global:a init 0
+gkcc@global:k init 0                                      // the last controller that came in
+gccval@global:k init 0
+gnewcc@global:k init 0
+massign 0, 1                                              // all MIDI channels play instr 1
+volume:i = chnget:i("volume")
+gvolume@global:k init volume
+home:i = chnget:i("home")
+ghome@global:k init int(home * 11 + 0.5)
+imode:i = chnget:i("mode")
+gkmode@global:k init int(imode * 7 + 0.5)
+drop:i = chnget:i("drop")
+gdrop@global:k init int(drop * 3 + 0.5)
+
+// the function tables
+gimode@global:i = ftgen(20, 0, 64, -2,
+  0, 2, 4, 5, 7, 9, 11, 0, 0, 2, 3, 5, 7, 8, 10, 0,
+  0, 2, 3, 5, 7, 9, 10, 0, 0, 1, 3, 5, 7, 8, 10, 0,
+  0, 2, 4, 6, 7, 9, 11, 0, 0, 2, 4, 5, 7, 9, 10, 0,
+  0, 2, 3, 5, 7, 8, 11, 0, 0, 2, 3, 5, 7, 9, 11, 0) // eight modes, in half steps
+groot1@global:i = 4                                       // the root of the last chord
+gset@global:i = ftgen(21, 0, 32, -2,
+  1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+  0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0) // triad, seventh, ninth: which steps above the root
+
+// one controller: a knob on the screen and a midi cc share one channel
+opcode Control(Sname:S, inum:i):k
+  Scc:S = sprintf("cc_%s", Sname)
+  kcc:k = chnget:k(Scc)        // the cc number of this control
+  learn:k = chnget:k("learn")
+  if gnewcc == 1 then
+  if learn == inum then        // MIDI learn: this control is waiting
+  kcc = gkcc
+  chnset kcc, Scc
+  chnset k(1), "learn"
+  endif
+  if gkcc == kcc then
+  chnset gccval / 127, Sname
+  endif
+  endif
+  val:k = chnget:k(Sname)
+  isv:i = chnget:i(Sname)
+  val = portk(val, 0.03, isv)  // no steps when you turn it
+  xout val
+endop
+
+// from a key of the piano to a step of our key. a stranger becomes the step below
+opcode ToStep(inote:i):i
+  rel:i = inote - i(ghome)
+  oct:i = int(rel / 12)
+  ipc:i = rel % 12
+  step:i = 0
+  ix:i = 1
+  while ix < 7 do
+  itone:i = table:i(i(gkmode) * 8 + ix, 20)
+  step = (itone <= ipc ? ix : step)
+  ix = ix + 1
+  od
+  iout:i = oct * 7 + step
+  xout iout
+endop
+
+// and back: from a step to a key of the piano
+opcode ToKey(istep:i):i
+  oct:i = int(istep / 7)
+  itone:i = table:i(i(gkmode) * 8 + istep % 7, 20)
+  key:i = i(ghome) + oct * 12 + itone
+  xout key
+endop
+
+// one voice: a small electric piano
+opcode Tine(inote:i, kb:k):a
+  kf:k = cpsmidinn(inote) * semitone(kb * 2)
+  kx:k = expseg:k(1, 0.25, 0.3, 2, 0.12, 1, 0.12)
+  mod:a = poscil:a(kf * kx * 0.9, kf)
+  a1:a = poscil:a(0.8, kf + mod)
+  a2:a = poscil:a(kx * 0.12, kf * 4)
+  aout:a = a1 + a2
+  xout aout
+endop
+
+// which chord? three candidates: your note is the root, the third or the fifth
+opcode Choose(istep:i):i
+  best:i = -100
+  root:i = istep
+  ix:i = 0
+  while ix < 3 do
+  cand:i = istep - ix * 2
+  move:i = (cand - groot1 + 700) % 7                      // how many steps up from the last root
+  fit:i = (ix == 1 ? 1.6 : (ix == 2 ? 1.2 : 1))           // a third is worth the most
+  ik1:i = ToKey(cand)
+  ik5:i = ToKey(cand + 4)
+  fit = (ik5 - ik1 == 6 ? fit - 1.5 : fit)                // a diminished chord only if nothing else will do
+  good:i = (move == 3 ? 2 : (move == 1 || move == 5 ? 1.3 : (move == 0 ? -0.5 : 0.4))) // a fourth up is the strongest step
+  root = (fit + good > best ? cand : root)
+  best = (fit + good > best ? fit + good : best)
+  ix = ix + 1
+  od
+  groot1@global:i = root
+  xout root
+endop
+
+// the next tone of the chord below a step
+opcode Under(ifrom:i, iroot:i, iset:i):i
+  step:i = ifrom
+  found:i = 0
+  while found == 0 do
+  step = step - 1
+  found = table:i(iset * 8 + (step - iroot + 700) % 7, 21)
+  od
+  xout step
+endop
+
+instr 1                                                   // one note of the keyboard
+  icps:i = cpsmidi()
+  amp:i = ampmidi(0.3)
+  bend:k = pchbend:k()                                    // from -1 to 1
+  kcps:k = icps * semitone(bend * 2)                      // two semitones up or down
+  note:i = int(12 * (octcps(icps) - 8) + 60.5)
+  step:i = ToStep(note)
+  root:i = Choose(step)
+  is1:i = Under(step, root, 1)
+  is2:i = Under(is1, root, 1)
+  is3:i = Under(is2, root, 1)
+  drop:i = i(gdrop)
+  is1 = (drop == 1 || drop == 3 ? is1 - 7 : is1)          // seven steps are one octave
+  is2 = (drop == 2 ? is2 - 7 : is2)
+  is3 = (drop == 3 ? is3 - 7 : is3)
+  i1:i = ToKey(is1)
+  i2:i = ToKey(is2)
+  i3:i = ToKey(is3)
+  a0:a = Tine(note, bend)
+  a1:a = Tine(i1, bend)
+  a2:a = Tine(i2, bend)
+  a3:a = Tine(i3, bend)
+  asum:a = a0 + (a1 + a2 + a3) * 0.7
+  env:a = madsr:a(0.004, 1.6, 0.5, 0.25)
+  gaL = gaL + asum * env * amp * 0.34
+  gaR = gaR + asum * env * amp * 0.34
+endin
+
+instr 90                                                  // reads the MIDI controllers
+  status:k, chan:k, data1:k, data2:k midiin
+  gnewcc = (status == 176 ? 1 : 0)
+  gkcc = data1
+  gccval = data2
+  volume:k = Control("volume", 2)
+  gvolume = volume
+  home:k = Control("home", 3)
+  ghome = int(home * 11 + 0.5)
+  kmode:k = Control("mode", 4)
+  gkmode = int(kmode * 7 + 0.5)
+  drop:k = Control("drop", 6)
+  gdrop = int(drop * 3 + 0.5)
+endin
+
+instr 95                                                  // the output for all notes together
+  outs tanh(gaL * gvolume * gvolume * 2), tanh(gaR * gvolume * gvolume * 2) // tanh keeps a full chord from clipping
+  gaL = 0
+  gaR = 0
+endin
+
+</CsInstruments>
+<CsScore>
+// THE CONTROLS AND THE OUTPUT ARE ALWAYS ON
+i 90 0 z
+i 95 0 z
+</CsScore>
+</CsoundSynthesizer>
