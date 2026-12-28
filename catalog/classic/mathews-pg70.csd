@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; mathews-pg70.csd: Page 70: Three Kinds of Noise
-; Max Mathews. From The Csound Catalog: Mathews: The Technology of Computer Music. Classic style.
+; Max Mathews, in Csound by Jacob Joaquin. From The Csound Catalog: Mathews: The Technology of Computer Music. Classic style.
 
 sr        =         44100
 ksmps     =         32

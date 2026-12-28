@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; mathews-pg74.csd: Page 74: Attack and Decay in Seconds
-; Max Mathews. From The Csound Catalog: Mathews: The Technology of Computer Music. Classic style.
+; Max Mathews, in Csound by Jacob Joaquin. From The Csound Catalog: Mathews: The Technology of Computer Music. Classic style.
 
 sr        =         44100
 ksmps     =         32

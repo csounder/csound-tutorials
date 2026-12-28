@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 ; mathews-pg106.csd: Page 106: Chords by Hand
-; Max Mathews. From The Csound Catalog: Mathews: The Technology of Computer Music. Classic style.
+; Max Mathews, in Csound by Jacob Joaquin. From The Csound Catalog: Mathews: The Technology of Computer Music. Classic style.
 
 sr        =         44100
 ksmps     =         32

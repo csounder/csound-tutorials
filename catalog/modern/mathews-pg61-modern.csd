@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // mathews-pg61-modern.csd: Page 61: From One Timbre to Another
-// Max Mathews. From The Csound Catalog: Mathews: The Technology of Computer Music. Modern (Csound 7) style.
+// Max Mathews, in Csound by Jacob Joaquin. From The Csound Catalog: Mathews: The Technology of Computer Music. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

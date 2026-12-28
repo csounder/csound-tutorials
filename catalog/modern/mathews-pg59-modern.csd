@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 // mathews-pg59-modern.csd: Page 59: Swells
-// Max Mathews. From The Csound Catalog: Mathews: The Technology of Computer Music. Modern (Csound 7) style.
+// Max Mathews, in Csound by Jacob Joaquin. From The Csound Catalog: Mathews: The Technology of Computer Music. Modern (Csound 7) style.
 
 sr = 44100
 ksmps = 32

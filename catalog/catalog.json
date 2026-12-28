@@ -8250,8 +8250,8 @@
     "net-2grain",
     "mikelson-anbass3",
     "syl-wobble",
-    "man-5prepiano",
-    "fxm-pvs-saw"
+    "fxm-pvs-saw",
+    "man-5prepiano"
    ],
    "sound": {
     "brightness": 0.09,
@@ -11281,7 +11281,7 @@
     "attack": 0.22,
     "noisiness": 0.85,
     "pitch_clarity": 0.16,
-    "movement": 0.53
+    "movement": 0.54
    },
    "duration_seconds": 12.0,
    "opcodes": [
@@ -28575,8 +28575,8 @@
    "same_family": [],
    "sounds_like": [
     "varga-limit421",
-    "varga-comp_421",
     "varga-limit401",
+    "varga-comp_421",
     "cook-thruzero",
     "cook-0multifx1",
     "cook-waveshaper1"
@@ -28815,7 +28815,7 @@
     "brightness": 0.62,
     "attack": 0.53,
     "noisiness": 0.48,
-    "pitch_clarity": 0.3,
+    "pitch_clarity": 0.29,
     "movement": 0.98
    },
    "duration_seconds": 1.0,
@@ -41125,7 +41125,7 @@
     "varga-limit411",
     "cook-valve",
     "cook-0multifx1",
-    "varga-limit401"
+    "varga-comp_421"
    ],
    "sound": {
     "brightness": 0.19,
@@ -45207,7 +45207,7 @@
     "attack": 0.76,
     "noisiness": 0.98,
     "pitch_clarity": 0.04,
-    "movement": 0.51
+    "movement": 0.52
    },
    "duration_seconds": 15.8,
    "opcodes": [
@@ -83845,8 +83845,8 @@
     "mikelson-terrain4",
     "dodge-dubcar",
     "net-fm5",
-    "syn-chebyshev-poly",
-    "man-chebyshevpoly"
+    "man-chebyshevpoly",
+    "syn-chebyshev-poly"
    ],
    "sound": {
     "brightness": 0.72,
@@ -86535,7 +86535,7 @@
     "rst-piece-zero"
    ],
    "sound": {
-    "brightness": 0.22,
+    "brightness": 0.21,
     "attack": 0.59,
     "noisiness": 0.73,
     "pitch_clarity": 0.11,
@@ -91206,8 +91206,8 @@
    "sounds_like": [
     "book-mb3",
     "mdm-henon-marimba-2",
-    "net-lowresx",
     "hrt-imitative-additive",
+    "net-lowresx",
     "ct3-note-matrix",
     "hrt-risset-bell-midi"
    ],
@@ -93170,12 +93170,15 @@
    "id": "mathews-pg54",
    "title": "Page 54: An Envelope and a Wave",
    "type": "Instrument",
-   "author": "Max Mathews",
+   "author": "Max Mathews, Jacob Joaquin",
    "source": "Mathews: The Technology of Computer Music",
-   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V, and these are Csound versions from The Csound Catalog. The numbers are those of the pages in the book.",
+   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V. These Csound versions are by Jacob Joaquin, from The Csound Catalog. The numbers are those of the pages in the book.",
    "author_pages": {
     "Max Mathews": [
      "https://en.wikipedia.org/wiki/Max_Mathews"
+    ],
+    "Jacob Joaquin": [
+     "https://codehop.com/"
     ]
    },
    "kind": "synth",
@@ -93235,12 +93238,15 @@
    "id": "mathews-pg56",
    "title": "Page 56: Vibrato",
    "type": "Instrument",
-   "author": "Max Mathews",
+   "author": "Max Mathews, Jacob Joaquin",
    "source": "Mathews: The Technology of Computer Music",
-   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V, and these are Csound versions from The Csound Catalog. The numbers are those of the pages in the book.",
+   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V. These Csound versions are by Jacob Joaquin, from The Csound Catalog. The numbers are those of the pages in the book.",
    "author_pages": {
     "Max Mathews": [
      "https://en.wikipedia.org/wiki/Max_Mathews"
+    ],
+    "Jacob Joaquin": [
+     "https://codehop.com/"
     ]
    },
    "kind": "synth",
@@ -93310,12 +93316,15 @@
    "id": "mathews-pg59",
    "title": "Page 59: Swells",
    "type": "Instrument",
-   "author": "Max Mathews",
+   "author": "Max Mathews, Jacob Joaquin",
    "source": "Mathews: The Technology of Computer Music",
-   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V, and these are Csound versions from The Csound Catalog. The numbers are those of the pages in the book.",
+   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V. These Csound versions are by Jacob Joaquin, from The Csound Catalog. The numbers are those of the pages in the book.",
    "author_pages": {
     "Max Mathews": [
      "https://en.wikipedia.org/wiki/Max_Mathews"
+    ],
+    "Jacob Joaquin": [
+     "https://codehop.com/"
     ]
    },
    "kind": "synth",
@@ -93380,12 +93389,15 @@
    "id": "mathews-pg61",
    "title": "Page 61: From One Timbre to Another",
    "type": "Instrument",
-   "author": "Max Mathews",
+   "author": "Max Mathews, Jacob Joaquin",
    "source": "Mathews: The Technology of Computer Music",
-   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V, and these are Csound versions from The Csound Catalog. The numbers are those of the pages in the book.",
+   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V. These Csound versions are by Jacob Joaquin, from The Csound Catalog. The numbers are those of the pages in the book.",
    "author_pages": {
     "Max Mathews": [
      "https://en.wikipedia.org/wiki/Max_Mathews"
+    ],
+    "Jacob Joaquin": [
+     "https://codehop.com/"
     ]
    },
    "kind": "synth",
@@ -93465,12 +93477,15 @@
    "id": "mathews-pg70",
    "title": "Page 70: Three Kinds of Noise",
    "type": "Instrument",
-   "author": "Max Mathews",
+   "author": "Max Mathews, Jacob Joaquin",
    "source": "Mathews: The Technology of Computer Music",
-   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V, and these are Csound versions from The Csound Catalog. The numbers are those of the pages in the book.",
+   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V. These Csound versions are by Jacob Joaquin, from The Csound Catalog. The numbers are those of the pages in the book.",
    "author_pages": {
     "Max Mathews": [
      "https://en.wikipedia.org/wiki/Max_Mathews"
+    ],
+    "Jacob Joaquin": [
+     "https://codehop.com/"
     ]
    },
    "kind": "texture",
@@ -93537,12 +93552,15 @@
    "id": "mathews-pg74",
    "title": "Page 74: Attack and Decay in Seconds",
    "type": "Instrument",
-   "author": "Max Mathews",
+   "author": "Max Mathews, Jacob Joaquin",
    "source": "Mathews: The Technology of Computer Music",
-   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V, and these are Csound versions from The Csound Catalog. The numbers are those of the pages in the book.",
+   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V. These Csound versions are by Jacob Joaquin, from The Csound Catalog. The numbers are those of the pages in the book.",
    "author_pages": {
     "Max Mathews": [
      "https://en.wikipedia.org/wiki/Max_Mathews"
+    ],
+    "Jacob Joaquin": [
+     "https://codehop.com/"
     ]
    },
    "kind": "synth",
@@ -93624,12 +93642,15 @@
    "id": "mathews-pg84",
    "title": "Page 84: A Theme Times a Theme",
    "type": "Instrument",
-   "author": "Max Mathews",
+   "author": "Max Mathews, Jacob Joaquin",
    "source": "Mathews: The Technology of Computer Music",
-   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V, and these are Csound versions from The Csound Catalog. The numbers are those of the pages in the book.",
+   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V. These Csound versions are by Jacob Joaquin, from The Csound Catalog. The numbers are those of the pages in the book.",
    "author_pages": {
     "Max Mathews": [
      "https://en.wikipedia.org/wiki/Max_Mathews"
+    ],
+    "Jacob Joaquin": [
+     "https://codehop.com/"
     ]
    },
    "kind": "synth",
@@ -93715,12 +93736,15 @@
    "id": "mathews-pg106",
    "title": "Page 106: Chords by Hand",
    "type": "Instrument",
-   "author": "Max Mathews",
+   "author": "Max Mathews, Jacob Joaquin",
    "source": "Mathews: The Technology of Computer Music",
-   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V, and these are Csound versions from The Csound Catalog. The numbers are those of the pages in the book.",
+   "source_citation": "Max V. Mathews, The Technology of Computer Music (MIT Press, 1969). The instruments were written for Music V. These Csound versions are by Jacob Joaquin, from The Csound Catalog. The numbers are those of the pages in the book.",
    "author_pages": {
     "Max Mathews": [
      "https://en.wikipedia.org/wiki/Max_Mathews"
+    ],
+    "Jacob Joaquin": [
+     "https://codehop.com/"
     ]
    },
    "kind": "synth",
@@ -117374,7 +117398,7 @@
     "ct3-wave-table-attack",
     "cps-zakian-meditation",
     "ct3-trumpet-keys",
-    "mcc-tune-the-keys"
+    "mdm-micro-tables"
    ],
    "sound": {
     "brightness": 0.59,
@@ -142343,8 +142367,8 @@
     "mcc-legato-sine",
     "dodge-waves",
     "cqt-routing",
-    "hrt-pentatonic-rain",
-    "mod-modal-generator"
+    "mod-modal-generator",
+    "hrt-pentatonic-rain"
    ],
    "sound": {
     "brightness": 0.21,
@@ -146142,7 +146166,7 @@
     "mdm-gbuzz-keys",
     "mdm-waveshape-synth",
     "cbg-synth-with-gain",
-    "jou-just-tuning-key"
+    "jou-just-tuning"
    ],
    "sound": {
     "brightness": 0.3,
@@ -151480,7 +151504,7 @@
     "net-sone",
     "varga-efx_1",
     "net-panster",
-    "syn-drummodel-drumfilter"
+    "net-drumfilt"
    ],
    "sound": {
     "brightness": 0.0,
@@ -172604,8 +172628,8 @@
    "same_family": [],
    "sounds_like": [
     "cfl-analogishlead",
-    "mdm-mono-lead",
     "mcc-mono-schedk",
+    "mdm-mono-lead",
     "cfl-clavitar",
     "mcc-legato-vco",
     "mod-glide"
@@ -177356,8 +177380,8 @@
    "same_family": [],
    "sounds_like": [
     "cfl-partialmorphsynth001",
-    "mdm-three-byte-tune",
     "mdm-two-byte-tune",
+    "mdm-three-byte-tune",
     "mcc-key-and-velocity",
     "mdm-transpose-three",
     "mdm-switch-four"
@@ -178954,7 +178978,7 @@
     "mod-scan-toot10",
     "mod-scan-toot13",
     "accci-43_01_1b",
-    "man-line"
+    "man-expon"
    ],
    "sound": {
     "brightness": 0.88,
@@ -213378,8 +213402,8 @@
    "same_family": [],
    "sounds_like": [
     "flx-key-bend-touch",
-    "mdm-three-byte-tune",
     "mdm-two-byte-tune",
+    "mdm-three-byte-tune",
     "mcc-key-and-velocity",
     "mdm-transpose-three",
     "mdm-switch-four"
@@ -216037,8 +216061,8 @@
     "hrt-distort-table",
     "bel-drum-combs",
     "man-pitchamdf",
-    "man-compress2",
-    "man-compress"
+    "man-compress",
+    "man-compress2"
    ],
    "sound": {
     "brightness": 0.1,
@@ -234655,7 +234679,7 @@
     "attack": 0.68,
     "noisiness": 0.84,
     "pitch_clarity": 0.09,
-    "movement": 0.52
+    "movement": 0.53
    },
    "duration_seconds": 20.0,
    "opcodes": [
@@ -247576,8 +247600,8 @@
    "same_family": [],
    "sounds_like": [
     "mod-scan-midi-adsr",
-    "mcc-tune-the-keys",
     "mdm-micro-tables",
+    "mcc-tune-the-keys",
     "mv3-additive-synth",
     "ct3-wave-table-attack",
     "cps-zakian-meditation"
@@ -294105,8 +294129,8 @@
     "drv-sixteen-partials",
     "mcc-key-and-velocity",
     "mdm-transpose-three",
-    "mdm-two-byte-tune",
     "mdm-three-byte-tune",
+    "mdm-two-byte-tune",
     "mdm-switch-four"
    ],
    "sound": {
@@ -297106,8 +297130,8 @@
     "mdm-flare",
     "man-lpsholdp",
     "mv3-clarinet-by-hand",
-    "hrt-imitative-additive",
-    "cps-seidel-ocean-of-air"
+    "cps-seidel-ocean-of-air",
+    "hrt-imitative-additive"
    ],
    "sound": {
     "brightness": 0.39,
@@ -300765,21 +300789,21 @@
    "corrections": "Its own sound file is replaced by a recording from the DVD.",
    "same_family": [],
    "sounds_like": [
-    "lsu-third",
-    "knk-wooden-bass",
-    "mcc-rhythmicon",
-    "ct3-fantasy-markov",
     "rst-phasor-rain",
-    "lsu-fantasy"
+    "lsu-third",
+    "mcc-rhythmicon",
+    "knk-wooden-bass",
+    "ct3-fantasy-markov",
+    "mod-septieme-blues"
    ],
    "sound": {
-    "brightness": 0.21,
+    "brightness": 0.22,
     "attack": 0.61,
     "noisiness": 0.48,
-    "pitch_clarity": 0.29,
-    "movement": 0.54
+    "pitch_clarity": 0.3,
+    "movement": 0.51
    },
-   "duration_seconds": 20.0,
+   "duration_seconds": 17.6,
    "opcodes": [
     "ampdb",
     "cent",
@@ -304502,8 +304526,8 @@
    "same_family": [],
    "sounds_like": [
     "rst-bay-at-night",
-    "syl-wandering",
     "hrt-imitative-additive",
+    "syl-wandering",
     "syl-organ-memories",
     "ct3-fantasy-markov",
     "ppl-stretch-tenth"
