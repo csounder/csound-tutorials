@@ -1,5 +1,5 @@
 /* The Csound Articulator: first the key, then the score. Dr.B & Dr.C, December 2026 */
-import{HEAD,INSTR,ROOM}from'./orc.js';
+import{HEAD,INSTR,ROOM}from'./orc.js';import{mount}from'./space.js';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],say=(t,er)=>{const m=$('#say');m.textContent=t;m.classList.toggle('er',!!er)},clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),v=id=>+$('#'+id).value,mm=s=>`${s<0?'':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}`,f3=x=>String(+(+x).toFixed(3)).replace(/^(-?)0\./,'$1.'),es=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const LO=24,HI=108,TAU=Math.PI*2,rng=s=>{s=(Math.abs(Math.floor(s))%2147483646)+1;for(let i=0;i<3;i++)s=(s*16807)%2147483647;return()=>(s=(s*16807)%2147483647)/2147483647};
 /* ---- the twelve kinds of sound. ev: the notes that one sign sends, in the box 0..1 x 0..1. dr: how it is drawn, from the same numbers. What you see is what you hear ---- */
@@ -145,3 +145,5 @@ function example(){const E={...fresh(),title:'Two Who Never Met',by:'Dr.B & Dr.C
 $('#ex').onclick=()=>{keep();if(play)halt();S=example();ki=0;head=0;off=0;sel.clear();all();startPlay(0)};
 new ResizeObserver(size).observe(cv);tools('stamp');all();size();(async()=>{try{const d=await db(),q=d.transaction('s').objectStore('s').get('last');q.onsuccess=()=>{d.close();try{if(q.result?.marks?.length&&!S.marks.length&&!play){S=unpack(q.result);all();say('Here is what you composed the last time.')}}catch{}}}catch{}})();
 self.ART={get S(){return S},set S(x){S=x;all()},get play(){return play},get eng(){return eng},now,csd,picture,example,converse,notes,fromLib,give};
+const headStems=()=>{const L=csd(1).split('\n'),n=[];let h='';for(const l of L){if(/^; \S/.test(l))h=l;else if(/^i\s+(?!9)/.test(l)){const q=h.slice(2).split(',')[0].toLowerCase();if(!n.includes(q))n.push(q)}}return{names:n,tag:(l,h)=>n.indexOf(h.slice(2).split(',')[0].toLowerCase())}};
+mount($('#space'),{csd,name:()=>fn(''),ok:()=>S.marks.length>0,halt:()=>{if(play)halt()},stems:headStems});

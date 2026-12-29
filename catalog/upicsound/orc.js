@@ -12,13 +12,52 @@ gaR    init 0
 
 opcode Drawn, a, ki                  ; the drawn wave. High tones take a version with fewer harmonics
   kcps, itab xin
+  kkind  tab (itab-100)/5, 90        ; table 90: which noise this wave has ...
+  kamt   tab (itab-100)/5+1, 90      ; ... and how much of it
+  acps   interp kcps
+  if kkind == 1 then                 ; ROUGH: the pitch trembles, as fast as the tone itself
+    ashake randi kamt, kcps*1.3, 2, 0
+    acps   = acps*(1+ashake)
+  endif
   kq     = (kcps < 1350 ? limit((kcps-450)/450, 0, 1) : 1+limit((kcps-1350)/1350, 0, 1))
   kn     = int(min(kq, 1.999))
   kmix   = kq-kn
-  a1     oscilikt 1, kcps, itab+kn
-  a2     oscilikt 1, kcps, itab+kn+1
+  a1     oscilikt 1, acps, itab+kn
+  a2     oscilikt 1, acps, itab+kn+1
   amix   interp kmix
-         xout a1+(a2-a1)*amix
+  asig   = a1+(a2-a1)*amix
+  if kkind == 2 then                 ; A BAND: every harmonic of the wave becomes a small band of noise
+    anoi   randi 1.7, kcps*.03*40^kamt, 2, 0
+    asig   = asig*anoi
+  elseif kkind == 3 then             ; WIND: noise in a resonance that wanders a little
+    anoi   rand 1, 2, 1
+    kwan   jspline .06*kamt, .5, 4
+    kf     limit kcps*(1+kwan), 20, 18000
+    kbw    = kf*.012*50^kamt
+    awin   reson anoi, kf, kbw, 2
+    awin   reson awin, kf, kbw, 2
+    asig   = awin*.015*8^kamt
+  elseif kkind == 4 then             ; GRAVEL: a new number by chance, several times in every wave
+    astep  randh 1, kcps*(1+5*kamt), 2, 0
+    asig   = asig*(1-kamt)+astep*kamt
+  elseif kkind == 5 then             ; CRACKLE: sparks that ring at this pitch
+    adust  dust2 1, 4+kcps*kamt*.35
+    kf     limit kcps, 20, 16000
+    aspk   reson adust, kf, kf*.35, 0
+    asig   = asig*(1-kamt)*.5+aspk*.055*2^kamt
+  elseif kkind == 6 then             ; METAL: the wave times other tones that do not fit
+    anoi   randi 1, kcps*.35, 2, 0
+    am1    poscil 1, kcps*1.417
+    am2    poscil 1, kcps*2.763
+    asig   = asig*(1-kamt)+asig*(am1*.9+am2*.8+anoi*.9)*kamt*1.3
+  elseif kkind == 7 then             ; STORM: broad noise, cut off above the pitch
+    anoi   rand 1, 2, 1
+    kf     limit kcps*(1+7*kamt), 30, 17000
+    abro   butterlp anoi, kf
+    abro   butterhp abro, kcps*.5
+    asig   = abro*sqrt(5000/kf)*1.3
+  endif
+         xout asig
 endop
 `;
 export const ARC=`

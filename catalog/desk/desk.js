@@ -1,5 +1,5 @@
 /* The Composer's Desk: draw a score, hear it, save it as a CSD with a note list, as MIDI, as WAV, as a picture. Dr.B & Dr.C */
-import{SND,HEAD,INSTR,ROOM,PEN,CURVES}from'./orc.js';
+import{SND,HEAD,INSTR,ROOM,PEN,CURVES}from'./orc.js';import{mount}from'./space.js';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],say=(t,er)=>{const m=$('#say');m.textContent=t;m.classList.toggle('er',!!er)},clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),v=id=>+$('#'+id).value;
 const LO=24,HI=108,SC={free:null,twelve:[0,1,2,3,4,5,6,7,8,9,10,11],major:[0,2,4,5,7,9,11],dorian:[0,2,3,5,7,9,10],penta:[0,3,5,7,10],whole:[0,2,4,6,8,10],quarter:[...Array(24)].map((_,i)=>i/2)};
 let N=[],sel=new Set(),len=60,tool='line',snd=0,undo=[],redo=[],head=0,paper=null,M=[],C={},SG={},zoom=1,off=0,nid=1,temp=null;
@@ -189,3 +189,5 @@ ln.onpointerdown=e=>{e.preventDefault();ln.setPointerCapture(e.pointerId);keep()
 ln.onpointermove=e=>{if(!ld)return;const q=lp(e),i=ld.p.findIndex(z=>Math.abs(z[0]-q[0])<.03);if(i>=0)ld.p[i]=q;else ld.p.push(q);lm()};ln.onpointerup=ln.onpointercancel=()=>{if(!ld)return;C[ld.k]=thin(C[ld.k],.012);ld=null;done()};$('#lk').onchange=lane;$('#lx2').onclick=()=>{const k=$('#lk').value;if(C[k]){keep();delete C[k];done()}};
 new ResizeObserver(size).observe(cv);tools('line');paint();done();size();(async()=>{let p=null;try{p=await stored()}catch{}if(!p)try{p=JSON.parse(localStorage.getItem('drb-desk')||'null')}catch{}if(p?.notes?.length&&!N.length){try{await load(p);done();say('Here is what you drew the last time.')}catch{}}})();
 self.DESK={PENS,fromLib,fromSound,get M(){return M},get C(){return C},get N(){return N},get play(){return play},get eng(){return eng},csd,midi,picture,score,project};
+const headStems=()=>{const L=csd(1).split('\n'),n=[];let h='';for(const l of L){if(/^; \S/.test(l))h=l;else if(/^i\s+(?!9)/.test(l)){const q=h.slice(2).split(',')[0].toLowerCase();if(!n.includes(q))n.push(q)}}return{names:n,tag:(l,h)=>n.indexOf(h.slice(2).split(',')[0].toLowerCase())}};
+mount($('#space'),{csd,name:()=>fn(''),ok:()=>N.length>0,halt:()=>{if(play)halt()},stems:headStems});

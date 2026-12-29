@@ -1,5 +1,5 @@
 /* Csound Study 3: a score of tone mixtures. Dr.B & Dr.C, December 2026 */
-import{HEAD,INS,LIVE}from'./orc.js';import{CM,RAT,squares,tables,invent,compose,chord,linked}from'./ser.js';
+import{HEAD,INS,LIVE}from'./orc.js';import{CM,RAT,squares,tables,invent,compose,chord,linked}from'./ser.js';import{mount}from'./space.js';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],say=(t,er)=>{const m=$('#say');m.textContent=t;m.classList.toggle('er',!!er)},clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),v=id=>+$('#'+id).value,es=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),
  mm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`,r2=x=>+(+x).toFixed(2),INK=['','#2f6fe0','#0b8a5b','#d39a00','#d6592f','#a3247f'];
 let S=null,sel=new Set(),undo=[],redo=[],nid=1,tool='draw',act=null,ghost=[],view=0,head=0,play=null,turn=0;
@@ -30,7 +30,7 @@ $('#pan').oninput=()=>{view=v('pan')*Math.max(1,end()-winC()*.6);draw()};
 /* ---- memory ---- */
 const snap=()=>JSON.stringify(S),keep=()=>{undo.push(snap());if(undo.length>60)undo.shift();redo=[]},back=(a,b)=>{if(!a.length)return;if(play)halt();b.push(snap());S=JSON.parse(a.pop());sel.clear();all()};let auto=0;
 const save=()=>{clearTimeout(auto);auto=setTimeout(()=>{if(!S.old)try{localStorage.setItem('drb-study3',snap())}catch{}},500)};
-function done(){$('#undo').disabled=!undo.length;$('#redo').disabled=!redo.length;$('#tools2').hidden=!sel.size;$('#old').hidden=!S.old;$$('.mine').forEach(b=>b.disabled=!!S.old);save();draw();if(!$('#work').hidden)$('#work').textContent=order();if(!$('#code').hidden)$('#code').textContent=S.old?'':csd()}
+function done(){$('#undo').disabled=!undo.length;$('#redo').disabled=!redo.length;$('#tools2').hidden=!sel.size;$('#old').hidden=!S.old;$('#space').hidden=!!S.old;$$('.mine').forEach(b=>b.disabled=!!S.old);save();draw();if(!$('#work').hidden)$('#work').textContent=order();if(!$('#code').hidden)$('#code').textContent=S.old?'':csd()}
 function all(){$('#title').value=S.title;$('#by').value=S.by;const k=[S.sc.iv,S.sc.div].join();$('#iv').value=k;if($('#iv').value!==k){$('#iv').add(new Option(`${S.sc.iv}:1 in ${S.sc.div} steps`,k));$('#iv').value=k}$('#lo').value=S.sc.lo;$('#tn').value=S.sc.n;for(const k of['blur','room','wide','vol','sp']){$('#'+k).value=S[k];ch(k,S[k])}$('#series').value=S.ser.join(' ');texts();done()}
 function texts(){$('#bluro').textContent=S.blur<.02?'pure tones':S.blur<.3?'they tremble slowly':S.blur<.55?'an echo chamber':S.blur<.8?'narrow noise':'noise';$('#spo').textContent=S.sp.toFixed(2)+' ×';$('#scx').textContent=`One step is ${(1200*Math.log2(S.sc.iv)/S.sc.div).toFixed(1)} cents. The lowest tone is ${Math.round(S.sc.lo)} Hz, and the highest possible one ${Math.round(hz(top())).toLocaleString('en')} Hz.${hz(top())>17500?' What lies above 17,500 Hz is left out.':''}`;square()}
 /* ---- one movement of the hand ---- */
@@ -117,3 +117,4 @@ function example(){const T=invent([4,1,5,2,3],1954),q=[];let t=0;for(const[k,f]o
 $('#ex').onclick=()=>{keep();if(play)halt();S=example();sel.clear();view=head=0;$('#lk').value='color';all();$('#desk').scrollIntoView({block:'start'});start(0)};
 new ResizeObserver(size).observe(cv);try{const p=JSON.parse(localStorage.getItem('drb-study3')||'null');if(p?.study3&&p.ev?.length){S={...fresh(),...p};nid=1+S.ev.reduce((a,e)=>Math.max(a,e.id||0),0);say('Here is what you made the last time.')}}catch{}
 tools('draw');kinds();all();size();self.STUDY={get S(){return S},get play(){return play},get eng(){return eng},now,csd,order,example,picture,studie,end};
+mount($('#space'),{csd,name:()=>fn(''),ok:()=>S.ev.length>0&&!S.old,halt:()=>{if(play)halt()},stems:()=>{const u=[...new Set(S.ev.map(e=>e.w))].sort();return{names:u.map(w=>'width '+w),tag:l=>u.indexOf(+l.split(/\s+/)[5])}}});
