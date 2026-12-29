@@ -1,5 +1,5 @@
 import{mylist}from'./mylist.js';import{counts}from'./counts.js';import{lists}from'./lists.js';
-const TOTAL=4780,AUTH=414;
+const TOTAL=4796,AUTH=414;
 /* The Csound Catalogue: browse, listen, compare, change and play */
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],app=$('#app');
 const es=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
