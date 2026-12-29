@@ -23,11 +23,11 @@ const AMB=['1','ky','kz','kx','1.7320508*kx*ky','1.7320508*ky*kz','.5*(3*kz*kz-1
 export function space(csd,o){const F=FMT[o.fmt],N=chans(F),V={type:'ring',size:.86,tone:9000,pre:0,dry:1,size2:.93,wet2:1,...o.rv},NS=F.phones?F.sp.length:N,nm=(o.name||'my-piece')+'-'+F.n,sp=F.sp||[],real=sp.map((s,i)=>[...s,i]).filter(s=>s.length>3),M=real.length,out=o.order||sp.map((_,i)=>i+1);let t=csd;
  const need=(r,by,what)=>{if(!r.test(t))throw Error('This score cannot be put into a room: '+what);t=t.replace(r,by)};
  /* 1. the options and the header */
- need(/<CsOptions>[\s\S]*?<\/CsOptions>/,`<CsOptions>\n-o ${nm}.wav -W --format=24bit\n; in a room with ${N} loudspeakers: -odac\n</CsOptions>`,'options');need(/nchnls\s*=\s*2/,`nchnls = ${N}`,'nchnls');t=t.replace(/^ga[LRV]\s+init 0.*\n/gm,'');if(V.wet!=null)t=t.replace(/^gkRoom\s+init\s+\S+/m,`gkRoom init ${f3(V.wet)}`);
+ need(/<CsOptions>[\s\S]*?<\/CsOptions>/,`<CsOptions>\n-o ${nm}.wav -W --format=24bit\n; in a room with ${N} loudspeakers: -odac\n</CsOptions>`,'options');need(/nchnls\s*=\s*2/,`nchnls = ${N}`,'nchnls');t=t.replace(/^ga[LRVW]\s+init 0.*\n/gm,'');if(V.wet!=null)t=t.replace(/^gkRoom\s+init\s+\S+/m,`gkRoom init ${f3(V.wet)}`);
  /* 2. every place where a sound went to the left and to the right */
  const go=(sig,pl,hi)=>F.stem?`Stem ${sig}, ${pl}, p1`:`Place ${sig}, ${pl}, ${hi}`;let hits=0;
  t=t.replace(/opcode Out, 0, ai[\s\S]*?endop\n/,'');
- t=t.replace(/^instr (\d+)[\s\S]*?^endin/gm,b=>{const k=/\bkkey\b/.test(b)?'(kkey-24)/84':'(p4-24)/84';return b.replace(/^(\s*)Out (.+), p7\s*$/gm,(_,s,x)=>(hits++,s+go(x,'p7',k))).replace(/^(\s*)aL, aR pan2 (\w+), (.+)\n\s*gaL.*\n\s*gaR.*$/gm,(_,s,x,p)=>(hits++,s+go(x,p,/\bkkey\b/.test(b)?k:'p4/60')))});if(!hits)throw Error('This score cannot be put into a room.');
+ t=t.replace(/^instr (\d+)[\s\S]*?^endin/gm,b=>{/* a system that knows the direction itself: kazim and kelev in degrees, kwet how much of it goes into the room */if(/\bkazim\b/.test(b))return b.replace(/^(\s*)aL, aR pan2 (\w+), (.+)\n\s*gaL.*\n\s*gaR.*\n(\s*gaW.*\n)?/gm,(_,s,x,p)=>(hits++,s+(F.stem?`Stem ${x}, ${p}, p1`:`Where ${x}, kazim, kelev, kwet`)+'\n'));const k=/\bkkey\b/.test(b)?'(kkey-24)/84':'(p4-24)/84';return b.replace(/^(\s*)Out (.+), p7\s*$/gm,(_,s,x)=>(hits++,s+go(x,'p7',k))).replace(/^(\s*)aL, aR pan2 (\w+), (.+)\n\s*gaL.*\n\s*gaR.*$/gm,(_,s,x,p)=>(hits++,s+go(x,p,/\bkkey\b/.test(b)?k:'p4/60')))});if(!hits)throw Error('This score cannot be put into a room.');
  /* 3. how a sound finds its place */
  const deg=x=>f3(x*Math.PI/180);let G='';
  if(F.stem){const S=o.stems.names;G=`
@@ -82,7 +82,17 @@ ${where}
   gaLowL = gaLowL+asig*(.5-.5*sin(kazi))
   gaLowR = gaLowR+asig*(.5+.5*sin(kazi))`}
 endop
-`}
+${/\bkazim\b/.test(csd)?`
+opcode Where, 0, akkk                ; a sound, its direction in degrees (right is positive), its height in degrees, and how much room
+  asig, kazim, kelev, kwet xin
+  kaz    = kazim*.0174533
+  kel    = limit(kelev, -10, 90)*.0174533
+         Point asig${F.amb?'*gkDry':''}, cos(kel)*cos(kaz), -cos(kel)*sin(kaz), sin(kel)
+  gaRoom = gaRoom+asig*kwet*2${F.amb?'':`
+  gaLowL = gaLowL+asig*(.5-.5*sin(kaz))
+  gaLowR = gaLowR+asig*(.5+.5*sin(kaz))`}
+endop
+`:''}`}
  need(/0dbfs\s*=\s*1\s*\n/,m=>m+G,'0dbfs');
  /* 4. the room, and the way out */
  const near=(a,not)=>real.map((q,i)=>[Math.abs(((q[1]-a+540)%360)-180)+(q[2]?200:0),i]).filter(q=>q[1]!==not).sort((x,y)=>x[0]-y[0])[0][1],ty=F.stem&&V.type==='two'||F.stem&&V.type==='ring'||V.type==='hrtf'&&!F.phones?'one':V.type,
