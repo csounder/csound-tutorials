@@ -255,3 +255,12 @@ tb/cc7.py runs in pub122.sh: volume is CC 7, and one control of each path is CC 
 Lessons tangram (w/tang.*) and rothko (w/roth.*). A cutoff near or above 22050 Hz makes butterlp explode: always limit it, min(kf, 16000).
 
 The lab "Compose with it" (Dr. B, December 29, 2026): learn/jamlab.py and the last block of learn/labs.js serve every lesson that has LAB='jam' and a JAM dictionary: an instrument whose instr 1 plays one note (p4 key, p5 loudness 0 to 1), up to five channels as curves, and an example in up to four parts. The page then has a note grid, one drawn curve for each knob, a song row, and saves CSD, WAV and project.
+
+## Traps met on Dec 29 (lessons su183 to su187)
+- Csound 6: exp(-(x)^2) squares the minus, too, and explodes. Write exp(-1*(x)^2).
+- (cond ? a-rate : 0) compiles in Csound 6 with a warning and then crashes. Multiply by (cond ? 1 : 0).
+- port wants an i-time constant for its half time. portk takes a k-rate one.
+- Saved lab files now set all curves at init, too (chnset table:i(0, gi_x)), because i(kvar) was 0 and made NaN.
+- Notes below the root (row -2) in the example of a lab become NaN. Only rows from 0 to 19.
+- Before the first change, changed2 gives 0: use kfirst init 1.
+- #parts lines in learn/read need "Name: text".
