@@ -1,5 +1,6 @@
 /* The ears of the Csound Analyzer. It runs in a worker: sound comes in, in pieces of any size, and only measurements go out.
    Dr.B & Dr.C, December 2026. Everything here is ordinary signal processing. No network, no model, no server. */
+if(typeof importScripts==='function')importScripts('strands.js');
 const NB=128,F0=32.7,TAU=Math.PI*2;                       /* 128 bands, 14 in an octave, from C1 upward */
 class Ears{
  constructor(sr,hop){this.sr=sr;this.N=4096;this.hop=hop||1024;this.S=2048;const N=this.N;this.w=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(TAU*i/N));
@@ -57,24 +58,15 @@ function borders(E,dt,dur,sil){const st=clamp(dur/600,.25,1),K=coarse(E,dt,st),h
 function snap(E,dt,t,r){const F=E.F,a=Math.max(1,Math.round((t-r*1.3)/dt)),b=Math.min(F.lk.length-3,Math.round((t+r*1.3)/dt));let m=-1,at=t;for(let i=a;i<=b;i++){const v=F.flux[i]+.25*Math.abs(F.lk[Math.min(F.lk.length-1,i+3)]-F.lk[Math.max(0,i-3)]);if(v>m){m=v;at=i*dt}}return at}
 /* the picture of everything against everything, small enough for a screen */
 function selfsim(K,px){const n=K.C.length,m=Math.min(px,n),V=[];for(let i=0;i<m;i++){const a=Math.floor(i*n/m),b=Math.max(a+1,Math.floor((i+1)*n/m)),v=new Float32Array(29);for(let k=a;k<b;k++)for(let q=0;q<29;q++)v[q]+=K.C[k][q]/(b-a);V.push(v)}const D=new Float32Array(m*m);let s=0;for(let i=0;i<m;i++)for(let j=0;j<=i;j++){const d=dist(V[i],V[j]);D[i*m+j]=D[j*m+i]=d;s+=d}s=s/(m*(m+1)/2)||1;return{m,P:Uint8Array.from(D,d=>255*Math.exp(-d/s*1.2))}}
-/* kinds of sound: each event becomes a handful of numbers, and similar ones get the same sign */
-function events(E,dt,dur,on,sil){const F=E.F,n=F.lk.length,quiet=t=>sil.some(([a,b])=>t>=a-.02&&t<b-.02),O=[...on].filter(t=>t<dur-.05);if(!O.length||O[0]>.4)O.unshift(sil[0]&&sil[0][0]<.1?sil[0][1]:0);const V=[];
- /* no event is shorter than .12 s; close ones that sound alike are one */
- for(let i=0;i<O.length;i++){const t=O[i];if(quiet(t+.03))continue;let e=Math.min(dur,O[i+1]??dur);for(const[a]of sil)if(a>t&&a<e)e=a;const a=Math.round(t/dt),b=Math.max(a+2,Math.min(n,Math.round(e/dt)));if(e-t<.1)continue;let pk=-99,pi=a;for(let k=a;k<b;k++)if(F.lk[k]>pk){pk=F.lk[k];pi=k}let z=pi;while(z<b-1&&F.lk[z]>pk-24)z++;const len=Math.max(.12,Math.min(e-t,(z-a+1)*dt));const c=Math.max(a+2,a+Math.round(len/dt));let lo=NB,hi=0,ac=new Float32Array(NB),mx=0;for(let k=a;k<Math.min(n,c);k++)for(let q=0;q<NB;q++)ac[q]+=E.B[k]?.[q]||0;for(const v of ac)mx=Math.max(mx,v);const ct=Math.min(n,c)-a;for(let q=0;q<NB;q++)if(ac[q]>mx-ct*56){lo=Math.min(lo,q);hi=Math.max(hi,q)}
-  V.push({t,d:len,l:pk,c:mean(F.cen,a,Math.min(n,c)),f:mean(F.flat,a,Math.min(n,c)),w:mean(F.wid,a,Math.min(n,c)),lo:F0*2**(lo/14),hi:F0*2**(hi/14),x:mean(F.flux,a+1,Math.min(n,c)),
-   v:[Math.log2(len/.5)*.55,Math.log2(Math.max(60,mean(F.cen,a,Math.min(n,c)))/600)*1.1,mean(F.flat,a,Math.min(n,c))*4,(hi-lo)/40,mean(F.flux,a+1,Math.min(n,c))*.35]})}return V}
-function kinds(V,k){if(!V.length)return[];k=Math.min(k,V.length);let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,C=[V[Math.floor(rnd()*V.length)].v.slice()];while(C.length<k){const D=V.map(e=>Math.min(...C.map(c=>dist(c,e.v)))**2),S=D.reduce((a,b)=>a+b,0);if(S<1e-9)break;let r=rnd()*S,i=0;while(i<D.length-1&&(r-=D[i])>0)i++;C.push(V[i].v.slice())}
- for(let z=0;z<40;z++){for(const e of V){let m=1e9;C.forEach((c,i)=>{const d=dist(c,e.v);if(d<m){m=d;e.k=i;e.dd=d}})}C.forEach((c,i)=>{const M=V.filter(e=>e.k===i);if(M.length)for(let q=0;q<c.length;q++)c[q]=M.reduce((a,e)=>a+e.v[q],0)/M.length})}
- return C.map((_,i)=>{const M=V.filter(e=>e.k===i);if(!M.length)return null;const q=f=>{const a=M.map(f).sort((x,y)=>x-y);return a[a.length>>1]};return{i,n:M.length,d:q(e=>e.d),c:q(e=>e.c),f:q(e=>e.f),l:q(e=>e.l),x:q(e=>e.x),lo:q(e=>e.lo),hi:q(e=>e.hi),ex:M.reduce((a,e)=>e.dd<a.dd?e:a).t}}).filter(Boolean)}
 /* letters: a section that sounds like an earlier one gets its letter again */
 function letters(K,cuts,dur,loose){const V=[],E=[0,...cuts,dur];for(let i=0;i<E.length-1;i++){const a=Math.floor(E[i]/K.st),b=Math.max(a+1,Math.min(K.C.length,Math.floor(E[i+1]/K.st))),v=new Float32Array(29);for(let k=a;k<b;k++)for(let q=0;q<29;q++)v[q]+=(K.C[k]?.[q]||0)/(b-a);V.push(v)}let s=0,c=0;for(let i=0;i<V.length;i++)for(let j=0;j<i;j++){s+=dist(V[i],V[j]);c++}s=s/c||1;const L=[];let nx=0;V.forEach((v,i)=>{let m=1e9,g=-1;for(let j=0;j<i;j++){const d=dist(v,V[j]);if(d<m){m=d;g=j}}L.push(g>=0&&m<s*loose?L[g]:nx++)});return L}
-const API={Ears,silences,onsets,borders,selfsim,events,kinds,letters,coarse,NB,F0};
+const API={Ears,silences,onsets,borders,selfsim,letters,coarse,NB,F0};
 /* ---- the worker ---- */
 if(typeof self!=='undefined'&&typeof importScripts==='function'){let E=null,T=0,q=0;self.onmessage=({data:m})=>{try{
  if(m.do==='open'){E=new Ears(m.sr,m.hop);T=0}
  else if(m.do==='push'){E.push(m.L,m.R||m.L);T+=m.L.length;postMessage({at:T/E.sr,live:m.live?{lk:E.F.lk.at(-1),n:E.n,B:E.B.at(-1),lay:E.F.lay.at(-1),cen:E.F.cen.at(-1)}:0})}
  else if(m.do==='end'){E.end();const dt=E.hop/E.sr,F={};for(const k in E.F)F[k]=Float32Array.from(E.F[k]);const n=E.n,B=new Uint8Array(n*NB);E.B.forEach((b,i)=>B.set(b,i*NB));postMessage({done:1,F,B,n,dt,dur:T/E.sr})}
- else if(m.do==='think'){const n=m.n,Bz=Array.from({length:n},(_,i)=>m.B.subarray(i*NB,(i+1)*NB)),X={F:m.F,B:Bz},sil=silences(m.F.lk,m.dt,m.th,m.min),on=onsets(m.F.flux,m.F.lk,m.dt,m.sens),b=borders(X,m.dt,m.dur,sil),V=events(X,m.dt,m.dur,on,sil),k=kinds(V,m.kinds);postMessage({thought:1,sil,on,B:b.B,nov:Float32Array.from(b.nov),nst:b.st,sim:selfsim(b.K,420),K:{C:b.K.C,st:b.K.st},V,kinds:k})}
+ else if(m.do==='think'){const n=m.n,Bz=Array.from({length:n},(_,i)=>m.B.subarray(i*NB,(i+1)*NB)),X={F:m.F,B:Bz},sil=silences(m.F.lk,m.dt,m.th,m.min),on=onsets(m.F.flux,m.F.lk,m.dt,m.sens),b=borders(X,m.dt,m.dur,sil),{V,kinds:k}=strands(m.B,n,m.dt,m.dur,m.sens,m.kinds);postMessage({thought:1,sil,on,B:b.B,nov:Float32Array.from(b.nov),nst:b.st,sim:selfsim(b.K,420),K:{C:b.K.C,st:b.K.st},V,kinds:k})}
  else if(m.do==='letters')postMessage({letters:letters(m.K,m.cuts,m.dur,m.loose)})
 }catch(e){postMessage({err:String(e.message||e)})}}}
 if(typeof module!=='undefined')module.exports=API;
