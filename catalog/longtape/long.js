@@ -49,7 +49,7 @@ endin
 instr 3                              ; the machines. p4 is how long the tape needs from the first one to the second
 ; when two high tones meet in a circuit that is not quite straight, their difference can be heard, too
 asum   = gaMix+gkBias*3.5*gaMix*gaMix
-asum   dcblock2 asum
+asum   dcblock asum, .999
 gaMix  = 0
 awow   = p4+.0006+a(.0005*sin(6.28318*.7*timeinsts())+.00012*sin(6.28318*5.1*timeinsts()))
 aback  init 0
