@@ -253,3 +253,5 @@ WARNING: b3/publish.sh runs midipage.py, which writes an OLD midi page. Never us
 tb/cc7.py runs in pub122.sh: volume is CC 7, and one control of each path is CC 1, the big knob (HAND holds the exceptions). It may run again and again.
 
 Lessons tangram (w/tang.*) and rothko (w/roth.*). A cutoff near or above 22050 Hz makes butterlp explode: always limit it, min(kf, 16000).
+
+The lab "Compose with it" (Dr. B, December 29, 2026): learn/jamlab.py and the last block of learn/labs.js serve every lesson that has LAB='jam' and a JAM dictionary: an instrument whose instr 1 plays one note (p4 key, p5 loudness 0 to 1), up to five channels as curves, and an example in up to four parts. The page then has a note grid, one drawn curve for each knob, a song row, and saves CSD, WAV and project.
