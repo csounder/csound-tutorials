@@ -121,6 +121,15 @@ opcode Shape, a, i                   ; 0 steady, 1 grows, 2 fades, 3 swells, 4 t
          xout ash
 endop
 
+opcode Press, a, i                   ; how hard the pen was pressed. 0: there was no pen
+  itab   xin
+  apr    init 1
+  if itab > 0 then
+    apr    = a(tablei:k(linseg:k(0, p3, 1), itab, 1))
+  endif
+         xout apr
+endop
+
 opcode Out, 0, ai                    ; between the two loudspeakers. Instrument 90 collects everything
   asig, ipan xin
   aL, aR pan2 asig, ipan
@@ -139,11 +148,11 @@ aenv   linseg 0, min(.005, p3*.2), 1, p3*.45, .45, p3*.55-min(.005, p3*.2)-min(.
        Out asig*aenv*Shape(p8)*p5, p7
 endin
 
-instr ${31+i}                             ; ${n}, a line. p4 is the number of a table with its pitches
+instr ${31+i}                             ; ${n}, a line. p4 is the table with its pitches, p9 the one with the pressure of the pen
 ${live}kkey   tablei linseg:k(0, p3, 1), p4, 1
 asig   ${pad} cpsmidinn(kkey), k(p6)
 ${ENV}
-       Out asig*aenv*Shape(p8)*p5, p7
+       Out asig*aenv*Shape(p8)*Press(p9)*p5, p7
 endin
 
 instr ${51+i}                             ; ${n}, one voice of a mass, between the upper edge p4 and the lower edge p9
@@ -159,9 +168,61 @@ endin`};
 export const ROOM=`
 ;------------------------------------------------------------ THE ROOM
 instr 90
-aL, aR reverbsc gaL*gkRoom, gaR*gkRoom, .88, 9000
+aL, aR reverbsc gaL*gkRoom*.6, gaR*gkRoom*.6, .88, 9000
        outs tanh((gaL+aL)*gkVol), tanh((gaR+aR)*gkVol) ; what would be too loud becomes round
 gaL    = 0
 gaR    = 0
 endin
 `;
+
+export const CURVES=`
+;------------------------------------------------------------ THE DRAWN CURVES of the volume (p4) and the room (p5)
+instr 91
+kpos   linseg 0, p3, 1
+if p4 > 0 then
+  gkVol  tablei kpos, p4, 1
+endif
+if p5 > 0 then
+  gkRoom tablei kpos, p5, 1
+endif
+endin
+`;
+/* a pen made of recordings: f = [[key, file name], ...] */
+export const PEN=(i,name,f,live='')=>{const U='Pen'+(i-9),t=k=>`gi${U}_${k}`,mid=f[f.length>>1],pick=f.length>1?`(ikey < ${(f[0][0]+f[1][0])/2} ? ${t(f[0][0])} : (ikey < ${(f[1][0]+f[2][0])/2} ? ${t(f[1][0])} : ${t(f[2][0])}))`:t(f[0][0]),base=f.length>1?`(ikey < ${(f[0][0]+f[1][0])/2} ? ${f[0][0]} : (ikey < ${(f[1][0]+f[2][0])/2} ? ${f[1][0]} : ${f[2][0]}))`:f[0][0];return`
+;------------------------------------------------------------ ${name.toUpperCase()}
+${f.map(([k,n],j)=>`${t(k)} ftgen ${2001+(i-10)*10+j}, 0, 0, -1, "${n}", 0, 0, 1`).join('\n')}
+
+instr ${11+i}                             ; ${name}, a dot. p4 key, p5 loudness, p6 brightness, p7 place, p8 shape
+${live}ikey   = p4
+itab   = ${pick}
+ibase  = ${base}                       ; at this key, the recording is as it was
+asig   loscil3 1, cpsmidinn(ikey), itab, cpsmidinn(ibase), 0
+asig   butterlp asig, limit(1500*16^(p6*1.5), 200, 19000)
+aenv   linseg 0, .002, 1, p3-.002-min(.04, p3*.3), 1, min(.04, p3*.3), 0
+       Out asig*aenv*Shape(p8)*p5, p7
+endin
+
+instr ${31+i}                             ; ${name}, a line: the recording is stretched over it, and its pitch follows the line
+${live}kkey   tablei linseg:k(0, p3, 1), p4, 1
+ilen   = ftlen(${t(mid[0])})/sr
+atim   line ilen*.01, p3, ilen*.92
+asig   mincer atim, 1, semitone(kkey-${mid[0]}), ${t(mid[0])}, 1
+asig   butterlp asig, limit(1500*16^(p6*1.5), 200, 19000)
+${ENV}
+       Out asig*aenv*Shape(p8)*Press(p9)*p5, p7
+endin
+
+instr ${51+i}                             ; ${name}, one voice of a mass, between the upper edge p4 and the lower edge p9
+${live}kpos   linseg 0, p3, 1
+ktop   tablei kpos, p4, 1
+klow   tablei kpos, p9, 1
+kwan   jspline .06, .1, .5
+kkey   = klow+(ktop-klow)*limit(p10+kwan, 0, 1)
+ilen   = ftlen(${t(mid[0])})/sr
+ibeg   = ilen*(.05+.4*p10)
+iend   = min(ilen*.95, ibeg+max(.2, ilen*.45))
+asig   flooper2 1, semitone(kkey-${mid[0]}), ibeg, iend, (iend-ibeg)*.3, ${t(mid[0])}
+asig   butterlp asig, limit(1500*16^(p6*1.5), 200, 19000)
+${ENV}
+       Out asig*aenv*Shape(p8)*p5, p7
+endin`};
