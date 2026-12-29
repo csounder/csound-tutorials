@@ -12,11 +12,11 @@ nchnls = 2
 0dbfs = 1
 // the first values of the controls, and their cc numbers
 chnset 0.7, "volume"
-chnset 1, "cc_volume"
+chnset 7, "cc_volume"
 chnset 0, "rec"
 chnset 21, "cc_rec"
 chnset 0.1, "pos"
-chnset 22, "cc_pos"
+chnset 1, "cc_pos"
 chnset 0.523, "hand"
 chnset 23, "cc_hand"
 chnset 1, "learn"                               // 1 = not learning

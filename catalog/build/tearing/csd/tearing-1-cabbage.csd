@@ -3,7 +3,7 @@ form caption("Build tearing paper, cardboard and cloth 1") size(742, 292), colou
 label bounds(14, 12, 460, 20) text("Fibers") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Material Material", "Hand Time", "Hand Jerks", "Material Size", "Material Rises", "Material Rough", "Hand Hand", "Place Distance", "Place Reverb")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 rslider bounds(118, 46, 88, 88) channel("mat") range(0, 1, 0, 1, 0.001) text("Material") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(140, 134, 44, 22) channel("cc_mat") range(0, 127, 21, 1, 1) fontColour(255, 210, 31)
 rslider bounds(222, 46, 88, 88) channel("time") range(0, 1, 0.602, 1, 0.001) text("Time") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)

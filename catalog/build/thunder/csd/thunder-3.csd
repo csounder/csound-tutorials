@@ -13,9 +13,9 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    0.5, "km"
-          chnset    21, "cc_km"
+          chnset    1, "cc_km"
           chnset    0.7, "crack"
           chnset    22, "cc_crack"
           chnset    0.6, "roll"

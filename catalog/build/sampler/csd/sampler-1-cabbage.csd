@@ -3,7 +3,7 @@ form caption("Build a sampler 1") size(742, 292), colour(20, 22, 42), pluginId("
 label bounds(14, 12, 460, 20) text("One recording, every key") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Sample Sample", "Sample Start", "Sample Direction", "Loop Loop", "Loop Loop start", "Loop Loop length", "Loop Crossfade", "Time Speed", "Time Window", "Time Time", "Envelope Attack", "Envelope Release", "Tone Cutoff", "Tone Touch", "Old machine Bits", "Old machine Rate", "Space Chorus", "Space Delay", "Space Delay time", "Space Reverb")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 keyboard bounds(14, 184, 714, 96)
 </Cabbage>
 <CsoundSynthesizer>

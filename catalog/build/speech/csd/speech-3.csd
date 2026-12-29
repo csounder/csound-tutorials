@@ -13,11 +13,11 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    0.238, "phon"
           chnset    24, "cc_phon"
           chnset    0.286, "size"
-          chnset    25, "cc_size"
+          chnset    1, "cc_size"
           chnset    1, "voice"
           chnset    26, "cc_voice"
           chnset    1, "hiss"

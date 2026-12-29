@@ -13,7 +13,7 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    1, "run"
           chnset    21, "cc_run"
           chnset    0.467, "bpm"
@@ -31,7 +31,7 @@ nchnls    =         2
           chnset    0.5, "line"
           chnset    14, "cc_line"
           chnset    0.373, "bcut"
-          chnset    15, "cc_bcut"
+          chnset    1, "cc_bcut"
           chnset    0.65, "bres"
           chnset    16, "cc_bres"
           chnset    0.5, "benv"

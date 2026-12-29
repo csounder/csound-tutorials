@@ -3,7 +3,7 @@ form caption("Build an additive synthesizer 2") size(742, 292), colour(20, 22, 4
 label bounds(14, 12, 460, 20) text("A stack of harmonics") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Spectrum Partials", "Spectrum Slope", "Spectrum Even ones", "Spectrum Stretch", "Envelope Attack", "Envelope Decay", "Envelope High decay", "Envelope Release", "Envelope Touch", "Life Drift", "Life Spread", "Space Chorus", "Space Delay", "Space Delay time", "Space Reverb")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 rslider bounds(118, 46, 88, 88) channel("num") range(0, 1, 0.652, 1, 0.001) text("Partials") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(140, 134, 44, 22) channel("cc_num") range(0, 127, 21, 1, 1) fontColour(255, 210, 31)
 rslider bounds(222, 46, 88, 88) channel("slope") range(0, 1, 0.4, 1, 0.001) text("Slope") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)

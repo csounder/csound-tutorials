@@ -3,7 +3,7 @@ form caption("Build a roaring monster 1") size(742, 292), colour(20, 22, 42), pl
 label bounds(14, 12, 460, 20) text("Folds that slam") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Beast Beast", "Throat Growl", "Throat Air", "Throat Opens the mouth", "Throat Rage", "Body Neck", "Body Length", "Body Steps", "Place Distance", "Place Reverb")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 rslider bounds(118, 46, 88, 88) channel("growl") range(0, 1, 0.487, 1, 0.001) text("Growl") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(140, 134, 44, 22) channel("cc_growl") range(0, 127, 22, 1, 1) fontColour(255, 210, 31)
 rslider bounds(222, 46, 88, 88) channel("air") range(0, 1, 0.5, 1, 0.001) text("Air") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)

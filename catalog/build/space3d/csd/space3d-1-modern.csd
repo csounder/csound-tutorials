@@ -12,7 +12,7 @@ nchnls = 2
 0dbfs = 1
 // the first values of the controls, and their cc numbers
 chnset 0.7, "volume"
-chnset 1, "cc_volume"
+chnset 7, "cc_volume"
 chnset 0.333, "src"
 chnset 21, "cc_src"
 chnset 1, "mix"
@@ -22,7 +22,7 @@ chnset 23, "cc_path"
 chnset 0.667, "angle"
 chnset 24, "cc_angle"
 chnset 0.46, "speed"
-chnset 25, "cc_speed"
+chnset 1, "cc_speed"
 chnset 1, "learn"                                // 1 = not learning
 
 gaL@global:a init 0                              // every note adds its sound to these two

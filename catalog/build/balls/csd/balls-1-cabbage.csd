@@ -3,11 +3,11 @@ form caption("Build bouncing balls 1") size(742, 292), colour(20, 22, 42), plugi
 label bounds(14, 12, 460, 20) text("One bounce") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Ball Ball", "Throw Height", "Ball Bounces back", "Ball Floor", "Game Game", "Game Speed", "Game Shoes", "Place Distance", "Place Reverb")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 rslider bounds(118, 46, 88, 88) channel("kind") range(0, 1, 0, 1, 0.001) text("Ball") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(140, 134, 44, 22) channel("cc_kind") range(0, 127, 21, 1, 1) fontColour(255, 210, 31)
 rslider bounds(222, 46, 88, 88) channel("hard") range(0, 1, 0.6, 1, 0.001) text("Floor") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(244, 134, 44, 22) channel("cc_hard") range(0, 127, 24, 1, 1) fontColour(255, 210, 31)
+nslider bounds(244, 134, 44, 22) channel("cc_hard") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
 keyboard bounds(14, 184, 714, 96)
 </Cabbage>
 <CsoundSynthesizer>

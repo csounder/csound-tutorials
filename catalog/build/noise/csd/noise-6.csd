@@ -13,11 +13,11 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    0, "kind"
           chnset    21, "cc_kind"
           chnset    0.593, "dens"
-          chnset    22, "cc_dens"
+          chnset    1, "cc_dens"
           chnset    0.647, "nrate"
           chnset    23, "cc_nrate"
           chnset    0.515, "width"

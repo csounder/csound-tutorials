@@ -13,13 +13,13 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    0.35, "bpm"
           chnset    21, "cc_bpm"
           chnset    0.25, "scale"
           chnset    22, "cc_scale"
           chnset    0.389, "range"
-          chnset    23, "cc_range"
+          chnset    1, "cc_range"
           chnset    0, "inst"
           chnset    15, "cc_inst"
           chnset    1, "learn"        ; 1 = NOT LEARNING

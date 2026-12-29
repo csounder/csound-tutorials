@@ -13,7 +13,7 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    0.618, "from"
           chnset    21, "cc_from"
           chnset    0.426, "to"
@@ -27,7 +27,7 @@ nchnls    =         2
           chnset    0, "click"
           chnset    26, "cc_click"
           chnset    0.486, "crate"
-          chnset    27, "cc_crate"
+          chnset    1, "cc_crate"
           chnset    1, "learn"        ; 1 = NOT LEARNING
 
 gaL       init      0                 ; EVERY NOTE ADDS ITS SOUND TO THESE TWO

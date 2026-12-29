@@ -3,7 +3,7 @@ form caption("Build a groove box 1") size(742, 410), colour(20, 22, 42), pluginI
 label bounds(14, 12, 460, 20) text("The drums") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Beat Clock", "Beat Tempo", "Beat Pattern", "Beat Swing", "Beat Human", "Mix Drums", "Mix Bass", "Mix Chords", "Bass Line", "Bass Cutoff", "Bass Resonance", "Bass Envelope", "Bass Slide", "Harmony Chords", "Harmony Rhythm", "Harmony Cutoff", "Mix Pump", "Hands Filter", "Hands Echo", "Hands Mute the drums")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 rslider bounds(118, 46, 88, 88) channel("run") range(0, 1, 1, 1, 0.001) text("Clock") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(140, 134, 44, 22) channel("cc_run") range(0, 127, 21, 1, 1) fontColour(255, 210, 31)
 rslider bounds(222, 46, 88, 88) channel("bpm") range(0, 1, 0.467, 1, 0.001) text("Tempo") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)

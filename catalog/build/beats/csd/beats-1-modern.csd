@@ -12,7 +12,7 @@ nchnls = 2
 0dbfs = 1
 // the first values of the controls, and their cc numbers
 chnset 0.7, "volume"
-chnset 1, "cc_volume"
+chnset 7, "cc_volume"
 chnset 1, "run"
 chnset 21, "cc_run"
 chnset 0.413, "bpm"
@@ -34,7 +34,7 @@ chnset 72, "cc_htone"
 chnset 0.306, "hdec"
 chnset 73, "cc_hdec"
 chnset 0.25, "drive"
-chnset 74, "cc_drive"
+chnset 1, "cc_drive"
 chnset 0.12, "room"
 chnset 75, "cc_room"
 chnset 1, "learn"                  // 1 = not learning

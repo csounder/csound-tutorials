@@ -12,11 +12,11 @@ nchnls = 2
 0dbfs = 1
 // the first values of the controls, and their cc numbers
 chnset 0.7, "volume"
-chnset 1, "cc_volume"
+chnset 7, "cc_volume"
 chnset 0.667, "act"
 chnset 21, "cc_act"
 chnset 0.6, "volts"
-chnset 22, "cc_volts"
+chnset 1, "cc_volts"
 chnset 1, "mains"
 chnset 23, "cc_mains"
 chnset 0.5, "buzz"

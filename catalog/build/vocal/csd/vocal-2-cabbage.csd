@@ -3,11 +3,11 @@ form caption("Build a vocal synthesizer 2") size(742, 292), colour(20, 22, 42), 
 label bounds(14, 12, 460, 20) text("One vowel") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Mouth Vowel", "Mouth Second vowel", "Mouth Time to move", "Mouth Size", "Voice Cords", "Voice Breath", "Voice Vibrato", "Voice Rate", "Envelope Attack", "Envelope Release", "Choir Singers", "Space Chorus", "Space Delay", "Space Delay time", "Space Reverb")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 rslider bounds(118, 46, 88, 88) channel("size") range(0, 1, 0.286, 1, 0.001) text("Size") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(140, 134, 44, 22) channel("cc_size") range(0, 127, 24, 1, 1) fontColour(255, 210, 31)
 rslider bounds(222, 46, 88, 88) channel("bright") range(0, 1, 0.6, 1, 0.001) text("Cords") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(244, 134, 44, 22) channel("cc_bright") range(0, 127, 25, 1, 1) fontColour(255, 210, 31)
+nslider bounds(244, 134, 44, 22) channel("cc_bright") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
 keyboard bounds(14, 184, 714, 96)
 </Cabbage>
 <CsoundSynthesizer>

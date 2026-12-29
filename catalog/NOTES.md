@@ -248,3 +248,8 @@ Learn, December 28, 2026, second part: eight lessons more: scheduling, event (ME
 w/mkfib.py writes the twelve instruments rst-fib-... (orig/, meta4.txt, edits.json). Order for new instruments: write orig + meta4 line, mkmeta.py, b3/run.sh ids (Csound 6, 7 and browser), b3/publish.sh ids, node studio/gen.js DIR ids + studio/nat.py, then ok.json, trim.json, studio/mk.py. The browser test reads samples/, not smp/: a sound file has to be in smp, samples and pub/catalog/samples, or the browser hangs (this was the case with rst-paul-keys: altosax.aif).
 Lessons autochord (w/auto.orc) and eightways (w/eight.orc), design path autochord (build/p15.py; /tmp/onepath.py writes one path without touching the others, copy in build/onepath.py).
 WARNING: b3/publish.sh runs midipage.py, which writes an OLD midi page. Never use it. After new instruments: META=meta_pub.json, params, feat, dia, dia2, site, names/apply, gui/hand (as in b3/pub1.sh), then /tmp/pub122.sh.
+
+## CC numbers in the design paths (December 28, 2026)
+tb/cc7.py runs in pub122.sh: volume is CC 7, and one control of each path is CC 1, the big knob (HAND holds the exceptions). It may run again and again.
+
+Lessons tangram (w/tang.*) and rothko (w/roth.*). A cutoff near or above 22050 Hz makes butterlp explode: always limit it, min(kf, 16000).

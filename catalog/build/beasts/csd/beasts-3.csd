@@ -13,7 +13,7 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    0.667, "kind"
           chnset    21, "cc_kind"
           chnset    0.487, "growl"
@@ -25,7 +25,7 @@ nchnls    =         2
           chnset    0.5, "rage"
           chnset    25, "cc_rage"
           chnset    0.333, "size"
-          chnset    26, "cc_size"
+          chnset    1, "cc_size"
           chnset    0.63, "len"
           chnset    27, "cc_len"
           chnset    1, "learn"        ; 1 = NOT LEARNING

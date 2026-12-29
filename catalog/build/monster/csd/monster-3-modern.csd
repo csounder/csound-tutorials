@@ -12,7 +12,7 @@ nchnls = 2
 0dbfs = 1
 // the first values of the controls, and their cc numbers
 chnset 0.7, "volume"
-chnset 1, "cc_volume"
+chnset 7, "cc_volume"
 chnset 1, "src"
 chnset 21, "cc_src"
 chnset 1, "mix"
@@ -20,7 +20,7 @@ chnset 22, "cc_mix"
 chnset 0, "who"
 chnset 23, "cc_who"
 chnset 0.5, "size"
-chnset 24, "cc_size"
+chnset 1, "cc_size"
 chnset 0.4, "growl"
 chnset 25, "cc_growl"
 chnset 0.468, "grate"

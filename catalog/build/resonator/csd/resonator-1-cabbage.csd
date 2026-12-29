@@ -3,7 +3,7 @@ form caption("Build a resonator 1") size(742, 292), colour(20, 22, 42), pluginId
 label bounds(14, 12, 460, 20) text("One string") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Sound Source", "Output Effect", "Strings Root", "Strings Chord", "Strings Ring", "Strings Damping", "Strings Movement", "Strings Speed")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 rslider bounds(118, 46, 88, 88) channel("src") range(0, 1, 0.333, 1, 0.001) text("Source") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(140, 134, 44, 22) channel("cc_src") range(0, 127, 21, 1, 1) fontColour(255, 210, 31)
 rslider bounds(222, 46, 88, 88) channel("mix") range(0, 1, 0.6, 1, 0.001) text("Effect") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
@@ -13,7 +13,7 @@ nslider bounds(348, 134, 44, 22) channel("cc_root") range(0, 127, 23, 1, 1) font
 rslider bounds(430, 46, 88, 88) channel("ring") range(0, 1, 0.686, 1, 0.001) text("Ring") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(452, 134, 44, 22) channel("cc_ring") range(0, 127, 25, 1, 1) fontColour(255, 210, 31)
 rslider bounds(534, 46, 88, 88) channel("damp") range(0, 1, 0.35, 1, 0.001) text("Damping") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(556, 134, 44, 22) channel("cc_damp") range(0, 127, 26, 1, 1) fontColour(255, 210, 31)
+nslider bounds(556, 134, 44, 22) channel("cc_damp") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
 keyboard bounds(14, 184, 714, 96)
 </Cabbage>
 <CsoundSynthesizer>

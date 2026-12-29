@@ -13,7 +13,7 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    0.652, "num"
           chnset    21, "cc_num"
           chnset    0.4, "slope"
@@ -27,7 +27,7 @@ nchnls    =         2
           chnset    0.771, "dec"
           chnset    26, "cc_dec"
           chnset    0.4, "damp"
-          chnset    27, "cc_damp"
+          chnset    1, "cc_damp"
           chnset    0.565, "rel"
           chnset    28, "cc_rel"
           chnset    0.4, "hard"

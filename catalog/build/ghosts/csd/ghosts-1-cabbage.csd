@@ -3,7 +3,7 @@ form caption("Build a ghost 1") size(742, 292), colour(20, 22, 42), pluginId("Dh
 label bounds(14, 12, 460, 20) text("A tone that does not know where to go") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Voice Wail", "Voice Wanders", "Voice Breath", "Voice Mouth", "Body Cold", "Body Backward", "Body Floats", "Time Appears", "Time Fades", "Place House")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 rslider bounds(118, 46, 88, 88) channel("wail") range(0, 1, 0.417, 1, 0.001) text("Wail") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(140, 134, 44, 22) channel("cc_wail") range(0, 127, 21, 1, 1) fontColour(255, 210, 31)
 rslider bounds(222, 46, 88, 88) channel("wander") range(0, 1, 0.508, 1, 0.001) text("Wanders") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)

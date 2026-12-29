@@ -12,7 +12,7 @@ nchnls = 2
 0dbfs = 1
 // the first values of the controls, and their cc numbers
 chnset 0.7, "volume"
-chnset 1, "cc_volume"
+chnset 7, "cc_volume"
 chnset 0, "vow"
 chnset 21, "cc_vow"
 chnset 0.4, "vow2"
@@ -22,7 +22,7 @@ chnset 23, "cc_move"
 chnset 0.286, "size"
 chnset 24, "cc_size"
 chnset 0.6, "bright"
-chnset 25, "cc_bright"
+chnset 1, "cc_bright"
 chnset 0.15, "breath"
 chnset 26, "cc_breath"
 chnset 0.438, "vib"

@@ -13,9 +13,9 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    0.5, "tune"
-          chnset    28, "cc_tune"
+          chnset    1, "cc_tune"
           chnset    0.504, "ringd"
           chnset    14, "cc_ringd"
           chnset    0.5, "hand"

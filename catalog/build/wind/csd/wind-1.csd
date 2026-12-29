@@ -13,13 +13,13 @@ nchnls    =         2
 
 ; THE FIRST VALUES OF THE CONTROLS, AND THEIR CC NUMBERS
           chnset    0.7, "volume"
-          chnset    1, "cc_volume"
+          chnset    7, "cc_volume"
           chnset    0.5, "force"
           chnset    21, "cc_force"
           chnset    0.6, "gust"
           chnset    22, "cc_gust"
           chnset    0.436, "grate"
-          chnset    23, "cc_grate"
+          chnset    1, "cc_grate"
           chnset    0.664, "att"
           chnset    28, "cc_att"
           chnset    0.735, "rel"

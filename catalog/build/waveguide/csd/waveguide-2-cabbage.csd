@@ -3,7 +3,7 @@ form caption("Build a waveguide synthesizer 2") size(742, 292), colour(20, 22, 4
 label bounds(14, 12, 460, 20) text("The mean of two samples") align("left") fontColour(255, 210, 31)
 combobox bounds(552, 10, 176, 24) channel("learn") value(1) text("MIDI learn off", "Output Volume", "Exciter Excited by", "Exciter Hardness", "Exciter Position", "String Decay", "String Darkness", "String Kind", "String Second string", "String Detune", "Body Body", "Body Size", "Envelope Release", "Space Chorus", "Space Delay", "Space Delay time", "Space Reverb")
 rslider bounds(14, 46, 88, 88) channel("volume") range(0, 1, 0.7, 1, 0.001) text("Volume") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
-nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 1, 1, 1) fontColour(255, 210, 31)
+nslider bounds(36, 134, 44, 22) channel("cc_volume") range(0, 127, 7, 1, 1) fontColour(255, 210, 31)
 rslider bounds(118, 46, 88, 88) channel("dec") range(0, 1, 0.738, 1, 0.001) text("Decay") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)
 nslider bounds(140, 134, 44, 22) channel("cc_dec") range(0, 127, 24, 1, 1) fontColour(255, 210, 31)
 rslider bounds(222, 46, 88, 88) channel("dark") range(0, 1, 0.6, 1, 0.001) text("Darkness") colour(255, 210, 31), trackerColour(255, 210, 31), textColour(233, 235, 250), fontColour(233, 235, 250)

@@ -12,13 +12,13 @@ nchnls = 2
 0dbfs = 1
 // the first values of the controls, and their cc numbers
 chnset 0.7, "volume"
-chnset 1, "cc_volume"
+chnset 7, "cc_volume"
 chnset 0.545, "low"
 chnset 22, "cc_low"
 chnset 0.465, "high"
 chnset 23, "cc_high"
 chnset 0.523, "rate"
-chnset 24, "cc_rate"
+chnset 1, "cc_rate"
 chnset 1, "learn"                     // 1 = not learning
 
 gaL@global:a init 0                   // every note adds its sound to these two
