@@ -24,7 +24,8 @@ const IX=k=>Math.max(0,KEYS.findIndex(q=>q[0]===k));
 /* q = {k: name} or {k: 'lib', id, t} */
 export const name=q=>q.id?q.t:KEYS[IX(q.k)][1],ringing=q=>/^(harp|vibes|celesta|musicbox)$/.test(q.k);
 export const row=(q,st,d,k,z,pan)=>{st=+st.toFixed(3);d=+d.toFixed(3);z=+z.toFixed(3);pan=+pan.toFixed(3);return q.id&&LY.LB.has(q.id)?LY.row(q.id,st,d+.05,+(440*2**((k-69)/12)).toFixed(3),z,pan):`i ${11+IX(q.k)} ${st} ${+(d+.1).toFixed(3)} ${k} ${z} ${pan}`};
-const one=i=>`instr ${11+i}                             ; ${KEYS[i][2]}\n${KEYS[i][3]}\n${OUT('p6')}\nendin`;
+const TRIM={grand:1.7,model:1.2,saloon:2.4,tack:1.6,rhodes:1.15,wurli:.65,fm:1.1,harpsi:2.1,harp:1.5,marimba:1.4,vibes:.67,celesta:.9,musicbox:1.2,organ:1.07};
+const one=i=>`instr ${11+i}                             ; ${KEYS[i][2]}\n${KEYS[i][3]}\nasig  = asig*${TRIM[KEYS[i][0]]}\n${OUT('p6')}\nendin`;
 export const nums=[...KEYS.map((_,i)=>11+i),40];
 export const orc=(l,all)=>{const ks=all?KEYS.map((_,i)=>i).filter(i=>i||l.some(q=>!q.id&&!IX(q.k))):[...new Set(l.filter(q=>!q.id).map(q=>IX(q.k)))],ids=[...new Set(l.filter(q=>q.id).map(q=>q.id))];return[...new Set(ks.map(i=>KEYS[i][4]).filter(Boolean))].join('\n')+'\n\n'+ks.map(one).join('\n\n')+(ids.length||all?`${ids.length?'\n\n'+LY.tables(ids):''}\n\n${LY.LIB}\n${OUT('p6')}\nendin`:'')};
 let SFB=null;const sf=async()=>SFB||=fetch('../samples/'+SF).then(r=>{if(!r.ok)throw Error('The piano could not be loaded.');return r.arrayBuffer()}).then(b=>new Uint8Array(b)).catch(e=>{SFB=null;throw e});
