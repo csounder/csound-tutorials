@@ -568,17 +568,17 @@ instr 90
 endin
 </CsInstruments>
 <CsScore>
-i 1         0  36
-i 2         6  36
+i 1         0  222
+i 2         6  222
 i 5         10 3
-i 3         14 36
+i 3         14 200
 i 6         18 6
-i 4         21 36
+i 4         21 200
 i 5         30 12
 i 6         48 20
-i 70        00 36
-i 80        00 36
-i 90        00 36
-i "control" 00 36
+i 70        00 222
+i 80        00 222
+i 90        00 222
+i "control" 00 222
 </CsScore>
 </CsoundSynthesizer>

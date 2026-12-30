@@ -203,12 +203,12 @@ instr Reverb
 endin
 </CsInstruments>
 <CsScore>
-i "gControl" 0 36
-i "SourceA"  0 36
-i "SourceB"  0 36
-i "SourceC"  0 36
-i "SourceD"  0 36
-i "SourceE"  0 36
-i "Reverb"   0 36
+i "gControl" 0 121
+i "SourceA"  0 120
+i "SourceB"  0 120
+i "SourceC"  0 120
+i "SourceD"  0 120
+i "SourceE"  0 120
+i "Reverb"   0 123
 </CsScore>
 </CsoundSynthesizer>

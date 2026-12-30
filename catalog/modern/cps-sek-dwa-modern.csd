@@ -24,7 +24,7 @@ grvbsig@global:a init 0                            // make zero at orch init tim
 instr 110
   klinen:k = linen:k(p4, p9, p3, p3)
   a1:a = pluck(klinen, cpspch(p5), p6, p7, p8)
-  outs ((a1 / 2)) / 202272, ((a1 / 2)) / 202272
+  outs (((a1 / 2)) / 202272)*0.822, (((a1 / 2)) / 202272)*0.822
   grvbsig = grvbsig + (a1 * 0.07)
 endin
 
@@ -59,7 +59,7 @@ loop:
   aox:a = -ax * lfsinth + ay * lfcosth
   aoy:a = -ax * lfsinth * lfcosph - ay * lfsinth * lfcosph + az * lfsinph
 
-  outs (aox * ampenv) / 202272, (aoy * ampenv) / 202272
+  outs ((aox * ampenv) / 202272)*0.822, ((aoy * ampenv) / 202272)*0.822
   grvbsig = grvbsig + (aox * (ampenv / 5))
 
 endin
@@ -77,7 +77,7 @@ instr 210
   // kr      oscil      kamp,   kcps      , ifn
   koscil:k = oscil:k(klinen, cpspch(p5), 3)
 
-  outs ((abuzz * 0.5 + koscil) * 0.6) / 202272, ((abuzz + koscil) * 0.6) / 202272
+  outs (((abuzz * 0.5 + koscil) * 0.6) / 202272)*0.822, (((abuzz + koscil) * 0.6) / 202272)*0.822
 endin
 
 instr 004
@@ -93,14 +93,14 @@ instr 004
   ao:a = oscil:a(an, freq, 11)                     // anoise is fed to the a input of aosc
   kpan:k = oscil:k(7, 0.09 * panfrq, 7)
   osc2:a = reson(ao, kpan + 100 + rndmod, 100, 2)  // kpan+100 is offset for filter sweep input
-  outs (osc2 * kpan) / 202272, (osc2 * (1 - kpan)) / 202272 // garvbsig = garvbsig+(aosc2*.2)
+  outs ((osc2 * kpan) / 202272)*0.822, ((osc2 * (1 - kpan)) / 202272)*0.822 // garvbsig = garvbsig+(aosc2*.2)
 endin
 
 instr 99                                           // global reverb
 
   rvbtime:i = p4
   sig:a = reverb(grvbsig, rvbtime)                 // put global signal into reverb
-  outs sig / 202272, sig / 202272
+  outs (sig / 202272)*0.822, (sig / 202272)*0.822
   grvbsig = 0                                      // then clear it
 
 endin
@@ -124,7 +124,7 @@ t 0 400
 
 // 4 sec = 1 beat
 //ins strt dur rvbtime
-i 99  0    36  2.6
+i 99  0    300  2.6
 
 //   Start Dur Amp  Freq Loops
 i 11 0     4   3000 6.05 21
@@ -170,7 +170,7 @@ i 11 256.1 5 4000 5.00 20
 
 s
 t 0 400
-i 99 0 36 2.6
+i 99 0 400 2.6
 //    Start  Dur
 i 110 0 10 10000 8.02 440 3 1 0
 i 110 2 10 10000 8.01 440 3 1 0
@@ -498,7 +498,7 @@ i 4     0    30  5000   30    500     5       100
 
 s
 t 0 400
-i 99 0 36 2.6
+i 99 0 240 2.6
 
 //    Start  Dur
 i 110 0 10 10000 8.02 440 3 1 0
@@ -590,7 +590,7 @@ i 11 228 2 . 5.00 .
 
 s
 t 0 400
-i 99 0 36 2.6
+i 99 0 400 2.6
 //   Start Dur Amp  Freq Loops
 i 11 0     4   3000 6.05 21
 // Bar1
@@ -614,8 +614,8 @@ i 11 128 4 3000 6.05 21
 
 // P1       p2        p3     p4        p5     p6       p7       p8
 //instr strt dur envamp kfreq ipanfrq randfrq randamp
-i 4     0    36  200    125   30      20      1116
-i 4     7    36  1100   250   100     8       100
+i 4     0    305  200    125   30      20      1116
+i 4     7    300  1100   250   100     8       100
 
 // Bar9
 i 110 144 10 10000 7.09 440 3 1 0

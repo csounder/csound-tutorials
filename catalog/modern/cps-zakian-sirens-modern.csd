@@ -553,7 +553,7 @@ instr 100
   // mac opcode multiplies & accumulates signals
   outL:a = mac(gLR1, a1, gLR2, a2, gLR3, a3, gL4, a4, gL5, a5, gL6, a6)
   outR:a = mac(gLR1, a1, gLR2, a2, gLR3, a3, gR4, a4, gR5, a5, gR6, a6)
-  outs outL / 4312, outR / 4312
+  outs (outL / 4312)*0.422, (outR / 4312)*0.422
   zacl 0, 20                             // clear audio channels 0 to 20
 endin
 </CsInstruments>
@@ -608,14 +608,14 @@ t 0 100 159 100 161 76 161.75 25 163 17 164 10
 //Instr Start Dur   Rtime Wet Roll Diff harm1 harm2 att rel
 i 1     0     63    0.5   .4  2000 .5   1     4     .1  4
 i 1     .25   12.75 2.5   .5  2000 .5   4     1     .5  2
-i 1     3     36    0.5   .4  2000 .5   1     4     .1  4
+i 1     3     160    0.5   .4  2000 .5   1     4     .1  4
 i 1     5.25  27.75 2.5   .5  2000 .5   4     1     .5  2
 i 1     38    54    0.5   .3  2000 .5   1     4     .1  5
 i 1     75.75 27.25 1.5   .4  2000 .3   4     1     .5  4
 i 1     143   9     0.5   .3  2000 .5   1     4     .1  5
 i 1     61    79.25 1.0   .4  2000 .3   4     1     .5  4
 
-i 2 1   36 0.5 .4 2000 .5 1 4 .1 4
+i 2 1   162 0.5 .4 2000 .5 1 4 .1 4
 i 2 2   16 .   .5 2000 .5 4 1 .5 2
 i 2 34  19 .   .4 2000 .5 1 4 .1 4
 i 2 60  23 .   .5 2000 .5 4 1 .5 2
@@ -625,7 +625,7 @@ i 2 123 19 .   .3 2000 .5 1 4 .1 5
 i 2 143 9  .   .5 2000 .3 4 1 .5 4
 
 i 3 3  36 2.5 .5 2000 .5 1 3 .3 5
-i 3 7  36 1.5 .3 2000 .5 3 1 .3 3
+i 3 7  136 1.5 .3 2000 .5 3 1 .3 3
 i 3 83 40 1.0 .5 2000 .5 1 3 .3 5
 i 3 87 36 0.5 .3 2000 .5 3 1 .3 3
 
@@ -1424,21 +1424,21 @@ i 6 146.95 .    .   6.09 .    .  .
 
 // Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT
 //p1 p2 p3 p4 p5 p6 p7 p8 p9 p10
-i 92 0  36 .1 .2 .2 .4 .1 4  7
+i 92 0  165 .1 .2 .2 .4 .1 4  7
 
 // INSTRUMENT 93
 // Flute 2  Lcut1 Lcut2  Hcut1 Hcut2
 
 // Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT
 //p1 p2 p3 p4 p5 p6 p7 p8 p9 p10
-i 93 0  36 .2 .3 .2 .5 .1 5  8
+i 93 0  165 .2 .3 .2 .5 .1 5  8
 
 // INSTRUMENT 94
 // Bass   Lcut1 Lcut2  Hcut1 Hcut2
 
 // Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT
 //p1 p2 p3 p4 p5 p6 p7 p8 p9 p10
-i 94 0  36 .2 .2 .3 .2 .1 6  9
+i 94 0  165 .2 .2 .3 .2 .1 6  9
 
 // REVERB INSTRUMENTS
 
@@ -1446,13 +1446,13 @@ i 94 0  36 .2 .2 .3 .2 .1 6  9
 // REVERB 1  FL 1  FL 2 FL 1 FL 2
 // instr sta dur inL inR outL outR rvbL rvbR wetL wetR rollL rollR diffL diffR
 //p1 p2 p3 p4 p5 p6 p7 p8  p9  p10 p11 p12  p13  p14 p15
-i 97 0  36 7  8  10 11 0.4 0.4 .2  .2  2000 2000 .8  .8
+i 97 0  165 7  8  10 11 0.4 0.4 .2  .2  2000 2000 .8  .8
 
 // INSTRUMENT 98
 // REVERB 2  Bass  Bass
 // instr sta dur in out rvb wet roll diff
 //p1 p2 p3 p4 p5 p6  p7 p8   p9
-i 98 0  36 9  12 1.0 .3 1200 .5
+i 98 0  165 9  12 1.0 .3 1200 .5
 
 // 6 CHANNEL MIXER
 
@@ -1462,6 +1462,6 @@ i 98 0  36 9  12 1.0 .3 1200 .5
 // In/Gain/Pan i      g  i      g  i        g    i        g        p      i        g        p      i        g        p
 // P1    p2  p3 p4   p5  p6   p7  p8     p9 p10   p11   p12  p13   p14   p15 p16   p17   p18
 // ins   sta dur
-i 100 0 36 1 .09 2 .09 3 .1 10 .8 .35 11 .8 .65 12 .5 .4
+i 100 0 165 1 .09 2 .09 3 .1 10 .8 .35 11 .8 .65 12 .5 .4
 </CsScore>
 </CsoundSynthesizer>

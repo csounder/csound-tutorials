@@ -481,7 +481,7 @@ t 0 30
 // What I want here is just intonation C major 7, G major 7, G 7, C major with voice leading.
 
 i 1 0 60 60 1  1  60 -0.875
-i 1 0 36 60 3  2  60 0.000
+i 1 0 180 60 3  2  60 0.000
 i 1 0 60 60 28 15 60 0.875
 // i 1 0 60 60 28 8 60 0.5
 

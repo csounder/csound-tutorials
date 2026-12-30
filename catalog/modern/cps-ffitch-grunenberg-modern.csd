@@ -60,11 +60,11 @@ common:
   a5:a = a4 * (a1 + a2 + a3)
   a6:a = a5 * p7
   a7:a = a5 * (1 - p7)
-  outs a6, a7
+  outs a6*8, a7*8
   // ; Delay these signals to provide a little of the effect
   a8:a = delay1(a7 * p7)
   a9:a = delay1(a7 * (1 - p7))
-  outs a8, a9
+  outs a8*8, a9*8
   gsnd = gsnd + a5 * 0.25
 endin
 
@@ -95,17 +95,17 @@ instr 6
   a5:a = a4 * (a1 + a2 + a3)
   a6:a = a5 * p6
   a7:a = a5 * (1 - p6)
-  outs a6, a7
+  outs a6*8, a7*8
   // ; Delay these signals to provide a little of the effect
   a8:a = delay1(a7 * p6)
   a9:a = delay1(a7 * (1 - p6))
-  outs a8, a9
+  outs a8*8, a9*8
   gsnd = gsnd + a5 * 0.1
 endin
 
 instr 99
   sig:a = reverb(gsnd, p4)
-  outs sig, sig
+  outs sig*8, sig*8
   gsnd = 0
 endin
 </CsInstruments>
@@ -121,8 +121,8 @@ t0 600
 // i4/5   Start   dur     baseamp ampinc  Noise           loc             Timbre
 // i9     Start   dur     amp     Noise           loc
 
-i 99 1   36 0.8
-i 99 766 36 20
+i 99 1   766 0.8
+i 99 766 150 20
 
 i 6 1.000   0.652 .0126  967   0.37
 i 6 1.652   0.895 .0126  974   0.37

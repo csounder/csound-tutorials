@@ -80,7 +80,7 @@ instr 3                                // instrument to play guitar sample with 
   sig = (sig * env1 + (a1 + a2 + a3) * env2) * maxamp
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.891, sigr*0.891
   gverbl = gverbl + sigl * 0.1
   gverbr = gverbr + sigr * 0.1
 endin
@@ -132,7 +132,7 @@ instr 4                                // instrument to play a guitar convolved 
   sig = sig * env * maxamp
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.891, sigr*0.891
   gverbl = gverbl + sigl * 0.2
   gverbr = gverbr + sigr * 0.2
 endin
@@ -177,7 +177,7 @@ instr 5                                // plays back car horn sample with dopple
   sig:a = (orig + a1 + a2 + a3) * env * maxamp
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.891, sigr*0.891
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -208,7 +208,7 @@ instr 6                                // instrument to combine guitar and voice
   sig = sig * env * maxamp
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.891, sigr*0.891
   gverbl = gverbl + sigl * 0.2
   gverbr = gverbr + sigr * 0.2
 endin
@@ -237,7 +237,7 @@ instr 7                                // instrument to play electric bass sampl
   sig = sig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.891, sigr*0.891
   gverbl = gverbl + sigl * 0.25
   gverbr = gverbr + sigr * 0.25
 endin
@@ -268,7 +268,7 @@ instr 8                                // instrument to play guitar sample with 
   sig = (alp + abp * 50) * env * maxamp // mix them
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.891, sigr*0.891
   gverbl = gverbl + sigl * 0.2
   gverbr = gverbr + sigr * 0.2
 endin
@@ -300,7 +300,7 @@ instr 9                                // instrument to play and distort bass sa
   sig = sig * maxamp * env
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.891, sigr*0.891
   gverbl = gverbl + sigl * 0.5
   gverbr = gverbr + sigr * 0.5
 endin
@@ -327,7 +327,7 @@ instr 10                               // instrument to play a glock sample
   sig = sig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.891, sigr*0.891
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -351,7 +351,7 @@ instr 12                               // instrument to play gong sample
   sig:a = orig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.891, sigr*0.891
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -360,7 +360,7 @@ endin
 instr 99                               // reverb instrument, runs always, must be numbered last
   verbl:a = reverb(gverbl, 2)          // use different reverb algorithms
   verbr:a = reverb2(gverbr, 1.5, 0.3)  // for left and right channels
-  outs verbl * 0.2 + verbr * 0.05, verbl * 0.05 + verbr * 0.2
+  outs (verbl * 0.2 + verbr * 0.05)*0.891, (verbl * 0.05 + verbr * 0.2)*0.891
   gverbl = 0                           // reinitialize global reverb variables
   gverbr = 0
 endin
@@ -379,7 +379,7 @@ t 0.000 212.001
 i 1  0  0    14.475016  // PITCH REF = BB 1ST OCTAVE (A=440)
 i 2  0  0.01 0.8       0.6 0.8  0.6  // SET LEVELS
 i 2  96 70   0.8       0.6 1.06 0.8  // CRESC. PART B
-i 99 0  36  // TURN ON REVERB
+i 99 0  184  // TURN ON REVERB
 
 // 1   2         3    4    5    6    7    8    9    10   11   12   13
 //instr start  dur   loud pitch ratio oct end pitch oct pan  attack bright

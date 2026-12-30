@@ -1847,7 +1847,7 @@ instr 1
   fr256a:a = right256r + right256s + right256t + right256u + right256v + right256x + right256y
   fr256b:a = right256z + right256za + right256zb + right256zc + right256zd + right256ze + right256zf + right256zg
 
-  outs (afl + fl128 + fl256a + fl256b) / 6425, (afr + fr128 + fr256a + fr256b) / 6425
+  outs ((afl + fl128 + fl256a + fl256b) / 6425)*0.06, ((afr + fr128 + fr256a + fr256b) / 6425)*0.06
 
 endin
 
@@ -3577,7 +3577,7 @@ instr 2
 
   overall:k = linseg:k(0, p137, 1, 0.1, 1)                // <----------p137 is not relative time, not p3*whatever fraction, but seconds
 
-  outs (af * overall * p138) / 6425, (af * overall * p139) / 6425
+  outs ((af * overall * p138) / 6425)*0.06, ((af * overall * p139) / 6425)*0.06
 
   // garvb   =      garvb + af*koverall*.2
 endin
@@ -5308,7 +5308,7 @@ instr 33
 
   overall:k = linseg:k(0, p137, 1, 0.1, 1)                // <----------p137 is not relative time, not p3*whatever fraction, but seconds
 
-  outs (af * overall * p138 * 0.5) / 6425, (af * overall * p139 * 0.5) / 6425
+  outs ((af * overall * p138 * 0.5) / 6425)*0.06, ((af * overall * p139 * 0.5) / 6425)*0.06
 
   // garvb   =      garvb + af*koverall*.2
 endin
@@ -5360,7 +5360,7 @@ instr 4
   panleft:a = 1 - p33
   // general volume
 
-  outs (arf * volf * panleft) / 6425, (arf * volf * panright) / 6425
+  outs ((arf * volf * panleft) / 6425)*0.06, ((arf * volf * panright) / 6425)*0.06
 
   // reverb modulator
   klinseg:k = linseg:k(1, p3 * 0.5, 1, p3 * 0.5, 0.01)
@@ -5410,7 +5410,7 @@ instr 5
 
   arf:a = ar1 + ar2 + ar3 + ar4 + ar5
   volf:k = linseg:k(0, p3 * 0.1, 1, p3 * 0.5, 1, p3 * 0.4, 0)
-  outs (arf * volf) / 6425, (arf * volf) / 6425
+  outs ((arf * volf) / 6425)*0.06, ((arf * volf) / 6425)*0.06
 
   // ga1  = ga1
 
@@ -5465,7 +5465,7 @@ instr 6
 
   arf:a = ar1 + ar2 + ar3 + ar4 + ar5
   volf:k = linseg:k(0, p3 * 0.1, 1, p3 * 0.8, 1, p3 * 0.1, 0)
-  outs (arf * volf) / 6425, (arf * volf) / 6425
+  outs ((arf * volf) / 6425)*0.06, ((arf * volf) / 6425)*0.06
 
   // ga1  = ga1
 
@@ -5491,7 +5491,7 @@ instr 10                                                  // no usar expseg en c
   // overal volume
   // klinseg
   fvol:k = linseg:k(1, 50, 1, 10, 0)
-  outs (filter6 * fvol) / 6425, (filter6 * fvol) / 6425
+  outs ((filter6 * fvol) / 6425)*0.06, ((filter6 * fvol) / 6425)*0.06
 
 endin
 
@@ -5521,7 +5521,7 @@ instr 99
   grvb = 0
   // volume
   klinseg:k = linseg:k(0, 20, 1, 1, 1)
-  outs (filter17 * klinseg) / 6425, (filter17 * klinseg) / 6425
+  outs ((filter17 * klinseg) / 6425)*0.06, ((filter17 * klinseg) / 6425)*0.06
 endin
 
 instr 100
@@ -5549,7 +5549,7 @@ instr 100
   filter17:a = butterlp(filter16, 4200)
   klinseg:k = linseg:k(0, 20, 1, 1, 1)
 
-  outs (filter17 * klinseg) / 6425, (filter17 * klinseg) / 6425
+  outs ((filter17 * klinseg) / 6425)*0.06, ((filter17 * klinseg) / 6425)*0.06
   grvb2 = 0
 endin
 
@@ -5561,7 +5561,7 @@ endin
 // rand-t freq |branch's freq distance from main line |volume's envelope (time and weight)>>>>>>>|frequencies|rand envelope|band's volume envelop
 //      2 4 8 16 32 64 128 256 |main line   |2 branches     |4 branches     |8 branches     |16 branches     |32 branches     |64 branches     |128 branches     |256 branches     |2   4  8  16  32  64  128  256  |              |kvol3      |kvol7      |kvol8      |kvol16      |kvol32      |kvol64      |kvol128     |kvol256
 
-i 1 0 36 50 900 100 100.1 99 100.5 99.5 100.75 99.75 100.25 .0166 500 .9504 .033 .05 0 .01 400 .87
+i 1 0 100 50 900 100 100.1 99 100.5 99.5 100.75 99.75 100.25 .0166 500 .9504 .033 .05 0 .01 400 .87
     .03 .15 0 .025 300 .7917 .0333 .23 0 .02 250 0.717 .033 .31 0 .02 200 .637 .033 .38 0 .02 100
     .567 .0333 .45 0 .02 60 .43 .1 .52 0 .02 60 .36 .1 .59 0 .02 40 .29 .1 .05 0.1666 .19 .05 .23
     .05 .31 .05 .38 .05 .45 .05 .52 .05 .59 .05 1 1 1 1 1 1 1 1 .165 1 .1 0 .735 1 .3 1 .1 0 0 1 .4
@@ -6095,9 +6095,9 @@ i 33 324 29 60 70 . . . . . . . . .0166 200 .9504 .033 .025 0 .075 . .87 .03 .15
     .05 .59 .05 0 .33 0 .33 0 .33 0 1 .165 1 .1 0 .735 1 .3 1 .1 0 0 1 .4 1 .1 0 0 1 .4 1 .1 0 0 1
     .5 1 .1 0 0 1 .6 1 .1 0 0 1 .7 1 .1 0 0 1 1 1 .1 1 1 .001 .5 .5
 
-i 45 0 36
+i 45 0 380
 
-i 99  0 36
-i 100 0 36
+i 99  0 270
+i 100 0 270
 </CsScore>
 </CsoundSynthesizer>

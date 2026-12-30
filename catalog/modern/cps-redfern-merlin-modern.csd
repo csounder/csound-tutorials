@@ -25,7 +25,7 @@ ipitch    =         p5  // pitchscale
 
 a1        diskgrain "goth-guitar.wav", 1, ifreq, ipitch, igrsize, ips*istr, 1, iolaps
 kenv      linen     1, p3/4, p3, p3/4
-          outs      kenv*a1, kenv*a1
+          outs      (kenv*a1)*0.861, (kenv*a1)*0.861
 
           endin
 
@@ -47,7 +47,7 @@ kdel      rspline   0.01, 0.1, 0.1, 0.5
 // bow pressure parameter delayed by a varying time in the right channel
 kpres     vdel_k    kpres, kdel, 0.2, 2
 aSigR     wgbow     kamp, kfreq, kpres, krat, kvibf, kvibamp, giSine, iminfreq
-          outs      aSigL, aSigR
+          outs      aSigL*0.861, aSigR*0.861
           endin
 </CsInstruments>
 <CsScore>
@@ -61,13 +61,13 @@ i 1 + 20 0.01 1.0
 i 1 + 50 0.25 0.77
 i 1 + 30 0.77 1.6
 
-i 2 10 36 70  0.03 0.1
-i 2 10 36 85  0.03 0.1
-i 2 10 36 100 0.03 0.09
-i 2 10 36 135 0.03 0.09
-i 2 10 36 170 0.02 0.09
-i 2 10 36 202 0.04 0.1
-i 2 10 36 233 0.05 0.11
+i 2 10 180 70  0.03 0.1
+i 2 10 180 85  0.03 0.1
+i 2 10 180 100 0.03 0.09
+i 2 10 180 135 0.03 0.09
+i 2 10 180 170 0.02 0.09
+i 2 10 180 202 0.04 0.1
+i 2 10 180 233 0.05 0.11
 e
 </CsScore>
 </CsoundSynthesizer>

@@ -126,7 +126,7 @@ instr 1                                                   // sound that "cut its
   sig1f11:a = butterhp(sig1f10, llinseg)
   sig1f12:a = butterhp(sig1f11, llinseg)
 
-  outs (sig * (1 - panning) + sig1f12 * panning) / 32768, (sig1f12 * (1 - panning) + sig * panning) / 32768
+  outs ((sig * (1 - panning) + sig1f12 * panning) / 32768)*0.891, ((sig1f12 * (1 - panning) + sig * panning) / 32768)*0.891
 
   grvbsig = grvbsig + sig * (1 - panning) + sig1 * panning
   grvbsig0 = grvbsig0 + sig1 * (1 - panning) + sig * panning
@@ -155,7 +155,7 @@ instr 2                                                   // ------------------N
   noise1h2:a = butterbp(noise1h, 920, band)
   noise1h3:a = butterbp(noise1h2, 920, band)
 
-  outs ((noise1f3 + noise1g3 + noise1h3) * 2) / 32768, (noise1f3 * 0) / 32768
+  outs (((noise1f3 + noise1g3 + noise1h3) * 2) / 32768)*0.891, ((noise1f3 * 0) / 32768)*0.891
 
 endin
 
@@ -195,7 +195,7 @@ inarmonic:
 
   panning:k = p12
 
-  outs ((sig0 + sig1 + sig2 + sig3) * panning) / 32768, ((sig0 + sig1 + sig2 + sig3) * (1 - panning)) / 32768
+  outs (((sig0 + sig1 + sig2 + sig3) * panning) / 32768)*0.891, (((sig0 + sig1 + sig2 + sig3) * (1 - panning)) / 32768)*0.891
 
   grvbsig3 = grvbsig + (sig0 + sig1 + sig2 + sig3) * (1 - panning)
   grvbsig03 = grvbsig0 + (sig0 + sig1 + sig2 + sig3) * panning
@@ -218,7 +218,7 @@ armonic:
 
   panning = p12
 
-  outs ((sig0 + sig1 + sig2 + sig3) * panning) / 32768, ((sig0 + sig1 + sig2 + sig3) * (1 - panning)) / 32768
+  outs (((sig0 + sig1 + sig2 + sig3) * panning) / 32768)*0.891, (((sig0 + sig1 + sig2 + sig3) * (1 - panning)) / 32768)*0.891
 
   grvbsig3 = grvbsig + (sig0 + sig1 + sig2 + sig3) * (1 - panning)
   grvbsig03 = grvbsig0 + (sig0 + sig1 + sig2 + sig3) * panning
@@ -275,7 +275,7 @@ left:
   randpann:k = randi:k(linsegpann, 0.1, p5 * 0.01)
   panning:k = randpann + 0.5
   // Outs
-  outs (filter12 * volume * panning * (1 - oscil2)) / 32768, (filter12 * volume * (1 - panning) * oscil2) / 32768
+  outs ((filter12 * volume * panning * (1 - oscil2)) / 32768)*0.891, ((filter12 * volume * (1 - panning) * oscil2) / 32768)*0.891
 
   grvbsig4l = grvbsig4l + filter12 * volume * panning * (1 - oscil2)
   grvbsig4r = grvbsig4r + 0.5 * filter12 * volume * (1 - panning) * oscil2
@@ -322,7 +322,7 @@ right:
   panning = randpann + 0.5
 
   // Outs
-  outs (filter12 * volume * panning * oscil2) / 32768, (filter12 * volume * (1 - panning) * (1 - oscil2)) / 32768
+  outs ((filter12 * volume * panning * oscil2) / 32768)*0.891, ((filter12 * volume * (1 - panning) * (1 - oscil2)) / 32768)*0.891
 
   grvbsig4r = grvbsig4r + 0.5 * filter12 * volume * (1 - panning) * (1 - oscil2)
   grvbsig4l = grvbsig4l + 0.5 * filter12 * volume * panning * oscil2
@@ -401,7 +401,7 @@ down:
   pannfinal:k = panning0 + rand0
 
   volume:k = linseg:k(20, p3 * 0.2, 60, p3 * 0.3, 350, p3 * 0.5, 350)
-  outs (filter24 * volume * pannfinal) / 32768, (filter24 * volume * (1 - pannfinal)) / 32768
+  outs ((filter24 * volume * pannfinal) / 32768)*0.891, ((filter24 * volume * (1 - pannfinal)) / 32768)*0.891
 
   grvbsig5d = grvbsig5d + filter24 * 3
 
@@ -466,7 +466,7 @@ up:
   grvbsig5u1 = grvbsig5u1 + filter24 * 3
 
   volume = linseg:k(20, 23, 90, 8, 200, 5, 40, 23.2, 140)
-  outs (filter24 * volume * (1 - pannfinal)) / 32768, (filter24 * volume * pannfinal) / 32768
+  outs ((filter24 * volume * (1 - pannfinal)) / 32768)*0.891, ((filter24 * volume * pannfinal) / 32768)*0.891
 
 finalout:
 endin
@@ -480,7 +480,7 @@ instr 97                                                  // reverb that disappe
   // Panning
 
   gen:k = linseg:k(1, 16, 1, 4, 0, 40, 0)
-  outs ((sigru + sigd) * gen) / 32768, ((sigru + sigd) * gen) / 32768
+  outs (((sigru + sigd) * gen) / 32768)*0.891, (((sigru + sigd) * gen) / 32768)*0.891
 
   grvbsig5d = 0
   grvbsig5u = 0
@@ -492,7 +492,7 @@ instr 93
   sigr0:a = reverb(grvbsig03 * 0.3, 3)
   sigr:a = reverb(grvbsig3 * 0.3, 3)
 
-  outs sigr0 / 32768, sigr / 32768
+  outs (sigr0 / 32768)*0.891, (sigr / 32768)*0.891
 
   grvbsig3 = 0
   grvbsig03 = 0
@@ -507,7 +507,7 @@ instr 98                                                  // reverb que aparece
 
   sides:k = linseg:k(0, 13, 0, 5, 1, 30, 1)
 
-  outs (sigd * sides) / 32768, (sigru * sides) / 32768
+  outs ((sigd * sides) / 32768)*0.891, ((sigru * sides) / 32768)*0.891
 
   grvbsig5d1 = 0
   grvbsig5u1 = 0
@@ -520,7 +520,7 @@ instr 99
 
   linseg2:k = expseg:k(3, 28, 3, 0.5, 1, 6, 3, 30, 3)
   sigr0:a = reverb(grvbsig0 * 0.3, linseg2)
-  outs sigr / 32768, sigr0 / 32768
+  outs (sigr / 32768)*0.891, (sigr0 / 32768)*0.891
 
   grvbsig = 0
   grvbsig0 = 0
@@ -549,7 +549,7 @@ instr 104                                                 // reverb que aparece
 
   // amplitude
 
-  outs (filter24 * amp) / 32768, (filter18 * amp) / 32768
+  outs ((filter24 * amp) / 32768)*0.891, ((filter18 * amp) / 32768)*0.891
 
 endin
 </CsInstruments>
@@ -827,6 +827,6 @@ i 5 .   .   55.5 500 200 5000 1000 .
 
 i 98  262 50
 i 100 262 50
-i 99  0.  36
+i 99  0.  350
 </CsScore>
 </CsoundSynthesizer>

@@ -235,7 +235,7 @@ endin
 // f6 0 8192 9 .5 1 0 ;half of a sin
 // f7 0 8192 10 1 .2 0 .06 0 .4 ;quasi square
 
-i 99 0 36 7 .5
+i 99 0 180 7 .5
 
 // i1                      amp       a         d         r         clmx fn        bff       bwth hff       rsend     L         R
 // i2                      amp       a         d         r         clmx fn        bff       bwth lff       rsend     L         R         note

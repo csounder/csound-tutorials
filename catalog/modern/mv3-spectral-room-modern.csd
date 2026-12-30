@@ -53,7 +53,7 @@ instr 2  // reverb
 endin
 </CsInstruments>
 <CsScore>
-i 1 0 36
-i 2 0 36
+i 1 0 100
+i 2 0 100
 </CsScore>
 </CsoundSynthesizer>

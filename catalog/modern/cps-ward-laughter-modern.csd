@@ -56,7 +56,7 @@ instr 1
   kphase1 = kphase1 + ncr * ksmps // update for next k
   k2:k = oscil:k(sc1, 1 / p3, p12)
   al:a = (sig1 * k2) * 30000
-  outs al / 32768, ar / 32768
+  outs (al / 32768)*0.891, (ar / 32768)*0.891
   gavr = (ar * rgr) + gavr
   gavl = (al * rgl) + gavl
 endin
@@ -77,7 +77,7 @@ instr 2
   k9:k = oscil:k(k7, p19, 5)
   a1:a = oscil:a(k1, p4 + k4 + k8, p5)
   a2:a = oscil:a(k2, p6 + k5 + k9, p7)
-  outs a1 / 32768, a2 / 32768
+  outs (a1 / 32768)*0.891, (a2 / 32768)*0.891
   grvbsig1 = grvbsig1 + a1 * rvgain1
   grvbsig2 = grvbsig2 + a2 * rvgain2
 endin
@@ -105,7 +105,7 @@ instr 3
   a12:a = butterbp(a11, k2, 50)
   a13:a = butterbr(a12, k5, 25)
   a14:a = balance(a13, a11)
-  outs a4 / 32768, a14 / 32768
+  outs (a4 / 32768)*0.891, (a14 / 32768)*0.891
 endin
 
 instr 4
@@ -119,7 +119,7 @@ instr 4
   k4:k = oscil:k(k3, p5, p11)
   a1:a = oscil:a(idb, k2 + 0.15, 1, p14)
   a2:a = oscil:a(db1, k4 + 0.15, 1, p15)
-  outs a1 / 32768, a2 / 32768
+  outs (a1 / 32768)*0.891, (a2 / 32768)*0.891
   gllp = a1 * p12
   gllp2 = a2 * p13
 endin
@@ -147,7 +147,7 @@ instr 5
   a12:a = butterbp(a11, k2, 50)
   a13:a = butterbr(a12, k5, 25)
   a14:a = balance(a13, a11)
-  outs a4 / 32768, a14 / 32768
+  outs (a4 / 32768)*0.891, (a14 / 32768)*0.891
   gllp = a4 * p10
   gllp2 = a14 * p10
 endin
@@ -167,7 +167,7 @@ instr 94
   lp5:a = alpass(lp4, (6 * 0.643), hz5)
   lp6:a = alpass(lp5, (6 * 0.531), hz6)
   env:a = linen:a(lp6, 0.003, p3, 0.4)
-  outs env / 32768, (env * 0) / 32768
+  outs (env / 32768)*0.891, ((env * 0) / 32768)*0.891
   gllp = 0
 endin
 
@@ -186,21 +186,21 @@ instr 95
   lp5:a = alpass(lp4, (1.6 * 0.643), hz5)
   lp6:a = alpass(lp5, (1.6 * 0.531), hz6)
   env:a = linen:a(lp6, 0.003, p3, 0.2)
-  outs (env * 0) / 32768, env / 32768
+  outs ((env * 0) / 32768)*0.891, (env / 32768)*0.891
   gllp2 = 0
 endin
 
 instr 96
   rvtime:i = p4
   a1:a = reverb2(grvbsig1, rvtime, 0.5)
-  outs a1 / 32768, ((a1) * 0) / 32768
+  outs (a1 / 32768)*0.891, (((a1) * 0) / 32768)*0.891
   grvbsig1 = 0
 endin
 
 instr 97
   rvtime:i = p4
   a1:a = reverb2(grvbsig2, rvtime, 0.25)
-  outs ((a1) * 0) / 32768, a1 / 32768
+  outs (((a1) * 0) / 32768)*0.891, (a1 / 32768)*0.891
   grvbsig2 = 0
 endin
 
@@ -208,7 +208,7 @@ instr 98
   dur:i = p3
   rvt:i = p4
   a1:a = reverb2(gavl, rvt, 0.45)
-  outs a1 / 32768, (a1 * 0) / 32768
+  outs (a1 / 32768)*0.891, ((a1 * 0) / 32768)*0.891
   gavl = 0
 endin
 
@@ -216,7 +216,7 @@ instr 99
   dur:i = p3
   rvt:i = p4
   a1:a = reverb2(gavr, rvt, 1)
-  outs (a1 * 0) / 32768, a1 / 32768
+  outs ((a1 * 0) / 32768)*0.891, (a1 / 32768)*0.891
   gavr = 0
 endin
 </CsInstruments>
@@ -225,8 +225,8 @@ endin
 i 94 0 27
 i 95 0 27
 //in st dur rvt
-i 96 0  36  4
-i 97 0  36  2
+i 96 0  177  4
+i 97 0  175  2
 //ins st dur db func at dec freq1 freq2 alpg
 i 5   0  2.1 80 2    .2 .2  .3    .25   1
 i 5   2  2.1 70 2    .2 .2  .25   .20   2
@@ -1142,10 +1142,10 @@ i 2   92   18.2 595    4     596    4     8     55  8     55  1     1     7   7 
 i 2   94   17.5 1410   4     1412   4     8     45  8     45  1     1     6   6   2   1   12  11  1
     2
 //ins st  dur  db func at dec freq1  freq2
-i 3   28  36   70 9    10 2   55.72  55.72
-i 3   .   36   70 9    10 2   55.92  55.25
-i 3   .   36   80 13   10 2   27.86  27.86
-i 3   .   36   70 9    10 2   27.96  27.56
+i 3   28  102.2   70 9    10 2   55.72  55.72
+i 3   .   102.2   70 9    10 2   55.92  55.25
+i 3   .   102.2   80 13   10 2   27.86  27.86
+i 3   .   102.2   70 9    10 2   27.96  27.56
 i 3   120 10   65 11   2  2   278.6  278.6
 i 3   120 10   60 11   2  2   279.2  277.9
 i 3   120 10   60 9    1  1   501.48 501.48

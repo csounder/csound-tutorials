@@ -107,7 +107,7 @@ instr 1
   gux2l = gux2l + (outl * send2)
   gux2r = gux2r + (outr * send2)
 
-  outs outl / 32768, outr / 32768
+  outs (outl / 32768)*0.501, (outr / 32768)*0.501
 
 endin
 
@@ -142,7 +142,7 @@ instr 2
   gux2l = gux2l + (sigl * send2)
   gux2r = gux2r + (sigr * send2)
 
-  outs sigl / 32768, sigr / 32768
+  outs (sigl / 32768)*0.501, (sigr / 32768)*0.501
 
 endin
 
@@ -187,7 +187,7 @@ instr 7
   gux2l = gux2l + (sigl * send2)
   gux2r = gux2r + (sigr * send2)
 
-  outs sigl / 32768, sigr / 32768
+  outs (sigl / 32768)*0.501, (sigr / 32768)*0.501
 
 endin
 
@@ -218,7 +218,7 @@ instr 9
   gux2l = outl * send2
   gux2r = outr * send2
 
-  outs outl / 32768, outr / 32768
+  outs (outl / 32768)*0.501, (outr / 32768)*0.501
 
 endin
 
@@ -253,7 +253,7 @@ instr 12
   gux2l = outl * send2
   gux2r = outr * send2
 
-  outs outl / 32768, outr / 32768
+  outs (outl / 32768)*0.501, (outr / 32768)*0.501
 
 endin
 
@@ -287,7 +287,7 @@ instr 99
   gux2l = gux2l + (phsrl * send2)
   gux2r = gux2r + (phsrr * send2)
 
-  outs phsrl / 32768, phsrr / 32768
+  outs (phsrl / 32768)*0.501, (phsrr / 32768)*0.501
 
   gux1l = 0
   gux1r = 0
@@ -329,7 +329,7 @@ instr 100
   block3r = bkr
   sigr = block2r
 
-  outs sigl / 32768, sigr / 32768
+  outs (sigl / 32768)*0.501, (sigr / 32768)*0.501
 
   gux2l = 0
   gux2r = 0
@@ -1464,7 +1464,7 @@ i 7 340.98 3 5.00 3000 0 . 1
 // CubeWater
 // p1 p2  p3  p4  p5  p6  p7  p8
 //    dur  gain iseed frq  krt  send2
-i 12 225 36 .12 1  .8 100 .4
+i 12 225 180 .12 1  .8 100 .4
 i 12 320 15 .2  .8 .3 200 1
 i 12 370 12 .1  .8 .1 300 1
 
@@ -1525,6 +1525,6 @@ i 99 400 .  .   .     .
 // Reverb / Dly
 // p1  p2 p3  p4  p5  p6  p7  p8
 //    dur  gain ifeedb lenght
-i 100 0 36 1.2 18 .8 3.25 .125
+i 100 0 440 1.2 18 .8 3.25 .125
 </CsScore>
 </CsoundSynthesizer>

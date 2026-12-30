@@ -305,17 +305,17 @@ t 0 50 20 50 20 80 72 92 84 92
 // comb delay
 // p1         p2   p3   p4  p5
 //instr strt dur dltime loopt
-i 97    0    36  6      .66
+i 97    0    320  6      .66
 
 // delay line
 // p1        p2   p3   p4
 //instr strt dur dltime
-i 98    0    36  .66
+i 98    0    320  .66
 
 // reverb settings
 // p1        p2   p3    p4       p5
 //instr strt dur rvbtime hfdif
-i 99    0    36  5       .4
+i 99    0    320  5       .4
 
 // noise instrument
 //i st dur amp freq pan

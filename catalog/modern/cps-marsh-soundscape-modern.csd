@@ -39,7 +39,7 @@ instr 199
   rvb1:a = nreverb(grvbl, rvbtim, hiatn)
   rvb2:a = nreverb(grvbr, rvbtim, hiatn)
 
-  outs rvb1 / 10570, rvb2 / 10570
+  outs (rvb1 / 10570)*0.851, (rvb2 / 10570)*0.851
 
   grvbl = 0
   grvbr = 0
@@ -67,7 +67,7 @@ instr 1
   sigl:a = sig * ipan
   sigr:a = sig * (1 - ipan)
 
-  outs sigl / 10570, sigr / 10570
+  outs (sigl / 10570)*0.851, (sigr / 10570)*0.851
 
   // send reverb
   grvbl = sigl * rvblvl
@@ -92,7 +92,7 @@ instr 2
   sigl:a = sig * ipan
   sigr:a = sig * (1 - ipan)
 
-  outs sigl / 10570, sigr / 10570
+  outs (sigl / 10570)*0.851, (sigr / 10570)*0.851
 
   // send reverb
   grvbl = sigl * rvblvl
@@ -125,7 +125,7 @@ instr 3
   sigl:a = (filt * env) * ipan
   sigr:a = (filt * env) * (1 - ipan)
 
-  outs sigl / 10570, sigr / 10570
+  outs (sigl / 10570)*0.851, (sigr / 10570)*0.851
 
   // send reverb
   grvbl = sigl * rvblvl
@@ -145,7 +145,7 @@ instr 4
   sig1:a = grain(amp, frq, 0.25, 8000, 30, 0.025, 1, 3, 1) // asynchronous granular synthesis
   sig2:a = grain(amp, (frq / 2) + 100, 0.21, 8000, 30, 0.05, 1, 3, 1) // asynchronous granular synthesis
 
-  outs sig1 / 10570, sig2 / 10570
+  outs (sig1 / 10570)*0.851, (sig2 / 10570)*0.851
 
   // send reverb
   grvbl = grvbl + sig1 * rvbgain
@@ -167,7 +167,7 @@ t 0 120
 
 // stereo reverb
 //ins st dur rvbtim hfroll
-i 199 0  36  5      .5
+i 199 0  150  5      .5
 
 // fm synth
 //ins st dur iamp ipan irvblvl iatck irel kcps xcar xmod kndx ifn
@@ -622,13 +622,13 @@ i .   .  .    .    8.00 1    .       .     .
 
 // filtered white noise
 //ins st dur amp frq atk rel  cf1 cf2 bw1 bw2 pan rvbsnd
-i 3   0  36  .5  800 .5  .999 200 400 800 30  0   .9
+i 3   0  140  .5  800 .5  .999 200 400 800 30  0   .9
 i .   .  .   .   700 .   .    .   .   .   .   1   .
 i .   .  .   .   600 .   .    .   .   .   .   .5  .
 
 // stereo chirps
 //ins st dur amp frq  rvbsnd
-i 4   0  36  .05 6000 .5
+i 4   0  120  .05 6000 .5
 
 e
 </CsScore>

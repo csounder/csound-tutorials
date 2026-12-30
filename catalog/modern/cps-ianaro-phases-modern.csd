@@ -83,7 +83,7 @@ instr 15                                                  // panning
   rtr2:k = sqrt(2) / 2 * cos(kpan2) - sin(kpan2)          // from roads "computer music tutorial"
   // outs gapan1*krtl, gapan1*(1-kpan1)+gapan2*kpan2   ; MIXED PANNING
   // outs gapan1*krtl+gapan2*krtl2, gapan1*krtr+gapan2*krtr2
-  outs gpan1 * pan1 + gpan2 * (1 - kpan2), gpan1 * (1 - pan1) + gpan2 * kpan2 // "hole in the middle" panning
+  outs (gpan1 * pan1 + gpan2 * (1 - kpan2))*0.741, (gpan1 * (1 - pan1) + gpan2 * kpan2)*0.741 // "hole in the middle" panning
 
 endin
 </CsInstruments>
@@ -100,11 +100,11 @@ f 3 0 16 2 6 7 5 8 5 6 4 8 4 5 9 7 6 7 1 10
 
 t 0 300
 
-i 13 0 36  // when p3=1500 "Negative Time?" occurs around time 427
+i 13 0 1311  // when p3=1500 "Negative Time?" occurs around time 427
 
-i 14 0 36  // when p3=1400 no errors occur
+i 14 0 1311  // when p3=1400 no errors occur
 
-i 15 0 36  // Total notecount of piece = 1580 (These #'s and errors apply to i13, i14 & i15
+i 15 0 1311  // Total notecount of piece = 1580 (These #'s and errors apply to i13, i14 & i15
 
 // a 0 0 1270
 

@@ -575,11 +575,11 @@ freqcont:
   ar1:a, ar2:a reverbsc sum1 * 0.32, sum2 * 0.32, revamp, srate * 0.5, srate, 0.7
 
   // output
-  outs (sum1 + ar2) / 32768, (sum2 + ar1) / 32768
+  outs ((sum1 + ar2) / 32768)*0.603, ((sum2 + ar1) / 32768)*0.603
 
 endin
 </CsInstruments>
 <CsScore>
-i 10 0 36
+i 10 0 120
 </CsScore>
 </CsoundSynthesizer>

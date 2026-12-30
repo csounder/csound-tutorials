@@ -101,7 +101,7 @@ endin
 // SEK 11/97
 
 //instr strt dur rvbtime hfdif
-i 99    0    36  8       .2
+i 99    0    117  8       .2
 
 // P1     p2      p3  p4      p5      p6      p7      p8      p9      p10     p11     p12     p13     p14
 //instr strt  dur frq  car  mod  kpan kndx kamp rvbsnd iphs ifn icps imeth

@@ -140,7 +140,7 @@ instr 116                                  // sound 4 - closed hi-hat
   aL = aL * gGain * gLevel
   aR = aR * gGain * gLevel
 
-  outs aL * 7.2, aR * 7.2
+  outs (aL * 7.2)*0.724, (aR * 7.2)*0.724
 
   chnmix aL * rnd(0.52), "reverbsendl"
   chnmix aR * rnd(0.41), "reverbsendr"
@@ -159,7 +159,7 @@ instr 117                                  // sound 5 - open hi-hat
   aL = aL * gGain * gLevel
   aR = aR * gGain * gLevel
 
-  outs aL * 7.2, aR * 7.2
+  outs (aL * 7.2)*0.724, (aR * 7.2)*0.724
 
   chnmix aL * rnd(0.62), "reverbsendl"
   chnmix aR * rnd(0.41), "reverbsendr"
@@ -176,7 +176,7 @@ instr 118                                  // SOUND 6 - snare-ish
   aL = aL * gGain * gLevel
   aR = aR * gGain * gLevel
 
-  outs aL * 7.2, aR * 7.2
+  outs (aL * 7.2)*0.724, (aR * 7.2)*0.724
 
   chnmix aL * rnd(0.22), "reverbsendl"
   chnmix aR * rnd(0.31), "reverbsendr"
@@ -193,7 +193,7 @@ instr 119                                  // sound 7
   aL = aL * gGain * gLevel
   aR = aR * gGain * gLevel
 
-  outs aL * 7.2, aR * 7.2
+  outs (aL * 7.2)*0.724, (aR * 7.2)*0.724
 
   chnmix aL * rnd(0.52), "reverbsendl"
   chnmix aR * rnd(0.41), "reverbsendr"
@@ -210,7 +210,7 @@ instr 120                                  // sound 8
   aL = aL * gGain * gLevel
   aR = aR * gGain * gLevel
 
-  outs aL * 7.2, aR * 7.2
+  outs (aL * 7.2)*0.724, (aR * 7.2)*0.724
 
   chnmix aL * rnd(0.42), "reverbsendl"
   chnmix aR * rnd(0.51), "reverbsendr"
@@ -224,12 +224,12 @@ instr 1000
   kfb:k init 0.8
   kcf:k init 8000
   al:a, ar:a reverbsc revl, revr, 0.98, 11000
-  outs al * 7.2, ar * 7.2
+  outs (al * 7.2)*0.724, (ar * 7.2)*0.724
   chnclear "reverbsendl", "reverbsendr"
 endin
 </CsInstruments>
 <CsScore>
-i 111       0 36
+i 111       0 900
 i 1000      0 36
 i "control" 0 36
 </CsScore>

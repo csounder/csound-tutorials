@@ -207,7 +207,7 @@ irvfqc    =         p29
 irvlev    =         p30
 aoutl     nreverb   asigl, irvtime, irvfqc
 aoutr     nreverb   asigr, irvtime, irvfqc
-          outs      asigl+(aoutl/irvlev), asigr+(aoutr/irvlev)
+          outs      (asigl+(aoutl/irvlev))*0.7, (asigr+(aoutr/irvlev))*0.7
 
           zacl      0, 16
 
@@ -238,7 +238,7 @@ t 0 55
 
 // channel 6-8: unused
 
-i 3099 0 36
+i 3099 0 445
 
 1 4 .5
 
@@ -260,13 +260,13 @@ i 3099 0 36
 
 // drone (starts 20b before chords, ends 20b after chords)
 
-i 4 0 36 .127 2 2 120 3 2 .02
+i 4 0 440 .127 2 2 120 3 2 .02
 
-i . 1 36 . . 3 . 2 1 .03
+i . 1 439 . . 3 . 2 1 .03
 
-i . 2 36 . . 4 . 2 1 .03
+i . 2 438 . . 4 . 2 1 .03
 
-i . 3 36 . . 5 . 1 1 .04
+i . 3 437 . . 5 . 1 1 .04
 
 // chord sequence...
 

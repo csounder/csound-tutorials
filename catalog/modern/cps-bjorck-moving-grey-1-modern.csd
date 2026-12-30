@@ -95,7 +95,7 @@ instr 1
   al:a = afm * rtl
   ar:a = afm * rtr
 
-  outs al / 5650, ar / 5650
+  outs (al / 5650)*0.339, (ar / 5650)*0.339
 
   grvbsig = grvbsig + (afm * rvbsnd)
 
@@ -134,7 +134,7 @@ instr 2
   al:a = filt2 * rtl
   ar:a = filt2 * rtr
 
-  outs al / 5650, ar / 5650
+  outs (al / 5650)*0.339, (ar / 5650)*0.339
 
   grvbsig = grvbsig + (filt2 * 0.15)
 
@@ -168,7 +168,7 @@ instr 3
   al:a = a3 * rtl
   ar:a = a3 * rtr
 
-  outs al / 5650, ar / 5650
+  outs (al / 5650)*0.339, (ar / 5650)*0.339
 
   grvbsig = grvbsig + (a3 * 0.08)
   gcomb = gcomb + (a3 * 0.9)
@@ -198,7 +198,7 @@ instr 4
   al:a = osc * rtl
   ar:a = osc * rtr
 
-  outs al / 5650, ar / 5650
+  outs (al / 5650)*0.339, (ar / 5650)*0.339
 
   grvbsig = grvbsig + (osc * 0.033)
 
@@ -209,7 +209,7 @@ endin
 instr 99
 
   a1:a = reverb2(grvbsig, p4, p5)
-  outs a1 / 5650, a1 / 5650
+  outs (a1 / 5650)*0.339, (a1 / 5650)*0.339
 
   grvbsig = 0
 
@@ -221,7 +221,7 @@ instr 98
 
   a1:a = delay(gsig, p4)                          // delay=1.25
   a2:a = delay(gsig, p4 * 2)                      // delay=2.50
-  outs a1 / 5650, a2 / 5650
+  outs (a1 / 5650)*0.339, (a2 / 5650)*0.339
 
   gsig = 0
 
@@ -238,7 +238,7 @@ instr 97
 
   a1:a = ar1 + (ar2 * 0.5)
   a2:a = (al1 * 0.2) + (al2 * 0.8)
-  outs a1 / 5650, a2 / 5650
+  outs (a1 / 5650)*0.339, (a2 / 5650)*0.339
 
   gcomb = 0
 
@@ -256,17 +256,17 @@ t 0 56
 // reverb
 // p1  p2   p3   p4   p5
 //instr strt dur rvbtime hfdif
-i 99    0    36  16      .3
+i 99    0    200  16      .3
 
 // delay line
 // p1  p2   p3   p4
 //instr strt dur dltime
-i 98    0    36  .708
+i 98    0    200  .708
 
 // comb delay line
 // p1         p2   p3   p4 p5
 //instr strt dur dltime loopt
-i 97    0    36  5      1
+i 97    0    200  5      1
 
 // FM instr
 // inst strt  dur  freq  amp   att dec  rel      ndxa ndxl ndxr ndxrl    moda modl modr  modst  modend pan1 pantime pan2 rvbsnd dlysnd

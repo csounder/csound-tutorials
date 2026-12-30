@@ -21,7 +21,7 @@ instr 1  // harpichord
   a2:a = pluck(p5 * 0.25, p4, 256, 0, 1, 1)
   a3:a = a1 + a2 * 0.5
   ga1 = ga1 + a3
-  outall a3
+  outall a3*0.398
 endin
 
 instr 99
@@ -30,14 +30,14 @@ instr 99
   // a5      delay ga1, .735, 0
   // a6      delay ga1, .375, 0
   a7:a = reverb(a3 + a3, 0.4)
-  outall (a3 + a4 + 0.125 * a7) * 0.1
+  outall ((a3 + a4 + 0.125 * a7) * 0.1)*0.398
   ga1 = 0
 endin
 
 // ;; harpsichord 2
 </CsInstruments>
 <CsScore>
-i 99 0 36
+i 99 0 218
 t 0 128
 i 1 4.00417   0.2250 285.42373 .981
 i 1 4.25417   0.2250 277.18263 .981

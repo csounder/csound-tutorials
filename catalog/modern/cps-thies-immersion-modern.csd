@@ -103,7 +103,7 @@ instr 1                                         // granular sample processor
   a3:a = rezzy(a1, fco1, res1, 0)
   a4:a = rezzy(a2, fco2, res2, 0)
 
-  outs a3 / 43691, a4 / 43691
+  outs (a3 / 43691)*0.891, (a4 / 43691)*0.891
 
   grvb = grvb + (a1 * rvbsnd)
 
@@ -178,7 +178,7 @@ instr 2                                         // FOF w/envelopes, vowel instr
   sig:a = (sig1 + sig2 + sig3 + sig4 + sig5) / 5
   sigsc:a = sig * amp
   a1:a = sigsc * ampenv
-  outs (a1 * panenv) / 43691, (a1 * (1 - panenv)) / 43691
+  outs ((a1 * panenv) / 43691)*0.891, ((a1 * (1 - panenv)) / 43691)*0.891
 
   grvb = grvb + (a1 * rvbsnd)
   gcmb = gcmb + (a1 * icmbsnd)
@@ -202,7 +202,7 @@ instr 3                                         // FM bell
   env:k = linseg:k(0, p3 * atk, 1)
   // ar     fmbell  kamp, kfreq, kc1, kc2, kvdepth, kvrate, ifn1, ifn2, ifn3, ifn4, ivfn
   sig:a = fmbell(amp * env, freq, kc1, kc2, vdepth, vrate, fn1, fn2, fn3, fn4, vfn)
-  outs sig / 43691, sig / 43691
+  outs (sig / 43691)*0.891, (sig / 43691)*0.891
   grvb = grvb + (sig * rvbsnd)
 endin
 
@@ -212,7 +212,7 @@ instr 198                                       // global comb
   loop:i = p5
   env:k = linen:k(1, 0.1, dur, 0.1)
   acomb:a = comb(gcmb, time, loop, 0)
-  outs (acomb * env) / 43691, (acomb * env) / 43691
+  outs ((acomb * env) / 43691)*0.891, ((acomb * env) / 43691)*0.891
   gcmb = 0
 endin
 
@@ -220,7 +220,7 @@ instr 199                                       // global reverb
   rvbtim:i = p4
   hiatn:i = p5
   rvb:a = nreverb(grvb, rvbtim, hiatn)
-  outs rvb / 43691, rvb / 43691
+  outs (rvb / 43691)*0.891, (rvb / 43691)*0.891
   grvb = 0
 endin
 </CsInstruments>
@@ -270,9 +270,9 @@ i 1  172 1.7  55 .  1      .  .  .  1   .   0   1.70 .   .   .   25  20  40  0  
 // FOF VOWEL CLICKS
 // P1      p2    p3    p4    p5   p6     p7     p8    p9    p10    p11   p12   p13   p14    p15   p16      p17   p18   p19   p20    p21
 //instr st dur amp fund1 fund2 oct1 oct2 ris  dur1 dec  olaps phs fmode pan rvbsnd cmbsnd table panfn panrt1 panrt2
-i 2     10 36  62  2     2     1    0    .003 .02  .007 50    0   1     1   .1     .9     35    3
+i 2     10 160  62  2     2     1    0    .003 .02  .007 50    0   1     1   .1     .9     35    3
     1      5
-i 2     50 36  52  2     5     0    .    .    .    .    50    0   .     0   .      .      25    7
+i 2     50 122  52  2     5     0    .    .    .    .    50    0   .     0   .      .      25    7
     120    60
 i 2     80 92  50  6     5     .    .    .    .    .    50    0   .     0   .      .      20    8
     160    90
@@ -445,12 +445,12 @@ i 3 171 . . 6.02 3 . .5 2 .2
 // GLOBAL COMB
 // p1     p2      p3      p4      p5
 //ins strt dur time loop
-i 198 0    36  20   .5
+i 198 0    174  20   .5
 
 // GLOBAL REVERB
 // p1        p2       p3    p4      p5
 //instr St Dur rvbtim hiatn
-i 199   0  36  1      .5
+i 199   0  200  1      .5
 e
 </CsScore>
 </CsoundSynthesizer>

@@ -167,7 +167,7 @@ s
 
 // REVERB
 // ins strt dur
-i 199 0 36
+i 199 0 122
 
 t 0 120
 

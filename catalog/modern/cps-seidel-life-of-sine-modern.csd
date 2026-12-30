@@ -44,7 +44,7 @@ instr 1        // oscillator 1
   aout:a = poscil3:a(env, freq, ifn)
 
   Left:a, Right:a pan_equal_power aout, ipan
-  outc Left, Right
+  outc Left*0.324, Right*0.324
 endin
 
 instr 2        // oscillator 2
@@ -60,7 +60,7 @@ instr 2        // oscillator 2
   aout:a = poscil3:a(env, freq * gkf2, ifn)
 
   Left:a, Right:a pan_equal_power aout, ipan
-  outc Left, Right
+  outc Left*0.324, Right*0.324
 endin
 
 instr 3        // oscillator 3
@@ -76,7 +76,7 @@ instr 3        // oscillator 3
   aout:a = poscil3:a(env, freq * gkf3, ifn)
 
   Left:a, Right:a pan_equal_power aout, ipan
-  outc Left, Right
+  outc Left*0.324, Right*0.324
 endin
 
 instr 4        // untitled
@@ -90,11 +90,11 @@ instr 5        // untitled
 endin
 </CsInstruments>
 <CsScore>
-i 1 0.0  36 -6.5 1 240 0    0.1 4
-i 2 5.0  36 -6.5 1 240 -0.4 0.1 4
-i 3 10.0 36 -6.5 1 240 0.4  0.1 4
-i 4 15.0 36 0.0  1 2
-i 5 15.0 36 0.0  1 3
+i 1 0.0  240 -6.5 1 240 0    0.1 4
+i 2 5.0  235 -6.5 1 240 -0.4 0.1 4
+i 3 10.0 230 -6.5 1 240 0.4  0.1 4
+i 4 15.0 225 0.0  1 2
+i 5 15.0 225 0.0  1 3
 e
 </CsScore>
 </CsoundSynthesizer>

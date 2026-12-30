@@ -35,7 +35,7 @@ instr 1                                       // wind generator
   anoise:a = rand:a(amp)
   sig:a = reson(anoise, icf + alfo * moddp, ibw)
   env:k = linseg:k(0, dur / 2, 1, dur / 2, 0)
-  outs env * sig, env * sig
+  outs (env * sig)*0.638, (env * sig)*0.638
 endin
 
 instr 2                                       // FM Synth
@@ -58,7 +58,7 @@ instr 2                                       // FM Synth
   carenv:k = linen:k(caramp, 0.01, dur, dur / 5)
   mod:a = oscili:a(modenv, carfrq / fcfmra, modfn)
   sig:a = oscili:a(carenv, carfrq + mod, carfn)
-  outs kpan * sig, (1 - kpan) * sig
+  outs (kpan * sig)*0.638, ((1 - kpan) * sig)*0.638
 endin
 
 instr 3                                       // bass
@@ -76,7 +76,7 @@ instr 3                                       // bass
   a2 = balance(a2, a1)
   k1 = (k1 * i3) * 8000
   a1 = reson(a2, 0., k1, 1, 0)
-  outs a1, a1
+  outs a1*0.638, a1*0.638
   grvb = grvb + (a1 * p8)
 endin
 
@@ -105,7 +105,7 @@ instr 4                                       // arpeggio
   a8:a = oscili:a(mpenv, cpspch(p4) - i3, 7)
   a9:a = oscili:a(mpenv, cpspch(p4) - i4, 7)
   mix:a = a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8 + a9
-  outs mix, mix
+  outs mix*0.638, mix*0.638
   grvb = grvb + (mix * p7)
 endin
 
@@ -113,7 +113,7 @@ instr 99                                      // global reverb
   dur:i = p3
   rvbtim:i = p4
   rvb:a = reverb(grvb, rvbtim)
-  outs rvb, rvb
+  outs rvb*0.638, rvb*0.638
   grvb = 0
 endin
 </CsInstruments>
@@ -121,7 +121,7 @@ endin
 // a 0 0 68
 t 0 90
 // st dur rtime ; global reverb
-i 99 0 36 1.5
+i 99 0 132 1.5
 
 // st dur amp modrt moddp cf ibw ; wind
 i 1 0   40 .000519 1   300 600 50

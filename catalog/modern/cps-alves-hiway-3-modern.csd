@@ -69,7 +69,7 @@ instr 3                              // guitar sample with resonant upper octave
   sig:a = (acomb + filt) * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl * 0.1
   gverbr = gverbr + sigr * 0.1
 endin
@@ -122,7 +122,7 @@ instr 4                              // instrument to play a guitar convolved wi
   sig = sig * env * maxamp
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl * 0.2
   gverbr = gverbr + sigr * 0.2
 endin
@@ -168,7 +168,7 @@ instr 5                              // plays back car horn sample with doppler-
   sig:a = (orig + a1 + a2 + a3) * env * maxamp
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -198,7 +198,7 @@ instr 6                              // instrument to play a combed distorted gu
   sig = sig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl * 0.2
   gverbr = gverbr + sigr * 0.2
 endin
@@ -231,7 +231,7 @@ instr 7                              // instrument to ring modulate glock sample
   sig = (sig * 0.2 + carf * 2) * maxamp * cenv // mix modulated signal
   sigl:a = sig * ipan * glevell      // with original
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl * 0.2
   gverbr = gverbr + sigr * 0.2
 endin
@@ -260,7 +260,7 @@ instr 8                              // instrument to play glock sample
   sig = sig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl * 0.1
   gverbr = gverbr + sigr * 0.1
 endin
@@ -293,7 +293,7 @@ instr 9                              // instrument to play and distort bass samp
   sig = sig * maxamp * env
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl * 0.5
   gverbr = gverbr + sigr * 0.5
 endin
@@ -320,7 +320,7 @@ instr 10                             // instrument to play glock sample with ran
   sig = sig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl * 1.7
   gverbr = gverbr + sigr * 1.5
 endin
@@ -344,7 +344,7 @@ instr 11                             // drum-like sound
   sig:a = orig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl * 0.01      // minimum reverb send for drum
   gverbr = gverbr + sigr * 0.01
 endin
@@ -368,7 +368,7 @@ instr 12                             // instrument to play gong sample
   sig:a = orig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl * 0.71, sigr * 0.71
+  outs (sigl * 0.71)*0.871, (sigr * 0.71)*0.871
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -377,7 +377,7 @@ endin
 instr 99                             // reverb instrument, runs always, must be numbered last
   verbl:a = reverb(gverbl, 2)        // use different reverb algorithms
   verbr:a = reverb2(gverbr, 1.5, 0.3) // for left and right channels
-  outs (verbl * 0.2 + verbr * 0.05) * 0.71, (verbl * 0.05 + verbr * 0.2) * 0.71
+  outs ((verbl * 0.2 + verbr * 0.05) * 0.71)*0.871, ((verbl * 0.05 + verbr * 0.2) * 0.71)*0.871
   gverbl = 0                         // reinitialize global reverb variables
   gverbr = 0
 endin
@@ -394,7 +394,7 @@ t 0.000 212.001
 
 // SECTION 3 -- MEASURE 120
 i 1  0 0.01 16.88751  // PITCH REF = C# 1ST OCTAVE (A=440)
-i 99 0 36  // TURN ON REVERB
+i 99 0 230  // TURN ON REVERB
 
 // 1   2         3    4    5    6    7    8    9    10   11   12   13
 //instr start dur  loud pitch ratio oct end pitch oct pan endpan bright

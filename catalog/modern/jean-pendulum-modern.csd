@@ -225,8 +225,8 @@ endin
 <CsScore>
 i 1999 0 16  // stops after 16 seconds
 // f0 z
-i "Play" 0 36
-i "Room" 0 36
-i "Long" 0 36
+i "Play" 0 360
+i "Room" 0 365
+i "Long" 0 380
 </CsScore>
 </CsoundSynthesizer>

@@ -71,9 +71,9 @@ endin
 <CsScore>
 // Table #1 a sine wave.
 // Play Instrument #1 for 10 seconds.
-i 1 0 36
-i 1 1 36
-i 1 2 36
+i 1 0 100
+i 1 1 100
+i 1 2 100
 e
 </CsScore>
 </CsoundSynthesizer>

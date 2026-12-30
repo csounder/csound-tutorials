@@ -66,7 +66,7 @@ instr 1
   sig:a = oscil:a(env + lfot, frq + lfov, 1)              // generates sinewave
   outl:a = sig * ipan                                     // output with panning (0=hard right)
   outr:a = sig * (1 - ipan)
-  outs outl / 32768, outr / 32768
+  outs (outl / 32768)*0.851, (outr / 32768)*0.851
   grvbl = grvbl + (0.1 * outl)                            // global sends to dedicated reverb (instr 99)
   grvbr = grvbr + (0.1 * outr)
 endin
@@ -96,7 +96,7 @@ instr 2
   ddr:a = (grainr + filtr) * (amp * 0.2)                  // adds the granular texture to the filtered noise
 
   // Output
-  outs ddl / 32768, ddr / 32768
+  outs (ddl / 32768)*0.851, (ddr / 32768)*0.851
   gscan = gscan + (ddl * 0.001)
 endin
 
@@ -118,7 +118,7 @@ instr 3
   // Sound Generation and Output
   ain:a = fof(15000 * env, 100, kfrq, oct, 20, 0.01, 0.02, 0.007, 5, 1, 4, dur)
   filt:a = butterlp(ain, ifrq * 0.85)
-  outs (filt * kpan * amp) / 32768, (filt * (1 - kpan) * amp) / 32768
+  outs ((filt * kpan * amp) / 32768)*0.851, ((filt * (1 - kpan) * amp) / 32768)*0.851
 endin
 
 // Big bell--another variation on the original Risset bell
@@ -186,7 +186,7 @@ instr 4
   dd2:a = sig7 + sig8 + sig9 + sig11
   add:a = dd1 + dd2
   aout:a = add
-  outs aout / 32768, aout / 32768
+  outs (aout / 32768)*0.851, (aout / 32768)*0.851
 
   grvbl = grvbl + (0.1 * aout)                            // global sends to dedicated reverb (instr 99)
   grvbr = grvbr + (0.1 * aout)
@@ -210,7 +210,7 @@ instr 5
   // Sound Generation and Output
   ain:a = fof(15000 * env, 100, kfrq, oct, 20, 0.01, 0.02, 0.007, 5, 1, 4, dur)
   filt:a = butterlp(ain, ifrq * 0.85)
-  outs (filt * kpan * amp) / 32768, (filt * (1 - kpan) * amp) / 32768
+  outs ((filt * kpan * amp) / 32768)*0.851, ((filt * (1 - kpan) * amp) / 32768)*0.851
 endin
 
 // angry drone
@@ -232,7 +232,7 @@ instr 6
   a4r:a = harmon(a2, kfrq, 0.1, 1.1, 0.9, 0, 110, 0.1)
   mixl:a = add + (a4l * harmgain)
   mixr:a = add + (a4r * harmgain)
-  outs mixl / 32768, mixr / 32768
+  outs (mixl / 32768)*0.851, (mixr / 32768)*0.851
   ga1 = mixl * 0.8
   ga2 = mixr * 0.8
 endin
@@ -249,7 +249,7 @@ instr 7
   env:k = expseg:k(0.001, dur * 0.2, 1, dur * 0.5, 1, dur * 0.3, 0.001)
   aout:a = scan * env
 
-  outs aout / 32768, aout / 32768
+  outs (aout / 32768)*0.851, (aout / 32768)*0.851
   gscan = 0
 endin
 
@@ -315,7 +315,7 @@ instr 98                                                  // Brandt's "Stanford"
   llp6:a = alpass(llp4, csc7, del13)
   revout2:a = llp6 * outputscale
 
-  outs revout1 / 32768, revout2 / 32768
+  outs (revout1 / 32768)*0.851, (revout2 / 32768)*0.851
 
   ga1 = 0
   ga2 = 0
@@ -329,7 +329,7 @@ instr 99
   rvbl:a = reverb(grvbl, 3)
   rvbr:a = reverb(grvbr, 3.1)
   // output the reverb
-  outs rvbl / 32768, rvbr / 32768
+  outs (rvbl / 32768)*0.851, (rvbr / 32768)*0.851
   // reset the global reverb sends
   grvbl = 0
   grvbr = 0
@@ -346,7 +346,7 @@ endin
 
 // dedicated reverb for bell--runs throughout the piece
 // start dur
-i 99 0 36
+i 99 0 240
 
 // drone
 //drone start dur amp frq

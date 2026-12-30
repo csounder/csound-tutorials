@@ -475,7 +475,7 @@ i 1  34.50 0    15.555717  // PITCH REF = C FOR HARMONIC CHANGE
 i 1  40.00 0    13.827304  // PITCH REF = BB FOR HARMONIC CHANGE
 i 1  45.00 0    17.777962  // PITCH REF BACK TO D
 i 2  0     0.01 0.6       0.6 0.6 0.6  // SET LEVELS
-i 99 0     36  // TURN ON REVERB
+i 99 0     165  // TURN ON REVERB
 
 // 1   2         3    4    5    6    7    8    9    10   11   12   13
 //instr start  dur   loud pitch ratio oct end pitch oct pan endpan bright

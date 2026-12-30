@@ -68,7 +68,7 @@ instr 3                                 // Guitar sample with resonant upper oct
   sig:a = (acomb + filt) * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl * 0.1
   gverbr = gverbr + sigr * 0.1
 endin
@@ -130,7 +130,7 @@ instr 4                                 // filter traffic noise with portamento
   sig:a = (orig + a1 + a2 + a3) * env * maxamp
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -168,7 +168,7 @@ instr 5                                 // plays back car horn sample with doppl
   sig:a = orig * env * maxamp
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -198,7 +198,7 @@ instr 6                                 // instrument to play and distort electr
   sig = sig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl * 0.5
   gverbr = gverbr + sigr * 0.5
 endin
@@ -228,7 +228,7 @@ instr 7                                 // instrument to distort bass sample
   sig = sig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl * 0.5
   gverbr = gverbr + sigr * 0.5
 endin
@@ -260,7 +260,7 @@ instr 8                                 // another instrument to distort bass
   sig = sig * maxamp * env
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl * 0.5
   gverbr = gverbr + sigr * 0.5
 endin
@@ -292,7 +292,7 @@ instr 9                                 // bass instrument
   sig = sig * maxamp * env
   sigl:a = sig * kpan * glevell
   sigr:a = sig * (1 - kpan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl * 0.5
   gverbr = gverbr + sigr * 0.5
 endin
@@ -319,7 +319,7 @@ instr 10                                // instrument to play glock sample with 
   sig = sig * maxamp
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -343,7 +343,7 @@ instr 11                                // instrument to play distorted guitar s
   sig:a = orig * maxamp * env
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -368,7 +368,7 @@ instr 12                                // instrument to play gong sample in oct
   sig:a = (aoct + orig) * maxamp * env  // mix the two
   sigl:a = sig * ipan * glevell
   sigr:a = sig * (1 - ipan) * glevelr
-  outs sigl, sigr
+  outs sigl*0.759, sigr*0.759
   gverbl = gverbl + sigl
   gverbr = gverbr + sigr
 endin
@@ -377,7 +377,7 @@ endin
 instr 99                                // reverb instrument, runs always, must be numbered last
   verbl:a = reverb(gverbl, 2)           // use different reverb algorithms
   verbr:a = reverb2(gverbr, 1.5, 0.3)   // for left and right channels
-  outs verbl * 0.2 + verbr * 0.05, verbl * 0.05 + verbr * 0.2
+  outs (verbl * 0.2 + verbr * 0.05)*0.759, (verbl * 0.05 + verbr * 0.2)*0.759
   gverbl = 0                            // reinitialize global reverb variables
   gverbr = 0
 endin
@@ -397,7 +397,7 @@ i 2  0     0.01 0.50      0.40 0.50 0.40  // ADJUST LEVELS
 i 2  174.5 6.9  0.50      0.40 0.62 0.63
 i 2  181.4 0.1  0.62      0.63 1.10 1.17
 i 2  222.0 16.0 1.10      1.17 0.57 0.78
-i 99 0     36  // TURN ON REVERB
+i 99 0     255  // TURN ON REVERB
 
 // 1   2         3    4    5    6    7    8    9    10   11   12   13
 //instr start  dur   loud pitch ratio oct end pitch oct pan  endpan bright

@@ -53,21 +53,21 @@ without:
   a3 = oscil:a(kn3 * 1.1, kp, 1)
   a4 = oscil:a(kn3 * 0.9, kp, 1)
   a1 = a1 * mnt + a2 + a3 + a4                            // mix all sigs together
-  outs a1 / 2731, a1 / 2731
+  outs (a1 / 2731)*0.589, (a1 / 2731)*0.589
   gavb = gavb + a1 * 0.9
   mnt = 0.8
 endin
 
 instr 2
   a1:a = nreverb(gavb, 8, 0.1)
-  outs a1 / 2731, a1 / 2731
+  outs (a1 / 2731)*0.589, (a1 / 2731)*0.589
   gavb = 0
 endin
 </CsInstruments>
 <CsScore>
 t 0 50
 
-i 2 0 36
+i 2 0 217
 
 i 1 0 5 40 7.01 0
 i 1 0 5 40 7.05 0

@@ -871,7 +871,7 @@ instr 401
   sigr = sigrd * 20000.0
   siglo:a = clip(sigl, 2, 32000)
   sigro:a = clip(sigr, 2, 32000)
-  outs siglo / 4749, sigro / 4749
+  outs (siglo / 4749)*0.716, (sigro / 4749)*0.716
   zacl 0, 12
 endin
 </CsInstruments>
@@ -881,20 +881,20 @@ endin
 // Counter Tenor
 // Alto
 // Soprano
-i 2   0   36 30
-i 300 0.0 36
-i 301 0.0 36
-i 302 0.0 36
-i 303 0.0 36
-i 304 0.0 36
-i 305 0.0 36
-i 306 0.0 36
-i 307 0.0 36
-i 308 0.0 36
-i 309 0.0 36
-i 310 0.0 36
-i 311 0.0 36
-i 400 0   36
-i 401 0   36
+i 2   0   300 30
+i 300 0.0 300
+i 301 0.0 300
+i 302 0.0 300
+i 303 0.0 300
+i 304 0.0 300
+i 305 0.0 300
+i 306 0.0 300
+i 307 0.0 300
+i 308 0.0 300
+i 309 0.0 300
+i 310 0.0 300
+i 311 0.0 300
+i 400 0   300
+i 401 0   300
 </CsScore>
 </CsoundSynthesizer>

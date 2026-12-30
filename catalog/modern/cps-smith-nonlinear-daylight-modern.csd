@@ -156,7 +156,7 @@ endin
 </CsInstruments>
 <CsScore>
 i 100 0 1
-i 1   0 36
-i 3   0 36
+i 1   0 120
+i 3   0 120
 </CsScore>
 </CsoundSynthesizer>

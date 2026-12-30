@@ -48,7 +48,7 @@ endin
 instr 9000
   aL:a = zar(1)
   aR:a = zar(2)
-  outs (aL * 0.9) * 0.74, (aR * 0.9) * 0.74
+  outs ((aL * 0.9) * 0.74)*0.851, ((aR * 0.9) * 0.74)*0.851
   zacl 1, 2
 endin
 
@@ -90,6 +90,6 @@ instr 999
 endin
 </CsInstruments>
 <CsScore>
-i 999 0 36
+i 999 0 200
 </CsScore>
 </CsoundSynthesizer>

@@ -269,12 +269,12 @@ endin
 // this is for reverb settings
 // p1  p2   p3   p4   p5
 //instr strt dur rvbtime hfdif
-i 99    0    36  12      .2
+i 99    0    190  12      .2
 
 // this is for the delay line
 // p1  p2   p3   p4
 //instr strt dur dltime
-i 98    0    36  .76
+i 98    0    190  .76
 
 // straight line
 //               f.losin   namp|     ring mod__________| noisefrq

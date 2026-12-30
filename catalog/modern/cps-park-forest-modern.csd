@@ -38,7 +38,7 @@ instr 1                                                   // FOF rise and fall
   // FOF amp, fund,form,    oct,  band,  ris,   dur,dec, iolaps,ifna,ifnb,idur
   sig:a = fof(amp * env, freq * env2, kform, kocta, 0, 0.003, 0.017, 0.007, 200, 1, 2, dur)
   grvb = grvb + (sig * rvbsnd)
-  outs (sig * ipan) / 13107, (sig * (1 - ipan)) / 13107
+  outs ((sig * ipan) / 13107)*0.531, ((sig * (1 - ipan)) / 13107)*0.531
   // display  kenv2, idur
 endin
 
@@ -57,7 +57,7 @@ instr 10                                                  // FOF w/o rise and fa
   // FOF amp, fund,form,    oct,  band,  ris,   dur,dec, iolaps,ifna,ifnb,idur
   sig:a = fof(amp * env, freq, kform, kocta, 0, 0.003, 0.017, 0.007, 200, 1, 2, dur)
   grvb = grvb + (sig * rvbsnd)
-  outs (sig * ipan) / 13107, (sig * (1 - ipan)) / 13107
+  outs ((sig * ipan) / 13107)*0.531, ((sig * (1 - ipan)) / 13107)*0.531
 endin
 
 instr 11                                                  // FOF random
@@ -74,7 +74,7 @@ instr 11                                                  // FOF random
   sig:a = fof(amp * env, fund, krand * env, 0, 0, 0.003, 0.017, 0.007, 200, 1, 2, dur)
   kpan:k = randi:k(1, 4, 0, 0, 1)
   grvb = grvb + (sig * rvbsnd)
-  outs (sig * kpan) / 13107, (sig * (1 - kpan)) / 13107
+  outs ((sig * kpan) / 13107)*0.531, ((sig * (1 - kpan)) / 13107)*0.531
 
 endin
 
@@ -83,7 +83,7 @@ instr 199                                                 // reverb
   rvbtim:i = p4
   hiatn:i = p5
   rvb:a = nreverb(grvb, rvbtim, hiatn)
-  outs rvb / 13107, rvb / 13107
+  outs (rvb / 13107)*0.531, (rvb / 13107)*0.531
   grvb = 0
 endin
 </CsInstruments>
@@ -296,7 +296,7 @@ i . 126.02 28 68 350 8 300 500  .2 .25
 i . 126.04 28 74 150 6 500 1000 .8 .3
 
 //instr st end t hiattn
-i 199   0  36  4 1  // reverb
+i 199   0  170  4 1  // reverb
 e
 </CsScore>
 </CsoundSynthesizer>

@@ -77,9 +77,9 @@ ipan      =         rnd(1) < 0.5 ? 0.5 : rnd(1)
 
 ibassNote[] fillarray 0, -3, -7, -3
 ibass     =         ibassNote[ int(ibeat / 16) % lenarray(ibassNote) ]
-          schedule  "Bass", 0, 1.5, cpsmidinn(ibass + 46)
-          schedule  "Bass", ibeatDur*3.0, 0.25, cpsmidinn(ibass + 46)
-          schedule  "Bass", ibeatDur*4.0, 2, cpsmidinn(ibass + 46)
+          schedule  "bass", 0, 1.5, cpsmidinn(ibass + 46)
+          schedule  "bass", ibeatDur*3.0, 0.25, cpsmidinn(ibass + 46)
+          schedule  "bass", ibeatDur*4.0, 2, cpsmidinn(ibass + 46)
 
 // ; fm-piano
 
@@ -133,7 +133,7 @@ aenv      linseg    .1, p3*.9, .1, p3*.1, .0
 ifreq     =         p4
 asig      foscil    aenv*0.8, ifreq, 1, 1, linseg:k(1, p3*.9, 1, p3*.1, 0.2) * 1.3
 al, ar    pan2      asig, p5
-          outs      al*3.5, ar*3.5
+          outs      al*1.05, ar*1.05
 
 gaRevL    +=        al *.3
 gaRevR    +=        ar *.3
@@ -144,13 +144,13 @@ gaDelR    +=        ar *.3
           instr     kick
 kfreq     expon     280, p3, 20
 asig      oscil     line:a(0.3, p3, 0), kfreq
-          outs      asig*3.5, asig*3.5
+          outs      asig*1.05, asig*1.05
           endin
 
           instr     sine
 aenv      linseg    .1, p3*.9, .1, p3*.1, 0
 asig      oscil     aenv*.4, p4
-          outs      asig*3.5, asig*3.5
+          outs      asig*1.05, asig*1.05
 gaRevL    +=        asig*.1
 gaRevR    +=        asig*.1
           endin
@@ -160,7 +160,7 @@ kenv      linseg    .07, p3, .0
 kindx     line      1, p3, 0
 al        foscil    kenv, p4, 1, 1, 1
 ar        foscil    kenv, p4+2, 1, 1, 1
-          outs      al*3.5, ar*3.5
+          outs      al*1.05, ar*1.05
 gaRevL    +=        al*.2
 gaRevR    +=        ar*.2
 gaDelL    +=        al*.2
@@ -170,14 +170,14 @@ gaDelR    +=        ar*.2
           instr     bass
 kfreq     linseg    p4+100, p3*.04, p4, p3*.8, p4
 asig      foscil    line:k(0.1, p3, 0)*1.2, kfreq, 1, 0.5, oscil:k(0.5, 1.3)+0.7
-          outs      asig*3.5, asig*3.5
+          outs      asig*1.05, asig*1.05
           endin
 
           instr     pad
 kenv      linseg    .0, p3*.2, 1, p3*.6, 1, p3*.2, .0
 al        =         reson(noise(0.007*kenv, 0.0), p4, 0.8) * 0.007
 ar        =         reson(noise(0.007*kenv, 0.0), p4+2, 0.8) * 0.007
-          outs      al*3.5, ar*3.5
+          outs      al*1.05, ar*1.05
 gaRevL    +=        al*.3
 gaRevR    +=        ar*.3
           endin
@@ -188,7 +188,7 @@ aenv      *=        .4
 al        oscil     aenv, p4, giWave1
 ar        oscil     aenv, p4+.1, giWave1
 icutoff   =         2600
-          outs      (moogladder(al, icutoff, 0.2))*3.5, (moogladder(ar, icutoff, 0.2))*3.5
+          outs      (moogladder(al, icutoff, 0.2))*1.05, (moogladder(ar, icutoff, 0.2))*1.05
 
 gaRevL    +=        al*.4
 gaRevR    +=        ar*.4
@@ -200,14 +200,14 @@ gaDelR    +=        ar*.3
 
           instr     reverb
 al, ar    reverbsc  gaRevL, gaRevR, .9, 12000
-          outs      al*3.5, ar*3.5
+          outs      al*1.05, ar*1.05
           clear     gaRevL, gaRevR
           endin
 
           instr     delay
 al        vdelay    gaDelL, 60/gkBPM * (1000/2), 4000
 ar        vdelay    gaDelR, 60/gkBPM * (1000/3), 4000
-          outs      al*3.5, ar*3.5
+          outs      al*1.05, ar*1.05
 gaDelL    =         al * .3
 gaDelR    =         ar * .3
           endin

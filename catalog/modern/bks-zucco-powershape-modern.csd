@@ -21,7 +21,7 @@ instr 1
   shape:k = linseg:k(p5, p3 / 2, p6, p3 / 2, p5)
   osc:a = oscili:a(0.5, cpspch(p4), 1)
   aout:a = powershape(osc, shape)
-  outall aout * 1.800e-05
+  outall aout*.22
 
 endin
 </CsInstruments>
