@@ -1,4 +1,4 @@
-/* One player, several voices: the engine that writes a solo, and the instruments that play it. After the Sequenzas of Luciano Berio. Used by Sequenza and by Csynchronisms. Dr.B & Dr.C, December 2026 */
+/* One player, several voices: the engine that writes a solo, and the instruments that play it. After the Sequenzas of Luciano Berio. Used by Sequenza and by Csound Synchronisms. Dr.B & Dr.C, December 2026 */
 import{clamp,r3,rnd}from'./core.js';
 /* key: [name, lowest, highest, program in the General MIDI bank, clef, octave shift on paper, family] */
 export const IN={flute:['Flute',60,96,73,'G',0,'w'],oboe:['Oboe',58,89,68,'G',0,'w'],clar:['Clarinet',50,91,71,'G',0,'w'],bsn:['Bassoon',34,72,70,'F',0,'w'],sax:['Alto saxophone',49,81,65,'G',0,'w'],trp:['Trumpet',54,84,56,'G',0,'b'],trb:['Trombone',40,72,57,'F',0,'b'],vln:['Violin',55,98,40,'G',0,'s'],vla:['Viola',48,88,41,'G',0,'s'],vc:['Cello',36,76,42,'F',0,'s'],gtr:['Guitar',40,83,24,'G',1,'p'],harp:['Harp',28,96,46,'',0,'p'],pno:['Piano',24,104,0,'',0,'k'],acc:['Accordion',44,92,21,'G',0,'k'],vib:['Vibraphone',53,89,11,'G',0,'p'],vox:['A voice that sings “oo”',53,81,53,'G',0,'v']};
