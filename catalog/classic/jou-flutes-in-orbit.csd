@@ -69,9 +69,9 @@ a2        clip      aright, 2, 1
 ; Table #1 a sine wave.
 f 1 0 16384 10 1
 ; Play Instrument #1 for 10 seconds.
-i 1 0 36
-i 1 1 36
-i 1 2 36
+i 1 0 100
+i 1 1 100
+i 1 2 100
 e
 </CsScore>
 </CsoundSynthesizer>

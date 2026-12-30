@@ -568,7 +568,7 @@ asum2     sum       -asig1a * .25, asig2, asig4, asig6, asig8, asig10, asig12, a
 ar1, ar2  reverbsc  asum1 * .32, asum2 * .32, krevamp, israte * .5, israte, .7
 
 ; output
-          outs      (asum1 + ar2)/32768, (asum2 + ar1)/32768
+          outs ((asum1 + ar2)/32768)*0.603, ((asum2 + ar1)/32768)*0.603
 
           endin
 </CsInstruments>
@@ -581,6 +581,6 @@ f 11 0 512 8 0 512 100
 f 12 0 512 8 1 512 .5
 f 13 0 513 8 1 513 0
 
-i 10 0 36
+i 10 0 120
 </CsScore>
 </CsoundSynthesizer>

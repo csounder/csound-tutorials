@@ -34,7 +34,7 @@ kform     line      iform, idur, iformx                      ; formant sweep
 ; FOF amp, fund,form,    oct,  band,  ris,   dur,dec, iolaps,ifna,ifnb,idur
 asig      fof       iamp*kenv, ifreq*kenv2, kform, kocta, 0, .003, .017, .007, 200, 1, 2, idur
 garvb     =         garvb+(asig*irvbsnd)
-          outs      (asig*ipan)/13107, (asig*(1-ipan))/13107
+          outs ((asig*ipan)/13107)*0.531, ((asig*(1-ipan))/13107)*0.531
 ; display  kenv2, idur
           endin
 
@@ -53,7 +53,7 @@ kform     line      iform, idur, iformx                      ; formant sweep
 ; FOF amp, fund,form,    oct,  band,  ris,   dur,dec, iolaps,ifna,ifnb,idur
 asig      fof       iamp*kenv, ifreq, kform, kocta, 0, .003, .017, .007, 200, 1, 2, idur
 garvb     =         garvb+(asig*irvbsnd)
-          outs      (asig*ipan)/13107, (asig*(1-ipan))/13107
+          outs ((asig*ipan)/13107)*0.531, ((asig*(1-ipan))/13107)*0.531
           endin
 
           instr     11                                       ; FOF random
@@ -70,7 +70,7 @@ afund     expseg    ifreq, idur*.7, ifreqx, idur*.3, ifreq*.85 ; freq shift
 asig      fof       iamp*kenv, afund, krand*kenv, 0, 0, .003, .017, .007, 200, 1, 2, idur
 kpan      randi     1, 4, 0, 0, 1
 garvb     =         garvb+(asig*irvbsnd)
-          outs      (asig*kpan)/13107, (asig*(1-kpan))/13107
+          outs ((asig*kpan)/13107)*0.531, ((asig*(1-kpan))/13107)*0.531
 
           endin
 
@@ -79,7 +79,7 @@ idur      =         p3
 irvbtim   =         p4
 ihiatn    =         p5
 arvb      nreverb   garvb, irvbtim, ihiatn
-          outs      arvb/13107, arvb/13107
+          outs      (arvb/13107)*0.531, (arvb/13107)*0.531
 garvb     =         0
           endin
 </CsInstruments>
@@ -295,7 +295,7 @@ i . 126.02 28 68 350 8 300 500  .2 .25
 i . 126.04 28 74 150 6 500 1000 .8 .3
 
 ; instr st end t hiattn
-i 199   0  36  4 1  ; reverb
+i 199   0  170  4 1  ; reverb
 e
 </CsScore>
 </CsoundSynthesizer>

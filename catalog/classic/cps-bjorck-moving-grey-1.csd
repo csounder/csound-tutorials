@@ -78,7 +78,7 @@ afm       =         (afm1+afm2+afm3+afm4+afm5+afm6+afm7)*.5
 al        =         afm*krtl
 ar        =         afm*krtr
 
-          outs      al/5650, ar/5650
+          outs      (al/5650)*0.339, (ar/5650)*0.339
 
 garvbsig  =         garvbsig+(afm*irvbsnd)
 
@@ -117,7 +117,7 @@ krtr      =         sqrt(2)/2*cos(kpan)-sin(kpan)  ; from C.Roads "CM Tutorial"
 al        =         afilt2*krtl
 ar        =         afilt2*krtr
 
-          outs      al/5650, ar/5650
+          outs      (al/5650)*0.339, (ar/5650)*0.339
 
 garvbsig  =         garvbsig+(afilt2*.15)
 
@@ -151,7 +151,7 @@ a3        =         a3*kenv
 al        =         a3*krtl
 ar        =         a3*krtr
 
-          outs      al/5650, ar/5650
+          outs      (al/5650)*0.339, (ar/5650)*0.339
 
 garvbsig  =         garvbsig+(a3*.08)
 gacomb    =         gacomb+(a3*.9)
@@ -181,7 +181,7 @@ krtr      =         sqrt(2)/2*cos(kpan)-sin(kpan)  ; from C.Roads "CM Tutorial"
 al        =         aosc*krtl
 ar        =         aosc*krtr
 
-          outs      al/5650, ar/5650
+          outs      (al/5650)*0.339, (ar/5650)*0.339
 
 garvbsig  =         garvbsig+(aosc*.033)
 
@@ -192,7 +192,7 @@ garvbsig  =         garvbsig+(aosc*.033)
           instr     99
 
 a1        reverb2   garvbsig, p4, p5
-          outs      a1/5650, a1/5650
+          outs      (a1/5650)*0.339, (a1/5650)*0.339
 
 garvbsig  =         0
 
@@ -204,7 +204,7 @@ garvbsig  =         0
 
 a1        delay     gasig, p4                      ; DELAY=1.25
 a2        delay     gasig, p4*2                    ; DELAY=2.50
-          outs      a1/5650, a2/5650
+          outs      (a1/5650)*0.339, (a2/5650)*0.339
 
 gasig     =         0
 
@@ -221,7 +221,7 @@ al2       comb      gacomb, p4, p5/2
 
 a1        =         ar1+(ar2*.5)
 a2        =         (al1*.2)+(al2*.8)
-          outs      a1/5650, a2/5650
+          outs      (a1/5650)*0.339, (a2/5650)*0.339
 
 gacomb    =         0
 
@@ -255,17 +255,17 @@ t 0 56
 ; reverb
 ; p1  p2   p3   p4   p5
 ; instr strt dur rvbtime hfdif
-i 99    0    36  16      .3
+i 99    0    200  16      .3
 
 ; delay line
 ; p1  p2   p3   p4
 ; instr strt dur dltime
-i 98    0    36  .708
+i 98    0    200  .708
 
 ; comb delay line
 ; p1         p2   p3   p4 p5
 ; instr strt dur dltime loopt
-i 97    0    36  5      1
+i 97    0    200  5      1
 
 ; FM instr
 ; inst strt  dur  freq  amp   att dec  rel      ndxa ndxl ndxr ndxrl    moda modl modr  modst  modend pan1 pantime pan2 rvbsnd dlysnd

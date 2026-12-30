@@ -18,7 +18,7 @@ nchnls    =         2
 kshape    linseg    p5, p3/2, p6, p3/2, p5
 aosc      oscili    .5, cpspch(p4), 1
 aout      powershape aosc, kshape
-          outall    aout*1.800e-05
+          outall    aout*.22
 
           endin
 </CsInstruments>

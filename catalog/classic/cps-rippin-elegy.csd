@@ -53,7 +53,7 @@ kenv      oscil     iamp, 1/idur, 3                             ; envelope taken
 asig      oscil     kenv+klfot, ifrq+klfov, 1                   ; generates sinewave
 aoutl     =         asig*ipan                                   ; output with panning (0=hard right)
 aoutr     =         asig*(1-ipan)
-          outs      aoutl/32768, aoutr/32768
+          outs      (aoutl/32768)*0.851, (aoutr/32768)*0.851
 garvbl    =         garvbl+(.1*aoutl)                           ; global sends to dedicated reverb (instr 99)
 garvbr    =         garvbr+(.1*aoutr)
           endin
@@ -83,7 +83,7 @@ afiltr    butterbp  anoiser, kfrq, 200                          ; filters the no
 addr      =         (agrainr + afiltr)*(iamp*.2)                ; adds the granular texture to the filtered noise
 
 ; Output
-          outs      addl/32768, addr/32768
+          outs      (addl/32768)*0.851, (addr/32768)*0.851
 gascan    =         gascan + (addl*.001)
           endin
 
@@ -105,7 +105,7 @@ kpan      line      0, idur, 1
 ; Sound Generation and Output
 ain       fof       15000*kenv, 100, kfrq, koct, 20, .01, .02, .007, 5, 1, 4, idur
 afilt     butterlp  ain, ifrq*.85
-          outs      (afilt*kpan*iamp)/32768, (afilt*(1-kpan)*iamp)/32768
+          outs ((afilt*kpan*iamp)/32768)*0.851, ((afilt*(1-kpan)*iamp)/32768)*0.851
           endin
 
 ; Big bell--another variation on the original Risset bell
@@ -173,7 +173,7 @@ add1      =         asig1+asig3+asig5+asig6
 add2      =         asig7+asig8+asig9+asig11
 add       =         add1+add2
 aout      =         add
-          outs      aout/32768, aout/32768
+          outs      (aout/32768)*0.851, (aout/32768)*0.851
 
 garvbl    =         garvbl+(.1*aout)                            ; global sends to dedicated reverb (instr 99)
 garvbr    =         garvbr+(.1*aout)
@@ -197,7 +197,7 @@ kpan      line      0, idur, 1
 ; Sound Generation and Output
 ain       fof       15000*kenv, 100, kfrq, koct, 20, .01, .02, .007, 5, 1, 4, idur
 afilt     butterlp  ain, ifrq*.85
-          outs      (afilt*kpan*iamp)/32768, (afilt*(1-kpan)*iamp)/32768
+          outs ((afilt*kpan*iamp)/32768)*0.851, ((afilt*(1-kpan)*iamp)/32768)*0.851
           endin
 
 ; angry drone
@@ -219,7 +219,7 @@ a4l       harmon    a2, kfrq, .1, 1.2, .8, 0, 110, .1
 a4r       harmon    a2, kfrq, .1, 1.1, .9, 0, 110, .1
 amixl     =         add + (a4l*iharmgain)
 amixr     =         add + (a4r*iharmgain)
-          outs      amixl/32768, amixr/32768
+          outs      (amixl/32768)*0.851, (amixr/32768)*0.851
 ga1       =         amixl*.8
 ga2       =         amixr*.8
           endin
@@ -236,7 +236,7 @@ ascan     scans     ampdb(p4), ifrq, 11, 2
 kenv      expseg    .001, idur*.2, 1, idur*.5, 1, idur*.3, .001
 aout      =         ascan*kenv
 
-          outs      aout/32768, aout/32768
+          outs      (aout/32768)*0.851, (aout/32768)*0.851
 gascan    =         0
           endin
 
@@ -302,7 +302,7 @@ allp4     alpass    alow, icsc7, idel10
 allp6     alpass    allp4, icsc7, idel13
 arevout2  =         allp6 * ioutputscale
 
-          outs      arevout1/32768, arevout2/32768
+          outs      (arevout1/32768)*0.851, (arevout2/32768)*0.851
 
 ga1       =         0
 ga2       =         0
@@ -316,7 +316,7 @@ ga2       =         0
 arvbl     reverb    garvbl, 3
 arvbr     reverb    garvbr, 3.1
 ; output the reverb
-          outs      arvbl/32768, arvbr/32768
+          outs      (arvbl/32768)*0.851, (arvbr/32768)*0.851
 ; reset the global reverb sends
 garvbl    =         0
 garvbr    =         0
@@ -344,7 +344,7 @@ f 11 0 128 -5 .001 128 128  ; scanned Trajectories
 
 ; dedicated reverb for bell--runs throughout the piece
 ; start dur
-i 99 0 36
+i 99 0 240
 
 ; drone
 ; drone start dur amp frq

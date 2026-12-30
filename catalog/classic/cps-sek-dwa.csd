@@ -18,7 +18,7 @@ garvbsig  init      0                                           ; make zero at o
           instr     110
 klinen    linen     p4, p9, p3, p3
 a1        pluck     klinen, cpspch(p5), p6, p7, p8
-          outs      ((a1/2))/202272, ((a1/2))/202272
+          outs (((a1/2))/202272)*0.822, (((a1/2))/202272)*0.822
 garvbsig  =         garvbsig+(a1*.07)
           endin
 
@@ -53,7 +53,7 @@ kcount    =         kcount + 1
 aox       =         -ax*klfsinth+ay*klfcosth
 aoy       =         -ax*klfsinth*klfcosph-ay*klfsinth*klfcosph+az*klfsinph
 
-          outs      (aox*kampenv)/202272, (aoy*kampenv)/202272
+          outs ((aox*kampenv)/202272)*0.822, ((aoy*kampenv)/202272)*0.822
 garvbsig  =         garvbsig+(aox*(kampenv/5))
 
           endin
@@ -71,7 +71,7 @@ abuzz     buzz      klinen, cpspch(p5), 1, 3
 ; kr      oscil      kamp,   kcps      , ifn
 koscil    oscil     klinen, cpspch(p5), 3
 
-          outs      ((abuzz*.5+koscil)*.6)/202272, ((abuzz+koscil)*.6)/202272
+          outs (((abuzz*.5+koscil)*.6)/202272)*0.822, (((abuzz+koscil)*.6)/202272)*0.822
           endin
 
           instr     004
@@ -87,14 +87,14 @@ an        randi     kramp, kenv1
 ao        oscil     an, kfreq, 11                               ; ANOISE IS FED TO THE A INPUT OF AOSC
 kpan      oscil     7, .09*ipanfrq, 7
 aosc2     reson     ao, kpan+100+krndmod, 100, 2                ; KPAN+100 IS OFFSET FOR FILTER SWEEP INPUT
-          outs      (aosc2*kpan)/202272, (aosc2*(1-kpan))/202272 ; garvbsig = garvbsig+(aosc2*.2)
+          outs ((aosc2*kpan)/202272)*0.822, ((aosc2*(1-kpan))/202272)*0.822 ; garvbsig = garvbsig+(aosc2*.2)
           endin
 
           instr     99                                          ; global reverb
 
 irvbtime  =         p4
 asig      reverb    garvbsig, irvbtime                          ; put global signal into reverb
-          outs      asig/202272, asig/202272
+          outs      (asig/202272)*0.822, (asig/202272)*0.822
 garvbsig  =         0                                           ; then clear it
 
           endin
@@ -123,7 +123,7 @@ t 0 400
 
 ; 4 sec = 1 beat
 ; ins strt dur rvbtime
-i 99  0    36  2.6
+i 99  0    300  2.6
 
 ;    Start Dur Amp  Freq Loops
 i 11 0     4   3000 6.05 21
@@ -169,7 +169,7 @@ i 11 256.1 5 4000 5.00 20
 
 s
 t 0 400
-i 99 0 36 2.6
+i 99 0 400 2.6
 ;    Start  Dur
 i 110 0 10 10000 8.02 440 3 1 0
 i 110 2 10 10000 8.01 440 3 1 0
@@ -497,7 +497,7 @@ i 4     0    30  5000   30    500     5       100
 
 s
 t 0 400
-i 99 0 36 2.6
+i 99 0 240 2.6
 
 ;    Start  Dur
 i 110 0 10 10000 8.02 440 3 1 0
@@ -589,7 +589,7 @@ i 11 228 2 . 5.00 .
 
 s
 t 0 400
-i 99 0 36 2.6
+i 99 0 400 2.6
 ;    Start Dur Amp  Freq Loops
 i 11 0     4   3000 6.05 21
 ; Bar1
@@ -613,8 +613,8 @@ i 11 128 4 3000 6.05 21
 
 ; P1       p2        p3     p4        p5     p6       p7       p8
 ; instr strt dur envamp kfreq ipanfrq randfrq randamp
-i 4     0    36  200    125   30      20      1116
-i 4     7    36  1100   250   100     8       100
+i 4     0    305  200    125   30      20      1116
+i 4     7    300  1100   250   100     8       100
 
 ; Bar9
 i 110 144 10 10000 7.09 440 3 1 0

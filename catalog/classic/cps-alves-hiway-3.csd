@@ -63,7 +63,7 @@ acomb     balance   acomb, aorig            ; NORMALIZE AMPLITUDE
 asig      =         (acomb+afilt)*imaxamp*kenv
 asigl     =         asig*ipan*gklevell
 asigr     =         asig*(1-ipan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl*0.1
 gaverbr   =         gaverbr+asigr*0.1
           endin
@@ -116,7 +116,7 @@ asig      balance   asig, agtr              ; NORMALIZE AMPLITUDE
 asig      =         asig*kenv*imaxamp
 asigl     =         asig*kpan*gklevell
 asigr     =         asig*(1-kpan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl*0.2
 gaverbr   =         gaverbr+asigr*0.2
           endin
@@ -162,7 +162,7 @@ a3        deltapi   idelay3
 asig      =         (aorig+a1+a2+a3)*kenv*imaxamp
 asigl     =         asig*kpan*gklevell
 asigr     =         asig*(1-kpan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl
 gaverbr   =         gaverbr+asigr
           endin
@@ -192,7 +192,7 @@ asig      balance   asigh, asamp            ; NORMALIZE AMPLITUDE
 asig      =         asig*imaxamp*kenv
 asigl     =         asig*ipan*gklevell
 asigr     =         asig*(1-ipan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl*0.2
 gaverbr   =         gaverbr+asigr*0.2
           endin
@@ -225,7 +225,7 @@ asig      balance   asig, acar              ; NORMALIZE AMPLITUDE
 asig      =         (asig*0.2+acarf*2)*imaxamp*kcenv ; MIX MODULATED SIGNAL
 asigl     =         asig*ipan*gklevell      ; with original
 asigr     =         asig*(1-ipan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl*0.2
 gaverbr   =         gaverbr+asigr*0.2
           endin
@@ -254,7 +254,7 @@ asig      butterhp  acarf, ifreq/2          ; HP TOO
 asig      =         asig*imaxamp*kenv
 asigl     =         asig*ipan*gklevell
 asigr     =         asig*(1-ipan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl*0.1
 gaverbr   =         gaverbr+asigr*0.1
           endin
@@ -287,7 +287,7 @@ aorig     balance   ares, asamp             ; NORMALIZE AMPLITUDE
 asig      =         asig*imaxamp*kenv
 asigl     =         asig*kpan*gklevell
 asigr     =         asig*(1-kpan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl*0.5
 gaverbr   =         gaverbr+asigr*0.5
           endin
@@ -314,7 +314,7 @@ asig      balance   afilt, aorig            ; NORMALIZE AMPLITUDE
 asig      =         asig*imaxamp*kenv
 asigl     =         asig*ipan*gklevell
 asigr     =         asig*(1-ipan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl*1.7
 gaverbr   =         gaverbr+asigr*1.5
           endin
@@ -338,7 +338,7 @@ aorig     diskin    "LoCarDr.aif", ifreq/iorigpch, 0
 asig      =         aorig*imaxamp*kenv
 asigl     =         asig*ipan*gklevell
 asigr     =         asig*(1-ipan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl*0.01      ; MINIMUM REVERB SEND FOR DRUM
 gaverbr   =         gaverbr+asigr*0.01
           endin
@@ -362,7 +362,7 @@ aorig     diskin    "Gong.aif", ifreq/iorigpch, 0
 asig      =         aorig*imaxamp*kenv
 asigl     =         asig*ipan*gklevell
 asigr     =         asig*(1-ipan)*gklevelr
-          outs      asigl*.71, asigr*.71
+          outs      (asigl*.71)*0.871, (asigr*.71)*0.871
 gaverbl   =         gaverbl+asigl
 gaverbr   =         gaverbr+asigr
           endin
@@ -371,7 +371,7 @@ gaverbr   =         gaverbr+asigr
           instr     99                      ; REVERB INSTRUMENT, RUNS ALWAYS, MUST BE NUMBERED LAST
 averbl    reverb    gaverbl, 2              ; USE DIFFERENT REVERB ALGORITHMS
 averbr    reverb2   gaverbr, 1.5, 0.3       ; FOR LEFT AND RIGHT CHANNELS
-          outs      (averbl*0.2+averbr*0.05)*.71, (averbl*0.05+averbr*0.2)*.71
+          outs ((averbl*0.2+averbr*0.05)*.71)*0.871, ((averbl*0.05+averbr*0.2)*.71)*0.871
 gaverbl   =         0                       ; REINITIALIZE GLOBAL REVERB VARIABLES
 gaverbr   =         0
           endin
@@ -392,7 +392,7 @@ t 0.000 212.001
 
 ; SECTION 3 -- MEASURE 120
 i 1  0 0.01 16.88751  ; PITCH REF = C# 1ST OCTAVE (A=440)
-i 99 0 36  ; TURN ON REVERB
+i 99 0 230  ; TURN ON REVERB
 
 ; 1   2         3    4    5    6    7    8    9    10   11   12   13
 ; instr start dur  loud pitch ratio oct end pitch oct pan endpan bright

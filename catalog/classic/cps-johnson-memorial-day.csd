@@ -293,10 +293,10 @@ aoutR     =         (aro1 + aro2 + aro3 + aro4 + aro5 + aro6 + aro7 + aro8 + aro
 </CsInstruments>
 <CsScore>
 i 1999             0     276  ; stops after 276 seconds
-i "fm_drone"       0     36
-i "fm_horn_1_trig" 0     36
-i "fm_horn_2_trig" 0     36
-i "fm_bell_trig"   46.11 36
-i "reverb"         0     36
+i "fm_drone"       0     271
+i "fm_horn_1_trig" 0     271
+i "fm_horn_2_trig" 0     271
+i "fm_bell_trig"   46.11 224.89
+i "reverb"         0     271
 </CsScore>
 </CsoundSynthesizer>

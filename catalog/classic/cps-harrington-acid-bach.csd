@@ -18,7 +18,7 @@ a1        pluck     p5*.1, p4, 512, 0, 1, 1
 a2        pluck     p5*.25, p4, 256, 0, 1, 1
 a3        =         a1 +a2 * .5
 ga1       =         ga1 +   a3
-          outall    a3
+          outall    a3*0.398
           endin
 
           instr     99
@@ -27,14 +27,14 @@ a4        reverb    ga1, .31
 ; a5      delay ga1, .735, 0
 ; a6      delay ga1, .375, 0
 a7        reverb    a3 + a3, .4
-          outall    (a3 + a4 + .125 * a7) * .1
+          outall ((a3 + a4 + .125 * a7) * .1)*0.398
 ga1       =         0
           endin
 
 ; ;; HARPSICHORD 2
 </CsInstruments>
 <CsScore>
-i 99 0 36
+i 99 0 218
 t 0 128
 f 1 0 256 10 1 1 1 1 1 1 1 1 1 1 .7 .5 .3 .125 .1
 i 1 4.00417   0.2250 285.42373 .981

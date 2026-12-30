@@ -114,7 +114,7 @@ ga_bluesub_Master_1 sum       ga_bluesub_Master_1, ga_bluemix_5_1
 ktempdb   =         ampdb(gk_blue_auto5)
 ga_bluesub_Master_0 =         ga_bluesub_Master_0 * ktempdb
 ga_bluesub_Master_1 =         ga_bluesub_Master_1 * ktempdb
-          outc      ga_bluesub_Master_0/32768, ga_bluesub_Master_1/32768
+          outc      (ga_bluesub_Master_0/32768)*0.741, (ga_bluesub_Master_1/32768)*0.741
 ga_bluemix_4_0 =         0
 ga_bluemix_4_1 =         0
 ga_bluemix_5_0 =         0
@@ -193,7 +193,7 @@ i 4 205.0 60 69        528.000000 1          2.0 2.0 "upper harmonic mean: 11/10
 i 4 265.0 60 69        520.000000 1          2.0 2.0 "upper harmonic mean: 13/12"
 i 4 325.0 60 69        514.285714 1          2.0 2.0 "upper harmonic mean: 15/14"
 i 4 385.0 60 69        510.000000 1          2.0 2.0 "upper harmonic mean: 17/16"
-i 4 0.0   36 69        480.000000 1          2.0 2.0 "1/1"
+i 4 0.0   467 69        480.000000 1          2.0 2.0 "1/1"
 i 4 20.0  60 69        384.000000 1          2.0 2.0 "inverted harmonic mean"
 i 4 80.0  60 69        411.428571 1          2.0 2.0 "inverted harmonic mean"
 i 4 140.0 60 69        426.666667 1          2.0 2.0 "inverted harmonic mean"
@@ -208,11 +208,11 @@ i 4 190.0 60 69        400.000000 1          2.0 2.0 "inverted epimore"
 i 4 250.0 60 69        411.428571 1          2.0 2.0 "inverted epimore"
 i 4 310.0 60 69        420.000000 1          2.0 2.0 "inverted epimore"
 i 4 370.0 87 69        426.666667 1          2.0 2.0 "inverted epimore"
-i 5 0.0   36 31.000000 480.000000 240.000000 1   4.0 2.0                          0.0
-i 5 0.0   36 31.000000 480.000000 320.000000 1   4.0 2.0                          0.0
-i 5 0.0   36 31.000000 480.000000 960.000000 1   4.0 2.0                          0.0
-i 5 0.0   36 31.000000 480.000000 720.000000 1   4.0 2.0                          0.0
-i 6 0     36
+i 5 0.0   467 31.000000 480.000000 240.000000 1   4.0 2.0                          0.0
+i 5 0.0   467 31.000000 480.000000 320.000000 1   4.0 2.0                          0.0
+i 5 0.0   467 31.000000 480.000000 960.000000 1   4.0 2.0                          0.0
+i 5 0.0   467 31.000000 480.000000 720.000000 1   4.0 2.0                          0.0
+i 6 0     469
 e
 </CsScore>
 </CsoundSynthesizer>

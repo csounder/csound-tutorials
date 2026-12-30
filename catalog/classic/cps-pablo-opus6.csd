@@ -1842,7 +1842,7 @@ afr128    =         aright128i + aright128j + aright128k + aright128l + aright12
 afr256a   =         aright256r + aright256s + aright256t + aright256u + aright256v + aright256x + aright256y
 afr256b   =         aright256z + aright256za + aright256zb + aright256zc + aright256zd + aright256ze + aright256zf + aright256zg
 
-          outs      (afl + afl128 + afl256a + afl256b)/6425, (afr + afr128 +  afr256a + afr256b)/6425
+          outs ((afl + afl128 + afl256a + afl256b)/6425)*0.06, ((afr + afr128 +  afr256a + afr256b)/6425)*0.06
 
           endin
 
@@ -3572,7 +3572,7 @@ af        =         a3*kvol3 + a7*kvol7 + a8*kvol8 + a16a*kvol16 + a16b*kvol16 +
 
 koverall  linseg    0, p137, 1, .1, 1                           ; <----------p137 is not relative time, not p3*whatever fraction, but seconds
 
-          outs      (af*koverall *p138)/6425, (af*koverall*p139)/6425
+          outs ((af*koverall *p138)/6425)*0.06, ((af*koverall*p139)/6425)*0.06
 
 ; garvb   =      garvb + af*koverall*.2
           endin
@@ -5303,7 +5303,7 @@ af        =         a3*kvol3 + a7*kvol7 + a8*kvol8 + a16a*kvol16 + a16b*kvol16 +
 
 koverall  linseg    0, p137, 1, .1, 1                           ; <----------p137 is not relative time, not p3*whatever fraction, but seconds
 
-          outs      (af*koverall *p138*.5)/6425, (af*koverall*p139*.5)/6425
+          outs ((af*koverall *p138*.5)/6425)*0.06, ((af*koverall*p139*.5)/6425)*0.06
 
 ; garvb   =      garvb + af*koverall*.2
           endin
@@ -5355,7 +5355,7 @@ apanright =         p33
 apanleft  =         1 - p33
 ; GENERAL VOLUME
 
-          outs      (arf*kvolf*apanleft)/6425, (arf*kvolf*apanright)/6425
+          outs ((arf*kvolf*apanleft)/6425)*0.06, ((arf*kvolf*apanright)/6425)*0.06
 
 ; reverb modulator
 klinseg   linseg    1, p3*.5, 1, p3*.5, .01
@@ -5405,7 +5405,7 @@ ar5       fof       ampdb(p8), p13 +kvibrato, p20, 0, kband*p31, kris, p32, kdec
 
 arf       =         ar1 + ar2 + ar3 + ar4 + ar5
 kvolf     linseg    0, p3*.1, 1, p3*.5, 1, p3*.4, 0
-          outs      (arf*kvolf)/6425, (arf*kvolf)/6425
+          outs ((arf*kvolf)/6425)*0.06, ((arf*kvolf)/6425)*0.06
 
 ; ga1  = ga1
 
@@ -5460,7 +5460,7 @@ ar5       fof       ampdb(p8)*kmod, p13 +kvibf, p20, 0, kband*p31, kris, p32, kd
 
 arf       =         ar1 + ar2 + ar3 + ar4 + ar5
 kvolf     linseg    0, p3*.1, 1, p3*.8, 1, p3*.1, 0
-          outs      (arf*kvolf)/6425, (arf*kvolf)/6425
+          outs ((arf*kvolf)/6425)*0.06, ((arf*kvolf)/6425)*0.06
 
 ; ga1  = ga1
 
@@ -5486,7 +5486,7 @@ afilter6  butterhp  afilter5, 25
 ; overal volume
 ; klinseg
 kfvol     linseg    1, 50, 1, 10, 0
-          outs      (afilter6*kfvol)/6425, (afilter6*kfvol)/6425
+          outs ((afilter6*kfvol)/6425)*0.06, ((afilter6*kfvol)/6425)*0.06
 
           endin
 
@@ -5516,7 +5516,7 @@ afilter17 butterlp  afilter16, 4200
 garvb     =         0
 ; volume
 klinseg   linseg    0, 20, 1, 1, 1
-          outs      (afilter17*klinseg)/6425, (afilter17*klinseg)/6425
+          outs ((afilter17*klinseg)/6425)*0.06, ((afilter17*klinseg)/6425)*0.06
           endin
 
           instr     100
@@ -5544,7 +5544,7 @@ afilter16 butterlp  afilter15, 4200
 afilter17 butterlp  afilter16, 4200
 klinseg   linseg    0, 20, 1, 1, 1
 
-          outs      (afilter17*klinseg)/6425, (afilter17*klinseg)/6425
+          outs ((afilter17*klinseg)/6425)*0.06, ((afilter17*klinseg)/6425)*0.06
 garvb2    =         0
           endin
 
@@ -5560,7 +5560,7 @@ f 3 0. 8192. 9. 1. 1. 90
 ; rand-t freq |branch's freq distance from main line |volume's envelope (time and weight)>>>>>>>|frequencies|rand envelope|band's volume envelop
 ;      2 4 8 16 32 64 128 256 |main line   |2 branches     |4 branches     |8 branches     |16 branches     |32 branches     |64 branches     |128 branches     |256 branches     |2   4  8  16  32  64  128  256  |              |kvol3      |kvol7      |kvol8      |kvol16      |kvol32      |kvol64      |kvol128     |kvol256
 
-i 1 0 36 50 900 100 100.1 99 100.5 99.5 100.75 99.75 100.25 .0166 500 .9504 .033 .05 0 .01 400 .87
+i 1 0 100 50 900 100 100.1 99 100.5 99.5 100.75 99.75 100.25 .0166 500 .9504 .033 .05 0 .01 400 .87
     .03 .15 0 .025 300 .7917 .0333 .23 0 .02 250 0.717 .033 .31 0 .02 200 .637 .033 .38 0 .02 100
     .567 .0333 .45 0 .02 60 .43 .1 .52 0 .02 60 .36 .1 .59 0 .02 40 .29 .1 .05 0.1666 .19 .05 .23
     .05 .31 .05 .38 .05 .45 .05 .52 .05 .59 .05 1 1 1 1 1 1 1 1 .165 1 .1 0 .735 1 .3 1 .1 0 0 1 .4
@@ -6094,9 +6094,9 @@ i 33 324 29 60 70 . . . . . . . . .0166 200 .9504 .033 .025 0 .075 . .87 .03 .15
     .05 .59 .05 0 .33 0 .33 0 .33 0 1 .165 1 .1 0 .735 1 .3 1 .1 0 0 1 .4 1 .1 0 0 1 .4 1 .1 0 0 1
     .5 1 .1 0 0 1 .6 1 .1 0 0 1 .7 1 .1 0 0 1 1 1 .1 1 1 .001 .5 .5
 
-i 45 0 36
+i 45 0 380
 
-i 99  0 36
-i 100 0 36
+i 99  0 270
+i 100 0 270
 </CsScore>
 </CsoundSynthesizer>

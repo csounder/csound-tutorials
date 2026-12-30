@@ -116,7 +116,7 @@ asig1f10  butterhp  asig1f9, kllinseg
 asig1f11  butterhp  asig1f10, kllinseg
 asig1f12  butterhp  asig1f11, kllinseg
 
-          outs      (asig*(1-kpanning)+asig1f12*kpanning)/32768, (asig1f12*(1-kpanning)+asig*kpanning)/32768
+          outs ((asig*(1-kpanning)+asig1f12*kpanning)/32768)*0.891, ((asig1f12*(1-kpanning)+asig*kpanning)/32768)*0.891
 
 garvbsig  =         garvbsig   + asig*(1-kpanning)+asig1*kpanning
 garvbsig0 =         garvbsig0   +asig1*(1-kpanning)+asig*kpanning
@@ -145,7 +145,7 @@ anoise1h  butterbp  anoise1, 920, kband
 anoise1h2 butterbp  anoise1h, 920, kband
 anoise1h3 butterbp  anoise1h2, 920, kband
 
-          outs      ((anoise1f3 +anoise1g3+anoise1h3)*2)/32768, (anoise1f3*0)/32768
+          outs (((anoise1f3 +anoise1g3+anoise1h3)*2)/32768)*0.891, ((anoise1f3*0)/32768)*0.891
 
           endin
 
@@ -185,7 +185,7 @@ asig3     oscili    kamp2 * .5, p5  * k3 + kvar3, 1
 
 kpanning  =         p12
 
-          outs      ((asig0 + asig1 + asig2 + asig3 )*kpanning)/32768, ((asig0 + asig1 + asig2 + asig3 )*(1-kpanning))/32768
+          outs (((asig0 + asig1 + asig2 + asig3 )*kpanning)/32768)*0.891, (((asig0 + asig1 + asig2 + asig3 )*(1-kpanning))/32768)*0.891
 
 garvbsig3 =         garvbsig +  (asig0 + asig1 + asig2 + asig3 )*(1-kpanning)
 garvbsig03 =         garvbsig0 +  (asig0 + asig1 + asig2 + asig3 )*kpanning
@@ -208,7 +208,7 @@ asig3     oscili    kamp2 * .40, p5  * k3 + kvar3, 1
 
 kpanning  =         p12
 
-          outs      ((asig0 + asig1 + asig2 + asig3 )*kpanning)/32768, ((asig0 + asig1 + asig2 + asig3 )*(1-kpanning))/32768
+          outs (((asig0 + asig1 + asig2 + asig3 )*kpanning)/32768)*0.891, (((asig0 + asig1 + asig2 + asig3 )*(1-kpanning))/32768)*0.891
 
 garvbsig3 =         garvbsig  +  (asig0 + asig1 + asig2 + asig3  )*(1-kpanning)
 garvbsig03 =         garvbsig0   +  (asig0 + asig1 + asig2 + asig3 )*kpanning
@@ -265,7 +265,7 @@ klinsegpann expseg    .01, p3*.2, .01, p3*.1, .5, p3*.7, .5
 krandpann randi     klinsegpann, .1, p5*.01
 kpanning  =         krandpann + .5
 ; Outs
-          outs      (afilter12*kvolume*kpanning *(1-koscil2))/32768, (afilter12*kvolume*(1-kpanning) * koscil2)/32768
+          outs ((afilter12*kvolume*kpanning *(1-koscil2))/32768)*0.891, ((afilter12*kvolume*(1-kpanning) * koscil2)/32768)*0.891
 
 garvbsig4l =         garvbsig4l +afilter12 * kvolume*kpanning *  (1-koscil2)
 garvbsig4r =         garvbsig4r +  .5* afilter12*kvolume*(1-kpanning) * koscil2
@@ -312,7 +312,7 @@ krandpann randi     klinsegpann, .1, p5*.03
 kpanning  =         krandpann + .5
 
 ; Outs
-          outs      (afilter12*kvolume*kpanning  * koscil2)/32768, (afilter12*kvolume*(1-kpanning) *(1-koscil2))/32768
+          outs ((afilter12*kvolume*kpanning  * koscil2)/32768)*0.891, ((afilter12*kvolume*(1-kpanning) *(1-koscil2))/32768)*0.891
 
 garvbsig4r =         garvbsig4r   + .5* afilter12*kvolume*(1-kpanning) *(1-koscil2)
 garvbsig4l =         garvbsig4l    + .5* afilter12*kvolume*  kpanning  *     koscil2
@@ -391,7 +391,7 @@ krand0    =         (.5 + krand)*kini                           ; centralization
 kpannfinal =         kpanning0 + krand0
 
 kvolume   linseg    20, p3*.2, 60, p3*.3, 350, p3*.5, 350
-          outs      (afilter24*kvolume*kpannfinal)/32768, (afilter24*kvolume*(1-kpannfinal))/32768
+          outs ((afilter24*kvolume*kpannfinal)/32768)*0.891, ((afilter24*kvolume*(1-kpannfinal))/32768)*0.891
 
 garvbsig5d =         garvbsig5d  +  afilter24*3
 
@@ -458,7 +458,7 @@ garvbsig5u =         garvbsig5u  + afilter24*3
 garvbsig5u1 =         garvbsig5u1  + afilter24*3
 
 kvolume   linseg    20, 23, 90, 8, 200, 5, 40, 23.2, 140
-          outs      (afilter24*kvolume*(1-kpannfinal))/32768, (afilter24*kvolume*kpannfinal)/32768
+          outs ((afilter24*kvolume*(1-kpannfinal))/32768)*0.891, ((afilter24*kvolume*kpannfinal)/32768)*0.891
 
 finalout:
           endin
@@ -472,7 +472,7 @@ asigru    reverb    garvbsig5u, 3
 ; Panning
 
 kgen      linseg    1, 16, 1, 4, 0, 40, 0
-          outs      ((asigru+asigd)*kgen)/32768, ((asigru+asigd)*kgen)/32768
+          outs (((asigru+asigd)*kgen)/32768)*0.891, (((asigru+asigd)*kgen)/32768)*0.891
 
 garvbsig5d =         0
 garvbsig5u =         0
@@ -484,7 +484,7 @@ garvbsig5u =         0
 asigr0    reverb    garvbsig03 *.3, 3
 asigr     reverb    garvbsig3 * .3, 3
 
-          outs      asigr0/32768, asigr/32768
+          outs      (asigr0/32768)*0.891, (asigr/32768)*0.891
 
 garvbsig3 =         0
 garvbsig03 =         0
@@ -499,7 +499,7 @@ asigru    reverb    garvbsig5u1, 5
 
 ksides    linseg    0, 13, 0, 5, 1, 30, 1
 
-          outs      (asigd*ksides)/32768, (asigru*ksides)/32768
+          outs ((asigd*ksides)/32768)*0.891, ((asigru*ksides)/32768)*0.891
 
 garvbsig5d1 =         0
 garvbsig5u1 =         0
@@ -512,7 +512,7 @@ asigr     reverb    garvbsig * .3, klinseg
 
 klinseg2  expseg    3, 28, 3, .5, 1, 6, 3, 30, 3
 asigr0    reverb    garvbsig0 *.3, klinseg2
-          outs      asigr/32768, asigr0/32768
+          outs      (asigr/32768)*0.891, (asigr0/32768)*0.891
 
 garvbsig  =         0
 garvbsig0 =         0
@@ -541,7 +541,7 @@ afilter24 butterlp  afilter23, klow
 
 ; amplitude
 
-          outs      (afilter24*kamp)/32768, (afilter18*kamp)/32768
+          outs ((afilter24*kamp)/32768)*0.891, ((afilter18*kamp)/32768)*0.891
 
           endin
 </CsInstruments>
@@ -828,6 +828,6 @@ i 5 .   .   55.5 500 200 5000 1000 .
 
 i 98  262 50
 i 100 262 50
-i 99  0.  36
+i 99  0.  350
 </CsScore>
 </CsoundSynthesizer>

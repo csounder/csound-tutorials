@@ -41,7 +41,7 @@ kenv      linen     iamp, irise, idur, ifall
 aout      poscil3   kenv, ifreq, ifn
 
 aLeft, aRight pan_equal_power aout, ipan
-          outc      aLeft, aRight
+          outc      aLeft*0.324, aRight*0.324
           endin
 
           instr     2          ; oscillator 2
@@ -57,7 +57,7 @@ kenv      linen     iamp, irise, idur, ifall
 aout      poscil3   kenv, ifreq*gkf2, ifn
 
 aLeft, aRight pan_equal_power aout, ipan
-          outc      aLeft, aRight
+          outc      aLeft*0.324, aRight*0.324
           endin
 
           instr     3          ; oscillator 3
@@ -73,7 +73,7 @@ kenv      linen     iamp, irise, idur, ifall
 aout      poscil3   kenv, ifreq*gkf3, ifn
 
 aLeft, aRight pan_equal_power aout, ipan
-          outc      aLeft, aRight
+          outc      aLeft*0.324, aRight*0.324
           endin
 
           instr     4          ; untitled
@@ -90,11 +90,11 @@ gkf3      tablei    kphase, p6, 1
 f 2 0 16384 -7 1.9375 15564.7998046875 1.015625 819.2001953125 1.015625
 f 3 0 16384 -7 0.5161290169 15564.7998046875 0.9846153855 819.2001953125 0.9838319421
 
-i 1 0.0  36 -6.5 1 240 0    0.1 4
-i 2 5.0  36 -6.5 1 240 -0.4 0.1 4
-i 3 10.0 36 -6.5 1 240 0.4  0.1 4
-i 4 15.0 36 0.0  1 2
-i 5 15.0 36 0.0  1 3
+i 1 0.0  240 -6.5 1 240 0    0.1 4
+i 2 5.0  235 -6.5 1 240 -0.4 0.1 4
+i 3 10.0 230 -6.5 1 240 0.4  0.1 4
+i 4 15.0 225 0.0  1 2
+i 5 15.0 225 0.0  1 3
 e
 </CsScore>
 </CsoundSynthesizer>

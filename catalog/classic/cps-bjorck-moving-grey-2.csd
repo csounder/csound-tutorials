@@ -138,12 +138,12 @@ t 0 56
 ; reverb
 ; p1  p2   p3   p4   p5
 ; instr strt dur rvbtime hfdif
-i 99    0    36  18      .3
+i 99    0    220  18      .3
 
 ; comb delay line
 ; p1         p2   p3   p4 p5
 ; instr strt dur dltime loopt
-i 97    0    36  6      1
+i 97    0    220  6      1
 
 ; clicking instr
 ; p1       p2 p3   p4        p5

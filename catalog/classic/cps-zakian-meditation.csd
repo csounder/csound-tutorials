@@ -2625,12 +2625,12 @@ i 7 +      4.096  200 9.07 0    0   9500 .2 5.25
 ; CHORUS, alto flute ;|
 f 32 0 4096 10 1  ; |
 ; Start Dur In Out ;|
-i 78    0   36 4   24  ; |
+i 78    0   202 4   24  ; |
 
 ; FLANGER, bass flute ;|
 f 33 0 4096 10 1  ; |
 ; Start Dur In Out ;|
-i 79    0   36 5   25  ; |
+i 79    0   202 5   25  ; |
 
 ; 5 BAND EQ FOR EACH INSTRUMENT
 
@@ -2638,37 +2638,37 @@ i 79    0   36 5   25  ; |
 f 11 0 4 -2 1000 2000 4000 8000  ; |
 ; Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT ;|
 ; p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 ;|
-i 90 0 36 .3 .2 .1 .1 .1 1 7  ; |
+i 90 0 202 .3 .2 .1 .1 .1 1 7  ; |
 ; FLUTE  1 Lcut1 Lcut2 Hcut1 Hcut2     ;|
 f 12 0 4 -2 300 1000 2500 5000  ; |
 ; Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT ;|
 ; p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 ;|
-i 91 0 36 .2 .4 .5 .2 .1 2 8  ; |
+i 91 0 202 .2 .4 .5 .2 .1 2 8  ; |
 ; FLUTE  2 Lcut1 Lcut2 Hcut1 Hcut2     ;|
 f 13 0 4 -2 300 1000 2500 5000  ; |
 ; Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT ;|
 ; p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 ;|
-i 92 0 36 .2 .4 .5 .2 .1 3 9  ; |
+i 92 0 202 .2 .4 .5 .2 .1 3 9  ; |
 ; ALTO FLUTE Lcut1 Lcut2 Hcut1  Hcut2     ;|
 f 14 0 4 -2 250 750 2000 4000  ; |
 ; Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT ;|
 ; p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 ;|
-i 93 0 36 .2 .2 .2 .2 .1 24 10  ; |
+i 93 0 202 .2 .2 .2 .2 .1 24 10  ; |
 ; BASS FLUTE Lcut1  Lcut2 Hcut1 Hcut2     ;|
 f 15 0 4 -2 200 500 1250 2500  ; |
 ; Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT ;|
 ; p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 ;|
-i 94 0 36 .1 .2 .2 .2 .1 25 11  ; |
+i 94 0 202 .1 .2 .2 .2 .1 25 11  ; |
 ; CB FLUTE Lcut1 Lcut2  Hcut1  Hcut2     ;|
 f 16 0 4 -2 100 350 1000 1500  ; |
 ; Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT ;|
 ; p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 ;|
-i 95 0 36 .2 .2 .3 .2 .1 6 12  ; |
+i 95 0 202 .2 .2 .3 .2 .1 6 12  ; |
 ; Fl Harmony Lcut1 Lcut2 Hcut1 Hcut2 ;|
 f 12 0 4 -2 275 900 2250 4500  ; |
 ; Instr Sta Dur     Lgain1 Lgain2 Mgain Hgain1 Hgain2 IN OUT ;|
 ; p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 ;|
-i 96 0 36 .25 .3 .4 .2 .1 19 20  ; |
+i 96 0 202 .25 .3 .4 .2 .1 19 20  ; |
 ; Comment any EQ instrument line(s) to mute or solo instrument(s)
 
 ; 6 DISCREET REVERB PROCESSORS
@@ -2676,24 +2676,24 @@ i 96 0 36 .25 .3 .4 .2 .1 19 20  ; |
 ; PICC FL 1
 ; instr sta dur inL inR outL outR rvbL rvbR wetL wetR rollL rollR diffL diffR
 ; p1 p2 p3 p4 p5 p6 p7 p8 p9  p10 p11 p12  p13  p14 p15
-i 97 0  36 7  8  13 14 2  1.5 .2  .25 5000 3000 .3  .5
+i 97 0  202 7  8  13 14 2  1.5 .2  .25 5000 3000 .3  .5
 
 ; REVERB 2  CH 3 CH 4
 ; FL 2 ALTO
 ; instr sta dur inL inR outL outR rvbL rvbR wetL wetR rollL rollR diffL diffR
 ; p1 p2 p3 p4 p5 p6 p7 p8  p9 p10 p11 p12  p13  p14 p15
-i 98 0  36 9  10 15 16 1.5 1  .25 .2  3000 1000 .5  .7
+i 98 0  202 9  10 15 16 1.5 1  .25 .2  3000 1000 .5  .7
 
 ; REVERB 3  CH 5 CH 6
 ; BASS C-BASS
 ; instr sta dur inL inR outL outR rvbL rvbR wetL wetR rollL rollR diffL diffR
 ; p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15
-i 99 0  36 11 12 17 18 1  .5 .15 .1  750 375 .8  .9
+i 99 0  202 11 12 17 18 1  .5 .15 .1  750 375 .8  .9
 
 ; REVERB 4  Flute 1 Harmony
 ; instr sta dur in outL rvb wet roll diff
 ; p1  p2 p3 p4 p5 p6  p7  p8   p9
-i 100 0  36 20 21 1.5 .25 3000 .5
+i 100 0  202 20 21 1.5 .25 3000 .5
 
 ; 7 CHANNEL MIXER
 ; 7 CHANNEL   piccolo             flute 1        flute 2                alto                bass                   contrabass Fl 1 harmony ;|
@@ -2701,6 +2701,6 @@ i 100 0  36 20 21 1.5 .25 3000 .5
 ; In/Gain/Pan       i      g      p        i      g     p        i        g        p  i        g       p        i        g        p       i        g        p i      g       p ;|
 ; P1    p2  p3   p4   p5   p6     p7   p8   p9      p10   p11   p12 p13   p14   p15   p16   p17   p18 p19   p20   p21  p22  p23  p24 ;|
 ; ins   sta dur                   ;|
-i 101 0 36 13 .85 .7 14 .5 .3 15 .5 .7 16 .4 .3 17 .55 .5 18 .75 .5 21 .25 .7  ; |
+i 101 0 202 13 .85 .7 14 .5 .3 15 .5 .7 16 .4 .3 17 .55 .5 18 .75 .5 21 .25 .7  ; |
 </CsScore>
 </CsoundSynthesizer>

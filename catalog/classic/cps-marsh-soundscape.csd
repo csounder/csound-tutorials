@@ -34,7 +34,7 @@ ihiatn    =         p5
 arvb1     nreverb   garvbl, irvbtim, ihiatn
 arvb2     nreverb   garvbr, irvbtim, ihiatn
 
-          outs      arvb1/10570, arvb2/10570
+          outs      (arvb1/10570)*0.851, (arvb2/10570)*0.851
 
 garvbl    =         0
 garvbr    =         0
@@ -62,7 +62,7 @@ asig      foscil    k1, kcps, kcar, kmod, kndx, ifn
 asigl     =         asig * ipan
 asigr     =         asig * (1 - ipan)
 
-          outs      asigl/10570, asigr/10570
+          outs      (asigl/10570)*0.851, (asigr/10570)*0.851
 
 ; send reverb
 garvbl    =         asigl * irvblvl
@@ -87,7 +87,7 @@ asig      pluck     k1, ifrq, ifrq / 2, 2, 6
 asigl     =         asig * ipan
 asigr     =         asig * (1 - ipan)
 
-          outs      asigl/10570, asigr/10570
+          outs      (asigl/10570)*0.851, (asigr/10570)*0.851
 
 ; send reverb
 garvbl    =         asigl * irvblvl
@@ -120,7 +120,7 @@ afilt     reson     anoise, kcf, kbw, 2
 asigl     =         (afilt * kenv) * ipan
 asigr     =         (afilt * kenv) * (1 - ipan)
 
-          outs      asigl/10570, asigr/10570
+          outs      (asigl/10570)*0.851, (asigr/10570)*0.851
 
 ; send reverb
 garvbl    =         asigl * irvblvl
@@ -140,7 +140,7 @@ irvbgain  =         p6
 asig1     grain     iamp, ifrq, .25, 8000, 30, .025, 1, 3, 1    ; asynchronous granular synthesis
 asig2     grain     iamp, (ifrq / 2) + 100, .21, 8000, 30, .05, 1, 3, 1 ; asynchronous granular synthesis
 
-          outs      asig1/10570, asig2/10570
+          outs      (asig1/10570)*0.851, (asig2/10570)*0.851
 
 ; send reverb
 garvbl    =         garvbl + asig1 * irvbgain
@@ -165,7 +165,7 @@ t 0 120
 
 ; stereo reverb
 ; ins st dur rvbtim hfroll
-i 199 0  36  5      .5
+i 199 0  150  5      .5
 
 ; fm synth
 ; ins st dur iamp ipan irvblvl iatck irel kcps xcar xmod kndx ifn
@@ -620,13 +620,13 @@ i .   .  .    .    8.00 1    .       .     .
 
 ; filtered white noise
 ; ins st dur amp frq atk rel  cf1 cf2 bw1 bw2 pan rvbsnd
-i 3   0  36  .5  800 .5  .999 200 400 800 30  0   .9
+i 3   0  140  .5  800 .5  .999 200 400 800 30  0   .9
 i .   .  .   .   700 .   .    .   .   .   .   1   .
 i .   .  .   .   600 .   .    .   .   .   .   .5  .
 
 ; stereo chirps
 ; ins st dur amp frq  rvbsnd
-i 4   0  36  .05 6000 .5
+i 4   0  120  .05 6000 .5
 
 e
 </CsScore>

@@ -39,7 +39,7 @@ asig1     tablei    aphase1, p4         ; resample the sound
 kphase1   =         kphase1+incr*ksmps  ; update for next k
 k2        oscil     isc1, 1/p3, p12
 al        =         (asig1*k2)*30000
-          outs      al/32768, ar/32768
+          outs      (al/32768)*0.891, (ar/32768)*0.891
 gavr      =         (ar*irgr)+gavr
 gavl      =         (al*irgl)+gavl
           endin
@@ -60,7 +60,7 @@ k8        oscil     k6, p18, 5
 k9        oscil     k7, p19, 5
 a1        oscil     k1, p4+k4+k8, p5
 a2        oscil     k2, p6+k5+k9, p7
-          outs      a1/32768, a2/32768
+          outs      (a1/32768)*0.891, (a2/32768)*0.891
 garvbsig1 =         garvbsig1+a1*irvgain1
 garvbsig2 =         garvbsig2+a2*irvgain2
           endin
@@ -88,7 +88,7 @@ a4        balance   a3, a1
 a12       butterbp  a11, k2, 50
 a13       butterbr  a12, k5, 25
 a14       balance   a13, a11
-          outs      a4/32768, a14/32768
+          outs      (a4/32768)*0.891, (a14/32768)*0.891
           endin
 
           instr     4
@@ -102,7 +102,7 @@ k3        line      ia, p3*.9, ib
 k4        oscil     k3, p5, p11
 a1        oscil     idb, k2+.15, 1, p14
 a2        oscil     idb1, k4+.15, 1, p15
-          outs      a1/32768, a2/32768
+          outs      (a1/32768)*0.891, (a2/32768)*0.891
 gallp     =         a1*p12
 gallp2    =         a2*p13
           endin
@@ -130,7 +130,7 @@ a4        balance   a3, a1
 a12       butterbp  a11, k2, 50
 a13       butterbr  a12, k5, 25
 a14       balance   a13, a11
-          outs      a4/32768, a14/32768
+          outs      (a4/32768)*0.891, (a14/32768)*0.891
 gallp     =         a4*p10
 gallp2    =         a14*p10
           endin
@@ -150,7 +150,7 @@ alp4      alpass    alp3, (6*.768), ihz4
 alp5      alpass    alp4, (6*.643), ihz5
 alp6      alpass    alp5, (6*.531), ihz6
 aenv      linen     alp6, .003, p3, .4
-          outs      aenv/32768, (aenv*0)/32768
+          outs      (aenv/32768)*0.891, ((aenv*0)/32768)*0.891
 gallp     =         0
           endin
 
@@ -169,21 +169,21 @@ alp4      alpass    alp3, (1.6*.768), ihz4
 alp5      alpass    alp4, (1.6*.643), ihz5
 alp6      alpass    alp5, (1.6*.531), ihz6
 aenv      linen     alp6, .003, p3, .2
-          outs      (aenv*0)/32768, aenv/32768
+          outs ((aenv*0)/32768)*0.891, (aenv/32768)*0.891
 gallp2    =         0
           endin
 
           instr     96
 irvtime   =         p4
 a1        reverb2   garvbsig1, irvtime, .5
-          outs      a1/32768, ((a1)*0)/32768
+          outs      (a1/32768)*0.891, (((a1)*0)/32768)*0.891
 garvbsig1 =         0
           endin
 
           instr     97
 irvtime   =         p4
 a1        reverb2   garvbsig2, irvtime, .25
-          outs      ((a1)*0)/32768, a1/32768
+          outs (((a1)*0)/32768)*0.891, (a1/32768)*0.891
 garvbsig2 =         0
           endin
 
@@ -191,7 +191,7 @@ garvbsig2 =         0
 idur      =         p3
 irvt      =         p4
 a1        reverb2   gavl, irvt, .45
-          outs      a1/32768, (a1*0)/32768
+          outs      (a1/32768)*0.891, ((a1*0)/32768)*0.891
 gavl      =         0
           endin
 
@@ -199,7 +199,7 @@ gavl      =         0
 idur      =         p3
 irvt      =         p4
 a1        reverb2   gavr, irvt, 1
-          outs      (a1*0)/32768, a1/32768
+          outs ((a1*0)/32768)*0.891, (a1/32768)*0.891
 gavr      =         0
           endin
 </CsInstruments>
@@ -224,8 +224,8 @@ f 15 0 512 7 0 128 .1 128 .2 128 .3 128 1
 i 94 0 27
 i 95 0 27
 ; in st dur rvt
-i 96 0  36  4
-i 97 0  36  2
+i 96 0  177  4
+i 97 0  175  2
 ; ins st dur db func at dec freq1 freq2 alpg
 i 5   0  2.1 80 2    .2 .2  .3    .25   1
 i 5   2  2.1 70 2    .2 .2  .25   .20   2
@@ -1141,10 +1141,10 @@ i 2   92   18.2 595    4     596    4     8     55  8     55  1     1     7   7 
 i 2   94   17.5 1410   4     1412   4     8     45  8     45  1     1     6   6   2   1   12  11  1
     2
 ; ins st  dur  db func at dec freq1  freq2
-i 3   28  36   70 9    10 2   55.72  55.72
-i 3   .   36   70 9    10 2   55.92  55.25
-i 3   .   36   80 13   10 2   27.86  27.86
-i 3   .   36   70 9    10 2   27.96  27.56
+i 3   28  102.2   70 9    10 2   55.72  55.72
+i 3   .   102.2   70 9    10 2   55.92  55.25
+i 3   .   102.2   80 13   10 2   27.86  27.86
+i 3   .   102.2   70 9    10 2   27.96  27.56
 i 3   120 10   65 11   2  2   278.6  278.6
 i 3   120 10   60 11   2  2   279.2  277.9
 i 3   120 10   60 9    1  1   501.48 501.48

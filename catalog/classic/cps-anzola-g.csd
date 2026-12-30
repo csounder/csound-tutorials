@@ -91,7 +91,7 @@ aoutr     =         aout * ibal
 gaux2l    =         gaux2l + (aoutl * isend2)
 gaux2r    =         gaux2r + (aoutr * isend2)
 
-          outs      aoutl/32768, aoutr/32768
+          outs      (aoutl/32768)*0.501, (aoutr/32768)*0.501
 
           endin
 
@@ -126,7 +126,7 @@ gaux1r    =         gaux1r + (asigr * isend1)
 gaux2l    =         gaux2l + (asigl * isend2)
 gaux2r    =         gaux2r + (asigr * isend2)
 
-          outs      asigl/32768, asigr/32768
+          outs      (asigl/32768)*0.501, (asigr/32768)*0.501
 
           endin
 
@@ -171,7 +171,7 @@ gaux1r    =         gaux1r + ( asigr * isend1)
 gaux2l    =         gaux2l + ( asigl * isend2)
 gaux2r    =         gaux2r + ( asigr * isend2)
 
-          outs      asigl/32768, asigr/32768
+          outs      (asigl/32768)*0.501, (asigr/32768)*0.501
 
           endin
 
@@ -202,7 +202,7 @@ gaux1r    =         aoutr * isend1
 gaux2l    =         aoutl * isend2
 gaux2r    =         aoutr * isend2
 
-          outs      aoutl/32768, aoutr/32768
+          outs      (aoutl/32768)*0.501, (aoutr/32768)*0.501
 
           endin
 
@@ -237,7 +237,7 @@ aoutr     =         a3 * kpan
 gaux2l    =         aoutl * isend2
 gaux2r    =         aoutr * isend2
 
-          outs      aoutl/32768, aoutr/32768
+          outs      (aoutl/32768)*0.501, (aoutr/32768)*0.501
 
           endin
 
@@ -271,7 +271,7 @@ aphsrr    =         afiltr * kamp
 gaux2l    =         gaux2l + (aphsrl * isend2)
 gaux2r    =         gaux2r + (aphsrr * isend2)
 
-          outs      aphsrl/32768, aphsrr/32768
+          outs      (aphsrl/32768)*0.501, (aphsrr/32768)*0.501
 
 gaux1l    =         0
 gaux1r    =         0
@@ -313,7 +313,7 @@ ablock2r  =         abkr - ablock3r+ .99 * ablock2r
 ablock3r  =         abkr
 asigr     =         ablock2r
 
-          outs      asigl/32768, asigr/32768
+          outs      (asigl/32768)*0.501, (asigr/32768)*0.501
 
 gaux2l    =         0
 gaux2r    =         0
@@ -1463,7 +1463,7 @@ i 7 340.98 3 5.00 3000 0 . 1
 ; CubeWater
 ; p1 p2  p3  p4  p5  p6  p7  p8
 ;    dur  gain iseed frq  krt  send2
-i 12 225 36 .12 1  .8 100 .4
+i 12 225 180 .12 1  .8 100 .4
 i 12 320 15 .2  .8 .3 200 1
 i 12 370 12 .1  .8 .1 300 1
 
@@ -1524,6 +1524,6 @@ i 99 400 .  .   .     .
 ; Reverb / Dly
 ; p1  p2 p3  p4  p5  p6  p7  p8
 ;    dur  gain ifeedb lenght
-i 100 0 36 1.2 18 .8 3.25 .125
+i 100 0 440 1.2 18 .8 3.25 .125
 </CsScore>
 </CsoundSynthesizer>

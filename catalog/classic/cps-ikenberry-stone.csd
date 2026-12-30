@@ -104,11 +104,11 @@ f 1 0 4096 10 1
 f 2 0 1024 -20 1
 
 ; Reverb
-i 10 0 36
+i 10 0 110
 
 ; instr strt dur amp frq fun atk rel verb
 
-i 1 0 36 .458 40 1 .3 .3 .8
+i 1 0 100 .458 40 1 .3 .3 .8
 
 ; instr strt dur amp frq fun atk rel fc1 fc2 verb
 

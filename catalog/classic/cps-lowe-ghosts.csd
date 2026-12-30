@@ -49,14 +49,14 @@ a2        oscil     kn3, kp, 1                                  ; chorused sine 
 a3        oscil     kn3*1.1, kp, 1
 a4        oscil     kn3*.9, kp, 1
 a1        =         a1*kmnt + a2 + a3 + a4                      ; mix all sigs together
-          outs      a1/2731, a1/2731
+          outs      (a1/2731)*0.589, (a1/2731)*0.589
 gavb      =         gavb + a1*.9
 kmnt      =         .8
           endin
 
           instr     2
 a1        nreverb   gavb, 8, .1
-          outs      a1/2731, a1/2731
+          outs      (a1/2731)*0.589, (a1/2731)*0.589
 gavb      =         0
           endin
 </CsInstruments>
@@ -66,7 +66,7 @@ f 2 0 1024 7 0 1024 1
 
 t 0 50
 
-i 2 0 36
+i 2 0 217
 
 i 1 0 5 40 7.01 0
 i 1 0 5 40 7.05 0

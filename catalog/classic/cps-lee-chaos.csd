@@ -26,7 +26,7 @@ alfo      randi     1, imodrt
 anoise    rand      iamp
 asig      reson     anoise, icf+alfo*imoddp, ibw
 kenv      linseg    0, idur/2, 1, idur/2, 0
-          outs      kenv*asig, kenv*asig
+          outs      (kenv*asig)*0.638, (kenv*asig)*0.638
           endin
 
           instr     2                         ; FM Synth
@@ -49,7 +49,7 @@ kmodenv   linen     kmodind*(kcarfrq/kfcfmra), idur/4, idur/2, idur/4
 kcarenv   linen     icaramp, .01, idur, idur/5
 amod      oscili    kmodenv, kcarfrq/kfcfmra, imodfn
 asig      oscili    kcarenv, kcarfrq+amod, icarfn
-          outs      kpan*asig, (1-kpan)*asig
+          outs      (kpan*asig)*0.638, ((1-kpan)*asig)*0.638
           endin
 
           instr     3                         ; bass
@@ -67,7 +67,7 @@ a2        reson     a2, 3000, 1200, 1, 0
 a2        balance   a2, a1
 k1        =         (k1*i3)*8000
 a1        reson     a2, 0., k1, 1, 0
-          outs      a1, a1
+          outs      a1*0.638, a1*0.638
 garvb     =         garvb+(a1*p8)
           endin
 
@@ -96,7 +96,7 @@ a7        oscili    ampenv, cpspch(p4)-i2, 7
 a8        oscili    ampenv, cpspch(p4)-i3, 7
 a9        oscili    ampenv, cpspch(p4)-i4, 7
 amix      =         a1+a2+a3+a4+a5+a6+a7+a8+a9
-          outs      amix, amix
+          outs      amix*0.638, amix*0.638
 garvb     =         garvb+(amix*p7)
           endin
 
@@ -104,7 +104,7 @@ garvb     =         garvb+(amix*p7)
 idur      =         p3
 irvbtim   =         p4
 arvb      reverb    garvb, irvbtim
-          outs      arvb, arvb
+          outs      arvb*0.638, arvb*0.638
 garvb     =         0
           endin
 </CsInstruments>
@@ -120,7 +120,7 @@ f 7 0 1024 10 1 0 0 0 .7 .7 .7 .7 .7 .7
 ; a 0 0 68
 t 0 90
 ; st dur rtime ; global reverb
-i 99 0 36 1.5
+i 99 0 132 1.5
 
 ; st dur amp modrt moddp cf ibw ; wind
 i 1 0   40 .000519 1   300 600 50

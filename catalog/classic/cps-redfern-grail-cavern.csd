@@ -22,7 +22,7 @@ istr      =         p4  ; timescale
 ipitch    =         p5  ; pitchscale
 
 a1        diskgrain "oud-master.wav", 1, ifreq, ipitch, igrsize, ips*istr, 1, iolaps
-          outs      a1, a1
+          outs      a1*0.813, a1*0.813
 
           endin
 
@@ -37,7 +37,7 @@ istr      =         p4  ; timescale
 ipitch    =         p5  ; pitchscale
 
 a1        diskgrain "goth-guitar.wav", 0.60, ifreq, ipitch, igrsize, ips*istr, 1, iolaps
-          outs      a1, a1
+          outs      a1*0.813, a1*0.813
 
           endin
 </CsInstruments>
@@ -49,13 +49,13 @@ i 1 0 50 1   1.3
 i 1 + 50 2   0.8
 i 1 + 50 1   0.75
 i 1 + 50 1.5 1.5
-i 1 + 36 0.5 1.5
+i 1 + 150 0.5 1.5
 
 i 2 0 50 1   0.6
 i 2 + 50 2   0.8
 i 2 + 50 1   0.75
 i 2 + 50 1.5 1.5
-i 2 + 36 0.5 1.5
+i 2 + 150 0.5 1.5
 e
 </CsScore>
 </CsoundSynthesizer>

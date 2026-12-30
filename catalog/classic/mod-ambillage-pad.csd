@@ -307,9 +307,9 @@ i 5         00 08
 i 6         13 10
 i 5         27 20
 i 6         56 06
-i 111       00 36
-i 112       00 36
-i 200       00 36
-i "control" 00 36
+i 111       00 100
+i 112       00 100
+i 200       00 100
+i "control" 00 100
 </CsScore>
 </CsoundSynthesizer>

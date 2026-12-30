@@ -28,13 +28,13 @@ iminfreq  =         20
 aSig      wgbow     kamp, kfreq, kpres, krat, kvibf, kvibamp, gisine, iminfreq
 aSig      butlp     aSig, 2000
 aSig      pareq     aSig, 80, 6, 0.707
-          outs      aSig, aSig
+          outs      aSig*0.841, aSig*0.841
 gaSend    =         gaSend + aSig/3
           endin
 
           instr     2   ; reverb
 aRvbL, aRvbR reverbsc  gaSend, gaSend, 0.9, 7000
-          outs      aRvbL, aRvbR
+          outs      aRvbL*0.841, aRvbR*0.841
           clear     gaSend
           endin
 
@@ -50,7 +50,7 @@ ipitch    =         p5  ; pitchscale
 
 a1        diskgrain "oud2.wav", 1, ifreq, ipitch, igrsize, ips*istr, 1, iolaps
 kenv      linen     1, p3/4, p3, p3/4
-          outs      kenv*a1, kenv*a1
+          outs      (kenv*a1)*0.841, (kenv*a1)*0.841
           endin
 </CsInstruments>
 <CsScore>
@@ -58,16 +58,16 @@ f 1 0 8192 20 2 1  ; Hanning function
 f 2 0 1024 10 1  ; sine
 
 ; wgbow instrument
-i 1 0 36 20
-i 1 0 36 40
-i 1 0 36 80
-i 1 0 36 160
-i 1 0 36 320
-i 1 0 36 640
-i 1 0 36 1280
-i 1 0 36 2460
+i 1 0 480 20
+i 1 0 480 40
+i 1 0 480 80
+i 1 0 480 160
+i 1 0 480 320
+i 1 0 480 640
+i 1 0 480 1280
+i 1 0 480 2460
 ; reverb instrument
-i 2 0 36
+i 2 0 480
 
 ;            timescale   pitchscale
 i 3 10 25 0.5  1.5
@@ -76,7 +76,7 @@ i 3 +  50 0.5  1.0
 i 3 +  20 0.01 1.0
 i 3 +  50 0.25 0.77
 i 3 +  30 0.77 1.6
-i 3 +  36 0.17 0.6
+i 3 +  100 0.17 0.6
 i 3 +  30 0.77 1.1
 i 3 +  30 1.3  1.1
 i 3 +  30 0.23 0.23

@@ -140,7 +140,7 @@ aL, aR    pan2      asig*.6, kpan
 aL        =         aL*gkGain*gkLevel
 aR        =         aR*gkGain*gkLevel
 
-          outs      aL*7.2, aR*7.2
+          outs      (aL*7.2)*0.724, (aR*7.2)*0.724
 
           chnmix    aL*rnd(.52), "reverbsendl"
           chnmix    aR*rnd(.41), "reverbsendr"
@@ -159,7 +159,7 @@ aL, aR    pan2      asig*.6, kpan
 aL        =         aL*gkGain*gkLevel
 aR        =         aR*gkGain*gkLevel
 
-          outs      aL*7.2, aR*7.2
+          outs      (aL*7.2)*0.724, (aR*7.2)*0.724
 
           chnmix    aL*rnd(.62), "reverbsendl"
           chnmix    aR*rnd(.41), "reverbsendr"
@@ -177,7 +177,7 @@ aL, aR    pan2      asig*.6, kpan
 aL        =         aL*gkGain*gkLevel
 aR        =         aR*gkGain*gkLevel
 
-          outs      aL*7.2, aR*7.2
+          outs      (aL*7.2)*0.724, (aR*7.2)*0.724
 
           chnmix    aL*rnd(.22), "reverbsendl"
           chnmix    aR*rnd(.31), "reverbsendr"
@@ -195,7 +195,7 @@ aL, aR    pan2      asig*.6, kpan
 aL        =         aL*gkGain*gkLevel
 aR        =         aR*gkGain*gkLevel
 
-          outs      aL*7.2, aR*7.2
+          outs      (aL*7.2)*0.724, (aR*7.2)*0.724
 
           chnmix    aL*rnd(.52), "reverbsendl"
           chnmix    aR*rnd(.41), "reverbsendr"
@@ -213,7 +213,7 @@ aL, aR    pan2      asig*.6, kpan
 aL        =         aL*gkGain*gkLevel
 aR        =         aR*gkGain*gkLevel
 
-          outs      aL*7.2, aR*7.2
+          outs      (aL*7.2)*0.724, (aR*7.2)*0.724
 
           chnmix    aL*rnd(.42), "reverbsendl"
           chnmix    aR*rnd(.51), "reverbsendr"
@@ -227,12 +227,12 @@ arevr     chnget    "reverbsendr"
 kfb       init      .8
 kcf       init      8000
 al, ar    reverbsc  arevl, arevr, .98, 11000
-          outs      al*7.2, ar*7.2
+          outs      (al*7.2)*0.724, (ar*7.2)*0.724
           chnclear  "reverbsendl", "reverbsendr"
           endin
 </CsInstruments>
 <CsScore>
-i 111       0 36
+i 111       0 900
 i 1000      0 36
 i "control" 0 36
 </CsScore>

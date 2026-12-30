@@ -1528,24 +1528,24 @@ kenv      linseg    0, p3*.01, 1, p3*.27, .5, p3*.39, .1, p3*.33, 0
 <CsScore>
 i 1999 0 29  ; stops after 29 seconds
 f 1000 0 4096 10 1
-i 100 0 36 5435
-i 101 0 36 100
+i 100 0 300 5435
+i 101 0 300 100
 ; kempli start/dur
-i 20 0 36 1
+i 20 0 300 1
 ; Gong start/dur harm/str rhythm pit osc tempo
-i 21 0 36 2 40
+i 21 0 300 2 40
 ; kemong start/dur harm/str rhythm pit osc tempo
-i 23 0 36 2 41
+i 23 0 300 2 41
 ; Jegogan start/dur harm/str rhythm pit osc tempo
-i 25 0 36 8
+i 25 0 300 8
 ; calung start/dur harm/str rhythm pit osc tempo
-i 27 0 36 2
+i 27 0 300 2
 ; gangsa polos
-i 29 0 36 2
+i 29 0 300 2
 ; gangsa sansi
-i 31 0 36 2
+i 31 0 300 2
 ; Reyong
-i 33 0 36 4
-i 35 0 36 4
+i 33 0 300 4
+i 35 0 300 4
 </CsScore>
 </CsoundSynthesizer>

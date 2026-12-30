@@ -51,7 +51,7 @@ aRvbL, aRvbR freeverb  gaRvbSendL, gaRvbSendR, kroomsize, kHFDamp
           endin
 </CsInstruments>
 <CsScore>
-i 1 0 36
-i 2 0 36
+i 1 0 120
+i 2 0 120
 </CsScore>
 </CsoundSynthesizer>

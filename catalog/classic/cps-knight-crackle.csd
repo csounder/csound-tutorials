@@ -45,7 +45,7 @@ a1        oscili    irandA*0.001, p4, 1
           instr     9000
 aL        zar       1
 aR        zar       2
-          outs      (aL*0.9)*.74, (aR*0.9)*.74
+          outs ((aL*0.9)*.74)*0.851, ((aR*0.9)*.74)*0.851
           zacl      1, 2
           endin
 
@@ -88,6 +88,6 @@ ipos      +=        idur*0.5
 </CsInstruments>
 <CsScore>
 f 1 0 16384 10 1
-i 999 0 36
+i 999 0 200
 </CsScore>
 </CsoundSynthesizer>

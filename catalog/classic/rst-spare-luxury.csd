@@ -687,7 +687,7 @@ gar       =         gar + as
 
 adith     rand      0.5
 
-          outs      gal * p4 + adith, gar * p4 - adith
+          outs      (gal * p4 + adith)*0.285, (gar * p4 - adith)*0.285
 
 ; Clear global mix variables for next cycle.
 gal       =         0
@@ -758,13 +758,13 @@ f 50 0 1025 7 0 1024 1
 ;               pitch     vol  table     chan attack    decay     tper tdepth
 ; Major 7th Chords
 
-i 1 0  36 64  10 3 0 320 100 1 0
-i 1 10 36 80  8  3 0 320 100 1 0
+i 1 0  460 64  10 3 0 320 100 1 0
+i 1 10 450 80  8  3 0 320 100 1 0
 i 1 20 20 96  8  3 0 320 100 1 0
 i 1 30 10 120 8  3 0 320 100 1 0
 
-i 1 0  36 256 .8 2 1 40 150 6.66  0.5
-i 1 10 36 320 .8 2 1 20 150 11.11 0.5
+i 1 0  460 256 .8 2 1 40 150 6.66  0.5
+i 1 10 460 320 .8 2 1 20 150 11.11 0.5
 i 1 20 20 384 .7 2 1 10 150 10    0.5
 i 1 30 10 480 .6 2 1 15 150 8.33  0.5
 
@@ -781,10 +781,10 @@ i 1 20 20 512.3 0.5 2 2 70 60 10 0.9
 ; Inst     Start     Dur. p4   p5   p6   p7   p8   p9   p10
 ;               del  mix  feedb     period    dev  in   out
 
-i 50 0 36 0.03    0.5 0.7  20    0.4  0 4
-i 50 0 36 0.0039  0.4 0.5  22.22 0.3  1 5
-i 50 0 36 0.03125 0.3 0.97 35    0.03 2 6
-i 50 0 36 0.00097 0.4 -0.9 55.55 0.4  3 7
+i 50 0 460 0.03    0.5 0.7  20    0.4  0 4
+i 50 0 460 0.0039  0.4 0.5  22.22 0.3  1 5
+i 50 0 460 0.03125 0.3 0.97 35    0.03 2 6
+i 50 0 460 0.00097 0.4 -0.9 55.55 0.4  3 7
 
 ;  Instrument 90  Provide X, Y and R for head.
 ;  parm    3    Duration
@@ -798,7 +798,7 @@ i 50 0 36 0.00097 0.4 -0.9 55.55 0.4  3 7
 ; Inst     Start     Dur. p4   p5   p6   p7   p8   p9   p10  p11
 ;               ix   iy   ir   fx   fy   fr
 
-i 90 0 36 0 -40 0 0 40 0
+i 90 0 460 0 -40 0 0 40 0
 
 ;  Instrument 95  Get a sound, and map it to the head.
 ;  parm    3    Duration
@@ -822,10 +822,10 @@ i 90 0 36 0 -40 0 0 40 0
 ; Inst     Start     Dur. p4   p5   p6   p7   p8   p9   p10  p11  p12  p13  p14  p15
 ;               Source    ..   ..   ..   X    Xr   Xct  Xst  Y    Yr   Yct  Yst  Z    Zr   Zct  Zst
 
-i 95 0 36 4 0 0 0 7  20 20   0 0   20 20   0 24 0 1 0
-i 95 0 36 5 0 0 0 -7 10 15.7 0 -10 10 15.7 0 4  0 1 0
-i 95 0 36 6 0 0 0 -3 15 37   0 7   15 37   0 3  0 1 0
-i 95 0 36 7 0 0 0 7  10 10   0 20  10 10   0 4  0 1 0
+i 95 0 460 4 0 0 0 7  20 20   0 0   20 20   0 24 0 1 0
+i 95 0 460 5 0 0 0 -7 10 15.7 0 -10 10 15.7 0 4  0 1 0
+i 95 0 460 6 0 0 0 -3 15 37   0 7   15 37   0 3  0 1 0
+i 95 0 460 7 0 0 0 7  10 10   0 20  10 10   0 4  0 1 0
 
 ; Instrument 100
 ; Output instrument to mix gal and gar into a stereo mix.
@@ -833,7 +833,7 @@ i 95 0 36 7 0 0 0 7  10 10   0 20  10 10   0 4  0 1 0
 
 ; Inst     Start     Dur. Scale factor
 
-i 100 0 36 .0226
+i 100 0 460 .0226
 
 ; Dummy f0 lines to cause it to make reports every second.
 ; Put an 'e' on a separate line for the time when the piece ends.

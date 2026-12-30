@@ -233,7 +233,7 @@ f 8 0 8192 9 1 1 0 1.643 .38 30 2.001 .7 0 3.98 .5 90  ; sin w/ detuned partials
 f 9 0 8192 9 1 .6 0 2.311 .4 45 3 .8 90 4 1 135 6 .473 180 7.22 .295 270  ; irregular wave for dynamic control
 f 10 0 8192 7 1 8192 -1  ; sharper saw
 
-i 99 0 36 7 .5
+i 99 0 180 7 .5
 
 ; i1                      amp       a         d         r         clmx fn        bff       bwth hff       rsend     L         R
 ; i2                      amp       a         d         r         clmx fn        bff       bwth lff       rsend     L         R         note

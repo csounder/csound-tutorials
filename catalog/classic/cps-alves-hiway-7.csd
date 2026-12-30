@@ -598,7 +598,7 @@ i 2 108 18.6  0.9  0.9  1.15 1.15  ; CRESCENDO TO END CHORD
 i 2 127 4.9   1.15 1.15 0.3  0.3  ; AND FADE OUT
 i 2 132 8     0.3  0.3  0.01 0.01
 
-i 99 0 36  ; TURN ON REVERB
+i 99 0 150  ; TURN ON REVERB
 
 ; 1   2         3    4    5    6    7    8    9    10   11   12   13
 ; instr start   dur   loud pitch ratio oct end pitch oct pan attack bright

@@ -266,3 +266,6 @@ The lab "Compose with it" (Dr. B, December 29, 2026): learn/jamlab.py and the la
 - #parts lines in learn/read need "Name: text".
 
 - His CSDs on the drive: a 0dbfs setting (header or options) is never changed; without one: 0dbfs = 32768. No other level changes (Dr. B, Dec 29, 2026).
+
+## The 36-second cut, repaired (December 30, 2026)
+An early import step had shortened every note longer than 36 seconds to 36 seconds. In pieces with a long reverb, a mixer or a drone, the sound stopped there. w/true.py compared all scores with the originals, w/uncut.py and w/extra.py wrote the true lengths back into 83 pieces (list: notes/uncut_ids.json). All were rendered completely in Csound 6, their peaks measured, and 34 were turned down where the full length had made them too loud (notes/gain76.json). Not repaired yet: cps-mikelson-valentine and cps-sheinfeld-reflections, whose feedback grows without limit after one or two minutes; they keep the short lengths. 368 other mp3 files ended with long silence; it was cut off at a frame border, without new encoding (w/cutmp3.py).

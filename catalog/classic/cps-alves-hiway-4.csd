@@ -333,7 +333,7 @@ t 0.000 212.001
 i 1  0  0    16.88751  ; PITCH REF = C# 1ST OCTAVE (A=440)
 i 2  0  0.01 1        1 1   1  ; ADJUST LEVELS
 i 2  64 10   1        1 1.6 1.6  ; CRESC FROM BEATS 64-74
-i 99 0  36  ; TURN ON REVERB
+i 99 0  145  ; TURN ON REVERB
 
 ; 1   2         3    4    5    6    7    8    9    10   11   12   13
 ; instr start  dur   loud pitch ratio oct end pitch oct pan  endpan bright
