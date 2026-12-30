@@ -6,6 +6,7 @@
 ;**** Last modified: Fri Feb 26 11:32:25 1999
 
 	nchnls	=	2
+0dbfs = 32768
 
   ga1       init        0
 ;;; I N S T R U M E N T    1

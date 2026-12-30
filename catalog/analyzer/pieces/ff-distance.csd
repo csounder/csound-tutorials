@@ -8,7 +8,7 @@
 
 ksmps	=	32
 nchnls	=	2
-0dbfs  =   20000
+0dbfs  =   32768
 
 ;;;;	Instrument 1:	Basic drum
 ;;;;  This is a glissando version of the drums

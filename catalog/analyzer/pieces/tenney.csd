@@ -16,6 +16,7 @@ http://codehop.com/
 <CsInstruments>
 
 nchnls = 2
+0dbfs = 32768
 
 instr 1
     kf expon 40, 33.6, 10240

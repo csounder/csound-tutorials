@@ -9,7 +9,7 @@
 
 ksmps = 32
 nchnls = 2
-0dbfs = 1.0
+0dbfs = 1
 
 ; sine table
 giSin = ftgen(1, 0, 2^18, 10, 1)

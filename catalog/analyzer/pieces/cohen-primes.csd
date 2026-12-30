@@ -4,7 +4,7 @@
 </CsOptions>
 <CsInstruments>
 
-0dbfs = 32767	;standardize amplitudes
+0dbfs = 32768	;standardize amplitudes
 nchnls = 2
 
 seed 0 ;derive seed for random numbers from system clock

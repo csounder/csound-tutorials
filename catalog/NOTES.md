@@ -264,3 +264,5 @@ The lab "Compose with it" (Dr. B, December 29, 2026): learn/jamlab.py and the la
 - Notes below the root (row -2) in the example of a lab become NaN. Only rows from 0 to 19.
 - Before the first change, changed2 gives 0: use kfirst init 1.
 - #parts lines in learn/read need "Name: text".
+
+- His CSDs on the drive: a 0dbfs setting (header or options) is never changed; without one: 0dbfs = 32768. No other level changes (Dr. B, Dec 29, 2026).

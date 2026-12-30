@@ -7,6 +7,7 @@ sr        =         44100
 kr        =         441
 ksmps     =         100
 nchnls = 2
+0dbfs = 32768
  
 garvbsig1  init 0
 garvbsig2  init 0

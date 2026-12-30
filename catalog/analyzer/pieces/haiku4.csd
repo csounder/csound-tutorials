@@ -7,7 +7,7 @@
 
 ksmps 		= 		32
 nchnls 		= 		2
-0dbfs 		= 		.6
+0dbfs 		= 		1
 
 gisine		ftgen		0, 0, 4096, 10, 1
 gioctfn		ftgen		0, 0, 4096, -19, 1, 0.5, 270, 0.5

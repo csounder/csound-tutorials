@@ -7,7 +7,7 @@
 
 ksmps 	= 		32
 nchnls = 		2
-0dbfs 	= 		1.157
+0dbfs 	= 		1
 
 gasendL		init		0
 gasendR		init		0

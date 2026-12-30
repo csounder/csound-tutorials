@@ -5,6 +5,7 @@
 <CsInstruments>
 
 nchnls = 2
+0dbfs = 32768
 gigain = 0.3333333
 
 instr 1 ; Nelson Melody Instrument (Chebyshev / FM / Additive)

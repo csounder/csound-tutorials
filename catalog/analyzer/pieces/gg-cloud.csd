@@ -8,6 +8,7 @@
 ;kr = 44100
 ;ksmps = 1
 nchnls = 2
+0dbfs = 32768
 
 instr 1 ; Bergeman 1
 ; INITIALIZATION

@@ -7,7 +7,7 @@
 
 ksmps 	= 		32
 nchnls = 		2
-0dbfs 	= 		0.7623
+0dbfs 	= 		1
 
 gidurs		ftgen		0, 0, -100, -17, 0,4, 5,1, 45,1/2, 70,1/4, 90,1/3
 gilens		ftgen		0, 0, -100, -17, 0,0.4, 85,4

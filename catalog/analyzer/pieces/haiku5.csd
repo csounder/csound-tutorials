@@ -7,7 +7,7 @@
 
 ksmps 		= 		32
 nchnls 		= 		2
-0dbfs 		= 		1.079
+0dbfs 		= 		1
 
 gisine		ftgen		0, 0, 4096, 10, 1
 gasendL		init		0

@@ -35,7 +35,7 @@
 
 ksmps     =         32
 nchnls    =         1
-0dbfs     =         24000
+0dbfs     =         32768
           
           instr 1
 isine     =         1

@@ -8,6 +8,7 @@
 ;kr = 44100
 ;ksmps = 1
 nchnls = 2
+0dbfs = 32768
 gigain = 1.0
 
 instr 1 ; Cook Tubular Bell Model

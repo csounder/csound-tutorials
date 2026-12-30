@@ -7,7 +7,7 @@
 
 ksmps   =       32
 nchnls  =       2
-0dbfs = 24000
+0dbfs = 32768
 
 gasnd   init    0
 

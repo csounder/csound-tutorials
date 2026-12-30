@@ -8,7 +8,7 @@
 
  ksmps = 32
  nchnls=2
- 0dbfs = 25000
+ 0dbfs = 32768
  
  garvbsig init 0
 

@@ -39,6 +39,7 @@
 
 
 nchnls=2
+0dbfs = 32768
 
 giTblSz	init	1048576
 
