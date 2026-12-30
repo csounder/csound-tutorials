@@ -25,7 +25,7 @@ export function compose(S){const r=rnd(S.z),F=fields(S),N=[],LEN=S.len*48,[,lo,h
   else if(c==='spike'){const n=cnt(1,2.4);for(let i=0;i<n;i++){put(r()<.5?f[Math.floor(r()*2)]:f[f.length-1-Math.floor(r()*2)],12,clamp(lv(4.4),3,5),te([3,1,7]));t+=12*Math.floor(1+r()*3*(1.4-a))}}
   else if(c==='pivot'){const n=cnt(2,6),dy=lv(2.4);for(let i=0;i<n;i++){const g=r()<.35+a*.3;if(g){const k=step(1);put(k,6,clamp(dy-1,0,5))}put(piv,[12,18,24,36][Math.floor(r()*4)],clamp(dy+(i%3===0?1:0),0,5),te([1,2,3,7]))}}
   else if(c==='whisper'){const n=cnt(2,5);for(let i=0;i<n;i++)put(step(1+Math.floor(r()*2)),[12,24,24,48][Math.floor(r()*4)],Math.floor(r()*2),r()<.35+m*.65?[6,3,2,6][Math.floor(r()*4)]:0)}
-  else{const n=cnt(3,6),dd=a>.5?12:24,dy=lv(3);let up=r()<.5;for(let i=0;i<n;i++){const h=Math.max(1,Math.round(f.length*(.5-.35*p)));put(up?f[f.length-1-Math.floor(r()*h)]:f[Math.floor(r()*h)],dd,clamp(dy+(r()<d*.4?2:0),0,5),te([1,4,7]),0);if(N.at(-1).te===4)N.at(-1).to=up?f[0]:f.at(-1);up=!up}}
+  else{const n=cnt(3,6),dd=a>.5?12:24,dy=lv(3);let up=r()<.5;for(let i=0;i<n;i++){const h=Math.max(1,Math.round(f.length*(.5-.35*p)));put(up?f[f.length-1-Math.floor(r()*h)]:f[Math.floor(r()*h)],dd,clamp(dy+(r()<d*.4?2:0),0,5),te([1,4,7]),0);if(N.at(-1).te===4){const L=N.at(-1),x='wb'.includes(IN[S.inst][6])?12:99,g=(up?f:[...f].reverse()).filter(k=>k!==L.k&&Math.abs(k-L.k)<=x);L.to=g[0]??(up?f[0]:f.at(-1))}up=!up}}
   const rest=(1-a)*r()*(c==='run'?1:2)*60;t+=Math.round(rest/12)*12;if(r()<.12*(1.3-a))t+=48}
  /* quick notes keep the loudness of the one before, except for real accents */for(let i=1;i<N.length;i++){const a=N[i-1],b=N[i];if(b.t-a.t<36&&b.c===a.c&&Math.abs(b.dy-a.dy)<3)b.dy=a.dy}
  const l=N.at(-1);if(l){l.d=Math.max(l.d,192);l.dy=0;l.te=0;t=l.t+l.d}return{N,F,piv,seg,len:t,row:row(S,rnd(S.z*3+7))}}
@@ -41,18 +41,75 @@ while gindx < 128 do
  gip   sfpreset gindx, 0, giGM, gindx
  gindx = gindx+1
 od`,BODY=`; p4 key, p5 loudness, p6 place, p7 which instrument, p8 what is done to it, p9 the goal of a slide or a trill
+; p8: 1 flutter, 2 harmonic, 3 click, 4 a small bend, 5 trill, 6 noise, 7 two sounds, 8 a glissando with the fingers, 9 a real slide, 10 a cluster
+; 8, 9 and 10 play nothing themselves: they call this instrument again, once for each piece (p8 = 11 first, 12 between, 13 last)
 ihz    = cpsmidinn(p4)
-irel   = min(.09, p3*.3)
-aenv   linseg 0, .005, 1, max(p3-irel-.005, .001), 1, irel, 0
+ipart  = (p8 >= 11 ? 1 : 0)
+iwait  = p(11)                           ; a piece waits until it is its turn
+imany  = (p8 >= 8 && p8 <= 10 ? 1 : 0)
+if p8 == 10 then                         ; five keys at once
+ indx  = -2
+ while indx <= 2 do
+  schedule p1, 0, p3, p4+indx, p5, p6, p7, 0, p4, p10*.5, 0
+  indx = indx+1
+ od
+elseif imany == 1 then
+ iway  = abs(p9-p4)
+ idir  = signum(p9-p4)
+ ilast = max(.1, p3*.2)                  ; how long the goal stays
+ ilast = min(ilast, p3*.4)
+ if p8 == 8 then                         ; every key has its own tone, and the hand gets faster
+  irun  = min(p3*.5, iway*.068)
+  istep = max(1, ceil(iway/min(16, max(1, irun*19))))
+  imax  = ceil(iway/istep)
+  iov   = .018
+ else                                    ; the finger stays on the string: pieces of two semitones, one into the other
+  irun  = min(p3*.55, .12+iway*.09)
+  istep = 2
+  imax  = ceil(iway/istep)
+  iov   = .04
+ endif
+ ibeg  = p3-ilast-irun
+ ione  = (p8 == 8 ? ibeg+irun*(1/imax)^.8 : ibeg)
+ schedule p1, 0, ione+iov, p4, p5, p6, p7, 11, p4, p10, 0
+ indx  = 0
+ while indx < imax do
+  if p8 == 8 then
+   iat  = ibeg+irun*(indx/imax)^.8
+   ito  = ibeg+irun*((indx+1)/imax)^.8
+   if indx > 0 then
+    ik1 = p4+idir*istep*indx
+    schedule p1, 0, ito+iov, ik1, p5*.92, p6, p7, 12, ik1, p10, iat
+   endif
+  else
+   iat  = ibeg+irun*indx/imax
+   irat = iway/irun*idir
+   ik1  = p4+(p9-p4)*indx/imax
+   ik2  = p4+(p9-p4)*(indx+1)/imax
+   schedule p1, 0, ibeg+irun*(indx+1)/imax+iov, ik1, p5*.95, p6, p7, 12, ik2+irat*iov, p10, iat
+  endif
+  indx = indx+1
+ od
+ schedule p1, 0, p3, p9, p5, p6, p7, 13, p9, p10, ibeg+irun
+endif
+if imany == 1 then
+ turnoff
+endif
+ilen   = p3-iwait
+irise  = (p8 >= 12 ? .018 : .005)
+irel   = (p8 == 11 || p8 == 12 ? .022 : min(.09, ilen*.3))
+aenv   linseg 0, iwait+.0001, 0, irise, 1, max(ilen-irel-irise-.0001, .001), 1, irel, 0
 kfr    init 1
-if p8 == 4 then                          ; it slides
- kfr   linseg 1, p3*.35, 1, p3*.55, cpsmidinn(p9)/ihz, p3*.1, cpsmidinn(p9)/ihz
+if p8 == 4 then                          ; the lip or the finger bends the tone
+ kfr   linseg 1, p3*.35, 1, p3*.4, cpsmidinn(p9)/ihz, p3*.25, cpsmidinn(p9)/ihz
+elseif p8 == 12 then                     ; one piece of a slide
+ kfr   expseg 1, iwait+.0001, 1, max(ilen-.0001, .001), cpsmidinn(p9)/ihz
 elseif p8 == 5 then                      ; a trill
  ktr   lfo 1, 9.5, 3
  kfr   = 1+ktr*(cpsmidinn(p9)/ihz-1)
 endif
 ikey   = (p8 == 2 ? p4+12 : p4)
-ik     = int(ikey+.5)
+ik     = int((p8 == 12 ? (p4+p9)/2 : ikey)+.5)
 aL, aR sfplay3 30+90*p5, ik, 1, kfr*cpsmidinn(ikey)/cpsmidinn(ik)*(p8 == 2 ? .5 : 1)*(p8 == 2 ? 2 : 1), int(p7), 0, 0
 asig   = (aL+aR)/32768
 asig   tone asig, limit(ihz*(3+14*p5*p5), 900, 15000)
@@ -77,10 +134,12 @@ elseif p8 == 7 then                      ; two sounds at once, and what they mak
  am    = (aL2+aR2)/32768
  asig  = (asig*.75+am+asig*am*5)*.8
 endif
-asig   = asig*aenv*p5*p10`;
+asig   = asig*aenv*p5*p10*(1-imany)`;
 /* levels, so that a flute is as loud as a piano */
 export const LV={flute:1.567,oboe:1.0,clar:1.841,bsn:3.162,sax:3.388,trp:3.055,trb:3.802,vln:1.531,vla:1.995,vc:2.089,gtr:2.213,harp:1.396,pno:2.884,acc:3.802,vib:1.718,vox:3.981};
-export const soloRow=(inst,s,d,n,z,pan)=>`i ${N0} ${r3(s)} ${r3(Math.max(.05,d))} ${n.k} ${r3(z)} ${r3(pan)} ${IN[inst][3]} ${n.te||0} ${n.to||n.k} ${LV[inst]}`;
+/* a glissando is something else on every instrument: keys on a flute, a real slide on a string, a small bend on a guitar, a cluster on a piano */
+export const how=(inst,n)=>{const f=IN[inst][6],to=n.to||n.k,w=Math.abs(to-n.k);if(n.te!==4)return[n.te||0,to];if(f==='k')return[10,n.k];if(!w)return[0,n.k];if(f==='p')return[4,n.k+clamp(to-n.k,-2,2)];if(w<=1)return[4,to];return[f==='s'||f==='v'||inst==='trb'?9:8,to]};
+export const soloRow=(inst,s,d,n,z,pan)=>{const[a,to]=how(inst,n);return`i ${N0} ${r3(s)} ${r3(Math.max(.05,d))} ${n.k} ${r3(z)} ${r3(pan)} ${IN[inst][3]} ${a} ${to} ${LV[inst]} 0`};
 /* the ensemble around: [name, program, level] */
 export const EN={str:['Strings',48,1.514],slow:['Slow strings',49,1.462],trem:['Strings, tremolo',44,2.399],pizz:['Strings, pizzicato',45,2.239],choir:['A choir',52,2.265],horn:['Horns',60,1.23],clar:['Clarinets',71,1.549],flute:['Flutes',73,1.514],vib:['Vibraphone',11,1.38],mar:['Marimba',12,2.723],harp:['Harp',46,1.023],cel:['Celesta',8,3.936],bell:['Tubular bells',14,2.317],pno:['Piano',0,2.723],glass:['Bowed glass',92,1.862],org:['A small organ',19,3.89]};
-export const ensRow=(e,s,d,k,z,pan)=>`i ${N0} ${r3(s)} ${r3(Math.max(.05,d))} ${k} ${r3(z)} ${r3(pan)} ${EN[e][1]} 0 ${k} ${EN[e][2]}`;
+export const ensRow=(e,s,d,k,z,pan)=>`i ${N0} ${r3(s)} ${r3(Math.max(.05,d))} ${k} ${r3(z)} ${r3(pan)} ${EN[e][1]} 0 ${k} ${EN[e][2]} 0`;
