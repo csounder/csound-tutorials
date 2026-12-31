@@ -39,6 +39,7 @@ one(){
 main(){
   local base="${1:-https://csound-tutorials.netlify.app/catalog/plugin}" src="$2" keep="$HOME/Library/Application Support/DrB Csound" S k z c=0 all=0 good=0 G="" BAD=""
   T=0; N=0; APP=""; PLUGS=""; LAST=""
+  if [ "$(uname)" = Linux ]; then curl -fsSL "$base/install-linux.sh" | bash -s "$base" "$src"; return; fi
   [ "$(uname)" = Darwin ] || { echo "This is for a Mac."; return 1; }
   W=$(mktemp -d /tmp/drb-csound.XXXXXXXX) || return 1
   trap 'rm -rf "${W:?}"' EXIT

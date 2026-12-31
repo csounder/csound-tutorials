@@ -1,0 +1,7 @@
+id	com.richardboulanger.library.drb-library
+name	DrB Library
+vendor	Dr.B's Csound Instrument Library
+version	1.0.0
+about	Every playable instrument of Dr.B's Csound Instrument Library in one plugin.
+url	https://csound-tutorials.netlify.app/library/
+library	1

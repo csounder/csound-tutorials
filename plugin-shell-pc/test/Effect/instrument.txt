@@ -1,0 +1,17 @@
+id	com.richardboulanger.library.cook-analogecho
+name	cook-analogecho
+kind	fx
+vendor	Csound
+version	1.0.0
+p	p4		Level	0.5	0	0|1	31
+p	p5		Delay factor	0.5	0	0|1	102
+p	p6		Feedback	0.5	0	0|1	103
+p	p7		Reverb amount	0.5	0	0|1	104
+p	x_sr		What the effect hears	0	0	0|1	105
+p	x_in		Input level	0.5	0	0|1	106
+p	x_mx		Mix	1	0	0|1	107
+p	x_lc		Low cut	0	0	0|1	108
+p	x_hc		High cut	1	0	0|1	23
+p	x_wi		Stereo width	0.5	0	0|1	109
+p	x_pa		Output pan	0.5	0	0|1	10
+p	x_vo		Output volume	0.8	0	0|1	1

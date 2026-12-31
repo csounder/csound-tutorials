@@ -1,0 +1,17 @@
+// A tiny CLAP host for the test on Windows: a window, sound, a note from the panel, and a picture of it
+#include <windows.h>
+#include <clap/clap.h>
+#include <atomic>
+#include <cmath>
+#include <cstdio>
+#include <string>
+static std::atomic<int> want{0};static const void*hx(const clap_host*,const char*){return nullptr;}static void no(const clap_host*){}static void cb(const clap_host*){want=1;}
+static uint32_t isz(const clap_input_events*){return 0;}static const clap_event_header*iget(const clap_input_events*,uint32_t){return nullptr;}static bool oput(const clap_output_events*,const clap_event_header*){return true;}
+static void shot(HWND w,const char*f){RECT r;GetWindowRect(w,&r);int W=r.right-r.left,H=r.bottom-r.top;HDC s=GetDC(nullptr),m=CreateCompatibleDC(s);HBITMAP b=CreateCompatibleBitmap(s,W,H);SelectObject(m,b);BitBlt(m,0,0,W,H,s,r.left,r.top,SRCCOPY);BITMAPINFOHEADER i={sizeof i,W,-H,1,24,BI_RGB};int l=(W*3+3)&~3;std::string d((size_t)l*H,0);GetDIBits(m,b,0,H,&d[0],(BITMAPINFO*)&i,DIB_RGB_COLORS);BITMAPFILEHEADER h={0x4d42,(DWORD)(54+d.size()),0,0,54};if(FILE*o=fopen(f,"wb")){fwrite(&h,14,1,o);fwrite(&i,40,1,o);fwrite(d.data(),1,d.size(),o);fclose(o);}}
+int main(int c,char**v){SetProcessDPIAware();CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED);auto h=LoadLibraryA(v[1]);if(!h){printf("no dll %lu\n",GetLastError());return 1;}auto e=(const clap_plugin_entry*)(void*)GetProcAddress(h,"clap_entry");e->init(v[1]);auto f=(const clap_plugin_factory*)e->get_factory(CLAP_PLUGIN_FACTORY_ID);auto d=f->get_plugin_descriptor(f,0);printf("%s | %s\n",d->id,d->name);
+ clap_host H={CLAP_VERSION_INIT,nullptr,"t","","","1",hx,no,no,cb};auto p=f->create_plugin(f,&H,d->id);p->init(p);printf("activate %d\n",p->activate(p,48000,1,480));p->start_processing(p);WNDCLASSA k={};k.lpfnWndProc=DefWindowProcA;k.lpszClassName="host";k.hInstance=GetModuleHandle(nullptr);RegisterClassA(&k);
+ auto g=(const clap_plugin_gui*)p->get_extension(p,CLAP_EXT_GUI);for(int turn=0;turn<2;turn++){uint32_t w,hh;printf("create %d\n",g->create(p,CLAP_WINDOW_API_WIN32,false));g->get_size(p,&w,&hh);RECT r={0,0,(LONG)w,(LONG)hh};AdjustWindowRect(&r,WS_OVERLAPPEDWINDOW,FALSE);HWND W=CreateWindowA("host","host",WS_OVERLAPPEDWINDOW|WS_VISIBLE|WS_CLIPCHILDREN,0,0,r.right-r.left,r.bottom-r.top,nullptr,nullptr,k.hInstance,nullptr);SetWindowPos(W,HWND_TOPMOST,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE);clap_window cw{CLAP_WINDOW_API_WIN32};cw.win32=W;printf("parent %d\n",g->set_parent(p,&cw));g->show(p);fflush(stdout);
+  float L[480],R[480],*ch[2]={L,R};clap_audio_buffer B{};B.data32=ch;B.channel_count=2;clap_input_events in={nullptr,isz,iget};clap_output_events ou={nullptr,oput};clap_process q{};q.frames_count=480;q.audio_outputs=&B;q.audio_outputs_count=1;q.in_events=&in;q.out_events=&ou;double pk=0;DWORD t0=GetTickCount(),n=0,end=turn?4000:16000;bool sz=false,s1=false;
+  while(GetTickCount()-t0<end){while(n*10<GetTickCount()-t0){p->process(p,&q);n++;for(float x:L)pk=fmax(pk,fabs(x));}if(want.exchange(0))p->on_main_thread(p);MSG m;while(PeekMessageA(&m,nullptr,0,0,PM_REMOVE)){TranslateMessage(&m);DispatchMessageA(&m);}Sleep(2);if(!turn&&!s1&&GetTickCount()-t0>11000){s1=true;shot(W,"panel1.bmp");}if(!turn&&!sz&&GetTickCount()-t0>12000){sz=true;g->set_size(p,900,640);}if(!turn&&sz&&GetTickCount()-t0>14500&&s1){static bool o=false;if(!o){o=true;shot(W,"panel2.bmp");}}}
+  printf("peak %.3f\n",pk);fflush(stdout);g->destroy(p);DestroyWindow(W);}
+ p->stop_processing(p);p->deactivate(p);p->destroy(p);e->deinit();puts("bye");}

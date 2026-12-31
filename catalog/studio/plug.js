@@ -134,6 +134,11 @@ async function pack(o,kinds,say=()=>{}){say('The instrument is being prepared.')
 /* an instrument that brings its own panel: F has instrument.csd, instrument.txt, panel.html and its sound files */
 async function pack2(o,F,kinds){const T=named(clean(o.title)),app=kinds.includes('app'),dir=fname(T,app)+'/',L=[],IC=await badge({id:o.id,title:o.title,csd:F['instrument.csd'],...o.skin});if(IC)L.push(await file(dir+'icon.icns',IC));L.push(await file(dir+'drb.txt',[`name\t${T}`,`id\tcom.richardboulanger.library.${o.id}`,`subtype\t${code(o.id)}`,`about\t${flat(o.about)}`,...kinds.map(k=>'make\t'+k)].join('\n')+'\n'),await file(dir+'READ ME FIRST.txt',README(T,flat(o.by),app)));for(const f in F)L.push(await file(dir+'Instrument/'+f,F[f]));return write(L)}
 const line2=b=>`curl -fsSL ${new URL(b,location.href).href}/install.sh | bash -s ${new URL(b,location.href).href}`;
+/* which computer: each has its own line, and its own place to paste it. WIN: the plugins for Windows are tested and online */
+const WIN=0,OS=/Windows/.test(navigator.userAgent)?'win':/Linux/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent)?'linux':'mac',abs=b=>new URL(b||'../plugin',location.href).href,ps=b=>`irm ${abs(b)}/install.ps1 | iex`,sh=b=>`curl -fsSL ${abs(b)}/install.sh | bash -s ${abs(b)}`;
+/* the steps after an export: HTML, and the line to copy. o: name (HTML), app, fx, base, n (how many) */
+const how=o=>{const L=OS==='win'?ps(o.base):sh(o.base),N=o.n>1?'them':'it',nm=o.n>1?'they all begin with the word Csound':`you find it as <b>${o.name}</b>`;
+return OS==='win'?(WIN?{line:L,first:'Open the program PowerShell: press the Windows key, type PowerShell, and press Return. Paste this line with a right click, and press Return.',then:`${o.app?'The apps are only for the Mac, so you get a plugin (VST3). ':''}Then start your music program again: ${nm}. Ableton Live looks for VST3 plugins in one folder of your choice, and the last lines in PowerShell tell you which one to give it.`}:{line:'',first:'The plugins for Windows are being tested at the moment. Keep this download: you will be able to install '+N+' with one line, on this page.',then:''}):OS==='linux'?{line:L,first:'Open a terminal, paste this line, and press Return.',then:`${o.app?'The apps are only for the Mac, so you get a plugin (VST3). ':''}Then start your music program again, for example Reaper, Bitwig or Ardour: ${nm}, among the VST3 plugins.`}:{line:L,first:'Open the program Terminal on your Mac, paste this line, and press Return.',then:''}};
 const README=(t,by,app,fx)=>`${t}${by?', by '+by:''}
 Made with Dr.B's Csound Instrument Library, csound-tutorials.netlify.app
 
@@ -149,6 +154,18 @@ If your Mac asks whether Terminal may open your Downloads folder, choose Allow.
 
 ${app?'The app goes to your Applications folder and opens at once. It has its audio and MIDI settings in the first menu.':'The Audio Unit goes to your Library folder, Audio/Plug-Ins/Components (Logic, GarageBand, MainStage, Live, Reaper).\nThe VST3 goes to your Library folder, Audio/Plug-Ins/VST3/Csound (Live, Reaper, Cubase, Bitwig, Studio One).\nThen start your music program again. In Live, turn on Audio Units and VST3 in Settings, Plug-Ins, and press Rescan.\n\nWHERE IS IT?\nIt is called: '+t+'\nAll plugins from this Library begin with the word Csound, so they stand together in every list.\nLive: Plug-Ins, then Audio Units or VST3, then Csound. Logic: Csound in the list of the makers.'+(fx?'\n\nThis is an effect. Put it on an audio track, on a return track or behind an instrument.\nReaper: press FX on the track. Logic: Audio FX, Audio Units, Csound. Audacity: open Plugin Manager in the menu Effect or Tools, turn it on, and choose it for the track.':'')}
 
+ON LINUX
+
+The same line works in a terminal. You get a VST3 plugin in the folder .vst3/Csound of your home, for Reaper, Bitwig, Ardour and others.
+${WIN?`
+ON WINDOWS
+
+Open PowerShell (press the Windows key, type PowerShell, press Return), paste this line with a right click, and press Return:
+
+${ps()}
+
+You get a VST3 plugin. In Ableton Live, open Settings, Plug-Ins, and give Live the folder that the last lines name.
+`:''}
 WHAT THE LINE DOES
 
 It takes the newest instrument from your Downloads folder, gets the plugin shell with Csound inside from the site of the Library, puts the instrument into it, and signs it on your own Mac with an ad hoc signature. That costs nothing and needs no Apple account.
@@ -166,7 +183,7 @@ Send this download, not the finished ${app?'app':'plugin'}. Your friend puts it 
 
 THE LICENSES
 
-The ${app?'app':'plugin'} has Csound and libsndfile inside. Both are free software under the LGPL 2.1. The source and the steps to build it again are at github.com/csounder/csound-tutorials, in the folder plugin-shell. The instrument belongs to its author.
+The ${app?'app':'plugin'} has Csound and libsndfile inside. Both are free software under the LGPL 2.1. The source and the steps to build it again are at github.com/csounder/csound-tutorials, in the folders plugin-shell and plugin-shell-pc. The instrument belongs to its author.
 VST is a trademark of Steinberg Media Technologies GmbH.
 `;
-return{zip:async L=>write(await Promise.all(L.map(([n,b])=>file(n,b)))),files,pack,pack2,clean,named,line,line2,fname}})();
+return{OS,WIN,how,zip:async L=>write(await Promise.all(L.map(([n,b])=>file(n,b)))),files,pack,pack2,clean,named,line,line2,fname}})();
