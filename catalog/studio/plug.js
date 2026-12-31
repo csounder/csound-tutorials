@@ -169,4 +169,4 @@ THE LICENSES
 The ${app?'app':'plugin'} has Csound and libsndfile inside. Both are free software under the LGPL 2.1. The source and the steps to build it again are at github.com/csounder/csound-tutorials, in the folder plugin-shell. The instrument belongs to its author.
 VST is a trademark of Steinberg Media Technologies GmbH.
 `;
-return{files,pack,pack2,clean,named,line,line2,fname}})();
+return{zip:async L=>write(await Promise.all(L.map(([n,b])=>file(n,b)))),files,pack,pack2,clean,named,line,line2,fname}})();
