@@ -44,6 +44,9 @@ const code=s=>{let h=2166136261;for(const c of E.encode(s))h=Math.imul(h^c,16777
 const base=()=>new URL('../plugin',location.href).href,line=()=>`curl -fsSL ${base()}/install.sh | bash -s ${base()}`,fname=(t,app)=>`${clean(t)} DrB ${app?'app':'plugin'}`;
 async function pack(o,kinds,say=()=>{}){say('The instrument is being prepared.');const F=await files(o),fx=o.data.fx,T=clean(o.title)+(fx?' FX':''),app=kinds.includes('app'),dir=fname(T,app)+'/',L=[];
  L.push(await file(dir+'drb.txt',[`name\t${T}`,`id\tcom.richardboulanger.library.${o.id.replace(/[^\w-]|_/g,'-')}${fx?'-fx':''}`,`subtype\t${code(o.id+(fx?'-fx':''))}`,...(fx?['kind\tfx']:[]),`about\t${flat(o.title)}, by ${flat(o.by)||'an unknown author'}`,...kinds.map(k=>'make\t'+k)].join('\n')+'\n'),await file(dir+'READ ME FIRST.txt',README(T,flat(o.by),app,fx)));for(const f in F)L.push(await file(dir+'Instrument/'+f,F[f]));return write(L)}
+/* an instrument that brings its own panel: F has instrument.csd, instrument.txt, panel.html and its sound files */
+async function pack2(o,F,kinds){const T=clean(o.title),app=kinds.includes('app'),dir=fname(T,app)+'/',L=[];L.push(await file(dir+'drb.txt',[`name\t${T}`,`id\tcom.richardboulanger.library.${o.id}`,`subtype\t${code(o.id)}`,`about\t${flat(o.about)}`,...kinds.map(k=>'make\t'+k)].join('\n')+'\n'),await file(dir+'READ ME FIRST.txt',README(T,flat(o.by),app)));for(const f in F)L.push(await file(dir+'Instrument/'+f,F[f]));return write(L)}
+const line2=b=>`curl -fsSL ${new URL(b,location.href).href}/install.sh | bash -s ${new URL(b,location.href).href}`;
 const README=(t,by,app,fx)=>`${t}${by?', by '+by:''}
 Made with Dr.B's Csound Instrument Library, csound-tutorials.netlify.app
 
@@ -79,4 +82,4 @@ THE LICENSES
 The ${app?'app':'plugin'} has Csound and libsndfile inside. Both are free software under the LGPL 2.1. The source and the steps to build it again are at github.com/csounder/csound-tutorials, in the folder plugin-shell. The instrument belongs to its author.
 VST is a trademark of Steinberg Media Technologies GmbH.
 `;
-return{files,pack,clean,line,fname}})();
+return{files,pack,pack2,clean,line,line2,fname}})();
