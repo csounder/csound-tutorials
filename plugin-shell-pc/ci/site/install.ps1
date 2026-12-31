@@ -61,4 +61,4 @@ function Install-DrB {
   } catch { Write-Host "Something went wrong: $($_.Exception.Message)" }
   finally { Remove-Item -LiteralPath $W -Recurse -Force -ErrorAction SilentlyContinue }
 }
-Install-DrB $(if ($env:DRB_WHAT) { $env:DRB_WHAT } else { '' })
+$drbWhat = "$env:DRB_WHAT"; $env:DRB_WHAT = $null; Install-DrB $drbWhat
