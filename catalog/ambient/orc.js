@@ -132,8 +132,11 @@ aL1    dust .9, p9*.5
 aR1    dust .9, p9*.5
 aL2    reson aL1, 900+randomh:k(0, 2600, 21), 260, 2
 aR2    reson aR1, 1000+randomh:k(0, 2800, 23), 280, 2
-gaL    = gaL+(abed*.13+butterhp:a(aL2, 400)*(1+4.5*p10))*klev*p5
-gaR    = gaR+(abed*.13+butterhp:a(aR2, 400)*(1+4.5*p10))*klev*p5
+SF     sprintf "nf%d", p11                     ; a fader of your own, if there is one
+kf     port chnget:k(SF), .2, 0
+kf     = (p11 == 0 ? 1 : kf)
+gaL    = gaL+(abed*.13+butterhp:a(aL2, 400)*(1+4.5*p10))*klev*p5*kf
+gaR    = gaR+(abed*.13+butterhp:a(aR2, 400)*(1+4.5*p10))*klev*p5*kf
 endin`,
 9:`instr 9                              ; the void: a place, and no melody. p8 whole length, p9 swell, p10 fade, p11 how much wanders in it
 kt     line p4, p3, p4+p3
@@ -220,6 +223,88 @@ asig   = (ab1*ahi+ab2*(1-ahi)+abd*.3*(.7+.3*ahi))*3.6
 asig   butterlp asig, 700+7000*(1-p10)^2
 asig   = asig*interp(klev)*p5
 ${OUT}`;
+const FAD=`SF     sprintf "nf%d", p11                     ; a fader of your own, if there is one
+kf     port chnget:k(SF), .2, 0
+kf     = (p11 == 0 ? 1 : kf)`,OPEN=`kt     line p4, p3, p4+p3
+klev   = min(1, max(0, kt/6))*min(1, max(0, (p8-kt)/8))*linsegr:k(1, 1, 0)`;
+I[13]=`instr 13                             ; a breeze: it comes, it goes, and it never comes twice in the same way. p8 whole length, p9 how restless, p10 how much of it is in the leaves
+${OPEN}
+k1     = limit(.45+.5*jspline(1, .03, .13+.3*p9), .03, 1)
+k2     = limit(.4+.5*jspline(1, .05, .2+.5*p9), 0, 1)
+anL    pinker
+anR    pinker
+aL1    butterbp anL, 240+520*k1, 110+160*k1
+aR1    butterbp anR, 260+500*k1, 110+160*k1
+afL    butterhp butterlp:a(anL, 6500), 2200                       ; the leaves
+afR    butterhp butterlp:a(anR, 6000), 2300
+klf    = k1*k2*(.7+.3*randi:k(1, 11))*p10
+${FAD}
+gaL    = gaL+(aL1*k1*k1*1.5+afL*klf*.9)*klev*4.6*p5*kf*sqrt(limit(2*(1-p6), 0, 1))
+gaR    = gaR+(aR1*k1*k1*1.5+afR*klf*.9)*klev*4.6*p5*kf*sqrt(limit(2*p6, 0, 1))
+endin`;
+I[14]=`instr 14                             ; somebody walks through dry leaves, stops, and goes on. p8 whole length, p9 seconds from step to step, p10 how often they stop
+${OPEN}
+kper   init p9
+kel    init p9*.5
+kz     init 0
+knr    init 0
+kgo    = (jspline(1, .05, .16) > p10*1.3-.75 ? 1 : 0)              ; walking, or standing still
+kel    = kel+1/kr
+if kel > kper then
+ kel   = 0
+ knr   = 1-knr
+ kper  = p9*random:k(.86, 1.16)
+ kz    = kgo*random:k(.55, 1)
+endif
+kheel  = exp(-1*((kel-.05)/.028)^2)                               ; first the heel, and then the toes
+ktoe   = exp(-1*((kel-.21)/.07)^2)
+ken    = (kheel*.8+ktoe)*kz
+acr    dust 1.6, 60+1500*ken                                      ; every crackle is one leaf that breaks
+acr    = acr*interp(ken)
+acr    butterbp acr, 3100+900*knr, 3400
+ars    butterhp butterlp:a(pinker()*interp(ken), 5200), 900
+alow   butterlp pinker()*interp(kheel*kz), 170
+asig   = acr*6.5+ars*1.9+alow*3.4
+kpan   = limit(p6+.3*jspline(1, .02, .05)+.05*(knr-.5), 0, 1)
+${FAD}
+gaL    = gaL+asig*klev*p5*kf*sqrt(1-kpan)
+gaR    = gaR+asig*klev*p5*kf*sqrt(kpan)
+endin`;
+I[15]=`opcode Bubble, aa, ki                             ; one bubble after the other. Each one becomes higher while it dies
+ kmany, iseed xin
+ kel   init 0
+ kdur  init iseed*.013+.02
+ kfr   init 700
+ kup   init 1.3
+ kam   init 0
+ kpn   init .5
+ kel   = kel+1/kr
+ if kel > kdur then
+  kel  = 0
+  kdur = random:k(.014, .075)
+  kfr  = 380*2^random:k(0, 2.3)
+  kup  = random:k(.1, .65)
+  kam  = (random:k(0, 1) < kmany ? random:k(.05, 1)^2.2 : 0)
+  kpn  = random:k(.1, .9)
+ endif
+ kx    = kel/kdur
+ kenv  = min(1, kx*9)*exp(-4.5*kx)*limit((1-kx)*8, 0, 1)
+ a1    poscil interp(kam*kenv), kfr*(1+kup*kx), giSine
+       xout a1*sqrt(1-kpn), a1*sqrt(kpn)
+endop
+instr 15                             ; a babbling brook. p8 whole length, p9 how much water, p10 how near
+${OPEN}
+kw     = limit(p9+.25*jspline(1, .08, .3), .05, 1)
+${Array.from({length:9},(_,i)=>`aL${i}, aR${i} Bubble kw, ${i+1}`).join('\n')}
+aL     = ${Array.from({length:9},(_,i)=>`aL${i}`).join('+')}
+aR     = ${Array.from({length:9},(_,i)=>`aR${i}`).join('+')}
+abed   butterbp pinker(), 850+260*jspline:k(1, .4, 2), 900
+abd2   butterlp pinker(), 240
+${FAD}
+kg     = klev*p5*kf*1.3
+gaL    = gaL+(butterlp:a(aL, 1400+7000*p10)*(.4+.5*p10)+(abed*.16+abd2*.18)*(.4+p9))*kg
+gaR    = gaR+(butterlp:a(aR, 1400+7000*p10)*(.4+.5*p10)+(abed*.16+abd2*.18)*(.4+p9))*kg
+endin`;
 /* the treatments, and out. gkFar near to far (the One Big Knob), gkEcho how much, gkTime seconds, gkBack how often it comes back, gkShim the harmonizer an octave higher, gkTape how worn the tape is, gkBlur how much everything runs into each other */
 export const CTL={far:.45,echo:.25,time:3.4,back:.45,shim:.12,tape:.15,blur:0};
 export const INIT=S=>Object.keys(CTL).map(k=>`gk${k[0].toUpperCase()+k.slice(1)} init ${S[k]??CTL[k]}`).join('\n');
