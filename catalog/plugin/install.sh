@@ -19,7 +19,7 @@ one(){
     mkdir -p "$W/new$T"; t="$W/new$T/$name.$k"; cp -Rp "$P" "$t" || { ok=0; continue; }; [ -d "$t/Contents/_CodeSignature" ] && mv "$t/Contents/_CodeSignature" "$W/old/sign-$T-$k"
     mkdir -p "$t/Contents/Resources/Instrument"; cp "$S/Instrument/"* "$t/Contents/Resources/Instrument/"
     put(){ plutil -replace "$1" -string "$2" "$t/Contents/Info.plist" || ok=0; }
-    put CFBundleIdentifier "$id.$k"; put CFBundleName "$name"
+    put CFBundleIdentifier "$id.$k"; put CFBundleName "$name"; put NSMicrophoneUsageDescription "$name can record a sound of your own. It stays on this computer."
     [ -f "$S/icon.icns" ] && cp "$S/icon.icns" "$t/Contents/Resources/Instrument.icns" && put CFBundleIconFile Instrument
     if [ "$k" = component ]; then put AudioComponents.0.name "Csound: $name"; put AudioComponents.0.description "$about"; put AudioComponents.0.subtype "$sub"; [ "$(val kind | head -1)" = fx ] && put AudioComponents.0.type aufx; fi
     xattr -cr "$t"
