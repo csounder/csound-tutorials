@@ -15,6 +15,15 @@ GEN 0 2 2 1 .4 .25 .15 .08 5 ;
 COM time, instrument, length, loudness, pitch, 1/length ;
 ${N.map(([t,k,d])=>card(t,1,d,1000,st(k),dur(d))).join('\n')}
 TER 8.5 ;`]},
+page45(){const N=[[0,.4,57,120],[.5,.2,57,180],[.75,.2,57,260],[1,.4,60,380],[1.5,.4,57,540],[2,.9,64,620],[3,.4,63,540],[3.5,.4,60,380],[4,.2,57,260],[4.25,.2,55,260],[4.5,.4,57,380],[5,.4,60,540],[5.5,.4,62,620],[6,1.9,69,700]];return['As on page 45',`COM The smallest instrument of the book: one oscillator, and nothing else ;
+INS 0 1 ;
+OSC P5 P6 B2 F2 P30 ;
+OUT B2 B1 ;
+END ;
+GEN 0 1 2 0 0 .9 50 .9 205 -.9 306 -.9 461 0 511 ;
+COM P5 the loudness, P6 the pitch. Nobody opens or closes the tones ;
+${N.map(([t,d,k,a])=>`NOT ${n2(t)} 1 ${d} ${a} ${st(k)} ;`).join('\n')}
+TER 8 ;`]},
 two(){return['One wave turns into another',`COM Two oscillators have the same pitch. One fades, the other comes ;
 INS 0 1 ;
 OSC P5 P8 B2 F3 P30 ;
