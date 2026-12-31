@@ -79,10 +79,10 @@ ka1       =         kc/krez2-(1+krez2*iband)
 kasq      =         kc*kc
 kb        =         1+ka1+kasq
 
-ayn       nlfilt    axn/kb, (ka1+2*kasq)/kb, -kasq/kb, 0, 0, 1
+ayn       nlfilt    axn/kb/1000, (ka1+2*kasq)/kb, -kasq/kb, 0, 0, 1
 ayn2      nlfilt    ayn/kb, (ka1+2*kasq)/kb, -kasq/kb, 0, 0, 1
 
-          zaw       kamp*ayn, ioutch
+          zaw       kamp*ayn*1000, ioutch      ; nlfilt clips at full scale inside, so it runs 1000 times softer
           endin
 
 ; Female Ahh
@@ -344,10 +344,10 @@ ka1       =         kc/krez2-(1+krez2*iband)
 kasq      =         kc*kc
 kb        =         1+ka1+kasq
 
-ayn       nlfilt    axn/kb, (ka1+2*kasq)/kb, -kasq/kb, 0, 0, 1
+ayn       nlfilt    axn/kb/1000, (ka1+2*kasq)/kb, -kasq/kb, 0, 0, 1
 ayn2      nlfilt    ayn/kb, (ka1+2*kasq)/kb, -kasq/kb, 0, 0, 1
 
-          zawm      kamp*ayn2, ioutch
+          zawm      kamp*ayn2*1000, ioutch     ; nlfilt clips at full scale inside, so it runs 1000 times softer
           endin
 
 ; Mixer Section

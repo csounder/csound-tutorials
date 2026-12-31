@@ -94,10 +94,10 @@ instr 20
   asq:k = kc * kc
   kb:k = 1 + ka1 + asq
 
-  ayn:a = nlfilt(axn / kb, (ka1 + 2 * asq) / kb, -asq / kb, 0, 0, 1)
+  ayn:a = nlfilt(axn / kb/1000, (ka1 + 2 * asq) / kb, -asq / kb, 0, 0, 1)
   yn2:a = nlfilt(ayn / kb, (ka1 + 2 * asq) / kb, -asq / kb, 0, 0, 1)
 
-  zaw kamp * ayn, ioutch
+  zaw kamp * ayn*1000, ioutch                  // nlfilt clips at full scale inside, so it runs 1000 times softer
 endin
 
 // Female Ahh
@@ -359,10 +359,10 @@ instr 50
   asq:k = kc * kc
   kb:k = 1 + ka1 + asq
 
-  ayn:a = nlfilt(axn / kb, (ka1 + 2 * asq) / kb, -asq / kb, 0, 0, 1)
+  ayn:a = nlfilt(axn / kb/1000, (ka1 + 2 * asq) / kb, -asq / kb, 0, 0, 1)
   yn2:a = nlfilt(ayn / kb, (ka1 + 2 * asq) / kb, -asq / kb, 0, 0, 1)
 
-  zawm kamp * yn2, ioutch
+  zawm kamp * yn2*1000, ioutch                 // nlfilt clips at full scale inside, so it runs 1000 times softer
 endin
 
 // Mixer Section
