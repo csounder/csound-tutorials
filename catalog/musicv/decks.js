@@ -625,23 +625,6 @@ NOT 63 1 1 145 5.008 0.02555 ;
 NOT 63 1 1 145 6.685 0.02555 ;
 NOT 63 1 1 145 8.422 0.02555 ;
 TER 64.5 ;`]},
-risset(){return['Endless glissando (Risset, catalog no. 513)',`COM Jean-Claude Risset: An Introductory Catalogue of ;
-COM Computer Synthesized Sounds, Bell Laboratories, 1969, no. 513 ;
-COM ENDLESS GLISSANDI. CYCLE DURATION 120 S, 10 COMPONENTS ;
-INS 0 1 ;
-IOS P5 P7 B3 F2 P8 ;
-IOS P6 P7 B4 F3 P9 ;
-IOS B3 B4 B5 F1 P25 ;
-OUT B5 B1 ;
-END ;
-COM SV2 lets the computer turn hertz and seconds into steps ;
-SV2 0 10 2 6 -7 ;
-SIA 0 4 10000 ;
-GEN 0 2 1 512 1 1 ;
-GEN 0 7 2 0 ;
-GEN 0 7 3 -10 ;
-${Array.from({length:10},(_,i)=>`NOT 0 1 14 ${LV} 3900 120 ${n2(i*51.1)} ${n2(i*51.1)} ;`).join('\n')}
-TER 16 ;`]},
 two(){return['One wave turns into another',`COM Two oscillators have the same pitch. One fades, the other comes ;
 INS 0 1 ;
 OSC P5 P8 B2 F3 P30 ;
