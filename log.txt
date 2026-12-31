@@ -1,0 +1,85 @@
+**********************
+PowerShell transcript start
+Start time: 20261231194507
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\4993abf8-bb10-4c52-a5ad-31a167e04c4c.ps1'
+Process ID: 5044
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\a\csound-tutorials\csound-tutorials\out\log.txt
+
+Csound - Eight Bits and a Microphone DrB plugin.zip
+Getting the program with Csound for Windows (4 MB).
+Installed: C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3
+
+Done. Csound - Eight Bits and a Microphone
+Start your music program again. All plugins of the Library begin with the word Csound.
+
+DrB library.zip
+Getting the program with Csound for Windows (4 MB).
+Installed: C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3
+
+Done. Csound - DrB Library
+Start your music program again. All plugins of the Library begin with the word Csound.
+
+DrB effects.zip
+Getting the program with Csound for Windows (4 MB).
+Installed: C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3
+
+Done. Csound FX - DrB Effects
+Start your music program again. All plugins of the Library begin with the word Csound.
+turn 0 rms 0.15667 state 414
+--Csound version 7.1.0 (double samples) Dec 31 2026
+[commit: none]
+all MIDI channels using instr 1
+
+--Csound version 7.1.0 (double samples) Dec 31 2026
+[commit: none]
+all MIDI channels using instr 1
+
+--Csound version 7.1.0 (double samples) Dec 31 2026
+[commit: none]
+all MIDI channels using instr 1
+
+load 1 turn 1 rms 0.12050 state 176843
+load 1 turn 2 rms 0.12050 state 176843
+com.richardboulanger.library.synth-eightbits | Csound - Eight Bits and a Microphone
+activate 1
+create 1
+parent 1
+peak 0.369
+create 1
+parent 1
+peak 0.315
+--Csound version 7.1.0 (double samples) Dec 31 2026
+bye
+[commit: none]
+all MIDI channels using instr 1
+
+com.richardboulanger.library.drb-library | Csound - DrB Library
+activate 1
+create 1
+parent 1
+peak 0.000
+create 1
+parent 1
+peak 0.000
+bye
+pluginval Csound - DrB Library.vst3 0
+pluginval Csound - Eight Bits and a Microphone.vst3 0
+pluginval Csound FX - DrB Effects.vst3 0
+**********************
+PowerShell transcript end
+End time: 20261231194636
+**********************

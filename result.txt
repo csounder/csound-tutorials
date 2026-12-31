@@ -1,0 +1,3 @@
+pluginval Csound - DrB Library.vst3 0
+pluginval Csound - Eight Bits and a Microphone.vst3 0
+pluginval Csound FX - DrB Effects.vst3 0

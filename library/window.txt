@@ -1,0 +1,9 @@
+com.richardboulanger.library.drb-library | Csound - DrB Library
+activate 1
+create 1
+parent 1
+peak 0.000
+create 1
+parent 1
+peak 0.000
+bye

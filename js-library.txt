@@ -1,0 +1,1 @@
+DRB_JS "[\"Dr.B's Library\",\"Dr.B's Library\\nAll kinds\\nDrums (219)\\nBasses (102)\\nBells and mallets (193)\\nPlucked strings (180)\\nStrings (57)\\nWinds and brass (144)\\nVoices (190)\\nKeyboards (234)\\nSynth tones (1041)\\nPads and drones (132)\\nTextures (573)\\nIllusions for the ear (90)\\nSamplers (16)\\nEffects (664)\\nKeyboard and patterns\\nKeyboar\"]"

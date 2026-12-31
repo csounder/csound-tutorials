@@ -1,0 +1,36 @@
+
+FullName                                                                                                                                          Length
+--------                                                                                                                                          ------
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3                                                                               
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3                                                               
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3                                                                            
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3\Contents                                                                      
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3\Contents\Resources                                                            
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3\Contents\x86_64-win                                                           
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3\Contents\Resources\Instrument                                                 
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3\Contents\Resources\drb-id.txt                                                 40
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3\Contents\Resources\Instrument\instrument.csd                                  41
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3\Contents\Resources\Instrument\instrument.txt                                  241
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3\Contents\Resources\Instrument\panel.html                                      15332
+C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3\Contents\x86_64-win\Csound - DrB Library.vst3                                 7558656
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents                                                      
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents\Resources                                            
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents\x86_64-win                                           
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents\Resources\Instrument                                 
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents\Resources\drb-id.txt                                 44
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents\Resources\Instrument\instrument.csd                  17080
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents\Resources\Instrument\instrument.txt                  24102
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents\Resources\Instrument\my-sound.wav                    132344
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents\Resources\Instrument\panel.html                      280142
+C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3\Contents\x86_64-win\Csound - Eight Bits and a Microphone.vst3 7558656
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3\Contents                                                                   
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3\Contents\Resources                                                         
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3\Contents\x86_64-win                                                        
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3\Contents\Resources\Instrument                                              
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3\Contents\Resources\drb-id.txt                                              40
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3\Contents\Resources\Instrument\instrument.csd                               41
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3\Contents\Resources\Instrument\instrument.txt                               238
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3\Contents\Resources\Instrument\panel.html                                   15361
+C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3\Contents\x86_64-win\Csound FX - DrB Effects.vst3                           7558656
+
+

@@ -1,0 +1,15 @@
+turn 0 rms 0.15667 state 414
+--Csound version 7.1.0 (double samples) Dec 31 2026
+[commit: none]
+all MIDI channels using instr 1
+
+--Csound version 7.1.0 (double samples) Dec 31 2026
+[commit: none]
+all MIDI channels using instr 1
+
+--Csound version 7.1.0 (double samples) Dec 31 2026
+[commit: none]
+all MIDI channels using instr 1
+
+load 1 turn 1 rms 0.12050 state 176843
+load 1 turn 2 rms 0.12050 state 176843

@@ -1,0 +1,13 @@
+com.richardboulanger.library.synth-eightbits | Csound - Eight Bits and a Microphone
+activate 1
+create 1
+parent 1
+peak 0.369
+create 1
+parent 1
+peak 0.315
+--Csound version 7.1.0 (double samples) Dec 31 2026
+bye
+[commit: none]
+all MIDI channels using instr 1
+

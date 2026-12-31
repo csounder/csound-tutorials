@@ -1,0 +1,21 @@
+
+Csound - Eight Bits and a Microphone DrB plugin.zip
+Getting the program with Csound for Windows (4 MB).
+Installed: C:\Program Files\Common Files\VST3\Csound\Csound - Eight Bits and a Microphone.vst3
+
+Done. Csound - Eight Bits and a Microphone
+Start your music program again. All plugins of the Library begin with the word Csound.
+
+DrB library.zip
+Getting the program with Csound for Windows (4 MB).
+Installed: C:\Program Files\Common Files\VST3\Csound\Csound - DrB Library.vst3
+
+Done. Csound - DrB Library
+Start your music program again. All plugins of the Library begin with the word Csound.
+
+DrB effects.zip
+Getting the program with Csound for Windows (4 MB).
+Installed: C:\Program Files\Common Files\VST3\Csound\Csound FX - DrB Effects.vst3
+
+Done. Csound FX - DrB Effects
+Start your music program again. All plugins of the Library begin with the word Csound.
