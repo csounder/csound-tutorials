@@ -20,3 +20,20 @@
     Access-Control-Allow-Origin = "*"
     Cross-Origin-Resource-Policy = "cross-origin"
     Cache-Control = "public, max-age=600"
+
+# the installers of the plugins are texts that one can read in the browser
+[[headers]]
+  for = "/catalog/plugin/install.ps1"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/catalog/plugin/install.sh"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/catalog/plugin/install-linux.sh"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
