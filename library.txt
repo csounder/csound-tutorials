@@ -1,0 +1,24 @@
+com.richardboulanger.library.drb-library | DrB Library
+61 parameters
+  load ok 96 ms
+plugin-shell/test/Instrument: Envelope attack = 1.0 ms, silence 0.0000 note 0.1045
+  load ok 69 ms
+plugin-shell/test/Instrument2: Air envelope: Attack = -20.0, silence 0.0543 note 0.0244
+  load ok 70 ms
+  load ok 74 ms
+  load ok 77 ms
+  load ok 75 ms
+  load ok 94 ms
+  load ok 82 ms
+  load ok 107 ms
+  load ok 63 ms
+  load ok 80 ms
+  load ok 65 ms
+  load ok 71 ms
+  load ok 69 ms
+after 12 changes: note 0.0619, late blocks 442
+  load ok 4 ms
+state 392820 bytes, Air envelope: Release / Air envelope: Release
+  load ok 3 ms
+rescans 32 dirty 16
+passed

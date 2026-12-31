@@ -1,0 +1,27 @@
+--Csound version 7.1.0 (double samples) Dec 31 2026
+[commit: none]
+all MIDI channels using instr 9980
+
+--Csound version 7.1.0 (double samples) Dec 31 2026
+[commit: none]
+all MIDI channels using instr 9980
+
+--Csound version 7.1.0 (double samples) Dec 31 2026
+[commit: none]
+all MIDI channels using instr 9980
+
+com.richardboulanger.library.cbg-gbuzz-synth | Gbuzz Synth | Dr.B's Csound Instrument Library
+61 parameters
+  Envelope, for the whole note / Envelope attack = 1.0 ms
+  Envelope, for the whole note / Envelope decay = 0.28 s
+  Envelope, for the whole note / Envelope sustain = 100 %
+  Envelope, for the whole note / Envelope release = its own
+  Envelope, for the whole note / Velocity to attack: soft notes start slowly = 11.7 %
+start 54 ms
+silence   rms 0.0000 peak 0.000  cpu 10%
+chord     rms 0.2516 peak 0.562  cpu 9%
+   rms 0.1474 peak 0.369  cpu 6%
+after     rms 0.0258 peak 0.153  cpu 6%
+   rms 0.0001 peak 0.000  cpu 6%
+state 1205 bytes, loaded, 0 differ
+again     rms 0.0600 peak 0.168  cpu 12%

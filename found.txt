@@ -1,0 +1,4 @@
+build/DrbShell.vst3
+build/DrbShell.clap
+build/DrB Csound.app
+build/DrbShell.component

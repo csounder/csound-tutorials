@@ -1,0 +1,3 @@
+2026-12-31 17:59:18.900 DrB Csound[86154:167060] DRB_JS ["Gbuzz Synth",true,1180,820,89] (null)
+2026-12-31 17:59:19.533 DrB Csound[86154:167060] DRB_SHOT
+Csound tidy up: Terminated

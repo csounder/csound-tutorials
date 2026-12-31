@@ -1,0 +1,9 @@
+cook-analogecho, audio-effect
+inputs 1, outputs 1, latency 32, parameters 12
+silence                            in -200.0 dB, out -200.0 dB, first loud sample -1
+noise, the effect                  in -15.2 dB, out -14.6 dB, first loud sample 32
+after                              in -200.0 dB, out -32.4 dB, first loud sample 1
+silence, dry                       in -200.0 dB, out -123.9 dB, first loud sample -1
+an impulse, dry                    in -45.7 dB, out -45.7 dB, first loud sample 1032
+latency measured 32
+result 0

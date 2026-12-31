@@ -1,0 +1,15 @@
+2026-12-31 18:01:37.756 DrB Csound[90356:177228] DRB_JS ["Dr.B's Library",3836] (null)
+2026-12-31 18:01:54.704 DrB Csound[90356:177228] DRB_JS2 ["cqt-pipe-synth","Csound - Pipe SynthRené Djack",0.05738,1,88,"3,836 instruments"] (null)
+2026-12-31 18:01:55.080 DrB Csound[90356:177228] DRB_SHOT
+Instruments
+Own
+
+/Users/runner/Library/Application Support/DrB Csound/Instruments:
+cqt-pipe-synth~80ba4df3
+
+/Users/runner/Library/Application Support/DrB Csound/Instruments/cqt-pipe-synth~80ba4df3:
+instrument.csd
+instrument.txt
+panel.html
+
+/Users/runner/Library/Application Support/DrB Csound/Own:

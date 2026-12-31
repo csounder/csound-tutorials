@@ -1,0 +1,1175 @@
+-- The C compiler identification is AppleClang 17.0.0.17000013
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The OBJC compiler identification is AppleClang 17.0.0.17000013
+-- The OBJCXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting OBJC compiler ABI info
+-- Detecting OBJC compiler ABI info - done
+-- Check for working OBJC compiler: /usr/bin/clang - skipped
+-- Detecting OBJCXX compiler ABI info
+-- Detecting OBJCXX compiler ABI info - done
+-- Check for working OBJCXX compiler: /usr/bin/clang++ - skipped
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (deprecated) at CMakeLists.txt:14 (cmake_policy):
+  The OLD behavior for policy CMP0091 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- The C compiler identification is AppleClang 17.0.0.17000013
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- 
+-- 
+-- Checking large files support...
+-- 
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- 
+-- Checking size of off_t without any definitions:
+-- Check size of off_t
+-- Check size of off_t - done
+-- Checking of off_t without any definitions: 8
+-- 
+-- Result of checking large files support: supported
+
+
+-- Could NOT find ALSA (missing: ALSA_LIBRARY ALSA_INCLUDE_DIR) 
+-- Could NOT find Ogg (missing: OGG_LIBRARY OGG_INCLUDE_DIR) (Required is at least version "1.3")
+-- Could NOT find Vorbis (missing: Vorbis_Vorbis_LIBRARY Vorbis_Vorbis_INCLUDE_DIR Ogg_FOUND Enc) 
+-- Could NOT find FLAC (missing: FLAC_LIBRARY FLAC_INCLUDE_DIR Ogg_FOUND) 
+-- Could NOT find Opus (missing: OPUS_LIBRARY OPUS_INCLUDE_DIR OGG_FOUND) 
+-- Could NOT find mp3lame (missing: MP3LAME_LIBRARY MP3LAME_INCLUDE_DIR) 
+-- Could NOT find mpg123 (missing: mpg123_LIBRARY mpg123_INCLUDE_DIR) (Required is at least version "1.25.10")
+-- Could NOT find Speex (missing: SPEEX_LIBRARY SPEEX_INCLUDE_DIR) 
+-- Found SQLite3: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libsqlite3.tbd (found version "3.43.2")
+-- Looking for byteswap.h
+-- Looking for byteswap.h - not found
+-- Looking for dlfcn.h
+-- Looking for dlfcn.h - found
+-- Looking for direct.h
+-- Looking for direct.h - not found
+-- Looking for endian.h
+-- Looking for endian.h - not found
+-- Looking for inttypes.h
+-- Looking for inttypes.h - found
+-- Looking for io.h
+-- Looking for io.h - not found
+-- Looking for sys/time.h
+-- Looking for sys/time.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for immintrin.h
+-- Looking for immintrin.h - not found
+-- Looking for stdbool.h
+-- Looking for stdbool.h - found
+-- Check CPU architecture is x86
+-- Check CPU architecture is x86 - no
+-- Check CPU architecture is x64
+-- Check CPU architecture is x64 - no
+-- Check size of int64_t
+-- Check size of int64_t - done
+-- Check size of long
+-- Check size of long - done
+-- Check size of long long
+-- Check size of long long - done
+-- Check size of ssize_t
+-- Check size of ssize_t - done
+-- Check size of wchar_t
+-- Check size of wchar_t - done
+-- Looking for floor in m
+-- Looking for floor in m - found
+-- Looking for sqlite3_close in sqlite3
+-- Looking for sqlite3_close in sqlite3 - found
+-- Looking for fstat
+-- Looking for fstat - found
+-- Looking for fstat64
+-- Looking for fstat64 - found
+-- Looking for gettimeofday
+-- Looking for gettimeofday - found
+-- Looking for gmtime
+-- Looking for gmtime - found
+-- Looking for gmtime_r
+-- Looking for gmtime_r - found
+-- Looking for localtime
+-- Looking for localtime - found
+-- Looking for localtime_r
+-- Looking for localtime_r - found
+-- Looking for lseek
+-- Looking for lseek - found
+-- Looking for open
+-- Looking for open - found
+-- Looking for read
+-- Looking for read - found
+-- Looking for write
+-- Looking for write - found
+-- Looking for lrint
+-- Looking for lrint - found
+-- Looking for lrintf
+-- Looking for lrintf - found
+-- Looking for ftruncate
+-- Looking for ftruncate - found
+-- Looking for fsync
+-- Looking for fsync - found
+-- Looking for S_IRGRP
+-- Looking for S_IRGRP - found
+-- Checking for inline...
+-- Checking for inline... supported
+-- Checking processor clipping capabilities...
+-- Checking processor clipping capabilities... none
+-- The following features have been enabled:
+
+ * ENABLE_PACKAGE_CONFIG, generate and install package config file
+ * INSTALL_PKGCONFIG_MODULE, generate and install pkg-config module
+
+-- The following OPTIONAL packages have been found:
+
+ * SQLite3, light weight SQL database engine., <www.sqlite.org/>
+   Enables regtest
+
+-- The following features have been disabled:
+
+ * BUILD_SHARED_LIBS, build shared libraries
+ * ENABLE_EXTERNAL_LIBS, enable FLAC, Vorbis, and Opus codecs
+ * ENABLE_MPEG, enable MPEG audio (including mp3) codecs
+ * ENABLE_EXPERIMENTAL, enable experimental code
+ * BUILD_TESTING, build tests
+ * BUILD_REGTEST, build regtest
+ * ENABLE_CPACK, enable CPack support
+ * ENABLE_CPU_CLIP, Enable tricky cpu specific clipper
+ * ENABLE_BOW_DOCS, enable black-on-white html docs
+ * INSTALL_MANPAGES, install man pages for programs
+
+-- The following OPTIONAL packages have not been found:
+
+ * ALSA
+ * Speex, an audio codec tuned for speech, <www.speex.org/>
+   Enables experemental Speex support
+
+-- The following RECOMMENDED packages have not been found:
+
+ * Vorbis, open source lossy audio codec, <www.vorbis.com/>
+   Enables Vorbis support
+ * FLAC, Free Lossless Audio Codec Library, <www.xiph.org/flac/>
+   Enables FLAC support
+ * Opus, Standardized open source low-latency fullband codec, <www.opus-codec.org/>
+   Enables experimental Opus support
+ * mp3lame, High quality MPEG Audio Layer III (MP3) encoder, <https://lame.sourceforge.io/>
+   Enables MPEG layer III (MP3) writing support
+ * mpg123 (required version >= 1.25.10), MPEG Audio Layer I/II/III decoder, <https://www.mpg123.de/>
+   Enables MPEG Audio reading support
+
+-- Configuring done (29.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (deprecated) at CMakeLists.txt:14 (cmake_policy):
+  The OLD behavior for policy CMP0091 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Could NOT find ALSA (missing: ALSA_LIBRARY ALSA_INCLUDE_DIR) 
+-- Could NOT find Ogg (missing: OGG_LIBRARY OGG_INCLUDE_DIR) (Required is at least version "1.3")
+-- Could NOT find Vorbis (missing: Vorbis_Vorbis_LIBRARY Vorbis_Vorbis_INCLUDE_DIR Ogg_FOUND Enc) 
+-- Could NOT find FLAC (missing: FLAC_LIBRARY FLAC_INCLUDE_DIR Ogg_FOUND) 
+-- Could NOT find Opus (missing: OPUS_LIBRARY OPUS_INCLUDE_DIR OGG_FOUND) 
+-- Could NOT find mp3lame (missing: MP3LAME_LIBRARY MP3LAME_INCLUDE_DIR) 
+-- Could NOT find mpg123 (missing: mpg123_LIBRARY mpg123_INCLUDE_DIR) (Required is at least version "1.25.10")
+-- Could NOT find Speex (missing: SPEEX_LIBRARY SPEEX_INCLUDE_DIR) 
+-- The following features have been enabled:
+
+ * ENABLE_PACKAGE_CONFIG, generate and install package config file
+ * INSTALL_PKGCONFIG_MODULE, generate and install pkg-config module
+
+-- The following OPTIONAL packages have been found:
+
+ * SQLite3, light weight SQL database engine., <www.sqlite.org/>
+   Enables regtest
+
+-- The following features have been disabled:
+
+ * BUILD_SHARED_LIBS, build shared libraries
+ * ENABLE_EXTERNAL_LIBS, enable FLAC, Vorbis, and Opus codecs
+ * ENABLE_MPEG, enable MPEG audio (including mp3) codecs
+ * ENABLE_EXPERIMENTAL, enable experimental code
+ * BUILD_TESTING, build tests
+ * BUILD_REGTEST, build regtest
+ * ENABLE_CPACK, enable CPack support
+ * ENABLE_CPU_CLIP, Enable tricky cpu specific clipper
+ * ENABLE_BOW_DOCS, enable black-on-white html docs
+ * INSTALL_MANPAGES, install man pages for programs
+
+-- The following OPTIONAL packages have not been found:
+
+ * ALSA
+ * Speex, an audio codec tuned for speech, <www.speex.org/>
+   Enables experemental Speex support
+
+-- The following RECOMMENDED packages have not been found:
+
+ * Vorbis, open source lossy audio codec, <www.vorbis.com/>
+   Enables Vorbis support
+ * FLAC, Free Lossless Audio Codec Library, <www.xiph.org/flac/>
+   Enables FLAC support
+ * Opus, Standardized open source low-latency fullband codec, <www.opus-codec.org/>
+   Enables experimental Opus support
+ * mp3lame, High quality MPEG Audio Layer III (MP3) encoder, <https://lame.sourceforge.io/>
+   Enables MPEG layer III (MP3) writing support
+ * mpg123 (required version >= 1.25.10), MPEG Audio Layer I/II/III decoder, <https://www.mpg123.de/>
+   Enables MPEG Audio reading support
+
+-- Configuring done (2.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile
+[  1%] Building C object CMakeFiles/sndfile.dir/src/common.c.o
+[  3%] Building C object CMakeFiles/sndfile.dir/src/file_io.c.o
+[  3%] Building C object CMakeFiles/sndfile.dir/src/command.c.o
+[  4%] Building C object CMakeFiles/sndfile.dir/src/pcm.c.o
+[  5%] Building C object CMakeFiles/sndfile.dir/src/ulaw.c.o
+[  6%] Building C object CMakeFiles/sndfile.dir/src/alaw.c.o
+[  7%] Building C object CMakeFiles/sndfile.dir/src/float32.c.o
+[  8%] Building C object CMakeFiles/sndfile.dir/src/double64.c.o
+[  9%] Building C object CMakeFiles/sndfile.dir/src/ima_adpcm.c.o
+[ 10%] Building C object CMakeFiles/sndfile.dir/src/ms_adpcm.c.o
+[ 11%] Building C object CMakeFiles/sndfile.dir/src/gsm610.c.o
+[ 12%] Building C object CMakeFiles/sndfile.dir/src/dwvw.c.o
+[ 13%] Building C object CMakeFiles/sndfile.dir/src/vox_adpcm.c.o
+[ 15%] Building C object CMakeFiles/sndfile.dir/src/interleave.c.o
+[ 16%] Building C object CMakeFiles/sndfile.dir/src/strings.c.o
+[ 17%] Building C object CMakeFiles/sndfile.dir/src/dither.c.o
+[ 18%] Building C object CMakeFiles/sndfile.dir/src/cart.c.o
+[ 19%] Building C object CMakeFiles/sndfile.dir/src/audio_detect.c.o
+[ 20%] Building C object CMakeFiles/sndfile.dir/src/broadcast.c.o
+[ 21%] Building C object CMakeFiles/sndfile.dir/src/ima_oki_adpcm.c.o
+[ 22%] Building C object CMakeFiles/sndfile.dir/src/alac.c.o
+[ 23%] Building C object CMakeFiles/sndfile.dir/src/chunk.c.o
+[ 24%] Building C object CMakeFiles/sndfile.dir/src/ogg.c.o
+[ 25%] Building C object CMakeFiles/sndfile.dir/src/chanmap.c.o
+[ 26%] Building C object CMakeFiles/sndfile.dir/src/id3.c.o
+[ 27%] Building C object CMakeFiles/sndfile.dir/src/sndfile.c.o
+[ 29%] Building C object CMakeFiles/sndfile.dir/src/aiff.c.o
+[ 30%] Building C object CMakeFiles/sndfile.dir/src/au.c.o
+[ 31%] Building C object CMakeFiles/sndfile.dir/src/avr.c.o
+[ 32%] Building C object CMakeFiles/sndfile.dir/src/caf.c.o
+[ 33%] Building C object CMakeFiles/sndfile.dir/src/dwd.c.o
+[ 34%] Building C object CMakeFiles/sndfile.dir/src/flac.c.o
+[ 35%] Building C object CMakeFiles/sndfile.dir/src/g72x.c.o
+[ 36%] Building C object CMakeFiles/sndfile.dir/src/htk.c.o
+[ 37%] Building C object CMakeFiles/sndfile.dir/src/ircam.c.o
+[ 38%] Building C object CMakeFiles/sndfile.dir/src/macos.c.o
+[ 39%] Building C object CMakeFiles/sndfile.dir/src/mat4.c.o
+[ 40%] Building C object CMakeFiles/sndfile.dir/src/mat5.c.o
+[ 41%] Building C object CMakeFiles/sndfile.dir/src/nist.c.o
+[ 43%] Building C object CMakeFiles/sndfile.dir/src/paf.c.o
+[ 44%] Building C object CMakeFiles/sndfile.dir/src/pvf.c.o
+[ 45%] Building C object CMakeFiles/sndfile.dir/src/raw.c.o
+[ 46%] Building C object CMakeFiles/sndfile.dir/src/rx2.c.o
+[ 48%] Building C object CMakeFiles/sndfile.dir/src/sds.c.o
+[ 48%] Building C object CMakeFiles/sndfile.dir/src/sd2.c.o
+[ 49%] Building C object CMakeFiles/sndfile.dir/src/svx.c.o
+[ 50%] Building C object CMakeFiles/sndfile.dir/src/txw.c.o
+[ 51%] Building C object CMakeFiles/sndfile.dir/src/voc.c.o
+[ 52%] Building C object CMakeFiles/sndfile.dir/src/wve.c.o
+[ 53%] Building C object CMakeFiles/sndfile.dir/src/w64.c.o
+[ 54%] Building C object CMakeFiles/sndfile.dir/src/wavlike.c.o
+[ 55%] Building C object CMakeFiles/sndfile.dir/src/wav.c.o
+[ 56%] Building C object CMakeFiles/sndfile.dir/src/xi.c.o
+[ 58%] Building C object CMakeFiles/sndfile.dir/src/mpc2k.c.o
+[ 59%] Building C object CMakeFiles/sndfile.dir/src/rf64.c.o
+[ 60%] Building C object CMakeFiles/sndfile.dir/src/ogg_vorbis.c.o
+[ 61%] Building C object CMakeFiles/sndfile.dir/src/ogg_speex.c.o
+[ 62%] Building C object CMakeFiles/sndfile.dir/src/ogg_pcm.c.o
+[ 63%] Building C object CMakeFiles/sndfile.dir/src/ogg_opus.c.o
+[ 64%] Building C object CMakeFiles/sndfile.dir/src/ogg_vcomment.c.o
+[ 65%] Building C object CMakeFiles/sndfile.dir/src/nms_adpcm.c.o
+[ 66%] Building C object CMakeFiles/sndfile.dir/src/mpeg.c.o
+[ 67%] Building C object CMakeFiles/sndfile.dir/src/mpeg_decode.c.o
+[ 68%] Building C object CMakeFiles/sndfile.dir/src/mpeg_l3_encode.c.o
+[ 69%] Building C object CMakeFiles/sndfile.dir/src/GSM610/add.c.o
+[ 70%] Building C object CMakeFiles/sndfile.dir/src/GSM610/code.c.o
+[ 72%] Building C object CMakeFiles/sndfile.dir/src/GSM610/decode.c.o
+[ 73%] Building C object CMakeFiles/sndfile.dir/src/GSM610/gsm_create.c.o
+[ 74%] Building C object CMakeFiles/sndfile.dir/src/GSM610/gsm_decode.c.o
+[ 75%] Building C object CMakeFiles/sndfile.dir/src/GSM610/gsm_destroy.c.o
+[ 76%] Building C object CMakeFiles/sndfile.dir/src/GSM610/gsm_encode.c.o
+[ 77%] Building C object CMakeFiles/sndfile.dir/src/GSM610/gsm_option.c.o
+[ 78%] Building C object CMakeFiles/sndfile.dir/src/GSM610/long_term.c.o
+[ 79%] Building C object CMakeFiles/sndfile.dir/src/GSM610/lpc.c.o
+[ 80%] Building C object CMakeFiles/sndfile.dir/src/GSM610/preprocess.c.o
+[ 81%] Building C object CMakeFiles/sndfile.dir/src/GSM610/rpe.c.o
+[ 82%] Building C object CMakeFiles/sndfile.dir/src/GSM610/short_term.c.o
+[ 83%] Building C object CMakeFiles/sndfile.dir/src/GSM610/table.c.o
+[ 84%] Building C object CMakeFiles/sndfile.dir/src/G72x/g721.c.o
+[ 86%] Building C object CMakeFiles/sndfile.dir/src/G72x/g723_16.c.o
+[ 87%] Building C object CMakeFiles/sndfile.dir/src/G72x/g723_24.c.o
+[ 88%] Building C object CMakeFiles/sndfile.dir/src/G72x/g723_40.c.o
+[ 89%] Building C object CMakeFiles/sndfile.dir/src/G72x/g72x.c.o
+[ 90%] Building C object CMakeFiles/sndfile.dir/src/ALAC/ALACBitUtilities.c.o
+[ 91%] Building C object CMakeFiles/sndfile.dir/src/ALAC/ag_dec.c.o
+[ 92%] Building C object CMakeFiles/sndfile.dir/src/ALAC/ag_enc.c.o
+[ 93%] Building C object CMakeFiles/sndfile.dir/src/ALAC/dp_dec.c.o
+[ 94%] Building C object CMakeFiles/sndfile.dir/src/ALAC/dp_enc.c.o
+[ 95%] Building C object CMakeFiles/sndfile.dir/src/ALAC/matrix_dec.c.o
+[ 96%] Building C object CMakeFiles/sndfile.dir/src/ALAC/matrix_enc.c.o
+[ 97%] Building C object CMakeFiles/sndfile.dir/src/ALAC/alac_decoder.c.o
+[ 98%] Building C object CMakeFiles/sndfile.dir/src/ALAC/alac_encoder.c.o
+[100%] Linking C static library libsndfile.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: libsndfile.a(ogg_vcomment.c.o) has no symbols
+[100%] Built target sndfile
+Install the project...
+-- Install configuration: "Release"
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/lib/libsndfile.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/lib/libsndfile.a(ogg_vcomment.c.o) has no symbols
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/include/sndfile.h
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/include/sndfile.hh
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/lib/cmake/SndFile/SndFileTargets.cmake
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/lib/cmake/SndFile/SndFileTargets-release.cmake
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/lib/cmake/SndFile/SndFileConfig.cmake
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/lib/cmake/SndFile/SndFileConfigVersion.cmake
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/index.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/libsndfile.jpg
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/libsndfile.css
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/print.css
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/api.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/command.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/bugs.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/formats.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/sndfile_info.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/new_file_type_howto.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/win32.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/FAQ.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/lists.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/embedded_files.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/octave.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/share/doc/libsndfile/tutorial.md
+-- Installing: /Users/runner/work/csound-tutorials/csound-tutorials/build/sndfile-inst/lib/pkgconfig/sndfile.pc
+-- VCPKG_TARGET_TRIPLET: 
+-- CMAKE_TOOLCHAIN_FILE: 
+-- Csound directory: /Users/runner/work/csound-tutorials/csound-tutorials/plugin-shell
+-- Csound version: 7.1.0
+-- CMake module path: /Users/runner/work/csound-tutorials/csound-tutorials/plugin-shell/cmake/Modules/
+-- Found Bison keg installed by Homebrew at /usr/local/opt/bison
+-- Found Flex keg installed by Homebrew at /usr/local/opt/flex
+-- Wasmtime opcode support is disabled by USE_WASMTIME=OFF
+-- No memory alignment
+-- Not using Custom.cmake file.
+-- Not building with link-time optimisations
+-- Building for release
+-- Performing Test HAS_TREE_VECTORIZE
+-- Performing Test HAS_TREE_VECTORIZE - Success
+-- Performing Test HAS_CXX_TREE_VECTORIZE
+-- Performing Test HAS_CXX_TREE_VECTORIZE - Success
+-- Performing Test HAS_FAST_MATH
+-- Performing Test HAS_FAST_MATH - Success
+-- Performing Test HAS_CXX_FAST_MATH
+-- Performing Test HAS_CXX_FAST_MATH - Success
+-- Performing Test HAS_FPMATH_SSE
+-- Performing Test HAS_FPMATH_SSE - Failed
+-- Performing Test HAS_CXX_FPMATH_SSE
+-- Performing Test HAS_CXX_FPMATH_SSE - Failed
+-- Performing Test HAS_SSE2
+-- Performing Test HAS_SSE2 - Success
+-- Performing Test HAS_CXX_SSE2
+-- Performing Test HAS_CXX_SSE2 - Success
+-- Performing Test HAS_OMIT_FRAME_POINTER
+-- Performing Test HAS_OMIT_FRAME_POINTER - Success
+-- Performing Test HAS_CXX_OMIT_FRAME_POINTER
+-- Performing Test HAS_CXX_OMIT_FRAME_POINTER - Success
+-- USING COMPILER OPTIMISATIONS
+-- AVX2 support disabled
+-- Apple M1 baseline tuning disabled
+-- Looking for clock_gettime
+-- Looking for clock_gettime - found
+-- clock_gettime() found
+-- LIBRARY INSTALL DIR: /usr/local/lib
+-- Building with 64-bit floats
+-- Performing Test HAS_VISIBILITY_HIDDEN
+-- Performing Test HAS_VISIBILITY_HIDDEN - Success
+-- Performing Test HAS_CXX_VISIBILITY_HIDDEN
+-- Performing Test HAS_CXX_VISIBILITY_HIDDEN - Success
+-- Preserving NaNs
+-- Performing Test HAS_NO_FINITE_MATH_ONLY
+-- Performing Test HAS_NO_FINITE_MATH_ONLY - Success
+-- Performing Test HAS_CXX_NO_FINITE_MATH_ONLY
+-- Performing Test HAS_CXX_NO_FINITE_MATH_ONLY - Success
+-- Performing Test CSOUND_C_PRESERVES_NONFINITE
+-- Performing Test CSOUND_C_PRESERVES_NONFINITE - Success
+-- Performing Test CSOUND_CXX_PRESERVES_NONFINITE
+-- Performing Test CSOUND_CXX_PRESERVES_NONFINITE - Success
+-- Building for OSX
+-- OSX: Setting Deployment Target to 11.0
+-- default plugin dir set to /Users/runner/Library/Frameworks/CsoundLib64.framework/Versions/7.0/Resources/Opcodes64
+-- BUILD_BIN_DIR set to /Users/runner/work/csound-tutorials/csound-tutorials/build/csound.
+-- BUILD_LIB_DIR set to /Users/runner/work/csound-tutorials/csound-tutorials/build/csound.
+-- BUILD_PLUGINS_DIR set to /Users/runner/work/csound-tutorials/csound-tutorials/build/csound.
+-- looking  at /usr;/usr/local;/opt/local;/sw
+-- libsndfile found: SndFile::sndfile
+-- USE_LIBSNDFILE is enabled.
+-- Performing Test HAVE_SF_FORMAT_MPEG
+-- Performing Test HAVE_SF_FORMAT_MPEG - Success
+-- USE_MP3 is disabled.
+-- NOT Using libsndfile MP3 support
+-- Found CURL: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libcurl.tbd (found version "8.7.1")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- REQUIRE_PTHREADS is enabled.
+-- Performing Test HAVE_ATOMIC_BUILTIN_NOLIB
+-- Performing Test HAVE_ATOMIC_BUILTIN_NOLIB - Success
+-- Using atomic builtins.
+-- Found Intl: /usr/local/lib/libintl.dylib (found version "1.0.0")
+-- Found Gettext: /usr/local/bin/msgmerge (found version "1.0")
+-- Looking for lrint
+-- Looking for lrint - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for io.h
+-- Looking for io.h - not found
+-- Looking for fcntl.h
+-- Looking for fcntl.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for sys/time.h
+-- Looking for sys/time.h - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for termios.h
+-- Looking for termios.h - found
+-- Looking for values.h
+-- Looking for values.h - not found
+-- Looking for winsock.h
+-- Looking for winsock.h - not found
+-- Looking for sys/socket.h
+-- Looking for sys/socket.h - found
+-- Looking for dirent.h
+-- Looking for dirent.h - found
+-- Looking for inttypes.h
+-- Looking for inttypes.h - found
+-- Looking for execinfo.h
+-- Looking for execinfo.h - found
+-- USE_LRINT is enabled.
+-- Not using CURL for urls - disabled.
+-- Found FLEX: /usr/local/opt/flex/bin/flex (found version "2.7.21")
+-- Found BISON: /usr/local/opt/bison/bin/bison (found version "3.8.2")
+-- Looking for pthread_spin_lock
+-- Looking for pthread_spin_lock - not found
+-- Looking for pthread_barrier_init
+-- Looking for pthread_barrier_init - not found
+-- Performing Test HAS_STRICT_AUDIO_MUL_ADD_FP
+-- Performing Test HAS_STRICT_AUDIO_MUL_ADD_FP - Success
+-- Not building with new parser debugging.
+-- Building with multicore support.
+-- Using lock-free barrier.
+-- USE_GETTEXT is disabled.
+-- Not using localization.
+-- Building on OSX
+-- Looking for strlcat
+-- Looking for strlcat - found
+-- Looking for strtok_r
+-- Looking for strtok_r - found
+-- Looking for strtod_l
+-- Looking for strtod_l - found
+-- Looking for sprintf_l
+-- Looking for sprintf_l - found
+-- Looking for _strtok_r
+-- Looking for _strtok_r - not found
+-- Looking for _strtod_l
+-- Looking for _strtod_l - not found
+-- Looking for _sprintf_l
+-- Looking for _sprintf_l - not found
+CMake Warning at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/Opcodes/CMakeLists.txt:113 (find_package):
+  No "FindLibLO.cmake" found in CMAKE_MODULE_PATH.
+
+
+CMake Warning (author) at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/Opcodes/CMakeLists.txt:113 (find_package):
+  FindLibLO.cmake must either be part of this project itself, in this case
+  adjust CMAKE_MODULE_PATH so that it points to the correct location inside
+  its source tree.
+
+  Or it must be installed by a package which has already been found via
+  find_package().  In this case make sure that package has indeed been found
+  and adjust CMAKE_MODULE_PATH to contain the location where that package has
+  installed FindLibLO.cmake.  This must be a location provided by that
+  package.  This error in general means that the buildsystem of this project
+  is relying on a Find-module without ensuring that it is actually available.
+
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- LibLO_FOUND="0", so disabling BUILD_OSC_OPCODES
+-- BUILD_OSC_OPCODES is disabled.
+-- 
+-- ## REALTIME AUDIO AND MIDI ##
+CMake Warning at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:45 (find_package):
+  No "FindCoreFoundation.cmake" found in CMAKE_MODULE_PATH.
+
+
+CMake Warning (author) at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:45 (find_package):
+  FindCoreFoundation.cmake must either be part of this project itself, in
+  this case adjust CMAKE_MODULE_PATH so that it points to the correct
+  location inside its source tree.
+
+  Or it must be installed by a package which has already been found via
+  find_package().  In this case make sure that package has indeed been found
+  and adjust CMAKE_MODULE_PATH to contain the location where that package has
+  installed FindCoreFoundation.cmake.  This must be a location provided by
+  that package.  This error in general means that the buildsystem of this
+  project is relying on a Find-module without ensuring that it is actually
+  available.
+
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:47 (find_package):
+  No "FindCoreMIDI.cmake" found in CMAKE_MODULE_PATH.
+
+
+CMake Warning (author) at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:47 (find_package):
+  FindCoreMIDI.cmake must either be part of this project itself, in this case
+  adjust CMAKE_MODULE_PATH so that it points to the correct location inside
+  its source tree.
+
+  Or it must be installed by a package which has already been found via
+  find_package().  In this case make sure that package has indeed been found
+  and adjust CMAKE_MODULE_PATH to contain the location where that package has
+  installed FindCoreMIDI.cmake.  This must be a location provided by that
+  package.  This error in general means that the buildsystem of this project
+  is relying on a Find-module without ensuring that it is actually available.
+
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- USE_COREMIDI is disabled.
+CMake Warning at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:58 (find_package):
+  No "FindCoreAudio.cmake" found in CMAKE_MODULE_PATH.
+
+
+CMake Warning (author) at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:58 (find_package):
+  FindCoreAudio.cmake must either be part of this project itself, in this
+  case adjust CMAKE_MODULE_PATH so that it points to the correct location
+  inside its source tree.
+
+  Or it must be installed by a package which has already been found via
+  find_package().  In this case make sure that package has indeed been found
+  and adjust CMAKE_MODULE_PATH to contain the location where that package has
+  installed FindCoreAudio.cmake.  This must be a location provided by that
+  package.  This error in general means that the buildsystem of this project
+  is relying on a Find-module without ensuring that it is actually available.
+
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:59 (find_package):
+  No "FindAudioUnit.cmake" found in CMAKE_MODULE_PATH.
+
+
+CMake Warning (author) at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:59 (find_package):
+  FindAudioUnit.cmake must either be part of this project itself, in this
+  case adjust CMAKE_MODULE_PATH so that it points to the correct location
+  inside its source tree.
+
+  Or it must be installed by a package which has already been found via
+  find_package().  In this case make sure that package has indeed been found
+  and adjust CMAKE_MODULE_PATH to contain the location where that package has
+  installed FindAudioUnit.cmake.  This must be a location provided by that
+  package.  This error in general means that the buildsystem of this project
+  is relying on a Find-module without ensuring that it is actually available.
+
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- USE_AUDIOUNIT is disabled.
+CMake Warning at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:106 (find_package):
+  By not providing "FindPulseAudio.cmake" in CMAKE_MODULE_PATH this project
+  has asked CMake to find a package configuration file provided by
+  "PulseAudio", but CMake did not find one.
+
+  Could not find a package configuration file provided by "PulseAudio" with
+  any of the following names:
+
+    PulseAudio.cps
+    pulseaudio.cps
+    PulseAudioConfig.cmake
+    pulseaudio-config.cmake
+
+  Add the installation prefix of "PulseAudio" to CMAKE_PREFIX_PATH or set
+  "PulseAudio_DIR" to a directory containing one of the above files.  If
+  "PulseAudio" provides a separate development package or SDK, be sure it has
+  been installed.
+
+
+-- USE_PULSEAUDIO is disabled.
+CMake Warning at /Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/InOut/CMakeLists.txt:114 (find_package):
+  By not providing "FindPipeWire.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "PipeWire",
+  but CMake did not find one.
+
+  Could not find a package configuration file provided by "PipeWire"
+  (requested version 0.3.50) with any of the following names:
+
+    PipeWire.cps
+    pipewire.cps
+    PipeWireConfig.cmake
+    pipewire-config.cmake
+
+  Add the installation prefix of "PipeWire" to CMAKE_PREFIX_PATH or set
+  "PipeWire_DIR" to a directory containing one of the above files.  If
+  "PipeWire" provides a separate development package or SDK, be sure it has
+  been installed.
+
+
+-- USE_PIPEWIRE is disabled.
+-- USE_PORTAUDIO is disabled.
+-- USE_PORTMIDI is disabled.
+-- USE_JACK is disabled.
+-- BUILD_CSBEATS is disabled.
+-- Found Python3: /Library/Frameworks/Python.framework/Versions/3.15/bin/python3.15 (found version "3.15.3") found components: Interpreter
+-- INSTALL_PYTHON_INTERFACE is disabled.
+-- Not building belacsound program.
+-- Not building unit tests
+-- Not building documentation
+-- clap-wrapper: CLAP_WRAPPER_VERSION is 0.18.0
+-- clap-wrapper: Building with C++ standard 17
+-- cmake-wrapper: using std::filesystem as macOS deployment it 11.0; using std::filesystem
+-- clap-wrapper: using gcc/llvm-clang compile options
+-- clap-wrapper: Warnings are Errors
+-- clap-wrapper: source dir is /Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper, platform is MAC
+-- clap-wrapper: Configuring clap sdk
+-- CLAP version: 1.2.11
+-- clap-wrapper: using included fmt library since no fmt-header-only available
+-- clap-wrapper: ClapFirst is making a CLAP
+-- clap-wrapper: ClapFirst is making a VST3
+-- clap-wrapper: including CPM
+-- CPM: Adding package vst3sdk@3.8.0 (v3.8.0_build_66)
+-- Populating vst3sdk
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/runner/work/csound-tutorials/csound-tutorials/build/_deps/vst3sdk-subbuild
+[ 11%] Creating directories for 'vst3sdk-populate'
+[ 22%] Performing download step (git clone) for 'vst3sdk-populate'
+Cloning into 'vst3sdk'...
+HEAD is now at 9fad977 VST SDK 3.8.0
+Submodule 'base' (https://github.com/steinbergmedia/vst3_base) registered for path 'base'
+Submodule 'cmake' (https://github.com/steinbergmedia/vst3_cmake) registered for path 'cmake'
+Submodule 'pluginterfaces' (https://github.com/steinbergmedia/vst3_pluginterfaces) registered for path 'pluginterfaces'
+Submodule 'public.sdk' (https://github.com/steinbergmedia/vst3_public_sdk) registered for path 'public.sdk'
+Cloning into '/Users/runner/work/csound-tutorials/csound-tutorials/build/cpm/vst3sdk/base'...
+Cloning into '/Users/runner/work/csound-tutorials/csound-tutorials/build/cpm/vst3sdk/cmake'...
+Cloning into '/Users/runner/work/csound-tutorials/csound-tutorials/build/cpm/vst3sdk/pluginterfaces'...
+Cloning into '/Users/runner/work/csound-tutorials/csound-tutorials/build/cpm/vst3sdk/public.sdk'...
+Submodule path 'base': checked out '3d2e82f8e6bff59c1d8b7a27491a29c2286b5206'
+Submodule path 'cmake': checked out 'de6e54eeaaab35b7145f5c32c279b5e892146e04'
+Submodule path 'pluginterfaces': checked out '31d6eeba6daaa3e2a8bfbe3e7a90ca0b7fbfbc1c'
+Submodule path 'public.sdk': checked out 'a3911a4615dabbfdfd9d181ee26b05c70c289a95'
+[ 33%] Performing update step for 'vst3sdk-populate'
+-- Already at requested tag: v3.8.0_build_66
+[ 44%] No patch step for 'vst3sdk-populate'
+[ 55%] No configure step for 'vst3sdk-populate'
+[ 66%] No build step for 'vst3sdk-populate'
+[ 77%] No install step for 'vst3sdk-populate'
+[ 88%] No test step for 'vst3sdk-populate'
+[100%] Completed 'vst3sdk-populate'
+[100%] Built target vst3sdk-populate
+-- clap-wrapper: VST3 version: 3.8.0; VST3 Root /Users/runner/work/csound-tutorials/csound-tutorials/build/cpm/vst3sdk
+-- clap-wrapper: Adding VST3 Wrapper to target drb_vst3 generating 'DrbShell.vst3'
+-- clap-wrapper: ClapFirst is making a AUv2
+-- clap-wrapper: including CPM
+-- CPM: Adding package AudioUnitSDK@ (AudioUnitSDK-1.1.0)
+-- Populating audiounitsdk
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/runner/work/csound-tutorials/csound-tutorials/build/_deps/audiounitsdk-subbuild
+[ 11%] Creating directories for 'audiounitsdk-populate'
+[ 22%] Performing download step (git clone) for 'audiounitsdk-populate'
+Cloning into 'AudioUnitSDK'...
+HEAD is now at 53a9a20 AudioUnitSDK - version 1.1.0
+[ 33%] Performing update step for 'audiounitsdk-populate'
+-- Already at requested tag: AudioUnitSDK-1.1.0
+[ 44%] No patch step for 'audiounitsdk-populate'
+[ 55%] No configure step for 'audiounitsdk-populate'
+[ 66%] No build step for 'audiounitsdk-populate'
+[ 77%] No install step for 'audiounitsdk-populate'
+[ 88%] No test step for 'audiounitsdk-populate'
+[100%] Completed 'audiounitsdk-populate'
+[100%] Built target audiounitsdk-populate
+-- clap-wrapper: configuring auv2 sdk from /Users/runner/work/csound-tutorials/csound-tutorials/build/cpm/AudioUnitSDK
+-- clap-wrapper: using cmake configuration for auv2
+-- clap-wrapper: Adding AUV2 Wrapper to target drb_auv2 generating 'DrbShell.component'
+-- cmake-wrapper: ejecting xib->nib rules manually for Unix Makefiles on drb_app
+-- Configuring done (111.8s)
+-- Generating done (0.7s)
+-- Build files have been written to: /Users/runner/work/csound-tutorials/csound-tutorials/build
+[  0%] Generating csound_prslex.c
+[  0%] Building CXX object clap-wrapper/CMakeFiles/clap-wrapper-shared-detail.dir/src/clap_proxy.cpp.o
+[  0%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUBase.cpp.o
+[  0%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/source/baseiids.cpp.o
+[  0%] Generating csound_orclex.c
+[  0%] Generating csound_prelex.c
+[  1%] Generating csound_orcparse.c, csound_orcparse.h
+/Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/Engine/csound_orc.y: warning: 296 shift/reduce conflicts [-Wconflicts-sr]
+/Users/runner/work/csound-tutorials/csound-tutorials/ext/csound/Engine/csound_orc.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+[  1%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/source/fbuffer.cpp.o
+[  1%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/source/fdebug.cpp.o
+[  1%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/source/fdynlib.cpp.o
+[  1%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/json_ops.c.o
+[  3%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/source/fobject.cpp.o
+[  3%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/third_party/yyjson/yyjson.c.o
+[  5%] Building CXX object clap-wrapper/CMakeFiles/clap-wrapper-shared-detail.dir/src/detail/shared/sha1.cpp.o
+[  5%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/source/fstreamer.cpp.o
+[  5%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/source/fstring.cpp.o
+[  5%] Building CXX object clap-wrapper/CMakeFiles/clap-wrapper-shared-detail.dir/src/detail/shared/util.cpp.o
+[  5%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUBuffer.cpp.o
+[  5%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUBufferAllocator.cpp.o
+[  5%] Building CXX object clap-wrapper/CMakeFiles/clap-wrapper-shared-detail.dir/src/detail/clap/fsutil.cpp.o
+[  5%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/source/timer.cpp.o
+[  7%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUEffectBase.cpp.o
+[  7%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/source/updatehandler.cpp.o
+[  7%] Building CXX object clap-wrapper/CMakeFiles/clap-wrapper-shared-detail.dir/src/detail/clap/preset_discovery.cpp.o
+[  7%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUInputElement.cpp.o
+[  7%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/csound.c.o
+[  7%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/csound_perf.c.o
+[  8%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/csound_events.c.o
+[  8%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/csound_rtio.c.o
+[  8%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/csound_messages.c.o
+[  8%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/csound_time.c.o
+[  8%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/argdecode.c.o
+[  8%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/thread/source/fcondition.cpp.o
+[  8%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUMIDIBase.cpp.o
+[  8%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/csound_debug.c.o
+[  8%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/csmodule.c.o
+[  8%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/base/thread/source/flock.cpp.o
+[ 10%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/pluginterfaces/base/conststringtable.cpp.o
+[ 12%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/getstring.c.o
+[ 12%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/main.c.o
+[ 12%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/new_opts.c.o
+[ 12%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/one_file.c.o
+[ 12%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUMIDIEffectBase.cpp.o
+[ 12%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/opcode.c.o
+[ 12%] Building OBJCXX object clap-wrapper/CMakeFiles/clap-wrapper-shared-detail.dir/src/detail/clap/mac_helpers.mm.o
+[ 12%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/pluginterfaces/base/coreiids.cpp.o
+[ 12%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/pluginterfaces/base/funknown.cpp.o
+[ 12%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/pluginterfaces/base/ustring.cpp.o
+[ 12%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/commoniids.cpp.o
+[ 12%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/threads.c.o
+[ 12%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUOutputElement.cpp.o
+[ 12%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/commonstringconvert.cpp.o
+[ 12%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/utility.c.o
+[ 14%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/threadsafe.c.o
+[ 14%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Top/server.c.o
+[ 14%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/auxfd.c.o
+[ 14%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/cfgvar.c.o
+[ 14%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/corfiles.c.o
+[ 14%] Linking CXX static library libclap-wrapper-shared-detail.a
+[ 14%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/entry.c.o
+[ 14%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/memorystream.cpp.o
+[ 14%] Built target clap-wrapper-shared-detail
+[ 14%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUPlugInDispatch.cpp.o
+[ 16%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/openurl.cpp.o
+[ 16%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/opcode_deprecation.c.o
+[ 16%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/AUScopeElement.cpp.o
+[ 17%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/extract.c.o
+[ 17%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/pluginview.cpp.o
+[ 17%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/environ.c.o
+[ 17%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/readfile.cpp.o
+[ 17%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/fgens.c.o
+[ 17%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/filesys.c.o
+[ 17%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/entry.cpp.o
+[ 17%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/systemclipboard_linux.cpp.o
+[ 17%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/insert.c.o
+[ 19%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/ComponentBase.cpp.o
+[ 19%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/systemclipboard_win32.cpp.o
+[ 19%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/srconvert.c.o
+[ 19%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/udo.c.o
+[ 19%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/threadchecker_linux.cpp.o
+[ 19%] Building CXX object CMakeFiles/base-sdk-auv2.dir/cpm/AudioUnitSDK/src/AudioUnitSDK/MusicDeviceBase.cpp.o
+[ 19%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/common/threadchecker_win32.cpp.o
+[ 21%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/main/macmain.cpp.o
+[ 23%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/linevent.c.o
+[ 23%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/memalloc.c.o
+[ 23%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/standalone_host.cpp.o
+[ 23%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/memfiles.c.o
+[ 23%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/musmon.c.o
+[ 23%] Linking CXX static library libbase-sdk-auv2.a
+[ 23%] Built target base-sdk-auv2
+[ 23%] Building CXX object CMakeFiles/drb_auv2-build-helper.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/auv2/build-helper/build-helper.cpp.o
+[ 23%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/main/pluginfactory.cpp.o
+[ 23%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/namedins.c.o
+[ 23%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/rdscor.c.o
+[ 23%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/scsort.c.o
+[ 25%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/scxtract.c.o
+[ 25%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/sort.c.o
+[ 25%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/main/moduleinit.cpp.o
+[ 25%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/sread.c.o
+[ 25%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/swritestr.c.o
+[ 25%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/twarp.c.o
+[ 25%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/csound_type_system.c.o
+[ 25%] Linking CXX executable drb_auv2-build-helper
+[ 25%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/standalone_host_audio.cpp.o
+[ 25%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/vst/vstinitiids.cpp.o
+[ 25%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/csound_standard_types.c.o
+clap-wrapper: auv2 configuration output dir is /Users/runner/work/csound-tutorials/csound-tutorials/build/drb_auv2-build-helper-output
+clap-wrapper: auv2 configuration tool starting
+  - single plugin explicit mode: DrbShell (aumu/drb0)
+  - generating auv2_Info.plist from auv2_infoplist_top
+    + DrbShell (aumu/drb0) by DrB Csound (DrBL)
+    + Using bundle version 1.0.0
+    + Calculating version from bundle version 1 0 0
+  - auv2_Info.plist generated
+  - generating generated_entrypoints.hxx
+    + DrbShell entry wrapAsAUV2_inst0 from WrapAsAUV2
+  - generated_entrypoints.hxx generated
+  - generating generated_cocoaclasses.hxx
+    + wrapAsAUV2_inst_cocoaUI__rb_hell_aumu_drb0__r___sound__r__ class 
+  - generated_cocoaclasses.hxx generated
+[ 25%] Built target drb_auv2-build-helper
+[ 25%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/vst/vstnoteexpressiontypes.cpp.o
+[ 25%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/vst/vstsinglecomponenteffect.cpp.o
+[ 26%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/csound_data_structures.c.o
+[ 26%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/ugen.c.o
+[ 26%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/soundfile.c.o
+[ 26%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/libsnd.c.o
+[ 26%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/libsnd_u.c.o
+[ 26%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/vst/vstaudioeffect.cpp.o
+[ 26%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/midifile.c.o
+[ 26%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/midirecv.c.o
+[ 28%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/midisend.c.o
+[ 28%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/winascii.c.o
+[ 28%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/windin.c.o
+[ 28%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/standalone_host_midi.cpp.o
+[ 28%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/window.c.o
+[ 28%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/winEPS.c.o
+[ 30%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/standalone_host_features.cpp.o
+[ 30%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/circularbuffer.c.o
+[ 32%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/vst/vstcomponent.cpp.o
+[ 32%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/array_ops.c.o
+[ 32%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/vst/vstcomponentbase.cpp.o
+[ 32%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/vst/vstbus.cpp.o
+[ 32%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/standalone_settings.cpp.o
+[ 32%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/vst/vstparameters.cpp.o
+[ 32%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/standalone_audio.cpp.o
+[ 33%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/aops.c.o
+[ 33%] Building CXX object CMakeFiles/base-sdk-vst3.dir/cpm/vst3sdk/public.sdk/source/vst/utility/stringconvert.cpp.o
+[ 33%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/audio_mul_add.c.o
+[ 33%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/standalone_backends.cpp.o
+[ 33%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/assert_ops.c.o
+[ 33%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/bus.c.o
+[ 33%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/standalone_window_hints.cpp.o
+[ 33%] Linking CXX static library libbase-sdk-vst3.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: libbase-sdk-vst3.a(systemclipboard_linux.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: libbase-sdk-vst3.a(systemclipboard_win32.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: libbase-sdk-vst3.a(threadchecker_linux.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: libbase-sdk-vst3.a(threadchecker_win32.cpp.o) has no symbols
+[ 33%] Built target base-sdk-vst3
+[ 33%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/cmath.c.o
+[ 33%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/complex_ops.c.o
+[ 33%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/macos/coreaudio_backend.cpp.o
+[ 33%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/diskin2.c.o
+[ 33%] Building OBJCXX object CMakeFiles/drb_vst3-clap-wrapper-vst3-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/os/macos.mm.o
+[ 33%] Building CXX object CMakeFiles/drb_app-clap-wrapper-standalone-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/macos/coremidi_backend.cpp.o
+[ 35%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/disprep.c.o
+[ 35%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/dumpf.c.o
+[ 35%] Building CXX object CMakeFiles/drb_vst3-clap-wrapper-vst3-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/wrapasvst3.cpp.o
+[ 35%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/fftlib.c.o
+[ 37%] Linking CXX static library libdrb_app-clap-wrapper-standalone-lib.a
+[ 37%] Built target drb_app-clap-wrapper-standalone-lib
+[ 37%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/inst_ops.c.o
+[ 37%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/lpred.c.o
+[ 37%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/pffft.c.o
+[ 37%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/pffft_double.c.o
+[ 37%] Building CXX object CMakeFiles/drb_vst3-clap-wrapper-vst3-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/wrapasvst3_entry.cpp.o
+[ 39%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/goto_ops.c.o
+[ 39%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/midiinterop.c.o
+[ 39%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/midiops.c.o
+[ 39%] Building CXX object CMakeFiles/drb_vst3-clap-wrapper-vst3-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/vst3/parameter.cpp.o
+[ 39%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/midiops2.c.o
+[ 39%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/midiops3.c.o
+[ 39%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/midiout.c.o
+[ 39%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/mxfft.c.o
+[ 39%] Building CXX object CMakeFiles/drb_vst3-clap-wrapper-vst3-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/vst3/plugview.cpp.o
+[ 41%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/oscils.c.o
+[ 41%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/pitch0.c.o
+[ 41%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/pstream.c.o
+[ 41%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/pvfileio.c.o
+[ 41%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/pvsanal.c.o
+[ 42%] Building CXX object CMakeFiles/drb_vst3-clap-wrapper-vst3-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/vst3/process.cpp.o
+[ 42%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/random.c.o
+[ 42%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/readline.c.o
+[ 44%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/remote.c.o
+[ 44%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/schedule.c.o
+[ 44%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/sndinfUG.c.o
+[ 44%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/str_ops.c.o
+[ 44%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/structs.c.o
+[ 44%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/ugens1.c.o
+[ 44%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/ugens2.c.o
+[ 44%] Building CXX object CMakeFiles/drb_vst3-clap-wrapper-vst3-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/vst3/categories.cpp.o
+[ 46%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/wavelet_coeffs.c.o
+[ 46%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/wavelets.c.o
+[ 46%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/ugens3.c.o
+[ 46%] Building CXX object CMakeFiles/drb_vst3-clap-wrapper-vst3-lib.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/vst3/channelmap.cpp.o
+[ 46%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/ugens4.c.o
+[ 46%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/ugens5.c.o
+[ 46%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/ugens6.c.o
+[ 46%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/ugtabs.c.o
+[ 46%] Linking CXX static library libdrb_vst3-clap-wrapper-vst3-lib.a
+[ 46%] Built target drb_vst3-clap-wrapper-vst3-lib
+[ 48%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/ugrw1.c.o
+[ 48%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/vdelay.c.o
+[ 48%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/OOps/compile_ops.c.o
+[ 48%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ambicode.c.o
+[ 48%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/bbcut.c.o
+[ 48%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/biquad.c.o
+[ 48%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/butter.c.o
+[ 50%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/clfilt.c.o
+[ 50%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/cross2.c.o
+[ 50%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/dam.c.o
+[ 50%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/dcblockr.c.o
+[ 50%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/filter.c.o
+[ 50%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/flanger.c.o
+[ 50%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/follow.c.o
+[ 51%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/fout.c.o
+[ 51%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/freeverb.c.o
+[ 51%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ftconv.c.o
+[ 51%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ftgen.c.o
+[ 51%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/gab/gab.c.o
+[ 51%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/gab/vectorial.c.o
+[ 51%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/grain.c.o
+[ 53%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/locsig.c.o
+[ 53%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/lowpassr.c.o
+[ 53%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/metro.c.o
+[ 53%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/newfils.c.o
+[ 53%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/nlfilt.c.o
+[ 53%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/oscbnk.c.o
+[ 53%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pluck.c.o
+[ 55%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/repluck.c.o
+[ 55%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/reverbsc.c.o
+[ 55%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/seqtime.c.o
+[ 55%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/sndloop.c.o
+[ 55%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/sndwarp.c.o
+[ 55%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/space.c.o
+[ 55%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/spat3d.c.o
+[ 57%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/syncgrain.c.o
+[ 57%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ugens7.c.o
+[ 57%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ugens9.c.o
+[ 57%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ugensa.c.o
+[ 57%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/uggab.c.o
+[ 57%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ugmoss.c.o
+[ 57%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ugnorman.c.o
+[ 58%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ugsc.c.o
+[ 58%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/wave-terrain.c.o
+[ 58%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/wterrain2.c.o
+[ 58%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/stdopcod.c.o
+[ 58%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/dbap.c.o
+[ 58%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/savgol.c.o
+[ 58%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/remap.c.o
+[ 60%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/stm.c.o
+[ 60%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/strlosc.c.o
+[ 60%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ifd.c.o
+[ 60%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/partials.c.o
+[ 60%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/psynth.c.o
+[ 60%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvsbasic.c.o
+[ 60%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvscent.c.o
+[ 62%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvsdemix.c.o
+[ 62%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvs_ops.c.o
+[ 62%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvsband.c.o
+[ 62%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvsbuffer.c.o
+[ 62%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvsgendy.c.o
+[ 62%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/physutil.c.o
+[ 62%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/modal4.c.o
+[ 64%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/physmod.c.o
+[ 64%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/mandolin.c.o
+[ 64%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/singwave.c.o
+[ 64%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/fm4op.c.o
+[ 64%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/moog1.c.o
+[ 64%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/shaker.c.o
+[ 66%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/bowedbar.c.o
+[ 66%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pitch.c.o
+[ 66%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/spectra.c.o
+[ 66%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/dsputil.c.o
+[ 66%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvadd.c.o
+[ 66%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvinterp.c.o
+[ 66%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvocext.c.o
+[ 67%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvread.c.o
+[ 67%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ugens8.c.o
+[ 67%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/vpvoc.c.o
+[ 67%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvoc.c.o
+[ 67%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/scansyn.c.o
+[ 67%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/scansynx.c.o
+[ 67%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/mp3in.c.o
+[ 69%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/libmpadec/layer1.c.o
+[ 69%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/libmpadec/layer2.c.o
+[ 69%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/libmpadec/layer3.c.o
+[ 69%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/libmpadec/synth.c.o
+[ 69%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/libmpadec/tables.c.o
+[ 69%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/libmpadec/mpadec.c.o
+[ 69%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/InOut/libmpadec/mp3dec.c.o
+[ 71%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ampmidid.cpp.o
+[ 71%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/mixer.cpp.o
+[ 71%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/bformdec2.cpp.o
+[ 71%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/doppler.cpp.o
+[ 71%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ftsamplebank.cpp.o
+[ 71%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/padsynth_gen.cpp.o
+[ 71%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/signalflowgraph.cpp.o
+[ 73%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/arrayops.cpp.o
+[ 73%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/lfsr.cpp.o
+[ 73%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvsops.cpp.o
+[ 73%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/trigEnvSegs.cpp.o
+[ 73%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/tl/fractalnoise.cpp.o
+[ 73%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/hrtfopcodes.c.o
+[ 73%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/hrtfearly.c.o
+[ 75%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/hrtfreverb.c.o
+[ 75%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/hrtferX.c.o
+[ 75%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/socksend.c.o
+[ 75%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/sockrecv.c.o
+[ 75%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/babo.c.o
+[ 75%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/bilbar.c.o
+[ 75%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/compress.c.o
+[ 76%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/eqfil.c.o
+[ 76%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/Vosim.c.o
+[ 76%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/squinewave.c.o
+[ 76%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pinker.c.o
+[ 76%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/cpumeter.c.o
+[ 76%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/sc_noise.c.o
+[ 76%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/afilters.c.o
+[ 78%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/wpfilters.c.o
+[ 78%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/lufs.c.o
+[ 78%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/date.c.o
+[ 78%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/system_call.c.o
+[ 78%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/serial.c.o
+[ 78%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/counter.c.o
+[ 78%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/liveconv.c.o
+[ 80%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/sterrain.c.o
+[ 80%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/gammatone.c.o
+[ 80%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/sfont.c.o
+[ 80%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/gendy.c.o
+[ 80%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/phisem.c.o
+[ 80%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/framebuffer.c.o
+[ 80%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/cellular.c.o
+[ 82%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/exciter.c.o
+[ 82%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/buchla.c.o
+[ 82%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/select.c.o
+[ 82%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/platerev.c.o
+[ 82%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/sequencer.c.o
+[ 82%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/grain4.c.o
+[ 82%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/loscilx.c.o
+[ 83%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/minmax.c.o
+[ 83%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pan2.c.o
+[ 83%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/vaops.c.o
+[ 83%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ugakbari.c.o
+[ 83%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/harmon.c.o
+[ 83%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pitchtrack.c.o
+[ 83%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/partikkel.c.o
+[ 85%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/shape.c.o
+[ 85%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/tabaudio.c.o
+[ 85%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/tabsum.c.o
+[ 85%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/crossfm.c.o
+[ 85%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/pvlock.c.o
+[ 85%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/fareyseq.c.o
+[ 85%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/modmatrix.c.o
+[ 87%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/scoreline.c.o
+[ 87%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ambicode1.c.o
+[ 87%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/arrays.c.o
+[ 87%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/emugens/emugens.c.o
+[ 87%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/emugens/scugens.c.o
+[ 87%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/zak.c.o
+[ 87%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/paulstretch.c.o
+[ 89%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/ftest.c.o
+[ 89%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/quadbezier.c.o
+[ 89%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/fareygen.c.o
+[ 89%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/gab/tabmorph.c.o
+[ 89%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/gab/hvs.c.o
+[ 89%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/gab/newgabopc.c.o
+[ 89%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/vbap.c.o
+[ 91%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/control.c.o
+[ 91%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Opcodes/urandom.c.o
+[ 91%] Building CXX object csound/CMakeFiles/CsoundLib64-static.dir/Top/csPerfThread.cpp.o
+[ 91%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/csound_orclex.c.o
+[ 91%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/csound_orcparse.c.o
+[ 91%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/csound_prelex.c.o
+[ 91%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/csound_orc_semantics.c.o
+[ 92%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/csound_orc_expressions.c.o
+[ 92%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/csound_orc_optimize.c.o
+[ 92%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/csound_orc_compile.c.o
+[ 92%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/csound_orc_structs.c.o
+[ 92%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/csound_pre_shared.c.o
+[ 92%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/new_orc_parser.c.o
+[ 92%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/symbtab.c.o
+[ 94%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/csound_prslex.c.o
+[ 94%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/cs_new_dispatch.c.o
+[ 94%] Building C object csound/CMakeFiles/CsoundLib64-static.dir/Engine/cs_par_base.c.o
+[ 94%] Linking CXX static library libCsoundLib64.a
+[ 94%] Built target CsoundLib64-static
+[ 94%] Building OBJCXX object CMakeFiles/drbshell.dir/src/gui.mm.o
+[ 94%] Building CXX object CMakeFiles/drbshell.dir/src/plugin.cpp.o
+[ 94%] Linking CXX static library libdrbshell.a
+[ 94%] Built target drbshell
+[ 94%] Building CXX object CMakeFiles/drb_vst3.dir/src/entry.cpp.o
+[ 94%] Building CXX object CMakeFiles/drb_clap.dir/src/entry.cpp.o
+[ 94%] Building CXX object CMakeFiles/drb_app.dir/src/entry.cpp.o
+[ 94%] Building CXX object CMakeFiles/drb_auv2.dir/src/entry.cpp.o
+[ 94%] Linking CXX CFBundle shared module DrbShell.clap/Contents/MacOS/DrbShell
+[ 94%] Building OBJCXX object CMakeFiles/drb_app.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/wrapasstandalone.mm.o
+[ 96%] Building CXX object CMakeFiles/drb_vst3.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/wrapasvst3_export_entry.cpp.o
+[ 96%] Building OBJCXX object CMakeFiles/drb_auv2.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/os/macos.mm.o
+[ 96%] Built target drb_clap
+[ 98%] Building OBJCXX object CMakeFiles/drb_app.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/macos/AppDelegate.mm.o
+[ 98%] Linking CXX CFBundle shared module DrbShell.vst3/Contents/MacOS/DrbShell
+[ 98%] Built target drb_vst3
+[ 98%] Building CXX object CMakeFiles/drb_auv2.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/wrapasauv2.cpp.o
+[ 98%] Building OBJCXX object CMakeFiles/drb_app.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/standalone/macos/StandaloneFunctions.mm.o
+[ 98%] Building OBJCXX object CMakeFiles/drb_auv2.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/auv2/auv2_shared.mm.o
+[ 98%] Building CXX object CMakeFiles/drb_auv2.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/auv2/process.cpp.o
+[ 98%] Building OBJCXX object CMakeFiles/drb_auv2.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/auv2/wrappedview.mm.o
+Copying OS X content DrB Csound.app/Contents/Resources/MainMenu.xib
+[ 98%] Linking CXX executable "DrB Csound.app/Contents/MacOS/DrB Csound"
+/usr/bin/ibtool --compile /Users/runner/work/csound-tutorials/csound-tutorials/build/DrB Csound.app/Contents/MacOS/../Resources/MainMenu.nib /Users/runner/work/csound-tutorials/csound-tutorials/build/generated_xib/drb_app/MainMenu.xib
+[100%] Building CXX object CMakeFiles/drb_auv2.dir/Users/runner/work/csound-tutorials/csound-tutorials/ext/clap-wrapper/src/detail/auv2/parameter.cpp.o
+[100%] Linking CXX CFBundle shared module DrbShell.component/Contents/MacOS/DrbShell
+[100%] Built target drb_auv2
+[100%] Built target drb_app
+[100%] Built target drb_all

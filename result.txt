@@ -1,0 +1,16 @@
+auval 0
+pluginval vst3 0
+pluginval component 0
+host 0
+app ran
+library auval 0
+library pluginval vst3 0
+library pluginval component 0
+library change 0
+effect auval 0
+effect pluginval vst3 0
+effect pluginval component 0
+effect host 0
+# # # 61 Global Scope Parameters:
+# # # 12 Global Scope Parameters:
+# # # 61 Global Scope Parameters:
