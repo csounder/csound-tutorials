@@ -35,6 +35,7 @@ main(){
     mkdir -p "$t/Contents/Resources/Instrument"; cp "$S/Instrument/"* "$t/Contents/Resources/Instrument/"
     put(){ plutil -replace "$1" -string "$2" "$t/Contents/Info.plist" || ok=0; }
     put CFBundleIdentifier "$id.$k"; put CFBundleName "$name"
+    [ -f "$S/icon.icns" ] && cp "$S/icon.icns" "$t/Contents/Resources/Instrument.icns" && put CFBundleIconFile Instrument
     if [ "$k" = component ]; then put AudioComponents.0.name "Csound: $name"; put AudioComponents.0.description "$about"; put AudioComponents.0.subtype "$sub"; [ "$(val kind | head -1)" = fx ] && put AudioComponents.0.type aufx; fi
     xattr -cr "$t"
     if codesign --force --deep --sign - "$t" 2>"$W/sign.txt"; then
@@ -45,7 +46,7 @@ main(){
         [ -f "$o/Contents/Info.plist" ] && [ "$(plutil -extract CFBundleIdentifier raw -o - "$o/Contents/Info.plist" 2>/dev/null)" = "$id.$k" ] && { n=$((n+1)); mv "$o" "$W/old/earlier-$n" && echo "Its earlier version, $(basename "$o"), is replaced."; }
       done
       [ "$k" = app ] && [ "$d" = /Applications ] && [ -e "$HOME/Applications/$name.app" ] && mv "$HOME/Applications/$name.app" "$W/old/app2" # an earlier installer put it there
-      if mv "$t" "$d/"; then echo "Signed and installed: $d/$name.$k"; [ "$k" = app ] && app="$d/$name.app"; else ok=0; fi
+      if mv "$t" "$d/"; then echo "Signed and installed: $d/$name.$k"; touch "$d/$name.$k"; [ "$k" = app ] && { app="$d/$name.app"; /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app" 2>/dev/null; }; else ok=0; fi
     else cat "$W/sign.txt"; ok=0; fi
   done < <(val make)
   killall -9 AudioComponentRegistrar 2>/dev/null
