@@ -1,7 +1,7 @@
 /* Decks of cards, all of them our own. Steps: hertz * 511 / 20000 */
 const st=k=>+(440*2**((k-69)/12)*.02555).toFixed(3),n2=x=>String(+x.toFixed(3)),dur=d=>+(.02555/d).toFixed(5);
 const rn=s=>()=>(s=s*16807%2147483647)/2147483647;
-const card=(t,i,d,...p)=>`NOT ${n2(t)} ${i} ${n2(d)} ${p.join(' ')} ;`;
+const LV=850,card=(t,i,d,...p)=>`NOT ${n2(t)} ${i} ${n2(d)} ${p.join(' ')} ;`;
 export const DECKS={
 first(){const N=[[0,60,.5],[.5,64,.5],[1,67,.5],[1.5,72,1],[2.5,71,.5],[3,67,.5],[3.5,64,.5],[4,65,1.5],[5.5,62,.5],[6,60,2]];return['A first deck',`COM An oscillator, and a second one that opens and closes it ;
 INS 0 1 ;
@@ -24,6 +24,23 @@ GEN 0 1 2 0 0 .9 50 .9 205 -.9 306 -.9 461 0 511 ;
 COM P5 the loudness, P6 the pitch. Nobody opens or closes the tones ;
 ${N.map(([t,d,k,a])=>`NOT ${n2(t)} 1 ${d} ${a} ${st(k)} ;`).join('\n')}
 TER 8 ;`]},
+risset(){return['Endless glissando (Risset, catalog no. 513)',`COM Jean-Claude Risset: An Introductory Catalogue of ;
+COM Computer Synthesized Sounds, Bell Laboratories, 1969, no. 513 ;
+COM ENDLESS GLISSANDI. CYCLE DURATION 120 S, 10 COMPONENTS ;
+INS 0 1 ;
+IOS P5 P7 B3 F2 P8 ;
+IOS P6 P7 B4 F3 P9 ;
+IOS B3 B4 B5 F1 P25 ;
+OUT B5 B1 ;
+END ;
+COM SV2 lets the computer turn hertz and seconds into steps ;
+SV2 0 10 2 6 -7 ;
+SIA 0 4 10000 ;
+GEN 0 2 1 512 1 1 ;
+GEN 0 7 2 0 ;
+GEN 0 7 3 -10 ;
+${Array.from({length:10},(_,i)=>`NOT 0 1 14 ${LV} 3900 120 ${n2(i*51.1)} ${n2(i*51.1)} ;`).join('\n')}
+TER 16 ;`]},
 two(){return['One wave turns into another',`COM Two oscillators have the same pitch. One fades, the other comes ;
 INS 0 1 ;
 OSC P5 P8 B2 F3 P30 ;
@@ -71,6 +88,24 @@ GEN 0 1 3 1 0 .35 150 0 511 ;
 COM P6 the tone, P7 how far it is moved, P9 how often ;
 ${N.map(([t,k,d,r,i])=>card(t,1,d,560,st(k),+(st(k)*r*i*.5).toFixed(2),dur(d),+(st(k)*r).toFixed(3))).join('\n')}
 TER 14.5 ;`]},
+filter(){const R=20000,C=(F,D)=>[2*Math.exp(-2*Math.PI*D/R)*Math.cos(2*Math.PI*F/R),Math.exp(-4*Math.PI*D/R)],gain=([a,b],f)=>{let s=0;for(let k=1;k*f<9500;k++){const w=2*Math.PI*k*f/R,x=1-a*Math.cos(w)+b*Math.cos(2*w),y=a*Math.sin(w)-b*Math.sin(2*w);s+=(.6366/k)**2/(x*x+y*y)/2}return Math.sqrt(s)};
+const V={ah:[700,1150],ee:[290,2200],oh:[480,820],oo:[310,700],eh:[530,1800]},N=[[0,43,2,'oo'],[2,43,2,'oh'],[4,46,2,'ah'],[6,48,2,'eh'],[8,50,2,'ee'],[10,46,2,'ah'],[12,41,1.5,'oh'],[13.5,43,4,'oo'],[13.5,50,4,'ah']];
+return['The filter sings',`COM FLT, the filter. Two of them turn a sawtooth into a vowel ;
+INS 0 1 ;
+OSC P5 P7 B2 F1 P30 ;
+FLT B2 B3 P8 P9 P29 P28 ;
+OSC P6 P7 B4 F1 P27 ;
+FLT B4 B5 P10 P11 P26 P25 ;
+AD2 B3 B5 B3 ;
+OSC P13 P12 B6 F2 P24 ;
+MLT B3 B6 B2 ;
+OUT B2 B1 ;
+END ;
+GEN 0 1 1 1 0 -1 511 ;
+GEN 0 1 2 0 0 1 30 .7 380 0 511 ;
+COM P8 and P9, P10 and P11 say where each filter lets something through ;
+${N.map(([t,k,d,v])=>{const f=440*2**((k-69)/12),a=C(V[v][0],35),b=C(V[v][1],55);return card(t,1,d,+(260/gain(a,f)).toFixed(2),+(130/gain(b,f)).toFixed(2),st(k),...[...a,...b].map(x=>+x.toFixed(5)),dur(d),1)}).join('\n')}
+TER 18 ;`]},
 wind(){return['Wind and one bell',`COM Random values make a tone rough, until it becomes noise ;
 INS 0 1 ;
 RAN P6 P7 B3 P30 P29 P28 ;
