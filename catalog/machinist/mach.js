@@ -1,5 +1,5 @@
 /* The Csound Machinist, a homage to Joachim Heintz: take a sound apart, lay the partials on a belt, and let machines sort, turn, shuffle and rebuild them. Dr.B & Dr.C, December 30, 2026 */
-import{$,$$,clamp,r3,mm,say,es,nm,dl,system,CSD,canvas,at,OUT}from'./core.js';import*as K from'./keys.js';import*as M from'./mc.js';import*as LY from'./library.js';import*as N from'./an.js';import{OB}from'./obj.js';import{midi}from'./voice.js';
+import{$,$$,clamp,r3,mm,say,es,nm,dl,system,CSD,canvas,at,OUT}from'./core.js';import*as K from'./keys.js';import*as M from'./mc.js';import*as LY from'./library.js';import*as N from'./an.js';import{OB}from'./obj.js';import{follow}from'./follow.js';import{midi}from'./voice.js';
 const INS=M.INS(OUT('p6')),OP=M.OP,LIBS=6,st=(op,v,mo,sd,d,z)=>({op,v:v??0,mo,sd,d,z:z??.6}),W0=.05;
 const fresh=()=>({mach:1,title:'',by:'',room:.3,vol:1,L:JSON.parse(JSON.stringify(OB.viola)),src:'a viola',q:{k:'marimba'},T:[st(0,0,0,0,4),st(1,0,0,1,4)]});
 let X=null,EV=[],ST=[],TT=0,SEL=0;const S_=()=>X.S,key=f=>69+12*Math.log2(f/440),isL=q=>q.id&&LY.LB.has(q.id),who=(s,q)=>s.sd!==LIBS?311+s.sd:isL(q)?40:11+Math.max(0,K.KEYS.findIndex(k=>k[0]===q.k)),tab=q=>isL(q)?(u=>[u.n,u.f.length<3?u.f[0][0]:0])(LY.LB.get(q.id)):[0,0];
@@ -78,5 +78,5 @@ const P_=(o,g=1)=>({...fresh(),...o,T:o.T.map(s=>({...s,z:r3(Math.min(1,s.z*g))}
  mirror:()=>P_({title:'Mirror Cabinet',L:OB.oboe,src:'an oboe',room:.45,T:[st(0,0,2,0,6,.55),st(11,0,2,0,6,.55),st(10,.8,0,1,5,.55),st(11,0,0,1,5,.55),st(14,60,4,1,6,.55),st(1,0,4,2,6,.55),st(13,3,3,1,7,.58),st(16,0,1,2,8,.55)]},1.3),
  night:()=>P_({title:'Night Shift',L:OB.bell,src:'a deep bell',room:.6,T:[st(12,12,2,2,10,.62),st(14,12,1,3,8,.55),st(10,1.25,2,2,10,.55),st(6,3,3,0,9,.55),st(15,0,2,2,10,.55),st(9,5,0,1,8,.55),st(16,0,2,0,12,.7)]},0.75)};
 const pre=k=>{X.keep();if(X.play)X.halt(1);X.head=0;SEL=0;const o=JSON.parse(JSON.stringify(PRE[k]()));X.S={...o,by:X.S.by,vol:X.S.vol};X.all()};$('#pre').onclick=e=>{const b=e.target.closest('[data-p]');if(b){stopS();pre(b.dataset.p);X.start(0)}};
-A.show=()=>{SEL=clamp(SEL,0,S_().T.length-1);build();show()};X=system(A);const FI=K.menu($('#q'),X,()=>S_().q,q=>ch(()=>S_().q=q));self.MH={X,A,pre,PRE,M,PO,plan:k=>{SK=k;plan();return SQ},EV:()=>EV,get LL(){return LL},load};$('#play').addEventListener('click',stopS);
+A.show=()=>{SEL=clamp(SEL,0,S_().T.length-1);build();show()};X=system(A);follow(X,A);const FI=K.menu($('#q'),X,()=>S_().q,q=>ch(()=>S_().q=q));self.MH={X,A,pre,PRE,M,PO,plan:k=>{SK=k;plan();return SQ},EV:()=>EV,get LL(){return LL},load};$('#play').addEventListener('click',stopS);
 (async()=>{X.S=JSON.parse(JSON.stringify(PRE.riffle()));await X.init();mix();permD();load('viola').catch(e=>say(e.message,1)).finally(()=>self.MH.ok=1)})();
