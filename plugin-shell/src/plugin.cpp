@@ -33,7 +33,7 @@ static bool exists(const std::string&p){std::ifstream f(p);return f.good();}
 
 static void parse(Instrument&I,const std::string&t){std::istringstream f(t);std::string l;
   while(std::getline(f,l)){if(!l.empty()&&l.back()=='\r')l.pop_back();auto q=split(l,'\t');if(q.size()<2)continue;
-    if(q[0]=="id")I.id=q[1];else if(q[0]=="name")I.name=q[1];else if(q[0]=="vendor")I.vendor=q[1];else if(q[0]=="version")I.version=q[1];else if(q[0]=="about")I.about=q[1];else if(q[0]=="url")I.url=q[1];else if(q[0]=="library")I.lib=true;else if(q[0]=="kind")I.fx=q[1]=="fx";
+    if(q[0]=="id")I.id=q[1];else if(q[0]=="name")I.name=q[1];else if(q[0]=="vendor")I.vendor=q[1];else if(q[0]=="version")I.version=q[1];else if(q[0]=="about")I.about=q[1];else if(q[0]=="url")I.url=q[1];else if(q[0]=="stamp")I.stamp=q[1];else if(q[0]=="library")I.lib=true;else if(q[0]=="kind")I.fx=q[1]=="fx";
     else if(q[0]=="p"&&q.size()>=7&&I.p.size()<MOST){Param p;p.ch=q[1];p.module=q[2];p.name=q[3];p.def=std::min(1.,std::max(0.,atof(q[4].c_str())));p.steps=atoi(q[5].c_str());p.text=split(q[6],'|');if(q.size()>7)p.cc=atoi(q[7].c_str());p.id=idOf(p.ch);I.p.push_back(p);}}}
 static void load(){
   if(loaded)return; loaded=true; BASE=std::make_shared<Instrument>(); auto&I=*BASE;
@@ -76,6 +76,16 @@ static Files readDir(const std::string&d){Files F;std::error_code e;for(auto&x:f
 static std::vector<std::array<std::string,3>> keptList(){std::vector<std::pair<fs::file_time_type,std::string>> L;std::error_code e;for(auto&x:fs::directory_iterator(keepDir()+keepSub(),e))if(x.is_directory(e)&&exists(x.path().string()+"/panel.html"))L.push_back({fs::last_write_time(x.path(),e),x.path().filename().string()});
   std::sort(L.rbegin(),L.rend());std::vector<std::array<std::string,3>> r;std::vector<std::string> seen;for(auto&l:L){auto id=l.second.substr(0,l.second.find('~'));if(std::find(seen.begin(),seen.end(),id)!=seen.end())continue;seen.push_back(id);std::ifstream f(keepDir()+keepSub()+"/"+l.second+"/instrument.txt");std::string s,n,a;for(int i=0;i<8&&std::getline(f,s);i++){if(!s.compare(0,5,"name\t"))n=s.substr(5);if(!s.compare(0,6,"about\t"))a=s.substr(6);}r.push_back({l.second,n,a});}return r;}
 
+// ---------------------------------------------------------------- the player's own sounds and drawings
+// "drbS1", how many tables and channels, then each table (number, length, 16 bits for each value) and each channel (name, value)
+std::string Shared::ownText(){std::lock_guard<std::mutex> l(om);if(own.empty()&&chan.empty())return "";std::string t="drbS1\n"+std::to_string(own.size())+"\t"+std::to_string(chan.size())+"\n";
+  for(auto&o:own){t+=std::to_string(o.first)+"\t"+std::to_string(o.second.size())+"\n";for(float x:o.second){int v=(int)std::lround(std::min(1.f,std::max(-1.f,x))*32767);t+=(char)(v&255);t+=(char)((v>>8)&255);}}
+  char b[80];for(auto&c:chan){snprintf(b,sizeof b,"\t%.9g\n",c.second);t+=c.first+b;}return t;}
+bool Shared::ownRead(const std::string&t,size_t&k){if(t.compare(k,6,"drbS1\n"))return true;size_t p=k+6;auto line=[&]{auto e=t.find('\n',p);if(e==std::string::npos)e=t.size();auto s=t.substr(p,e-p);p=std::min(t.size(),e+1);return split(s,'\t');};auto h=line();if(h.size()<2)return false;int n=atoi(h[0].c_str()),m=atoi(h[1].c_str());if(n<0||n>16||m<0||m>32)return false;
+  for(int i=0;i<n;i++){auto q=line();if(q.size()<2)return false;size_t z=(size_t)strtoull(q[1].c_str(),nullptr,10);if(z>2000000||z*2>t.size()-p)return false;std::vector<float> d(z);for(size_t j=0;j<z;j++)d[j]=(float)(int16_t)((unsigned char)t[p+2*j]|(unsigned char)t[p+2*j+1]<<8)/32767.f;p+=2*z;table(atoi(q[0].c_str()),std::move(d));}
+  for(int i=0;i<m;i++){auto q=line();if(q.size()<2)return false;double v=atof(q[1].c_str());if(std::isfinite(v))channel(q[0],v);}
+  {std::lock_guard<std::mutex> l(om);ownOut=true;}k=p;return true;}
+
 // ---------------------------------------------------------------- Csound
 struct Engine{
   std::shared_ptr<Instrument> I;explicit Engine(std::shared_ptr<Instrument> i):I(std::move(i)){}
@@ -113,6 +123,7 @@ struct Engine{
     if(r)return false;
     for(size_t i=0;i<I->p.size();i++)csoundSetControlChannel(cs,I->p[i].ch.c_str(),v[i]);
     if(csoundStart(cs))return false;
+    for(size_t i=0;i<I->p.size();i++)csoundSetControlChannel(cs,I->p[i].ch.c_str(),v[i]); // the orchestra may have put its own first values there
     ks=csoundGetKsmps(cs);
 #ifdef CS7
     nout=csoundGetChannels(cs,0);
@@ -132,6 +143,10 @@ struct Engine{
     int p=pos;next(l,r);if(auto in=(double*)csoundGetSpin(cs)){in[p*nin]=std::isfinite(a)?a:0;if(nin>1)in[p*nin+1]=std::isfinite(b)?b:0;}
     if(pad){std::swap(l,dl[wr][0]);std::swap(r,dl[wr][1]);if(++wr>=pad)wr=0;}}
   void setcc(size_t i,int c){if(cs&&i<I->p.size())csoundSetControlChannel(cs,("cc_"+I->p[i].ch).c_str(),c);}
+  // a table or a channel of the player's own. The audio thread calls this between two blocks of Csound
+  std::string seen[WATCH];int nseen=0,tick=0;
+  void own(Job&j,std::atomic<double>*){if(dead||!cs)return;if(j.kind==0){double*p=nullptr;int n=csoundGetTable(cs,&p,j.table);if(n>0&&p){size_t m=std::min((size_t)n,j.d.size());memcpy(p,j.d.data(),m*sizeof(double));if((size_t)n>m)memset(p+m,0,((size_t)n-m)*sizeof(double));}}else if(j.kind==1)csoundSetControlChannel(cs,j.name.c_str(),j.v);else{nseen=(int)j.names.size();for(int i=0;i<nseen;i++)seen[i].swap(j.names[i]);}}
+  void look(std::atomic<double>*o){if(!nseen||dead||!cs||++tick<24)return;tick=0;for(int i=0;i<nseen;i++){int e=0;double v=csoundGetControlChannel(cs,seen[i].c_str(),&e);if(!e&&std::isfinite(v))o[i]=v;}}
   void set(size_t i,double v){if(cs&&i<I->p.size())csoundSetControlChannel(cs,I->p[i].ch.c_str(),v);}
   void send(int a,int b,int c){if(midi.size()>4096)return;midi.push_back(a);midi.push_back(b);if((a&0xf0)!=0xd0&&(a&0xf0)!=0xc0)midi.push_back(c);}
   void next(float&l,float&r){if(dead||!cs){l=r=0;return;}if(pos>=ks){if(csoundPerformKsmps(cs)){dead=true;l=r=0;return;}pos=0;}
@@ -164,7 +179,7 @@ static double snap(const Param&p,double v){v=std::min(1.,std::max(0.,v));return 
 
 static bool init(const clap_plugin*){return true;}
 static void destroy(const clap_plugin*p){delete self(p);}
-static Engine*engine(P*s,std::shared_ptr<Instrument> i,const double*v,const int*cc){auto e=new Engine(i);if(i->lib)return e;bool ok=e->start(s->sr,v);if(ok)for(size_t k=0;k<i->p.size();k++)e->setcc(k,cc[k]);s->S.setLog(e->log,ok);if(getenv("DRB_LOG"))fprintf(stderr,"%s\n",e->log.c_str());return e;}
+static Engine*engine(P*s,std::shared_ptr<Instrument> i,const double*v,const int*cc){auto e=new Engine(i);if(i->lib)return e;bool ok=e->start(s->sr,v);if(ok)for(size_t k=0;k<i->p.size();k++)e->setcc(k,cc[k]);if(ok){std::lock_guard<std::mutex> l(s->S.om);for(auto&o:s->S.own){Job j;j.table=o.first;j.d.assign(o.second.begin(),o.second.end());e->own(j,s->S.seen);}for(auto&c:s->S.chan){Job j;j.kind=1;j.name=c.first;j.v=c.second;e->own(j,s->S.seen);}Job j;j.kind=2;j.names=s->S.watch;e->own(j,s->S.seen);}s->S.setLog(e->log,ok);if(getenv("DRB_LOG"))fprintf(stderr,"%s\n",e->log.c_str());return e;}
 static bool activate(const clap_plugin*p,double sr,uint32_t,uint32_t){auto s=self(p);s->sr=sr;std::vector<double> v;std::vector<int> c;for(auto&a:s->S.v)v.push_back(a.load());for(auto&a:s->S.ccof)c.push_back(a.load());delete s->next.exchange(nullptr);delete s->old.exchange(nullptr);auto e=engine(s,s->S.I,v.data(),c.data());delete s->E;s->E=e;s->sent=v;s->act=true;return true;}
 // the host reads the names and values again. A host that loads the state on another thread hears it later, on the main one: in an Audio Unit the two threads could wait for each other
 static void rescan(P*s,uint32_t f){if(f)if(auto x=(const clap_host_params*)s->h->get_extension(s->h,CLAP_EXT_PARAMS))if(x->rescan)x->rescan(s->h,f);}
@@ -174,7 +189,7 @@ static void tell(P*s,uint32_t f){
 #endif
   rescan(s,f);}
 // main thread: another instrument takes the place of this one. Csound compiles here; the sound changes over at the end of a block
-static void change(P*s,std::shared_ptr<Instrument> i){Engine*e=nullptr;if(s->act){std::vector<double> v;std::vector<int> c;for(auto&p:i->p){v.push_back(p.def);c.push_back(p.cc);}e=engine(s,i,v.data(),c.data());}
+static void change(P*s,std::shared_ptr<Instrument> i){s->S.forget();{Job*j;while(s->S.jobs.pop(j))delete j;}Engine*e=nullptr;if(s->act){std::vector<double> v;std::vector<int> c;for(auto&p:i->p){v.push_back(p.def);c.push_back(p.cc);}e=engine(s,i,v.data(),c.data());}
   delete s->old.exchange(nullptr);s->hold=true;s->S.take(i);if(e){delete s->next.exchange(e);delete s->old.exchange(nullptr);}s->hold=false;s->S.gen++;
   tell(s,CLAP_PARAM_RESCAN_INFO|CLAP_PARAM_RESCAN_TEXT|CLAP_PARAM_RESCAN_VALUES);
   if(auto x=(const clap_host_state*)s->h->get_extension(s->h,CLAP_EXT_STATE))if(x->mark_dirty)x->mark_dirty(s->h);}
@@ -196,6 +211,7 @@ static void outgoing(P*s,const clap_output_events*o){const Instrument&I=now(s);E
 static clap_process_status process(const clap_plugin*p,const clap_process*q){auto s=self(p);outgoing(s,q->out_events);uint32_t n=q->in_events?q->in_events->size(q->in_events):0,k=0;
   if(!q->audio_outputs_count||!q->audio_outputs[0].data32)return CLAP_PROCESS_CONTINUE;float*L=q->audio_outputs[0].data32[0],*R=q->audio_outputs[0].channel_count>1?q->audio_outputs[0].data32[1]:L;const float*IL=nullptr,*IR=nullptr;if(BASE->fx&&q->audio_inputs_count&&q->audio_inputs[0].data32&&q->audio_inputs[0].channel_count){IL=q->audio_inputs[0].data32[0];IR=q->audio_inputs[0].channel_count>1?q->audio_inputs[0].data32[1]:IL;}double a=0,b=0;Engine*nx=s->next.load();float fade=nx?1.f/q->frames_count:0;if(!s->E)return CLAP_PROCESS_CONTINUE;
   for(uint32_t i=0;i<q->frames_count;i++){while(k<n){auto e=q->in_events->get(q->in_events,k);if(e->time>i)break;event(s,e);k++;}
+    if(s->E->pos>=s->E->ks&&!s->hold&&!nx){Job*j;while(s->S.jobs.pop(j)){s->E->own(*j,s->S.seen);if(!s->S.done.push(j))break;}s->E->look(s->S.seen);}
     if(s->E->pos>=s->E->ks&&!s->hold&&!nx)for(size_t j=0;j<s->sent.size();j++){double v=s->S.v[j].load(std::memory_order_relaxed);if(v!=s->sent[j]){s->sent[j]=v;s->E->set(j,v);}}
     float l,r;if(IL)s->E->through(IL[i],IR[i],l,r);else s->E->next(l,r);if(nx){float g=1-fade*(i+1);l*=g;r*=g;}L[i]=l;R[i]=r;a+=l*l;b+=r*r;}
   while(k<n)event(s,q->in_events->get(q->in_events,k++));
@@ -224,10 +240,11 @@ static void pf(const clap_plugin*p,const clap_input_events*in,const clap_output_
 // the parameter of the fader that listens to a MIDI controller, for a VST3
 extern "C" uint32_t drb_cc(const void*q,int cc){auto s=self((const clap_plugin*)q);const Instrument&I=*s->S.I;for(int i=0,n=std::min(count(s),(int)I.p.size());i<n;i++)if(s->S.ccof[i]==cc)return idAt(s,I,i);return 0xffffffffu;}
 static const clap_plugin_params PA={pc,pi,pv,vt,tv,pf};
-static bool sv(const clap_plugin*p,const clap_ostream*o){const Instrument&I=*self(p)->S.I;std::string t;if(self(p)->S.lib&&!I.lib){t="drbL1\n"+std::to_string(I.files.size())+"\n";for(auto&f:I.files)t+=f.first+"\t"+std::to_string(f.second.size())+"\n";for(auto&f:I.files)t+=f.second;}t+="drb1\n";char b[64];for(size_t i=0;i<I.p.size();i++){snprintf(b,sizeof b,"\t%.9g\t%d\n",self(p)->S.v[i].load(),self(p)->S.ccof[i].load());t+=I.p[i].ch+b;}size_t k=0;while(k<t.size()){auto n=o->write(o,t.data()+k,t.size()-k);if(n<=0)return false;k+=(size_t)n;}return true;}
+static bool sv(const clap_plugin*p,const clap_ostream*o){const Instrument&I=*self(p)->S.I;std::string t;if(self(p)->S.lib&&!I.lib){t="drbL1\n"+std::to_string(I.files.size())+"\n";for(auto&f:I.files)t+=f.first+"\t"+std::to_string(f.second.size())+"\n";for(auto&f:I.files)t+=f.second;}t+=self(p)->S.ownText();t+="drb1\n";char b[64];for(size_t i=0;i<I.p.size();i++){snprintf(b,sizeof b,"\t%.9g\t%d\n",self(p)->S.v[i].load(),self(p)->S.ccof[i].load());t+=I.p[i].ch+b;}size_t k=0;while(k<t.size()){auto n=o->write(o,t.data()+k,t.size()-k);if(n<=0)return false;k+=(size_t)n;}return true;}
 static bool ld(const clap_plugin*p,const clap_istream*in){std::string t;char b[4096];int64_t n;while((n=in->read(in,b,sizeof b))>0)t.append(b,(size_t)n);if(n<0)return false;
   if(self(p)->S.lib&&!t.compare(0,6,"drbL1\n")){size_t k=6;auto line=[&]{auto e=t.find('\n',k);if(e==std::string::npos)e=t.size();auto s=t.substr(k,e-k);k=std::min(t.size(),e+1);return s;};int m=atoi(line().c_str());if(m<1||m>500)return false;Files F;std::vector<size_t> z;for(int i=0;i<m;i++){auto q=split(line(),'\t');if(q.size()<2)return false;F.push_back({q[0],""});z.push_back((size_t)strtoull(q[1].c_str(),nullptr,10));}
     for(int i=0;i<m;i++){if(z[i]>t.size()-k)return false;F[i].second=t.substr(k,z[i]);k+=z[i];}t=t.substr(k);if(F!=self(p)->S.I->files){std::shared_ptr<Instrument> i;if(!make(F,i).empty())return false;change(self(p),i);}}
+  {size_t k=0;if(!self(p)->S.ownRead(t,k))return false;t=t.substr(k);}
   if(t.compare(0,5,"drb1\n"))return false;const Instrument&I=*self(p)->S.I;
   for(auto&l:split(t,'\n')){auto q=split(l,'\t');if(q.size()<2)continue;for(size_t i=0;i<I.p.size();i++)if(I.p[i].ch==q[0]){double v=atof(q[1].c_str());self(p)->S.v[i]=std::isfinite(v)?snap(I.p[i],v):I.p[i].def;if(q.size()>2){int c=atoi(q[2].c_str());self(p)->S.ccof[i]=c<0||c>127?-1:c;Edit x;x.i=(int)i;x.kind=3;x.a=self(p)->S.ccof[i];self(p)->S.edits.push(x);}}}
   tell(self(p),CLAP_PARAM_RESCAN_VALUES);return true;}
@@ -266,6 +283,7 @@ static const clap_plugin*fm(const clap_plugin_factory*,const clap_host*h,const c
     s->gw=1360;s->gh=860;
 #endif
   }
+  if(!s->S.lib){std::string n=BASE->id.substr(BASE->id.find_last_of('.')+1),q;if(!BASE->stamp.empty())n+="-"+BASE->stamp.substr(0,24);/* a new export brings its own sound and drawing */for(char c:n)q+=isalnum((unsigned char)c)||c=='-'||c=='_'?c:'-';std::error_code e;fs::create_directories(keepDir()+"/Own",e);s->S.ownFile=keepDir()+"/Own/"+q+".drb";std::string t=slurp(s->S.ownFile);size_t k=0;if(!t.empty())s->S.ownRead(t,k);s->S.ownNew=false;}
   s->pl={&D,s,init,destroy,activate,deactivate,startp,stopp,reset,process,ext,omt};return&s->pl;}
 static const clap_plugin_factory FA={fc,fd,fm};
 bool drb_init(const char*){load();return true;}
