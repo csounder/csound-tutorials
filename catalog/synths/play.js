@@ -1,4 +1,4 @@
-/* The panel of every synthesizer in "Commercial Synths in Csound": knobs, keys, MIDI, presets, phrases, saving. The same file is the panel inside of the plugin. Dr.B & Dr.C, December 30, 2026 */
+/* The panel of every synthesizer in "Classic Synths in Csound": knobs, keys, MIDI, presets, phrases, saving. The same file is the panel inside of the plugin. Dr.B & Dr.C, December 30, 2026 */
 self.SYNTH_PANEL=(D,root)=>{
 const H=self.HOSTP?self.HOSTP:null,$=q=>root.querySelector(q),$$=q=>[...root.querySelectorAll(q)],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),es=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P={},KEY='drb-synth-'+D.id,store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY+k)||'null');localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){return null}};
