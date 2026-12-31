@@ -1,6 +1,6 @@
 /* Music V, running again: a deck of cards, its diagram, its waves, and Csound behind it. Dr.B & Dr.C, December 31, 2026 */
 import{$,$$,clamp,v,r3,es,mm,say,nm,rnd,dl,system,CSD,canvas,at}from'./core.js';
-import*as M from'./m5.js';import{render,writeWav,readWav}from'./space.js';import{DECKS,st,dur,n2}from'./decks.js';
+import*as M from'./m5.js';import{render,writeWav,readWav}from'./space.js';import{DECKS,mixture,st,dur,n2}from'./decks.js';
 const INK='#10132b',GOLD='#ffd21f',PAPER='#f4e6c1',COL=['#ffd21f','#7fe0b0','#ff8f6b','#8fb6ff','#e39bff','#fff'],ins=n=>COL[(n-1)%COL.length],hz=M.hzOf,f4=M.f4;
 const mk=k=>{const[t,x]=DECKS[k]();return{musicv:1,title:t,text:x,vol:k==='risset'?.38:.6}},fresh=()=>({musicv:1,title:'',by:'',room:.12,vol:.6,old:0,text:DECKS.first()[1]});
 const OS=u=>/OS/.test(u.op);let X=null,T=null,ROWS=new Map,PM=4,UI=0,UU=null,FF=0,lit=-1,code='';
@@ -111,4 +111,6 @@ $('#txt').onclick=()=>{dl(X.fn('.txt'),X.S.text,'text/plain');say('Saved: your d
 $('#pre').onclick=async e=>{const b=e.target.closest('[data-p]');if(!b)return;X.keep();if(X.play)X.halt(1);X.head=0;X.S={...X.S,...mk(b.dataset.p)};UU=null;pin=null;t0=0;X.all();X.start(0)};
 X=system({key:'drb-musicv',ext:'musicv',name:'music-v',film:'Music V, Running Again',fresh,csd,ctl:['room','vol','old'],nums:Array.from({length:40},(_,i)=>i+1),live:()=>`gkOld init 0\n${VARS}\ninstr ${Array.from({length:40},(_,i)=>i+1).join(', ')}\nendin`,roomCode:ROOMC,events,end:()=>T.end,draw,paint:(g,w,h,t,p)=>paint(g,w,h,t,p),show(){build();show()},changed(){},stopped(){lit=-1},empty:'There is no note to play yet. A piece needs an instrument, a table and one NOT card.',w:1800,h:1100,
  stems(){return{names:T.I.map(i=>'Instrument '+i.n),tag:l=>{const m=/^i (\d+) /.exec(l);if(!m||+m[1]>40)return -1;return T.I.findIndex(i=>i.n===+m[1])}}}});
+const lw=$('#lw'),lsay=()=>{const x=+lw.value;$('#lwo').textContent=x<1?'Only the Japanese song':x>99?'Only Schubert':x===50?'Half and half':`${x} percent Schubert`};lw.oninput=lsay;lsay();
+$('#lgo').onclick=()=>{const[t,d]=mixture(+lw.value/100,$('#lno').checked);X.keep();if(X.play)X.halt(1);X.head=0;X.S={...X.S,text:d};UU=null;pin=null;t0=0;X.all();X.start(0);$('#lsa').textContent=`${t}. The cards lie in the reader, at the top of the page.`};
 build();conv();self.MV={X,M,get T(){return T},build,like,tone};X.init().then(()=>self.MV.ok=1);
