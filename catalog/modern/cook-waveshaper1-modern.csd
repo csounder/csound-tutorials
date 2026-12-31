@@ -88,7 +88,7 @@ instr 1          // 2 Waveshapers in series with pre-gain
   tablegpw 101
   wav1:a = tablei:a(ain / 65535, 100, 1, 0.5, imode)
   wav2:a = tablei:a((wav1 / 2) * gain2, 101, 1, 0.5, imode)
-  outall (wav2 * gain3) / 32768
+  outall ((wav2 * gain3) / 32768)*0.351
 
 endin
 </CsInstruments>

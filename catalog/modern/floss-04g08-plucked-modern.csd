@@ -29,7 +29,7 @@ instr 1
   Mean:a = (Ult + Ult1) / 2    // mean of these two
   Ult = delay(Fill + Mean, DelTm)
   Ult1 = delay1(Ult)
-  outs Ult * 0.85, Ult * 0.85
+  outs (Ult * 0.85)*0.407, (Ult * 0.85)*0.407
 endin
 </CsInstruments>
 <CsScore>

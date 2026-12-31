@@ -18,7 +18,7 @@ garev     init      0
 iamp      =         ampdb(p4)
 a1        pluck     iamp, cpspch(p5), cpspch(p5), 0, 1
 kenv      linen     1, .002, p3, .05
-          outs      (a1*kenv*.5)/5851, (a1*kenv*.5)/5851
+          outs ((a1*kenv*.5)/5851)*0.525, ((a1*kenv*.5)/5851)*0.525
 garev     =         garev+a1*kenv*p6
           endin
 
@@ -31,7 +31,7 @@ a2        alpass    a1*.72, 5, .05465
 a3        alpass    a2*.961, 5, .02418
 aoutl     alpass    a3*.649, 5, .01785
 aoutr     alpass    a3*.646, 5, .01795
-          outs      aoutl/5851, aoutr/5851
+          outs      (aoutl/5851)*0.525, (aoutr/5851)*0.525
 garev     =         0
           endin
 </CsInstruments>

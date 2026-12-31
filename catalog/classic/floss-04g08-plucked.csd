@@ -29,7 +29,7 @@ aUlt1     init      0                   ; delayed by one sample
 aMean     =         (aUlt+aUlt1)/2      ; mean of these two
 aUlt      delay     aFill+aMean, iDelTm
 aUlt1     delay1    aUlt
-          outs      aUlt*.85, aUlt*.85
+          outs      (aUlt*.85)*0.367, (aUlt*.85)*0.367
           endin
 </CsInstruments>
 <CsScore>

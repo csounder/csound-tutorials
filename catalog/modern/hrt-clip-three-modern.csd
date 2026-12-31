@@ -51,7 +51,7 @@ instr 2
 START:                                      // label
   res:a = clip(sig, i(gmeth), i(glimit), i(garg))
   rireturn                                  // return to performance passes from initialisation pass
-  outs (res * gpostgain) * 12, (res * gpostgain) * 12
+  outs ((res * gpostgain) * 12)*0.2, ((res * gpostgain) * 12)*0.2
 endin
 </CsInstruments>
 <CsScore>

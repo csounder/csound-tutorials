@@ -51,7 +51,7 @@ kSwitch   changed   gklimit, gkmeth, gkarg              ; GENERATE A MOMENTARY '
 START:                                                  ; LABEL
 ares      clip      asig, i(gkmeth), i(gklimit), i(gkarg)
           rireturn                                      ; RETURN TO PERFORMANCE PASSES FROM INITIALISATION PASS
-          outs      (ares * gkpostgain)*12, (ares * gkpostgain)*12
+          outs ((ares * gkpostgain)*12)*0.2, ((ares * gkpostgain)*12)*0.2
           endin
 </CsInstruments>
 <CsScore>

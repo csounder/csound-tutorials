@@ -47,7 +47,7 @@ instr 2                           // generatore di sintesi additiva
   al:a, ar:a pan2 a1, kpan
 
   env:k = linseg:k(0, 0.02, 1, p3 - 0.05, 1, 0.02, 0, 0.01, 0) // inviluppo declick
-  outs (al * env) * 0.73, (ar * env) * 0.73
+  outs ((al * env) * 0.73)*0.55, ((ar * env) * 0.73)*0.55
 
 endin
 </CsInstruments>

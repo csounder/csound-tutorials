@@ -58,7 +58,7 @@ instr 1, 16
   a1:a = oscil:a(amp3 + amp4, freq, 1)
   kpan:k = linseg:k(0, 12, 0.5, p3 - 24, 0.5, 12, 0.42)
   a2:a, a3:a, a4:a, a5:a pan a1, (p1 == 1 ? 1 - kpan : kpan), 1, 13, 1
-  outs a2 / 10923, a3 / 10923
+  outs (a2 / 10923)*0.143, (a3 / 10923)*0.143
 endin
 
 instr 2, 15
@@ -72,7 +72,7 @@ instr 2, 15
   a1:a = oscil:a(amp3 + amp4, freq, (p1 == 2 ? 3 : 4))
   kpan:k = linseg:k(0, 12, 0.5, p3 - 24, 0.5, 12, 0.42)
   a2:a, a3:a, a4:a, a5:a pan a1, (p1 == 2 ? kpan : 1 - kpan), 1, 13, 1
-  outs a2 / 10923, a3 / 10923
+  outs (a2 / 10923)*0.143, (a3 / 10923)*0.143
 endin
 
 instr 3, 4
@@ -92,7 +92,7 @@ instr 3, 4
   a2:a = oscil:a(10000 * (amp3 + amp4), freqc + a1, 1)
   kpan:k = linseg:k(0.5, 12, 1, p3 - 24, 1, 12, 0.85)
   a3:a, a4:a, a5:a, a6:a pan a2, (p1 == 3 ? 1 - kpan : kpan), 1, 13, 1
-  outs a3 / 10923, a4 / 10923
+  outs (a3 / 10923)*0.143, (a4 / 10923)*0.143
 endin
 </CsInstruments>
 <CsScore>

@@ -19,7 +19,7 @@ instr 1
   // iamp = p5
   env:k = linsegr:k(0, 0.001, 1, 0.005, 0)
   a1:a = foscil(amp * env, pch, 3, 5, 5 * mod, gsine)
-  outs a1 * 4.2, a1 * 4.2
+  outs (a1 * 4.2)*0.157, (a1 * 4.2)*0.157
 endin
 </CsInstruments>
 <CsScore>

@@ -18,7 +18,7 @@ a1        oscil     p6, p4, 1
 a2        oscil     p6, p4*.995, 1
 a3        oscil     p6, p4*1.005, 1
 aa1       =         a1+a2+a3
-          outs      (aa1*p5)/47490, (aa1*(1-p5))/47490
+          outs ((aa1*p5)/47490)*0.513, ((aa1*(1-p5))/47490)*0.513
           endin
 
 ; H.H.
@@ -33,7 +33,7 @@ k2        expseg    p4*1.8, 0.2, 1
 a3        oscil     20, 438, 1
 a4        oscil     k2, 1024*a3, 1
 aa1       =         a2+a4
-          outs      aa1/47490, aa1/47490
+          outs      (aa1/47490)*0.513, (aa1/47490)*0.513
           endin
 
 ; SEQ 1
@@ -43,7 +43,7 @@ a1        oscil     2, p4/4, 1
 a2        oscil     k1, p4/4*a1, 1
 a3        oscil     k1, p4, 1
 aa1       =         a2+a3
-          outs      (aa1*p5)/47490, (aa1*(1-p5))/47490
+          outs ((aa1*p5)/47490)*0.513, ((aa1*(1-p5))/47490)*0.513
           endin
 
 ; KICK
@@ -54,7 +54,7 @@ k1        expseg    p4, .7, 1500, .3, 1
 a2        oscil     k3, 15, 2
 a1        oscil     k1, k2, 1
 aa1       =         a1+a2
-          outs      aa1/47490, aa1/47490
+          outs      (aa1/47490)*0.513, (aa1/47490)*0.513
           endin
 
 ; BASS
@@ -63,7 +63,7 @@ k1        expseg    p4*2, .5, 100
 a2        oscil     2, p5/2, 2
 a1        oscil     k1, p5*a2, 1
 aa1       =         a1
-          outs      aa1/47490, aa1/47490
+          outs      (aa1/47490)*0.513, (aa1/47490)*0.513
           endin
 
 ; S.D.
@@ -79,7 +79,7 @@ k3        expseg    p4*2, 0.1, 1
 a3        oscil     k3, 392, 2
 a4        oscil     k2, 175, 2
 aa1       =         a3+a2+a4
-          outs      aa1/47490, aa1/47490
+          outs      (aa1/47490)*0.513, (aa1/47490)*0.513
           endin
 
 ; S E 1
@@ -94,7 +94,7 @@ a2        oscil     2, p4/2, 1
 a1        oscil     a4*(a2+a3), a5*a6, 1
 
 aa1       =         a1
-          outs      (aa1*p5)/47490, (aa1*(1-p5))/47490
+          outs ((aa1*p5)/47490)*0.513, ((aa1*(1-p5))/47490)*0.513
           endin
 </CsInstruments>
 <CsScore>

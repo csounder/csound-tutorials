@@ -44,7 +44,7 @@ instr 1
   Mix:k init 1                           // Mix, 0 to 1
   ain:a = diskin2:a("fox.wav", 1, 0, 1)  // the live input
   aout:a = SSB(ain, Freq, Multi, kBalance, Mix)
-  outs aout, aout
+  outs aout*0.417, aout*0.417
 endin
 </CsInstruments>
 <CsScore>

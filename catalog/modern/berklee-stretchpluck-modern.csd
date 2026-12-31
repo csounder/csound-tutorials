@@ -38,7 +38,7 @@ instr 1
 
   sound:a = pluck(amp, ipitch, ipitch, 1, method, parm1, parm2)
 
-  outs sound * loca, sound * (1 - loca)  // outputs in stereo with
+  outs (sound * loca)*0.457, (sound * (1 - loca))*0.457  // outputs in stereo with
   // dynamic panning
 endin
 </CsInstruments>

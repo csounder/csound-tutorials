@@ -38,7 +38,7 @@ instr 1
   index = index * range
   // display   aindex, .1
   aout:a = table:a(index, 1)  // use f1
-  outall aout / 32768
+  outall (aout / 32768)*0.15
 endin
 
 instr 2
@@ -49,7 +49,7 @@ instr 2
   range:k = expseg:k(length * 0.5, p3 * 0.5, length, p3 * 0.5, length * 0.5)
   index = index * range
   aout:a = table:a(index, 1)  // table 1
-  outall aout / 32768
+  outall (aout / 32768)*0.15
 endin
 </CsInstruments>
 <CsScore>

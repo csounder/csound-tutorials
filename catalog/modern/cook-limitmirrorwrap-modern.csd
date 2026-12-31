@@ -38,7 +38,7 @@ mirror:
   a1 = mirror:a(ain, levl2, levl1)
 out:
 
-  outall a1
+  outall a1*0.525
 
 endin
 </CsInstruments>

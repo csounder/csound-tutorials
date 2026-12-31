@@ -124,7 +124,7 @@ next:
   a6 = (a6 * 0.9) + (a7 * 0.1)
   damping:a = linseg:a(0.0, attack, 1.0, sustain, 1.0, irelease, 0.0)
   signal:a = a6 * damping * ggain
-  outs (signal * leftpan) / 9102, (signal * rightpan) / 9102
+  outs ((signal * leftpan) / 9102)*0.513, ((signal * rightpan) / 9102)*0.513
 endin
 
 instr 2                                                   // Guitar
@@ -153,7 +153,7 @@ instr 2                                                   // Guitar
   aout:a = balance(0.6 * af1 + af2 + 0.6 * af3 + 0.4 * sig, sig)
   a_damping:a = linseg:a(0.0, attack, 1.0, sustain, 1.0, irelease, 0.0)
   aout = aout * ggain
-  outs (aout * leftpan * a_damping) / 9102, (aout * rightpan * a_damping) / 9102
+  outs ((aout * leftpan * a_damping) / 9102)*0.513, ((aout * rightpan * a_damping) / 9102)*0.513
 endin
 
 instr 3                                                   // Kung Plucked String Chorused Pitch-Shifted Delayed
@@ -189,7 +189,7 @@ instr 3                                                   // Kung Plucked String
   da2:a = deltapi(0.21)
   delayw ag * env
   ad2:a = da2 * a_damping
-  outs (leftpan * env * (gleft + ad1) * ggain * a_damping) / 9102, (rightpan * env * (gright + ad2) * a_damping * ggain) / 9102
+  outs ((leftpan * env * (gleft + ad1) * ggain * a_damping) / 9102)*0.513, ((rightpan * env * (gright + ad2) * a_damping * ggain) / 9102)*0.513
 endin
 
 instr 4                                                   // Kelley Flute
@@ -247,7 +247,7 @@ doneenv:
   a2:a = oscili:a(amp, freq2, 44, ireinit)
   a3:a = a1 + a2 + anoise
   a3 = a3 * ggain
-  outs (a3 * leftpan) / 9102, (a3 * rightpan) / 9102
+  outs ((a3 * leftpan) / 9102)*0.513, ((a3 * rightpan) / 9102)*0.513
 endin
 
 instr 5                                                   // FM Low Index
@@ -279,7 +279,7 @@ instr 5                                                   // FM Low Index
   outa:a = foscili(amplitude, frequency, carrier, modulator, kindex, 1)
   outb:a = foscili(amplitude, frequency, carrierb, modulator, kindex, 1)
   fmout:a = (outa + outb) * indenv * 2.556
-  outs (leftpan * fmout * ggain) / 9102, (rightpan * fmout * ggain) / 9102
+  outs ((leftpan * fmout * ggain) / 9102)*0.513, ((rightpan * fmout * ggain) / 9102)*0.513
 endin
 </CsInstruments>
 <CsScore>

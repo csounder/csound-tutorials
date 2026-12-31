@@ -13,32 +13,32 @@ nchnls = 2
 
 instr 1
   a1:a = pluck(p4, p5, p5, 0, 1, 0, 0)   // p4=amp, p5=freq
-  outall a1
+  outall a1*0.525
 endin
 
 instr 2
   a1:a = pluck(p4, p5, p5, 0, 2, p6, 0)  // p4=amp, p5=freq, p6=smoothfac
-  outall a1
+  outall a1*0.525
 endin
 
 instr 3
   a1:a = pluck(p4, p5, p5, 0, 3, p6, 0)  // p4=amp, p5=freq, p6=grainfac
-  outall a1
+  outall a1*0.525
 endin
 
 instr 4
   a1:a = pluck(p4, p5, p5, 0, 4, p6, p7)
-  outall a1
+  outall a1*0.525
 endin
 
 instr 5
   a1:a = pluck(p4, p5, p5, 0, 5, p6, p7)
-  outall a1
+  outall a1*0.525
 endin
 
 instr 6
   a1:a = pluck(p4, p5, p5, 0, 6, 0, 0)
-  outall a1
+  outall a1*0.525
 endin
 </CsInstruments>
 <CsScore>

@@ -150,7 +150,7 @@ output:
   octs:a = sum:a(aoct1, aoct2, aoct3, aoct4) // Sum octaves
   octs = octs * norm            // Normalize
   aout:a = octs * mix + ain / 32767 * (1 - mix) // Mix input and octaves
-  outall (aout * levl) / 32768  // Level and output
+  outall ((aout * levl) / 32768)*0.462  // Level and output
 
 endin
 </CsInstruments>

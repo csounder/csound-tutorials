@@ -27,7 +27,7 @@ instr 1
   iter:k, outrig:k mandel trig, kx, ky, maxIter
 
   asig:a = foscili(0.3, 1, p4, iter, 10, 1)
-  outs asig * 2.8, asig * 2.8
+  outs (asig * 2.8)*0.195, (asig * 2.8)*0.195
 
 endin
 </CsInstruments>

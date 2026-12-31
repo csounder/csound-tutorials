@@ -35,7 +35,7 @@ irange    =         ( ilength + ( inum * ilength )) * .5
 aindex    =         aindex * irange
 ; DISPLAY   AINDEX, .1
 aout      table     aindex, 1        ; use f1
-          outall    aout/32768
+          outall    (aout/32768)*0.15
           endin
 
           instr     2
@@ -46,7 +46,7 @@ ilength   =         ftlen(1)
 krange    expseg    ilength * .5, p3 * .5, ilength, p3 * .5, ilength * .5
 aindex    =         aindex * krange
 aout      table     aindex, 1        ; table 1
-          outall    aout/32768
+          outall    (aout/32768)*0.15
           endin
 </CsInstruments>
 <CsScore>

@@ -27,7 +27,7 @@ asig      oscil     iamp, ifqc, 1                 ; Oscilator sans interpolation
 
 asig      =         (ipol+1)*asig-ipol*iamp       ; Change unipolar to bipolar
 
-          outs      asig, asig                    ; Output sound
+          outs      asig*0.207, asig*0.207                    ; Output sound
 
           endin
 
@@ -43,7 +43,7 @@ asig      oscili    iamp, ifqc, 1                 ; Linear interpolation oscilla
 
 asig      =         (ipol+1)*asig-ipol*iamp       ; Change unipolar to bipolar
 
-          outs      asig, asig                    ; Output sound
+          outs      asig*0.207, asig*0.207                    ; Output sound
 
           endin
 
@@ -59,7 +59,7 @@ asig      oscil3    iamp, ifqc, 1                 ; Cubic interpolation oscillat
 
 asig      =         (ipol+1)*asig-ipol*iamp       ; Change Unipolar to bipolar
 
-          outs      asig, asig                    ; Ouput sound
+          outs      asig*0.207, asig*0.207                    ; Ouput sound
 
           endin
 
@@ -85,7 +85,7 @@ asig1     =         ay0+(ay1-ay0)*afrac           ; Get the linear interpolation
 
 asig2     tablei    kphs*itbsz, 1                 ; Use Csounds internal interpolation for comparison
 
-          outs      asig1*iamp, asig2*iamp        ; Output the sound
+          outs      (asig1*iamp)*0.207, (asig2*iamp)*0.207        ; Output the sound
 
           endin
 
@@ -147,7 +147,7 @@ asig1     =         as0+as1+as2+as3+as4+as5+as6+as7+as8+as9+as10+as11+as12+as13+
 
 asig2     table3    kphs*itbsz, 1                 ; Use table3 for comparison
 
-          outs      asig1*iamp, asig2*iamp        ; Output the result
+          outs      (asig1*iamp)*0.207, (asig2*iamp)*0.207        ; Output the result
 
           endin
 
@@ -198,7 +198,7 @@ kcount    =         kcount + 1                    ; Update the loop counter
           kgoto loop1                             ; Loop-Dee-Loop
 cont1:
 
-          outs      asig1*iamp, asig1*iamp        ; That's all
+          outs      (asig1*iamp)*0.207, (asig1*iamp)*0.207        ; That's all
 
           endin
 </CsInstruments>

@@ -22,7 +22,7 @@ instr 1
   k1:k = oscil:k(0.5, p4, 1)  // p4 controlla la velocitâ¡ di rotazione
   panl:k = k1
   panr:k = 1 - k1
-  outs (a1 * panl) * 0.73, (a1 * panr) * 0.73
+  outs ((a1 * panl) * 0.73)*0.389, ((a1 * panr) * 0.73)*0.389
 
 endin
 
@@ -31,7 +31,7 @@ instr 2
   a1:a = rand:a(0.6)
   kpan:k = randi:k(1, 1, -1)  // valori random tra 0 e 1 con interpolazione
   al:a, ar:a pan2 a1, kpan, 2
-  outs al * 0.73, ar * 0.73
+  outs (al * 0.73)*0.389, (ar * 0.73)*0.389
 
 endin
 </CsInstruments>

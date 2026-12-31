@@ -24,7 +24,7 @@ kpan3     =         (.5+.5*cos(kfi-ifi3))^kp
 
 a1        rand      30000
 
-          outc      (a1*kpan1)/32768, (a1*kpan2)/32768, (a1*kpan3)/32768
+          outc ((a1*kpan1)/32768)*0.211, ((a1*kpan2)/32768)*0.211, ((a1*kpan3)/32768)*0.211
 
           endin
 
@@ -42,7 +42,7 @@ kpan3     table     ipi2*(kfi-ifi3), 1, 1, 0, 1
 
 a1        rand      30000
 
-          outc      (a1*kpan1)/32768, (a1*kpan2)/32768, (a1*kpan3)/32768
+          outc ((a1*kpan1)/32768)*0.211, ((a1*kpan2)/32768)*0.211, ((a1*kpan3)/32768)*0.211
 
           endin
 

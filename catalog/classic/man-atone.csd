@@ -14,7 +14,7 @@ nchnls    =         2
           instr     1  ; white noise
 
 asig      rand      1
-          outs      asig*.79, asig*.79
+          outs      (asig*.79)*0.202, (asig*.79)*0.202
 
           endin
 
@@ -23,7 +23,7 @@ asig      rand      1
 asig      rand      1
 khp       init      4000
 asig      atone     asig, khp
-          outs      asig*.79, asig*.79
+          outs      (asig*.79)*0.202, (asig*.79)*0.202
 
           endin
 </CsInstruments>

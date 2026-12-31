@@ -142,7 +142,7 @@ instr 1  // Bergeman 1
   a16:a = reverb2(a4, 4, 0.2)
   a17:a = (a15 + a4) * leftpan * k7
   a18:a = (a16 + a4) * rightpan * k7
-  outs (a17 * damping) / 13653, (a18 * damping) / 13653
+  outs ((a17 * damping) / 13653)*0.324, ((a18 * damping) / 13653)*0.324
 endin
 
 instr 2  // Bergeman 1
@@ -202,7 +202,7 @@ instr 2  // Bergeman 1
   a16:a = reverb2(a4, 4, 0.2)
   a17:a = (a15 + a4) * leftpan * k7
   a18:a = (a16 + a4) * rightpan * k7
-  outs (a17 * damping) / 13653, (a18 * damping) / 13653
+  outs ((a17 * damping) / 13653)*0.324, ((a18 * damping) / 13653)*0.324
 endin
 </CsInstruments>
 <CsScore>

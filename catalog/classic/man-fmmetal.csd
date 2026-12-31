@@ -25,7 +25,7 @@ kc2       =         p5
 
 kc1       line      p4, p3, 1
 asig      fmmetal   .5, kfreq, kc1, kc2, kvdepth, kvrate, ifn1, ifn2, ifn3, ifn4, ivfn
-          outs      asig*2.8, asig*2.8
+          outs      (asig*2.8)*0.145, (asig*2.8)*0.145
 
           endin
 </CsInstruments>

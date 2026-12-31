@@ -18,7 +18,7 @@ instr 1  // plucked notes for the reverb
   amp:i = ampdb(p4)
   a1:a = pluck(amp, cpspch(p5), cpspch(p5), 0, 1)
   env:k = linen:k(1, 0.002, p3, 0.05)
-  outs (a1 * env * 0.5) / 5851, (a1 * env * 0.5) / 5851
+  outs ((a1 * env * 0.5) / 5851)*0.525, ((a1 * env * 0.5) / 5851)*0.525
   grev = grev + a1 * env * p6
 endin
 
@@ -31,7 +31,7 @@ instr 99
   a3:a = alpass(a2 * 0.961, 5, 0.02418)
   outl:a = alpass(a3 * 0.649, 5, 0.01785)
   outr:a = alpass(a3 * 0.646, 5, 0.01795)
-  outs outl / 5851, outr / 5851
+  outs (outl / 5851)*0.525, (outr / 5851)*0.525
   grev = 0
 endin
 </CsInstruments>

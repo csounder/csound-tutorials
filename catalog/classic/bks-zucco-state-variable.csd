@@ -37,7 +37,7 @@ aleft     sum       aout3, aout4
 aclip1    clip      aright, 0, .9
 aclip2    clip      aleft, 0, .9
 
-          outs      aclip1, aclip2  ; uscita stereo
+          outs      aclip1*0.26, aclip2*0.26  ; uscita stereo
 
           endin
 </CsInstruments>

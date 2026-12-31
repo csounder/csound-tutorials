@@ -38,7 +38,7 @@ mirror:
 a1        mirror    ain, ilevl2, ilevl1
 out:
 
-          outall    a1
+          outall    a1*0.525
 
           endin
 </CsInstruments>

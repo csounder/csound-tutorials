@@ -40,7 +40,7 @@ resume:
   cps:i = cpsoct(3.00 + midinn / 12)
   sig:a = oscili:a(amp, cps, 1)          // sine
   sig = linen:a(sig, 0.1 * p3, p3, 0.2 * p3)
-  outall sig / 163840
+  outall (sig / 163840)*0.525
 endin
 </CsInstruments>
 <CsScore>

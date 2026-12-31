@@ -58,7 +58,7 @@ instr 1
   endif                                 // end of this conditional branch
   sig:a = pluck(amp, kcps, i(gantcps), i(gkfn), i(gmeth), i(gparm1), i(gparm2))
   env:a = linsegr:a(1, 0.1, 0)
-  outall (sig * env) * 4.3
+  outall ((sig * env) * 4.3)*0.479
 endin
 </CsInstruments>
 <CsScore>

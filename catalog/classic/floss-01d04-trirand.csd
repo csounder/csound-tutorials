@@ -83,7 +83,7 @@ aMix      ntrpol    aPluck, aFilter, iMidiNote, 36, 84
 ; (low = left, high = right)
 iPan      =         (iMidiNote-36) / 48
 aL, aR    pan2      aMix, iPan
-          outs      aL*4.3, aR*4.3
+          outs      (aL*4.3)*0.624, (aR*4.3)*0.624
           endin
 
           instr     exit

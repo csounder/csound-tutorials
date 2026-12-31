@@ -14,7 +14,7 @@ nchnls = 2
 instr 1
 
   sig:a = soundin("beats.wav")
-  outs sig * 0.85, sig * 0.85
+  outs (sig * 0.85)*0.442, (sig * 0.85)*0.442
 endin
 
 instr 2                 // using follow2
@@ -24,7 +24,7 @@ instr 2                 // using follow2
   ar:a = rand:a(44100)  // noise
   // "beats.wav" provides amplitude for noise
   sig:a = balance(ar, af)
-  outs sig * 0.85, sig * 0.85
+  outs (sig * 0.85)*0.442, (sig * 0.85)*0.442
 
 endin
 </CsInstruments>

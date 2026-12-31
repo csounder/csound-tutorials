@@ -39,7 +39,7 @@ kindexenv oscil     (p12*icaramp), idur, p11   ; ENVELOPE FOR MODULATION INDEX
 afmleft   foscili   icaramp, ibasefreq*.995, kcarfreqenv, kmodfreqenv, kindexenv, 1
 afmright  foscili   icaramp, ibasefreq*1.005, kcarfreqenv, kmodfreqenv, kindexenv, 1
 
-          outs      (afmleft*.7)/14895, (afmright*.7)/14895
+          outs ((afmleft*.7)/14895)*0.168, ((afmright*.7)/14895)*0.168
 
           endin
 </CsInstruments>

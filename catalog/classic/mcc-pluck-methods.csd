@@ -58,7 +58,7 @@ kamp      portk     gkamp, kporttime        ; APPLY PORTAMENTO SMOOTHING
           endif                             ; END OF THIS CONDITIONAL BRANCH
 asig      pluck     kamp, kcps, i(gkantcps), i(gkfn), i(gkmeth), i(gkparm1), i(gkparm2)
 aenv      linsegr   1, 0.1, 0
-          outall    (asig*aenv)*4.3
+          outall ((asig*aenv)*4.3)*0.479
           endin
 </CsInstruments>
 <CsScore>

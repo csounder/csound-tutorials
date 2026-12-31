@@ -45,7 +45,7 @@ instr 1
 
   sound:a = pluck(amp, ipitch, ipitch, 1, method, parm1, stretch) // random stretch
 
-  outs (sound * loca) / 11703, (sound * (1 - loca)) / 11703 // outputs in linear stereo with position
+  outs ((sound * loca) / 11703)*0.403, ((sound * (1 - loca)) / 11703)*0.403 // outputs in linear stereo with position
 
 endin
 </CsInstruments>

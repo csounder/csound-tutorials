@@ -16,7 +16,7 @@ nchnls    =         2
 kbeta     line      -0.9999, p3, 0.9999  ; change beta value between -1 to 1
 asig      noise     .3, kbeta
 asig      clip      asig, 2, .9          ; clip signal
-          outs      asig, asig
+          outs      asig*0.216, asig*0.216
 
           endin
 </CsInstruments>

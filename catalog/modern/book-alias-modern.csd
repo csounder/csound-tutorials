@@ -21,7 +21,7 @@ instr 5
   a1:a = linseg:a(0, 0.01, 0.61, p3 - 0.01, 0.61, 0.01, 0, 1, 0)
   a2:a = expon:a(20, p3, 176400)
   a3:a = oscil:a(a1, a2, p4)
-  outall a3
+  outall a3*0.243
 endin
 </CsInstruments>
 <CsScore>

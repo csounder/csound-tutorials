@@ -26,7 +26,7 @@ instr 1  // Noisy Oscillator?
   a2:a = oscil:a(1, ipitch, 1)
   tablew a1, a2, 1, 1, 0, 2
   a3:a = tablei:a(a1, 1, 1, 0, 1)
-  outall a3 * levl
+  outall (a3 * levl)*0.24
 
 endin
 </CsInstruments>

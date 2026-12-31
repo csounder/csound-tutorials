@@ -44,7 +44,7 @@ kpan      randomi   0, 1, 4
 al, ar    pan2      a1, kpan
 
 kenv      linseg    0, 0.02, 1, p3-0.05, 1, 0.02, 0, 0.01, 0  ; inviluppo declick
-          outs      (al*kenv)*.73, (ar*kenv)*.73
+          outs ((al*kenv)*.73)*0.26, ((ar*kenv)*.73)*0.26
 
           endin
 </CsInstruments>

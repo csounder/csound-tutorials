@@ -26,7 +26,7 @@ itype     =         4
 k1        lfo       kamp, kcps + rnd(640), itype
 a1        lowres    asig, kcutoff + k1, kresonance
 aL, aR    freeverb  a1, a1, rnd(0.9), 0.35, sr, 0
-          outs      (a1 + aL)*.85, (a1 + aR)*.85
+          outs ((a1 + aL)*.85)*0.457, ((a1 + aR)*.85)*0.457
           endin
 
 ; Instrument #2
@@ -45,12 +45,12 @@ ivfn      =         1
 
 a1        fmbell    kamp, kfreq, kc1, kc2, kvdepth, kvrate, ifn1, ifn2, ifn3, ifn4, ivfn
 aL, aR    freeverb  a1, a1, rnd(0.9), 0.35, sr, 0
-          outs      (a1 + aL)*.85, (a1 + aR)*.85
+          outs ((a1 + aL)*.85)*0.457, ((a1 + aR)*.85)*0.457
           endin
 
           instr     3
 a1        sleighbells 0.1, 0.01
-          outs      a1*.85, a1*.85
+          outs      (a1*.85)*0.457, (a1*.85)*0.457
           endin
 
           instr     4
@@ -63,7 +63,7 @@ kcutoff   init      3000
 kfeedback init      0.8
 awg1      wguide1   asig, kfreq, kcutoff, kfeedback
 
-          outall    awg1*.85
+          outall    (awg1*.85)*0.457
           endin
 
           instr     5  ; wgbow instrument
@@ -77,13 +77,13 @@ iminfreq  =         20
 aSig      wgbow     kamp, kfreq, kpres, krat, kvibf, kvibamp, gisine, iminfreq
 aSig      butlp     aSig, 2000
 aSig      pareq     aSig, 80, 6, 0.707
-          outs      aSig*.85, aSig*.85
+          outs      (aSig*.85)*0.457, (aSig*.85)*0.457
 gaSend    =         gaSend + aSig/3
           endin
 
           instr     6  ; reverb
 aRvbL, aRvbR reverbsc  gaSend, gaSend, 0.9, 7000
-          outs      aRvbL*.85, aRvbR*.85
+          outs      (aRvbL*.85)*0.457, (aRvbR*.85)*0.457
           clear     gaSend
           endin
 </CsInstruments>

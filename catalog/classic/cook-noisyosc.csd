@@ -22,7 +22,7 @@ a1        oscil     1, ipitch + ioffst, 1
 a2        oscil     1, ipitch, 1
           tablew    a1, a2, 1, 1, 0, 2
 a3        tablei    a1, 1, 1, 0, 1
-          outall    a3*ilevl
+          outall    (a3*ilevl)*0.24
 
           endin
 </CsInstruments>

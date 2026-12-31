@@ -415,7 +415,7 @@ ga2       =         ga2*kenv
 ga3       =         ga3*kenv
 ga4       =         ga4*kenv
 
-          outs      (ga2+ga3)*0.08, (ga1+ga4)*0.08
+          outs ((ga2+ga3)*0.08)*0.197, ((ga1+ga4)*0.08)*0.197
 
 ; uncomment below to generate
 ; the quadraphonic version files

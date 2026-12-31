@@ -24,7 +24,7 @@ kmaxIter  linseg    p5, p3*0.5, p6, p3*0.5, p5
 kiter, koutrig mandel    ktrig, kx, ky, kmaxIter
 
 asig      foscili   0.3, 1, p4, kiter, 10, 1
-          outs      asig*2.8, asig*2.8
+          outs      (asig*2.8)*0.195, (asig*2.8)*0.195
 
           endin
 </CsInstruments>

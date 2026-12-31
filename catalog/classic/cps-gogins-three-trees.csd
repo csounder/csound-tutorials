@@ -93,7 +93,7 @@ a7        comb      a6, .5, 1 / i1
 a6        =         (a6 * .9) + (a7 * .1)
 adamping  linseg    0.0, iattack, 1.0, isustain, 1.0, irelease, 0.0
 asignal   =         a6 * adamping * gigain
-          outs      (asignal * ileftpan)/9102, (asignal * irightpan)/9102
+          outs ((asignal * ileftpan)/9102)*0.347, ((asignal * irightpan)/9102)*0.347
           endin
 
           instr     2                                           ; Guitar
@@ -122,7 +122,7 @@ af3       reson     asig, 440, 80
 aout      balance   0.6*af1+af2+0.6*af3+0.4*asig, asig
 a_damping linseg    0.0, iattack, 1.0, isustain, 1.0, irelease, 0.0
 aout      =         aout * gigain
-          outs      (aout * ileftpan * a_damping)/9102, (aout* irightpan *a_damping)/9102
+          outs ((aout * ileftpan * a_damping)/9102)*0.347, ((aout* irightpan *a_damping)/9102)*0.347
           endin
 
           instr     3                                           ; Kung Plucked String Chorused Pitch-Shifted Delayed
@@ -158,7 +158,7 @@ ad1       =         ada1 * a_damping
 ada2      deltapi   0.21
           delayw    ag * aenv
 ad2       =         ada2 * a_damping
-          outs      (ileftpan * aenv * (agleft + ad1) * gigain * a_damping)/9102, (irightpan * aenv * (agright + ad2) * a_damping * gigain)/9102
+          outs ((ileftpan * aenv * (agleft + ad1) * gigain * a_damping)/9102)*0.347, ((irightpan * aenv * (agright + ad2) * a_damping * gigain)/9102)*0.347
           endin
 
           instr     4                                           ; Kelley Flute
@@ -216,7 +216,7 @@ a1        oscili    kamp, kfreq1, 44, ireinit
 a2        oscili    kamp, kfreq2, 44, ireinit
 a3        =         a1 + a2 + anoise
 a3        =         a3 * gigain
-          outs      (a3 * ileftpan)/9102, (a3 * irightpan)/9102
+          outs ((a3 * ileftpan)/9102)*0.347, ((a3 * irightpan)/9102)*0.347
           endin
 
           instr     5                                           ; FM Low Index
@@ -248,7 +248,7 @@ kindex    =         kindenv * index * ifmamplitude
 aouta     foscili   iamplitude, ifrequency, icarrier, imodulator, kindex, 1
 aoutb     foscili   iamplitude, ifrequency, icarrierb, imodulator, kindex, 1
 afmout    =         (aouta + aoutb) * kindenv * 2.556
-          outs      (ileftpan * afmout * gigain)/9102, (irightpan * afmout * gigain)/9102
+          outs ((ileftpan * afmout * gigain)/9102)*0.347, ((irightpan * afmout * gigain)/9102)*0.347
           endin
 </CsInstruments>
 <CsScore>

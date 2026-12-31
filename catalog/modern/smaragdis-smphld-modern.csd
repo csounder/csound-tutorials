@@ -14,7 +14,7 @@ nchnls = 2
 instr 1
   a1:a = rand:a(0.854)
   a2:a = samphold:a(a1, 1000)
-  outall a2
+  outall a2*0.158
 endin
 </CsInstruments>
 <CsScore>

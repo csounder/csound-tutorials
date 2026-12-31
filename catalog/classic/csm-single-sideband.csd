@@ -45,7 +45,7 @@ kBalance  init      0.5                 ; From upper to lower sideband, 0 to 1
 kMix      init      1                   ; Mix, 0 to 1
 ain       diskin2   "fox.wav", 1, 0, 1  ; the live input
 aout      SSB       ain, kFreq, kMulti, kBalance, kMix
-          outs      aout, aout
+          outs      aout*0.417, aout*0.417
           endin
 </CsInstruments>
 <CsScore>

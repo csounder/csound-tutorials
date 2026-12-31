@@ -256,7 +256,7 @@ asum2     sum       asig8, asig9, asig10, asig11, asig12, asig13, asig14
 aout      distort1  asum2, 3, .18, 1.3, 0
 aout      =         aout * kdist
 
-          outs      ((asum + aout) * kamp * 1.75)/13107, ((asum + aout) * kamp * 1.75)/13107
+          outs (((asum + aout) * kamp * 1.75)/13107)*0.75, (((asum + aout) * kamp * 1.75)/13107)*0.75
 
           endin  ; --------------------------------------------------------------------------------------------------------------------------------------------
 </CsInstruments>

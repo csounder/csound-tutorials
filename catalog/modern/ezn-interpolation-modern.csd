@@ -27,7 +27,7 @@ instr 1
 
   sig = (pol + 1) * sig - pol * amp  // Change unipolar to bipolar
 
-  outs sig, sig                      // Output sound
+  outs sig*0.207, sig*0.207                      // Output sound
 
 endin
 
@@ -43,7 +43,7 @@ instr 2
 
   sig = (pol + 1) * sig - pol * amp  // Change unipolar to bipolar
 
-  outs sig, sig                      // Output sound
+  outs sig*0.207, sig*0.207                      // Output sound
 
 endin
 
@@ -59,7 +59,7 @@ instr 3
 
   sig = (pol + 1) * sig - pol * amp  // Change Unipolar to bipolar
 
-  outs sig, sig                      // Ouput sound
+  outs sig*0.207, sig*0.207                      // Ouput sound
 
 endin
 
@@ -85,7 +85,7 @@ instr 4
 
   sig2:a = tablei:a(kphs * tbsz, 1)  // Use Csounds internal interpolation for comparison
 
-  outs sig1 * amp, sig2 * amp        // Output the sound
+  outs (sig1 * amp)*0.207, (sig2 * amp)*0.207        // Output the sound
 
 endin
 
@@ -147,7 +147,7 @@ instr 5
 
   sig2:a = table3:a(kphs * tbsz, 1)  // Use table3 for comparison
 
-  outs sig1 * amp, sig2 * amp        // Output the result
+  outs (sig1 * amp)*0.207, (sig2 * amp)*0.207        // Output the result
 
 endin
 
@@ -198,7 +198,7 @@ loop1:
   kgoto loop1                        // Loop-Dee-Loop
 cont1:
 
-  outs sig1 * amp, sig1 * amp        // That's all
+  outs (sig1 * amp)*0.207, (sig1 * amp)*0.207        // That's all
 
 endin
 </CsInstruments>

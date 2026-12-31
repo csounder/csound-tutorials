@@ -117,7 +117,7 @@ spacialise:
   rightamp:k = sqrt(limit(dir / 90, 0, 1))
   left:a = flysig * distamp * leftamp
   right:a = flysig * distamp * rightamp
-  outs left, right
+  outs left*0.495, right*0.495
 endin
 </CsInstruments>
 <CsScore>

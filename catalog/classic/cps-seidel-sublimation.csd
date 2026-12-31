@@ -31,7 +31,7 @@ giFn1     ftgen     1, 0, giTblSz, 10, 1
 
           instr     1
 aL, aR    reverbsc  gaL, gaR, p4, p5, sr/1.5, p6, 0
-          outs      gaL+aL, gaR+aR
+          outs      (gaL+aL)*0.363, (gaR+aR)*0.363
 ; outs gaL, gaR
 gaL       =         0
 gaR       =         0

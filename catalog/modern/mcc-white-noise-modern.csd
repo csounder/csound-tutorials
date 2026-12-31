@@ -20,7 +20,7 @@ instr 1
   beta:k init 0              // Beta, -0.999 to 0.999
   sigL:a = noise(amp, beta)  // generate white noise
   sigR:a = noise(amp, beta)  // generate white noise
-  outs sigL * 11, sigR * 11  // send audio signal to output
+  outs (sigL * 11)*0.157, (sigR * 11)*0.157  // send audio signal to output
 SKIP:                        // A label. Skip to here is on/off switch is off
 endin
 </CsInstruments>

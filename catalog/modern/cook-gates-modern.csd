@@ -26,7 +26,7 @@ instr 1          // Gate - passes signal over threshold
   gate2:k = (neg < -thresh ? neg : 0)
   kgate:k = gate1 + gate2
   agate:a = upsamp(kgate)
-  outall agate * levl
+  outall (agate * levl)*0.513
 
 endin
 
@@ -45,7 +45,7 @@ instr 2          // Gate - passes signal under threshold
   gate2:k = (neg > -thresh ? neg : 0)
   kgate:k = gate1 + gate2
   agate:a = upsamp(kgate)
-  outall agate * levl
+  outall (agate * levl)*0.513
 
 endin
 
@@ -67,7 +67,7 @@ instr 3          // Gate - passes loudest input
   gate2:k = (neg1 < neg2 ? neg1 : neg2)
   kgate:k = gate1 + gate2
   agate:a = upsamp(kgate)
-  outall agate * levl
+  outall (agate * levl)*0.513
 
 endin
 
@@ -89,7 +89,7 @@ instr 4          // Gate - passes quietest input
   gate2:k = (neg1 > neg2 ? neg1 : neg2)
   kgate:k = gate1 + gate2
   agate:a = upsamp(kgate)
-  outall agate * levl
+  outall (agate * levl)*0.513
 
 endin
 </CsInstruments>

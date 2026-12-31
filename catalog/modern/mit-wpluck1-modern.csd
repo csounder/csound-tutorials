@@ -19,7 +19,7 @@ instr 1
   i1:i = cpspch(p5)
   k1:k = i1
   a1:a = pluck(p6, k1, i1, 0, 1)
-  outs a1, a1
+  outs a1*0.468, a1*0.468
 endin
 </CsInstruments>
 <CsScore>

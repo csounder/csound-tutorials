@@ -14,7 +14,7 @@ nchnls    =         2
           instr     1
 
 asig      soundin   "beats.wav"
-          outs      asig*.85, asig*.85
+          outs      (asig*.85)*0.442, (asig*.85)*0.442
           endin
 
           instr     2      ; using follow2
@@ -24,7 +24,7 @@ af        follow2   as, p4, p5
 ar        rand      44100  ; noise
 ; "beats.wav" provides amplitude for noise
 asig      balance   ar, af
-          outs      asig*.85, asig*.85
+          outs      (asig*.85)*0.442, (asig*.85)*0.442
 
           endin
 </CsInstruments>

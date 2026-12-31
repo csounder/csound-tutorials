@@ -22,7 +22,7 @@ instr 1
   a2:a = oscil:a(p6, p4 * 0.995, 1)
   a3:a = oscil:a(p6, p4 * 1.005, 1)
   aa1:a = a1 + a2 + a3
-  outs (aa1 * p5) / 47490, (aa1 * (1 - p5)) / 47490
+  outs ((aa1 * p5) / 47490)*0.513, ((aa1 * (1 - p5)) / 47490)*0.513
 endin
 
 // H.H.
@@ -37,7 +37,7 @@ instr 2
   a3:a = oscil:a(20, 438, 1)
   a4:a = oscil:a(k2, 1024 * a3, 1)
   aa1:a = a2 + a4
-  outs aa1 / 47490, aa1 / 47490
+  outs (aa1 / 47490)*0.513, (aa1 / 47490)*0.513
 endin
 
 // seq 1
@@ -47,7 +47,7 @@ instr 3
   a2:a = oscil:a(k1, p4 / 4 * a1, 1)
   a3:a = oscil:a(k1, p4, 1)
   aa1:a = a2 + a3
-  outs (aa1 * p5) / 47490, (aa1 * (1 - p5)) / 47490
+  outs ((aa1 * p5) / 47490)*0.513, ((aa1 * (1 - p5)) / 47490)*0.513
 endin
 
 // kick
@@ -58,7 +58,7 @@ instr 4
   a2:a = oscil:a(k3, 15, 2)
   a1:a = oscil:a(k1, k2, 1)
   aa1:a = a1 + a2
-  outs aa1 / 47490, aa1 / 47490
+  outs (aa1 / 47490)*0.513, (aa1 / 47490)*0.513
 endin
 
 // bass
@@ -67,7 +67,7 @@ instr 5
   a2:a = oscil:a(2, p5 / 2, 2)
   a1:a = oscil:a(k1, p5 * a2, 1)
   aa1:a = a1
-  outs aa1 / 47490, aa1 / 47490
+  outs (aa1 / 47490)*0.513, (aa1 / 47490)*0.513
 endin
 
 // S.D.
@@ -83,7 +83,7 @@ instr 6
   a3:a = oscil:a(k3, 392, 2)
   a4:a = oscil:a(k2, 175, 2)
   aa1:a = a3 + a2 + a4
-  outs aa1 / 47490, aa1 / 47490
+  outs (aa1 / 47490)*0.513, (aa1 / 47490)*0.513
 endin
 
 // S E 1
@@ -98,7 +98,7 @@ instr 7
   a1:a = oscil:a(a4 * (a2 + a3), a5 * a6, 1)
 
   aa1:a = a1
-  outs (aa1 * p5) / 47490, (aa1 * (1 - p5)) / 47490
+  outs ((aa1 * p5) / 47490)*0.513, ((aa1 * (1 - p5)) / 47490)*0.513
 endin
 </CsInstruments>
 <CsScore>

@@ -28,13 +28,13 @@ iminfreq  =         20
 aSig      wgbow     kamp, kfreq, kpres, krat, kvibf, kvibamp, gisine, iminfreq
 aSig      butlp     aSig, 2000
 aSig      pareq     aSig, 80, 6, 0.707
-          outs      aSig*2.6, aSig*2.6
+          outs      (aSig*2.6)*0.596, (aSig*2.6)*0.596
 gaSend    =         gaSend + aSig/3
           endin
 
           instr     2  ; reverb
 aRvbL, aRvbR reverbsc  gaSend, gaSend, 0.9, 7000
-          outs      aRvbL*2.6, aRvbR*2.6
+          outs      (aRvbL*2.6)*0.596, (aRvbR*2.6)*0.596
           clear     gaSend
           endin
 </CsInstruments>

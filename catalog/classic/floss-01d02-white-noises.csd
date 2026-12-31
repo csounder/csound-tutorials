@@ -15,7 +15,7 @@ nchnls    =         2
 iBit      =         p4  ; 0 = 16 bit, 1 = 31 bit
 ; input of rand: amplitude, fixed seed (0.5), bit size
 aNoise    rand      .1, 0.5, iBit
-          outs      aNoise*8.5, aNoise*8.5
+          outs      (aNoise*8.5)*0.16, (aNoise*8.5)*0.16
           endin
 </CsInstruments>
 <CsScore>

@@ -40,7 +40,7 @@ instr 1
   clip1:a = clip(right, 0, 0.9)
   clip2:a = clip(left, 0, 0.9)
 
-  outs clip1, clip2  // uscita stereo
+  outs clip1*0.26, clip2*0.26  // uscita stereo
 
 endin
 </CsInstruments>

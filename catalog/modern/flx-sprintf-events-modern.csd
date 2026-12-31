@@ -37,7 +37,7 @@ endin
 instr 2                           // plays the notes
   sig:a = pluck(0.2, cpspch(p4), cpspch(p4), 0, 1)
   env:a = transeg:a(1, p3, 0, 0)
-  outs (sig * env) * 4.3, (sig * env) * 4.3
+  outs ((sig * env) * 4.3)*0.582, ((sig * env) * 4.3)*0.582
 endin
 </CsInstruments>
 <CsScore>

@@ -37,7 +37,7 @@ p3        =         iend                   ; set p3 to the sum of all durations
           instr     2                      ; plays the notes
 asig      pluck     .2, cpspch(p4), cpspch(p4), 0, 1
 aenv      transeg   1, p3, 0, 0
-          outs      (asig*aenv)*4.3, (asig*aenv)*4.3
+          outs ((asig*aenv)*4.3)*0.55, ((asig*aenv)*4.3)*0.55
           endin
 </CsInstruments>
 <CsScore>

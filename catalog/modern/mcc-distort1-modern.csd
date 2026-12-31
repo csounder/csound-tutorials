@@ -52,7 +52,7 @@ instr 1
   endif
   distortL:a = distort1(sigL, gpregain, gpostgain, gshape1, gshape2, 1) // CREATE 'distort1' SIGNAL
   distortR:a = distort1(sigR, gpregain, gpostgain, gshape1, gshape2, 1) // CREATE 'distort1' SIGNAL
-  outs distortL * 3.5, distortR * 3.5                     // send audio to outputs
+  outs (distortL * 3.5)*0.224, (distortR * 3.5)*0.224                     // send audio to outputs
 endin
 </CsInstruments>
 <CsScore>

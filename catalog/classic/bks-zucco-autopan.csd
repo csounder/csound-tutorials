@@ -19,7 +19,7 @@ a1        rand      .6
 k1        oscil     .5, p4, 1  ; p4 controlla la velocitâ¡ di rotazione
 kpanl     =         k1
 kpanr     =         1-k1
-          outs      (a1*kpanl)*.73, (a1*kpanr)*.73
+          outs ((a1*kpanl)*.73)*0.389, ((a1*kpanr)*.73)*0.389
 
           endin
 
@@ -28,7 +28,7 @@ kpanr     =         1-k1
 a1        rand      .6
 kpan      randi     1, 1, -1   ; valori random tra 0 e 1 con interpolazione
 al, ar    pan2      a1, kpan, 2
-          outs      al*.73, ar*.73
+          outs      (al*.73)*0.389, (ar*.73)*0.389
 
           endin
 </CsInstruments>

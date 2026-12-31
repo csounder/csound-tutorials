@@ -35,7 +35,7 @@ kloca     =         sqrt(limit(klocapan, 0, 1))     ; TRANSFORMS INTO LINEAR STE
 
 asound    pluck     iamp, ipitch, ipitch, 1, imethod, iparm1, iparm2
 
-          outs      asound*kloca, asound*(1-kloca)  ; OUTPUTS IN STEREO WITH
+          outs      (asound*kloca)*0.457, (asound*(1-kloca))*0.457  ; OUTPUTS IN STEREO WITH
 ; DYNAMIC PANNING
           endin
 </CsInstruments>

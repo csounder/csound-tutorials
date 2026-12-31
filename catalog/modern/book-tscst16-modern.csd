@@ -159,7 +159,7 @@ donepan:
   delayw delgr                              // delay signal
   // ; output
   aout:a = env * gdop
-  outs (pleft * aout) / 10570, (pright * aout) / 10570
+  outs ((pleft * aout) / 10570)*0.537, ((pright * aout) / 10570)*0.537
 endin
 </CsInstruments>
 <CsScore>

@@ -24,7 +24,7 @@ kamp      =         (kdb <= 0 ? 0 : ampdbfs(90.3*(kdb-1)) )
 kdb       linen     1, p3*.5, p3, p3*.5
 kamp      ampdbN    kdb
 asig      rand      kamp*0dbfs
-          outall    asig*.86
+          outall    (asig*.86)*0.359
 
           endin
 </CsInstruments>

@@ -28,13 +28,13 @@ instr 1  // wgbow instrument
   Sig:a = wgbow(amp, freq, pres, rat, vibf, vibamp, gsine, minfreq)
   Sig = butlp(Sig, 2000)
   Sig = pareq(Sig, 80, 6, 0.707)
-  outs Sig * 2.6, Sig * 2.6
+  outs (Sig * 2.6)*0.741, (Sig * 2.6)*0.741
   gSend = gSend + Sig / 3
 endin
 
 instr 2  // reverb
   RvbL:a, RvbR:a reverbsc gSend, gSend, 0.9, 7000
-  outs RvbL * 2.6, RvbR * 2.6
+  outs (RvbL * 2.6)*0.741, (RvbR * 2.6)*0.741
   clear gSend
 endin
 </CsInstruments>

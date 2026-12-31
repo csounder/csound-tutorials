@@ -36,7 +36,7 @@ instr 1
   else
   aR = aL
   endif
-  outs (aL * amp) * 7.7, (aR * amp) * 7.7
+  outs ((aL * amp) * 7.7)*0.16, ((aR * amp) * 7.7)*0.16
 
   ptr:k init 0
   tabw k(aL), ptr, 10

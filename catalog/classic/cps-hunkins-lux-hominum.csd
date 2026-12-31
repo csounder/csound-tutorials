@@ -43,7 +43,7 @@ kamp4     randi     kamp3 * .075, 22
 a1        oscil     kamp3 + kamp4, ifreq, 1
 kpan      linseg    0, 12, .5, p3 - 24, .5, 12, .42
 a2, a3, a4, a5 pan       a1, (p1 == 1? 1 - kpan: kpan), 1, 13, 1
-          outs      a2/10923, a3/10923
+          outs      (a2/10923)*0.143, (a3/10923)*0.143
           endin
 
           instr     2, 15
@@ -57,7 +57,7 @@ kamp4     randi     kamp3 * .09, 22
 a1        oscil     kamp3 + kamp4, ifreq, (p1 == 2? 3: 4)
 kpan      linseg    0, 12, .5, p3 - 24, .5, 12, .42
 a2, a3, a4, a5 pan       a1, (p1 == 2? kpan: 1 - kpan), 1, 13, 1
-          outs      a2/10923, a3/10923
+          outs      (a2/10923)*0.143, (a3/10923)*0.143
           endin
 
           instr     3, 4
@@ -77,7 +77,7 @@ a1        oscil     ifreqm * kamp * (4.85 + kindex), ifreqm, giwave
 a2        oscil     10000 * (kamp3 + kamp4), ifreqc + a1, 1
 kpan      linseg    .5, 12, 1, p3 - 24, 1, 12, .85
 a3, a4, a5, a6 pan       a2, (p1 == 3? 1 - kpan: kpan), 1, 13, 1
-          outs      a3/10923, a4/10923
+          outs      (a3/10923)*0.143, (a4/10923)*0.143
           endin
 </CsInstruments>
 <CsScore>

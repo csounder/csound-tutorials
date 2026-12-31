@@ -26,7 +26,7 @@ kgate1    =         (kpos > ithresh ? kpos : 0)
 kgate2    =         (kneg <-ithresh ? kneg : 0)
 kgate     =         kgate1 + kgate2
 agate     upsamp    kgate
-          outall    agate*ilevl
+          outall    (agate*ilevl)*0.513
 
           endin
 
@@ -45,7 +45,7 @@ kgate1    =         (kpos < ithresh ? kpos : 0)
 kgate2    =         (kneg >-ithresh ? kneg : 0)
 kgate     =         kgate1 + kgate2
 agate     upsamp    kgate
-          outall    agate*ilevl
+          outall    (agate*ilevl)*0.513
 
           endin
 
@@ -67,7 +67,7 @@ kgate1    =         (kpos1 > kpos2 ? kpos1 : kpos2)
 kgate2    =         (kneg1 < kneg2 ? kneg1 : kneg2)
 kgate     =         kgate1 + kgate2
 agate     upsamp    kgate
-          outall    agate*ilevl
+          outall    (agate*ilevl)*0.513
 
           endin
 
@@ -89,7 +89,7 @@ kgate1    =         (kpos1 < kpos2 ? kpos1 : kpos2)
 kgate2    =         (kneg1 > kneg2 ? kneg1 : kneg2)
 kgate     =         kgate1 + kgate2
 agate     upsamp    kgate
-          outall    agate*ilevl
+          outall    (agate*ilevl)*0.513
 
           endin
 </CsInstruments>

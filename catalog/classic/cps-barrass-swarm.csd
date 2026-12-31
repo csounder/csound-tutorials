@@ -112,7 +112,7 @@ kleftamp  =         sqrt(limit(1-kdir/90, 0, 1))
 krightamp =         sqrt(limit(kdir/90, 0, 1))
 aleft     =         aflysig*kdistamp*kleftamp
 aright    =         aflysig*kdistamp*krightamp
-          outs      aleft, aright
+          outs      aleft*0.437, aright*0.437
           endin
 </CsInstruments>
 <CsScore>

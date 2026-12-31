@@ -15,7 +15,7 @@ instr white_noise
   Bit:i = p4  // 0 = 16 bit, 1 = 31 bit
   // input of rand: amplitude, fixed seed (0.5), bit size
   aNoise:a = rand:a(0.1, 0.5, Bit)
-  outs aNoise * 8.5, aNoise * 8.5
+  outs (aNoise * 8.5)*0.16, (aNoise * 8.5)*0.16
 endin
 </CsInstruments>
 <CsScore>

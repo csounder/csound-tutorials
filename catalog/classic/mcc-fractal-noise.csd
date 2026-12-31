@@ -36,7 +36,7 @@ aR        vdelay    aL, kwidth*1000, 100
           else
 aR        =         aL
           endif
-          outs      (aL*kamp)*7.7, (aR*kamp)*7.7
+          outs ((aL*kamp)*7.7)*0.16, ((aR*kamp)*7.7)*0.16
 
 kptr      init      0
           tabw      k(aL), kptr, 10

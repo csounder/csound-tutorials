@@ -41,7 +41,7 @@ istretch  =         i(kpitch)+1
 
 asound    pluck     iamp, ipitch, ipitch, 1, imethod, iparm1, istretch ; RANDOM STRETCH
 
-          outs      (asound*kloca)/11703, (asound*(1-kloca))/11703 ; OUTPUTS IN LINEAR STEREO WITH POSITION
+          outs ((asound*kloca)/11703)*0.403, ((asound*(1-kloca))/11703)*0.403 ; OUTPUTS IN LINEAR STEREO WITH POSITION
 
           endin
 </CsInstruments>

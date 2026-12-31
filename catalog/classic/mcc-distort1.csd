@@ -52,7 +52,7 @@ asigR     =         asigL
           endif
 adistortL distort1  asigL, gkpregain, gkpostgain, gkshape1, gkshape2, 1 ; CREATE 'distort1' SIGNAL
 adistortR distort1  asigR, gkpregain, gkpostgain, gkshape1, gkshape2, 1 ; CREATE 'distort1' SIGNAL
-          outs      adistortL*3.5, adistortR*3.5                ; SEND AUDIO TO OUTPUTS
+          outs      (adistortL*3.5)*0.224, (adistortR*3.5)*0.224                ; SEND AUDIO TO OUTPUTS
           endin
 </CsInstruments>
 <CsScore>

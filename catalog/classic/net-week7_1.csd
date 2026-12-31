@@ -14,7 +14,7 @@ nchnls    =         2
           instr     1
 
 asig      rand      .854  ; PRODUCE VALUES BETWEEN -10000 AND 1000
-          outall    asig
+          outall    asig*0.158
 
           endin
 </CsInstruments>

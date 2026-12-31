@@ -150,7 +150,7 @@ instr play
   // (low = left, high = right)
   iPan:i = (MidiNote - 36) / 48
   aL:a, aR:a pan2 Mix, iPan
-  outs aL * 4.3, aR * 4.3
+  outs (aL * 4.3)*0.596, (aR * 4.3)*0.596
 endin
 
 instr exit

@@ -14,7 +14,7 @@ nchnls = 2
 instr 1  // white noise
 
   sig:a = rand:a(1)
-  outs sig * 0.79, sig * 0.79
+  outs (sig * 0.79)*0.202, (sig * 0.79)*0.202
 
 endin
 
@@ -23,7 +23,7 @@ instr 2  // filtered noise
   sig:a = rand:a(1)
   khp:k init 4000
   sig = atone(sig, khp)
-  outs sig * 0.79, sig * 0.79
+  outs (sig * 0.79)*0.202, (sig * 0.79)*0.202
 
 endin
 </CsInstruments>

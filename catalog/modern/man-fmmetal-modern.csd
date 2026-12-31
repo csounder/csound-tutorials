@@ -29,7 +29,7 @@ instr 1
 
   kc1:k = line:k(p4, p3, 1)
   sig:a = fmmetal(0.5, freq, kc1, kc2, vdepth, vrate, fn1, fn2, fn3, fn4, vfn)
-  outs sig * 2.8, sig * 2.8
+  outs (sig * 2.8)*0.155, (sig * 2.8)*0.155
 
 endin
 </CsInstruments>

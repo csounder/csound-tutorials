@@ -427,7 +427,7 @@ instr 999                     // global amplitude shaping envelope
   ga3 = ga3 * env
   ga4 = ga4 * env
 
-  outs (ga2 + ga3)*0.08, (ga1 + ga4)*0.08
+  outs ((ga2 + ga3)*0.08)*0.197, ((ga1 + ga4)*0.08)*0.197
 
   // uncomment below to generate
   // the quadraphonic version files

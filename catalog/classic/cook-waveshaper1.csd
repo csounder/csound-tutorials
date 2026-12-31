@@ -34,7 +34,7 @@ tablegpw  100
 tablegpw  101
 awav1     tablei    ain/65535, 100, 1, .5, imode
 awav2     tablei    (awav1/2)*igain2, 101, 1, .5, imode
-          outall    (awav2*igain3)/32768
+          outall ((awav2*igain3)/32768)*0.351
 
           endin
 </CsInstruments>

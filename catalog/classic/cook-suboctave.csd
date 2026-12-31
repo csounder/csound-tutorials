@@ -150,7 +150,7 @@ aoct4     =         aoct4*ioct4            ; -4 octave level
 aocts     sum       aoct1, aoct2, aoct3, aoct4 ; Sum octaves
 aocts     =         aocts*inorm            ; Normalize
 aout      =         aocts*imix + ain/32767*(1 - imix) ; Mix input and octaves
-          outall    (aout*ilevl)/32768     ; Level and output
+          outall ((aout*ilevl)/32768)*0.462     ; Level and output
 
           endin
 </CsInstruments>

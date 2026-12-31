@@ -72,7 +72,7 @@ a15       reverb2   a4, 5, .3
 a16       reverb2   a4, 4, .2
 a17       =         (a15 + a4) * ileftpan * k7
 a18       =         (a16 + a4) * irightpan * k7
-          outs      (a17 * kdamping)/13653, (a18 * kdamping)/13653
+          outs ((a17 * kdamping)/13653)*0.324, ((a18 * kdamping)/13653)*0.324
           endin
 
           instr     2  ; Bergeman 1
@@ -132,7 +132,7 @@ a15       reverb2   a4, 5, .3
 a16       reverb2   a4, 4, .2
 a17       =         (a15 + a4) * ileftpan * k7
 a18       =         (a16 + a4) * irightpan * k7
-          outs      (a17 * kdamping)/13653, (a18 * kdamping)/13653
+          outs ((a17 * kdamping)/13653)*0.324, ((a18 * kdamping)/13653)*0.324
           endin
 </CsInstruments>
 <CsScore>

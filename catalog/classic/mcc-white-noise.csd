@@ -20,7 +20,7 @@ kamp      portk     kamp, kporttime
 kbeta     init      0                   ; Beta, -0.999 to 0.999
 asigL     noise     kamp, kbeta         ; GENERATE WHITE NOISE
 asigR     noise     kamp, kbeta         ; GENERATE WHITE NOISE
-          outs      asigL*11, asigR*11  ; SEND AUDIO SIGNAL TO OUTPUT
+          outs      (asigL*11)*0.157, (asigR*11)*0.157  ; SEND AUDIO SIGNAL TO OUTPUT
 SKIP:                                   ; A label. Skip to here is on/off switch is off
           endin
 </CsInstruments>

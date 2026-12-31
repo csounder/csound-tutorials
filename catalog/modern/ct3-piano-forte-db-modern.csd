@@ -23,7 +23,7 @@ instr 2
   kdb:k = linen:k(1, p3 * 0.5, p3, p3 * 0.5)
   amp:k = ampdbN(kdb)
   sig:a = rand:a(amp * 0dbfs)
-  outall sig * 0.86
+  outall (sig * 0.86)*0.359
 
 endin
 </CsInstruments>

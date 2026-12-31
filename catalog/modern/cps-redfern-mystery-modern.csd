@@ -29,7 +29,7 @@ instr 1
   k1:k = lfo:k(amp, cps + rnd(640), type)
   a1:a = lowres(sig, cutoff + k1, resonance)
   aL:a, aR:a freeverb a1, a1, rnd(0.9), 0.35, sr, 0
-  outs (a1 + aL) * 0.85, (a1 + aR) * 0.85
+  outs ((a1 + aL) * 0.85)*0.61, ((a1 + aR) * 0.85)*0.61
 endin
 
 // Instrument #2
@@ -48,12 +48,12 @@ instr 2
 
   a1:a = fmbell(amp, freq, kc1, kc2, vdepth, vrate, fn1, fn2, fn3, fn4, vfn)
   aL:a, aR:a freeverb a1, a1, rnd(0.9), 0.35, sr, 0
-  outs (a1 + aL) * 0.85, (a1 + aR) * 0.85
+  outs ((a1 + aL) * 0.85)*0.61, ((a1 + aR) * 0.85)*0.61
 endin
 
 instr 3
   a1:a = sleighbells(0.1, 0.01)
-  outs a1 * 0.85, a1 * 0.85
+  outs (a1 * 0.85)*0.61, (a1 * 0.85)*0.61
 endin
 
 instr 4
@@ -66,7 +66,7 @@ instr 4
   feedback:k init 0.8
   wg1:a = wguide1(sig, freq, cutoff, feedback)
 
-  outall wg1 * 0.85
+  outall (wg1 * 0.85)*0.61
 endin
 
 instr 5  // wgbow instrument
@@ -80,13 +80,13 @@ instr 5  // wgbow instrument
   Sig:a = wgbow(amp, freq, pres, rat, vibf, vibamp, gsine, minfreq)
   Sig = butlp(Sig, 2000)
   Sig = pareq(Sig, 80, 6, 0.707)
-  outs Sig * 0.85, Sig * 0.85
+  outs (Sig * 0.85)*0.61, (Sig * 0.85)*0.61
   gSend = gSend + Sig / 3
 endin
 
 instr 6  // reverb
   RvbL:a, RvbR:a reverbsc gSend, gSend, 0.9, 7000
-  outs RvbL * 0.85, RvbR * 0.85
+  outs (RvbL * 0.85)*0.61, (RvbR * 0.85)*0.61
   clear gSend
 endin
 </CsInstruments>

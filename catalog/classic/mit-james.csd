@@ -13,7 +13,7 @@ nchnls    =         2
 
           instr     2
 a1        pluck     .856, cpspch(p5), cpspch(p5), p6, p7
-          outall    a1
+          outall    a1*0.468
           endin
 
 ; P6 = FUNCTION TABLE INITIALIZING PLUCK DECAY BUFFER

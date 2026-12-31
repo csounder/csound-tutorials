@@ -106,7 +106,7 @@ adownshift =         (amod1 + amod2)
 amix      sum       aupshift * gkUpShiftGain, adownshift * gkDownShiftGain
 ; CREATE A DRY/WET MIX
 amix      ntrpol    ain, amix, gkdwmix        ; DRY/WET MIX IS CREATED
-          outs      amix * gkoutgain, amix * gkoutgain ; SEND AUDIO TO OUTPUT AND SCALE USING THE FLTK SLIDER DERIVED VARIABLE gKoutgain
+          outs      (amix * gkoutgain)*0.513, (amix * gkoutgain)*0.513 ; SEND AUDIO TO OUTPUT AND SCALE USING THE FLTK SLIDER DERIVED VARIABLE gKoutgain
           endin
 </CsInstruments>
 <CsScore>

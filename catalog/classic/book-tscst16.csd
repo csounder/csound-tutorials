@@ -147,7 +147,7 @@ agdop     deltapi   abs(kpdel)                  ; TAP DELAY ACCORDING TO PAN VAL
           delayw    adelgr                      ; DELAY SIGNAL
 ; ; OUTPUT
 aout      =         kenv*agdop
-          outs      (kpleft*aout)/10570, (kpright*aout)/10570
+          outs ((kpleft*aout)/10570)*0.525, ((kpright*aout)/10570)*0.525
           endin
 </CsInstruments>
 <CsScore>

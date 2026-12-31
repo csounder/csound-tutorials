@@ -63,7 +63,7 @@ instr 1
   fmleft:a = foscili(caramp, basefreq * 0.995, carfreqenv, modfreqenv, indexenv, 1)
   fmright:a = foscili(caramp, basefreq * 1.005, carfreqenv, modfreqenv, indexenv, 1)
 
-  outs (fmleft * 0.7) / 14895, (fmright * 0.7) / 14895
+  outs ((fmleft * 0.7) / 14895)*0.168, ((fmright * 0.7) / 14895)*0.168
 
 endin
 </CsInstruments>

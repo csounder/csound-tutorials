@@ -106,7 +106,7 @@ NEW_FILE:
   mix = sum:a(upshift * gUpShiftGain, downshift * gDownShiftGain)
   // create a dry/wet mix
   mix = ntrpol:a(ain, mix, gdwmix)     // dry/wet mix is created
-  outs mix * goutgain, mix * goutgain  // SEND AUDIO TO OUTPUT AND SCALE USING THE FLTK SLIDER DERIVED VARIABLE gKoutgain
+  outs (mix * goutgain)*0.513, (mix * goutgain)*0.513  // SEND AUDIO TO OUTPUT AND SCALE USING THE FLTK SLIDER DERIVED VARIABLE gKoutgain
 endin
 </CsInstruments>
 <CsScore>

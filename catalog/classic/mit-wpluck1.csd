@@ -19,7 +19,7 @@ nchnls    =         2
 i1        =         cpspch(p5)
 k1        =         i1
 a1        pluck     p6, k1, i1, 0, 1
-          outs      a1, a1
+          outs      a1*0.468, a1*0.468
           endin
 </CsInstruments>
 <CsScore>

@@ -16,7 +16,7 @@ Tab7@global:i = ftgen(7, 0, 1024, 7, 0, 1024, 1)
 
 instr 2
   a1:a = pluck(0.856, cpspch(p5), cpspch(p5), p6, p7)
-  outall a1
+  outall a1*0.468
 endin
 
 // p6 = function table initializing pluck decay buffer

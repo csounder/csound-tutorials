@@ -37,7 +37,7 @@ imidinn   =         int(irndval)+irndamp+24  ; midi notes from 24 - 96
 icps      =         cpsoct(3.00+imidinn/12)
 asig      oscili    iamp, icps, 1            ; sine
 asig      linen     asig, .1*p3, p3, .2*p3
-          outall    asig/163840
+          outall    (asig/163840)*0.525
           endin
 </CsInstruments>
 <CsScore>
