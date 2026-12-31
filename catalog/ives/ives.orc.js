@@ -112,6 +112,19 @@ endif
        Send asig*aenv*p5*2.1, p6, p7, p8
 endin
 
+instr 7                              ; a piano. p4 may lie between the keys: 60.5 is a quarter tone above middle C
+icps   = cpsmidinn(p4)
+idec   = 5.5*(130/icps)^.45
+a1     vco2 .13, icps, 0
+a2     vco2 .13, icps*1.0009, 2, .32
+a3     oscili .16, icps*.9994
+kcut   expon icps*(3+9*p5)+500, idec*.4, icps*1.6+150
+asig   butterlp a1+a2, kcut
+asig   = (asig+a3)*expon:a(1, idec, .02)+butterbp(pinkish:a(.3), 1500, 1500)*expon:a(1, .03, .01)*p5
+aenv   linsegr 0, .003, 1, .2, 0
+       Send asig*aenv*p5*.95, p6, p7, p8
+endin
+
 instr 89                             ; the far room: what is far away reaches you mostly from here
 aL, aR reverbsc gaFar, gaFar, .9, 5200
 gaL    = gaL+aL*.6
