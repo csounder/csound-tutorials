@@ -1,5 +1,5 @@
 /* The Unanswered Csound: three groups that do not listen to each other, and two bands that meet. After ideas of Charles Ives. Dr.B & Dr.C, December 31, 2026 */
-import{$,$$,clamp,r3,say,mm,rnd,nm,system,CSD,canvas,at}from'./core.js';
+import{$,$$,clamp,r3,say,mm,rnd,nm,system,CSD,canvas,at}from'./core.js';import{ORC,PRE0}from'./ives.orc.js';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,INK='#14162a',GOLD='#ffd21f',SKY='#7cc0ff',RED='#ff8a6a',F=k=>440*2**((k-69)/12);
 /* ---- the sounds ---- */
 const S1=[['strings','Strings'],['glass','Glass'],['choir','A choir without words'],['organ','A far organ'],['ice','Slow noise, like wind']],S2=[['trumpet','Trumpet'],['cello','A low string'],['bell','Bell'],['voice','A single voice'],['radio','A tone out of an old radio']],S3=[['flutes','Flutes'],['reeds','Reeds'],['birds','Birds'],['sparks','Sparks'],['laugh','People who talk']],IX=(L,k)=>L.findIndex(x=>x[0]===k);
@@ -32,125 +32,6 @@ function build(){const S=X.S;if(S.mode==='b'){B=[band(0),band(1)];EV=[...B[0],..
  QS=[];AS=[];const n=S.qt?S.qt.length:S.nq,first=9;let t=first;const r=rnd(S.z*13+1);for(let j=0;j<n;j++){if(S.qt)t=S.qt[j];const q=question(t,j);QS.push({t,...q});if(j<n-1){const w=Math.max(.3,(4.2-3.4*(j/n))*(.4+S.wait*1.7)),a=answer(q.end+w,j,n-1);AS.push({t:q.end+w,...a});t=S.qt?t:Math.max(a.end+1.5,QS[j].t+S.every*(.85+.3*r()))}}
  const e=(QS.at(-1)?.end||10)+11;LEN=e+4;EV=[...strings(e),...QS.flatMap(q=>q.o),...AS.flatMap(a=>a.o)]}
 /* ---- Csound ---- */
-export const ORC=`; every tone: p4 key, p5 loudness, p6 left and right, p7 how bright (far away is dark), p8 how much of the room, p9 which sound, p10 for the answers: impatience
-opcode Send, 0, aiii                 ; a sound goes to its place
-asig, ipan, icut, iwet xin
-asig   butterhp asig, 35
-asig   butterlp asig, icut
-aL, aR pan2 asig*(1-iwet*.55), ipan
-gaL    = gaL+aL
-gaR    = gaR+aR
-gaFar  = gaFar+asig*iwet
-endop
-
-instr 1                              ; the ones who never change
-icps   = cpsmidinn(p4)
-aenv   linsegr 0, 1.4, 1, 1, 1, 2.6, 0
-aenv   = aenv*linseg:a(1, max(p3-2, .1), 1, 2, .15)
-if p9 == 0 then                      ; strings with mutes: four of each, never quite together
- k1    jitter .004, .2, .7
- k2    jitter .004, .2, .7
- a1    vco2 .1, icps*(1+k1)
- a2    vco2 .1, icps*(1.0021+k2)
- a3    vco2 .1, icps*(.9976-k1)
- asig  butterlp a1+a2+a3, 500+icps*2.2
-elseif p9 == 1 then                  ; glass
- asig  = oscili:a(.17, icps)+oscili:a(.05, icps*2.004)+oscili:a(.05, icps*5.41)*oscili:a(1, .23, -1, .3)+oscili:a(.02, icps*8.93)*oscili:a(1, .31)
-elseif p9 == 2 then                  ; a choir without words
- kv    jitter .006, 3, 6
- asrc  gbuzz .5, icps*(1+kv), int(5000/icps), 1, .82, 297
- asig  = (reson(asrc, 420, 70, 1)*.5+reson(asrc, 1050, 100, 1)*.24+reson(asrc, 2600, 160, 1)*.1)*5.5
-elseif p9 == 3 then                  ; a far organ
- asig  = oscili:a(.12, icps)+oscili:a(.07, icps*2)+oscili:a(.05, icps*3)+oscili:a(.03, icps*4)+oscili:a(.015, icps*6)
-else                                 ; wind that has a pitch
- an    pinkish 1
- asig  = reson(an, icps, icps*.006, 2)*.22+reson(an, icps*2, icps*.01, 2)*.07
-endif
-       Send asig*aenv*p5*.62, p6, p7, p8
-endin
-
-instr 2                              ; the one who asks
-icps   = cpsmidinn(p4)
-kvib   = linseg:k(0, .35, 0, .4, 1)*oscili:k(.006, 5.1)
-if p9 == 0 then                      ; a trumpet
- kidx  linsegr .6, .05, 4.2, .2, 2.7, max(p3-.3, .1), 2.4, .12, .4
- asig  foscili .32, icps*(1+kvib), 1, 1, kidx*(.5+p5)
- aenv  linsegr 0, .035, 1, .12, .8, .14, 0
-elseif p9 == 1 then                  ; a low string
- a1    vco2 .3, icps*.5*(1+kvib)
- asig  = butterlp(a1, 1400)+reson(a1, 380, 60, 1)*.2
- aenv  linsegr 0, .12, 1, .2, 0
-elseif p9 == 2 then                  ; a bell
- asig  = oscili:a(.22, icps)+oscili:a(.14, icps*2.76)*expon:a(1, 1.2, .1)+oscili:a(.1, icps*5.4)*expon:a(1, .5, .01)+oscili:a(.12, icps*.5)
- aenv  linsegr 1, p3, .5, 1.6, 0
-elseif p9 == 3 then                  ; a voice
- asrc  gbuzz .6, icps*(1+kvib*1.6), int(8000/icps), 1, .86, 297
- asig  = (reson(asrc, 660, 80, 1)*.42+reson(asrc, 1120, 90, 1)*.3+reson(asrc, 2750, 130, 1)*.18+reson(asrc, 3300, 170, 1)*.1)*8
- aenv  linsegr 0, .09, 1, .18, 0
-else                                 ; a tone out of an old radio
- asig  = tanh((oscili:a(.6, icps*(1+kvib))+oscili:a(.4, icps*2.01)+rand:a(.05))*3)*.34
- asig  butterbp asig, 1500, 1700
- aenv  linsegr 0, .02, 1, .05, 0
-endif
-       Send asig*aenv*p5*.95, p6, p7, p8
-endin
-
-instr 3                              ; the ones who answer
-icps   = cpsmidinn(p4)
-iu     = p10
-kvib   = oscili:k(.004+.012*iu, 5+2*iu)*linseg:k(0, .2, 1)
-if p9 == 0 then                      ; flutes. With impatience they get breath and teeth
- an    = butterbp(rand:a(1), icps*2, icps*.5)*(.05+.3*iu)
- asig  = oscili:a(.24, icps*(1+kvib))+oscili:a(.06+.1*iu, icps*2*(1+kvib))+oscili:a(.02+.09*iu, icps*3)+an*.24
- asig  = tanh(asig*(1+2.2*iu))/(1+iu)
- aenv  linsegr 0, .05-.035*iu, 1, .07, 0
-elseif p9 == 1 then                  ; reeds
- a1    vco2 .2, icps*(1+kvib), 2, .5-.32*iu
- asig  butterlp a1, 900+5200*iu
- aenv  linsegr 0, .03, 1, .06, 0
-elseif p9 == 2 then                  ; birds
- kf    expsegr icps*1.5, max(p3*.4, .02), icps*(2+iu), max(p3*.6, .02), icps*1.2, .04, icps
- asig  oscili .24, kf*(1+oscili:k(.03+.1*iu, 18+30*iu))
- aenv  linsegr 0, .015, 1, .04, 0
-elseif p9 == 3 then                  ; sparks
- asig  = pluck(.9, icps, icps, 0, 1)+oscili:a(.3, icps*3.01)*expon:a(1, .25, .01)
- aenv  linsegr 1, .3, 0
-else                                 ; people who talk
- asrc  = vco2(.4, icps*.5*(1+oscili:k(.05+.08*iu, 3.1+iu*4)))+rand:a(.05+.1*iu)
- kf    jspline 1, 4+5*iu, 9+9*iu
- asig  = (reson(asrc, 520+260*kf, 80, 1)*.5+reson(asrc, 1500+650*kf, 120, 1)*.3+reson(asrc, 2600, 200, 1)*.12)*4.2
- aenv  linsegr 0, .02, 1, .05, 0
-endif
-       Send asig*aenv*p5*.8, p6, p7, p8
-endin
-
-instr 4                              ; a player in a band. p9: 0 a cornet, 1 a tuba, 2 a drum (p4 = 1 the big one, 0 the small one)
-if p9 == 2 then
- if p4 > .5 then
-  asig = oscili:a(.42, expon:k(110, .12, 48))*expon:a(1, .22, .004)
- else
-  an   rand .5
-  asig = butterhp(an, 1400)*expon:a(1, .13, .003)+oscili:a(.2, 190)*expon:a(1, .07, .004)
- endif
- aenv  linsegr 1, .02, 0
-else
- icps  = cpsmidinn(p4)
- kidx  linsegr .5, .03, (p9 == 0 ? 3.6 : 2), .12, (p9 == 0 ? 2.2 : 1.2), .05, .2
- a1    foscili .22, icps*(1+oscili:k(.003, 5.6)), 1, 1, kidx
- a2    foscili .16, icps*1.006, 1, 1, kidx*.9
- asig  = a1+a2
- aenv  linsegr 0, .02, 1, .1, .75, .05, 0
-endif
-       Send asig*aenv*p5*2.1, p6, p7, p8
-endin
-
-instr 89                             ; the far room: what is far away reaches you mostly from here
-aL, aR reverbsc gaFar, gaFar, .9, 5200
-gaL    = gaL+aL*.6
-gaR    = gaR+aR*.6
-gaFar  = 0
-endin`;
-const PRE0=`gaFar  init 0\ngiBuzz ftgen 297, 0, 16384, 11, 1\n\n`;
 const row=(e,a,c=0)=>{const S=X.S,d=Math.max(.05,e.d-c);if(e.g<3){const p=place(S.pos['sqa'[e.g]]),k=e.g===0?IX(S1,S.s1):e.g===1?IX(S2,S.s2):IX(S3,S.s3);return`i ${e.g+1} ${r3(a)} ${r3(d)} ${r3(e.k)} ${r3(e.z*(.35+1.3*p.z))} ${r3(p.pan)} ${p.cut} ${r3(p.wet)} ${k} ${e.b??0}`}
  const p=near(e.g-3,e.t);return`i 4 ${r3(a)} ${r3(d)} ${e.k} ${r3(e.z*p.z*1.25)} ${r3(p.pan)} ${p.cut} ${r3(p.wet)} ${e.w} 0`};
 const mute=new Set,events=()=>EV.filter(e=>!mute.has(e.g)).map((e,i)=>({id:e.g+'.'+i,s:e.t,d:e.d,row:(a,c)=>row(e,a,c||0)}));
@@ -158,6 +39,7 @@ const WHO=()=>X.S.mode==='b'?`Two bands: ${TUNES[X.S.t1].t} and ${TUNES[X.S.t2].
 const A={key:'drb-ives',ext:'iv',name:'unanswered',film:'The Unanswered Csound',empty:'Nobody plays.',nums:[1,2,3,4],always:[89],room:[.84,8000],w:2000,h:1000,fresh,events,end:()=>LEN,live:()=>PRE0+ORC,restore(){build()},
  show(){const S=X.S;for(const k of['nq','every','qp','sp','key','imp','na','wait','b1','b2','k1','k2','walk'])if($('#'+k))$('#'+k).value=S[k];for(const k of['s1','s2','s3','t1','t2','path'])$('#'+k).value=S[k];$('#dr').checked=!!S.dr;$$('#mode [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));$('#mq').hidden=S.mode!=='q';$('#mb').hidden=S.mode!=='b';$('#qown').hidden=!S.qt;build();draws()},
  csd(){const S=X.S,G=['the ones who never change','the question','the answers','the first band','the second band'];return CSD(S,{what:'Made with The Unanswered Csound',room:A.room,extra:`; ${WHO()} After ideas of Charles Ives. No note of his is in it.\n`,orc:PRE0+ORC,score:[0,1,2,3,4].map(g=>{const l=EV.filter(e=>e.g===g).sort((a,b)=>a.t-b.t);return l.length?`; ---- ${G[g]}\n${l.map(e=>row(e,e.t)).join('\n')}\n`:''}).filter(Boolean).join('\n')+`\ni 89 0 ${(LEN+3).toFixed(2)}   ; the far room\ni 90 0 ${(LEN+3).toFixed(2)}   ; the near room`})},
+ stems(){const G=['the ones who never change','the question','the answers','the first band','the second band'],N=G.filter((_,g)=>EV.some(e=>e.g===g));return{names:N,tag:(l,h)=>N.findIndex(n=>h.includes(n))}},
  draw(t){if(cv.w)(X.S.mode==='b'?green:paper)(cv.g,cv.w,cv.h,t)},paint(g,w,h,t){(X.S.mode==='b'?green:paper)(g,w,h,t??(X.S.mode==='b'?X.S.walk*.42:0),1)}};
 /* ---- the picture of the three groups ---- */
 const label=(g,t,x,y,c,al='left')=>{g.fillStyle=c;g.textAlign=al;g.fillText(t,x,y)};
