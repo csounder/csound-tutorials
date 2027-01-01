@@ -75,3 +75,8 @@ $('#vgo').onclick=()=>{stopLive();solo([{...vio,s:0}])};$('#vwood').onclick=()=>
 /* 5 and 6 */
 CO=cond({S});R.cond=CO.show;PB=patch({S});R.patch=PB.show;
 self.MX={S,X,SC,CO,PB,K,PIECES,LAB,code:S.code,tabs:S.tabs,fresh:S.fresh,mk};S.init().then(()=>self.MX.ok=1);
+
+for(const b of document.querySelectorAll('[data-moz]'))b.onclick=()=>{const v=document.querySelector('#mozv'),t=+b.dataset.moz,go=()=>{v.currentTime=t;v.play()};v.readyState?go():(v.addEventListener('loadedmetadata',go,{once:true}),v.load())};
+
+/* an address like #mozart or #two lies inside a room: open the room first. And a film stops when one leaves its room. */
+{const deep=()=>{const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)),r=t&&t.closest('.room');if(r){if(r.hidden)MX.tabs(r.dataset.r);requestAnimationFrame(()=>t.scrollIntoView())}},w=setInterval(()=>{if(MX.ok){clearInterval(w);deep()}},60);addEventListener('hashchange',deep);document.querySelector('#rooms').addEventListener('click',()=>setTimeout(()=>{const v=document.querySelector('#mozv');if(v&&!v.offsetParent)v.pause()},50))}
