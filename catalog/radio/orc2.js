@@ -57,6 +57,32 @@ aL, aR pan2 asig, .5+.3*poscil:k(1, .37)
 gaL    = gaL+aL
 gaR    = gaR+aR
 gaW    = gaW+asig*.12
+endin
+
+instr 6                                ; the drums. p6: low, bright, high. p7: a drum set, hands and wood, an old machine
+if p6 == 0 then
+ if p7 == 1 then
+  asig = poscil:a(expon:a(1, .16, .001), expseg:k(190, .05, 105, 1, 100))+butterbp(noise:a(1, 0), 700, 400)*expon:a(1, .02, .001)
+ elseif p7 == 2 then
+  asig = poscil:a(expon:a(1, .34, .001), expseg:k(120, .04, 52, 1, 46))
+ else
+  asig = poscil:a(expon:a(1, .2, .001), expseg:k(170, .035, 62, .3, 46, 1, 46))+butterhp(noise:a(.4, 0), 1800)*expon:a(1, .012, .001)
+ endif
+elseif p6 == 1 then
+ if p7 == 1 then
+  asig = (poscil:a(1, 620)+poscil:a(.7, 1480))*expon:a(.8, .05, .001)+butterbp(noise:a(1, 0), 1500, 900)*expon:a(1, .06, .001)
+ elseif p7 == 2 then
+  asig = butterbp(noise:a(1.6, 0), 1250, 1100)*(expon:a(1, .15, .001)+linseg:a(.6, .01, 0, .004, .6, .01, 0, 1, 0))
+ else
+  asig = poscil:a(expon:a(.6, .11, .001), expseg:k(250, .03, 185, 1, 180))+butterhp(noise:a(1, 0), 1300)*expon:a(.9, .15, .001)
+ endif
+else
+ asig  = (p7 == 1 ? butterbp(noise:a(1.6, 0), 4600, 2200) : butterhp(noise:a(1.1, 0), 7600))*expon:a(1, (p7 == 2 ? .03 : .05), .001)
+endif
+asig   = asig*p4*linseg:a(1, max(p3-.02, .001), 1, .02, 0)
+gaL    = gaL+asig*(p6 == 2 ? .6 : .8)
+gaR    = gaR+asig*(p6 == 2 ? .95 : .8)
+gaW    = gaW+asig*(p6 == 0 ? .03 : .16)
 endin`;
 /* only while you listen: the radio, and the tone under your finger. Neither of them is ever saved */
 export const LIVE=`
