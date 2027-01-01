@@ -73,5 +73,5 @@ const step=d=>{const n=at+d;if(n>=-1&&n<=C.s.length){at=n;card()}};
 $('#go').onclick=e=>{if(!C.s.length){$('#er').textContent='The program is still empty.';return S.scrollIntoView()}from=e.target;at=-1;G.hidden=false;document.body.style.overflow='hidden';G.requestFullscreen?.().catch(()=>{});card()};
 G.onclick=e=>{const g=e.target.dataset.g;if(g===undefined)return;+g?step(+g):shut()};
 document.addEventListener('keydown',e=>{if(G.hidden||e.target.tagName==='AUDIO')return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1)}else if(e.key==='Escape')shut();else if(e.key==='Tab'){const f=$$('button:not(:disabled),a,audio',G),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-DB.get('concert').then(o=>{if(o)C=clean(o);fill()});
+DB.get('concert').then(async o=>{if(o)C=clean(o);fill();const g=await passed().catch(()=>null);if(g){add({...work(),t:g.n,f:g.f,d:Math.round(await long(g.f.d))});$('#er').textContent=`Your piece has come over from ${g.from}. It stands at the end of the program.`}});
 </script><!--DONATE--><script src="../../donate.js"></script><!--/DONATE--><script src="../../line.js" data-s=""></script></body></html>
