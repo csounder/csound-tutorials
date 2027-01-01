@@ -359,7 +359,7 @@ const ALIAS={4:'s_mc',71:'x_fq',72:'s_re',73:'s_at',74:'x_fc',75:'s_de',91:'x_rm
 function autoBig(ctl,kd){const o={},X=Object.fromEntries(ctl.map(c=>[c[0],c[3]])),to=(c,v)=>{if(c in X)o[c]=Math.min(1,Math.max(0,+v.toFixed(3)))},
  W=[/cut ?off|bright/i,/\bindex|timbre|fold|drive|distort|overdrive/i,/formant|colou?r|harmonic|partial|morph|mod.{0,12}(depth|amount|amt)/i,/detun|spread|densit|depth|amount/i],NO=/vibr|trem|pan\b|volume|level|gain|attack|decay|release|sustain|pitch|ratio|feedback|feedb|tempo|rate|time|delay|reverb|number|track|veloc/i,
  own=ctl.filter(c=>/^c_/.test(c[0])&&(c[4][0]==='lin'||c[4][0]==='exp')&&!NO.test(c[1])).map(c=>[W.findIndex(r=>r.test(c[1])),c]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).slice(0,2);
- for(const[w,c]of own)to(c[0],c[3]<=.62?c[3]+(w===3?.25:.35):c[3]-.35);const far=own.length?.6:1,d=/^drum$/.test(kd),t=/^(texture|effect)$/.test(kd);
+ for(const[w,c]of own)to(c[0],c[3]<=.66?c[3]+(w===3?.25:.35):/dist|drive/i.test(c[1])?1:Math.max(.25,c[3]-.35));const far=own.length?.6:1,d=/^drum$/.test(kd),t=/^(texture|effect)$/.test(kd);
  to('x_dr',X.x_dr+.28+.2*far);to('x_vo',X.x_vo-.05);to('x_rm',X.x_rm+(d?.22:.26));if(!d){to('x_cm',X.x_cm+.35);to('x_dm',X.x_dm+.2)}if(!own.length){to('x_fc',X.x_fc+.1);to('x_hi',X.x_hi+.18)}if(t)to('x_rs',Math.max(X.x_rs,.92));return o}
 /* what can the keyboard do with this instrument? */
 function plan(j){const g=typeof knobs==='function'?knobs(j.classic):{K:[]},v=j.live;if(g.ph)return{kind:'kb',g};if(!v||!v.rows.length)return null;
