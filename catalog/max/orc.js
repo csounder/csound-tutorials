@@ -179,6 +179,24 @@ a3     reson ab, tab_i(iv+2, giVow), 130, 1
 a4     reson ab, tab_i(iv+3, giVow), 180, 1
 a5     reson ab, tab_i(iv+4, giVow), 250, 1
 asig   = (a1+a2*.55+a3*.35+a4*.35+a5*.18)*3*interp(kenv)*p5*linsegr:a(1, .06, 0)
+${OUT}`,
+10:`instr 10                             ; Dr. B's FM from his Radio Sonata (fmPan, 2011). p8 whole length
+kenv   linsegr 0, .01, p5, 2, p5*.5, 1, p5*.2, .25, 0
+kindx  expon 19, 2, 1                ; the index falls from 19 to 1 in two seconds: bright at first, and then round
+kindx  = min(kindx+6*p5, 15000/p7)   ; but never higher than a computer can sing
+asig   foscili kenv, p7, 1, .5, kindx
+asig   = asig*.9
+${OUT}`,
+11:`giArp  ftgen 0, 0, 8192, 10, 1, 0, 0, 0, .7, .7, .7, .7, .7, .7
+instr 11                             ; the arpeggio by Jean-Claude Risset, as Dr. B used it in the Radio Sonata. Nine nearly equal tones. p8 whole length
+kenv   linsegr 0, .01, 1, .06, 0
+asig   = poscil(1, p7, giArp)
+ii     = 1
+while ii <= 4 do
+ asig  = asig+poscil(1, p7+ii*.03, giArp)+poscil(1, p7-ii*.03, giArp)
+ ii    = ii+1
+od
+asig   = asig*kenv*p5*.085
 ${OUT}`};
 I[2]=I[2].replace('ifn    ftgentmp 0, 0, 4096, -2, 0\n','').replace(/in1, in2, ifn xin/,'ia, ic, ifn xin').replace('1, in1*64+in2, ifn','1, ia*64+ic, ifn').replace('1, in2*64+in1, ifn','1, ic*64+ia, ifn');
 export const ORC=Object.values(I).join('\n\n');
