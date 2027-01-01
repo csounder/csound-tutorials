@@ -38,7 +38,7 @@ elseif ity == 3 then                 ; bell
  a1    = (a1+a2+a3+a4)*.6
 elseif ity == 4 then                 ; harpsichord
  a1    gbuzz 1, p5, 24, 1, .86, giCos
- a1    = a1*.2*exp(-kt*4)
+ a1    = a1*1.6*exp(-kt*4)
 elseif ity == 5 then                 ; strings
  kv    oscili .005, 5.3+rnd(.6), giSine
  a1    vco2 .6, p5*(1+kv)

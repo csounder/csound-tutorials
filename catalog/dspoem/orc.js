@@ -177,11 +177,15 @@ aenv   linsegr 1, 1, 0
        Behind tanh(ar*2)*aenv*p4*.55, .88, gkHyb, .35
 endin
 
-instr 15                               ; the last word comes again. p10: how dark
+instr 15                               ; the last word comes again, but not as speech. It is moved (p8), melted, and sent far away. p10: how dark
 ain    Voice p6, p7
-aout   butterlp ain, p10
-aout   butterhp aout, 260
-       Behind aout*p4*1.2*linsegr:a(1, .05, 0), p5, gkHyb, .6
+fa     pvsanal ain, 1024, 256, 1024, 1
+fb     pvscale fa, p8, 1
+fc     pvsblur fb, .16+.1*p4, .5
+aout   pvsynth fc
+aout   butterlp aout, p10
+aout   butterhp aout, 180
+       Behind aout*p4*.9*linsegr:a(1, .05, 0), p5, gkHyb, 1.1
 endin
 
 instr 16                               ; the line, backwards and very slowly: a cloud
