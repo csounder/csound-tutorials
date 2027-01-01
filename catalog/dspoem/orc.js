@@ -1,5 +1,7 @@
 /* Csound DSPoem: a poem is spoken, and nature speaks with it. Dr.B & Dr.C, December 31, 2026 */
-export const GL=S=>`${['make','sing','bloom','voi','hyb','nat','mus'].map(k=>`gk${k[0].toUpperCase()+k.slice(1)} init ${S[k]}`).join('\n')}\ngkSpk  init 0                          ; is somebody speaking now?\ngaVox  init 0\ngaAcc  init 0\ngaBl   init 0\n`;
+/* the knobs of the speaking voice */
+export const VK=['vcut','vgate','vess','vbody','vpres','vair','vlev','vwarm','vhall','vsize','vecho','vtime'];
+export const GL=S=>`${['make','sing','bloom','voi','hyb','nat','mus',...VK].map(k=>`gk${k[0].toUpperCase()+k.slice(1)} init ${S[k]}`).join('\n')}\ngkSpk  init 0                          ; is somebody speaking now?\ngaVox  init 0\ngaAcc  init 0\ngaBl   init 0\ngaVr   init 0                          ; the voice, on its way into its own hall\n`;
 /* a room made of a sound of nature: three seconds of it, and they die away. Two of them, for the left and the right. Number 30 and 40 more than the sound */
 export const ROOMS=l=>`opcode NatureRoom, 0, ii
 inat, iroom xin
@@ -110,14 +112,27 @@ endop
 
 instr 1                                ; the voice, always in front. p6: where the line begins in the recording
 asig   Voice p6, p3
-asig   butterhp asig, 85
+asig   butterhp asig, gkVcut           ; what is deeper, nobody needs
+krms   rms asig, 9
+kopen  = (krms > .05*gkVgate*gkVgate ? 1 : 0) ; the door is shut while nobody speaks
+kopen  lagud kopen, .006, .16
+asig   = asig*a(kopen)
+ahi    butterhp asig, 5200             ; the S: only the hissing is pressed down, and only while it hisses
+kes    rms ahi, 90
+kes    = limit((dbfsamp(kes+.000001)+44)*gkVess, 0, 20)
+kes    lagud kes, .001, .05
+asig   pareq asig, 5200, ampdbfs(-kes), .7, 2
 krms   rms asig, 9                     ; soft words come nearer, loud ones step back a little
-kg     = limit((.1/(krms+.012))^.38, .6, 2)
-asig   = asig*a(portk(kg, .03))
+kg     = limit((.1/(krms+.012))^(gkVlev*.95), .6-.35*gkVlev*gkVlev, 2+3*gkVlev*gkVlev)
+asig   = asig*a(portk(kg, .03-.02*gkVlev))
 apres  butterbp asig, 3800, 2800
 alow   butterbp asig, 210, 160
-asig   = (asig+apres*.45+alow*.25)*p4*1.05*gkVoi
+aair   butterhp asig, 7500
+asig   = asig+apres*gkVpres+alow*gkVbody+aair*gkVair
+asig   = asig+(tanh(asig*(1+9*gkVwarm))/(1+3.2*gkVwarm)-asig)*a(port(gkVwarm > .01 ? 1 : 0, .02)) ; a little warmth, or a lot
+asig   = asig*p4*1.05*gkVoi
 gaVox  = gaVox+asig
+gaVr   = gaVr+asig
 gaBl   = gaBl+asig*.05
 aL, aR pan2 asig, p5
 gaL    = gaL+aL
@@ -364,6 +379,25 @@ asig   tablei andx, 51
 aenv   linsegr 0, 1, 1, 1.5, 0
        Behind asig*aenv*p4*.55, .36, gkMus, .05
        Behind delay:a(asig, .013)*aenv*p4*.55, .64, gkMus, .05
+endin
+
+instr 85                               ; the hall and the echo of the voice
+afb    init 0
+adl    delayr 2
+ae     deltapi a(port(gkVtime, .1, i(gkVtime)))
+       delayw butterhp:a(gaVr, 200)+butterlp:a(ae, 2600)*.5
+ain    = gaVr*gkVhall+ae*gkVecho*.35
+ain    vdelay ain, 30, 100             ; the word is there first, and then its hall
+al, ar reverbsc ain, ain, gkVsize, 7500
+asig   = butterhp:a(al, 160)*.7+ae*gkVecho*.3
+aL, aR pan2 asig, .06
+gaL    = gaL+aL
+gaR    = gaR+aR
+asig   = butterhp:a(ar, 160)*.7+ae*gkVecho*.3
+aL, aR pan2 asig, .94
+gaL    = gaL+aL
+gaR    = gaR+aR
+       clear gaVr
 endin
 
 instr 86                               ; the bloom: a long hall, and what fades in it climbs by an octave, again and again

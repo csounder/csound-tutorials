@@ -1,5 +1,5 @@
 <CsoundSynthesizer>
-; A signature for the lab of Eighteen harmonic languages: a few seconds of our own, no quotation. Dr.B & Dr.C
+; A signature for the lab of Thirty-six harmonic languages: a few seconds of our own, no quotation. Dr.B & Dr.C
 ; From The Composers' Labs, Dr.B's Csound Instrument Library
 <CsOptions>
 -odac -d
