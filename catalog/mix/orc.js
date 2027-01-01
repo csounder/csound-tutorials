@@ -1,0 +1,221 @@
+/* The Csound Mix Room: eight tracks, eight steps, one song. Dr.B & Dr.C, January 1, 2027 */
+export const GL=(P,S)=>P.map(k=>`gk${k[0].toUpperCase()+k.slice(1)} init ${S[k]}`).join('\n')+`\ngaRv   init 0\ngaDl   init 0\n`;
+export const ORC=`opcode Step, a, aak                    ; a step is on or off. In between it fades, so that nothing clicks
+aold, anew, kon xin
+kon    portk kon, .03, i(kon)
+       xout aold+(anew-aold)*kon
+endop
+
+opcode dB, k, k
+kx xin
+       xout ampdbfs(kx)
+endop
+
+opcode Press, ak, akkkkk               ; a compressor. threshold in dB, ratio, attack, release, and how much louder afterwards
+ain, kthr, krat, katt, krel, kup xin
+kin    rms ain, 60
+kin    = dbfsamp(kin+.000001)
+kred   = max(0, kin-kthr)*(1-1/krat)   ; how many dB too much?
+kred   lagud kred, katt, krel
+       xout ain*a(dB(kup-kred)), kred
+endop
+
+opcode Track, a, Siikk                 ; one track from its file, with its fader
+Sf, ioff, ilen, kon, kmute xin
+ax     diskin2 Sf, 1, ioff, 1
+       xout ax*a(portk(1-kmute, .02))
+endop
+
+instr 1                                ; the desk. p4: where the song begins, p5: how long it is
+idrop  = p4
+aKi    Track "kick.wav", idrop, p5, 1, gkM1
+aSn    Track "snare.wav", idrop, p5, 1, gkM2
+aHa    Track "hats.wav", idrop, p5, 1, gkM3
+aBa    Track "bass.wav", idrop, p5, 1, gkM4
+aKe    Track "keys.wav", idrop, p5, 1, gkM5
+aPa    Track "pad.wav", idrop, p5, 1, gkM6
+aLe    Track "lead.wav", idrop, p5, 1, gkM7
+aVo    Track "voice.wav", idrop, p5, 1, gkM8
+aRough = (aKi+aSn+aHa+aBa+aKe+aPa+aLe+aVo)*.42
+
+; 1. clean: what nobody needs goes out
+aKi    Step aKi, butterhp:a(aKi, 28*gkCut), gkS1
+aSn    Step aSn, butterhp:a(aSn, 120*gkCut), gkS1
+aHa    Step aHa, butterhp:a(aHa, 450*gkCut), gkS1
+aBa    Step aBa, butterhp:a(aBa, 34*gkCut), gkS1
+aKe    Step aKe, butterhp:a(aKe, 170*gkCut), gkS1
+aPa    Step aPa, butterhp:a(aPa, 210*gkCut), gkS1
+aLe    Step aLe, butterhp:a(aLe, 190*gkCut), gkS1
+ax     butterhp aVo, 95*gkCut
+ax     butterhp ax, 95*gkCut
+ah     butterbr ax, 120, 9
+ah     butterbr ah, 180, 9
+ah     butterbr ah, 300, 9
+ax     = ax+(ah-ax)*a(portk(gkHum, .05))
+kopen  = (rms:k(ax, 20) > .012 ? 1 : 0)   ; and when nobody sings, the microphone is closed
+ax     = ax*a(lagud:k(kopen, .01, .25)*.97+.03)
+aVo    Step aVo, ax, gkS1
+
+; 3. the equalizer: take away first, then add
+ax     pareq aKe, 330, dB(-gkBox), 1.1
+aKe    Step aKe, ax, gkS3
+ax     pareq aSn, 931, dB(-gkRing), 9
+ax     pareq ax, 190, dB(gkBody), 1
+aSn    Step aSn, ax, gkS3
+ax     pareq aVo, 300, dB(-gkBox*.4), 1
+ax     pareq ax, 3300, dB(gkPres), .8
+aVo    Step aVo, ax, gkS3
+ax     pareq aBa, 800, dB(gkBody*1.2), .8
+aBa    Step aBa, ax, gkS3
+
+; 4. the S: only the band in which it hisses is pressed down, and only while it hisses
+ahi    butterhp aVo, 5200
+ahi    butterhp ahi, 5200
+kes    = dbfsamp(rms:k(ahi, 90)+.000001)
+kde    = min(18, max(0, kes-gkEss)*.85)
+kde    lagud kde, .001, .05
+ax     pareq aVo, 5600, dB(-kde), .7, 2  ; the whole top goes down like a shelf, and comes back at once
+aVo    Step aVo, ax, gkS4
+
+; 5. dynamics
+ax, kr1 Press aVo, gkThr, gkRat, .006, .14, gkMake
+ax, kr2 Press ax, gkThr+6, 6, .002, .06, 0
+aVo    Step aVo, ax, gkS5
+aDr    = aKi+aSn+aHa                     ; all drums again, flattened from above and lifted from below, and a little of it beside the original
+aD2, kr3 Press aDr, -34, 8, .003, .09, 15
+aD2    = tanh(aD2)*.5*a(portk(gkTop*gkS5, .03))
+
+; 2. the faders, and left and right. They stand here, because one balances what has been cleaned
+kb     portk gkS2, .03, i(gkS2)
+k1     = 1+(dB(gkV1)-1)*kb
+k2     = 1+(dB(gkV2)-1)*kb
+k3     = 1+(dB(gkV3)-1)*kb
+k4     = 1+(dB(gkV4)-1)*kb
+k5     = 1+(dB(gkV5)-1)*kb
+k6     = 1+(dB(gkV6)-1)*kb
+k7     = 1+(dB(gkV7)-1)*kb
+k8     = 1+(dB(gkV8)-1)*kb
+
+; 6. make room: who steps back for whom?
+akf    follow2 aKi, .002, .11
+kki    downsamp akf
+kdu    = 1-min(.9, kki*2.6*gkDuck)*portk:k(gkS6, .03)
+aBa    = aBa*a(kdu)
+kvo    rms aVo, 14
+kvo    lagud kvo, .02, .3
+kon    = min(1, kvo*12)*gkMroom*portk:k(gkS6, .03)
+ax     butterbp aKe, 2400, 2900
+aKe    = (aKe-ax*a(kon*.8))*a(1-kon*.28)
+ax     butterbp aPa, 2400, 2900
+aPa    = (aPa-ax*a(kon*.85))*a(1-kon*.4)
+ax     butterbp aLe, 2400, 2900
+aLe    = (aLe-ax*a(kon*.7))*a(1-kon*.35)
+
+; left and right
+aL     = 0
+aR     = 0
+a1, a2 pan2 aKi*k1, .5+(gkP1-.5)*kb
+aL     = aL+a1
+aR     = aR+a2
+a1, a2 pan2 aSn*k2, .5+(gkP2-.5)*kb
+aL     = aL+a1
+aR     = aR+a2
+a1, a2 pan2 aHa*k3, .5+(gkP3-.5)*kb
+aL     = aL+a1
+aR     = aR+a2
+a1, a2 pan2 aBa*k4, .5+(gkP4-.5)*kb
+aL     = aL+a1
+aR     = aR+a2
+a1, a2 pan2 aKe*k5, .5+(gkP5-.5)*kb
+aL     = aL+a1
+aR     = aR+a2
+a1, a2 pan2 aLe*k7, .5+(gkP7-.5)*kb
+aL     = aL+a1
+aR     = aR+a2
+a1, a2 pan2 aVo*k8, .5+(gkP8-.5)*kb
+aL     = aL+a1
+aR     = aR+a2
+aL     = aL+aD2*a(k2)
+aR     = aR+aD2*a(k2)
+
+; 7. space, width, sparkle
+ks     portk gkS7, .03, i(gkS7)
+aw     = aPa*k6                          ; the pad gets wide: two copies that wander a little in time
+kw     = gkWide*ks
+ad1    vdelay3 aw, a(11+3*lfo:k(1, .31)), 40
+ad2    vdelay3 aw, a(17+4*lfo:k(1, .23)), 40
+a1, a2 pan2 aw, .5+(gkP6-.5)*kb
+aL     = aL+a1*(1-kw*.45)+ad1*kw*.6
+aR     = aR+a2*(1-kw*.45)+ad2*kw*.6
+asnd   = (aVo*k8*.5+aSn*k2*.35+aKe*k5*.35+aLe*k7*.5)*ks
+apre   delay butterhp:a(asnd, 320), .028
+arL, arR reverbsc apre, apre, .8, 6500
+aL     = aL+arL*gkHall*.55
+aR     = aR+arR*gkHall*.55
+aecho  = (aVo*k8*.45+aLe*k7*.5)*ks*gkEcho
+aeL    init 0
+aeR    init 0
+aeL    delay aecho+aeR*.38, .45
+aeR    delay butterlp:a(aeL, 3200), .45
+aL     = aL+butterhp:a(aeL, 300)*.6
+aR     = aR+butterhp:a(aeR, 300)*.6
+aside  = aL-aR
+ahL    butterhp aL, 5500                 ; a little distortion of the highest octaves only
+ahR    butterhp aR, 5500
+aL     = aL+butterhp:a(tanh(ahL*6), 7000)*.16*gkSpark*ks
+aR     = aR+butterhp:a(tanh(ahR*6), 7000)*.16*gkSpark*ks
+aL     = aL*.42
+aR     = aR*.42
+
+; 8. the master
+aoL    = aL
+aoR    = aR
+amL    butterhp aL, 24
+amR    butterhp aR, 24
+amL    pareq amL, 90, dB(gkTilt*-.7), .7, 1
+amR    pareq amR, 90, dB(gkTilt*-.7), .7, 1
+amL    pareq amL, 6500, dB(gkTilt), .7, 2
+amR    pareq amR, 6500, dB(gkTilt), .7, 2
+kgl    rms amL+amR, 12                    ; the glue: slow, soft, and the same for both sides
+kgl    = max(0, dbfsamp(kgl*.5+.000001)+24)*(1-1/gkGlue)
+kgl    lagud kgl, .03, .25
+kgl    = dB(-kgl+(gkGlue-1)*1.6+gkLoud)
+amL    = amL*a(kgl)
+amR    = amR*a(kgl)
+kpk    max_k max(abs(amL), abs(amR)), 1, 1 ; the limiter looks four milliseconds ahead
+kgn    = min(1, .84/(kpk+.000001))
+kgn    lagud kgn, .12, .0012
+amL    delay amL, .004
+amR    delay amR, .004
+amL    = limit(amL*a(kgn), -.89, .89)
+amR    = limit(amR*a(kgn), -.89, .89)
+aL     Step aoL, amL, gkS8
+aR     Step aoR, amR, gkS8
+
+; how loud are the two, for an ear?
+ak     pareq butterhp:a(aRough, 60), 1500, 1.58, .7, 2
+kA     rms ak, .35
+ak     pareq butterhp:a(aL+aR, 60), 1500, 1.58, .7, 2
+kB     rms ak*.5, .35
+kA     = dbfsamp(kA+.00001)
+kB     = dbfsamp(kB+.00001)
+       chnset kA, "lA"
+       chnset kB, "lB"
+       chnset kr1*gkS5, "rC"
+       chnset kde*gkS4, "rE"
+       chnset (1-kdu), "rD"
+       chnset kon, "rM"
+kse    portk gkAb, .012, i(gkAb)
+kq     = gkEq*limit(kA-kB, -20, 12)      ; equally loud: the louder one is turned down, or up, until both are the same
+kq     portk kq, .3
+aoutL  = aRough+(aL*a(dB(kq))-aRough)*kse
+aoutR  = aRough+(aR*a(dB(kq))-aRough)*kse
+aenv   linsegr 0, .01, 1, .04, 0
+gaL    = gaL+aoutL*aenv
+gaR    = gaR+aoutR*aenv
+endin`;
+export const ROOMC=`instr 90
+       outs limit(gaL*gkVol, -1, 1), limit(gaR*gkVol, -1, 1)
+gaL    = 0
+gaR    = 0
+endin`;
