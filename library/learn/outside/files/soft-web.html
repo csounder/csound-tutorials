@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Csound in a web page</title>
+<!-- soft-web.html: open it over a server, for example  python3 -m http.server -->
+<button id="go">Play</button> <input id="a" type="range" min="0" max="1" step=".001" value=".05">
+<script type="module">
+import { Csound } from "https://cdn.jsdelivr.net/npm/@csound/browser@7.0.0/dist/csound.js";
+const ORC = `
+0dbfs = 1
+instr 1
+  kamt chnget "amount"
+  outall(tone:a(vco2(.3, 220), 100+6000*kamt))
+endin`;
+let cs;
+document.querySelector("#go").onclick = async () => {
+  if (cs) return;
+  cs = await Csound();
+  await cs.setOption("-odac");
+  await cs.compileOrc(ORC);
+  await cs.start();
+  await cs.readScore("i 1 0 3600");
+};
+document.querySelector("#a").oninput = e => cs?.setControlChannel("amount", +e.target.value);
+</script></html>
