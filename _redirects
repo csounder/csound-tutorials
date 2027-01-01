@@ -308,6 +308,10 @@
 /mix  /catalog/mix/  302
 /master  /catalog/master/  302
 /contest  /catalog/contest/  302
+/listen  /library/listen/  302
+/concert  /library/concert/  302
+/portfolio  /library/portfolio/  302
+/assign  /library/assign/  302
 /garden  /catalog/stroll/  302
 /spirals  /catalog/spirals/  302
 /workshop  /library/learn/workshop/  302

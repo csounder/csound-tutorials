@@ -19,7 +19,7 @@ async function render(code){await need();const log=[],ac=new AudioContext({sampl
   const F=files();for(const n in F)if(code.includes(n))await cs.fs.writeFile(n,b64(F[n]));
   const opt='-o out.wav -W -f -m0 -d',own=(code.match(/<CsOptions>([\s\S]*?)<\/CsOptions>/)||[])[1]||'',keep=(own.match(/--(?:omacro|smacro):\S+/g)||[]).join(' ');
   code=/<CsOptions>/.test(code)?code.replace(/(<CsOptions>)[\s\S]*?(<\/CsOptions>)/,(_,a,z)=>`${a}\n${opt} ${keep}\n${z}`):code.replace('<CsInstruments>',`<CsOptions>\n${opt}\n</CsOptions>\n<CsInstruments>`);
-  const z=code.lastIndexOf('</CsInstruments>');code=code.slice(0,z)+`\ninstr 9998\nif timeinsts() > ${LONG} then\n event "e", 0, 0\nendif\nendin\nschedule 9998, 0, -1\n`+code.slice(z);
+  const z=code.lastIndexOf('</CsInstruments>');code=code.slice(0,z)+`\ninstr 9998\nif timeinsts() > ${LONG} then\n event "e", 0, 0\nendif\nendin\nschedule 9998, 0, ${/^[ \t]*s\b/m.test(code.slice(z))?LONG+1:-1}\n`+code.slice(z);
   if(await cs.compileCSD(code,1)!==0)throw Error('Csound could not read this code.\n'+errs(log));
   const done=new Promise(ok=>{cs.on('renderEnded',ok);cs.on('realtimePerformanceEnded',ok)});if(await cs.start()!==0)throw Error('Csound could not start.\n'+errs(log));await Promise.race([done,new Promise((_,n)=>setTimeout(()=>n(Error('Csound needs too long for this place. Try a box further up.')),45000))]);await cs.reset();const w=await cs.fs.readFile('out.wav');if(!w||w.length<500)throw Error('Csound made no sound.');
   /* from the first moment in which something happens, eight seconds */
