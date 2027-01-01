@@ -183,3 +183,24 @@ ${OUT}`};
 I[2]=I[2].replace('ifn    ftgentmp 0, 0, 4096, -2, 0\n','').replace(/in1, in2, ifn xin/,'ia, ic, ifn xin').replace('1, in1*64+in2, ifn','1, ia*64+ic, ifn').replace('1, in2*64+in1, ifn','1, ic*64+ia, ifn');
 export const ORC=Object.values(I).join('\n\n');
 export const prune=u=>Object.entries(I).filter(([k])=>u.has(+k)).map(([,v])=>v).join('\n\n');
+
+/* the left stick: where it is, there is the orchestra. live: from the page; otherwise from the score */
+export const LEFT=live=>`instr 89                             ; the left stick. It takes the whole orchestra in its hand: left and right is the place, high and low is the loudness
+${live?`kx     port limit(chnget:k("lx"), 0, 1), .05, .5
+ky     port limit(chnget:k("ly"), 0, 1), .05, .7
+kon    port chnget:k("lon"), .05, 0
+kroom  = gkRoom`:`kx     port gkLx, .03, .5
+ky     port gkLy, .03, .7
+kon    = 1
+kroom  = i(gkRoom)`}
+amid   = (gaL+gaR)*.5
+aside  = (gaL-gaR)*.5*(1-.8*abs(2*kx-1))     ; at the side, the orchestra stands closer together
+aL     = amid*cos(kx*1.5708)*1.414+aside
+aR     = amid*sin(kx*1.5708)*1.414-aside
+aL     tone aL, 1500+13500*ky*ky             ; who plays softly and far away, sounds darker
+aR     tone aR, 1500+13500*ky*ky
+kloud  = .07+1.4*ky^1.7
+gaL    = gaL*(1-kon)+aL*kloud*kon
+gaR    = gaR*(1-kon)+aR*kloud*kon
+gkRoom = kroom*(1+kon*2*(1-ky))              ; and there is more hall around it
+endin`;

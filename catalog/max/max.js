@@ -1,5 +1,5 @@
 /* Csound to the Max, the lab of Max Mathews: the table look-up oscillator, scanned synthesis, phasor filters, the electronic violin, the conductor, the patch bay. Dr.B & Dr.C, December 30, 2026 */
-import{$,$$,clamp,r3,say,nm,canvas,at,rnd}from'./core.js';import{shop,F,MI,L2}from'./shop.js';import{ORC,prune}from'./orc.js';import{scan,PHYS}from'./scan.js';import{cond}from'./cond.js';import{patch}from'./patch.js';
+import{$,$$,clamp,r3,say,nm,canvas,at,rnd}from'./core.js';import{shop,F,MI,L2}from'./shop.js';import{ORC,prune,LEFT}from'./orc.js';import{scan,PHYS}from'./scan.js';import{cond}from'./cond.js';import{patch}from'./patch.js';
 const num=s=>String(s||'').split(/[\s,;]+/).map(Number).filter(x=>isFinite(x)).slice(0,12);
 /* ---- the drawn waves ---- */
 export const WAVES={sine:['A sine wave',x=>Math.sin(2*Math.PI*x)],saw:['A sawtooth',x=>1-2*x],square:['A square',x=>x<.5?1:-1],tri:['A triangle',x=>1-4*Math.abs(((x+.25)%1)-.5)],horn:['Five harmonics',x=>[.6,1,.7,.5,.3].reduce((a,h,i)=>a+h*Math.sin(2*Math.PI*x*(i+1)),0)],mount:['Mountains',x=>Math.sin(2*Math.PI*x)*.5+Math.sin(2*Math.PI*x*3+1)*.3+Math.sin(2*Math.PI*x*7+2)*.22+Math.sin(2*Math.PI*x*12)*.12]};
@@ -44,7 +44,7 @@ export const PIECES={
  suite:['A Suite for Max',()=>[...[60,62.4,64.9,67.2,69.8,72,74.5,77].map((m,i)=>N('table',i*.5,m,{d:.48,z:.4,wk:'tri',n:4,ip:0,pan:.3+.05*i})),N('scan',4,38,{d:15,net:1,first:'hit',stif:.3,tire:.25,z:.46}),N('scan',9,57,{d:10,net:3,path:'seven',first:'hit',stif:.3,z:.33,pan:.7}),N('bank',12,48,{d:24,ex:2,iv:'0 7 16',iv2:'-4 8 15',rate:3,dec:3,n:12,z:.5}),N('violin',17,65,{d:15,mel:'0:3 2 4 7:4 5 4 0:2 -1 2 4:5',z:.6}),N('bank',30,44,{d:12,ex:0,iv:'0 7 12',dec:9,n:12,z:.5}),N('violin',32,69,{d:14,mel:'3:2 0 -2 0:3 5 3 0:2 -2 -4:2 -5:5',z:.58,sing:.5}),N('scan',36,32,{d:16,net:2,path:'spiral',first:'two',stif:.45,tire:.25,z:.46,hand:.35}),...[77,74.5,72,69.8,67.2,64.9,62.4,60].map((m,i)=>N('table',45+i*.62,m,{d:.6,z:.34,wk:'tri',n:4,ip:0,pan:.7-.05*i})),N('table',50.2,48,{d:5,z:.4,wk:'sine',n:8,ip:2})]]};
 /* ---- the lab ---- */
 const R={},LAB={table:()=>tone,scan:()=>net,bank:()=>res,violin:()=>vio};
-const S=shop({key:'drb-max',ext:'mx',name:'to-the-max',film:'Csound to the Max',lab:'the lab of Max Mathews',file:'mathews',K,parts,ORC,liveOrc:ORC+'\n\n'+PHYS.orc,prune,PIECES,ink,LAB,rooms:R,first:'suite',room:[.86,8500],nums:[1,2,3,4,5,6,7,8,9,20,21,30],frees:k=>{SC?.free(k);CO?.free(k);PB?.free(k)}});
+const S=shop({key:'drb-max',ext:'mx',name:'to-the-max',film:'Csound to the Max',lab:'the lab of Max Mathews',file:'mathews',K,parts,ORC,liveOrc:ORC+'\n\n'+PHYS.orc+'\n\n'+LEFT(1),prune,PIECES,ink,LAB,rooms:R,first:'suite',room:[.86,8500],nums:[1,2,3,4,5,6,7,8,9,20,21,30],frees:k=>{SC?.free(k);CO?.free(k);PB?.free(k)}});
 const{X,solo,form,stopLive}=S;let SC,CO,PB;
 /* 1. the table */
 const tone=mk('table',{hz:F(45),d:3.5,n:4,z:.55});let speed=0,ptr=0,praf=0;
