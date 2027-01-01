@@ -45,7 +45,7 @@ cv.onpointerdown=e=>{if(e.button)return;e.preventDefault();cv.focus({preventScro
  if(y>G.r0&&y<G.r1){act={m:'head'};if(play)halt();head=Math.max(0,Sx(x));return draw()}
  if(y>=G.r1){const k=knob(x,y);if(!k)return say('Down here is the loudness. Pull at the beginning or at the end of a line.');act={m:'db',was:snap(),k};if(!sel.has(k[0]))sel=new Set([k[0]]);return done()}
  if(tool==='rub'){act={m:'rub',was:snap(),n:0};return rub(x,y)}
- if(tool==='pick'){const q=hit(x,y);if(q){if(!sel.has(q.id)){if(!e.shiftKey)sel.clear();family(q).forEach(z=>sel.add(z.id))}act={m:'move',x,y,was:snap(),src:structuredClone(picked())}}else{if(!e.shiftKey)sel.clear();act={m:'frame',x,y,X:x,Y:y}}return done()}
+ if(tool==='pick'){const q=hit(x,y),pl=picked();if(!q&&pl.length>1&&!e.shiftKey&&Sx(x)>=Math.min(...pl.map(z=>z.s))&&Sx(x)<=Math.max(...pl.map(z=>z.s+z.d))&&Qy(y)>=Math.min(...pl.map(z=>z.i))-1&&Qy(y)<=Math.max(...pl.map(hi))+1){act={m:'move',x,y,was:snap(),src:structuredClone(pl)};return done()}if(q){if(!sel.has(q.id)){if(!e.shiftKey)sel.clear();family(q).forEach(z=>sel.add(z.id))}act={m:'move',x,y,was:snap(),src:structuredClone(picked())}}else{if(!e.shiftKey)sel.clear();act={m:'frame',x,y,X:x,Y:y}}return done()}
  act={m:'draw',s:Math.max(0,Sx(x)),q:Qy(y)};ghost=[]};
 const rub=(x,y)=>{const q=hit(x,y);if(q){S.ev=S.ev.filter(z=>z!==q);act.n++;draw()}};
 cv.onpointermove=e=>{if(!act)return;const[x,y]=xy(e);if(act.m==='head'){head=Math.max(0,Sx(x));return draw()}if(act.m==='rub')return rub(x,y);if(act.m==='db'){const q=S.ev.find(z=>z.id===act.k[0]);if(q)q[act.k[1]]=Dy(y);return draw()}if(act.m==='frame'){act.X=x;act.Y=y;return draw()}
