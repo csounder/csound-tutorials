@@ -2,7 +2,7 @@
 import{$,$$,clamp,v,r3,es,mm,say,nm,rnd,dl,system,CSD,canvas,at}from'./core.js';
 import*as M from'./m5.js';import{render,writeWav,readWav}from'./space.js';import{DECKS,mixture,st,dur,n2}from'./decks.js';import{RIS}from'./risset.js';
 const INK='#10132b',GOLD='#ffd21f',PAPER='#f4e6c1',COL=['#ffd21f','#7fe0b0','#ff8f6b','#8fb6ff','#e39bff','#fff'],ins=n=>COL[(n-1)%COL.length],hz=M.hzOf,f4=M.f4;
-const mk=k=>{const[t,x]=DECKS[k]();return{musicv:1,title:t,text:x,vol:k==='numerology'?.75:k==='secondlaw'?.8:.6}},fresh=()=>({musicv:1,title:'',by:'',room:.12,vol:.6,old:0,text:DECKS.first()[1]});
+const mk=k=>{const[t,x]=DECKS[k]();return{musicv:1,title:t,text:x,vol:k==='numerology'?.75:k==='secondlaw'?.8:k==='masquerades'?.75:.6}},fresh=()=>({musicv:1,title:'',by:'',room:.12,vol:.6,old:0,text:DECKS.first()[1]});
 const OS=u=>/OS/.test(u.op);let X=null,T=null,ROWS=new Map,PM=4,UI=0,UU=null,FF=0,lit=-1,code='';
 function build(){const S=X.S;T=M.translate(S.text);PM=M.pmax(T);ROWS=new Map;if(!T.I.some(i=>i.n===UI)){UI=T.I[0]?.n||0;UU=null}if(!T.F.some(f=>f.f===FF))FF=T.F[0]?.f||0;code=T.I.map(i=>{const r=[],c=M.instr(i,T.sr,S.old,i.n,r);for(const[u,l]of r)ROWS.set(u.s,(ROWS.get(u.s)||[]).concat(l));return c}).join('\n\n')}
 /* ---- Csound ---- */
