@@ -315,6 +315,7 @@
 /limits  /catalog/limits/  302
 /drop  /catalog/drop/  302
 /models /library/models/ 302
+/learns /catalog/learns/ 302
 /story  /catalog/story/  302
 /napkin  /catalog/story/  302
 /adlib  /catalog/adlib/  302
