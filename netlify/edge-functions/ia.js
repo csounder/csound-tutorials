@@ -1,7 +1,7 @@
 /* /ia/PACK?z=PACK44.zip&f=folder/name.wav : one sound out of a zip of the One Laptop per Child library at the Internet Archive.
    Some of their servers break off when they unpack a file, so this reads only the part of the zip that holds the sound
    and hands it on as it is. The page unpacks it. Only the packs of this library are served. */
-const PACKS = new Set('/*IDS*/'.split(' '));
+const PACKS = new Set('AdamKeshen AkitoVanTroyer AndresCabrera AndrewSorkin AnthonyKozar BT Berklee44Barkovich Berklee44BoulangerFX Berklee44Forsyth Berklee44v1 Berklee44v10 Berklee44v11 Berklee44v12 Berklee44v13 Berklee44v14 Berklee44v15 Berklee44v16 Berklee44v2 Berklee44v3 Berklee44v4 Berklee44v5 Berklee44v6 Berklee44v7 Berklee44v8 Berklee44v9 Boulanger44CsoundBookSelected Boulanger44SystemSounds BoulangerAruba BoulangerColette BoulangerMarion BoulangerPhilip BoulangerTamTamReplacements ChenSokolovsky ColmanOReilly DavePhillips DavidCronkite DianeDouglas ElaineWalker EshanKhadaroo FlavioGaete FlavioTony GabrielPulido GregoryTripi JacobJoaquin JayLeboeuf JeanLucCohen JeremyZuckerman Johnffitch JonathanBailey JonathanHakakian JooWonPark KeithMcMillen LisaLim LouCohen MarkDorflinger MattLange MatthewDavidson MichaelBechard MichaelBierylo MihirSarkar MikeDiMattia NilsVanOttorloo NimalanYoganatha OpenPathMusic44V1 OpenPathMusic44V2 OpenPathMusic44V3 OpenPathMusic44V4 OpenPathMusic44V5 PeimanKhosravi PrentRodgers RistoHolopainen RommelMolina SandroRebel StephenMacLean TamTamDrumKits TimMortimer TrevorBresaw olpcStartup44Boulanger tamtam44old'.split(' '));
 const no = (t, s = 404) => new Response(t, { status: s, headers: { 'access-control-allow-origin': '*' } });
 const plain = s => s.replace(/[^\x20-\x7e]+/g, '?');
 
