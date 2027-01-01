@@ -1,5 +1,5 @@
 /* Csound Modulations: two sines, eight recipes, a bell that begins to sing, sounds that fly, and an octave that is not an octave. After ideas of John Chowning, all notes are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.03,d-c)),PHI=(1+Math.sqrt(5))/2;
 const evt=(s,i,hz,d,z,pan,x='',tab)=>({s:r3(s),d:r3(d),hz,i,tab,row:(a,c)=>`i ${i} ${r3(a)} ${D(d,c)} ${r3(c)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${r3(hz)} ${r3(d)}${x?' '+x:''}`});
 /* Bessel functions: how strong is each partial */
@@ -42,7 +42,7 @@ export const K={
  fly:{t:'A flight',c:'#7fe0d0',f:()=>({hz:F(60),d:9,z:.6,pa:'loop',so:'tick',n:1,ro:1}),s:[['d','Length',1,60,.5,'s'],['n','How often it flies there',1,12,1]],m:[['pa','The path',[...Object.entries(PATHS).map(([k,v])=>[k,v[0]]),['my','the one that I have drawn']]],['so','What flies',Object.entries(SRC).map(([k,v])=>[k,v[0]])],['ro','Distance',[[1,'with the room around it'],[0,'only softer']]]]},
  gold:{t:'Out of one number',c:'#ffb35c',f:()=>({hz:220,d:50,z:.6,ra:r3(PHI),n:22,oc:5,ix:1.4,sd:1}),s:[['d','Length',6,240,1,'s'],['ra','The number',1.3,2.4,.001],['n','How many tones',3,60,1],['oc','How high it climbs',1,8,1],['ix','Brightness (the index)',0,4,.05],...S5],m:[]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={tone:tuneParts,voice:voiceParts,fly:flyParts,gold:goldParts},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
+const PF={tone:tuneParts,voice:voiceParts,fly:flyParts,gold:goldParts},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s&&t<o.s+o.d+3;for(const e of parts(o)){const now=on&&t-o.s>=e.s&&t-o.s<e.s+e.d,a=X+e.s*px,w=Math.max(2,e.d*px),c=now?'#fff':K[o.k].c;if(o.k==='fly'){g.strokeStyle=c;g.lineWidth=2.5;g.globalAlpha=now?1:.8;g.beginPath();samp(pathOf(o)).forEach((p,k)=>{const xx=a+w*k/64,yy=y(e.hz)-p[0]*14;k?g.lineTo(xx,yy):g.moveTo(xx,yy)});g.stroke()}else{const G=g.createLinearGradient(a,0,a+w,0);const up=o.k==='gold';G.addColorStop(0,up?'#00000000':c);G.addColorStop(up?.45:.1,c);G.addColorStop(1,'#00000000');g.fillStyle=G;g.globalAlpha=now?1:.7;const r=e.row(0,0).split(' '),h=o.k==='voice'?6:4;g.fillRect(a,y(e.hz)-h/2,w,h);if(o.k!=='voice'){const q=o.k==='tone'?+r[10]:+r[9];g.globalAlpha*=.35;for(let n=1;n<4;n++){const f=e.hz*(1+n*q);if(f<9000)g.fillRect(a,y(f)-1,w*(.8-.2*n),2)}}}}g.globalAlpha=1}
 const N=(k,s,o)=>mk(k,{s,...o});
 export const PIECES={
@@ -51,3 +51,5 @@ export const PIECES={
  voice:['Somebody Steps Out of the Bell',()=>[N('voice',0,{d:20,ch:'fifth',hz:F(53)}),N('voice',19,{d:18,ch:'dark',hz:F(55),u0:1,u1:1,n:3,v0:2.4,v1:.8}),N('voice',37,{d:14,ch:'wide',hz:F(57),u0:1,u1:0,v0:1,v1:0})]],
  fly:['Four Flights',()=>[N('fly',0,{d:7,pa:'by',so:'bee'}),N('fly',7.5,{d:9,pa:'loop',so:'tick'}),N('fly',17,{d:10,pa:'insect',so:'glass',z:.5}),N('fly',27.5,{d:10,pa:'spiral',so:'drum'})]],
  gold:['An Octave That Is Not One',()=>[N('gold',0,{d:64,n:30})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

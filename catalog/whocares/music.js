@@ -1,5 +1,5 @@
 /* Who Cares If You Csound? After ideas of Milton Babbitt: a clock with twelve tones, four voices and twelve lamps, a voice that becomes a bird, a serial jazz band, a hundred small ensembles. Dr.B & Dr.C, December 30, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.03,d-c)),mod=(a,n=12)=>((a%n)+n)%n,PN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],HUE=p=>`hsl(${p*30},85%,68%)`,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const LC=['#ffd21f','#7cc0ff','#ff9fb2','#8fe0c4'];
 /* ---- rows ---- */
@@ -62,7 +62,7 @@ export const K={
  ens:{t:'Small ensembles',c:'#c9b3ff',f:()=>({hz:F(60),d:30,z:.62,tri:'bdf',si:.35,sd:1}),set:o=>{delete o.li},s:[['d','Length',2,180,1,'s'],['si','Silence between them',0,2.5,.05,'s'],['sd','Others',1,99,1]],m:[triSel]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
 const PF={clock:clockParts,arr:arrParts,echo:echoParts,band:bandParts,ens:ensParts};let PM_=new WeakMap;
-export const parts=o=>PF[o.k](o);const cache=new Map,seenParts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>60)cache.clear();cache.set(q,parts(o))}return cache.get(q)};
+const parts0=o=>PF[o.k](o);const cache=new Map,seenParts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>60)cache.clear();cache.set(q,parts(o))}return cache.get(q)};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s&&t<o.s+o.d;for(const e of seenParts(o)){const q=e.i===7?y(48+(e.row(0,0).endsWith(' 0')?0:8)):y(e.hz),now=on&&t-o.s>=e.s&&t-o.s<e.s+e.d;g.globalAlpha=now?1:.62;if(now)g.fillStyle='#fff';else g.fillStyle=K[o.k].c;const W=Math.max(2,Math.min(e.d,e.i===7?.05:9)*px);if(e.i===3){g.beginPath();g.arc(X+e.s*px,q,now?4:2.4,0,7);g.fill()}else g.fillRect(X+e.s*px,q-(e.i===2?2:1.4),W,e.i===2?4:2.8)}g.globalAlpha=1}
 /* ---- small pieces ---- */
 const N=(k,s,o)=>mk(k,{s,...o});
@@ -73,3 +73,5 @@ export const PIECES={
  echo:['She Becomes a Bird',()=>[N('echo',0,{d:18,bird:0,sd:2,tp:2}),N('echo',18,{d:20,bird:.35,sd:2,tp:3,hz:F(71)}),N('echo',38,{d:22,bird:.7,sd:2,tp:4,hz:F(72)}),N('echo',60,{d:12,bird:1,sd:2,tp:4,hz:F(72),z:.45})]],
  band:['Everybody Set',()=>[N('band',0,{d:44,bpm:184,den:.62,sd:2})]],
  ens:['Forty Little Doors',()=>[N('ens',0,{d:44,si:.35,sd:7})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

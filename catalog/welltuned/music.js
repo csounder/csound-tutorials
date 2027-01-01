@@ -1,5 +1,5 @@
 /* The Well-Tuned Csound: clouds over a piano tuned in fifths and sevenths, a room full of standing tones, a tune that goes through the history of tuning, steps without an octave, and overtones of overtones. After ideas of La Monte Young, Ben Johnston, Wendy Carlos and Kyle Gann, all tunes, chords and sounds are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.02,d-c));
 export const evt=(s,i,hz,d,z,pan,x='',c='#ffd21f')=>({s:r3(s),d:r3(d),hz,i,c,row:(a,q)=>`i ${i} ${r3(a)} ${D(d,q)} ${r3(q)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${(+hz).toFixed(4)} ${r3(d)}${x!==''?' '+x:''}`});
 const pick=(R,l)=>l[Math.floor(R()*l.length)],C=x=>1200*Math.log2(x),fold=x=>{while(x>=2)x/=2;while(x<1)x*=2;return x};export const cents=C,octave=fold;
@@ -40,7 +40,7 @@ export const K={
  step:{t:'Steps without an octave',c:'#b9a5ff',f:()=>({hz:F(48),d:20,z:.6,c:77.965,tp:.32,sd:1}),s:[['d','Length',3,180,1,'s'],['c','One step, in cents',30,130,.1],['tp','Tempo: one short tone',.12,1.2,.01,'s'],S5],m:[]},
  ring:{t:'Overtones of overtones',c:'#7fe0d0',f:()=>({hz:F(51),d:24,z:.6,mx:8,tp:.24,sd:1}),s:[['d','Length',3,240,1,'s'],['mx','How many overtones',3,8,1],['tp','Tempo: one short tone',.08,1,.01,'s'],S5],m:[]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={cloud:cloudP,stand:standP,hymn:hymnP,step:stepP,ring:ringP},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+1))}return cache.get(q)};
+const PF={cloud:cloudP,stand:standP,hymn:hymnP,step:stepP,ring:ringP},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+1))}return cache.get(q)};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s;for(const e of parts(o)){const now=on&&t-o.s>=e.s&&t-o.s<e.s+Math.max(.1,e.i===1?.25:e.d),a=X+e.s*px,z=+e.row(0,0).split(' ')[5],w=Math.max(2,(e.i===1?.35:e.d*.94)*px),h=2+8*z;g.fillStyle=now?'#ffffff':e.c;if(e.i===2){const q=e.row(0,0).split(' ').map(Number);for(let i=0;i<60;i++){const u=i/60,s=u*u*(3-2*u),A=Math.abs(Math.cos(6.28318*e.hz*(q[9]+(q[11]-q[9])*s)*7.3/343+e.hz*.37))*Math.abs(Math.cos(6.28318*e.hz*(q[10]+(q[12]-q[10])*s)*5.1/343+e.hz*.629));g.globalAlpha=.1+.8*A;g.fillRect(a+u*w,y(e.hz)-1-4*A,w/60+1,2+8*A)}}else{g.globalAlpha=now?1:.75;g.fillRect(a,y(clamp(e.hz,34,8000))-h/2,w,h)}}g.globalAlpha=1}
 const N=(k,s,o)=>mk(k,{s,...o});
 export const PIECES={
@@ -50,3 +50,5 @@ export const PIECES={
  hymn:['One Tune, Five Centuries',()=>[N('hymn',0,{d:95,a:0,b:4,n:5})]],
  step:['Alpha, Beta, Gamma',()=>[N('step',0,{d:14,c:77.965}),N('step',15,{d:14,c:63.833,sd:3}),N('step',30,{d:14,c:35.099,sd:6})]],
  ring:['The Ground Moves',()=>[N('ring',0,{d:45,sd:2})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

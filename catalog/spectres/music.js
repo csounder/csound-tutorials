@@ -1,5 +1,5 @@
 /* Csound Spectres: a tone that becomes an orchestra, a line between breath and tone, a way from one spectrum to another, music that breathes, and tones that two others bring along. After ideas of Gérard Grisey, Tristan Murail and Kaija Saariaho, all notes and numbers are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.03,d-c));
 const evt=(s,i,hz,d,z,pan,x='')=>({s:r3(s),d:r3(d),hz,i,row:(a,c)=>`i ${i} ${r3(a)} ${D(d,c)} ${r3(c)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${r3(hz)} ${r3(d)}${x?' '+x:''}`});
 export const PLY=['flute','clarinet','string','horn','harmonic'],PC=['#8fd0ff','#ffb35c','#ff9fd0','#ffd21f','#ffffff'];
@@ -31,7 +31,7 @@ export const K={
  breath:{t:'It breathes',c:'#ff9fd0',f:()=>({hz:F(28),d:30,z:.6,n:2,x:1,sd:1}),s:[['d','Length',4,240,1,'s'],['n','How many breaths',1,20,1],['x','How deep',.2,1,.01],S5],m:[]},
  ring:{t:'Sums and differences',c:'#b9a5ff',f:()=>({hz:F(57),d:14,z:.6,h2:6.3,h3:10.7,q:2,n:3,st:.4,sd:1}),s:[['d','Length',2,120,.5,'s'],['n','How many chords',1,16,1],['h2','The other tone, in half-tones, first',.1,24,.1],['h3','The other tone, last',.1,24,.1],['q','How many generations',1,4,1],['st','How late they come',0,2,.02,'s']],m:[]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={unf:unfParts,axis:axParts,bridge:brParts,breath:breParts,ring:ringParts},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
+const PF={unf:unfParts,axis:axParts,bridge:brParts,breath:breParts,ring:ringParts},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s;for(const e of parts(o)){const now=on&&t-o.s>=e.s&&t-o.s<e.s+e.d,a=X+e.s*px,w=Math.max(2,e.d*px),q=e.row(0,0).split(' '),z=+q[5];if(e.i===4){for(let i=0;i<12;i++){const A=q[9]-700,B=q[10]-700,[r0,l0]=mid(A,B,i,+q[11]),[r1,l1]=mid(A,B,i,+q[12]);if(e.hz*r0>8000)continue;g.strokeStyle=now?'#fff':'#7fe0d0';g.globalAlpha=.2+.6*(l0+l1)/2;g.lineWidth=1+2.5*(l0+l1)/2;g.beginPath();g.moveTo(a,y(e.hz*r0));g.lineTo(a+w,y(e.hz*r1));g.stroke()}}else if(e.i===3){const h0=3+22*(1-q[9]),h1=3+22*(1-q[10]);g.globalAlpha=.45;g.fillStyle=now?'#fff':'#8fd0ff';g.beginPath();g.moveTo(a,y(e.hz)-h0/2);g.lineTo(a+w,y(e.hz)-h1/2);g.lineTo(a+w,y(e.hz)+h1/2);g.lineTo(a,y(e.hz)+h0/2);g.fill()}else{g.globalAlpha=.9;const G=g.createLinearGradient(a,0,a+w,0),c=now?'#ffffff':e.i===1?'#ff5b3c':PC[+q[9]];G.addColorStop(0,c);G.addColorStop(1,e.i===1?'#00000000':c+'55');g.fillStyle=G;g.fillRect(a,y(e.hz)-1-2*z,w,2+4*z)}}g.globalAlpha=1}
 const N=(k,s,o)=>mk(k,{s,...o});
 export const PIECES={
@@ -41,3 +41,5 @@ export const PIECES={
  bridge:['A Bell on Its Way to Brass',()=>[N('bridge',0,{d:24,a:1,b:0,n:8}),N('bridge',24,{d:22,a:0,b:1,n:7,or:'1',hz:F(40)}),N('bridge',47,{d:14,a:3,b:4,n:1})]],
  breath:['Three Breaths',()=>[N('breath',0,{d:51,n:3})]],
  ring:['Two, and Their Children',()=>[N('ring',0,{d:12,n:2,q:1}),N('ring',12,{d:12,n:3,q:2,h2:10.7,h3:4.3}),N('ring',24,{d:16,n:4,q:3,h2:3.1,h3:13.4})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

@@ -1,5 +1,5 @@
 /* MiCsound: figures of tiny sounds, seen from near and from far. After ideas of Horacio Vaggione, all figures, sounds and numbers are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 const r4=x=>+(+x).toFixed(4);
 export const KN=['a string','a skin','a click','a hiss','metal','glass'],KC=['#ffd21f','#ff8f5a','#ffffff','#8fd0ff','#b9a5ff','#7fe0d0'];
 /* a particle: t when (seconds), d how long, k what, m half-tones above the pitch of the object, v how loud, p where, r backwards, g glide, w ears */
@@ -33,7 +33,7 @@ export const K={
  near:{t:'A glitter, and a blow',c:'#ff8f5a',f:()=>({hz:F(52),d:20,z:.6,n:3,x:.5,sd:1}),s:[['d','Length',3,90,.5,'s'],['n','How many blows',0,16,1],['x','How dense the glitter is',0,1,.01],S5],m:[]},
  oper:{t:'An object and its children',c:'#b9a5ff',f:()=>({hz:F(52),d:14,z:.6,a:.7,gap:.35,P:FIG,L:[['back',.5],['up',.5],['stut',.6],['doub',.4],['press',.6]],sd:1}),s:[['d','Length',1,90,.5,'s'],['a','The first one lasts',.06,4,.01,'s'],['gap','Pause between them',0,3,.05,'s'],S5],m:[]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={zoom:zoomP,mont:montP,wide:wideP,near:nearP,oper:operP},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+.6).slice(0,4200))}return cache.get(q)};
+const PF={zoom:zoomP,mont:montP,wide:wideP,near:nearP,oper:operP},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+.6).slice(0,4200))}return cache.get(q)};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s;for(const e of parts(o)){const q=e.q,now=on&&t-o.s>=e.s&&t-o.s<e.s+Math.max(.08,e.d),a=X+e.s*px,w=Math.max(2,e.d*px),Y=y(clamp(e.hz*(q.k===3?6:q.k===2?4:1),34,7000)),h=1.5+7*Math.min(1,q.v);g.globalAlpha=now?1:.35+.6*Math.min(1,q.v);g.fillStyle=now?'#ffffff':KC[q.k];g.beginPath();if(q.r){g.moveTo(a,Y);g.lineTo(a+w,Y-h);g.lineTo(a+w,Y+h)}else{g.moveTo(a,Y-h);g.lineTo(a+w,Y);g.lineTo(a,Y+h)}g.fill()}g.globalAlpha=1}
 const N=(k,s,o)=>mk(k,{s,...o});
 export const PIECES={
@@ -43,3 +43,5 @@ export const PIECES={
  wide:['The Room Between the Ears',()=>[N('wide',0,{d:24})]],
  near:['Glitter and Blows',()=>[N('near',0,{d:34,n:5,x:.5,sd:7})]],
  oper:['A Family',()=>[N('oper',0,{d:12}),N('oper',12.5,{d:16,a:1.2,L:[['scat',.7],['swap',.8],['down',.6],['stut',.8],['wide',.8],['thin',1]],sd:4})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

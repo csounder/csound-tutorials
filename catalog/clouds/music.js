@@ -1,5 +1,5 @@
 /* Csound Clouds: after ideas of György Ligeti. A cloud of tones with moving edges, a canon that nobody can follow, a hundred metronomes, fingers that are too fast. All tones are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.03,d-c)),mod=(a,n=12)=>((a%n)+n)%n,PN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],COLS=['strings','flutes','clarinets','horns','harmonics'],SET=['all twelve tones','only the white keys','only the black keys','only one diminished chord'],IN=[[0,1,2,3,4,5,6,7,8,9,10,11],[0,2,4,5,7,9,11],[1,3,6,8,10],[0,3,6,9]];
 export const TC=[[255,196,120],[150,226,255],[190,170,255],[255,150,120],[235,255,245]],tint=(c,a=1)=>{c=clamp(c,0,3.999);const n=Math.floor(c),f=c-n,x=[0,1,2].map(i=>Math.round(TC[n][i]+(TC[n+1][i]-TC[n][i])*f));return`rgba(${x},${a})`};
 const evt=(s,i,hz,d,z,pan,x='')=>({s:r3(s),d:r3(d),hz,i,row:(a,c)=>`i ${i} ${r3(a)} ${D(d,c)} ${r3(c)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${r3(hz)} ${r3(d)}${x?' '+x:''}`});
@@ -35,7 +35,7 @@ export const K={
  cont:{t:'Fast fingers',c:'#c9b3ff',f:()=>({hz:F(67),d:20,z:.6,a:'third',b:'five',sp:16,ev:1.4,of:0,wh:'cem',sd:1}),s:[['d','Length',2,120,1,'s'],['sp','Keys in a second, for each hand',2,28,.5],['ev','A finger moves on after',0,6,.1,'s'],...S5],m:[['a','Right hand',[...Object.entries(HANDS2).map(([k,v])=>[k,v[0]]),['my','as it was played']]],['b','Left hand, the other way round',[...Object.entries(HANDS2).map(([k,v])=>[k,v[0]]),['my','as it was played']]],['of','The hands',[[0,'at the same moment'],[1,'one after the other']]],['wh','On',[['cem','a harpsichord'],['two','a harpsichord, with the small strings'],['org','an organ']]]]},
  air:{t:'What is left',c:'#cfd8dc',f:()=>({hz:F(60),d:16,z:.6,wh:'both'}),s:[['d','Length',3,60,1,'s']],m:[['wh','What',[['both','breath, and brushed strings'],['air','only breath'],['str','only brushed strings']]]]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={cloud:cloudParts,loom:loomParts,choir:choirParts,clocks:clockParts,cont:contParts,air:breathParts},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
+const PF={cloud:cloudParts,loom:loomParts,choir:choirParts,clocks:clockParts,cont:contParts,air:breathParts},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s&&t<o.s+o.d+2;for(const e of parts(o)){const now=on&&t-o.s>=e.s&&t-o.s<e.s+e.d,hz=e.i===4?e.hz*.6:e.hz,a=X+e.s*px,w=Math.max(1.6,e.d*px);if(e.i===1&&o.k!=='cont'){const q=e.row(0,0).split(' ');const G=g.createLinearGradient(a,0,a+w,0);G.addColorStop(0,tint(+q[8],0));G.addColorStop(Math.min(.49,+q[10]/e.d),tint(+q[8],now?.95:.5));G.addColorStop(Math.max(.51,1-q[11]/e.d),tint(+q[9],now?.95:.5));G.addColorStop(1,tint(+q[9],0));g.fillStyle=G;g.fillRect(a,y(hz)-2,w,4)}else if(e.i===5){g.globalAlpha=now?.35:.2;g.fillStyle=K[o.k].c;g.fillRect(a,y(hz)-18,w,36);g.globalAlpha=1}else{g.globalAlpha=now?1:.6;g.fillStyle=now?'#fff':K[o.k].c;g.fillRect(a,y(hz)-1.3,w,2.6);g.globalAlpha=1}}}
 /* ---- small pieces, our own ---- */
 const N=(k,s,o)=>mk(k,{s,...o});
@@ -47,3 +47,5 @@ export const PIECES={
  clocks:['Until the Last One Stops',()=>[N('clocks',0,{d:60,n:100})]],
  cont:['Too Fast to Be Fast',()=>[N('cont',0,{d:14,a:'third',b:'two',sp:16,ev:2}),N('cont',14,{d:14,a:'five',b:'tri',sp:16,ev:.8,hz:F(65)}),N('cont',28,{d:12,a:'two',b:'two',sp:20,ev:.5,hz:F(79),wh:'two',z:.5})]],
  lux:['A Light That Does Not Move',()=>[N('loom',0,{d:40,n:12,li:'fan',hz:F(72),en:1.5,st:2.2,z:.55}),N('loom',30,{d:34,n:8,li:'lux',hz:F(53),en:1.2,st:2.4,z:.6}),N('cloud',52,{d:20,sh:'open',lo:60,hi:91,c1:4,c2:4,ov:4,z:.35})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

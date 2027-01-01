@@ -1,5 +1,5 @@
 /* Csound Cycles: a line of signs that becomes a circle, a pattern that is turned over, an orchestra under one hand, scissors for a drum break, and tones that walk in a ring. After ideas of Alex McLean, Laurie Spiegel, Nick Collins and Thor Magnusson. All rules are written anew, all patterns, tunes and sounds are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.02,d-c));
 export const evt=(s,i,hz,d,z,pan,x=1,c='#ffd21f')=>({s:r3(s),d:r3(d),hz,i,c,row:(a,q)=>`i ${i} ${r3(a)} ${D(d,q)} ${r3(q)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${(+hz).toFixed(4)} ${r3(d)} ${r3(x)}`});
 const pick=(R,l)=>l[Math.floor(R()*l.length)],mod=(a,n)=>((a%n)+n)%n;
@@ -56,7 +56,7 @@ export const K={
  cut:{t:'The scissors',c:'#ff8f5a',f:()=>({d:14,z:.62,bpm:160,x0:.1,x:.8,bass:'1',sd:1}),s:[['d','Length',2,240,1,'s'],['bpm','Tempo',70,200,1],['x0','How wild at the beginning',0,1,.01],['x','at the end',0,1,.01],S5],m:[['bass','A bass',[['1','yes'],['0','no']]]]},
  ring:{t:'Tones in a ring',c:'#c79bff',f:()=>({hz:RB,d:30,z:.62,R:RG,v:1}),s:[['d','Length',5,300,1,'s'],['v','How fast they walk',.1,5,.05]],m:[]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={cyc:cycP,weave:weaveP,mouse:mouseP,cut:cutP,ring:ringP},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+.5))}return cache.get(q)};
+const PF={cyc:cycP,weave:weaveP,mouse:mouseP,cut:cutP,ring:ringP},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+.5))}return cache.get(q)};
 const LOW={1:52,2:190,3:5200};export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s;for(const e of parts(o)){const now=on&&t-o.s>=e.s&&t-o.s<e.s+Math.max(.1,Math.min(e.d,.3)),z=+e.row(0,0).split(' ')[5],hz=LOW[e.i]||e.hz,w=Math.max(2,(e.i<5?.06:e.d*.94)*px),h=e.i<4?5+9*z:2+9*z;g.fillStyle=now?'#ffffff':e.c;g.globalAlpha=now?1:e.i===8?.55:.8;g.fillRect(X+e.s*px,y(clamp(hz,34,8000))-h/2,w,h)}g.globalAlpha=1}
 const N=(k,s,o)=>mk(k,{s,...o});
 export const PIECES={
@@ -66,3 +66,5 @@ export const PIECES={
  mouse:['One Hand, Four Orchestras',()=>[N('mouse',0,{d:14,w:'chord',b:.36}),N('mouse',14.4,{d:12,w:'arp',m:'four',b:.17}),N('mouse',27,{d:12,w:'line',m:'har',b:.3}),N('mouse',39.4,{d:14,w:'imp',m:'pent',b:.16})]],
  cut:['Two Bars, Never the Same',()=>[N('cut',0,{d:6,x0:0,x:0,bass:'0'}),N('cut',6,{d:15,x0:.15,x:.7}),N('cut',21,{d:15,x0:.7,x:1,sd:5})]],
  ring:['Six Tones Go for a Walk',()=>[N('ring',0,{d:50,v:1.6})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

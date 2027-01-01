@@ -1,5 +1,5 @@
 /* Csound Whale: units, phrases, themes and songs, how a song changes from year to year, and music for people who lie in the water. All calls are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.03,d-c));
 const evt=(s,i,hz,d,z,pan,x='')=>({s:r3(s),d:r3(d),hz,i,row:(a,c)=>`i ${i} ${r3(a)} ${D(d,c)} ${r3(c)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${r3(hz)} ${r3(d)}${x?' '+x:''}`});
 /* name, Hz, seconds, pitch in half-tones at five places, roughness, pulses from, to, color */
@@ -48,7 +48,7 @@ export const K={
  pool:{t:'The underwater concert',c:'#ffd21f',f:()=>({hz:F(62),d:40,z:.6,w:'all',mo:'lyd',ga:1.5,ri:2.8,sd:1}),s:[['d','Length',3,180,1,'s'],['ga','Time between the tones',.15,6,.05,'s'],['ri','How long the glass rings',.3,7,.1,'s'],...S5],m:[['w','Who plays',[['all','all of them'],...Object.entries(PLAYERS)]],['mo','The tones',Object.entries(PMODE).map(([k,v])=>[k,v[0]])]]},
  sea:{t:'The sea',c:'#8aa0b8',f:()=>({hz:F(48),d:60,z:.5,br:500,wa:.7}),s:[['d','Length',3,300,1,'s'],['br','From the depth up to the surface',80,4000,10,'Hz'],['wa','How high the waves are',0,1,.02,'%']]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={song:songParts,hand:handParts,choir:choirParts,pool:poolParts,sea:seaParts},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
+const PF={song:songParts,hand:handParts,choir:choirParts,pool:poolParts,sea:seaParts},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
 const offs=e=>e.i===1?e.row(0,0).split(' ').slice(8,13).map(Number):[0,0,0,0,0];
 export const curve=(g,x,w,Y,hz,of,lw)=>{g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();for(let i=0;i<5;i++){const X=x+w*i/4,yy=Y(hz*2**(of[i]/12));i?g.lineTo(X,yy):g.moveTo(X,yy)}g.stroke()};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s&&t<o.s+o.d+3;if(o.k==='sea'){g.globalAlpha=.25;g.fillStyle=K.sea.c;const w=o.d*px;for(let i=0;i<4;i++)g.fillRect(X,y(60*2**i)-3,w,6);g.globalAlpha=1;return}for(const e of parts(o)){const now=on&&t-o.s>=e.s&&t-o.s<e.s+Math.min(e.d,3),z=+e.row(0,0).split(' ')[5];g.globalAlpha=now?1:clamp(.18+z*1.1,.15,.8);g.strokeStyle=now?'#fff':K[o.k].c;curve(g,X+e.s*px,Math.max(2,Math.min(e.d,e.i===2?3:9)*px),y,e.hz,offs(e),e.i===1?1+3.4*z:2)}g.globalAlpha=1}
@@ -60,3 +60,5 @@ export const PIECES={
  lens:['Whale, Seal, Blackbird',()=>[N('song',0,{d:15,so:'three',ec:.5,v:.2}),N('song',17,{d:11,so:'three',sp:3,ec:.3,v:.2,rep:3,z:.55}),N('song',30,{d:11,so:'three',sp:7,ec:0,v:.2,rep:3,ga:1.6,z:.45}),N('song',43,{d:18,so:'three',ec:.6,v:.2})]],
  pool:['Floating',()=>[N('sea',0,{d:56,br:900,wa:.9,z:.3}),N('pool',2,{d:50})]],
  sea:['From the Bottom to the Light',()=>[N('sea',0,{d:20,br:110,z:.6}),N('sea',16,{d:20,br:480,z:.45}),N('sea',32,{d:22,br:2400,wa:.95,z:.4}),N('song',4,{d:22,so:'four',far:.8,ec:1}),N('pool',34,{d:18,w:'bub',ga:1.2,z:.5})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

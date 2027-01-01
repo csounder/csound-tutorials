@@ -1,5 +1,5 @@
 /* Birdsong and Csound: birds of our own, the way from a bird to a piano, a morning in the wood, and a song that a young bird has to learn. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.02,d-c));
 const evt=(s,i,hz,d,z,pan,x='')=>({s:r3(s),d:r3(d),hz,i,row:(a,c)=>`i ${i} ${r3(a)} ${D(d,c)} ${r3(c)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${r3(hz)} ${r3(d)}${x?' '+x:''}`});
 /* a syllable: [Hz, seconds, five places in half-tones, trills in a second, how wide, second voice, rough, harmonics, pause after it] */
@@ -41,7 +41,7 @@ export const K={
  dawn:{t:'A morning',c:'#ffb35c',f:()=>({hz:F(72),d:90,z:.6,n:2,on:Object.fromEntries(BK.map(k=>[k,1])),sd:1}),s:[['d','Length',10,300,1,'s'],['n','How many of each kind',1,5,1],...S5],m:[]},
  wood:{t:'The wood',c:'#8aa889',f:()=>({hz:F(60),d:60,z:.4,br:1400,wa:.3}),s:[['d','Length',3,300,1,'s'],['br','How bright the leaves are',300,5000,20,'Hz'],['wa','A brook',0,1,.02,'%']]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const trd=f=>o=>{const t=MI(o.hz)-60;return f({...o,tr:t})},PF={bird:trd(birdParts),piano:o=>pianoParts(o).map(e=>e),dawn:dawnParts,wood:woodParts},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
+const trd=f=>o=>{const t=MI(o.hz)-60;return f({...o,tr:t})},PF={bird:trd(birdParts),piano:o=>pianoParts(o).map(e=>e),dawn:dawnParts,wood:woodParts},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
 export const offs=e=>e.i===1?e.row(0,0).split(' ').slice(8,13).map(Number):[0,0,0,0,0];
 export const curve=(g,x,w,Y,hz,of,lw)=>{g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();for(let i=0;i<5;i++){const X=x+w*i/4,yy=Y(hz*2**(of[i]/12));i?g.lineTo(X,yy):g.moveTo(X,yy)}g.stroke()};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s&&t<o.s+o.d+1;if(o.k==='wood'){g.globalAlpha=.25;g.fillStyle=K.wood.c;for(let i=0;i<3;i++)g.fillRect(X,y(300*2**i)-3,o.d*px,6);g.globalAlpha=1;return}for(const e of parts(o)){const now=on&&t-o.s>=e.s-.05&&t-o.s<e.s+e.d+.12;g.globalAlpha=now?1:.7;g.strokeStyle=now?'#fff':K[o.k].c;curve(g,X+e.s*px,Math.max(1.6,e.d*px),y,e.hz,offs(e),2.4)}g.globalAlpha=1}
@@ -52,3 +52,5 @@ export const PIECES={
  slow:['One Wren, Four Clocks',()=>[N('bird',0,{d:5.4,b:'wren',same:1,sd:3}),N('bird',7,{d:9.5,b:'wren',same:1,sd:3,sp:.5}),N('bird',18,{d:19,b:'wren',same:1,sd:3,sp:.25}),N('bird',38.5,{d:36,b:'wren',same:1,sd:3,sp:.125,z:.5})]],
  piano:['Four Ways to Write a Bird',()=>[N('bird',0,{d:2.6,b:'flute',same:1,sd:2}),N('piano',3.6,{b:'flute',sd:2,lk:'same',sl:4,oc:2,rep:1}),N('piano',11.5,{b:'flute',sd:2,lk:'step',sl:4,oc:2,rep:1}),N('piano',19.4,{b:'flute',sd:2,lk:'wide',wi:1.8,sl:4,oc:2,rep:1}),N('piano',27.4,{b:'flute',sd:2,lk:'color',wi:1.8,sl:4,oc:1,rep:1}),N('bird',36,{d:2.6,b:'flute',same:1,sd:2})]],
  duet:['Somebody Answers',()=>[N('wood',0,{d:44,z:.25,br:1500}),N('bird',1,{d:40,b:'whist',wa:3.4,pan:.2,z:.55}),N('bird',3.6,{d:38,b:'bell',wa:3.6,pan:.8,z:.5}),N('bird',16,{d:26,b:'creak',wa:4,far:.5,z:.6})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

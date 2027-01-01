@@ -1,5 +1,5 @@
 /* No-Input Csound: a mixing board that hears only itself, a room that listens to its own voice, dust that remembers, a sum that is repeated, and the art of leaving something alone. After ideas of Toshimaru Nakamura and Agostino Di Scipio. All programs and pieces are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.02,d-c));
 export const evt=(s,i,hz,d,z,pan,x=[],c='#ffd21f',L=null)=>({s:r3(s),d:r3(d),hz,i,c,L,row:(a,q)=>`i ${i} ${r3(a)} ${D(d,q)} ${r3(q)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${(+hz).toFixed(3)} ${r3(d)}${x.length?' '+x.map(v=>+(+v).toFixed(4)).join(' '):''}`});
 const pick=(R,l)=>l[Math.floor(R()*l.length)];export const CC=['#ff8f5a','#ffd21f','#7fe0d0'];
@@ -37,7 +37,7 @@ export const K={
  iter:{t:'The repeated sum',c:'#ff9fd0',f:()=>({d:18,z:.62,J:SUM}),s:[['d','Length',3,180,1,'s']],m:[]},
  wait:{t:'Left alone',c:'#7fe0d0',f:()=>({d:40,z:.62,N:[[9,'n'],[21,'c'],[25,'n']],sd:3}),s:[['d','Length',8,300,1,'s'],S5],m:[]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={board:boardP,room:roomP,dust:dustP,iter:iterP,wait:waitP},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+.5))}return cache.get(q)};
+const PF={board:boardP,room:roomP,dust:dustP,iter:iterP,wait:waitP},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+.5))}return cache.get(q)};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s;for(const e of parts(o)){const now=on&&t-o.s>=e.s&&t-o.s<e.s+e.d,a=X+e.s*px,w=Math.max(2,e.d*px);g.globalAlpha=now?1:.75;if(e.L){for(const[f,h,c]of e.L){if(!c)continue;g.strokeStyle=now?'#ffffff':c;g.lineWidth=4;g.beginPath();g.moveTo(a,y(f));g.lineTo(a+w,y(h));g.stroke()}}else if(e.i===2||e.i===4){const p=e.row(0,0).split(' ').map(Number);g.fillStyle=now?'#ffffff':e.c;for(let i=0;i<w/5;i++){const u=i/(w/5),h=e.i===2?y(170*2**(Math.abs(Math.sin((p[9]+(p[11]-p[9])*u)*9+(p[10]+(p[12]-p[10])*u)*5))*1.7)):y(clamp(e.hz*2**(((p[11]+(p[12]-p[11])*u)*.55)*(1+.3*Math.sin(i*12.9))),40,7000));g.fillRect(a+i*5,h-2,4,4)}}else{g.fillStyle=now?'#ffffff':e.c;g.fillRect(a,y(clamp(e.hz,34,7500))-(e.i===5?1:2),w,e.i===5?2:4)}}g.globalAlpha=1}
 const N=(k,s,o)=>mk(k,{s,...o});
 export const PIECES={
@@ -47,3 +47,5 @@ export const PIECES={
  dust:['Three Times Almost Nothing',()=>[N('dust',0,{d:42,x:.55,sd:4})]],
  iter:['Rain out of One Line',()=>[N('iter',0,{d:32,J:[[0,2.2,1,.6,110],[.25,2.9,3,.6,110],[.5,3.4,7,.5,55],[.75,3.55,9,.2,7],[1,3.1,10,.08,1.5]]})]],
  wait:['I Did Almost Nothing',()=>[N('wait',0,{d:60,N:[[14,'n'],[33,'c'],[39,'n'],[52,'n']],sd:8})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

@@ -1,5 +1,5 @@
 /* The Game of Csound: singers who learn from each other, a chemistry that bubbles, somebody who listens, a slime that finds its way, and a piano without an end. After ideas of Eduardo Miranda, Peter Beyls and Karlheinz Essl, all rules, tunes and sounds are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.02,d-c));
 export const evt=(s,i,hz,d,z,pan,x='',c='#ffd21f')=>({s:r3(s),d:r3(d),hz,i,c,row:(a,q)=>`i ${i} ${r3(a)} ${D(d,q)} ${r3(q)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${r3(hz)} ${r3(d)}${x!==''?' '+x:''}`});
 const pick=(R,l)=>l[Math.floor(R()*l.length)],ri=(R,a,b)=>a+Math.floor(R()*(b-a+1));
@@ -76,7 +76,7 @@ export const K={
  slim:{t:'The slime',c:'#a5e06a',f:()=>({hz:F(52),d:24,z:.6,g:1.15,tp:1.6,gr:3,P:SF,sd:1}),s:[['d','Length',2,180,1,'s'],['g','From a net to a single way',.6,1.8,.01],['tp','From pulse to pulse',.3,5,.05,'s'],['gr','How fast it grows',0,12,1],S5],m:[]},
  pian:{t:'The piano without an end',c:'#ffd21f',f:()=>({hz:F(52),d:40,z:.6,x:.4,M:PL,sd:1}),s:[['d','Length',4,240,1,'s'],['x','From calm to wild',0,1,.01],S5],m:[]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={sing:singP,chem:chemP,talk:talkP,slim:slimP,pian:pianP},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+2).slice(0,4500))}return cache.get(q)};
+const PF={sing:singP,chem:chemP,talk:talkP,slim:slimP,pian:pianP},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>40)cache.clear();cache.set(q,PF[o.k](o).filter(e=>e.s<o.d+2).slice(0,4500))}return cache.get(q)};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s;for(const e of parts(o)){const now=on&&t-o.s>=e.s&&t-o.s<e.s+Math.max(.1,Math.min(e.d,.6)),a=X+e.s*px,z=+e.row(0,0).split(' ')[5],w=Math.max(2,(e.i===3||e.i===6?Math.min(e.d,.5):e.d)*px);g.globalAlpha=now?1:e.i===2?.5:.85;g.fillStyle=now?'#ffffff':e.c;const h=2+7*z;g.fillRect(a,y(clamp(e.hz,34,8000))-h/2,w,h)}g.globalAlpha=1}
 const N=(k,s,o)=>mk(k,{s,...o});
 export const PIECES={
@@ -86,3 +86,5 @@ export const PIECES={
  talk:['Two Characters',()=>[N('talk',0,{d:22,x:.05,sd:2}),N('talk',24,{d:22,x:.95,sd:7})]],
  slim:['The Shortest Way',()=>[N('slim',0,{d:40})]],
  pian:['An Excerpt',()=>[N('pian',0,{d:60,sd:2,M:[[0,'points'],[4,'song'],[10,'organ'],[15,'arp'],[21,'hack'],[25,'trill'],[31,'ball'],[35,'chords']]})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);

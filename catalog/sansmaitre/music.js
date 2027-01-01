@@ -1,5 +1,5 @@
 /* Csound sans maître: chords that multiply, a hand that conducts, answers that fly, smooth and striped time, and a city with open streets. After ideas of Pierre Boulez, all notes are our own. Dr.B & Dr.C, December 31, 2026 */
-import{clamp,r3,rnd}from'./core.js';import{F,MI}from'./shop.js';
+import{clamp,r3,rnd}from'./core.js';import{F,MI,cutter}from'./shop.js';
 export const D=(d,c)=>r3(Math.max(.03,d-c));
 const evt=(s,i,hz,d,z,pan,x='')=>({s:r3(s),d:r3(d),hz,i,row:(a,c)=>`i ${i} ${r3(a)} ${D(d,c)} ${r3(c)} ${r3(z)} ${r3(clamp(pan,.03,.97))} ${r3(hz)} ${r3(d)}${x?' '+x:''}`});
 /* the nine that ring. name, color, lowest and highest tone, ring */
@@ -47,7 +47,7 @@ export const K={
  time:{t:'Smooth and striped',c:'#b9a5ff',f:()=>({hz:F(60),d:16,z:.6,sm:1,cv:'breath',pl:6,sd:1}),s:[['d','Length',2,120,.5,'s'],['sm','From smooth to striped',0,1,.01],S5],m:[['cv','The tempo',[...Object.entries(CUR).map(([k,v])=>[k,v[0]]),['my','the one that I have drawn']]],WHO]},
  city:{t:'A walk through the city',c:'#58d68d',f:()=>({hz:F(60),d:22,z:.6,no:[0,1,4,7,8],tm:1,sd:1}),s:[['d','Length',2,120,.5,'s'],['tm','How slowly one walks',.4,2.5,.05,'times'],S5],m:[]}};
 export const mk=(k,o={})=>({k,s:0,pan:.5,...K[k].f(),...o});
-const PF={mult:multParts,cue:cueParts,ans:ansParts,time:timeParts,city:cityParts},cache=new Map;export const parts=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
+const PF={mult:multParts,cue:cueParts,ans:ansParts,time:timeParts,city:cityParts},cache=new Map;const parts0=o=>{const q=JSON.stringify({...o,s:0});if(!cache.has(q)){if(cache.size>50)cache.clear();cache.set(q,PF[o.k](o))}return cache.get(q)};
 export function ink(g,o,x,y,t){const X=x(o.s),px=x(1)-x(0),on=t!=null&&t>=o.s;for(const e of parts(o)){const now=on&&t-o.s>=e.s&&t-o.s<e.s+Math.min(e.d,.4),a=X+e.s*px,w=Math.max(3,e.d*px*(e.i===2?1:.6)),yy=y(e.hz),q=e.row(0,0).split(' '),c=e.i===2?'#ffffff':PL[+q[9]]?.[1]||'#fff',G=g.createLinearGradient(a,0,a+w,0);G.addColorStop(0,c);G.addColorStop(1,e.i===2?c:'#00000000');g.fillStyle=G;g.globalAlpha=.75;g.fillRect(a,yy-1,w,e.i===2?3.5:2);g.globalAlpha=now?1:.9;g.fillStyle=now?'#fff':c;if(e.i===1){g.beginPath();g.arc(a,yy,now?6:2+3*+q[5],0,7);g.fill()}}g.globalAlpha=1}
 const N=(k,s,o)=>mk(k,{s,...o});
 export const PIECES={
@@ -57,3 +57,5 @@ export const PIECES={
  ans:['The Hall Answers',()=>[N('ans',0,{d:8,g:0}),N('ans',5,{d:9,g:1}),N('ans',13,{d:10,g:3}),N('ans',23,{d:14,g:4,ch:[42,49,56,61,67,74],pl:6,st:.05,sn:6})]],
  time:['Two Kinds of Time',()=>[N('time',0,{d:14,sm:1,cv:'acc'}),N('time',14,{d:14,sm:.5,cv:'breath',pl:1}),N('time',28,{d:18,sm:0,cv:'rit',sd:2})]],
  city:['Two Walks',()=>[N('city',0,{d:r3(wayLen([0,1,3,6,8],1,1)+2),no:[0,1,3,6,8]}),N('city',r3(wayLen([0,1,3,6,8],1,1)+3),{d:28,no:[0,2,5,7,4,8],sd:2})]]};
+/* a frame or a lasso may take only a part of a sound */
+export const parts=cutter(parts0);
