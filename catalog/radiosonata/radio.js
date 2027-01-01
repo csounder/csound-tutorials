@@ -1,8 +1,8 @@
 /* The Radio Sonata by Richard Boulanger, to hear, to read, and to conduct. Dr.B & Dr.C, January 1, 2027 */
-import{$,$$,say,system,mm}from'./core.js';import{ORC,LEFT}from'./orc.js';import{cond}from'./cond.js';
+import{$,$$,say,system,mm}from'./core.js';import{ORC,LEFT}from'./orc.js';import{cond}from'./cond.js';import{storm,GR}from'./storm.js';
 const R=await(await fetch('radio.json')).json(),CO={2:'#ffd21f',3:'#5fe0a0',4:'#7cc0ff',5:'#ff7a6b'},PAN={2:.62,3:.4,4:.52,5:.48},Z={2:.5,3:.5,4:.55,5:.62},OR={fm:{2:10,3:10,4:10,5:10},mix:{2:10,3:10,4:10,5:11},own:{2:7,3:6,4:5,5:6}},NA=['First movement: Toccata','Second movement','Third movement'];
 const songs=Object.fromEntries(R.mv.map((m,i)=>['m'+(i+1),{t:`Radio Sonata, ${NA[i].toLowerCase()}`,by:'Richard Boulanger, 1975 and 1990',bpm:i===1?150:290,g:.27,meter:3,beats:m.beats,tr:m.tr,bars:m.bars,lo:17,sp:96,info:`${m.bars.length} bars, ${m.tr.length} strokes, ${m.notes.length} tones.`,solo:[],band:m.notes.map(([b,d,k,v])=>({b,d,m:k,z:Z[v],i:10,pan:PAN[v],c:CO[v],vv:v}))}]));
-const A={key:'drb-radio',ext:'rs',name:'radio-sonata',nums:[5,6,7,8,10,11],room:[.84,8500],fresh:()=>({rs:1,title:'',by:'',room:.28,vol:1}),events:()=>[],live:()=>ORC+'\n\n'+LEFT(1)},X=system(A),fm=$('#fm');let stop=null,film='krakow',mv='m1';
+const A={key:'drb-radio',ext:'rs',name:'radio-sonata',nums:[5,6,7,8,10,11,12],room:[.84,8500],fresh:()=>({rs:1,title:'',by:'',room:.28,vol:1}),events:()=>[],live:()=>ORC+'\n\n'+GR+'\n\n'+LEFT(1)},X=system(A),fm=$('#fm');let stop=null,film='krakow',mv='m1';
 const S={X,fresh:()=>({...A.fresh(),by:'Richard Boulanger'}),stopLive(){},own(){fm.pause()}},C=cond({S,songs,first:'m1'});
 const orch=()=>{for(const s of Object.values(songs))for(const n of s.band)n.i=OR[$('#orch').value][n.vv]};orch();C.song('m1','bar');
 $('#orch').onchange=()=>{orch();X.eng&&X.quiet();C.reset();say('A new orchestra. The same notes.')};
@@ -18,4 +18,5 @@ const as=k=>async()=>{const was=stop?.k;off();fm.pause();if(was===k)return;say('
 $('#askrakow').onclick=as('krakow');$('#asboston').onclick=as('boston');
 for(const q of['clead','csong'])$('#'+q).addEventListener('change',off);for(const q of['cauto','chum','cboth','cbeat','cagain','cre'])$('#'+q).addEventListener('click',()=>{fm.pause();stop=null;names()},true);$('#room').oninput=e=>X.ch('room',+e.target.value);$('#vol').oninput=e=>X.ch('vol',+e.target.value);
 const F=m=>440*2**((m-69)/12),ROW=[53,58,55,56,59,54,57],hit=(s,d,z,m,p=.5)=>`i 10 ${s} ${d} 0 ${z} ${p} ${F(m).toFixed(3)} ${d} 0`;$('#mo').onclick=e=>{const k=e.target.closest('[data-m]')?.dataset.m;if(!k)return;fm.pause();off();C.reset();const l=k==='row'?ROW.map((m,i)=>hit(i*.42,.4,.22,m)):k==='all'?ROW.map(m=>hit(0,2.4,.09,m)):Array.from({length:22},(_,i)=>hit((i*.34).toFixed(2),.32,.2,ROW[i%7],.4)+(i%3===0?`\ni 8 ${(i*.34).toFixed(2)} 1 0 .5 .65 65 1 0`:''));X.hear(l.join('\n'),k==='beat'?'The drum strikes at the beginning of each bar. After seven bars, both begin together again.':'')};
-self.RS={X,C,R,songs,at,ok:1};
+const gs=$('#gs'),ST=storm({X,before(){fm.pause();gs.pause();off();if(X.eng)C.reset()}});gs.onplay=()=>{ST.off();off();fm.pause();X.eng&&X.quiet()};fm.addEventListener('play',()=>{gs.pause();ST.off()});for(const q of['askrakow','asboston','cauto','chum','cbeat','cagain'])$('#'+q).addEventListener('click',()=>{gs.pause();ST.off()},true);
+self.RS={ST,X,C,R,songs,at,ok:1};
