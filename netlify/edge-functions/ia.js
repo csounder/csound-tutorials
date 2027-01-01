@@ -1,7 +1,7 @@
 /* /ia/PACK?z=PACK44.zip&f=folder/name.wav : one sound out of a zip of the One Laptop per Child library at the Internet Archive.
    Some of their servers break off when they unpack a file, so this reads only the part of the zip that holds the sound
    and hands it on as it is. The page unpacks it. Only the packs of this library are served. */
-const PACKS = new Set('Berklee44v16 Boulanger44SystemSounds Berklee44v9 Berklee44v13 Berklee44Barkovich OpenPathMusic44V1 OpenPathMusic44V2 tamtam44old Berklee44v12 OpenPathMusic44V3 Berklee44Forsyth Berklee44v5 Berklee44v10 Berklee44v14 Berklee44v15 Boulanger44CsoundBookSelected OpenPathMusic44V5 Berklee44v8 Berklee44v1 Berklee44v4 Berklee44v3 Berklee44v2 olpcStartup44Boulanger Berklee44v6 BT AdamKeshen Berklee44BoulangerFX Berklee44v11 OpenPathMusic44V4 Berklee44v7 DianeDouglas ChenSokolovsky AndresCabrera AndrewSorkin DavePhillips AkitoVanTroyer ElaineWalker DavidCronkite TamTamDrumKits BoulangerPhilip AnthonyKozar ColmanOReilly BoulangerTamTamReplacements BoulangerColette FlavioTony BoulangerMarion EshanKhadaroo BoulangerAruba JacobJoaquin JayLeboeuf GregoryTripi JonathanHakakian FlavioGaete JeanLucCohen JeremyZuckerman GabrielPulido JonathanBailey JooWonPark MattLange Johnffitch LouCohen KeithMcMillen MichaelBierylo LisaLim MihirSarkar MatthewDavidson SandroRebel RommelMolina MarkDorflinger NilsVanOttorloo MichaelBechard MikeDiMattia NimalanYoganatha StephenMacLean PrentRodgers TimMortimer RistoHolopainen PeimanKhosravi TrevorBresaw'.split(' '));
+const PACKS = new Set('/*IDS*/'.split(' '));
 const no = (t, s = 404) => new Response(t, { status: s, headers: { 'access-control-allow-origin': '*' } });
 const plain = s => s.replace(/[^\x20-\x7e]+/g, '?');
 
@@ -34,7 +34,7 @@ export default async req => {
     if (!hit) return no('There is no such sound in this pack.');
     if (hit.c > 6e7) return no('This sound is too long for this way.', 413);
     const [b] = await part(`${hit.o}-${Math.min(total - 1, hit.o + 30 + hit.n + 1024 + hit.c)}`), h = new DataView(b.buffer), k = 30 + h.getUint16(26, true) + h.getUint16(28, true);
-    return new Response(b.subarray(k, k + hit.c), { headers: { 'content-type': 'application/octet-stream', 'x-method': String(hit.m), 'x-size': String(hit.s), 'access-control-allow-origin': '*', 'access-control-expose-headers': 'x-method, x-size', 'cache-control': 'public, max-age=31536000, immutable', 'netlify-cdn-cache-control': 'public, max-age=31536000, durable' } });
+    return new Response(b.subarray(k, k + hit.c), { headers: { 'content-type': 'application/octet-stream', 'x-method': String(hit.m), 'x-size': String(hit.s), 'access-control-allow-origin': '*', 'access-control-expose-headers': 'x-method, x-size', 'cache-control': 'public, max-age=31536000, immutable', 'netlify-cdn-cache-control': 'public, max-age=31536000, durable', 'netlify-vary': 'query=z|f|v' } });
   } catch (e) { return no('The Internet Archive did not answer: ' + e.message, 502); }
 };
 
