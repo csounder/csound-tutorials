@@ -1,6 +1,6 @@
-/* The Csound Mix Room: eight tracks, eight steps, one song. Dr.B & Dr.C, January 1, 2027 */
+/* The Csound Mix Room: three songs, eight tracks each, one desk. Dr.B & Dr.C, January 1, 2027 */
 export const GL=(P,S)=>P.map(k=>`gk${k[0].toUpperCase()+k.slice(1)} init ${S[k]}`).join('\n')+`\ngaRv   init 0\ngaDl   init 0\n`;
-export const ORC=`opcode Step, a, aak                    ; a step is on or off. In between it fades, so that nothing clicks
+export const UDO=`opcode Step, a, aak                    ; a step is on or off. In between it fades, so that nothing clicks
 aold, anew, kon xin
 kon    portk kon, .03, i(kon)
        xout aold+(anew-aold)*kon
@@ -26,7 +26,39 @@ ax     diskin2 Sf, 1, ioff, 1
        xout ax*a(portk(1-kmute, .02))
 endop
 
-instr 1                                ; the desk. p4: where the song begins, p5: how long it is
+`;
+/* what is different from song to song: the numbers, and one step that only this song needs */
+const V=N=>[`
+; only in this song: the pitch. The voice is read a little ahead, because the analysis needs a moment
+asng   diskin2 "voice.wav", 1, idrop+1024/sr, 1
+ktim   = (idrop+timeinsts()) % p5
+ktun   tablei ktim*100, 99             ; how many octaves too high or too low? One number for each hundredth of a second
+fsng   pvsanal asng*a(portk(1-gkM8, .02)), 1024, 256, 1024, 1
+ftun   pvscale fsng, semitone(ktun*12), 1    ; the 1 keeps the formants: the tone moves, and the mouth stays as it is
+atun   pvsynth ftun
+aVo    Step aVo, atun, gkS9
+`,'','abs(ktun)*12'];
+const CFG={
+v:N=>({cut:[28,120,450,34,170,210,190,95],box:330,ring:740,body:180,pres:3300,es:'aVo',esf:5200,essT:'the S',echo:'.5488',nine:V(N)}),
+a:()=>({cut:[32,110,600,30,80,80,60,170],box:200,ring:622,body:420,pres:4300,es:'aVo',esf:5200,essT:'the scratch of the bow',echo:'.4327',nine:['',`; only in this song: two microphones in front of one guitar
+ax     vdelay3 aKe, a(portk(gkShift, .05)+.03), 25      ; the near one waits, until the far one has arrived
+aKe    Step aKe, ax, gkS9
+aPa    Step aPa, aPa*a(1-2*portk(gkFlip, .02)), gkS9    ; what was up is down
+ktog   rms butterlp:a(aKe+aPa, 900), 3
+kone   = sqrt(rms:k(butterlp:a(aKe, 900), 3)^2+rms:k(butterlp:a(aPa, 900), 3)^2)
+kdif   = dbfsamp(ktog+.00001)-dbfsamp(kone+.00001)
+`,'kdif']}),
+t:()=>({cut:[26,220,700,30,170,190,170,150],box:280,ring:1245,body:210,pres:3000,es:'aHa',esf:7200,essT:'the hats',echo:'.3409',nine:['',`; only in this song: the low end. The kick and the bass share one place, and they share it in time
+ktap   rms butterhp:a(aKi, 900), 90
+kago   init 1
+kago   = (ktap > .006 && kago > .12 ? 0 : kago+1/kr)    ; how long ago was the last stroke?
+kcut   = (kago < .07 ? 1 : exp(-(kago-.07)*gkTail*45))
+kcut   portk kcut, .004
+aKi    Step aKi, aKi*a(kcut), gkS9
+aBa    Step aBa, aBa*a(1-2*portk(gkFlip, .02)), gkS9
+klow   rms butterlp:a(butterlp:a(aKi+aBa, 110), 110), 2
+`,'dbfsamp(klow+.00001)']})};
+export const DESK=(k,N)=>{const c=CFG[k](N);return `instr 1                                ; the desk. p4: where the song begins, p5: how long it is
 idrop  = p4
 aKi    Track "kick.wav", idrop, p5, 1, gkM1
 aSn    Track "snare.wav", idrop, p5, 1, gkM2
@@ -36,18 +68,18 @@ aKe    Track "keys.wav", idrop, p5, 1, gkM5
 aPa    Track "pad.wav", idrop, p5, 1, gkM6
 aLe    Track "lead.wav", idrop, p5, 1, gkM7
 aVo    Track "voice.wav", idrop, p5, 1, gkM8
-aRough = (aKi+aSn+aHa+aBa+aKe+aPa+aLe+aVo)*.42
+${c.nine[0]}aRough = (aKi+aSn+aHa+aBa+aKe+aPa+aLe+aVo)*.42
 
 ; 1. clean: what nobody needs goes out
-aKi    Step aKi, butterhp:a(aKi, 28*gkCut), gkS1
-aSn    Step aSn, butterhp:a(aSn, 120*gkCut), gkS1
-aHa    Step aHa, butterhp:a(aHa, 450*gkCut), gkS1
-aBa    Step aBa, butterhp:a(aBa, 34*gkCut), gkS1
-aKe    Step aKe, butterhp:a(aKe, 170*gkCut), gkS1
-aPa    Step aPa, butterhp:a(aPa, 210*gkCut), gkS1
-aLe    Step aLe, butterhp:a(aLe, 190*gkCut), gkS1
-ax     butterhp aVo, 95*gkCut
-ax     butterhp ax, 95*gkCut
+aKi    Step aKi, butterhp:a(aKi, ${c.cut[0]}*gkCut), gkS1
+aSn    Step aSn, butterhp:a(aSn, ${c.cut[1]}*gkCut), gkS1
+aHa    Step aHa, butterhp:a(aHa, ${c.cut[2]}*gkCut), gkS1
+aBa    Step aBa, butterhp:a(aBa, ${c.cut[3]}*gkCut), gkS1
+aKe    Step aKe, butterhp:a(aKe, ${c.cut[4]}*gkCut), gkS1
+aPa    Step aPa, butterhp:a(aPa, ${c.cut[5]}*gkCut), gkS1
+aLe    Step aLe, butterhp:a(aLe, ${c.cut[6]}*gkCut), gkS1
+ax     butterhp aVo, ${c.cut[7]}*gkCut
+ax     butterhp ax, ${c.cut[7]}*gkCut
 ah     butterbr ax, 120, 9
 ah     butterbr ah, 180, 9
 ah     butterbr ah, 300, 9
@@ -56,26 +88,27 @@ kopen  = (rms:k(ax, 20) > .012 ? 1 : 0)   ; and when nobody sings, the microphon
 ax     = ax*a(lagud:k(kopen, .01, .25)*.97+.03)
 aVo    Step aVo, ax, gkS1
 
+${c.nine[1]}
 ; 3. the equalizer: take away first, then add
-ax     pareq aKe, 330, dB(-gkBox), 1.1
+ax     pareq aKe, ${c.box}, dB(-gkBox), 1.1
 aKe    Step aKe, ax, gkS3
-ax     pareq aSn, 931, dB(-gkRing), 9
-ax     pareq ax, 190, dB(gkBody), 1
+ax     pareq aSn, ${c.ring}, dB(-gkRing), 9
+ax     pareq ax, ${c.body}, dB(gkBody), 1
 aSn    Step aSn, ax, gkS3
 ax     pareq aVo, 300, dB(-gkBox*.4), 1
-ax     pareq ax, 3300, dB(gkPres), .8
+ax     pareq ax, ${c.pres}, dB(gkPres), .8
 aVo    Step aVo, ax, gkS3
 ax     pareq aBa, 800, dB(gkBody*1.2), .8
 aBa    Step aBa, ax, gkS3
 
-; 4. the S: only the band in which it hisses is pressed down, and only while it hisses
-ahi    butterhp aVo, 5200
-ahi    butterhp ahi, 5200
+; 4. ${c.essT}: only the band in which it hisses is pressed down, and only while it hisses
+ahi    butterhp ${c.es}, ${c.esf}
+ahi    butterhp ahi, ${c.esf}
 kes    = dbfsamp(rms:k(ahi, 90)+.000001)
 kde    = min(18, max(0, kes-gkEss)*.85)
 kde    lagud kde, .001, .05
-ax     pareq aVo, 5600, dB(-kde), .7, 2  ; the whole top goes down like a shelf, and comes back at once
-aVo    Step aVo, ax, gkS4
+ax     pareq ${c.es}, ${c.esf}+400, dB(-kde), .7, 2  ; the whole top goes down like a shelf, and comes back at once
+${c.es}    Step ${c.es}, ax, gkS4
 
 ; 5. dynamics
 ax, kr1 Press aVo, gkThr, gkRat, .006, .14, gkMake
@@ -155,8 +188,8 @@ aR     = aR+arR*gkHall*.55
 aecho  = (aVo*k8*.45+aLe*k7*.5)*ks*gkEcho
 aeL    init 0
 aeR    init 0
-aeL    delay aecho+aeR*.38, .45
-aeR    delay butterlp:a(aeL, 3200), .45
+aeL    delay aecho+aeR*.38, ${c.echo}
+aeR    delay butterlp:a(aeL, 3200), ${c.echo}
 aL     = aL+butterhp:a(aeL, 300)*.6
 aR     = aR+butterhp:a(aeR, 300)*.6
 aside  = aL-aR
@@ -203,6 +236,7 @@ kB     = dbfsamp(kB+.00001)
        chnset kB, "lB"
        chnset kr1*gkS5, "rC"
        chnset kde*gkS4, "rE"
+       chnset ${c.nine[2]}, "rX"
        chnset (1-kdu), "rD"
        chnset kon, "rM"
 kse    portk gkAb, .012, i(gkAb)
@@ -213,7 +247,7 @@ aoutR  = aRough+(aR*a(dB(kq))-aRough)*kse
 aenv   linsegr 0, .01, 1, .04, 0
 gaL    = gaL+aoutL*aenv
 gaR    = gaR+aoutR*aenv
-endin`;
+endin`};
 export const ROOMC=`instr 90
        outs limit(gaL*gkVol, -1, 1), limit(gaR*gkVol, -1, 1)
 gaL    = 0
