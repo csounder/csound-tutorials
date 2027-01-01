@@ -76,4 +76,4 @@ const student=async a=>{$('#tea').hidden=true;const el=$('#stu');el.hidden=false
  el.onclick=e=>{if(e.target.dataset.x===undefined)return;const i=e.target.closest('li').dataset.i;W.s[i].f=[];put();draw()}};
 const begin=async()=>{const m=location.hash.match(/^#a=([\w-]+)$/);if(m)try{return await student(clean(await unzip(m[1])))}catch{$('#tea').insertAdjacentHTML('beforebegin','<p class="er" role="alert">This link is not complete. Perhaps a mail program has cut it. Ask for it again.</p>')}const o=await DB.get('assign');if(o)A=clean(o);if(!A.i)A.i=nid();fill()};
 addEventListener('hashchange',()=>{if(/^#a=/.test(location.hash))location.reload()});begin();
-</script><script src="../../line.js" data-s=""></script></body></html>
+</script><script src="../../line.js" data-s=""></script><!--DONATE--><script src="../../donate.js"></script><!--/DONATE--></body></html>

@@ -77,4 +77,4 @@ $('#pt').onclick=async()=>{await cover();const o=(await DB.get('portfolio'))||{n
 $('#nw').onclick=()=>{if((W.x||W.t||W.f)&&!confirm('Begin a new sleeve? What is here now will be gone, unless you have saved it.'))return;W={...W,t:'',q:Array(8).fill(''),x:'',m:Array(7).fill(''),c:'',f:null,len:0};build();read();put();say('A new sleeve.')};
 self.SL={pdf,get W(){return W},set W(v){W=v;build();read()},cover,look};
 DB.get('sleeve').then(async o=>{if(o&&Array.isArray(o.q))W={...W,...o,c:okImg(o.c)?o.c:'',f:o.f&&okSnd(o.f.d)?o.f:null};const p=await passed().catch(()=>null);if(p){W.f=p.f;W.t=W.t||p.n}build();await read();self.SL.ok=1});
-</script><script src="../../line.js" data-s=""></script></body></html>
+</script><script src="../../line.js" data-s=""></script><!--DONATE--><script src="../../donate.js"></script><!--/DONATE--></body></html>

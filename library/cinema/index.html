@@ -68,4 +68,4 @@ $('#of').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
 const all=()=>{const p=P[S.p];$$('#pk [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.p));$('#pn').textContent=p.n;$('#py').textContent=`${p.y}${p.d?', '+mm(p.d):''}`;$('#px').innerHTML=p.x;$('#by').value=S.by;$('#ot').innerHTML='';$('#fi').hidden=!p.f;$('#fv').innerHTML='';$('#fb').hidden=false;board()};
 $('#fb').onclick=()=>{const p=P[S.p];if(B().filter(c=>c.x||c.s).length<3&&!confirm('Have you seen your own film first? Afterwards you will never again hear the piece without these pictures.'))return;au.pause();$('#fb').hidden=true;$('#fv').innerHTML=`<video controls playsinline preload="metadata" src="${p.f.u}"></video><p>${p.f.by}</p>`;$('#fv video').play().catch(()=>{})};
 self.CIN={P,get S(){return S},au,mark,end,begin};if(S.p==='own')S.p='wawel';pick(S.p);
-</script><script src="../../line.js" data-s=""></script></body></html>
+</script><script src="../../line.js" data-s=""></script><!--DONATE--><script src="../../donate.js"></script><!--/DONATE--></body></html>

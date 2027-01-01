@@ -344,6 +344,8 @@
 /stars /catalog/oldlight/ 302
 /advice /library/advice/ 302
 /cards /library/advice/ 302
+/flight /catalog/spatial/flight/ 302
+/trajectories /catalog/spatial/flight/ 302
 /collage /catalog/collage/ 302
 /collageotron /catalog/collage/ 302
 /transfigured /catalog/transfigure/ 302

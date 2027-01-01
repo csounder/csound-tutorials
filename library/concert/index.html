@@ -90,4 +90,4 @@ $('#rehb').onclick=rehearse;
 RB.onchange=e=>{const f=e.target.dataset.rf,i=+e.target.closest('[data-r]')?.dataset.r,s=C.s[i];if(!f||!s)return;if(f==='ok'){s.ok=e.target.checked?new Date().toISOString().slice(0,10):'';row(i);tally();$(`[data-r="${i}"] [data-rf="ok"]`).focus()}else if(f==='d'){s.d=secs(e.target.value);row(i);tally()}else{const v=e.target.value.trim(),u=okUrl(v);if(v&&!u){$('.so',e.target.closest('[data-r]')).textContent='This is not a complete address. It begins with https://';return}s.u=u;s.ok='';look(i,run)}list();keep()};
 /* whoever changes the program closes the rehearsal: its numbers would be wrong */
 for(const q of['#tp','#st','#op'])$(q).addEventListener('click',e=>{if(e.target.closest('button')&&!RB.hidden){RB.hidden=true;run++}});
-</script><script src="../../line.js" data-s=""></script></body></html>
+</script><script src="../../line.js" data-s=""></script><!--DONATE--><script src="../../donate.js"></script><!--/DONATE--></body></html>

@@ -119,4 +119,4 @@ cv.onpointermove=ev=>{if(ev.pointerType==='touch')return;const e=near(ev);if(e!=
 $('#find').onsubmit=e=>{e.preventDefault();location.href='../catalog/#/?'+new URLSearchParams({q:$('#q').value.trim()})};
 document.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>self.__giveOpen?__giveOpen():open('https://www.paypal.com/donate/?hosted_button_id=TGFJVV2RSDX9L','_blank','noopener'));
 addEventListener('resize',size);size();fetch('../catalog/index.json').then(r=>r.json()).then(async d=>{const x=await fetch('https://csound-tutorials.netlify.app/api/library-edits',{signal:AbortSignal.timeout(2500)}).then(r=>r.ok?r.json():{}).catch(()=>({}));L=d.list.filter(e=>!x[e.id]?.hide);L.forEach(e=>{const c=x[e.id];if(c?.t)e.t=c.t;if(c?.by)e.by=c.by});ask()}).catch(()=>{say.textContent='The map did not load. The library still opens.'})})()
-</script><!--DONATE--><script src="../donate.js"></script><!--/DONATE--><script src="../line.js" data-s=""></script></body></html>
+</script><script src="../line.js" data-s=""></script><!--DONATE--><script src="../donate.js"></script><!--/DONATE--></body></html>
