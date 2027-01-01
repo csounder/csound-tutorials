@@ -1,0 +1,21 @@
+/* The Collageotron: how pads are filled, and how a pad becomes cuts. Dr.B & Dr.C, January 2027 */
+import{rnd,r3}from'./core.js';
+/* a cut: m which sound, o when (seconds after the press), a from, l how long, r speed, g loud, p left to right, s room */
+export const len=b=>b.reduce((a,c)=>Math.max(a,c.o+c.l),0);
+export const MODE={once:['Play it once','The whole strip, even if you let go.'],hold:['As long as I hold it','Round and round, until you let go.'],next:['One cut for each press','Each press plays the next one.'],luck:['Any cut','Chance takes one of them, but never the same one twice.']};
+const V=(x,a,b)=>Math.min(b,Math.max(a,x));
+/* pad, d: how long it is held, k: {c crumbs, r speed, t throw, v how hard, n the count of presses}, sd */
+export function expand(P,d,k,sd){const r=rnd(sd),L=len(P.b);if(!P.b.length)return[];const f=1-.86*k.c,o=[],put=(c,t)=>{const j=k.t,z=j?2**((r()-.5)*2.4*j):1,l=V(c.l*f/Math.sqrt(k.r),.03,12);o.push({t:r3(Math.max(0,t+(r()-.5)*.22*j)),d:r3(l),m:c.m,a:c.a,r:r3(c.r*k.r*z),g:r3(c.g*(.35+.75*k.v)),p:r3(V(c.p+(r()-.5)*1.4*j,0,1)),far:c.s})};
+ if(P.mode==='next')put(P.b[k.n%P.b.length],0);else if(P.mode==='luck'){let i=Math.floor(r()*P.b.length);if(i===k.last)i=(i+1)%P.b.length;k.last=i;put(P.b[i],0)}else if(P.mode==='hold'){const W=Math.max(.09,L*f/k.r);for(let u=0,n=0;u<d&&n<900;u+=W,n++)for(const c of P.b){const t=u+c.o*f/k.r;if(t<d)put(c,t)}}else for(const c of P.b)put(c,c.o*f/k.r);return o.sort((a,b)=>a.t-b.t)}
+/* somebody fills the pads. M: [{d length, on: where something begins}] */
+export function fill(M,sd,one){const r=rnd(sd),n=M.length,I=a=>Math.floor(r()*a),pk=l=>l[I(l.length)],cut=(m,l,x={})=>{const q=M[m],a=q.on.length?pk(q.on):0;return{m,o:0,a:r3(Math.max(0,Math.min(a,q.d-.06))),l:r3(Math.min(l,Math.max(.06,q.d-a))),r:1,g:.9,p:r3(.2+.6*r()),s:.15,...x}},ord=M.map((_,i)=>i).sort(()=>r()-.5),P=[];
+ for(let i=0;i<4;i++){const m=ord[i%n],b=[cut(m,.45+.8*r(),{p:.5})];if(r()<.7)b.push(cut(ord[(i+3)%n],.25+.4*r(),{o:r3(r()<.5?0:.04),g:.6}));if(r()<.35)b.push(cut(m,.9,{r:.5,g:.7,s:.4}));P.push({mode:i===3?'luck':'once',b});if(i===3)for(let k=0;k<4;k++)b.push(cut(ord[(k+5)%n],.3+.4*r()))}
+ for(let i=0;i<4;i++){const b=[];let t=0;const c=4+I(5),A=ord[(i+4)%n],B=ord[(i+7)%n];for(let k=0;k<c;k++){const l=[.09,.14,.22,.35,.5][Math.min(4,Math.floor((i%2?k/c:1-k/c)*5))]*(.8+.5*r());b.push(cut(r()<.6?A:r()<.6?B:I(n),l,{o:r3(t),p:r3(k/c),r:r()<.25?-1:r()<.2?1.5:1}));t+=l*(.75+.35*r())}P.push({mode:i===2?'next':'once',b})}
+ for(let i=0;i<4;i++){const b=[],st=[.125,.15,.1,.18][i],N=[8,6,12,5][i],A=ord[(i+2)%n];for(let k=0;k<N;k++)if(k===0||r()<.62)b.push(cut(r()<.65?A:I(n),st*(.5+.9*r()),{o:r3(k*st),g:k===0?1:r3(.4+.4*r()),p:r3(.3+.4*r()),s:.08}));b.push({...b[0],o:r3(N*st-.02),l:.02,g:0});P.push({mode:'hold',b})}
+ for(let i=0;i<4;i++){const A=ord[(i+1)%n],B=ord[(i+6)%n],b=[];const q=[.25,.3,.5,.18][i];b.push(cut(A,2.6+2*r(),{r:q,g:1.15,p:.35,s:.5}),cut(B,2+2*r(),{r:-q*1.5,g:.8,p:.68,o:r3(.5*r()),s:.55}));if(i>1)for(let k=0;k<5;k++)b.push(cut(I(n),.08+.12*r(),{o:r3(.6+k*.42+.2*r()),g:.45,r:1+r(),p:r3(r()),s:.4}));for(const c of b)c.l=r3(Math.min(c.l,(c.r>0?M[c.m].d-c.a:M[c.m].d)/Math.abs(c.r)));P.push({mode:'once',b})}
+ for(const q of P)for(const c of q.b)if(c.r<0)c.a=r3(Math.min(M[c.m].d,c.a+c.l*Math.abs(c.r)));return P}
+/* somebody plays: [when, pad, how hard, how long, crumbs, speed, throw, seed] */
+export function perform(P,sd){const r=rnd(sd),o=[],add=(t,p,v,d=.1,c=0,s=1,j=0)=>o.push([r3(t),p,r3(v),r3(d),r3(c),r3(s),r3(j),1+Math.floor(r()*9999)]),L=i=>P[i].mode==='once'?len(P[i].b):.6,I=a=>Math.floor(r()*a);let t=.2;
+ const m=I(4);for(const g of[2.4,1.9,2.6]){add(t,m,.8);t+=g}add(t,4+I(4),.7);t+=3;add(t,12+I(4),.8);t+=1.6;for(let k=0;k<5;k++){add(t,r()<.6?I(4):4+I(4),.5+.4*r());t+=.5+1.1*r()}
+ const A=8+I(4),B=8+(A-7)%4;const t1=t;add(t,A,.65,7.5,0);for(let k=0;k<6;k++){t+=.9+.7*r();add(t,k%3===2?4+I(4):I(4),.5+.4*r(),.1,0,1,k*.05)}t=t1+7.6;add(t,B,.7,6,.1);add(t+2.5,A,.6,3.5,.45,1,.1);for(let k=0;k<9;k++)add(t+.4+k*.62,I(8),.55+.04*k,.1,k*.05,1+k*.05,k*.05);t+=6.1;
+ for(let k=0;k<4;k++)add(t,k===0?m:12+k-1,1,.1);t+=.25;t+=3.4;add(t,m,.35);t+=2.6;add(t,12+I(4),.7,.1,0,.75);t+=Math.min(5,L(12)+1);add(t,m,.6);return o}
