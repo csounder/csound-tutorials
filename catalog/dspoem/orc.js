@@ -54,13 +54,29 @@ a1     balance2 a1, ain, 4
        xout a1*(.4+.6*gkSing)*gkSing+ain*(1-.8*gkSing)
 endop
 
+opcode Choir, aa, iiii                 ; a chord for four voices, each of them twice, a little too low and a little too high
+i1, i2, i3, i4 xin
+kv     = lfo(.0028, 4.6)
+k1     jspline .0025, .2, .8
+k2     jspline .0025, .2, .8
+a1     vco2 .22, cpsmidinn(i1)*(1+k1)
+a2     vco2 .2, cpsmidinn(i2)*(1.002+k2)
+a3     vco2 .2, cpsmidinn(i3)*(1+kv+k2)
+a4     vco2 .18, cpsmidinn(i4)*(1.001+kv+k1)
+a5     vco2 .2, cpsmidinn(i1)*(1.003-k2)
+a6     vco2 .2, cpsmidinn(i2)*(.998-k1)
+a7     vco2 .2, cpsmidinn(i3)*(.9985+kv-k1)
+a8     vco2 .18, cpsmidinn(i4)*(1.0035+kv-k2)
+       xout a1+a3*.8+a6+a8*.8, a2+a4*.8+a5+a7*.8
+endop
+
 opcode Mouth, aa, aaaii                ; a vocoder with 22 bands. Every band of nature is made equally strong first, so that a brook can speak as clearly as the wind
 avox, acl, acr, indx, iall xin
 ifr    = 130*(66^(indx/21))
 ibw    = ifr*.19
 am     butterbp avox, ifr, ibw
 am     butterbp am, ifr, ibw
-aen    follow2 am, .006, .05
+aen    follow2 am, .012, .22
 a1     butterbp acl, ifr, ibw
 a1     butterbp a1, ifr, ibw
 a2     butterbp acr, ifr, ibw
@@ -114,33 +130,31 @@ kon    = (kv > .012 ? 1 : 0)
 gkSpk  lagud kon, .04, .7
 endin
 
-; the hybrids. p6, p7: the line, p8: the sound of nature, p9: where in it one begins, p10 to p13: the chord
+; the hybrids. None of them says a word again: the voice gives them its vowels, its rhythm and its loudness, and the music gives them the notes
+; p6, p7: the line, p8: the sound of nature, p9: where in it one begins, p10 to p13: the chord
 
-instr 11                               ; nature speaks, and it sings the harmony while it speaks
+instr 11                               ; while you speak, a choir sings the same vowels on the chord, and nature gives it breath
 ain    Voice p6, p7
-ain    = ain+butterhp:a(ain, 2200)*1.6
-al     Nature p8, p9
-ar     Nature p8, p9+.37
-al     Sing al, p10, p11, p12, p13
-ar     Sing ar, p10+12, p11, p12+12, p13
-al     = al+rand:a(.02, 2)             ; a little air, for the S and the T
-ar     = ar+rand:a(.02, 2)
+al, ar Choir p10, p11, p12, p13
+an     Nature p8, p9
+am     Nature p8, p9+.37
+al     = al*gkSing+an*(1.15-gkSing)
+ar     = ar*gkSing+am*(1.15-gkSing)
 al, ar Mouth ain, al, ar, 0, 22
-aenv   linsegr 1, .4, 0
-       Behind tanh(al*p4*1.5)*aenv, .5-p5, gkHyb, .5
-       Behind tanh(ar*p4*1.5)*aenv, .5+p5, gkHyb, .5
+aenv   linsegr 0, .12, 1, .9, 0
+       Behind tanh(butterlp:a(al, 5200)*p4*1.5)*aenv*.5, .08, gkHyb, .8
+       Behind tanh(butterlp:a(ar, 5200)*p4*1.5)*aenv*.5, .92, gkHyb, .8
 endin
 
-instr 12                               ; the voice in nature: convolution, in stereo
+instr 12                               ; the voice in nature: convolution, in stereo. Strings on the chord go into it, not the words
 ain    Voice p6, p7
-ain    butterhp ain, 200
 al     Sing ain, p10, p11, p12, p13
-al     = al*.5+ain*.5
-a1     ftconv al, p8+30, 2048
-a2     ftconv al, p8+40, 2048
-aenv   linsegr 1, .5, 0
-       Behind a1*p4*.75*aenv, .08, gkHyb, .15
-       Behind a2*p4*.75*aenv, .92, gkHyb, .15
+ar     Sing ain, p10+12, p11, p12, p13+12
+a1     ftconv butterhp:a(al, 160), p8+30, 2048
+a2     ftconv butterhp:a(ar, 160), p8+40, 2048
+aenv   linsegr 1, 1, 0
+       Behind a1*p4*.8*aenv, .08, gkHyb, .3
+       Behind a2*p4*.8*aenv, .92, gkHyb, .3
 endin
 
 instr 13                               ; nature breathes with the voice: as loud, and as bright
@@ -177,62 +191,82 @@ aenv   linsegr 1, 1, 0
        Behind tanh(ar*2)*aenv*p4*.55, .88, gkHyb, .35
 endin
 
-instr 15                               ; the last word comes again, but not as speech. It is moved (p8), melted, and sent far away. p10: how dark
-ain    Voice p6, p7
-fa     pvsanal ain, 1024, 256, 1024, 1
-fb     pvscale fa, p8, 1
-fc     pvsblur fb, .16+.1*p4, .5
-aout   pvsynth fc
-aout   butterlp aout, p10
-aout   butterhp aout, 180
-       Behind aout*p4*.9*linsegr:a(1, .05, 0), p5, gkHyb, 1.1
-endin
-
-instr 16                               ; the line, backwards and very slowly: a cloud
-apos   line p6+p7, p3, p6
-a1     mincer apos, 1, .5, giV, 1, 4096, 8
-a2     mincer apos+.03, 1, .7491, giV, 1, 4096, 8
-a3     mincer apos+.06, 1, 2, giV, 1, 4096, 8
-aenv   linsegr 0, .8, 1, .8, 0
-a1     butterlp a1, 1500
-a2     butterlp a2, 2400
-a3     butterhp a3, 900
-       Behind a1*aenv*p4*.55, .25, gkHyb, .4
-       Behind a2*aenv*p4*.42, .85, gkHyb, .4
-       Behind a3*aenv*p4*.1, .5, gkHyb, 1.4
-endin
-
-instr 17                               ; the words blow away: one small piece of a word. p6: where, p7: how high
-andx   line p6*ftsr(giV), p3, (p6+p3*p7)*ftsr(giV)
-asig   tablei andx, giV
-asig   butterhp asig, 250
-aenv   linseg 0, p3*.35, 1, p3*.65, 0
-       Behind asig*aenv*p4, p5, gkHyb, 1.1
-endin
-
-instr 18                               ; the voice turns into nature. In the middle of the line it begins to let go
-ispk   = p7
-apos   linseg p6, ispk, p6+ispk*.8, max(.1, p3-ispk), p6+ispk-.04
+instr 15                               ; a word stays, as a chord. A choir holds its vowel, and walks through it twenty times more slowly. p8, p9: from where to where in the word
+apos   linseg p6+p7*p8, p3, p6+p7*p9, 1, p6+p7*p9
 avo    mincer apos, 1, 1, giV, 1, 2048, 8
+al, ar Choir p10, p11, p12, p13
+fv     pvsanal avo, 1024, 256, 1024, 1
+fl     pvsanal al, 1024, 256, 1024, 1
+fr     pvsanal ar, 1024, 256, 1024, 1
+fs     pvsblur fv, .2, .5              ; the consonants melt away
+f1     pvsvoc fs, fl, 1, 1, 50
+f2     pvsvoc fs, fr, 1, 1, 50
+a1     pvsynth f1
+a2     pvsynth f2
+k1     rms a1+a2, 2
+kg     = .2/(k1+.02)
+aenv   linsegr 0, .9, 1, 1.3, 0
+a1     butterlp a1*kg, 3600
+a2     butterlp a2*kg, 3600
+       Behind a1*aenv*p4*.5, .1, gkHyb, .5
+       Behind a2*aenv*p4*.5, .9, gkHyb, .5
+endin
+
+instr 16                               ; the line, backwards and very slowly, in strings: a cloud. p8, p9: from where to where
+apos   linseg p6+p7*(1-p8), p3, p6+p7*(1-p9), 1, p6+p7*(1-p9)
+a1     mincer apos, 1, .5, giV, 1, 4096, 8
+a2     mincer apos+.03, 1, 1, giV, 1, 4096, 8
+al     = streson(a1+a2*.4, cpsmidinn(p10), .982)+streson(a1, cpsmidinn(p12), .982)
+ar     = streson(a1+a2*.4, cpsmidinn(p11), .982)+streson(a1, cpsmidinn(p13), .98)
+al     dcblock2 al
+ar     dcblock2 ar
+k1     rms al+ar, 1.5
+kg     = .2/(k1+.03)
+aenv   linsegr 0, 1, 1, 1.3, 0
+       Behind butterlp:a(al*kg, 2600)*aenv*p4*.42, .12, gkHyb, .7
+       Behind butterlp:a(ar*kg, 2600)*aenv*p4*.42, .88, gkHyb, .7
+endin
+
+instr 17                               ; a harp in the rhythm of your voice. Each syllable plucks a string. p6: where the syllable is, p7: the key
+andx   line p6*ftsr(giV), .05, (p6+.05)*ftsr(giV)
+apl    tablei andx, giV
+apl    = apl*linseg:a(0, .004, 1, .03, 0, 1, 0)+rand:a(.05)*linseg:a(1, .006, 0, 1, 0)
+aex    butterhp apl, 200
+k1     = .9975-.004*(p7-45)/40
+a1     streson aex, cpsmidinn(p7), k1
+a2     streson aex, cpsmidinn(p7)*1.0013, k1
+asig   dcblock2 a1+a2
+asig   butterlp asig, 1400+3200*p4
+aenv   linsegr 1, .6, 0
+       Behind tanh(asig*.75)*aenv*p4*.44, p5, gkHyb, .7
+endin
+
+instr 18                               ; the voice turns into nature. It stays on the end of the line, in strings, and the wind takes it away
+apos   linseg p6, p3, p6+p7, 1, p6+p7
+avo    mincer apos, 1, 1, giV, 1, 2048, 8
+avo    Sing avo, p10, p11, p12, p13
 al     Nature p8, p9
-al     Sing al, p10, p11, p12, p13
-al     balance2 al, avo+rand:a(.05), 3
-kturn  linseg 0, ispk*.7, .25, max(.1, p3*.35), 1, 1, 1
+as     Sing al, p10, p11, p12, p13
+k1     rms avo, 2
+k2     rms as, 2
+avo    = avo*.17/(k1+.02)
+as     = as*.17/(k2+.02)
+kturn  linseg 0, p3*.25, .2, p3*.5, 1, 1, 1
 fv     pvsanal avo, 2048, 512, 2048, 1
-fn     pvsanal al, 2048, 512, 2048, 1
+fn     pvsanal as, 2048, 512, 2048, 1
 fm     pvsmorph fv, fn, kturn, kturn*kturn
 am     pvsynth fm
-aenv   linsegr 0, .15, 1, max(.1, p3-1.6), 1, 1.4, 0, .3, 0
-       Behind am*aenv*p4*1.1, .5, gkHyb, .7
+aenv   linsegr 0, .7, 1, max(.1, p3-2.4), 1, 1.7, 0, .3, 0
+       Behind butterlp:a(am, 4200)*aenv*p4*.7, .5, gkHyb, .8
 endin
 
 instr 19                               ; the same as 11, but with the phase vocoder: pvsvoc
 ain    Voice p6, p7
-ain    = ain+butterhp:a(ain, 2200)*1.6
-al     Nature p8, p9
-ar     Nature p8, p9+.37
-al     Sing al, p10, p11, p12, p13
-ar     Sing ar, p10+12, p11, p12+12, p13
+al, ar Choir p10, p11, p12, p13
+an     Nature p8, p9
+am     Nature p8, p9+.37
+al     = al*gkSing+an*(1.15-gkSing)
+ar     = ar*gkSing+am*(1.15-gkSing)
 fv     pvsanal ain, 1024, 256, 1024, 1
 fl     pvsanal al+butterhp:a(al, 1500)*2+rand:a(.02, 2), 1024, 256, 1024, 1
 fr     pvsanal ar+butterhp:a(ar, 1500)*2+rand:a(.02, 2), 1024, 256, 1024, 1
@@ -242,9 +276,9 @@ al     pvsynth f1
 ar     pvsynth f2
 al     balance2 al, ain, 20
 ar     balance2 ar, ain, 20
-aenv   linsegr 1, .4, 0
-       Behind tanh(al*p4*.75)*aenv, .5-p5, gkHyb, .5
-       Behind tanh(ar*p4*.75)*aenv, .5+p5, gkHyb, .5
+aenv   linsegr 0, .12, 1, .9, 0
+       Behind tanh(al*p4*.75)*aenv, .08, gkHyb, .5
+       Behind tanh(ar*p4*.75)*aenv, .92, gkHyb, .5
 endin
 
 instr 21                               ; nature itself
@@ -289,7 +323,7 @@ aenv   linsegr 0, p3*.45, 1, p3*.5, .15, .5, 0
        Behind ar*aenv*p4*.34, .85, gkNat, .8
 endin
 
-instr 25                               ; the underscore. p6: the key, p7: 0 felt piano, 1 strings, 2 music box, 3 glass
+instr 25                               ; the underscore. p6: the key, p7: 0 felt piano, 1 strings, 2 music box, 3 glass, 4 tape loops
 icps   = cpsmidinn(p6)
 if p7 == 0 then
  ih    = .0007
@@ -310,6 +344,12 @@ elseif p7 == 2 then
  icps  = (icps < 200 ? icps*2 : icps)
  asig  = oscili:a(.7, icps*2)*expon:a(1, 1.3, .03)+oscili:a(.25, icps*5.42)*expon:a(1, .4, .02)+oscili:a(.09, icps*10.8)*expon:a(1, .12, .01)
  asig  = asig*linsegr:a(1, .8, 0)
+elseif p7 == 4 then
+ kw    = 1+.0016*jspline(1, .3, 1.2)+.0011*lfo:k(1, .62)
+ a1    = oscili:a(.5, icps*kw)+oscili:a(.3, icps*1.0021*kw)+oscili:a(.13, icps*2.001*kw)+oscili:a(.05, icps*3*kw)
+ a2    = butterbp:a(pinker()*.5, icps*2, icps*.06)
+ asig  = butterlp:a(tanh((a1+a2)*1.3), 1900)
+ asig  = asig*linseg:a(0, p3*.38, 1, p3*.2, 1, p3*.42, 0)*linsegr:a(1, 1.2, 0)*1.25
 else
  kv    lfo .002, .3+rnd(.3)
  asig  = oscili:a(.6, icps*(1+kv))+oscili:a(.25, icps*2.003)+oscili:a(.1, icps*3.01)
