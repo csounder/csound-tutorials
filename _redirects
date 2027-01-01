@@ -344,6 +344,8 @@
 /stars /catalog/oldlight/ 302
 /advice /library/advice/ 302
 /cards /library/advice/ 302
+/listener /catalog/listener/ 302
+/notes /catalog/listener/#notes 302
 /translate /catalog/translate/ 302
 /translator /catalog/translate/ 302
 /dsi /catalog/dsi/ 302
