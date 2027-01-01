@@ -139,8 +139,8 @@ al     = al*.5+ain*.5
 a1     ftconv al, p8+30, 2048
 a2     ftconv al, p8+40, 2048
 aenv   linsegr 1, .5, 0
-       Behind a1*p4*aenv, .08, gkHyb, .15
-       Behind a2*p4*aenv, .92, gkHyb, .15
+       Behind a1*p4*.75*aenv, .08, gkHyb, .15
+       Behind a2*p4*.75*aenv, .92, gkHyb, .15
 endin
 
 instr 13                               ; nature breathes with the voice: as loud, and as bright
@@ -268,6 +268,58 @@ a2     butterbp rand:a(.3)*expon:a(1, .05, .001), 900, 700
 aL, aR pan2 (a1+a2*.5)*p4*.55*gkMus*(1-.4*gkSpk*gkMake)*linsegr:a(1, .02, 0), .5
 gaL    = gaL+aL
 gaR    = gaR+aR
+endin
+
+instr 24                               ; nature sings the harmony alone, before anybody has spoken. p10 to p13: the chord
+al     Nature p8, p9
+ar     Nature p8, p9+.37
+k1     = .965
+a1     streson butterhp:a(al, 180), cpsmidinn(p10), k1
+a2     streson butterhp:a(ar, 180), cpsmidinn(p11), k1
+a3     streson butterhp:a(al, 180), cpsmidinn(p12), k1
+a4     streson butterhp:a(ar, 180), cpsmidinn(p13), k1
+al     balance2 dcblock2(a1+a3), al, 3
+ar     balance2 dcblock2(a2+a4), ar, 3
+aenv   linsegr 0, p3*.45, 1, p3*.5, .15, .5, 0
+       Behind al*aenv*p4*.34, .15, gkNat, .8
+       Behind ar*aenv*p4*.34, .85, gkNat, .8
+endin
+
+instr 25                               ; the underscore. p6: the key, p7: 0 felt piano, 1 strings, 2 music box, 3 glass
+icps   = cpsmidinn(p6)
+if p7 == 0 then
+ ih    = .0007
+ a1    = oscili:a(1, icps)*expon:a(1, 2.2*(220/icps)^.4, .05)
+ a2    = oscili:a(.45, icps*2*(1+ih))*expon:a(1, 1.4*(220/icps)^.4, .04)
+ a3    = oscili:a(.22, icps*3*(1+ih*3))*expon:a(1, .9*(220/icps)^.4, .03)
+ a4    = oscili:a(.1, icps*4*(1+ih*6))*expon:a(1, .6, .02)
+ an    = butterbp:a(rand:a(.5)*expon:a(1, .03, .001), 420, 300)
+ asig  = (a1+a2*p4+a3*p4+a4*p4+an*.5)*linseg:a(0, .006, 1, 1, 1)*linsegr:a(1, .35, 0)
+ asig  butterlp asig, 900+2600*p4
+elseif p7 == 1 then
+ kv    = lfo:k(.0035, 4.7+rnd(.5))*linseg:k(0, .5, 1, 1, 1)
+ a1    vco2 .3, icps*(1+kv)
+ a2    vco2 .3, icps*(1.003+kv)
+ asig  butterlp a1+a2, 700+1500*p4
+ asig  = asig*linsegr:a(0, .22, 1, .6, 0)*1.1
+elseif p7 == 2 then
+ icps  = (icps < 200 ? icps*2 : icps)
+ asig  = oscili:a(.7, icps*2)*expon:a(1, 1.3, .03)+oscili:a(.25, icps*5.42)*expon:a(1, .4, .02)+oscili:a(.09, icps*10.8)*expon:a(1, .12, .01)
+ asig  = asig*linsegr:a(1, .8, 0)
+else
+ kv    lfo .002, .3+rnd(.3)
+ asig  = oscili:a(.6, icps*(1+kv))+oscili:a(.25, icps*2.003)+oscili:a(.1, icps*3.01)
+ asig  = asig*linsegr:a(0, .35, 1, .9, 0)*.8
+endif
+       Behind asig*p4*.2, p5, gkMus, .22
+endin
+
+instr 26                               ; your own music. p6: where in it one begins
+andx   line p6*ftsr(51), p3, (p6+p3)*ftsr(51)
+asig   tablei andx, 51
+aenv   linsegr 0, 1, 1, 1.5, 0
+       Behind asig*aenv*p4*.55, .36, gkMus, .05
+       Behind delay:a(asig, .013)*aenv*p4*.55, .64, gkMus, .05
 endin
 
 instr 86                               ; the bloom: a long hall, and what fades in it climbs by an octave, again and again
