@@ -1,26 +1,25 @@
 /* Csound DSPoem: a poem is spoken, and nature speaks with it. Dr.B & Dr.C, December 31, 2026 */
-export const GL=S=>`${['make','voi','hyb','nat','mus'].map(k=>`gk${k[0].toUpperCase()+k.slice(1)} init ${S[k]}`).join('\n')}\ngkSpk  init 0                          ; is somebody speaking now?\ngaVox  init 0\ngaAcc  init 0\n`;
-/* a room made of a sound of nature: one and a half seconds of it, and they die away. Number 30 more than the sound */
+export const GL=S=>`${['make','sing','bloom','voi','hyb','nat','mus'].map(k=>`gk${k[0].toUpperCase()+k.slice(1)} init ${S[k]}`).join('\n')}\ngkSpk  init 0                          ; is somebody speaking now?\ngaVox  init 0\ngaAcc  init 0\ngaBl   init 0\n`;
+/* a room made of a sound of nature: three seconds of it, and they die away. Two of them, for the left and the right. Number 30 and 40 more than the sound */
 export const ROOMS=l=>`opcode NatureRoom, 0, ii
 inat, iroom xin
-ilen   = 66150
-it     ftgen iroom, 0, -ilen, -2, 0
-ioff   = int(ftlen(inat)*.2)
-isum   = 0
-indx   = 0
-while indx < ilen do
- ival  tab_i (ioff+indx)%ftlen(inat), inat
- ival  = ival*exp(-4.5*indx/ilen)*min(1, indx/200)
- isum  = isum+ival*ival
-       tabw_i ival, indx, iroom
- indx  = indx+1
-od
-indx   = 0
-inorm  = .7/sqrt(isum+.000001)
-while indx < ilen do
- ival  tab_i indx, iroom
-       tabw_i ival*inorm, indx, iroom
- indx  = indx+1
+ilen   = int(min(132300, ftlen(inat)*.8))
+ienv   ftgentmp 0, 0, -ilen, 5, .02, 400, 1, ilen-400, .004
+iside  = 0
+while iside < 2 do
+ it    ftgen iroom+iside*10, 0, -ilen, -2, 0
+ ioff  = int((ftlen(inat)-ilen)*(iside == 0 ? .2 : .9))
+       vcopy_i it, inat, ilen, 0, ioff
+       vmultv_i it, ienv, ilen
+ isum  = .000001
+ indx  = 0
+ while indx < ilen do                  ; how strong is it? Every seventh sample is enough
+  ival tab_i indx, it
+  isum = isum+ival*ival*7
+  indx = indx+7
+ od
+       vmult_i it, .5/sqrt(isum), ilen
+ iside = iside+1
 od
 endop
 ${l.map(n=>`NatureRoom ${n}, ${n+30}`).join('\n')}`;
@@ -43,12 +42,49 @@ aw     = .5-.5*cos(a1*6.283185)
        xout ax1*aw+ax2*(1-aw)
 endop
 
-opcode Behind, 0, aik                  ; the accompaniment. It makes room as soon as the voice speaks
-asig, ipan, klev xin
+opcode Sing, a, aiiii                  ; nature blows over four strings, and they are tuned to the chord
+ain, i1, i2, i3, i4 xin
+aex    butterhp ain, 180
+a1     streson aex, cpsmidinn(i1), .965
+a2     streson aex, cpsmidinn(i2), .965
+a3     streson aex, cpsmidinn(i3), .96
+a4     streson aex, cpsmidinn(i4), .955
+a1     dcblock2 a1+a2+a3*.8+a4*.7
+a1     balance2 a1, ain, 4
+       xout a1*(.4+.6*gkSing)*gkSing+ain*(1-.8*gkSing)
+endop
+
+opcode Mouth, aa, aaaii                ; a vocoder with 22 bands. Every band of nature is made equally strong first, so that a brook can speak as clearly as the wind
+avox, acl, acr, indx, iall xin
+ifr    = 130*(66^(indx/21))
+ibw    = ifr*.19
+am     butterbp avox, ifr, ibw
+am     butterbp am, ifr, ibw
+aen    follow2 am, .006, .05
+a1     butterbp acl, ifr, ibw
+a1     butterbp a1, ifr, ibw
+a2     butterbp acr, ifr, ibw
+a2     butterbp a2, ifr, ibw
+k1     rms a1, 7
+k2     rms a2, 7
+a1     = a1*aen/(k1+.0035)
+a2     = a2*aen/(k2+.0035)
+if indx < iall-1 then
+ ar1, ar2 Mouth avox, acl, acr, indx+1, iall
+ a1    = a1+ar1
+ a2    = a2+ar2
+endif
+       xout a1, a2
+endop
+
+opcode Behind, 0, aikk                 ; the accompaniment. It makes room as soon as the voice speaks. kbl: how much of it blooms
+asig, ipan, klev, kbl xin
 kd     = gkSpk*gkMake
-amid   butterbp asig, 2100, 2400       ; here one understands the consonants
-asig   = (asig-amid*.8*kd)*(1-.62*kd)*klev*1.25
+asig   butterhp asig, 130
+amid   butterbp asig, 2300, 3000       ; here one understands the consonants
+asig   = (asig-amid*.8*kd)*(1-.55*kd)*klev*1.25
 gaAcc  = gaAcc+asig
+gaBl   = gaBl+asig*kbl
 aL, aR pan2 asig, ipan
 gaL    = gaL+aL
 gaR    = gaR+aR
@@ -58,10 +94,15 @@ endop
 
 instr 1                                ; the voice, always in front. p6: where the line begins in the recording
 asig   Voice p6, p3
-asig   butterhp asig, 80
-apres  butterbp asig, 3600, 2600
-asig   = (asig+apres*.35)*p4*1.3*gkVoi
+asig   butterhp asig, 85
+krms   rms asig, 9                     ; soft words come nearer, loud ones step back a little
+kg     = limit((.1/(krms+.012))^.38, .6, 2)
+asig   = asig*a(portk(kg, .03))
+apres  butterbp asig, 3800, 2800
+alow   butterbp asig, 210, 160
+asig   = (asig+apres*.45+alow*.25)*p4*1.05*gkVoi
 gaVox  = gaVox+asig
+gaBl   = gaBl+asig*.05
 aL, aR pan2 asig, p5
 gaL    = gaL+aL
 gaR    = gaR+aR
@@ -70,79 +111,144 @@ endin
 instr 2                                ; somebody who only listens: is the voice there?
 kv     rms gaVox, 12
 kon    = (kv > .012 ? 1 : 0)
-gkSpk  lagud kon, .05, .45
+gkSpk  lagud kon, .04, .7
 endin
 
-; the hybrids. p6, p7: the line, p8: the sound of nature, p9: where in it one begins
+; the hybrids. p6, p7: the line, p8: the sound of nature, p9: where in it one begins, p10 to p13: the chord
 
-instr 11                               ; nature speaks: a vocoder
+instr 11                               ; nature speaks, and it sings the harmony while it speaks
 ain    Voice p6, p7
-ain    = ain+butterhp:a(ain, 2500)*1.5
-an     Nature p8, p9
-fv     pvsanal ain, 1024, 256, 1024, 1
-fn     pvsanal an+butterhp:a(an, 2000), 1024, 256, 1024, 1
-fo     pvsvoc fv, fn, 1, 1
-aout   pvsynth fo
-aout   balance aout, ain
-       Behind tanh(aout*p4*.62)*linsegr:a(1, .1, 0), p5, gkHyb
+ain    = ain+butterhp:a(ain, 2200)*1.6
+al     Nature p8, p9
+ar     Nature p8, p9+.37
+al     Sing al, p10, p11, p12, p13
+ar     Sing ar, p10+12, p11, p12+12, p13
+al     = al+rand:a(.02, 2)             ; a little air, for the S and the T
+ar     = ar+rand:a(.02, 2)
+al, ar Mouth ain, al, ar, 0, 22
+aenv   linsegr 1, .4, 0
+       Behind tanh(al*p4*1.5)*aenv, .5-p5, gkHyb, .5
+       Behind tanh(ar*p4*1.5)*aenv, .5+p5, gkHyb, .5
 endin
 
-instr 12                               ; the voice in nature: convolution
+instr 12                               ; the voice in nature: convolution, in stereo
 ain    Voice p6, p7
-aout   ftconv ain, p8+30, 1024
-       Behind aout*p4*.45*linsegr:a(1, .1, 0), p5, gkHyb
-adel   delay aout, .019
-       Behind adel*p4*.4*linsegr:a(1, .1, 0), 1-p5, gkHyb
+ain    butterhp ain, 200
+al     Sing ain, p10, p11, p12, p13
+al     = al*.5+ain*.5
+a1     ftconv al, p8+30, 2048
+a2     ftconv al, p8+40, 2048
+aenv   linsegr 1, .5, 0
+       Behind a1*p4*aenv, .08, gkHyb, .15
+       Behind a2*p4*aenv, .92, gkHyb, .15
 endin
 
-instr 13                               ; nature breathes with the voice
+instr 13                               ; nature breathes with the voice: as loud, and as bright
 ain    Voice p6, p7
-an     Nature p8, p9
-krms   rms ain, 7
-krms   lagud krms, .03, .22
-kb     rms an, 3
-aout   = an*a(krms/(kb+.05))
-       Behind tanh(aout*p4*.6)*linsegr:a(1, .1, 0), p5, gkHyb
+al     Nature p8, p9
+ar     Nature p8, p9+.37
+krms   rms ain, 8
+krms   lagud krms, .03, .35
+kb     rms al+ar, 2
+kc     = 350+min(1, krms*9)*9000
+al     butterlp al, kc
+ar     butterlp ar, kc
+kg     = krms/(kb+.04)
+aenv   linsegr 1, .3, 0
+       Behind tanh(al*kg*p4*.95)*aenv, .1, gkHyb, .2
+       Behind tanh(ar*kg*p4*.95)*aenv, .9, gkHyb, .2
 endin
 
-instr 14                               ; the voice makes strings ring. p10 to p13: the chord
+instr 14                               ; the voice makes strings ring: eight of them
 ain    Voice p6, p7
-aex    = butterhp:a(ain, 200)*.03
-a1     streson aex, cpsmidinn(p10), .985
-a2     streson aex, cpsmidinn(p11), .985
-a3     streson aex, cpsmidinn(p12), .982
-a4     streson aex, cpsmidinn(p13), .978
-aL1    dcblock2 a1+a3
-aR1    dcblock2 a2+a4
-aenv   linsegr 1, .2, 0
-       Behind tanh(aL1*3)*aenv*p4*.95, .22, gkHyb
-       Behind tanh(aR1*3)*aenv*p4*.95, .78, gkHyb
+aex    = butterhp:a(ain, 250)*.03
+a1     streson aex, cpsmidinn(p10), .9935
+a2     streson aex, cpsmidinn(p11)*1.001, .9935
+a3     streson aex, cpsmidinn(p12), .992
+a4     streson aex, cpsmidinn(p13)*1.001, .991
+a5     streson aex, cpsmidinn(p10+12)*.999, .989
+a6     streson aex, cpsmidinn(p11+12), .988
+a7     streson aex, cpsmidinn(p12+12)*1.0015, .985
+a8     streson aex, cpsmidinn(p13+12), .983
+al     dcblock2 a1+a4*.9+a5*.8+a8*.6
+ar     dcblock2 a2+a3*.9+a6*.8+a7*.6
+aenv   linsegr 1, 1, 0
+       Behind tanh(al*2)*aenv*p4*.55, .12, gkHyb, .35
+       Behind tanh(ar*2)*aenv*p4*.55, .88, gkHyb, .35
 endin
 
-instr 15                               ; the last word comes again. p14: how dark
+instr 15                               ; the last word comes again. p10: how dark
 ain    Voice p6, p7
 aout   butterlp ain, p10
 aout   butterhp aout, 260
-       Behind aout*p4*1.35*linsegr:a(1, .05, 0), p5, gkHyb
+       Behind aout*p4*1.2*linsegr:a(1, .05, 0), p5, gkHyb, .6
 endin
 
 instr 16                               ; the line, backwards and very slowly: a cloud
 apos   line p6+p7, p3, p6
 a1     mincer apos, 1, .5, giV, 1, 4096, 8
-a2     mincer apos+.03, 1, .752, giV, 1, 4096, 8
+a2     mincer apos+.03, 1, .7491, giV, 1, 4096, 8
+a3     mincer apos+.06, 1, 2, giV, 1, 4096, 8
 aenv   linsegr 0, .8, 1, .8, 0
 a1     butterlp a1, 1500
-a2     butterlp a2, 2200
-       Behind a1*aenv*p4*.62, .2, gkHyb
-       Behind a2*aenv*p4*.42, .8, gkHyb
+a2     butterlp a2, 2400
+a3     butterhp a3, 900
+       Behind a1*aenv*p4*.55, .25, gkHyb, .4
+       Behind a2*aenv*p4*.42, .85, gkHyb, .4
+       Behind a3*aenv*p4*.1, .5, gkHyb, 1.4
+endin
+
+instr 17                               ; the words blow away: one small piece of a word. p6: where, p7: how high
+andx   line p6*ftsr(giV), p3, (p6+p3*p7)*ftsr(giV)
+asig   tablei andx, giV
+asig   butterhp asig, 250
+aenv   linseg 0, p3*.35, 1, p3*.65, 0
+       Behind asig*aenv*p4, p5, gkHyb, 1.1
+endin
+
+instr 18                               ; the voice turns into nature. In the middle of the line it begins to let go
+ispk   = p7
+apos   linseg p6, ispk, p6+ispk*.8, max(.1, p3-ispk), p6+ispk-.04
+avo    mincer apos, 1, 1, giV, 1, 2048, 8
+al     Nature p8, p9
+al     Sing al, p10, p11, p12, p13
+al     balance2 al, avo+rand:a(.05), 3
+kturn  linseg 0, ispk*.7, .25, max(.1, p3*.35), 1, 1, 1
+fv     pvsanal avo, 2048, 512, 2048, 1
+fn     pvsanal al, 2048, 512, 2048, 1
+fm     pvsmorph fv, fn, kturn, kturn*kturn
+am     pvsynth fm
+aenv   linsegr 0, .15, 1, max(.1, p3-1.6), 1, 1.4, 0, .3, 0
+       Behind am*aenv*p4*1.1, .5, gkHyb, .7
+endin
+
+instr 19                               ; the same as 11, but with the phase vocoder: pvsvoc
+ain    Voice p6, p7
+ain    = ain+butterhp:a(ain, 2200)*1.6
+al     Nature p8, p9
+ar     Nature p8, p9+.37
+al     Sing al, p10, p11, p12, p13
+ar     Sing ar, p10+12, p11, p12+12, p13
+fv     pvsanal ain, 1024, 256, 1024, 1
+fl     pvsanal al+butterhp:a(al, 1500)*2+rand:a(.02, 2), 1024, 256, 1024, 1
+fr     pvsanal ar+butterhp:a(ar, 1500)*2+rand:a(.02, 2), 1024, 256, 1024, 1
+f1     pvsvoc fv, fl, 1, 1, 60
+f2     pvsvoc fv, fr, 1, 1, 60
+al     pvsynth f1
+ar     pvsynth f2
+al     balance2 al, ain, 20
+ar     balance2 ar, ain, 20
+aenv   linsegr 1, .4, 0
+       Behind tanh(al*p4*.75)*aenv, .5-p5, gkHyb, .5
+       Behind tanh(ar*p4*.75)*aenv, .5+p5, gkHyb, .5
 endin
 
 instr 21                               ; nature itself
-an     Nature p8, p9
-ad     Nature p8, p9+.37
+al     Nature p8, p9
+ar     Nature p8, p9+.37
 aenv   linsegr 0, 1.6, 1, 1.8, 0
-       Behind an*aenv*p4*.46, .25, gkNat
-       Behind ad*aenv*p4*.46, .75, gkNat
+       Behind al*aenv*p4*.42, .06, gkNat, .04
+       Behind ar*aenv*p4*.42, .94, gkNat, .04
 endin
 
 instr 22                               ; a pad. p6: the key
@@ -152,14 +258,38 @@ a1     vco2 .2, icps*(1+kv), 4, .5
 a2     vco2 .2, icps*(1.004-kv), 4, .5
 a3     oscili .12, icps*2.001
 aenv   linsegr 0, 1.4, 1, 1.8, 0
-asig   butterlp a1+a2+a3, 700+600*(1+lfo:k(1, .07))
-       Behind asig*aenv*p4*.24, p5, gkMus
+asig   butterlp a1+a2+a3, 600+500*(1+lfo:k(1, .07))
+       Behind asig*aenv*p4*.2, p5, gkMus, .12
 endin
 
 instr 23                               ; a soft drum, like a step in the snow
 a1     oscili expon:a(.7, .3, .001), expseg:k(95, .08, 52, 1, 50)
 a2     butterbp rand:a(.3)*expon:a(1, .05, .001), 900, 700
-       Behind (a1+a2*.5)*p4*.6*linsegr:a(1, .02, 0), .5, gkMus
+aL, aR pan2 (a1+a2*.5)*p4*.55*gkMus*(1-.4*gkSpk*gkMake)*linsegr:a(1, .02, 0), .5
+gaL    = gaL+aL
+gaR    = gaR+aR
+endin
+
+instr 86                               ; the bloom: a long hall, and what fades in it climbs by an octave, again and again
+afb    init 0
+ain    delay gaBl, .04
+al, ar reverbsc ain+afb*.3, ain*.9+afb*.3, .9, 6500
+fa     pvsanal (al+ar)*.5, 2048, 512, 2048, 1
+fs     pvscale fa, 2
+afb    pvsynth fs
+afb    butterhp afb, 500
+afb    butterlp afb, 5200
+kd     = (1-.6*gkSpk*gkMake)*gkBloom
+asig   = butterhp:a(al, 260)*kd*.8
+gaAcc  = gaAcc+asig
+aL, aR pan2 asig, .02
+gaL    = gaL+aL
+gaR    = gaR+aR
+asig   = butterhp:a(ar, 260)*kd*.8
+aL, aR pan2 asig, .98
+gaL    = gaL+aL
+gaR    = gaR+aR
+       clear gaBl
 endin
 
 instr 87                               ; how clear is the voice? 1: nothing disturbs it, 0: it is buried
