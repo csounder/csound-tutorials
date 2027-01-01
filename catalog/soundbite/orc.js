@@ -125,7 +125,7 @@ aFB    butterlp aE, 3200
 awL, awR reverbsc gaL+aE*.7, gaR+aE*.5, .78, 8500
 aoL    = (gaL+aE*.75+awL*gkRoom)*gkVol
 aoR    = (gaR+aE*.55+awR*gkRoom)*gkVol
-       outs tanh(aoL*.48)*.85, tanh(aoR*.48)*.85
+       outs tanh(aoL*.7)*.85, tanh(aoR*.7)*.85
 gaL    = 0
 gaR    = 0
 gaE    = 0
