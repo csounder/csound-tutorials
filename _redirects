@@ -314,6 +314,8 @@
 /sheet  /library/sheet/  302
 /limits  /catalog/limits/  302
 /drop  /catalog/drop/  302
+/story  /catalog/story/  302
+/napkin  /catalog/story/  302
 /adlib  /catalog/adlib/  302
 /spatial  /catalog/spatial/  302
 /assign  /library/assign/  302
