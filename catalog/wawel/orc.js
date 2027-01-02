@@ -15,6 +15,16 @@ kpos, kpit xin
 a1     mincer a(limit(kpos, 0, gidur-.03)), .8, kpit, 1, 1, 2048, 4
        xout a1
 endop
+
+opcode Calm, a, ai                     ; a strong sound stays clean: it is turned down before it can break
+asig, imax xin
+kpk    max_k asig, 1, 1
+kenv   init 0
+kenv   = max(kpk, kenv*(1-1.4*ksmps/sr))
+kg     port imax/max(imax, kenv), .0015, 1
+asig   delay asig, .008
+       xout asig*interp(kg)
+endop
 `;
 const OUT=(w,p='p5',r='.02',q='.06')=>`kfad   linseg 0, ${r}, 1, max(p3-${r}-${q}, .001), 1, ${q}, 0
 asig   = asig*kfad*p4
@@ -73,7 +83,7 @@ a1     reson asrc, k1*p9, 70, 1
 a2     reson asrc, k2*p9, 90, 1
 a3     reson asrc, k3*p9, 130, 1
 asig   = (a1+a2*.9+a3*.6)*ke*(p6 < 1.5 ? 1.1 : 3)
-asig   clip asig, 0, 1.2
+asig   Calm asig, 1.2
 ${OUT('.35')}`,
 `instr 4                                ; Choir. p6: which chord, p7: times longer, p8: higher or lower, p9: the voice itself
 kpos   = (timeinsts()/p7) % gidur
@@ -187,7 +197,7 @@ am     += mode:a(aw, icps*3.011, iq)*.4
 am     += mode:a(aw, icps*4.166, iq)*.3
 am     += mode:a(aw, icps*5.433, iq)*.2
 asig   = am*.011+aw*p9
-asig   clip asig, 0, 1.3
+asig   Calm asig, 1.3
 ${OUT('.4','p5','.01','.5')}`,
 `instr 11                               ; Dust. p6: which place, p7: length of a grain in milliseconds, p8: how many in a second, p9: how far the tones spread
 kgo    metro p8
@@ -262,7 +272,7 @@ aco    poscil 1, abs(p6), -1, .25
 ash    = ahr*aco-(p6 < 0 ? -1 : 1)*ahi*asi
 afb    vdelay3 tone(ash, 6000), a(190+20*poscil:k(1, .13)), 400
 asig   = ash+aw*p9
-asig   clip asig, 0, 1.3
+asig   Calm asig, 1.3
 ${OUT('.35','p5','.05','.6')}`,
 `instr 17                               ; Spectral delay. High and low come back at different times. p6: who comes first, p7: how far apart, p8: how often it returns, p9: the word comes every p9 seconds
 kph    = timeinsts() % p9
@@ -294,11 +304,19 @@ a4     streson ain, icps*semitone(table:i(int(p6)*4+3, giCh))*1.0008, ig
 a5     streson ain, icps*.5, ig
 asig   dcblock2 (a1+a2+a3+a4+a5)*.1
 asig   = asig+aw*p9
-asig   clip asig, 0, 1.3
+asig   Calm asig, 1.3
 ${OUT('.4','p5','.01','.8')}`];
 export const RC=`instr 90                             ; the room, and out
 aw1, aw2 reverbsc gaW, delay(gaW, .021), .89, 7500
-       outs tanh((gaL+aw1*gkRoom*1.5)*gkVol)*.85, tanh((gaR+aw2*gkRoom*1.5)*gkVol)*.85
+aL     = (gaL+aw1*gkRoom*1.5)*gkVol
+aR     = (gaR+aw2*gkRoom*1.5)*gkVol
+kpl    max_k aL, 1, 1                  ; the sum of all may be too strong as well: then both sides are turned down together
+kpr    max_k aR, 1, 1
+kenv   init 0
+kenv   = max(kpl, kpr, kenv*(1-1.4*ksmps/sr))
+kg     port .82/max(.82, kenv), .0015, 1
+ag     = interp(kg)
+       outs limit(delay(aL, .008)*ag, -.95, .95), limit(delay(aR, .008)*ag, -.95, .95)
 gaL    = 0
 gaR    = 0
 gaW    = 0
