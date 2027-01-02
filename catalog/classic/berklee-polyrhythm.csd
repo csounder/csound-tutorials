@@ -3,7 +3,7 @@
 -odac
 </CsOptions>
 <CsInstruments>
-; berklee-polyrhythm.csd: Polyrhythm with FM Drums
+; berklee-polyrhythm.csd: Polyrhythm in FM, One to Eight
 ; Juno Chen. From The Csound Catalog: Berklee College of Music, students of Richard Boulanger. Classic style.
 
 sr        =         44100
