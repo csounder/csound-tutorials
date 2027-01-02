@@ -23,7 +23,7 @@ const on=i=>solo>=0?+(solo===i):+!X.S.tr[i].mute;
 function push(){const S=X.S;S.tr.forEach((t,i)=>{const n=i+1;for(const k of['vol','pan','wid','hall','echo','az','dist','hi','size'])X.ch(n+'_'+k,t[k]);X.ch(n+'_on',on(i));t.ins.forEach((b,j)=>b?.k?.forEach((v,q)=>X.ch(`${n}_${j}${q}`,v)))});for(const[k]of MK)X.ch('M'+k,S.M[k])}
 const wavs=()=>X.S.tr.map((t,i)=>[`t${i+1}.wav`,writeWav(AU[t.id],SR)]);
 const earF=async()=>Promise.all(['left','right'].map(async s=>{const n=`hrtf-44100-${s}.dat`;return[n,new Uint8Array(await(await fetch('../samples/'+n)).arrayBuffer())]}));
-let wrote='';const A={key:'drb-master',ext:'ms',name:'my-mix',film:'Csound Mix & Master',empty:'There are no tracks yet. Take the demo song, or bring your own.',nums:[...Array(MAX)].map((_,i)=>i+1),ctl:['vol'],w:1800,h:900,fresh,
+let wrote='';const A={noWork:1,key:'drb-master',ext:'ms',name:'my-mix',film:'Csound Mix & Master',empty:'There are no tracks yet. Take the demo song, or bring your own.',nums:[...Array(MAX)].map((_,i)=>i+1),ctl:['vol'],w:1800,h:900,fresh,
  files:async f=>{const e=await earF();if(f===true){wrote=X.S.tr.map(t=>t.id).join();return[...wavs(),...e]}return[...wavs(),...(OUTS[X.S.out].ears?e:[])]},own:()=>true,
  events(){const S=X.S;if(!S.tr.length)return[];if(X.eng&&dirty){dirty=0;sync()}return S.tr.map((t,i)=>({id:'t'+i,s:0,d:AU[t.id]?AU[t.id][0].length/SR:1,row:(a,c)=>`i ${i+1} ${r3(a)} ${r3(AU[t.id][0].length/SR-(c||0))} ${r3(c||0)}`}))},
  end:()=>len()+(X.S.tr.some(t=>t.hall>.02||t.echo>.02||t.place)?1.6:.2),
