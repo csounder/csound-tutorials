@@ -1,4 +1,4 @@
-/* One Word, One Bell: twelve ways to change a word, and a tape on which they are put together. After a piece by Dr. B. Dr.B & Dr.C, January 1, 2027 */
+/* One Word, One Bell: eighteen ways to change a word, and a tape on which they are put together. After a piece by Dr. B. Dr.B & Dr.C, January 1, 2027 */
 import{$,$$,clamp,r3,say,mm,nm,es,system,CSD,canvas,at,dl}from'./core.js';import{writeWav,render,zip}from'./space.js';import{decode,level,recorder,syllables}from'./voice.js';import{understand,picture}from'./feat.js';import{PRE,IN,RC}from'./orc.js';
 const SR=44100,INK='#14162a',LN=5,KEY=x=>nm(x),SEMI=x=>(x>0?'+':'')+(+x).toFixed(x%1?1:0)+' half steps',TIM=x=>'× '+(+x).toFixed(x<10?1:0),PC=x=>Math.round(x*100)+' %',SEC=x=>(+x).toFixed(1)+' s';
 /* name, color, what it does, a good length, where do you hear it, the four knobs [name, from, to, step, good, how to read it] */
@@ -14,22 +14,61 @@ const ST=[
 ['Stumble','#ffb347','The word is caught in a beat, and repeats its pieces, faster and faster.',8,[['Tempo',60,190,1,120,x=>x],['Pieces in a bar',4,16,4,8,x=>x],['How often a piece may repeat',1,8,1,4,x=>x+' times'],['Higher or lower',-12,12,1,0,SEMI]]],
 ['Bell','#f4e2a0','The word strikes ten bars of metal, as a hammer strikes a bell.',12,[['The tone of the bell',28,76,1,45,KEY],['How long it rings',.3,9,.1,4,SEC],['The word comes every',1,15,.1,6,SEC],['The voice itself',0,1,.01,.15,PC]]],
 ['Dust','#e0b0ff','Tiny grains from one place in the word.',10,[['Which place',0,.97,.01,.8,PC],['Length of a grain',8,300,1,70,x=>x+' ms'],['How many in a second',2,60,1,26,x=>x],['How far the tones spread',0,24,1,7,SEMI]]],
-['Backward','#9fb0d0','It begins with its end, in a large hall.',9,[['Times longer',.6,8,.1,1.5,TIM],['The hall',.6,.97,.01,.9,PC],['Higher or lower',-12,12,1,0,SEMI],['The word comes every',2,16,.1,8,SEC]]]];
-const ID=['stretch','crowd','mouth','choir','sampler','else','breath','back','stumble','bell','dust','rev'],good=s=>ST[s][4].map(k=>k[4]);
+['Backward','#9fb0d0','It begins with its end, in a large hall.',9,[['Times longer',.6,8,.1,1.5,TIM],['The hall',.6,.97,.01,.9,PC],['Higher or lower',-12,12,1,0,SEMI],['The word comes every',2,16,.1,8,SEC]]],
+['Freeze','#bfe9ff','One moment of the word stands still, like a window of colored glass.',16,[['Which moment',0,.97,.01,.8,PC],['Higher or lower',-24,24,1,-12,SEMI],['How many panes of glass',1,4,1,3,x=>x],['How much the light moves',0,1,.01,.5,PC]]],
+['Blur','#c9c3e6','The consonants dissolve into fog, and only a color remains.',12,[['How many seconds run into each other',0,4.5,.1,1.5,SEC],['Times longer',1,12,.1,3,TIM],['Higher or lower',-24,12,1,-5,SEMI],['The word itself',0,1,.01,0,PC]]],
+['Through itself','#e8b98a','The word is the room in which the word is spoken.',9,[['How often',1,2,1,1,x=>x===1?'Once':'Twice'],['Higher or lower',-12,12,1,0,SEMI],['The word comes every',2,16,.1,8,SEC],['The word itself',0,1,.01,0,PC]]],
+['Shift','#a8f0d0','Every partial moves by the same number of Hertz. A voice turns into metal.',9,[['How many Hertz',-400,600,1,137,x=>(x>0?'+':'')+x+' Hz'],['How often it goes round',0,.92,.01,.6,PC],['Times longer',.6,8,.1,1.4,TIM],['The word itself',0,1,.01,0,PC]]],
+['Spectral delay','#ffd0a8','The high and the low tones of the word come back at different times.',10,[['Who comes first?',0,2,1,0,x=>['The low ones','The high ones','Nobody knows'][x]],['How far apart',.05,1.6,.01,.6,SEC],['How long it returns',0,1,.01,.35,PC],['The word comes every',2,16,.1,9,SEC]]],
+['Strings','#f0a8a8','The word blows through tuned strings, and they begin to sing.',12,[['Which chord',0,7,1,1,x=>['Open','Lifted','Minor','Three fifths','Deep','Dark','Major','Soft'][x]],['Its tone',30,67,1,45,KEY],['How long they ring',0,1,.01,.7,PC],['The word itself',0,1,.01,.1,PC]]]];
+const ID=['stretch','crowd','mouth','choir','sampler','else','breath','back','stumble','bell','dust','rev','freeze','blur','itself','shift','spectral','strings'],good=s=>ST[s][4].map(k=>k[4]);
 /* one clip: [station, place in time, length, lane, loud, pan, knobs...] */
 const C=(k,s,d,l,z=1,pan=.5,...v)=>{const t=ID.indexOf(k),g=good(t);return{t,s,d,l,z,pan,v:g.map((x,i)=>v[i]??x)}};
 const fresh=()=>({wa:1,title:'',by:'',room:.45,vol:1,src:'drb',cl:[]});
 const EX={wake:['A Bell Wakes Up',()=>[C('bell',0,13,0,1,.5,38,8,12,.5),C('stretch',4,26,1,.8,.35,90,-12,.06,.7),C('stretch',12,24,2,.6,.68,70,-5,.78,.6),C('else',19,3.4,0,1,.5,0,0,1,0),C('mouth',26,10,3,.8,.3,0,38,2.4,1),C('bell',33,9,0,.9,.6,45,7,9,.1),C('crowd',40,11,1,.8,.5,3,.25,.22,1.5),C('crowd',49,14,2,1,.5,12,.85,.12,5),C('stumble',55,8,3,.75,.4,132,8,6,-2),C('bell',63,16,0,1,.5,33,9,15,0),C('choir',66,15,1,.8,.5,2,6,-7,0),C('dust',70,16,2,.7,.5,.1,120,22,12),C('rev',80,10,3,.8,.5,2.2,.95,-5,10),C('else',88,3.6,0,.75,.5,-2,0,1.2,.5),C('stretch',88,18,1,.7,.5,60,-12,.8,.8)]],
 street:['The Street',()=>[C('else',0,3,0,1,.5,0,0,1,0),C('crowd',2.6,8,1,.7,.5,2,.1,.3,0),C('crowd',8,9,2,.9,.4,6,.45,.18,3),C('stumble',13,8,3,.8,.65,126,8,4,0),C('crowd',16,12,1,1,.55,14,1,.09,7),C('breath',16,12,0,.7,.5,2,29,1.2,0),C('back',28,16,0,.8,.5,.95,45,5,1.2),C('dust',34,12,2,.6,.5,.15,40,50,3)]],
-family:['A Family',()=>[C('else',0,3.2,0,1,.5,0,0,1,0),C('else',3,3,1,.9,.25,8,4.5,.95,0),C('else',5.6,2.6,2,.85,.8,12,8,.8,0),C('else',7.6,4,3,1,.5,-9,-5,1.3,.1),C('choir',11,12,0,.9,.5,6,3,0,.25),C('sampler',14,12,1,.7,.5,.8,112,1,-5),C('else',22,3.4,2,.9,.3,8,4.5,1,.9),C('bell',24,10,3,.7,.6,57,5,10,.1)]]};
+family:['A Family',()=>[C('else',0,3.2,0,1,.5,0,0,1,0),C('else',3,3,1,.9,.25,8,4.5,.95,0),C('else',5.6,2.6,2,.85,.8,12,8,.8,0),C('else',7.6,4,3,1,.5,-9,-5,1.3,.1),C('choir',11,12,0,.9,.5,6,3,0,.25),C('sampler',14,12,1,.7,.5,.8,112,1,-5),C('else',22,3.4,2,.9,.3,8,4.5,1,.9),C('bell',24,10,3,.7,.6,57,5,10,.1)]],
+/* the long bell at the end of the family. We go into it, and at the very end we learn who has struck it */
+inbell:['Inside the Bell',()=>[
+C('bell',0,16,0,.8,.5,57,5,16,0),C('bell',8,20,1,.75,.35,57,9,20,0),
+C('freeze',19,30,2,.45,.3,.8,-3,2,.35),C('bell',29,20,0,.7,.66,45,9,20,0),C('freeze',34,34,3,.5,.72,.27,-15,3,.7),
+C('strings',45,20,1,.55,.25,1,57,.95,0),C('shift',52,14,0,.4,.8,7,.86,3.2,0),C('strings',60,21,4,.6,.75,4,45,.97,0),
+C('bell',68,18,1,.85,.5,33,9,18,0),C('blur',72,26,2,.6,.4,3.6,9,-12,0),C('spectral',79,15,3,.5,.6,1,1.5,.7,15),
+/* the center: almost nothing */
+C('dust',93,11,0,.35,.2,.8,26,5,12),C('bell',101,12,1,.45,.7,76,7,12,0),
+C('freeze',108,26,2,.6,.5,.8,-12,4,.9),C('itself',112,12,3,.6,.35,2,-12,12,0),C('strings',116,22,4,.65,.6,7,45,1,0),C('shift',120,15,0,.45,.25,-5,.88,4,0),
+C('bell',133,20,1,1,.5,45,9,20,0),C('bell',133.02,20,3,.6,.5,57,9,20,0),
+/* and now one hears who it was */
+C('bell',148,16,0,.7,.5,57,5,16,.28),C('else',148,3.4,2,.55,.5,0,0,1,.15)],.7],
+/* the sentence, a breath, and then the piece does what the sentence says: word by word */
+breath:['A Breath, and Then',()=>[
+C('else',0,3,0,1,.5,0,0,1,0),C('breath',3.5,3.6,1,.3,.5,0,40,1.6,0),
+/* find: somebody is searching */
+C('dust',8.5,9,0,.6,.3,.08,55,7,0),C('crowd',12,10,1,.45,.6,2,1,.07,2),C('dust',16,9,2,.7,.75,.2,35,16,5),C('spectral',21,9,3,.5,.4,2,.35,.1,9),C('crowd',24,8,4,.6,.35,6,1,.05,9),
+/* the piece: a piece is also something that has broken off */
+C('stumble',31,6.5,0,.55,.35,92,8,3,-5),C('itself',33.5,10,1,.6,.65,1,7,5,0),C('stumble',39,5,2,.55,.7,138,16,6,4),C('bell',43.6,11,3,.7,.5,50,4,11,0),
+/* in: the door closes behind you */
+C('blur',47,20,0,.75,.35,2.2,7,-7,0),C('stretch',52,30,1,.6,.65,110,-12,.33,.6),C('freeze',60,30,2,.5,.25,.33,-5,3,.6),C('mouth',66,13,3,.5,.75,2,38,4.4,1),
+/* the sound */
+C('strings',80,21,0,.65,.3,2,50,.95,0),C('choir',86,18,1,.65,.6,7,7.5,-10,0),C('strings',92,21,2,.7,.7,7,38,1,0),C('freeze',96,30,3,.55,.5,.8,-10,4,.8),C('bell',108,17,0,.8,.5,38,9,17,0),
+/* a second breath. And this time, one understands it differently */
+C('breath',126.5,3.6,1,.3,.5,0,40,1.6,0),C('else',131.5,5,0,.8,.5,-3,-1,1.7,.3),C('strings',132,17,2,.4,.5,7,38,1,0)],.5],
+/* the word is never heard. Only its breath, its shadow and its room */
+nobody:['The Word That Nobody Says',()=>[
+C('breath',0,11,0,.6,.3,0,55,3.4,0),C('rev',7,10,1,.5,.7,5,.97,-12,10),C('mouth',13,16,2,.5,.45,2,30,5.5,.8),
+C('back',18,26,3,.55,.5,1,38,4.4,1.1),C('shift',26,18,0,.28,.2,-212,.88,4,0),C('breath',33,14,1,.55,.8,2,26,4,0),
+C('itself',42,16,2,.65,.5,2,-12,8,0),C('spectral',46,18,0,.5,.3,1,1.6,.9,18),C('dust',52,15,3,.55,.7,.52,14,48,24),
+C('shift',60,20,1,.25,.75,411,.88,7,0),C('sampler',66,11,4,.14,.3,.35,64,2,-24),C('blur',72,28,2,.55,.5,4.5,12,-19,0),
+C('mouth',88,20,0,.6,.25,0,33,7,.7),C('mouth',91,20,1,.6,.75,0,40,8,1.4),C('itself',100,15,3,.8,.5,2,-5,15,0),
+C('freeze',108,26,2,.5,.5,.3,-17,2,.9),C('breath',127,9,0,.8,.5,0,48,2.6,0)],.6]};
 let X=null,W=null,F=null,PIC=null,si=-1,tool=0,KN=good(0),EV=[],END=0;const S=()=>X.S,store={};
 async function word(k){if(!store[k]){const r=await fetch('word.flac');if(!r.ok)throw Error('The word could not be loaded.');store.drb=level(await decode(await r.arrayBuffer()));if(k!=='drb')k=X.S.src='drb'}W=store[k];F=understand(W,syllables(W));PIC=picture(W);if(wv.w)wordp()}
 const txt=l=>new TextEncoder().encode(l.map(v=>r3(v)).join('\n')+'\n'),files=async()=>{if(!W)await word(X.S.src);return[['word.wav',writeWav([W],SR)],['env.txt',txt(F.env)],['f1.txt',txt(F.f[0])],['f2.txt',txt(F.f[1])],['f3.txt',txt(F.f[2])],['cuts.txt',txt(F.cuts)]]};
 const build=()=>{EV=S().cl.map((c,i)=>({id:'c'+i,i,s:c.s,d:c.d,c}));END=Math.max(0,...EV.map(e=>e.s+e.d))};
-const row=(c,a,cut=0)=>`i ${c.t+1} ${r3(a)} ${r3(Math.max(.1,c.d-cut))} ${r3(c.z*GA[c.t])} ${r3(c.pan)} ${c.v.map(r3).join(' ')}`,GA=[1.2,.34,2.2,1.05,6,1,1.5,.85,.62,.22,1.3,.5];
+const row=(c,a,cut=0)=>`i ${c.t+1} ${r3(a)} ${r3(Math.max(.1,c.d-cut))} ${r3(c.z*GA[c.t])} ${r3(c.pan)} ${c.v.map(r3).join(' ')}`,GA=[1.2,.34,2.2,1.05,6,1,1.5,.85,.62,.22,1.3,.5,.85,.95,1,.75,.42,.4];
 const ORC=u=>PRE+'\n'+IN.filter((_,i)=>!u||u.has(i)).join('\n\n'),used=()=>[...new Set(S().cl.map(c=>c.t))].sort((a,b)=>a-b);
 const csdOf=(cl,end,S0,what)=>{const u=[...new Set(cl.map(c=>c.t))].sort((a,b)=>a-b);return CSD(S0,{what,roomCode:RC,extra:`; word.wav is the word. The five text files say what was found in it: loudness, formants, syllables.\n`,orc:ORC(new Set(u)),score:u.map(t=>`; ---- ${ST[t][0]}\n; p4 loud, p5 left to right, ${ST[t][4].map((k,i)=>`p${i+6} ${k[0].toLowerCase()}`).join(', ')}\n`+cl.filter(c=>c.t===t).map(c=>row(c,c.s)).join('\n')).join('\n\n')+`\n\ni 90 0 ${r3(end+5)}`})};
-const A={key:'drb-wawel',ext:'wa',name:'one-word',film:'One Word, One Bell',empty:'The tape is empty. Hear a station, and put it on the tape.',nums:[1,2,3,4,5,6,7,8,9,10,11,12,21,22,23],ctl:['room','vol'],roomCode:RC,w:1800,h:900,fresh,files,before:()=>word(X.S.src),own:()=>S().src==='my',restore:async()=>{if(!store[X.S.src]&&X.S.src!=='drb')X.S.src='drb'},events:()=>EV.map(e=>({...e,row:(a,c)=>row(e.c,a,c||0)})),end:()=>END+2.5,live:()=>ORC(),csd:()=>csdOf(S().cl,END,S(),'Made with One Word, One Bell'),
+const A={key:'drb-wawel',ext:'wa',name:'one-word',film:'One Word, One Bell',empty:'The tape is empty. Hear a station, and put it on the tape.',nums:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,21,22,23],ctl:['room','vol'],roomCode:RC,w:1800,h:900,fresh,files,before:()=>word(X.S.src),own:()=>S().src==='my',restore:async()=>{if(!store[X.S.src]&&X.S.src!=='drb')X.S.src='drb'},events:()=>EV.map(e=>({...e,row:(a,c)=>row(e.c,a,c||0)})),end:()=>END+2.5,live:()=>ORC(),csd:()=>csdOf(S().cl,END,S(),'Made with One Word, One Bell'),
  stems(){const u=used();return{names:u.map(t=>ST[t][0]),tag:(l,h)=>u.findIndex(t=>h.startsWith(`; ---- ${ST[t][0]}`))}},show(){si=clamp(si,-1,S().cl.length-1);build();panel()},draw(t){if(cv.w)tape(cv.g,cv.w,cv.h,t)},paint:(g,w,h,t,p)=>tape(g,w,h,t??-1,p)};
 /* ---- the word ---- */
 const CO=v=>{const a=[[20,22,42],[70,42,120],[190,64,110],[255,160,70],[255,245,190]],x=clamp(v,0,1)*4,j=Math.min(3,Math.floor(x)),f=x-j;return`rgb(${a[j].map((q,k)=>Math.round(q+(a[j+1][k]-q)*f))})`};
@@ -51,7 +90,7 @@ const wavOf=async c=>(await render(csdOf([{...c,s:0,v:c.v.slice()}],c.d,{...S(),
 $('#one').onclick=async()=>{const c=S().cl[si]||{t:tool,d:ST[tool][3],z:1,pan:.5,v:KN,l:0};if(X.play)X.halt();say('Csound writes the sound.');try{if(!W)await word(S().src);dl(ID[c.t]+'.wav',await wavOf(c));say(`Saved: ${ID[c.t]}.wav`)}catch(e){say(e.message||String(e),1)}};
 $('#allw').onclick=async()=>{const l=[...S().cl].sort((a,b)=>a.s-b.s);if(!l.length)return say(A.empty,1);if(X.play)X.halt();const b=$('#allw');b.disabled=true;try{const o=[];for(let i=0;i<l.length;i++){say(`Csound writes sound ${i+1} of ${l.length}.`);o.push([`${String(i+1).padStart(2,'0')}-${ID[l[i].t]}-at-${mm(l[i].s).replace(':','m')}s.wav`,await wavOf(l[i])])}o.push(['where-they-go.txt',new TextEncoder().encode('Put each sound into your music program at this time:\n\n'+l.map((c,i)=>`${String(i+1).padStart(2,'0')}  ${ST[c.t][0].padEnd(15)} at ${r3(c.s)} seconds, track ${c.l+1}`).join('\n')+'\n')]);dl((X.fn?X.fn(''):'one-word')+'-sounds.zip',zip(o));say(`Saved: ${l.length} sounds, and a list that says where each of them goes.`)}catch(e){say(e.message||String(e),1)}b.disabled=false};
 /* the word itself */
-async function take(x){store.my=x;S().src='my';await word('my');if(X.eng){if(X.play)X.halt(1);X.quiet();for(const[n,u]of await files())await X.write(n,u);await X.evalCode(PRE.split('\n').filter(l=>/^gi\w+\s+ftgen 1?[0-4]?,|^gidur/.test(l)).join('\n'))}X.done();panel();setTimeout(()=>X.hear(`i 6 .05 ${r3(x.length/SR)} .9 .5 0 0 1 0`,'This is your word. All twelve stations work with it now.'),350)}
+async function take(x){store.my=x;S().src='my';await word('my');if(X.eng){if(X.play)X.halt(1);X.quiet();for(const[n,u]of await files())await X.write(n,u);await X.evalCode(PRE.split('\n').filter(l=>/^gi\w+\s+ftgen 1?[0-4]?,|^gidur/.test(l)).join('\n'))}X.done();panel();setTimeout(()=>X.hear(`i 6 .05 ${r3(x.length/SR)} .9 .5 0 0 1 0`,'This is your word. All eighteen stations work with it now.'),350)}
 recorder('#mic','#file',6,take);$('#drb').onclick=async()=>{S().src='drb';await word('drb');if(X.eng){if(X.play)X.halt(1);for(const[n,u]of await files())await X.write(n,u);await X.evalCode(PRE.split('\n').filter(l=>/^gi\w+\s+ftgen 1?[0-4]?,|^gidur/.test(l)).join('\n'))}X.done();panel();say('Dr. B’s sentence is back.')};
 $('#wd').onpointerdown=e=>{const k=ST[tool][4].findIndex(q=>/place|moment/.test(q[0])),[x]=at($('#wd'),e);if(k<0)return say('This station takes the whole word. Stretch, Sampler and Dust begin where you click.');KN[k]=r3(clamp(x/wv.w,ST[tool][4][k][1],ST[tool][4][k][2]));panel();X.done();if(!X.play)test(tool,KN)};
 /* hands on the tape */
@@ -60,7 +99,7 @@ el.onpointerdown=e=>{const[x,y]=at(el,e),i=hit(x,y);if(i<0){si=-1;const t=clamp(
 el.onpointermove=e=>{if(!D)return;const[x,y]=at(el,e);if(!D.mv&&Math.abs(x-D.x)+Math.abs(y-D.y)<5)return;if(!D.mv){X.keep();D.mv=1}const d=(x-D.x)*D.k;if(D.e)D.c.d=r3(clamp(D.d+d,.5,60));else{D.c.s=r3(Math.max(0,D.s+d));D.c.l=clamp(Math.floor((y-24)/((cv.h-28)/LN)),0,LN-1)}A.draw(X.now())};
 el.onpointerup=el.onpointercancel=()=>{if(D?.mv)go();else if(D&&!X.play)test(D.c.t,D.c.v,D.c.d);D=null};
 el.onkeydown=e=>{const c=S().cl[si];if(e.key===' '){e.preventDefault();$('#play').click()}else if(/^(Delete|Backspace)$/.test(e.key)&&c){e.preventDefault();$('#rm').click()}else if(/^Arrow/.test(e.key)){e.preventDefault();const n=S().cl.length;if(e.altKey||!c){if(n){si=(si+(/Left|Up/.test(e.key)?n-1:1))%n;panel();A.draw(X.now())}}else ch(()=>{if(e.key==='ArrowLeft')c.s=r3(Math.max(0,c.s-.25));if(e.key==='ArrowRight')c.s=r3(c.s+.25);if(e.key==='ArrowUp')c.l=Math.max(0,c.l-1);if(e.key==='ArrowDown')c.l=Math.min(LN-1,c.l+1)})}}}
-$('#pre').onclick=e=>{const k=e.target.closest('[data-p]')?.dataset.p;if(!k)return;if(X.play)X.halt(1);X.keep();X.S={...fresh(),src:S().src,by:S().by,title:EX[k][0],cl:EX[k][1]()};si=-1;X.head=0;X.all();X.start(0)};
+$('#pre').onclick=e=>{const k=e.target.closest('[data-p]')?.dataset.p;if(!k)return;if(X.play)X.halt(1);X.keep();X.S={...fresh(),src:S().src,by:S().by,title:EX[k][0],room:EX[k][2]||.45,cl:EX[k][1]()};si=-1;X.head=0;X.all();X.start(0)};
 /* lead me through */
 const TR=[['This is the word. Six words, in fact, spoken by Dr. B. Everything that follows comes out of these three seconds. Look at the picture: the yellow marks are the syllables, the three dotted lines are the hills of the mouth.',-1],['Stretch. Seventy times longer, and the pitch stays. Listen into it: you are standing inside of one vowel. In Wawel, words became bells like this.',0,[70,-7,.07,.6],12],['Crowd. Now the scissors. Short pieces, in any order, from many people. At the beginning you still understand something.',1,[10,.8,.13,4],9],['Mouth. The computer has followed the three hills. Now a bell says the sentence. What does it need to be understood: the tone, or the mouth?',2,[0,41,1.5,1],8],['Somebody else. The same man, but the tone is seven half steps higher, and the mouth is smaller. How old is this person?',5,[7,4,1,0],4],['Step back. As soon as he speaks, the chord makes room. You may not notice it, but you understand every word.',7,[.95,50,5,.8],11],['Bell. The sentence strikes ten bars of metal. The consonants are the hammer.',9,[40,6,7,.1],11],['And all of it together: A Bell Wakes Up. Everything that you hear is the same three seconds.',-2]];let sp=0;
 const tour=()=>{const[x,t,v,d]=TR[sp];$('#tour').hidden=false;$('#tt').textContent=`${sp+1} of ${TR.length}. ${x}`;$('#tb').classList.toggle('off',!sp);$('#tn').textContent=sp===TR.length-1?'Done':'Next step';if(X.play)X.halt(1);if(t===-1)$('#sp').click();else if(t===-2)$('#pre [data-p=wake]').click();else{si=-1;tool=t;KN=v.slice();panel();test(t,v,d)}};$('#lead').onclick=()=>{sp=0;tour()};$('#tn').onclick=()=>{if(sp===TR.length-1)return $('#tour').hidden=true;sp++;tour()};$('#tb').onclick=()=>{if(sp){sp--;tour()}};

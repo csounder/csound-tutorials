@@ -1,4 +1,4 @@
-/* Twelve ways to change one word. p4 loud, p5 where it stands, p6 to p9 the four knobs of each station */
+/* Eighteen ways to change one word. p4 loud, p5 where it stands, p6 to p9 the four knobs of each station */
 export const PRE=`giWord ftgen 1, 0, 0, 1, "word.wav", 0, 0, 1
 giEnv  ftgen 10, 0, 0, -23, "env.txt"     ; how loud the voice is, a hundred times in each second
 giF1   ftgen 11, 0, 0, -23, "f1.txt"      ; the three hills of the mouth, in Hz
@@ -213,7 +213,89 @@ aw     Word max(0, kpos), semitone(p8)
 aw     = aw*portk:k(kpos > .03 ? 1 : 0, .02)
 a1, a2 reverbsc aw, aw, p7, 7000
 asig   = aw*.6+(a1+a2)*.5
-${OUT('.3','p5','.02','.6')}`];
+${OUT('.3','p5','.02','.6')}`,
+`instr 13                               ; Freeze. One moment stands still, like a window of glass. p6: which moment, p7: higher or lower, p8: how many panes, p9: how much the light moves
+kpos   = limit(p6*gidur+.012*jspline:k(1, .4, 1.1), 0, gidur-.05)
+aw     mincer a(kpos), .8, semitone(p7), 1, 1, 4096, 8
+fw     pvsanal aw, 2048, 256, 2048, 1
+fs     pvsmooth fw, .02, .05
+a1     pvsynth fs
+f2     pvscale fs, 2
+f3     pvscale fs, 2.9966
+f4     pvscale fs, .5
+a2     pvsynth f2
+a3     pvsynth f3
+a4     pvsynth f4
+asig   = a1+a2*limit(p8-1, 0, 1)*.5+a3*limit(p8-2, 0, 1)*.35+a4*limit(p8-3, 0, 1)*.8
+klig   = 900*2^(1.7*poscil:k(1, .071)+.8*jspline:k(1, .1, .3))
+ali    reson asig, klig, klig*.25, 1
+asig   = asig*(1-.75*p9)+ali*p9*1.6
+${OUT('.5','p5','.6','.9')}`,
+`instr 14                               ; Blur. The consonants dissolve. p6: how many seconds run into each other, p7: times longer, p8: higher or lower, p9: the word itself
+kpos   = (timeinsts()/p7) % gidur
+aw     Word kpos, semitone(p8)
+fw     pvsanal aw, 2048, 512, 2048, 1
+fb     pvsblur fw, p6, 5
+fs     pvsmooth fb, .01+.3/(1+p6), .06
+asig   pvsynth fs
+ao     Word (timeinsts() % (gidur*p7)), 1
+asig   = asig*1.5+ao*p9*(timeinsts() % (gidur*p7) < gidur-.05 ? 1 : 0)
+${OUT('.45','p5','.3','.8')}`,
+`instr 15                               ; Through itself. The word is the room in which the word is spoken. p6: how often, p7: higher or lower, p8: it comes every p8 seconds, p9: the word itself
+kph    = timeinsts() % p8
+aw     tablei a(min(kph*semitone(p7), gidur-.001))*sr, giWord
+aw     = aw*port(kph*semitone(p7) < gidur-.02 ? 1 : 0, .004)
+a1     ftconv aw*.0008, giWord, 2048
+if p6 > 1.5 then
+ a1    ftconv a1*.0011, giWord, 2048
+endif
+asig   = a1+aw*p9
+${OUT('.3','p5','.01','.6')}`,
+`instr 16                               ; Shift. Every partial moves by the same number of Hertz, and a voice becomes metal. p6: how many Hertz, p7: how often it goes round, p8: times longer, p9: the word itself
+kpos   = (timeinsts()/p8) % gidur
+aw     Word kpos, 1
+afb    init 0
+ain    = aw+afb*p7
+ahr, ahi hilbert ain
+asi    poscil 1, abs(p6), -1, 0
+aco    poscil 1, abs(p6), -1, .25
+ash    = ahr*aco-(p6 < 0 ? -1 : 1)*ahi*asi
+afb    vdelay3 tone(ash, 6000), a(190+20*poscil:k(1, .13)), 400
+asig   = ash+aw*p9
+asig   clip asig, 0, 1.3
+${OUT('.35','p5','.05','.6')}`,
+`instr 17                               ; Spectral delay. High and low come back at different times. p6: who comes first, p7: how far apart, p8: how often it returns, p9: the word comes every p9 seconds
+kph    = timeinsts() % p9
+aw     tablei a(min(kph, gidur-.001))*sr, giWord
+aw     = aw*port(kph < gidur-.02 ? 1 : 0, .004)
+asL    = 0
+asR    = 0
+${[...Array(12)].map((_,n)=>{const f=Math.round(150*1.42**n);return`ib${n}    = (p6 < .5 ? ${(n/11).toFixed(3)} : p6 < 1.5 ? ${(1-n/11).toFixed(3)} : ${[.3,.9,.1,.6,.45,1,.2,.75,.05,.55,.85,.4][n]})*p7+.02
+a${n+1}    butterbp aw, ${f}, ${Math.round(f*.3)}
+d${n+1}    = 0
+`.replace(/d\d+ +=.*\n/,'')+`a${n+1}    comb a${n+1}, .1+p8*9, ib${n}
+as${n%2?'R':'L'}    = as${n%2?'R':'L'}+a${n+1}`}).join('\n')}
+kfad   linseg 0, .01, 1, max(p3-.81, .001), 1, .8, 0
+gaL    = gaL+(asL+asR*.3)*kfad*p4*sqrt(2*(1-p5))
+gaR    = gaR+(asR+asL*.3)*kfad*p4*sqrt(2*p5)
+gaW    = gaW+(asL+asR)*kfad*p4*.3
+endin`,
+`instr 18                               ; Strings. The word blows through strings, and they begin to sing. p6: which chord, p7: its tone, p8: how long they ring, p9: the word itself
+kph    = timeinsts() % 7
+aw     tablei a(min(kph, gidur-.001))*sr, giWord
+aw     = aw*port(kph < gidur-.02 ? 1 : 0, .004)
+ain    butterhp aw, 180
+icps   = cpsmidinn(p7)
+ig     = .9+.0985*p8^.35
+a1     streson ain, icps*semitone(table:i(int(p6)*4, giCh)), ig
+a2     streson ain, icps*semitone(table:i(int(p6)*4+1, giCh))*1.0015, ig
+a3     streson ain, icps*semitone(table:i(int(p6)*4+2, giCh))*.9988, ig
+a4     streson ain, icps*semitone(table:i(int(p6)*4+3, giCh))*1.0008, ig
+a5     streson ain, icps*.5, ig
+asig   dcblock2 (a1+a2+a3+a4+a5)*.1
+asig   = asig+aw*p9
+asig   clip asig, 0, 1.3
+${OUT('.4','p5','.01','.8')}`];
 export const RC=`instr 90                             ; the room, and out
 aw1, aw2 reverbsc gaW, delay(gaW, .021), .89, 7500
        outs tanh((gaL+aw1*gkRoom*1.5)*gkVol)*.85, tanh((gaR+aw2*gkRoom*1.5)*gkVol)*.85
