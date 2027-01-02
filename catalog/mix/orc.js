@@ -41,6 +41,18 @@ aout   Step ain, ain*a(portk(kup^(ksnap*1.5), .0008)), kon
        xout aout, kup
 endop
 
+opcode Tape, a, aakk                   ; one track of an old tape: wobble, dull, and softly pressed
+ain, awob, kage, kon xin
+ax     vdelay3 ain, awob, 40
+kcl    = 16000*exp(-2.1*portk(kage, .05))
+ax     butterlp ax, kcl
+ax     butterlp ax, kcl*1.3
+kdv    = 1+5*kage
+ax     = tanh(ax*kdv)/(1+1.9*kage)
+aout   Step ain, ax, kon
+       xout aout
+endop
+
 opcode Track, a, Siikk                 ; one track from its file, with its fader
 Sf, ioff, ilen, kon, kmute xin
 ax     diskin2 Sf, 1, ioff, 1
@@ -109,7 +121,69 @@ kcu    rms aKi+aSn, 40
 kcu    lagud min(1, kcu*9), .004, .22
 aclo   butterlp aPa, 420
 aPa    Step aPa, aPa+(aclo*.75-aPa)*a(kcu*gkCurt), gkS9
-`,'kcu']})};
+`,'kcu']}),
+f:()=>({cut:[30,200,800,34,260,180,240,190],box:350,ring:988,body:200,pres:3200,es:'aHa',esf:7600,essT:'the hats',echo:'.4327',nine:[`
+; only in this song: the pocket. To bring somebody in earlier, one reads the file ahead, and then lets it wait a little less
+abx    diskin2 "bass.wav", 1, idrop+.1, 1
+abx    vdelay3 abx*a(portk(1-gkM4, .02)), a(100-portk(gkEarly, .05)), 200
+aBa    Step aBa, abx, gkS9
+akx    vdelay3 aKe, a(portk(gkLate, .05)+.03), 200
+aKe    Step aKe, akx, gkS9
+`,'','gkEarly']}),
+p:()=>({cut:[24,170,700,26,190,230,250,130],box:300,ring:932,body:190,pres:3400,es:'aVo',esf:5200,essT:'the S',echo:'.5',nine:[`
+; only in this song: the words go to their places. For each hundredth of a second, a table says how many seconds too late or too early they are
+koff   table int((idrop+timeinsts())*100), 97
+kone   changed2 koff
+kfad   lagud (kone == 1 ? 0 : 1), .008, .0005
+apos   line idrop, p5, idrop+p5
+apos   = apos-a(koff)
+; the goodies. At the end of every second bar the needle hangs, and at the end of every fourth, somebody holds the record
+ibt    = 60/90                                    ; one beat
+kbar   = (idrop+timeinsts()) % (16*ibt)
+khol   = (kbar % (8*ibt))-7*ibt                    ; how far are we in the last beat?
+khol   = (gkTrick > .01 && khol > 0 ? khol : 0)
+kjmp   = (kbar < 8*ibt ? khol-(khol % (ibt/4)) : khol*khol/(2*ibt))
+apos   = apos-interp(kjmp)
+avx    tablei limit(apos, 0, p5)*sr, 98
+avx    = avx*a(kfad)*a(portk(1-gkM8, .02))
+fvx    pvsanal avx, 2048, 256, 2048, 1       ; and somebody very large speaks below
+fdn    pvscale fvx, .5
+adn    pvsynth fdn
+avx    = avx+adn*a(portk(gkUnder, .05))*.8
+aVo    Step aVo, avx, gkS9
+`,'','abs(koff)']}),
+h:()=>({cut:[26,220,800,32,200,190,300,180],box:310,ring:1108.7,body:220,pres:3000,es:'aVo',esf:5200,essT:'the S',echo:'.3629',nine:[`
+; only in this song: a voice that jumps from tone to tone. It is read a little ahead, because the analysis needs a moment
+asng   diskin2 "voice.wav", 1, idrop+1024/sr, 1
+ktim   = (idrop+timeinsts()) % p5
+ktun   tablei ktim*100, 99             ; how many octaves too high or too low? One number for each hundredth of a second
+fsng   pvsanal asng*a(portk(1-gkM8, .02)), 1024, 256, 1024, 1
+ftun   pvscale fsng, semitone(ktun*12), 1    ; the 1 keeps the mouth as it is
+fmou   pvswarp ftun, semitone(portk(gkMouth, .05)), 0    ; and here, only the mouth gets larger or smaller
+atun   pvsynth fmou
+fup    pvscale fsng, semitone(ktun*12+7), 1  ; the same voice, a fifth higher and an octave lower
+flo    pvscale fsng, semitone(ktun*12-12), 1
+fup    pvsbandp fup, 60, 90, 6500, 8000      ; above that, only noise of the analysis is left
+flo    pvsbandp flo, 40, 60, 5000, 6500
+aup    pvsynth fup
+alo    pvsynth flo
+atun   = atun+(aup*.6+alo*.7)*a(portk(gkChoir, .05))
+aVo    Step aVo, atun, gkS9
+`,'','abs(ktun)*12']}),
+d:()=>({cut:[26,150,600,28,150,160,200,140],box:290,ring:1244.5,body:180,pres:2600,es:'aHa',esf:7000,essT:'the hats',echo:'.625',nine:['',`; only in this song: an old tape. It runs a little unevenly, it forgets the high tones, and it presses what is loud
+kwo    = (sin(6.2832*.62*timeinsts:k())*.9+.35*jspline:k(1, 1.5, 5)+sin(6.2832*3.1*timeinsts:k())*.12)*gkWow
+awo    interp 7+kwo*5.5
+aSn    Tape aSn, awo, gkAge, gkS9
+aHa    Tape aHa, awo, gkAge, gkS9
+aKe    Tape aKe, awo, gkAge, gkS9
+aPa    Tape aPa, awo, gkAge, gkS9
+aLe    Tape aLe, awo, gkAge, gkS9
+aVo    Tape aVo, awo, gkAge*.55, gkS9
+ahs    butterbp pinker(), 4200, 5200
+acr    dust2 .5, 9
+acr    = mode(acr, 2300, 4)*.22+mode(dust:a(.5, .7), 900, 5)*.25
+aPa    = aPa+(ahs*.012+acr)*a(portk(gkDust*gkS9, .05))
+`,'abs(kwo)']})};
 export const DESK=(k,N)=>{const c=CFG[k](N);return `instr 1                                ; the desk. p4: where the song begins, p5: how long it is
 idrop  = p4
 aKi    Track "kick.wav", idrop, p5, 1, gkM1
@@ -120,8 +194,8 @@ aKe    Track "keys.wav", idrop, p5, 1, gkM5
 aPa    Track "pad.wav", idrop, p5, 1, gkM6
 aLe    Track "lead.wav", idrop, p5, 1, gkM7
 aVo    Track "voice.wav", idrop, p5, 1, gkM8
-${c.nine[0]}aRough = (aKi+aSn+aHa+aBa+aKe+aPa+aLe+aVo)*.42
-
+aRough = (aKi+aSn+aHa+aBa+aKe+aPa+aLe+aVo)*.42
+${c.nine[0]}
 ; 1. clean: what nobody needs goes out
 aKi    Step aKi, butterhp:a(aKi, ${c.cut[0]}*gkCut), gkS1
 aSn    Step aSn, butterhp:a(aSn, ${c.cut[1]}*gkCut), gkS1
