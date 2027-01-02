@@ -416,3 +416,6 @@
 /vocoder /catalog/vocoder/ 302
 /patchbay /catalog/vocoder/ 302
 /talking /catalog/vocoder/ 302
+/circle /catalog/circle/ 302
+/visualmusic /catalog/circle/ 302
+/shapes /catalog/circle/ 302
