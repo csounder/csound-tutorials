@@ -356,6 +356,10 @@
 /glance /library/glance/ 302
 /ghost /catalog/ghost/ 302
 /within /catalog/within/ 302
+/tala /catalog/tala/ 302
+/wheel /catalog/tala/ 302
+/landscape /catalog/caged/landscape/ 302
+/turntable /catalog/caged/landscape/ 302
 /piece /catalog/within/ 302
 /soundwalk /catalog/soundwalk/ 302
 /strings /catalog/fiftytwo/ 302
