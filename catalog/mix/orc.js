@@ -20,6 +20,27 @@ kred   lagud kred, katt, krel
        xout ain*a(dB(kup-kred)), kred
 endop
 
+opcode Shut, ak, akk                   ; a door that is open only while somebody plays. So the hall stays outside
+ain, kdry, kon xin
+kin    rms ain, 70
+kmx    init 0
+kmx    = max(kin, kmx*(1-.12/kr))      ; how loud is this track, when it is loud?
+kop    = (kin > kmx*kdry*.42 ? 1 : 0)
+kop    lagud kop, .0015, .03
+aout   Step ain, ain*a(kop), kon
+       xout aout, kop
+endop
+
+opcode Edge, ak, akk                   ; each stroke gets its edge back: what rises quickly is lifted
+ain, ksnap, kon xin
+kin    rms ain, 180
+kfa    lagud kin, .001, .04
+ksl    lagud kin, .03, .09
+kup    = limit((kfa+.0004)/(ksl+.0004), .7, 4)
+aout   Step ain, ain*a(portk(kup^(ksnap*1.5), .0008)), kon
+       xout aout, kup
+endop
+
 opcode Track, a, Siikk                 ; one track from its file, with its fader
 Sf, ioff, ilen, kon, kmute xin
 ax     diskin2 Sf, 1, ioff, 1
@@ -57,7 +78,38 @@ kcut   portk kcut, .004
 aKi    Step aKi, aKi*a(kcut), gkS9
 aBa    Step aBa, aBa*a(1-2*portk(gkFlip, .02)), gkS9
 klow   rms butterlp:a(butterlp:a(aKi+aBa, 110), 110), 2
-`,'dbfsamp(klow+.00001)']})};
+`,'dbfsamp(klow+.00001)']}),
+r:()=>({cut:[24,240,800,32,210,190,260,200],box:250,ring:1396.9,body:230,pres:2800,es:'aHa',esf:7800,essT:'the hats',echo:'.3261',nine:['',`; only in this song: everything breathes with the kick. This is no repair, it is the dance
+ktap   rms butterhp:a(aKi, 900), 90
+kago   init 9
+kago   = (ktap > .01 && kago > .2 ? 0 : kago+1/kr)      ; how long ago was the last stroke?
+kpu    = min(1, kago/gkPump)^1.6
+kpu    = 1-gkDeep*(1-kpu)
+apu    interp portk(kpu, .004, 1)
+aBa    Step aBa, aBa*apu, gkS9
+aKe    Step aKe, aKe*apu, gkS9
+aPa    Step aPa, aPa*apu, gkS9
+aLe    Step aLe, aLe*apu, gkS9
+aVo    Step aVo, aVo*(.45+.55*apu), gkS9
+`,'(1-kpu)']}),
+k:()=>({cut:[30,170,1200,34,180,320,400,130],box:400,ring:830.6,body:210,pres:3100,es:'aHa',esf:6400,essT:'the clicks',echo:'.3879',nine:['',`; only in this song: the hall goes out. Each track opens only while it has something to say
+aKi, kq1 Shut aKi, gkDry, gkS9
+aSn, kq2 Shut aSn, gkDry, gkS9
+aHa, kq3 Shut aHa, gkDry, gkS9
+aKe, kq4 Shut aKe, gkDry*.55, gkS9
+kth    rms butterhp:a(aVo, 2400), 60                     ; the machine has lost its consonants. We make new ones out of noise
+ano    rand 1, 2
+aVo    Step aVo, aVo+butterhp:a(ano, 3600)*a(kth)*gkTalk*9, gkS9
+`,'(1-kq2)']}),
+x:()=>({cut:[30,190,700,26,240,130,220,190],box:520,ring:659.3,body:200,pres:2600,es:'aHa',esf:7200,essT:'the hats',echo:'.5488',nine:['',`; only in this song: the fast and the slow. The strokes get their edges back, and the pad draws a curtain
+aKi, kq1 Edge aKi, gkSnap, gkS9
+aSn, kq2 Edge aSn, gkSnap, gkS9
+aHa, kq3 Edge aHa, gkSnap, gkS9
+kcu    rms aKi+aSn, 40
+kcu    lagud min(1, kcu*9), .004, .22
+aclo   butterlp aPa, 420
+aPa    Step aPa, aPa+(aclo*.75-aPa)*a(kcu*gkCurt), gkS9
+`,'kcu']})};
 export const DESK=(k,N)=>{const c=CFG[k](N);return `instr 1                                ; the desk. p4: where the song begins, p5: how long it is
 idrop  = p4
 aKi    Track "kick.wav", idrop, p5, 1, gkM1
