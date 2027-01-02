@@ -79,15 +79,18 @@ endif
 ; ---- the fold: the wave gets larger, and what is too large turns back
 kdrive = .35+gkDrive*gkDrive*5*(1+p6*.4)
 if ifold == 1 then
- asrc  = sin(asrc*kdrive*1.5708)
+ asrc  = sin((asrc*kdrive+gkOff*1.2)*1.5708)
 elseif ifold == 2 then
- asrc  mirror asrc*kdrive, -1, 1
+ asrc  mirror asrc*kdrive+gkOff*1.2, -1, 1
 elseif ifold == 3 then
- asrc  wavefolder asrc*kdrive*.6
+ asrc  wavefolder asrc*kdrive*.6+gkOff*.6
  asrc  wavefolder asrc                ; two of them, one behind the other
- asrc  dcblock2 asrc*2.2
+ asrc  = asrc*2.2
 elseif ifold == 4 then
- asrc  = tanh(asrc*kdrive)           ; no fold at all: only squeezed
+ asrc  = tanh(asrc*kdrive+gkOff*1.2)           ; no fold at all: only squeezed
+endif
+if ifold > 0 then
+ asrc  dcblock2 asrc
 endif
 ; ---- the filter, opened by an envelope
 kenv   expseg 1, .04+i(gkDec)*i(gkDec)*1.6, .05, 1, .0001
