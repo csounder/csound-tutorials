@@ -413,3 +413,6 @@
 /beatmaker /catalog/beats/ 302
 /cuts /catalog/cuts/ 302
 /stutter /catalog/cuts/ 302
+/vocoder /catalog/vocoder/ 302
+/patchbay /catalog/vocoder/ 302
+/talking /catalog/vocoder/ 302
