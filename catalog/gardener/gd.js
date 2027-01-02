@@ -34,7 +34,7 @@ aL, aR pan2 asig*1.25, .3+.4*((p4%7)/6)
 gaL   = gaL+aL
 gaR   = gaR+aR
 endin`},
-bluebell:{t:'Bluebell',w:'A small bell of two sine waves. One shakes the other',ch:[['ratio','The form of the bell',.5,7,3.53,.6,.01],['index','How much metal',0,12,3.2,.6,.01],['decay','It rings for',.2,9,3.5,.5,.01],['shimmer','Dew',0,12,3,1,.1]],c:`instr 1                              ; BLUEBELL: one sine wave shakes another one
+bluebell:{t:'Bluebell',w:'A small bell of two sine waves. One modulates the other',ch:[['ratio','The form of the bell',.5,7,3.53,.6,.01],['index','How much metal',0,12,3.2,.6,.01],['decay','It rings for',.2,9,3.5,.5,.01],['shimmer','Dew',0,12,3,1,.1]],c:`instr 1                              ; BLUEBELL: one sine wave modulates another one
 icps  = cpsmidinn(p4)
 idec  = chnget:i("decay")
 xtratim .15

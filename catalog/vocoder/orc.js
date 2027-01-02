@@ -119,7 +119,7 @@ a2     vco2 .25, icps*(1-k2)
 a3     vco2 .2, icps*2*(1+k2+k3*.3)
 gaCar  = gaCar+(a1+a2+a3)*p5*linsegr:a(0, .25, 1, .4, 0)
 endin`],
-glass:['Glass: one sine shakes another',`instr 5                              ; what shall speak: glass. p4 key, p5 loudness
+glass:['Glass: one sine modulates another',`instr 5                              ; what shall speak: glass. p4 key, p5 loudness
 icps   = cpsmidinn(p4)
 aix    = 4+2*lfo:a(1, .17)
 am     poscil icps*3.01*aix, icps*3.01

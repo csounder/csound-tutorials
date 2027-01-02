@@ -24,7 +24,7 @@ kf     port p4, .03, p10
 if p9 == 1 then                       ; a sine that is folded: the more voltage, the more folds
  asin  poscil 1, kf
  asig  = sin(asin*(1+p6*6*(.3+.7*kopen)))*.8
-elseif p9 == 2 then                   ; one sine shakes the other
+elseif p9 == 2 then                   ; one sine modulates the other
  amod  poscil kf*(.5+p6*6)*kopen, kf*1.41
  asig  poscil 1, a(kf)*(1+.6*a(kopen^6))+amod
 elseif p9 == 3 then                   ; a pulse, narrow or wide

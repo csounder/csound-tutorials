@@ -81,7 +81,7 @@ asig   = (a1+a2+a3+an*1.6)*p4*.6
 gaRev  = gaRev+asig*.12
 ${P}
 endin`,
-17:`instr 17                             ; one sine shakes another: p6 pitch, p7 ratio, p8 how strongly, p9 how long
+17:`instr 17                             ; one sine modulates another: p6 pitch, p7 ratio, p8 how strongly, p9 how long
 aix    expseg 1, p9*.6, .001, 1, .0001
 amd    poscil aix*p8*p6*p7, p6*p7
 asig   poscil expseg:a(1, p9, .001, 1, .0001), a(p6)+amd

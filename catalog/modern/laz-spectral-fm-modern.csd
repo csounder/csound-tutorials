@@ -3,7 +3,7 @@
 -odac
 </CsOptions>
 <CsInstruments>
-// laz-spectral-fm-modern.csd: Shaken Spectrum of a Violin
+// laz-spectral-fm-modern.csd: Modulated Spectrum of a Violin
 // Lazzarini, Yi, ffitch, Heintz, Brandtsegg, McCurdy. From The Csound Catalog: Csound: A Sound and Music Computing System. Modern (Csound 7) style.
 // From the book Csound: A Sound and Music Computing System (Springer): https://link.springer.com/book/9783319453682
 

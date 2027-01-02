@@ -37,7 +37,7 @@ const OUT=`gaL    = gaL+aL*sqrt(limit(2*(1-p6), 0, 1))*p5
 gaR    = gaR+aR*sqrt(limit(2*p6, 0, 1))*p5
 endin`,T=`kt     line p4, p3, p4+p3\n`;
 export const I={
-1:`instr 1                              ; one sine shakes another. p9 carrier, p10 modulator, both as multiples of p7
+1:`instr 1                              ; one sine modulates another. p9 carrier, p10 modulator, both as multiples of p7
 ; p11 to p15 the loudness, p16 to p20 the modulation index
 ${T}kx     = kt/p8
 ka     Five kx, p11, p12, p13, p14, p15
