@@ -48,7 +48,7 @@ instr 991
  ikey notnum
  ivel veloc 0, 1
  schedule 1, 0, 2, .25+.75*ivel, semitone(ikey-60)
-endin</pre><p>And in the example: <code>asig = oscili(kamp*p4, 440*p5)</code>. That is all.</p></div>
+endin</pre><p>And in the example: <code>asig = oscili(kamp*p4, 440*p5)</code>.</p></div>
 <div><h3>5. Add controllers</h3><p>Give a number a name, and let a hand write it. Controller 1 is the one that everybody finds first, so put the most beautiful thing there.</p><pre>gkcut init 500                                   ; in front of all instruments
 kc ctrl7 1, 1, 125, 1250                         ; in an instrument that is always on
 gkcut = port(kc, .03, 500)</pre></div></div>
